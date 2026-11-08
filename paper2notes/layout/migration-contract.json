@@ -6152,7 +6152,7 @@
     },
     "book6/ch01-a-cosmic-journey/1-2.html": {
       "type": "section",
-      "contentSha256": "a4a52e644d258723df16c3a2a61383bedd824032b1a8d7f9f97c52edc6ef580d",
+      "contentSha256": "caffb50eb982ca39e1c5d3fdbc2ca6c198c497a4b9ab5b87a864a3de9c6d484c",
       "ids": [
         "planet-families",
         "planet-def",
@@ -6177,9 +6177,7 @@
         "mc-quiz",
         "mc-quiz-heading",
         "qb-mc-PHY16011109",
-        "qb-mc-PHY16011116",
-        "lq-quiz",
-        "lq-quiz-heading"
+        "qb-mc-PHY16011116"
       ],
       "links": [
         "#planet-families",
@@ -6199,7 +6197,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "0aed853e48c5608a56ca2e52fca232d1bcf7d0c2d21a7851654b4c7f71e6ba8f",
-      "normalizedContentSha256": "edb8e6ddd8559a193d4f8917e52c8f93c6c802bd0f87f7d189e695de357aeed3",
+      "normalizedContentSha256": "b67bdbcc95f806e4e4168913c2a37495559ae31cd5bdb287c9ec43d4bcd16525",
       "normalizedScriptsSha256": "fff045ac813c9a8af5a02a41f9b00d22ce2000f905a6b23ced0df8884b53923e",
       "stylesheets": [
         "../../css/p2n-shell.css",

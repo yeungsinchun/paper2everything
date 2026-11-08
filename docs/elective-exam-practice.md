@@ -44,7 +44,10 @@ Two LQ questions serve more than one related section.
 
 **No section lacks both MC and LQ sources.**
 **One section lacks an LQ source: Book 6 Section 1.2, Celestial bodies.**
-That page explicitly explains the gap instead of inventing an item.
+That page renders a plain statement that no long-question source exists for this section yet.
+It renders no LQ practice section, no empty deck, and no invented item.
+Its MC deck works normally.
+No other elective section is in that state.
 The mapping notes below identify questions that also use material from another section.
 
 These are existing **question-bank questions, not DSE Paper 2 past-paper questions**.
@@ -158,7 +161,7 @@ The item records supply the original bank, document, page numbers, and hashes fo
 | Lesson | MC source identifiers | LQ source identifiers | Scope note |
 | --- | --- | --- | --- |
 | `book6/ch01-a-cosmic-journey/1-1.html` | `PHY16011107`, `PHY16011111` | `PHY16033106` | The long question also uses stellar parallax from Section 4.1. Focus here on distance units in part (b). |
-| `book6/ch01-a-cosmic-journey/1-2.html` | `PHY16011109`, `PHY16011116` | No source | No long question about celestial-body classification is available in the current corpus. Multiple-choice practice is available above. |
+| `book6/ch01-a-cosmic-journey/1-2.html` | `PHY16011109`, `PHY16011116` | No source | No long-question source exists for this section yet. Multiple-choice practice is available above. |
 | `book6/ch02-modelling-the-universe/2-1.html` | `PHY16011121`, `PHY16011123` | `PHY16013104` | Focus on apparent planetary motion in part (a). The remaining parts compare the models in Sections 2.2–2.3. |
 | `book6/ch02-modelling-the-universe/2-2.html` | `PHY16011101`, `PHY16011124` | `PHY16013102` | The long question also uses Galileo’s observations from Section 2.3. |
 | `book6/ch02-modelling-the-universe/2-3.html` | `PHY16011104`, `PHY16011126` | `PHY16013103` | — |
@@ -210,6 +213,8 @@ The item records supply the original bank, document, page numbers, and hashes fo
 - The existing disagreements are `dse-mc-2013-1` (page key A, store B) and `dse-mc-2021-3` (page key A, store C).
 - Browser driver: all 41 elective lessons pass at 1280×800 and 390×844.
 - Browser checks cover image loading, wrong/correct grading, saved answers, navigation, LQ disclosures, and question-sheet export.
+- On the one gap page the browser checks also require the plain statement and the absence of an LQ deck.
+- The layout tests require an LQ heading and deck only where the manifest lists LQ sources, and the gap statement where it lists none.
 - Book 1 regression: question identifiers, counts, PDF links, navigation, and existing answer behavior match before and after.
 - Book 1 still reports “Answer key not available for this paper” on the first practice item, before and after.
 
