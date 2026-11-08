@@ -78,7 +78,7 @@ for (const selection of manifest.pages) {
     const exported = await page.eval(() => ({ prints: window.__practiceExport.prints, papers: (window.__practiceExport.html.match(/class="paper"/g) || []).length, questionBank: window.__practiceExport.html.includes('question-bank question') }));
     assert(exported.prints === 1 && exported.papers === selection.mc.length + selection.lq.length, 'PDF export question count');
     assert(exported.questionBank, 'PDF export must identify question-bank questions');
-    results.push({ route: selection.route, mc: mc.slides.length, lq: lq.slides.length, width: state.width, height: state.height });
+    results.push({ route: selection.route, mc: mc.slides.length, lq: lq?.slides.length ?? 0, width: state.width, height: state.height });
     console.log('PASS', selection.route, JSON.stringify(results[results.length - 1]));
   } catch (error) { failures.push({ route: selection.route, error: String(error) }); console.log('FAIL', selection.route, String(error)); }
 }
