@@ -16,20 +16,32 @@ for (const bank of new Set(Object.values(manifest.items).map(i => i.bank))) {
   data.items.forEach(i => corpus.set(i.id, i));
 }
 
-test('every elective lesson renders both practice headings and exactly its reviewed question selection', () => {
+test('every elective lesson renders practice for exactly its reviewed sources and a plain gap statement when a kind has none', () => {
   assert.equal(manifest.schema, 'paper2notes.elective-practice.v1');
   const sections = pages.filter(p => /^book[6-9]\//.test(p.route) && p.type === 'section');
+  const headings = { mc: 'Multiple Choice', lq: 'Long questions' };
   assert.deepEqual(manifest.pages.map(p => p.route).sort(), sections.map(p => p.route).sort());
   const used = new Set();
   for (const selection of manifest.pages) {
     const page = sections.find(p => p.route === selection.route);
     const html = renderPage(page, layout);
-    assert.equal((html.match(/id="mc-quiz-heading">Multiple Choice<\/h2>/g) || []).length, 1, selection.route);
-    assert.equal((html.match(/id="lq-quiz-heading">Long questions<\/h2>/g) || []).length, 1, selection.route);
     for (const kind of ['mc', 'lq']) {
       const actual = [...html.matchAll(new RegExp(`<article\\b[^>]*id="qb-${kind}-(PHY[0-9]+)"[^>]*>`, 'g'))];
       assert.deepEqual(actual.map(m => m[1]), selection[kind], `${selection.route}: ${kind} selection`);
       assert.equal(new Set(selection[kind]).size, selection[kind].length, selection.route);
+      const heading = new RegExp(`id="${kind}-quiz-heading">${headings[kind]}</h2>`, 'g');
+      if (selection[kind].length) {
+        assert.equal((html.match(heading) || []).length, 1, `${selection.route}: ${kind} heading`);
+        assert.match(html, new RegExp(`<section\\b[^>]*data-quiz="${kind}"`), `${selection.route}: ${kind} deck missing`);
+      } else {
+        assert.ok(selection.note.length > 0, `${selection.route}: missing explanation of source gap`);
+        assert.equal(html.match(heading), null, `${selection.route}: empty ${kind} practice surface`);
+        assert.ok(!html.includes(`id="${kind}-quiz"`), `${selection.route}: empty ${kind} practice surface`);
+        assert.ok(!html.includes(`data-quiz="${kind}"`), `${selection.route}: empty interactive ${kind} deck`);
+        const gap = html.match(/<p\b[^>]*\bdata-practice-gap\b[^>]*>([\s\S]*?)<\/p>/);
+        assert.ok(gap, `${selection.route}: source-gap statement missing`);
+        assert.equal(gap[1].replace(/<[^>]+>/g, ''), `${headings[kind]}${selection.note}`, `${selection.route}: source-gap statement`);
+      }
       for (const match of actual) {
         const id = match[1], item = corpus.get(id);
         assert.ok(item, `${selection.route}: missing source ${id}`);
@@ -45,11 +57,6 @@ test('every elective lesson renders both practice headings and exactly its revie
           assert.ok(html.includes(`src="../../${image.published}"`), `${id}: published scan missing`);
         }
         used.add(id);
-      }
-      if (!selection[kind].length) {
-        assert.ok(selection.note.length > 0, `${selection.route}: missing explanation of source gap`);
-        assert.ok(html.includes(selection.note), selection.route);
-        assert.ok(!html.includes(`data-quiz="${kind}"`), `${selection.route}: empty interactive deck`);
       }
     }
   }

@@ -21,6 +21,7 @@ for (const selection of manifest.pages) {
       return {
         width: innerWidth, height: innerHeight,
         overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        gap: document.querySelector('[data-practice-gap]')?.textContent || '',
         decks: [...document.querySelectorAll('.elective-practice')].map(deck => ({
           id: deck.id, title: deck.querySelector('h2').textContent,
           slides: [...deck.querySelectorAll('.quiz-slide')].map(slide => ({ id: slide.id, hidden: slide.hidden })),
@@ -33,11 +34,17 @@ for (const selection of manifest.pages) {
     });
     const [mc, lq] = state.decks;
     assert(!state.overflow, 'horizontal overflow');
-    assert(mc.title === 'Multiple Choice' && lq.title === 'Long questions', 'practice headings');
+    assert(mc?.title === 'Multiple Choice', 'MC practice heading');
     assert(mc.slides.length === selection.mc.length && mc.visible === 1, 'MC counts or visibility');
-    assert(lq.slides.length === selection.lq.length && lq.choices === 0, 'LQ counts or unexpected MC answer buttons');
-    assert(lq.visible === (selection.lq.length ? 1 : 0), 'LQ visibility');
-    if (!selection.lq.length) assert(lq.note.includes(selection.note), 'missing source-gap explanation');
+    if (selection.lq.length) {
+      assert(lq?.title === 'Long questions', 'LQ practice heading');
+      assert(lq.slides.length === selection.lq.length && lq.choices === 0, 'LQ counts or unexpected MC answer buttons');
+      assert(lq.visible === 1, 'LQ visibility');
+      assert(!state.gap, 'unexpected source-gap statement beside an LQ deck');
+    } else {
+      assert(state.decks.length === 1, 'dead LQ practice surface');
+      assert(state.gap.includes(selection.note), 'missing source-gap explanation');
+    }
     const firstKey = manifest.items[selection.mc[0]].key;
     const wrong = firstKey === 'A' ? 'B' : 'A';
     await page.click(`#mc-quiz .quiz-slide.is-current [data-quiz-choice="${wrong}"]`);
