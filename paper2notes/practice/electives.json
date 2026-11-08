@@ -1,0 +1,5510 @@
+{
+  "schema": "paper2notes.elective-practice.v1",
+  "source": "Existing question-bank corpus, not DSE Paper 2 past papers.",
+  "pages": [
+    {
+      "route": "book6/ch01-a-cosmic-journey/1-1.html",
+      "mc": [
+        "PHY16011107",
+        "PHY16011111"
+      ],
+      "lq": [
+        "PHY16033106"
+      ],
+      "note": "The long question also uses stellar parallax from Section 4.1. Focus here on distance units in part (b)."
+    },
+    {
+      "route": "book6/ch01-a-cosmic-journey/1-2.html",
+      "mc": [
+        "PHY16011109",
+        "PHY16011116"
+      ],
+      "lq": [],
+      "note": "No long question about celestial-body classification is available in the current corpus. Multiple-choice practice is available above."
+    },
+    {
+      "route": "book6/ch02-modelling-the-universe/2-1.html",
+      "mc": [
+        "PHY16011121",
+        "PHY16011123"
+      ],
+      "lq": [
+        "PHY16013104"
+      ],
+      "note": "Focus on apparent planetary motion in part (a). The remaining parts compare the models in Sections 2.2–2.3."
+    },
+    {
+      "route": "book6/ch02-modelling-the-universe/2-2.html",
+      "mc": [
+        "PHY16011101",
+        "PHY16011124"
+      ],
+      "lq": [
+        "PHY16013102"
+      ],
+      "note": "The long question also uses Galileo’s observations from Section 2.3."
+    },
+    {
+      "route": "book6/ch02-modelling-the-universe/2-3.html",
+      "mc": [
+        "PHY16011104",
+        "PHY16011126"
+      ],
+      "lq": [
+        "PHY16013103"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book6/ch03-orbital-motions-under-gravity/3-1.html",
+      "mc": [
+        "PHY16021108",
+        "PHY16021109"
+      ],
+      "lq": [
+        "PHY16023113"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book6/ch03-orbital-motions-under-gravity/3-2.html",
+      "mc": [
+        "PHY16021122",
+        "PHY16021130"
+      ],
+      "lq": [
+        "PHY16023105"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book6/ch03-orbital-motions-under-gravity/3-3.html",
+      "mc": [
+        "PHY16021118",
+        "PHY16021145"
+      ],
+      "lq": [
+        "PHY16023109"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book6/ch03-orbital-motions-under-gravity/3-4.html",
+      "mc": [
+        "PHY16021102",
+        "PHY16021134"
+      ],
+      "lq": [
+        "PHY16023106"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book6/ch04-starlight-messengers-from-the-stars/4-1.html",
+      "mc": [
+        "PHY16031105",
+        "PHY16031111"
+      ],
+      "lq": [
+        "PHY16033106"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book6/ch04-starlight-messengers-from-the-stars/4-2.html",
+      "mc": [
+        "PHY16031106",
+        "PHY16031117"
+      ],
+      "lq": [
+        "PHY16033104"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book6/ch04-starlight-messengers-from-the-stars/4-3.html",
+      "mc": [
+        "PHY16031101",
+        "PHY16031103"
+      ],
+      "lq": [
+        "PHY16033108"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book7/ch01-photoelectric-effect/1-1.html",
+      "mc": [
+        "PHY17011101",
+        "PHY17011121"
+      ],
+      "lq": [
+        "PHY17013103"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book7/ch01-photoelectric-effect/1-2.html",
+      "mc": [
+        "PHY17011120",
+        "PHY17011128"
+      ],
+      "lq": [
+        "PHY17013110"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book7/ch02-atomic-models-and-spectra/2-1.html",
+      "mc": [
+        "PHY17021101",
+        "PHY17021107"
+      ],
+      "lq": [
+        "PHY17023103"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book7/ch02-atomic-models-and-spectra/2-2.html",
+      "mc": [
+        "PHY17021111",
+        "PHY17021124"
+      ],
+      "lq": [
+        "PHY17023117"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book7/ch02-atomic-models-and-spectra/2-3.html",
+      "mc": [
+        "PHY17021109",
+        "PHY17021125"
+      ],
+      "lq": [
+        "PHY17023107"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book7/ch03-nanotechnology/3-1.html",
+      "mc": [
+        "PHY17021113",
+        "PHY17021130"
+      ],
+      "lq": [
+        "PHY17033101"
+      ],
+      "note": "The long question also applies matter waves to the microscopes in Section 3.2."
+    },
+    {
+      "route": "book7/ch03-nanotechnology/3-2.html",
+      "mc": [
+        "PHY17031108",
+        "PHY17031114"
+      ],
+      "lq": [
+        "PHY17033105"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book7/ch03-nanotechnology/3-3.html",
+      "mc": [
+        "PHY17031112",
+        "PHY17031113"
+      ],
+      "lq": [
+        "PHY17033103"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book7/ch03-nanotechnology/3-4.html",
+      "mc": [
+        "PHY17031104",
+        "PHY17031117"
+      ],
+      "lq": [
+        "PHY17033104"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book8/ch01-lighting/1-1.html",
+      "mc": [
+        "PHY18011120",
+        "PHY18011124"
+      ],
+      "lq": [
+        "PHY18013105"
+      ],
+      "note": "The long question applies end-use efficiency in part (b). It also uses cooking methods from Section 2.1."
+    },
+    {
+      "route": "book8/ch01-lighting/1-2.html",
+      "mc": [
+        "PHY18021101",
+        "PHY18021105"
+      ],
+      "lq": [
+        "PHY18023104"
+      ],
+      "note": "The long question also includes illumination calculations from Section 1.3."
+    },
+    {
+      "route": "book8/ch01-lighting/1-3.html",
+      "mc": [
+        "PHY18021109",
+        "PHY18021113"
+      ],
+      "lq": [
+        "PHY18023106"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book8/ch02-cooking-and-air-conditioning/2-1.html",
+      "mc": [
+        "PHY18011101",
+        "PHY18011104"
+      ],
+      "lq": [
+        "PHY18013103"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book8/ch02-cooking-and-air-conditioning/2-2.html",
+      "mc": [
+        "PHY18011102",
+        "PHY18011107"
+      ],
+      "lq": [
+        "PHY18013101"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book8/ch03-buildings-and-transportation/3-1.html",
+      "mc": [
+        "PHY18031107",
+        "PHY18031113"
+      ],
+      "lq": [
+        "PHY18033102"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book8/ch03-buildings-and-transportation/3-2.html",
+      "mc": [
+        "PHY18031106",
+        "PHY18031110"
+      ],
+      "lq": [
+        "PHY18033101"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book8/ch04-different-sources-of-energy/4-1.html",
+      "mc": [
+        "PHY18041110",
+        "PHY18041111"
+      ],
+      "lq": [
+        "PHY18043102"
+      ],
+      "note": "Focus on electricity generation and energy conversion in part (a). Later parts extend to hydroelectric power in Section 4.2."
+    },
+    {
+      "route": "book8/ch04-different-sources-of-energy/4-2.html",
+      "mc": [
+        "PHY18041101",
+        "PHY18041102"
+      ],
+      "lq": [
+        "PHY18043103"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book8/ch04-different-sources-of-energy/4-3.html",
+      "mc": [
+        "PHY18041114",
+        "PHY18041127"
+      ],
+      "lq": [
+        "PHY18043105"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book9/ch01-vision-and-hearing/1-1.html",
+      "mc": [
+        "PHY19011111",
+        "PHY19011112"
+      ],
+      "lq": [
+        "PHY19013106"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book9/ch01-vision-and-hearing/1-2.html",
+      "mc": [
+        "PHY19021111",
+        "PHY19021114"
+      ],
+      "lq": [
+        "PHY19023104"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book9/ch02-non-ionizing-medical-imaging/2-1.html",
+      "mc": [
+        "PHY19031116",
+        "PHY19031118"
+      ],
+      "lq": [
+        "PHY19033112"
+      ],
+      "note": "The long question compares X-ray and ultrasound imaging. Detailed methods follow in Sections 2.2 and 3.1."
+    },
+    {
+      "route": "book9/ch02-non-ionizing-medical-imaging/2-2.html",
+      "mc": [
+        "PHY19021110",
+        "PHY19021123"
+      ],
+      "lq": [
+        "PHY19023105"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book9/ch02-non-ionizing-medical-imaging/2-3.html",
+      "mc": [
+        "PHY19011115",
+        "PHY19011119"
+      ],
+      "lq": [
+        "PHY19013102"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book9/ch03-ionizing-medical-imaging/3-1.html",
+      "mc": [
+        "PHY19031101",
+        "PHY19031110"
+      ],
+      "lq": [
+        "PHY19033108"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book9/ch03-ionizing-medical-imaging/3-2.html",
+      "mc": [
+        "PHY19031107",
+        "PHY19031117"
+      ],
+      "lq": [
+        "PHY19033105"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book9/ch03-ionizing-medical-imaging/3-3.html",
+      "mc": [
+        "PHY19031102",
+        "PHY19031109"
+      ],
+      "lq": [
+        "PHY19033102"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book9/ch03-ionizing-medical-imaging/3-4.html",
+      "mc": [
+        "PHY19031119",
+        "PHY19031135"
+      ],
+      "lq": [
+        "PHY19033106"
+      ],
+      "note": ""
+    },
+    {
+      "route": "book9/ch03-ionizing-medical-imaging/3-5.html",
+      "mc": [
+        "PHY19031115",
+        "PHY19031122"
+      ],
+      "lq": [
+        "PHY19033112"
+      ],
+      "note": ""
+    }
+  ],
+  "items": {
+    "PHY16011101": {
+      "bank": "QB_E101",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_MC_e.docx",
+          "sha256": "013988bbcf72a81cc63a362b00d4eca98373d3002a9993f1e5b2658bcbc91c1c",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            71.9997787475586,
+            155.59298706054688,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16011101.png",
+          "sourceSha256": "b9e883ad2762356c6a9266dda3a3e456f623aa57390544223a2dc6b9e83f17a9",
+          "cropBox": [
+            142,
+            60,
+            1035,
+            316
+          ],
+          "published": "practice/electives/crops/PHY16011101.webp",
+          "sha256": "ba09d139fcd8843678abe0133dfc8ca1c569bcb19ef63228d91165d7f483743d"
+        }
+      }
+    },
+    "PHY16011104": {
+      "bank": "QB_E101",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_MC_e.docx",
+          "sha256": "013988bbcf72a81cc63a362b00d4eca98373d3002a9993f1e5b2658bcbc91c1c",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_MC_e.pdf",
+          "pages": [
+            2
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            419.8997802734375,
+            155.59298706054688,
+            432.0767822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16011104.png",
+          "sourceSha256": "c66c11cbba048f3e4ccb8d3c2c1094397fbef658b81cd773d5b570ee5ec62eac",
+          "cropBox": [
+            142,
+            61,
+            1056,
+            345
+          ],
+          "published": "practice/electives/crops/PHY16011104.webp",
+          "sha256": "594a38d7db6a3fccf166e1bc48af675c5f84447e707d11c5772b4ccb6aaedb6f"
+        }
+      }
+    },
+    "PHY16011107": {
+      "bank": "QB_E101",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_MC_e.docx",
+          "sha256": "013988bbcf72a81cc63a362b00d4eca98373d3002a9993f1e5b2658bcbc91c1c",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_MC_e.pdf",
+          "pages": [
+            4
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            255.19979858398438,
+            155.59298706054688,
+            267.3768005371094
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16011107.png",
+          "sourceSha256": "f27a64092471474edbd8becc2c43ccdb896c41702eac72f71b6cf9c183f19662",
+          "cropBox": [
+            142,
+            60,
+            642,
+            218
+          ],
+          "published": "practice/electives/crops/PHY16011107.webp",
+          "sha256": "d11c0d17533fd8144d6b67f79fe3988658e8a648d838ca90033b03dac6eb7f8d"
+        }
+      }
+    },
+    "PHY16011109": {
+      "bank": "QB_E101",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_MC_e.docx",
+          "sha256": "013988bbcf72a81cc63a362b00d4eca98373d3002a9993f1e5b2658bcbc91c1c",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_MC_e.pdf",
+          "pages": [
+            4,
+            5
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            719.7997436523438,
+            155.59298706054688,
+            731.9767456054688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16011109.png",
+          "sourceSha256": "ecf6685a1fbcb3a4b701c8d4c37d1e60c460e59461a0d99a17702546ed16b31c",
+          "cropBox": [
+            142,
+            424,
+            509,
+            680
+          ],
+          "published": "practice/electives/crops/PHY16011109.webp",
+          "sha256": "018bf610219ceae02b678da65d6f360980b7ed76eeb66e62d9a6fa0a89c83a59"
+        }
+      }
+    },
+    "PHY16011111": {
+      "bank": "QB_E101",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_MC_e.docx",
+          "sha256": "013988bbcf72a81cc63a362b00d4eca98373d3002a9993f1e5b2658bcbc91c1c",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_MC_e.pdf",
+          "pages": [
+            5,
+            6
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            627.0997314453125,
+            154.7429962158203,
+            639.2767333984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16011111.png",
+          "sourceSha256": "bc85d697e0e7c33a2fcf609a91d4ba7212407912cd8106d4013a6c8275b1f5a4",
+          "cropBox": [
+            142,
+            60,
+            730,
+            222
+          ],
+          "published": "practice/electives/crops/PHY16011111.webp",
+          "sha256": "431ea95036c56592682acf8df6eea9576aadfca01237dbe6a07851af60a2df86"
+        }
+      }
+    },
+    "PHY16011116": {
+      "bank": "QB_E101",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_MC_e.docx",
+          "sha256": "013988bbcf72a81cc63a362b00d4eca98373d3002a9993f1e5b2658bcbc91c1c",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_MC_e.pdf",
+          "pages": [
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            348.94976806640625,
+            155.1429901123047,
+            361.12677001953125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16011116.png",
+          "sourceSha256": "462fb16aa7a54e195f3db035c115e25564a9135fd8b8e2c65b4901ef41f8792c",
+          "cropBox": [
+            92,
+            61,
+            604,
+            320
+          ],
+          "published": "practice/electives/crops/PHY16011116.webp",
+          "sha256": "2e22a5a213ad88fbf0f02953444709ae8b11b64808930279664584c30f03b4b8"
+        }
+      }
+    },
+    "PHY16011121": {
+      "bank": "QB_E101",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_MC_e.docx",
+          "sha256": "013988bbcf72a81cc63a362b00d4eca98373d3002a9993f1e5b2658bcbc91c1c",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_MC_e.pdf",
+          "pages": [
+            9,
+            10
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            621.5497436523438,
+            155.59298706054688,
+            633.7267456054688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16011121.png",
+          "sourceSha256": "e5b4132534ae5a7e0500682409a459f14009e4c5aa2d15d53935529c7d02f7af",
+          "cropBox": [
+            142,
+            60,
+            1055,
+            814
+          ],
+          "published": "practice/electives/crops/PHY16011121.webp",
+          "sha256": "c66e465a999baee2e5987b8cb92fcea66c89506abb7393c208c3beccce72736c"
+        }
+      }
+    },
+    "PHY16011123": {
+      "bank": "QB_E101",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_MC_e.docx",
+          "sha256": "013988bbcf72a81cc63a362b00d4eca98373d3002a9993f1e5b2658bcbc91c1c",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_MC_e.pdf",
+          "pages": [
+            10
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            461.69976806640625,
+            155.59298706054688,
+            473.87677001953125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16011123.png",
+          "sourceSha256": "47f61a897bbbedcb2b55af006f95e7e8c6b0063a61f29df758fb7875fa6fb3c9",
+          "cropBox": [
+            142,
+            60,
+            863,
+            222
+          ],
+          "published": "practice/electives/crops/PHY16011123.webp",
+          "sha256": "49b3b8545830f310745013ebfa8373ee82b32f9498091e708cc2ce21184b234c"
+        }
+      }
+    },
+    "PHY16011124": {
+      "bank": "QB_E101",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_MC_e.docx",
+          "sha256": "013988bbcf72a81cc63a362b00d4eca98373d3002a9993f1e5b2658bcbc91c1c",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_MC_e.pdf",
+          "pages": [
+            10,
+            11
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            675.44970703125,
+            155.59298706054688,
+            687.626708984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16011124.png",
+          "sourceSha256": "bdb08d94b33cffde838b6dcb67dbab0078a18cb65c4c0b9387e27a960c9dbd1c",
+          "cropBox": [
+            143,
+            61,
+            651,
+            586
+          ],
+          "published": "practice/electives/crops/PHY16011124.webp",
+          "sha256": "c0351c36caf9c8b0d4a6e68c61fe1e15af727074d595ad0655b642a8e8dedee8"
+        }
+      }
+    },
+    "PHY16011126": {
+      "bank": "QB_E101",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_MC_e.docx",
+          "sha256": "013988bbcf72a81cc63a362b00d4eca98373d3002a9993f1e5b2658bcbc91c1c",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_MC_e.pdf",
+          "pages": [
+            11
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            383.69976806640625,
+            155.59298706054688,
+            395.87677001953125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16011126.png",
+          "sourceSha256": "5a8208118324709ffdaa73d685ff7260c3c064f770495b3d9a676881328107e0",
+          "cropBox": [
+            142,
+            60,
+            904,
+            317
+          ],
+          "published": "practice/electives/crops/PHY16011126.webp",
+          "sha256": "05929f4812e0c5efebf28779df7f4d7c95f5bb55018b1ebdb36c26e75d9d2484"
+        }
+      }
+    },
+    "PHY16013102": {
+      "bank": "QB_E101",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_LQ_e.docx",
+          "sha256": "e12922a950d7a28a8c00e14180c3446c45ee0c2d1a6179817c5f7931a29037ce",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_LQ_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            552.0997314453125,
+            156.4929962158203,
+            564.2767333984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16013102.png",
+          "sourceSha256": "4db9d0913794a4fff64283193146886f118094ece4bdd07d77785c835044be4c",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            334
+          ],
+          "published": "practice/electives/crops/PHY16013102.webp",
+          "sha256": "0990f494a91b257a0101d13df1f3e5db496ce3532a33cac7b61bb75b87e7f3c1"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16013102.ans.png",
+          "sourceSha256": "0f4dcbe0469cba33a416dcaa8b9b25afb53c0559df6950adc3657d4db4ef6768",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            1166
+          ],
+          "published": "practice/electives/crops/PHY16013102.ans.webp",
+          "sha256": "2710c451329dceca6a204426cb5a89a4b1a46e78163da0e728a650c814b318aa"
+        }
+      }
+    },
+    "PHY16013103": {
+      "bank": "QB_E101",
+      "type": "lq",
+      "marks": 8,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_LQ_e.docx",
+          "sha256": "e12922a950d7a28a8c00e14180c3446c45ee0c2d1a6179817c5f7931a29037ce",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_LQ_e.pdf",
+          "pages": [
+            2
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            498.2497863769531,
+            156.4929962158203,
+            510.4267883300781
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16013103.png",
+          "sourceSha256": "be9f7ffbf9153e1a953b22c740e1a6ac1dacf6f00c33db30830193dc96914401",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            303
+          ],
+          "published": "practice/electives/crops/PHY16013103.webp",
+          "sha256": "c136579682d6e7e51a1d6de2423d4724b776f8c476dbd8612a9a160886b5aca3"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16013103.ans.png",
+          "sourceSha256": "56e924d4ebb9443cb64abb55fc23f10b22861ea9e4732b09950363a5bd56c66e",
+          "cropBox": [
+            100,
+            24,
+            1067,
+            1529
+          ],
+          "published": "practice/electives/crops/PHY16013103.ans.webp",
+          "sha256": "626a2386972410175c84a0457a6a96172cd885d640a60d91f6d9ff1cee97faf6"
+        }
+      }
+    },
+    "PHY16013104": {
+      "bank": "QB_E101",
+      "type": "lq",
+      "marks": 8,
+      "sources": [
+        {
+          "file": "QB_E101/E1_ch01_LQ_e.docx",
+          "sha256": "e12922a950d7a28a8c00e14180c3446c45ee0c2d1a6179817c5f7931a29037ce",
+          "pdf": "qb-pdf/QB_E101/E1_ch01_LQ_e.pdf",
+          "pages": [
+            3,
+            4
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            614.6497802734375,
+            156.4929962158203,
+            626.8267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E101/E1_ch01_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16013104.png",
+          "sourceSha256": "30d781683860b79ed3c364b0d1eea00b71eb93968f8a3ab7d2d654867e69506c",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            702
+          ],
+          "published": "practice/electives/crops/PHY16013104.webp",
+          "sha256": "6a23aa60a94fa4413e9ddaad1a61370681d4c659124867a0a38d9bb52e83560d"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16013104.ans.png",
+          "sourceSha256": "1ac8037979df849a0ded05fff6603e5e50091aaddd5c9838e3a86328bb55586a",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            516
+          ],
+          "published": "practice/electives/crops/PHY16013104.ans.webp",
+          "sha256": "bb9e516f69b963292041e5f6cdc4258717ada1eb684b9f899927e11752a20961"
+        }
+      }
+    },
+    "PHY16021102": {
+      "bank": "QB_E102",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_MC_e.docx",
+          "sha256": "6aee222af4ead292944e5bb849cb55a58352b5c7cbf7fda053f3476252e3396c",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_MC_e.pdf",
+          "pages": [
+            1,
+            2
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            598.8997802734375,
+            156.04299926757812,
+            611.0767822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16021102.png",
+          "sourceSha256": "d8d25b0b1b54ccfe9df8896beb8b2b5450d0be7635c4ea08e22cb01311974479",
+          "cropBox": [
+            142,
+            61,
+            1061,
+            278
+          ],
+          "published": "practice/electives/crops/PHY16021102.webp",
+          "sha256": "654d1c3c3191eafd4743e6cbeea4bc9294bfafc08618df4ffeaa3d36cafa44ff"
+        }
+      }
+    },
+    "PHY16021108": {
+      "bank": "QB_E102",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_MC_e.docx",
+          "sha256": "6aee222af4ead292944e5bb849cb55a58352b5c7cbf7fda053f3476252e3396c",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_MC_e.pdf",
+          "pages": [
+            5
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            180.44979858398438,
+            156.04299926757812,
+            192.62680053710938
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16021108.png",
+          "sourceSha256": "bbb3836b7d31234615399be0c07dee51224588a6c7be08f2ced28af856157d71",
+          "cropBox": [
+            142,
+            61,
+            980,
+            222
+          ],
+          "published": "practice/electives/crops/PHY16021108.webp",
+          "sha256": "21bde931997284f93f2b20b24a3b9e6834eb06944ab87503d6f2e2598dcd19a5"
+        }
+      }
+    },
+    "PHY16021109": {
+      "bank": "QB_E102",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_MC_e.docx",
+          "sha256": "6aee222af4ead292944e5bb849cb55a58352b5c7cbf7fda053f3476252e3396c",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_MC_e.pdf",
+          "pages": [
+            5
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            440.6497802734375,
+            156.04299926757812,
+            452.8267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16021109.png",
+          "sourceSha256": "f54d8abeebd5da6a246d66ad5b3d69408a2f66f7031cef036f60725e80bf95d0",
+          "cropBox": [
+            142,
+            60,
+            1066,
+            249
+          ],
+          "published": "practice/electives/crops/PHY16021109.webp",
+          "sha256": "f5709eac15eb22f61e60954c548b6c5c551ad8ed990b9a769a95efdda4e65d78"
+        }
+      }
+    },
+    "PHY16021118": {
+      "bank": "QB_E102",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_MC_e.docx",
+          "sha256": "6aee222af4ead292944e5bb849cb55a58352b5c7cbf7fda053f3476252e3396c",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_MC_e.pdf",
+          "pages": [
+            11
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            136.19979858398438,
+            155.6429901123047,
+            148.37680053710938
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16021118.png",
+          "sourceSha256": "4f77c0818823e09ba6b76f6bf4c1d2a5ed148fc524b8df60e76183372914fd12",
+          "cropBox": [
+            142,
+            60,
+            1075,
+            399
+          ],
+          "published": "practice/electives/crops/PHY16021118.webp",
+          "sha256": "374a85259f74e4ee8881ea2632e7c88a4d110629b538bc7ea42e1ea90981f19e"
+        }
+      }
+    },
+    "PHY16021122": {
+      "bank": "QB_E102",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_MC_e.docx",
+          "sha256": "6aee222af4ead292944e5bb849cb55a58352b5c7cbf7fda053f3476252e3396c",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_MC_e.pdf",
+          "pages": [
+            13,
+            14
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            518.749755859375,
+            156.04299926757812,
+            530.9267578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16021122.png",
+          "sourceSha256": "b5924b848965fd257ef5dc46aed4cb951419af420ffd564526cace790bc7a649",
+          "cropBox": [
+            142,
+            60,
+            1068,
+            447
+          ],
+          "published": "practice/electives/crops/PHY16021122.webp",
+          "sha256": "42c1cbe95d50a5f22247c7a0edf9782bfc823382cb464ca9f725181609387f9c"
+        }
+      }
+    },
+    "PHY16021130": {
+      "bank": "QB_E102",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_MC_e.docx",
+          "sha256": "6aee222af4ead292944e5bb849cb55a58352b5c7cbf7fda053f3476252e3396c",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_MC_e.pdf",
+          "pages": [
+            18,
+            19
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            622.6497802734375,
+            156.04299926757812,
+            634.8267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16021130.png",
+          "sourceSha256": "08f66431369908272761e851cfce9d616cbd5126e6a491eb506cbb86aa671efd",
+          "cropBox": [
+            92,
+            60,
+            1077,
+            623
+          ],
+          "published": "practice/electives/crops/PHY16021130.webp",
+          "sha256": "649fcceca0feeb85c022ee611bce71533aa249a323ea3b388b820cd9444ea24b"
+        }
+      }
+    },
+    "PHY16021134": {
+      "bank": "QB_E102",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_MC_e.docx",
+          "sha256": "6aee222af4ead292944e5bb849cb55a58352b5c7cbf7fda053f3476252e3396c",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_MC_e.pdf",
+          "pages": [
+            21
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            205.74978637695312,
+            156.04299926757812,
+            217.92678833007812
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16021134.png",
+          "sourceSha256": "7d795f23fde2476dd5be6afda1de8c90515d25208c173f9ce6f4f11de01cae16",
+          "cropBox": [
+            92,
+            60,
+            1085,
+            402
+          ],
+          "published": "practice/electives/crops/PHY16021134.webp",
+          "sha256": "28e4ee1120815c2adda324f623fc5bc070ba08d83ca1302961ef1c72cb0545e1"
+        }
+      }
+    },
+    "PHY16021145": {
+      "bank": "QB_E102",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_MC_e.docx",
+          "sha256": "6aee222af4ead292944e5bb849cb55a58352b5c7cbf7fda053f3476252e3396c",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_MC_e.pdf",
+          "pages": [
+            27
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            375.8497619628906,
+            156.04299926757812,
+            388.0267639160156
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16021145.png",
+          "sourceSha256": "b4b9e879fe51fdb06f21e8e8ad2e7d5b2691420d18bee9034d21f2fb4e5b5d94",
+          "cropBox": [
+            92,
+            61,
+            1019,
+            386
+          ],
+          "published": "practice/electives/crops/PHY16021145.webp",
+          "sha256": "3a517244f90ec5db2549b0deddea59c6656c5a86e0b8e8a7d854f2ca15468e74"
+        }
+      }
+    },
+    "PHY16023105": {
+      "bank": "QB_E102",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_LQ_e.docx",
+          "sha256": "5874ba251fa944fb1d83f0b2a2d1177991c13c7f5741d4eaa96b3eef5f722e59",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_LQ_e.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            616.5997314453125,
+            156.4929962158203,
+            628.7767333984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16023105.png",
+          "sourceSha256": "6a38ad08ed88dc1d29f1df47592b18f54bf274740ff72b591a08a81f756b0648",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            761
+          ],
+          "published": "practice/electives/crops/PHY16023105.webp",
+          "sha256": "af563b483cece7b1b76a104be8305a7c273136280dfc9ca9ee60b1d08e8ca2e8"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16023105.ans.png",
+          "sourceSha256": "7c310cf7ea770becc6efce92b9963f332c06d7735f575be14b43eae223529e61",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            748
+          ],
+          "published": "practice/electives/crops/PHY16023105.ans.webp",
+          "sha256": "69728221c2da55a181e45f052a416dbd1d0336058cb6dc18c34ce1b1a03b0aab"
+        }
+      }
+    },
+    "PHY16023106": {
+      "bank": "QB_E102",
+      "type": "lq",
+      "marks": 9,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_LQ_e.docx",
+          "sha256": "5874ba251fa944fb1d83f0b2a2d1177991c13c7f5741d4eaa96b3eef5f722e59",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_LQ_e.pdf",
+          "pages": [
+            7,
+            8
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            560.249755859375,
+            156.4929962158203,
+            572.4267578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16023106.png",
+          "sourceSha256": "ef2c816a04455139cd1f0a30d96943c563470c60472c594705d297bbace72903",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            1325
+          ],
+          "published": "practice/electives/crops/PHY16023106.webp",
+          "sha256": "8eef1a770772fdc69353c55c5f1d0c852021951867f17e6d5546c39a2df7b7f8"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16023106.ans.png",
+          "sourceSha256": "5c554ea2668f99f5ac094b2ef8d82259282040fec43c1fb13b8f8894ea96556a",
+          "cropBox": [
+            100,
+            24,
+            1074,
+            667
+          ],
+          "published": "practice/electives/crops/PHY16023106.ans.webp",
+          "sha256": "a68e38cfc372ff27ecaa5b7c20af1af7a1bdea6d29b73ed28a46d266b96c8dd8"
+        }
+      }
+    },
+    "PHY16023109": {
+      "bank": "QB_E102",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_LQ_e.docx",
+          "sha256": "5874ba251fa944fb1d83f0b2a2d1177991c13c7f5741d4eaa96b3eef5f722e59",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_LQ_e.pdf",
+          "pages": [
+            11
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            338.44976806640625,
+            156.4929962158203,
+            350.62677001953125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16023109.png",
+          "sourceSha256": "b89816f6a57f68e5951990f7c217e89d341cafa70f1620e48922b103e938ca8f",
+          "cropBox": [
+            92,
+            61,
+            1087,
+            697
+          ],
+          "published": "practice/electives/crops/PHY16023109.webp",
+          "sha256": "2e6d0193aa99d8df990d19d8a7079ee244150b91467584f6f2d0afbd8f78655c"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16023109.ans.png",
+          "sourceSha256": "2f9c5ff9a5bac896cf996f5189b74d3ebc439b3b02eb2ea2c9109925bdc5b9fe",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            1330
+          ],
+          "published": "practice/electives/crops/PHY16023109.ans.webp",
+          "sha256": "82c0fd70d3cc9d36e791700864767f0b0fb48b6b691fb3d39da307956aadbe44"
+        }
+      }
+    },
+    "PHY16023113": {
+      "bank": "QB_E102",
+      "type": "lq",
+      "marks": 8,
+      "sources": [
+        {
+          "file": "QB_E102/E1_ch02_LQ_e.docx",
+          "sha256": "5874ba251fa944fb1d83f0b2a2d1177991c13c7f5741d4eaa96b3eef5f722e59",
+          "pdf": "qb-pdf/QB_E102/E1_ch02_LQ_e.pdf",
+          "pages": [
+            17
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            175.24978637695312,
+            156.04299926757812,
+            187.42678833007812
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E102/E1_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16023113.png",
+          "sourceSha256": "6e32bc879718b14d4c0c4e608c5828bcddb0260b2e3e1f2ac4e7a9d32367477a",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            252
+          ],
+          "published": "practice/electives/crops/PHY16023113.webp",
+          "sha256": "3f17a4176261ed59718afe86ac706fb6a39a9fd0a64d9264e02f366a685ad769"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16023113.ans.png",
+          "sourceSha256": "06a7c77e164e0778fbfbb072579491674b304ac03d0f85447faf17d35ceb0293",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            1439
+          ],
+          "published": "practice/electives/crops/PHY16023113.ans.webp",
+          "sha256": "b7315aa9fc486b7da86078caf654e3dc479f46fdfe613a79ab073ec4243adcff"
+        }
+      }
+    },
+    "PHY16031101": {
+      "bank": "QB_E103",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E103/E1_ch03_MC_e.docx",
+          "sha256": "fd47866a449d0ec51ceb08a87ee7fda4c25c775d4cc0021ecdafc57d00ef385b",
+          "pdf": "qb-pdf/QB_E103/E1_ch03_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            71.9997787475586,
+            156.0419921875,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E103/E1_ch03_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16031101.png",
+          "sourceSha256": "37d2f8c2172d0c31cef756c571146bfe80993620ead6c611ae1426c833ec4442",
+          "cropBox": [
+            142,
+            60,
+            1075,
+            336
+          ],
+          "published": "practice/electives/crops/PHY16031101.webp",
+          "sha256": "12ded2fb821b7900438798c20c5ac1ee7dfa5df18aaf3820fcc58394bb4a17f7"
+        }
+      }
+    },
+    "PHY16031103": {
+      "bank": "QB_E103",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E103/E1_ch03_MC_e.docx",
+          "sha256": "fd47866a449d0ec51ceb08a87ee7fda4c25c775d4cc0021ecdafc57d00ef385b",
+          "pdf": "qb-pdf/QB_E103/E1_ch03_MC_e.pdf",
+          "pages": [
+            2
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            341.2997741699219,
+            156.04299926757812,
+            353.4767761230469
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E103/E1_ch03_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16031103.png",
+          "sourceSha256": "b7986172fda644a852d7931c120044b48c4429b76b6cd3d1be36f5ca4d32ca64",
+          "cropBox": [
+            142,
+            61,
+            1034,
+            553
+          ],
+          "published": "practice/electives/crops/PHY16031103.webp",
+          "sha256": "72340d8e791767181abd8a363c5e06060eb1e7d11f5fb0e15631609292024ed5"
+        }
+      }
+    },
+    "PHY16031105": {
+      "bank": "QB_E103",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E103/E1_ch03_MC_e.docx",
+          "sha256": "fd47866a449d0ec51ceb08a87ee7fda4c25c775d4cc0021ecdafc57d00ef385b",
+          "pdf": "qb-pdf/QB_E103/E1_ch03_MC_e.pdf",
+          "pages": [
+            3
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            428.9997863769531,
+            156.04299926757812,
+            441.1767883300781
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E103/E1_ch03_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16031105.png",
+          "sourceSha256": "11f85c364586e37797aa192b50c202ad320bb837c95d26a79e5df8d63e0d52ff",
+          "cropBox": [
+            142,
+            60,
+            1077,
+            245
+          ],
+          "published": "practice/electives/crops/PHY16031105.webp",
+          "sha256": "d551707ce5c1785db2530616956dab08897700b2fca84a188d78ded1b40a073e"
+        }
+      }
+    },
+    "PHY16031106": {
+      "bank": "QB_E103",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E103/E1_ch03_MC_e.docx",
+          "sha256": "fd47866a449d0ec51ceb08a87ee7fda4c25c775d4cc0021ecdafc57d00ef385b",
+          "pdf": "qb-pdf/QB_E103/E1_ch03_MC_e.pdf",
+          "pages": [
+            3,
+            4,
+            5
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            652.3997802734375,
+            156.04299926757812,
+            664.5767822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E103/E1_ch03_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16031106.png",
+          "sourceSha256": "d945a052e6295298d3d5dc442f850d514394a3ba31999069c217d511c7ee4ed3",
+          "cropBox": [
+            142,
+            61,
+            857,
+            2577
+          ],
+          "published": "practice/electives/crops/PHY16031106.webp",
+          "sha256": "2d1bbf104219a9a9c0d4a7e2e7c89618a049f0df37928bfa3454ff30a78397cb"
+        }
+      }
+    },
+    "PHY16031111": {
+      "bank": "QB_E103",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E103/E1_ch03_MC_e.docx",
+          "sha256": "fd47866a449d0ec51ceb08a87ee7fda4c25c775d4cc0021ecdafc57d00ef385b",
+          "pdf": "qb-pdf/QB_E103/E1_ch03_MC_e.pdf",
+          "pages": [
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            111.9997787475586,
+            155.14198303222656,
+            124.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E103/E1_ch03_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16031111.png",
+          "sourceSha256": "aea78849e44db43cf00f5f51caf7760dc4300ceeabffe238a4d77e28d75ec950",
+          "cropBox": [
+            143,
+            60,
+            1060,
+            249
+          ],
+          "published": "practice/electives/crops/PHY16031111.webp",
+          "sha256": "c0e9eba2be91198e78af4f17a68daebe8e97945f55d2a2fb6d8c53824999f483"
+        }
+      }
+    },
+    "PHY16031117": {
+      "bank": "QB_E103",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E103/E1_ch03_MC_e.docx",
+          "sha256": "fd47866a449d0ec51ceb08a87ee7fda4c25c775d4cc0021ecdafc57d00ef385b",
+          "pdf": "qb-pdf/QB_E103/E1_ch03_MC_e.pdf",
+          "pages": [
+            10
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            292.9497985839844,
+            155.59298706054688,
+            305.1268005371094
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E103/E1_ch03_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16031117.png",
+          "sourceSha256": "b8c33eb4d88f49f46cc81b7e8445a0b8f62a431f28e4a05e3ac18d0101eff14c",
+          "cropBox": [
+            142,
+            61,
+            1006,
+            249
+          ],
+          "published": "practice/electives/crops/PHY16031117.webp",
+          "sha256": "3b2f53aaa1d96fd51f2d95df8e0b40f904ae47b83b5f4da477a9a83ee66f4acf"
+        }
+      }
+    },
+    "PHY16033104": {
+      "bank": "QB_E103",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E103/E1_ch03_LQ_e.docx",
+          "sha256": "392ff0b178f228d17ca1607fefe2a5eb4bf5d7c95b268b46f50a0e4c73e4ce8e",
+          "pdf": "qb-pdf/QB_E103/E1_ch03_LQ_e.pdf",
+          "pages": [
+            4,
+            5
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            699.19970703125,
+            156.4929962158203,
+            711.376708984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E103/E1_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16033104.png",
+          "sourceSha256": "35ffa27b90c252c74895e396782105fca25dec5719ed898a062bcf66034af2e4",
+          "cropBox": [
+            142,
+            432,
+            1087,
+            1364
+          ],
+          "published": "practice/electives/crops/PHY16033104.webp",
+          "sha256": "e013697143f382ea4f78c30793b5d116257b80a6043407c6bcac04443c2f2038"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16033104.ans.png",
+          "sourceSha256": "282d548588cd8bc823353c7b88ee1ffbfef8e2a81f6de6617c38b66a3ea74c64",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            896
+          ],
+          "published": "practice/electives/crops/PHY16033104.ans.webp",
+          "sha256": "e4c2b6d526d5a83cd8012f2ce385a94f64203d4c1997684ec133336cdc88d430"
+        }
+      }
+    },
+    "PHY16033106": {
+      "bank": "QB_E103",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E103/E1_ch03_LQ_e.docx",
+          "sha256": "392ff0b178f228d17ca1607fefe2a5eb4bf5d7c95b268b46f50a0e4c73e4ce8e",
+          "pdf": "qb-pdf/QB_E103/E1_ch03_LQ_e.pdf",
+          "pages": [
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            531.44970703125,
+            156.4929962158203,
+            543.626708984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E103/E1_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16033106.png",
+          "sourceSha256": "c1085b7e4e5cc9650dcc70d97a798f9abe03367602258305117441e2b64c9ce2",
+          "cropBox": [
+            92,
+            61,
+            1087,
+            252
+          ],
+          "published": "practice/electives/crops/PHY16033106.webp",
+          "sha256": "64a99490993a8f79e854fa24539a8d263a7f569e68a5a900ae05464311df1ca0"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16033106.ans.png",
+          "sourceSha256": "c96520db1c827b6903c2f98177cb85f69230f8d931b59a455d8c2c0d39281f89",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            1002
+          ],
+          "published": "practice/electives/crops/PHY16033106.ans.webp",
+          "sha256": "f540aed7275409674763a1067f17c12890235947d5eff7d7c0986f1bb73ea8fb"
+        }
+      }
+    },
+    "PHY16033108": {
+      "bank": "QB_E103",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E103/E1_ch03_LQ_e.docx",
+          "sha256": "392ff0b178f228d17ca1607fefe2a5eb4bf5d7c95b268b46f50a0e4c73e4ce8e",
+          "pdf": "qb-pdf/QB_E103/E1_ch03_LQ_e.pdf",
+          "pages": [
+            9
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            87.79976654052734,
+            156.4929962158203,
+            99.97676849365234
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E103/E1_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16033108.png",
+          "sourceSha256": "8b779d6f52d25fe59c642e70df9487764c777290362002c0791abe0d3e7c7d9b",
+          "cropBox": [
+            92,
+            61,
+            1087,
+            513
+          ],
+          "published": "practice/electives/crops/PHY16033108.webp",
+          "sha256": "5ec16c4162392f0c21104b2953bf80d87fa8456c9a058cfb04b496a74c169df5"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY16033108.ans.png",
+          "sourceSha256": "6ef42773889b6245df0cfde8fb6f9ad0a82fe79bb4a3b803fbdbc35af65f19c2",
+          "cropBox": [
+            100,
+            24,
+            1074,
+            507
+          ],
+          "published": "practice/electives/crops/PHY16033108.ans.webp",
+          "sha256": "50fb94b67b6c3c5af438eae58a96a04c4b9e743255e0f797f540c8e487143118"
+        }
+      }
+    },
+    "PHY17011101": {
+      "bank": "QB_E201",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E201/E2_ch01_MC_e.docx",
+          "sha256": "4b927b1ad36d3decb778a3cf82e4d6218b3007612ef3af19ae92665a21f02c9f",
+          "pdf": "qb-pdf/QB_E201/E2_ch01_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.75,
+            71.9997787475586,
+            156.19198608398438,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E201/E2_ch01_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17011101.png",
+          "sourceSha256": "31f84fc53f370dfb1ed51c797f5aea49b04f76b4e244b4a645dc532a0ef6488c",
+          "cropBox": [
+            142,
+            60,
+            1074,
+            371
+          ],
+          "published": "practice/electives/crops/PHY17011101.webp",
+          "sha256": "995b8248e2da3dd859418a5bfa965dfb661406fedadaf92719a81bd9b60f4323"
+        }
+      }
+    },
+    "PHY17011120": {
+      "bank": "QB_E201",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E201/E2_ch01_MC_e.docx",
+          "sha256": "4b927b1ad36d3decb778a3cf82e4d6218b3007612ef3af19ae92665a21f02c9f",
+          "pdf": "qb-pdf/QB_E201/E2_ch01_MC_e.pdf",
+          "pages": [
+            12
+          ],
+          "bbox_pt": [
+            51.75,
+            553.0497436523438,
+            156.1929931640625,
+            565.2267456054688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E201/E2_ch01_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17011120.png",
+          "sourceSha256": "131957ed20eb4ab7e01b7db46a68c8bc8b7e4cb489a822f2e6e01cbd31f5479a",
+          "cropBox": [
+            142,
+            60,
+            910,
+            316
+          ],
+          "published": "practice/electives/crops/PHY17011120.webp",
+          "sha256": "c5569365fc76052a073e193560161800bdfa36201e5ed2f3ceef1be2dda9b56b"
+        }
+      }
+    },
+    "PHY17011121": {
+      "bank": "QB_E201",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E201/E2_ch01_MC_e.docx",
+          "sha256": "4b927b1ad36d3decb778a3cf82e4d6218b3007612ef3af19ae92665a21f02c9f",
+          "pdf": "qb-pdf/QB_E201/E2_ch01_MC_e.pdf",
+          "pages": [
+            13
+          ],
+          "bbox_pt": [
+            51.75,
+            238.49978637695312,
+            156.1929931640625,
+            250.67678833007812
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E201/E2_ch01_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17011121.png",
+          "sourceSha256": "01cdea8f83eda29313eff8dc7a022f2c7ff8d74eb63307dc7e1f9fc022241dc8",
+          "cropBox": [
+            92,
+            60,
+            1076,
+            374
+          ],
+          "published": "practice/electives/crops/PHY17011121.webp",
+          "sha256": "13fd9bed079021eabbf6ff544ab4daf6db5c92eae2a045da9c0ba62fe85a97bc"
+        }
+      }
+    },
+    "PHY17011128": {
+      "bank": "QB_E201",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E201/E2_ch01_MC_e.docx",
+          "sha256": "4b927b1ad36d3decb778a3cf82e4d6218b3007612ef3af19ae92665a21f02c9f",
+          "pdf": "qb-pdf/QB_E201/E2_ch01_MC_e.pdf",
+          "pages": [
+            18
+          ],
+          "bbox_pt": [
+            51.75,
+            97.29976654052734,
+            156.1929931640625,
+            109.47676849365234
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E201/E2_ch01_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17011128.png",
+          "sourceSha256": "d682ab0f5d2e623a6813f235ccb992bd730b8345d975ef7c768e2ac17bbe9b68",
+          "cropBox": [
+            92,
+            61,
+            1064,
+            275
+          ],
+          "published": "practice/electives/crops/PHY17011128.webp",
+          "sha256": "8aa7f5ffa7072941ca8979d5b3f82b4e22b3afd568020967d3e21f9eeace01ef"
+        }
+      }
+    },
+    "PHY17013103": {
+      "bank": "QB_E201",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E201/E2_ch01_LQ_e.docx",
+          "sha256": "1909f4004433585f54541954f68ff2c7474ce13721413d91bf7968a233038839",
+          "pdf": "qb-pdf/QB_E201/E2_ch01_LQ_e.pdf",
+          "pages": [
+            3,
+            4
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            463.9997863769531,
+            156.4929962158203,
+            476.1767883300781
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E201/E2_ch01_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17013103.png",
+          "sourceSha256": "1cdda8c80ec4a1e73a45116d8785e0957bcfdba3c1779a9b4401b5d0baeddc67",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            1498
+          ],
+          "published": "practice/electives/crops/PHY17013103.webp",
+          "sha256": "881cb87dad3262f76edaf7bfda5044cf43e6274c20231773cfe18c88e189e290"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17013103.ans.png",
+          "sourceSha256": "55e95fc3f9bd179929963c857aed858cb626c4d5093f0560e0b9eba2232855a1",
+          "cropBox": [
+            102,
+            25,
+            1074,
+            1522
+          ],
+          "published": "practice/electives/crops/PHY17013103.ans.webp",
+          "sha256": "32ba0e4671faebb56aadc42413bcab3594c3522574168d3e837603b0c55de8f9"
+        }
+      }
+    },
+    "PHY17013110": {
+      "bank": "QB_E201",
+      "type": "lq",
+      "marks": 12,
+      "sources": [
+        {
+          "file": "QB_E201/E2_ch01_LQ_e.docx",
+          "sha256": "1909f4004433585f54541954f68ff2c7474ce13721413d91bf7968a233038839",
+          "pdf": "qb-pdf/QB_E201/E2_ch01_LQ_e.pdf",
+          "pages": [
+            13,
+            14
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            653.19970703125,
+            156.04299926757812,
+            665.376708984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E201/E2_ch01_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17013110.png",
+          "sourceSha256": "954d3333e19e9dfc01a170a4e1d8adba879247f3f6950966bdf5d298dc8cd51d",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            1145
+          ],
+          "published": "practice/electives/crops/PHY17013110.webp",
+          "sha256": "5ce50b196a0a3e77c5adfc0beaf6f6d2fa73ae59688eeb096846707d2505f940"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17013110.ans.png",
+          "sourceSha256": "6cfd011cc6156f51fdbcf0b1ad4706560e0d3ccbd47347d95a1286b699df89d8",
+          "cropBox": [
+            102,
+            24,
+            1074,
+            666
+          ],
+          "published": "practice/electives/crops/PHY17013110.ans.webp",
+          "sha256": "1f0fd37fe6073539cffb49664089e25370bf01b6dc517eba0d3da741825ad897"
+        }
+      }
+    },
+    "PHY17021101": {
+      "bank": "QB_E202",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_MC_e.docx",
+          "sha256": "eae893cea966cda2b0a96091689686d3cec37c9f14dd29b38e7afb0df21319e2",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            6.449999809265137,
+            71.9997787475586,
+            111.35700225830078,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17021101.png",
+          "sourceSha256": "ed5a4c47d7311b3a425f9dac6bad706df42eb68d29e4cce4c406bd46b223eb4b",
+          "cropBox": [
+            135,
+            60,
+            1048,
+            344
+          ],
+          "published": "practice/electives/crops/PHY17021101.webp",
+          "sha256": "89478349e9ee9b4a43c4879a80e7cd61f1f0264458a3bad9236802c75a466401"
+        }
+      }
+    },
+    "PHY17021107": {
+      "bank": "QB_E202",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_MC_e.docx",
+          "sha256": "eae893cea966cda2b0a96091689686d3cec37c9f14dd29b38e7afb0df21319e2",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_MC_e.pdf",
+          "pages": [
+            3,
+            4
+          ],
+          "bbox_pt": [
+            6.449999809265137,
+            626.94970703125,
+            111.35700225830078,
+            639.126708984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17021107.png",
+          "sourceSha256": "d57bc306d08ff6b16cd1452e5743bea29e7ed880347c2ac3f8c9a76389315fef",
+          "cropBox": [
+            135,
+            61,
+            979,
+            619
+          ],
+          "published": "practice/electives/crops/PHY17021107.webp",
+          "sha256": "7bc58b004d50a96551506d93cebea232b067e009d6a97a16ca95d778b9283cb9"
+        }
+      }
+    },
+    "PHY17021109": {
+      "bank": "QB_E202",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_MC_e.docx",
+          "sha256": "eae893cea966cda2b0a96091689686d3cec37c9f14dd29b38e7afb0df21319e2",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_MC_e.pdf",
+          "pages": [
+            4
+          ],
+          "bbox_pt": [
+            6.449999809265137,
+            503.7497863769531,
+            111.35700225830078,
+            515.9267578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17021109.png",
+          "sourceSha256": "212de05fa05e4e7ed6d71caa6a77b7801404958b50ff32b6f682452b60e72a76",
+          "cropBox": [
+            136,
+            60,
+            1048,
+            439
+          ],
+          "published": "practice/electives/crops/PHY17021109.webp",
+          "sha256": "7257cf51d80524e63464d11d83719fd5b58e18a8719106a885e8534025e810a6"
+        }
+      }
+    },
+    "PHY17021111": {
+      "bank": "QB_E202",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_MC_e.docx",
+          "sha256": "eae893cea966cda2b0a96091689686d3cec37c9f14dd29b38e7afb0df21319e2",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_MC_e.pdf",
+          "pages": [
+            5
+          ],
+          "bbox_pt": [
+            6.449999809265137,
+            524.6497802734375,
+            110.56499481201172,
+            536.8267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17021111.png",
+          "sourceSha256": "6eaf6835081cb65d096a0294c451fd9af4ae83f980070007f22eb1605a970b9c",
+          "cropBox": [
+            135,
+            60,
+            1074,
+            399
+          ],
+          "published": "practice/electives/crops/PHY17021111.webp",
+          "sha256": "79fa98b6338ec77510df73e947af88fa42375e027ffda500530e899c33fd50a6"
+        }
+      }
+    },
+    "PHY17021113": {
+      "bank": "QB_E202",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_MC_e.docx",
+          "sha256": "eae893cea966cda2b0a96091689686d3cec37c9f14dd29b38e7afb0df21319e2",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_MC_e.pdf",
+          "pages": [
+            6
+          ],
+          "bbox_pt": [
+            6.449999809265137,
+            452.8497619628906,
+            110.96099853515625,
+            465.0267639160156
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17021113.png",
+          "sourceSha256": "19ddbfb4b3c76f74f791ae3f0e1406f7694108aa7186823e358f09f07388b4eb",
+          "cropBox": [
+            94,
+            61,
+            1049,
+            248
+          ],
+          "published": "practice/electives/crops/PHY17021113.webp",
+          "sha256": "5d749374a739e79fa37128605cd9c9d31b0be3c1272ed4bc7f861ec0af586239"
+        }
+      }
+    },
+    "PHY17021124": {
+      "bank": "QB_E202",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_MC_e.docx",
+          "sha256": "eae893cea966cda2b0a96091689686d3cec37c9f14dd29b38e7afb0df21319e2",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_MC_e.pdf",
+          "pages": [
+            11
+          ],
+          "bbox_pt": [
+            6.449999809265137,
+            377.2997741699219,
+            111.35700225830078,
+            389.4767761230469
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17021124.png",
+          "sourceSha256": "efc942a027daa66a77f29f88818a82f5cbe21409170a235968f7aee66b265834",
+          "cropBox": [
+            135,
+            61,
+            1086,
+            344
+          ],
+          "published": "practice/electives/crops/PHY17021124.webp",
+          "sha256": "b9a235eec8a8852fad39a2f25059d5065d57e2f79bc0676381cecfc542e24a44"
+        }
+      }
+    },
+    "PHY17021125": {
+      "bank": "QB_E202",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_MC_e.docx",
+          "sha256": "eae893cea966cda2b0a96091689686d3cec37c9f14dd29b38e7afb0df21319e2",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_MC_e.pdf",
+          "pages": [
+            11,
+            12
+          ],
+          "bbox_pt": [
+            6.449999809265137,
+            641.7997436523438,
+            111.35700225830078,
+            653.9767456054688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17021125.png",
+          "sourceSha256": "f97701e063e92670e8896156e1e8eaf2be403591d97b7f0ebf2a9fd0487ea9d7",
+          "cropBox": [
+            135,
+            61,
+            1081,
+            672
+          ],
+          "published": "practice/electives/crops/PHY17021125.webp",
+          "sha256": "5fa989d98863a50fd2af916b8589813e2b3ac13c2bdc52bd949eb432e61679ed"
+        }
+      }
+    },
+    "PHY17021130": {
+      "bank": "QB_E202",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_MC_e.docx",
+          "sha256": "eae893cea966cda2b0a96091689686d3cec37c9f14dd29b38e7afb0df21319e2",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_MC_e.pdf",
+          "pages": [
+            15
+          ],
+          "bbox_pt": [
+            6.449999809265137,
+            172.14974975585938,
+            111.35700225830078,
+            184.32675170898438
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17021130.png",
+          "sourceSha256": "7a3f76936f79ccd3c9a8df751bb871434fcb19ad1a477dc9706223fad735a267",
+          "cropBox": [
+            135,
+            60,
+            853,
+            222
+          ],
+          "published": "practice/electives/crops/PHY17021130.webp",
+          "sha256": "386c63ec064bd19fb89ea6aabb9abdfc6f0d2f2a042da9abc759f4d8b6264bfc"
+        }
+      }
+    },
+    "PHY17023103": {
+      "bank": "QB_E202",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_LQ_e.docx",
+          "sha256": "838ca93d625809fcc593affc7eb11fb5b51c40fce99ccec301f41d7c147329fc",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_LQ_e.pdf",
+          "pages": [
+            3,
+            4
+          ],
+          "bbox_pt": [
+            51.75,
+            696.94970703125,
+            157.09298706054688,
+            709.126708984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17023103.png",
+          "sourceSha256": "3b4f3a699578fc81ef4581bb263bd9932e22a065dbede43058ea252863c3e649",
+          "cropBox": [
+            142,
+            61,
+            1087,
+            983
+          ],
+          "published": "practice/electives/crops/PHY17023103.webp",
+          "sha256": "9a2dafe1e49ce16b7eb5121afe22bf52414397209bc5fbf85f49aef53d19ad48"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17023103.ans.png",
+          "sourceSha256": "dd623d52c162329f451d03b944532397789e411bb5b257fe6982dd258dcfe1ca",
+          "cropBox": [
+            99,
+            24,
+            1074,
+            381
+          ],
+          "published": "practice/electives/crops/PHY17023103.ans.webp",
+          "sha256": "2908acaad74e83f97cdedf4d2aaa9786bc87dd96fa19efdb1d71ccb4e7f157e5"
+        }
+      }
+    },
+    "PHY17023107": {
+      "bank": "QB_E202",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_LQ_e.docx",
+          "sha256": "838ca93d625809fcc593affc7eb11fb5b51c40fce99ccec301f41d7c147329fc",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_LQ_e.pdf",
+          "pages": [
+            9
+          ],
+          "bbox_pt": [
+            51.75,
+            71.9997787475586,
+            157.05300903320312,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17023107.png",
+          "sourceSha256": "c5c8e94e4140422027c1349c888a15a2ad01708345e086612a50517486447eaf",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            453
+          ],
+          "published": "practice/electives/crops/PHY17023107.webp",
+          "sha256": "2994d094b4d872ec596cbce9ee272e21e1044fa1b25916f0f5ee0a459be0a708"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17023107.ans.png",
+          "sourceSha256": "09fbc641dcfd02e0e1812d21ca7d974fb98d75aa799fb27cf29973a0923280dc",
+          "cropBox": [
+            100,
+            24,
+            1074,
+            1391
+          ],
+          "published": "practice/electives/crops/PHY17023107.ans.webp",
+          "sha256": "0c9978ac81ae5363f8cfe5ce1b9f08328d4658e49ce499d2e406d75eb42410d3"
+        }
+      }
+    },
+    "PHY17023117": {
+      "bank": "QB_E202",
+      "type": "lq",
+      "marks": 11,
+      "sources": [
+        {
+          "file": "QB_E202/E2_ch02_LQ_e.docx",
+          "sha256": "838ca93d625809fcc593affc7eb11fb5b51c40fce99ccec301f41d7c147329fc",
+          "pdf": "qb-pdf/QB_E202/E2_ch02_LQ_e.pdf",
+          "pages": [
+            22,
+            23
+          ],
+          "bbox_pt": [
+            51.75,
+            350.9997863769531,
+            156.65701293945312,
+            363.1767883300781
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E202/E2_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17023117.png",
+          "sourceSha256": "b8fcc15a2bec8f8fd0b6f46395e846840d73c0837645e9c9654388f4219248f6",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            1555
+          ],
+          "published": "practice/electives/crops/PHY17023117.webp",
+          "sha256": "92b5e952830be0476df2490cce5e2a1cb6266d48a8790e19536bae5f0a1401eb"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17023117.ans.png",
+          "sourceSha256": "ae15f925da47bec2154728f8f0ad5d1b6775d12047eda69e6669c7d01f549491",
+          "cropBox": [
+            100,
+            24,
+            1074,
+            2134
+          ],
+          "published": "practice/electives/crops/PHY17023117.ans.webp",
+          "sha256": "56995306af8f71b2503fa7606f3d35357cf54dacb6e0a6bf2fd3224ff8c6c967"
+        }
+      }
+    },
+    "PHY17031104": {
+      "bank": "QB_E203",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E203/E2_ch03_MC_e.docx",
+          "sha256": "cee268a45e0e96128ad2323ca61e791bf8b0737194adb685fee0604ae6691df9",
+          "pdf": "qb-pdf/QB_E203/E2_ch03_MC_e.pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "bbox_pt": [
+            51.75,
+            645.1497802734375,
+            156.6429901123047,
+            657.3267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E203/E2_ch03_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17031104.png",
+          "sourceSha256": "986c034b26f2ab630ac59f4147d74c5b9ca37b39181b990c077162f52f58f832",
+          "cropBox": [
+            142,
+            60,
+            715,
+            677
+          ],
+          "published": "practice/electives/crops/PHY17031104.webp",
+          "sha256": "c53becbbdf757b0ab623e0183a8a835ed30de3e8d622c94fe716e68810619f91"
+        }
+      }
+    },
+    "PHY17031108": {
+      "bank": "QB_E203",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E203/E2_ch03_MC_e.docx",
+          "sha256": "cee268a45e0e96128ad2323ca61e791bf8b0737194adb685fee0604ae6691df9",
+          "pdf": "qb-pdf/QB_E203/E2_ch03_MC_e.pdf",
+          "pages": [
+            4
+          ],
+          "bbox_pt": [
+            51.75,
+            492.2497863769531,
+            156.6429901123047,
+            504.4267883300781
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E203/E2_ch03_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17031108.png",
+          "sourceSha256": "e4495dd32096b2873f00707607925183703bc7a8a4b7ad9463df6be3065864ba",
+          "cropBox": [
+            92,
+            60,
+            1052,
+            280
+          ],
+          "published": "practice/electives/crops/PHY17031108.webp",
+          "sha256": "28be94ecaf06ef2c51e62ff8834b802ca88ae5cc18ee13b6412616340b1c76f5"
+        }
+      }
+    },
+    "PHY17031112": {
+      "bank": "QB_E203",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E203/E2_ch03_MC_e.docx",
+          "sha256": "cee268a45e0e96128ad2323ca61e791bf8b0737194adb685fee0604ae6691df9",
+          "pdf": "qb-pdf/QB_E203/E2_ch03_MC_e.pdf",
+          "pages": [
+            6
+          ],
+          "bbox_pt": [
+            51.75,
+            146.79977416992188,
+            156.2429962158203,
+            158.97677612304688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E203/E2_ch03_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17031112.png",
+          "sourceSha256": "a7b81eb5823655308f17f50fad305f289992559d71236b0e91d31636c3adb231",
+          "cropBox": [
+            143,
+            61,
+            1083,
+            344
+          ],
+          "published": "practice/electives/crops/PHY17031112.webp",
+          "sha256": "d4890924f5da223cbb6e11a7237495489e15136fbf8d143c9037d0f45b248e1d"
+        }
+      }
+    },
+    "PHY17031113": {
+      "bank": "QB_E203",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E203/E2_ch03_MC_e.docx",
+          "sha256": "cee268a45e0e96128ad2323ca61e791bf8b0737194adb685fee0604ae6691df9",
+          "pdf": "qb-pdf/QB_E203/E2_ch03_MC_e.pdf",
+          "pages": [
+            6
+          ],
+          "bbox_pt": [
+            51.75,
+            452.3997802734375,
+            156.2429962158203,
+            464.5767822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E203/E2_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17031113.png",
+          "sourceSha256": "d797c663a3726e4bc07f2b65bec318939fe75d9eace1389b06ca5ae368c3f6c7",
+          "cropBox": [
+            142,
+            61,
+            1077,
+            345
+          ],
+          "published": "practice/electives/crops/PHY17031113.webp",
+          "sha256": "8d7a215321e92d78dee036294eea980a434ef130397f06de5a3a731ef4da1c5c"
+        }
+      }
+    },
+    "PHY17031114": {
+      "bank": "QB_E203",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E203/E2_ch03_MC_e.docx",
+          "sha256": "cee268a45e0e96128ad2323ca61e791bf8b0737194adb685fee0604ae6691df9",
+          "pdf": "qb-pdf/QB_E203/E2_ch03_MC_e.pdf",
+          "pages": [
+            7
+          ],
+          "bbox_pt": [
+            51.75,
+            84.64974212646484,
+            156.2429962158203,
+            96.82674407958984
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E203/E2_ch03_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17031114.png",
+          "sourceSha256": "2001ac7df48988065a5d2edb90f55a65ac308e30c374455137c4f42eea3c0776",
+          "cropBox": [
+            142,
+            60,
+            1067,
+            277
+          ],
+          "published": "practice/electives/crops/PHY17031114.webp",
+          "sha256": "b77908357c88629c4fdb2ef5d8d89696dd014c8442d07fd6a6d31025bf896415"
+        }
+      }
+    },
+    "PHY17031117": {
+      "bank": "QB_E203",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E203/E2_ch03_MC_e.docx",
+          "sha256": "cee268a45e0e96128ad2323ca61e791bf8b0737194adb685fee0604ae6691df9",
+          "pdf": "qb-pdf/QB_E203/E2_ch03_MC_e.pdf",
+          "pages": [
+            8
+          ],
+          "bbox_pt": [
+            51.75,
+            253.14974975585938,
+            156.2429962158203,
+            265.3267517089844
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E203/E2_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17031117.png",
+          "sourceSha256": "c9b224cfeed7a8fcdf30b3c136fbddc34a13aeb0b80c0ff0edd1a9b3f4c7fe50",
+          "cropBox": [
+            142,
+            60,
+            920,
+            317
+          ],
+          "published": "practice/electives/crops/PHY17031117.webp",
+          "sha256": "3db36be0a0d918b7c3eaf4735b705dbf0d9e901395125e37e9c9e0a28d673b52"
+        }
+      }
+    },
+    "PHY17033101": {
+      "bank": "QB_E203",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E203/E2_ch03_LQ_e.docx",
+          "sha256": "f9a2deeff03bcb83ef853560b691de8b762dceb85dc658ce139923c18ee41500",
+          "pdf": "qb-pdf/QB_E203/E2_ch03_LQ_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            71.9997787475586,
+            156.4929962158203,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E203/E2_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17033101.png",
+          "sourceSha256": "4562a4670d6f0969006ff1529a6b8314b50845042440c80d85863d09bc28c7f6",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            908
+          ],
+          "published": "practice/electives/crops/PHY17033101.webp",
+          "sha256": "db374f86a9c048d6341d6c73a3ddffd51f79cc6aed913b13d3f46205e2c9c1ce"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17033101.ans.png",
+          "sourceSha256": "9a707c8b62c7da22efbdbc4309a5471770e72452a1fe1bf3b4163414cd4cb9ba",
+          "cropBox": [
+            102,
+            25,
+            1075,
+            1013
+          ],
+          "published": "practice/electives/crops/PHY17033101.ans.webp",
+          "sha256": "dcfbb87db19ec394f80e6c1442e6a5667ecbe8b4dcc1c59e30a24f08f1d86f1c"
+        }
+      }
+    },
+    "PHY17033103": {
+      "bank": "QB_E203",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E203/E2_ch03_LQ_e.docx",
+          "sha256": "f9a2deeff03bcb83ef853560b691de8b762dceb85dc658ce139923c18ee41500",
+          "pdf": "qb-pdf/QB_E203/E2_ch03_LQ_e.pdf",
+          "pages": [
+            3
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            322.5997619628906,
+            156.4929962158203,
+            334.7767639160156
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E203/E2_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17033103.png",
+          "sourceSha256": "ff3c7959f5ca39524d396a7216260e877a1cb624ff6fc5054ee5237a3f2b30bc",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            368
+          ],
+          "published": "practice/electives/crops/PHY17033103.webp",
+          "sha256": "a3c8667dd48723491d78d809c721d7b08e74fb3ba7d2114652c4b6a73268f28f"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17033103.ans.png",
+          "sourceSha256": "dccb2a45e8e5a3cc4a6bf22f1992f9eb40d5a6fe1683154c82c6afc1fd5542c6",
+          "cropBox": [
+            102,
+            24,
+            1075,
+            1362
+          ],
+          "published": "practice/electives/crops/PHY17033103.ans.webp",
+          "sha256": "3698f79f167d3c09b5061bde6b203f51e3cd816ddae1f3e699d0fa38f5c2d04d"
+        }
+      }
+    },
+    "PHY17033104": {
+      "bank": "QB_E203",
+      "type": "lq",
+      "marks": 8,
+      "sources": [
+        {
+          "file": "QB_E203/E2_ch03_LQ_e.docx",
+          "sha256": "f9a2deeff03bcb83ef853560b691de8b762dceb85dc658ce139923c18ee41500",
+          "pdf": "qb-pdf/QB_E203/E2_ch03_LQ_e.pdf",
+          "pages": [
+            4
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            391.8497619628906,
+            156.4929962158203,
+            404.0267639160156
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E203/E2_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17033104.png",
+          "sourceSha256": "973a941000499756e97ec0312ad20b77d7b88da0e8f2a239147bf3c252142dbd",
+          "cropBox": [
+            142,
+            61,
+            1087,
+            555
+          ],
+          "published": "practice/electives/crops/PHY17033104.webp",
+          "sha256": "1feb94f9f93afa5220619d2f6a68655618ea06335d907e5cd65e971c238c123e"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17033104.ans.png",
+          "sourceSha256": "ba1e461262eb02f67dad38e1c680b62d30f2c51b43e58150e44f5610f88ae0b0",
+          "cropBox": [
+            102,
+            24,
+            1074,
+            1134
+          ],
+          "published": "practice/electives/crops/PHY17033104.ans.webp",
+          "sha256": "632e0ecd388eb7da20d3883a6e81dc6cdec07447ac1e6aabd1917c6cc6d5e65a"
+        }
+      }
+    },
+    "PHY17033105": {
+      "bank": "QB_E203",
+      "type": "lq",
+      "marks": 12,
+      "sources": [
+        {
+          "file": "QB_E203/E2_ch03_LQ_e.docx",
+          "sha256": "f9a2deeff03bcb83ef853560b691de8b762dceb85dc658ce139923c18ee41500",
+          "pdf": "qb-pdf/QB_E203/E2_ch03_LQ_e.pdf",
+          "pages": [
+            5,
+            6
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            440.94976806640625,
+            156.4929962158203,
+            453.12677001953125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E203/E2_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17033105.png",
+          "sourceSha256": "690e99c8a9ba7273df3e8276b916f3fddc5a4af21b91643e1c96c2f74587b015",
+          "cropBox": [
+            142,
+            61,
+            1087,
+            1086
+          ],
+          "published": "practice/electives/crops/PHY17033105.webp",
+          "sha256": "eed2887f15b1910a4619104584a844a34afe1247030f4880010dc4d899910377"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY17033105.ans.png",
+          "sourceSha256": "60939473b4818f138b6678c32f1d168d7968fd47de2086557e086c746a41165b",
+          "cropBox": [
+            102,
+            25,
+            1074,
+            587
+          ],
+          "published": "practice/electives/crops/PHY17033105.ans.webp",
+          "sha256": "48b7634a01de2357048f5a399ab360a994c8d5b2f27cbc4a15aefd93d3450266"
+        }
+      }
+    },
+    "PHY18011101": {
+      "bank": "QB_E301",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E301/E3_ch01_MC_e.docx",
+          "sha256": "176462538b94a9f95d2c45f3978b34f35c46222b1d8509792a8e25703ac42096",
+          "pdf": "qb-pdf/QB_E301/E3_ch01_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.75,
+            71.9997787475586,
+            156.19198608398438,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E301/E3_ch01_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18011101.png",
+          "sourceSha256": "878ca1df0c53c4afd25e4b0750830420cf66023e2e63cfee34a9bb4b7152f7da",
+          "cropBox": [
+            142,
+            60,
+            1075,
+            344
+          ],
+          "published": "practice/electives/crops/PHY18011101.webp",
+          "sha256": "8c163bee05e74133242ce5cb32e04c93b30ead95679bca6351405c2959600bcd"
+        }
+      }
+    },
+    "PHY18011102": {
+      "bank": "QB_E301",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E301/E3_ch01_MC_e.docx",
+          "sha256": "176462538b94a9f95d2c45f3978b34f35c46222b1d8509792a8e25703ac42096",
+          "pdf": "qb-pdf/QB_E301/E3_ch01_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.75,
+            339.6497802734375,
+            156.1929931640625,
+            351.8267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E301/E3_ch01_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18011102.png",
+          "sourceSha256": "6ebf7bc1e1be159644c393830d3b32d282821dadaa952f5ae3cde2390b6167a1",
+          "cropBox": [
+            92,
+            60,
+            1072,
+            402
+          ],
+          "published": "practice/electives/crops/PHY18011102.webp",
+          "sha256": "6110f475bc3ff55373e38c23600c0ed61ce943715e71c9958254d3bc67f73f1e"
+        }
+      }
+    },
+    "PHY18011104": {
+      "bank": "QB_E301",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E301/E3_ch01_MC_e.docx",
+          "sha256": "176462538b94a9f95d2c45f3978b34f35c46222b1d8509792a8e25703ac42096",
+          "pdf": "qb-pdf/QB_E301/E3_ch01_MC_e.pdf",
+          "pages": [
+            2
+          ],
+          "bbox_pt": [
+            51.75,
+            262.6497497558594,
+            156.1929931640625,
+            274.8267517089844
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E301/E3_ch01_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18011104.png",
+          "sourceSha256": "1fc9dcb21ab838d11f049cac6b218650f13f420db4bc58d388ba0947823bc8fd",
+          "cropBox": [
+            142,
+            60,
+            1068,
+            344
+          ],
+          "published": "practice/electives/crops/PHY18011104.webp",
+          "sha256": "49c76f3c983fe66f832c19d4144a0df9653d0775017e13905338d18f440ffb56"
+        }
+      }
+    },
+    "PHY18011107": {
+      "bank": "QB_E301",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E301/E3_ch01_MC_e.docx",
+          "sha256": "176462538b94a9f95d2c45f3978b34f35c46222b1d8509792a8e25703ac42096",
+          "pdf": "qb-pdf/QB_E301/E3_ch01_MC_e.pdf",
+          "pages": [
+            3
+          ],
+          "bbox_pt": [
+            51.75,
+            507.0497741699219,
+            156.1929931640625,
+            519.2267456054688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E301/E3_ch01_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18011107.png",
+          "sourceSha256": "0acc084e09e87193f953949c29a63418602676b6dfcda4f20ec203992fa56a17",
+          "cropBox": [
+            142,
+            60,
+            884,
+            222
+          ],
+          "published": "practice/electives/crops/PHY18011107.webp",
+          "sha256": "e9c91453a9e2f584a824be00c1a69715ff20fc83951fcf4f7bbb5f404c1705d2"
+        }
+      }
+    },
+    "PHY18011120": {
+      "bank": "QB_E301",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E301/E3_ch01_MC_e.docx",
+          "sha256": "176462538b94a9f95d2c45f3978b34f35c46222b1d8509792a8e25703ac42096",
+          "pdf": "qb-pdf/QB_E301/E3_ch01_MC_e.pdf",
+          "pages": [
+            9
+          ],
+          "bbox_pt": [
+            51.75,
+            272.1497497558594,
+            156.1929931640625,
+            284.3267517089844
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E301/E3_ch01_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18011120.png",
+          "sourceSha256": "85982a595b141d21a4c18c4a5e9f60a7104fa0c0cf003f732acc4383609e95d5",
+          "cropBox": [
+            92,
+            60,
+            1073,
+            280
+          ],
+          "published": "practice/electives/crops/PHY18011120.webp",
+          "sha256": "3e76de6b058ebfee936846416b700ff3456ff0f19566549ca6a77adc216ccd50"
+        }
+      }
+    },
+    "PHY18011124": {
+      "bank": "QB_E301",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E301/E3_ch01_MC_e.docx",
+          "sha256": "176462538b94a9f95d2c45f3978b34f35c46222b1d8509792a8e25703ac42096",
+          "pdf": "qb-pdf/QB_E301/E3_ch01_MC_e.pdf",
+          "pages": [
+            11,
+            12
+          ],
+          "bbox_pt": [
+            51.75,
+            476.94976806640625,
+            156.1929931640625,
+            489.12677001953125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E301/E3_ch01_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18011124.png",
+          "sourceSha256": "6b9000466423fc364ce5c8e8f1d400741b0127eac048c505ddbb748e783e4abb",
+          "cropBox": [
+            92,
+            61,
+            962,
+            947
+          ],
+          "published": "practice/electives/crops/PHY18011124.webp",
+          "sha256": "b5394d2deab85ca56e9891e7e83f8fc6c0ada6253d8fa519eef160f8d4fad3b5"
+        }
+      }
+    },
+    "PHY18013101": {
+      "bank": "QB_E301",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E301/E3_ch01_LQ_e.docx",
+          "sha256": "263e942a8fb99693943a3ce4ed017e21e18be416c1cb2f1968eaf7b8a6bd4e94",
+          "pdf": "qb-pdf/QB_E301/E3_ch01_LQ_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            71.9997787475586,
+            156.4929962158203,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E301/E3_ch01_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18013101.png",
+          "sourceSha256": "89051abbadc558a4d53daab896a5e6be20ce38ca55fd32c15a6e7c68ff8d6b83",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            784
+          ],
+          "published": "practice/electives/crops/PHY18013101.webp",
+          "sha256": "a53d558988d763c42a65ba64861f823cf676868aea1bbda7424dec44f034bf7a"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18013101.ans.png",
+          "sourceSha256": "2efa272319e285f405c13f2204fefc40c0757310c7b2bf4095d73bcbb4c654cb",
+          "cropBox": [
+            102,
+            25,
+            1075,
+            394
+          ],
+          "published": "practice/electives/crops/PHY18013101.ans.webp",
+          "sha256": "ca8f2292b5c0642334a4a11e667fb2fdd2ce15d9138c4a71eebce076fdf8f424"
+        }
+      }
+    },
+    "PHY18013103": {
+      "bank": "QB_E301",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E301/E3_ch01_LQ_e.docx",
+          "sha256": "263e942a8fb99693943a3ce4ed017e21e18be416c1cb2f1968eaf7b8a6bd4e94",
+          "pdf": "qb-pdf/QB_E301/E3_ch01_LQ_e.pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            708.999755859375,
+            156.4929962158203,
+            721.1767578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E301/E3_ch01_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18013103.png",
+          "sourceSha256": "38064e31b813de6e7edd3b549e4c973be9c30f324f3cb60c2872d6f3768d5914",
+          "cropBox": [
+            142,
+            413,
+            1087,
+            869
+          ],
+          "published": "practice/electives/crops/PHY18013103.webp",
+          "sha256": "ef1494366bad6a39bfe73fab513d624fe3390fc0690ab733cbd45baf743d9641"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18013103.ans.png",
+          "sourceSha256": "60da1ee6e6c1a608129d513def75ff12f5263aa9e034fabf3e9cd83a8ba85d72",
+          "cropBox": [
+            102,
+            25,
+            1074,
+            519
+          ],
+          "published": "practice/electives/crops/PHY18013103.ans.webp",
+          "sha256": "ef7fccd6d14fd609480be08cfd8a92bcde1f532c90c13499b471f06c50510cf2"
+        }
+      }
+    },
+    "PHY18013105": {
+      "bank": "QB_E301",
+      "type": "lq",
+      "marks": 11,
+      "sources": [
+        {
+          "file": "QB_E301/E3_ch01_LQ_e.docx",
+          "sha256": "263e942a8fb99693943a3ce4ed017e21e18be416c1cb2f1968eaf7b8a6bd4e94",
+          "pdf": "qb-pdf/QB_E301/E3_ch01_LQ_e.pdf",
+          "pages": [
+            4,
+            5
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            593.249755859375,
+            156.4929962158203,
+            605.4267578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E301/E3_ch01_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18013105.png",
+          "sourceSha256": "4e1c253be47172d1167204227e446345adee835753345bf35691a83df3da0db7",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            805
+          ],
+          "published": "practice/electives/crops/PHY18013105.webp",
+          "sha256": "46fdf0dfc4560c8ef48f7a89e3049e108de1512478d21bd1148a2110763c8f07"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18013105.ans.png",
+          "sourceSha256": "cb6f4ffe395c216b825656bdbfecfe03566c96de19bf87c7b61af80d55c25596",
+          "cropBox": [
+            102,
+            25,
+            1074,
+            618
+          ],
+          "published": "practice/electives/crops/PHY18013105.ans.webp",
+          "sha256": "bdd34f8b5798183c773b9b20dd49d663ffe552152d24949575f6824223e2e5f2"
+        }
+      }
+    },
+    "PHY18021101": {
+      "bank": "QB_E302",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E302/E3_ch02_MC_e.docx",
+          "sha256": "1d787f3ce2097dc84b272a12e0be051c56df9301770b12fe1b2910ef34417e29",
+          "pdf": "qb-pdf/QB_E302/E3_ch02_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.75,
+            71.9997787475586,
+            156.64198303222656,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E302/E3_ch02_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18021101.png",
+          "sourceSha256": "ef95e6dc91804a8caf572e5357e0e08993be6c326cf333339043bcd875f7bcd8",
+          "cropBox": [
+            142,
+            60,
+            1048,
+            344
+          ],
+          "published": "practice/electives/crops/PHY18021101.webp",
+          "sha256": "ad2181a553f5e19e8dc3f63a52f12413a391ed5490306e21250f918364f17ce5"
+        }
+      }
+    },
+    "PHY18021105": {
+      "bank": "QB_E302",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E302/E3_ch02_MC_e.docx",
+          "sha256": "1d787f3ce2097dc84b272a12e0be051c56df9301770b12fe1b2910ef34417e29",
+          "pdf": "qb-pdf/QB_E302/E3_ch02_MC_e.pdf",
+          "pages": [
+            3
+          ],
+          "bbox_pt": [
+            51.75,
+            71.9997787475586,
+            156.6429901123047,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E302/E3_ch02_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18021105.png",
+          "sourceSha256": "efe50a6bf1c8d68fa6c2a0883456386ae7c9317404a24509ef118e8bdae6531b",
+          "cropBox": [
+            92,
+            60,
+            1061,
+            346
+          ],
+          "published": "practice/electives/crops/PHY18021105.webp",
+          "sha256": "4d9129c9699917ed44618705d15fd66eb1e228c0bff176d445f248a95a766694"
+        }
+      }
+    },
+    "PHY18021109": {
+      "bank": "QB_E302",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E302/E3_ch02_MC_e.docx",
+          "sha256": "1d787f3ce2097dc84b272a12e0be051c56df9301770b12fe1b2910ef34417e29",
+          "pdf": "qb-pdf/QB_E302/E3_ch02_MC_e.pdf",
+          "pages": [
+            4
+          ],
+          "bbox_pt": [
+            51.75,
+            538.69970703125,
+            156.6429901123047,
+            550.876708984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E302/E3_ch02_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18021109.png",
+          "sourceSha256": "7a5ffdc024e6ff219f5ba5896717f4ead62485521a4d4d232bbd7b71e4c98dc3",
+          "cropBox": [
+            142,
+            60,
+            349,
+            222
+          ],
+          "published": "practice/electives/crops/PHY18021109.webp",
+          "sha256": "1f4516da174606b1c1b201c0f8bdc5bf2d1d0b56442464288d87d38431ddd4b7"
+        }
+      }
+    },
+    "PHY18021113": {
+      "bank": "QB_E302",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E302/E3_ch02_MC_e.docx",
+          "sha256": "1d787f3ce2097dc84b272a12e0be051c56df9301770b12fe1b2910ef34417e29",
+          "pdf": "qb-pdf/QB_E302/E3_ch02_MC_e.pdf",
+          "pages": [
+            6
+          ],
+          "bbox_pt": [
+            51.75,
+            342.0997619628906,
+            156.2429962158203,
+            354.2767639160156
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E302/E3_ch02_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18021113.png",
+          "sourceSha256": "f2ee4fffd579bf0e62fb670921021274661a238627722e6ac0e680f4db53eb38",
+          "cropBox": [
+            92,
+            60,
+            1055,
+            351
+          ],
+          "published": "practice/electives/crops/PHY18021113.webp",
+          "sha256": "c9b152466f9f4ad31e1d59576eefd60804b21ad922bd69f65c95aba5d65955cd"
+        }
+      }
+    },
+    "PHY18023104": {
+      "bank": "QB_E302",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E302/E3_ch02_LQ_e.docx",
+          "sha256": "9037304c9a881a6896c3ceded0c91d63ff8af4a8fdc4596c1bc4e3c3de3a22cf",
+          "pdf": "qb-pdf/QB_E302/E3_ch02_LQ_e.pdf",
+          "pages": [
+            3,
+            4
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            727.6497192382812,
+            156.4929962158203,
+            739.8267211914062
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E302/E3_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18023104.png",
+          "sourceSha256": "2cd726c055c07db023593376d0f895741bab3222a3f99c50517ffdf03c1c2f64",
+          "cropBox": [
+            142,
+            408,
+            1087,
+            1349
+          ],
+          "published": "practice/electives/crops/PHY18023104.webp",
+          "sha256": "29b814ed85719ec633e9fd8f7439665ce0bec6188fc476548ff208fa83c3f82f"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18023104.ans.png",
+          "sourceSha256": "b3985f3eb4bb25410af6cdb432a88a00a3eeefab5f6129428aa737a05905ca8c",
+          "cropBox": [
+            102,
+            25,
+            1074,
+            2005
+          ],
+          "published": "practice/electives/crops/PHY18023104.ans.webp",
+          "sha256": "97af10a12617795470ed8f9ae3595bd2e89afe6f3e17d4b5b8bea82f74a5b38e"
+        }
+      }
+    },
+    "PHY18023106": {
+      "bank": "QB_E302",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E302/E3_ch02_LQ_e.docx",
+          "sha256": "9037304c9a881a6896c3ceded0c91d63ff8af4a8fdc4596c1bc4e3c3de3a22cf",
+          "pdf": "qb-pdf/QB_E302/E3_ch02_LQ_e.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            497.3497619628906,
+            156.4929962158203,
+            509.5267639160156
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E302/E3_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18023106.png",
+          "sourceSha256": "17b54e24559c33e96e961d0414ffa503eddac7ede928f7a1c9077ae56cb7a20e",
+          "cropBox": [
+            142,
+            61,
+            1088,
+            1103
+          ],
+          "published": "practice/electives/crops/PHY18023106.webp",
+          "sha256": "d5203d2ddf89aa7cfdaf63c2b3c69b11dd9f630041adb1911624f6d8d5fbc309"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18023106.ans.png",
+          "sourceSha256": "22d1858b99a405fad4802adc494eb4b39e6e96a9898a28378b9e13d6c990c8cc",
+          "cropBox": [
+            102,
+            24,
+            1074,
+            1519
+          ],
+          "published": "practice/electives/crops/PHY18023106.ans.webp",
+          "sha256": "e8200a437768a7b248bea70fe6c1642b284b5ad1be9de82240e1e9e554b915bf"
+        }
+      }
+    },
+    "PHY18031106": {
+      "bank": "QB_E303",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E303/E3_ch03_MC_e.docx",
+          "sha256": "56623d48c8433ef5b571b8371b4405a3581a3b5856d5ea9582e8ae2fd635bf2c",
+          "pdf": "qb-pdf/QB_E303/E3_ch03_MC_e.pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "bbox_pt": [
+            51.75,
+            670.999755859375,
+            156.6429901123047,
+            683.1767578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E303/E3_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18031106.png",
+          "sourceSha256": "c9a1e23a06654040368b37457d5a55c57994ad2931d57657830d57fe9742914b",
+          "cropBox": [
+            142,
+            60,
+            1086,
+            684
+          ],
+          "published": "practice/electives/crops/PHY18031106.webp",
+          "sha256": "5010b3183b67378d9464b3763256b1ae85929f64ef88272881e95ff750011870"
+        }
+      }
+    },
+    "PHY18031107": {
+      "bank": "QB_E303",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E303/E3_ch03_MC_e.docx",
+          "sha256": "56623d48c8433ef5b571b8371b4405a3581a3b5856d5ea9582e8ae2fd635bf2c",
+          "pdf": "qb-pdf/QB_E303/E3_ch03_MC_e.pdf",
+          "pages": [
+            3
+          ],
+          "bbox_pt": [
+            51.75,
+            292.2497863769531,
+            156.6429901123047,
+            304.4267883300781
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E303/E3_ch03_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18031107.png",
+          "sourceSha256": "09a245a8b183b2be487f13aaed172c5e86f96525bde1b7cdc561e03b62b54dab",
+          "cropBox": [
+            143,
+            60,
+            1067,
+            344
+          ],
+          "published": "practice/electives/crops/PHY18031107.webp",
+          "sha256": "2c2819532beb2fb8ea639dae9dd3e72b609e3c60cbbbd6371b494d69d14bb61a"
+        }
+      }
+    },
+    "PHY18031110": {
+      "bank": "QB_E303",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E303/E3_ch03_MC_e.docx",
+          "sha256": "56623d48c8433ef5b571b8371b4405a3581a3b5856d5ea9582e8ae2fd635bf2c",
+          "pdf": "qb-pdf/QB_E303/E3_ch03_MC_e.pdf",
+          "pages": [
+            4
+          ],
+          "bbox_pt": [
+            51.75,
+            545.3497314453125,
+            156.2429962158203,
+            557.5267333984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E303/E3_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18031110.png",
+          "sourceSha256": "3cce37d7878e67fe2c8fd9e908be69aa948e0183f1ffbc98df5dcf95168c8c63",
+          "cropBox": [
+            142,
+            61,
+            971,
+            317
+          ],
+          "published": "practice/electives/crops/PHY18031110.webp",
+          "sha256": "8ab228e2f5cc7d6413ca85bd78e461133e6d6f940a2d5e5d7fc06e0d24e5aef4"
+        }
+      }
+    },
+    "PHY18031113": {
+      "bank": "QB_E303",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E303/E3_ch03_MC_e.docx",
+          "sha256": "56623d48c8433ef5b571b8371b4405a3581a3b5856d5ea9582e8ae2fd635bf2c",
+          "pdf": "qb-pdf/QB_E303/E3_ch03_MC_e.pdf",
+          "pages": [
+            6
+          ],
+          "bbox_pt": [
+            51.75,
+            458.7497863769531,
+            156.2429962158203,
+            470.9267883300781
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E303/E3_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18031113.png",
+          "sourceSha256": "5785c56a9fb53813f126d618ac60d1b3bb15043374531eabefd9d887120dcefb",
+          "cropBox": [
+            142,
+            60,
+            1070,
+            305
+          ],
+          "published": "practice/electives/crops/PHY18031113.webp",
+          "sha256": "492fff3241c56f329f8e944ef4118a97af37656a3b956b7b0ebd55095f865e3a"
+        }
+      }
+    },
+    "PHY18033101": {
+      "bank": "QB_E303",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E303/E3_ch03_LQ_e.docx",
+          "sha256": "782b7ef6af1a768d053d1cd994620a4af080e12bb3732bbf3b78dc2757d93d6b",
+          "pdf": "qb-pdf/QB_E303/E3_ch03_LQ_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            71.9997787475586,
+            156.4929962158203,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E303/E3_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18033101.png",
+          "sourceSha256": "22f2dad40f5e775829cc6be7fe7b774ae0f83c9e9f17ebf8287e520b11028ace",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            427
+          ],
+          "published": "practice/electives/crops/PHY18033101.webp",
+          "sha256": "9dfe5b535cf20d5ea431c3e2799e974f5072d8b478573e872cb40701b3219e04"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18033101.ans.png",
+          "sourceSha256": "a9f950171ba85a7c97757e8173016f24d0d572bad35bb512f76f5a4262b41758",
+          "cropBox": [
+            102,
+            24,
+            1074,
+            641
+          ],
+          "published": "practice/electives/crops/PHY18033101.ans.webp",
+          "sha256": "e0d2490e1ea49b27a0bb29f75520800f4dde779fccebac79dfb2a0f0090eceaa"
+        }
+      }
+    },
+    "PHY18033102": {
+      "bank": "QB_E303",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E303/E3_ch03_LQ_e.docx",
+          "sha256": "782b7ef6af1a768d053d1cd994620a4af080e12bb3732bbf3b78dc2757d93d6b",
+          "pdf": "qb-pdf/QB_E303/E3_ch03_LQ_e.pdf",
+          "pages": [
+            1,
+            2
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            652.6497802734375,
+            156.4929962158203,
+            664.8267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E303/E3_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18033102.png",
+          "sourceSha256": "67a5ec70dd4f478c123eaa23c3bdc77f309d3c23074b0a05bda08e54bc44ef0d",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            923
+          ],
+          "published": "practice/electives/crops/PHY18033102.webp",
+          "sha256": "851cb81db7e5faab55a7125eb86a0456fd29729b99c38530ebf696b7fe9aabca"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18033102.ans.png",
+          "sourceSha256": "873bbda9d23678273f48dd3a42f820a0cc4c99b249d7191027c0fc420b14c1f7",
+          "cropBox": [
+            102,
+            24,
+            1074,
+            662
+          ],
+          "published": "practice/electives/crops/PHY18033102.ans.webp",
+          "sha256": "5de44044486c957c45e21e025eac71270fd64cda85a8a4e14f821e7b23ed60fb"
+        }
+      }
+    },
+    "PHY18041101": {
+      "bank": "QB_E304",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E304/E3_ch04_MC_e.docx",
+          "sha256": "27cdd175ad06fe223868f298201dab1f4d719f1bee4d6fc4166bf9a820e6cc38",
+          "pdf": "qb-pdf/QB_E304/E3_ch04_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.75,
+            71.9997787475586,
+            156.64198303222656,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E304/E3_ch04_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18041101.png",
+          "sourceSha256": "8397250282f95feb15e44e4d5144c9eb0c8ed3f6e989fe82074008018a86d063",
+          "cropBox": [
+            92,
+            60,
+            1080,
+            303
+          ],
+          "published": "practice/electives/crops/PHY18041101.webp",
+          "sha256": "859980a3a99eabfa934c6505b1430ad8540039e6baacae290582ee77c8a92357"
+        }
+      }
+    },
+    "PHY18041102": {
+      "bank": "QB_E304",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E304/E3_ch04_MC_e.docx",
+          "sha256": "27cdd175ad06fe223868f298201dab1f4d719f1bee4d6fc4166bf9a820e6cc38",
+          "pdf": "qb-pdf/QB_E304/E3_ch04_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.75,
+            346.44976806640625,
+            156.6429901123047,
+            358.62677001953125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E304/E3_ch04_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18041102.png",
+          "sourceSha256": "83f2dbcc83ade0ff072731d90850fae5ce6b803568dd05163eb9bc60833570ae",
+          "cropBox": [
+            92,
+            61,
+            1063,
+            304
+          ],
+          "published": "practice/electives/crops/PHY18041102.webp",
+          "sha256": "51b1448ca2538d62882fb519d17adc52a7227100140f9742e9c436246aafbe11"
+        }
+      }
+    },
+    "PHY18041110": {
+      "bank": "QB_E304",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E304/E3_ch04_MC_e.docx",
+          "sha256": "27cdd175ad06fe223868f298201dab1f4d719f1bee4d6fc4166bf9a820e6cc38",
+          "pdf": "qb-pdf/QB_E304/E3_ch04_MC_e.pdf",
+          "pages": [
+            5
+          ],
+          "bbox_pt": [
+            51.75,
+            327.1497802734375,
+            156.2429962158203,
+            339.3267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E304/E3_ch04_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18041110.png",
+          "sourceSha256": "331e57b800837aa7d78fbe559c3c444b012534cf2707f0de6ababc3f8dc942bc",
+          "cropBox": [
+            142,
+            60,
+            1042,
+            376
+          ],
+          "published": "practice/electives/crops/PHY18041110.webp",
+          "sha256": "459ec7028e1ca00d011b63706fa7b101698a23db5c1331133bf67741ba7f6131"
+        }
+      }
+    },
+    "PHY18041111": {
+      "bank": "QB_E304",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E304/E3_ch04_MC_e.docx",
+          "sha256": "27cdd175ad06fe223868f298201dab1f4d719f1bee4d6fc4166bf9a820e6cc38",
+          "pdf": "qb-pdf/QB_E304/E3_ch04_MC_e.pdf",
+          "pages": [
+            5,
+            6
+          ],
+          "bbox_pt": [
+            51.75,
+            585.2997436523438,
+            155.79299926757812,
+            597.4767456054688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E304/E3_ch04_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18041111.png",
+          "sourceSha256": "836f6294e72bb3b345a1b58406e0e6fbd12e2ae8d352696354c890446b3c124f",
+          "cropBox": [
+            142,
+            61,
+            755,
+            317
+          ],
+          "published": "practice/electives/crops/PHY18041111.webp",
+          "sha256": "aa3ff8ef1c1fe7fc8dc8c43b8d651530f69b9f35a6e0426e55dc78454671de4c"
+        }
+      }
+    },
+    "PHY18041114": {
+      "bank": "QB_E304",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E304/E3_ch04_MC_e.docx",
+          "sha256": "27cdd175ad06fe223868f298201dab1f4d719f1bee4d6fc4166bf9a820e6cc38",
+          "pdf": "qb-pdf/QB_E304/E3_ch04_MC_e.pdf",
+          "pages": [
+            7
+          ],
+          "bbox_pt": [
+            51.75,
+            161.49978637695312,
+            156.2429962158203,
+            173.67678833007812
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E304/E3_ch04_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18041114.png",
+          "sourceSha256": "deca3f9c14d11a4069ba70d97ddd7e766cd892978ec5e35fcf11b74e1f78b8db",
+          "cropBox": [
+            142,
+            60,
+            1039,
+            316
+          ],
+          "published": "practice/electives/crops/PHY18041114.webp",
+          "sha256": "042c29e0256c231b4823eddce37ca53bd67c116cfa28e987d06392290202271b"
+        }
+      }
+    },
+    "PHY18041127": {
+      "bank": "QB_E304",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E304/E3_ch04_MC_e.docx",
+          "sha256": "27cdd175ad06fe223868f298201dab1f4d719f1bee4d6fc4166bf9a820e6cc38",
+          "pdf": "qb-pdf/QB_E304/E3_ch04_MC_e.pdf",
+          "pages": [
+            13
+          ],
+          "bbox_pt": [
+            51.75,
+            448.69976806640625,
+            156.6429901123047,
+            460.87677001953125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E304/E3_ch04_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18041127.png",
+          "sourceSha256": "acc00deaa90f37893f1725d293b0cb6f1b46cb129d66267ebf59407cffd59cb2",
+          "cropBox": [
+            92,
+            60,
+            1055,
+            347
+          ],
+          "published": "practice/electives/crops/PHY18041127.webp",
+          "sha256": "31c25257da2b16ee1ea6ca27ba6b037ee00d10b3052b49ede97326f0915b3488"
+        }
+      }
+    },
+    "PHY18043102": {
+      "bank": "QB_E304",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E304/E3_ch04_LQ_e.docx",
+          "sha256": "09effa5200c7b8251e2fcc3c1815e611a6cdd5c4cecb0ed2f7204e03de5b4fe6",
+          "pdf": "qb-pdf/QB_E304/E3_ch04_LQ_e.pdf",
+          "pages": [
+            1,
+            2
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            724.749755859375,
+            156.4929962158203,
+            736.9267578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E304/E3_ch04_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18043102.png",
+          "sourceSha256": "6d6efc4045743414fd3db8c4ade6c54c97e6342dcd1805d0b2bcd9024c211b91",
+          "cropBox": [
+            142,
+            414,
+            1087,
+            1048
+          ],
+          "published": "practice/electives/crops/PHY18043102.webp",
+          "sha256": "705e972c0aac17b8d9acfc444ff088f84c900944e2a3c547130066f3de5a34b3"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18043102.ans.png",
+          "sourceSha256": "e9a6fb7d2d20eba6f0cc922505993bf9c1e11f382f918e43d1da4dca95eaa653",
+          "cropBox": [
+            102,
+            24,
+            1074,
+            575
+          ],
+          "published": "practice/electives/crops/PHY18043102.ans.webp",
+          "sha256": "21642d9a346e5d4a0abe0f93e915a5c98a8680eb2acf5178326cdb2408e6be67"
+        }
+      }
+    },
+    "PHY18043103": {
+      "bank": "QB_E304",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E304/E3_ch04_LQ_e.docx",
+          "sha256": "09effa5200c7b8251e2fcc3c1815e611a6cdd5c4cecb0ed2f7204e03de5b4fe6",
+          "pdf": "qb-pdf/QB_E304/E3_ch04_LQ_e.pdf",
+          "pages": [
+            3
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            71.9997787475586,
+            156.4929962158203,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E304/E3_ch04_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18043103.png",
+          "sourceSha256": "43879d613d5fba942116f14e7bf4128a5a4d53f36e7cc69587dcbc105de0e381",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            821
+          ],
+          "published": "practice/electives/crops/PHY18043103.webp",
+          "sha256": "0fb33782b47ed5bf3bd4d61d460dc97313e91c6a376e2df32a8346d9a2bc2c34"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18043103.ans.png",
+          "sourceSha256": "2b0430119f6e03611755aae0b58aac88c319cf08186826dff36df1d6483bf669",
+          "cropBox": [
+            102,
+            25,
+            1074,
+            478
+          ],
+          "published": "practice/electives/crops/PHY18043103.ans.webp",
+          "sha256": "840ca7df7190c1cf4ed4582403f698738c8f4ae22af823cbeb993f7e265f51c1"
+        }
+      }
+    },
+    "PHY18043105": {
+      "bank": "QB_E304",
+      "type": "lq",
+      "marks": 8,
+      "sources": [
+        {
+          "file": "QB_E304/E3_ch04_LQ_e.docx",
+          "sha256": "09effa5200c7b8251e2fcc3c1815e611a6cdd5c4cecb0ed2f7204e03de5b4fe6",
+          "pdf": "qb-pdf/QB_E304/E3_ch04_LQ_e.pdf",
+          "pages": [
+            4
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            429.7997741699219,
+            156.4929962158203,
+            441.9767761230469
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E304/E3_ch04_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18043105.png",
+          "sourceSha256": "bfd72d454f10074ab1483f1a81bd9686cec329e2faab18c06ede09b1d8e6b1ef",
+          "cropBox": [
+            142,
+            61,
+            1087,
+            222
+          ],
+          "published": "practice/electives/crops/PHY18043105.webp",
+          "sha256": "36ac14db760f31ac354e610cca3969c49b62c83379be7109a6b03d91cc9cd526"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18043105.ans.png",
+          "sourceSha256": "6f85c560e5d2e01766f42a3e05614dd8bf4600215d15a13e18b37ba2b2819a86",
+          "cropBox": [
+            102,
+            25,
+            1074,
+            792
+          ],
+          "published": "practice/electives/crops/PHY18043105.ans.webp",
+          "sha256": "b85cd26879607f08d04e9e0cf37da6cad741190e57832e0a4e583d9634cc7f63"
+        }
+      }
+    },
+    "PHY19011111": {
+      "bank": "QB_E401",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E401/E4_ch01_MC_e.docx",
+          "sha256": "929111856f220d9092094736227ccb7ccd87e8c17c0f78b4080c6ffbb1ea23a4",
+          "pdf": "qb-pdf/QB_E401/E4_ch01_MC_e.pdf",
+          "pages": [
+            6
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            175.24978637695312,
+            154.7429962158203,
+            187.42678833007812
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E401/E4_ch01_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19011111.png",
+          "sourceSha256": "e7243d3b81478574edace33a92b81b3ae987663405082ae81e079c4ef8829f55",
+          "cropBox": [
+            143,
+            60,
+            649,
+            222
+          ],
+          "published": "practice/electives/crops/PHY19011111.webp",
+          "sha256": "1aca1da766c6c82d832dbf2e725d90c1e355b32150f4a90e5002875a5f7efc2f"
+        }
+      }
+    },
+    "PHY19011112": {
+      "bank": "QB_E401",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E401/E4_ch01_MC_e.docx",
+          "sha256": "929111856f220d9092094736227ccb7ccd87e8c17c0f78b4080c6ffbb1ea23a4",
+          "pdf": "qb-pdf/QB_E401/E4_ch01_MC_e.pdf",
+          "pages": [
+            6
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            352.1497802734375,
+            155.1429901123047,
+            364.3267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E401/E4_ch01_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19011112.png",
+          "sourceSha256": "df2271303b008d9a1260e68378e669bd6afcadd964b8f6c1b2a6e6bf2fc82bfa",
+          "cropBox": [
+            142,
+            60,
+            758,
+            222
+          ],
+          "published": "practice/electives/crops/PHY19011112.webp",
+          "sha256": "5b5fda02c710556a151825a83bbc4ff909a9fef300010f91aec9635011d12cd5"
+        }
+      }
+    },
+    "PHY19011115": {
+      "bank": "QB_E401",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E401/E4_ch01_MC_e.docx",
+          "sha256": "929111856f220d9092094736227ccb7ccd87e8c17c0f78b4080c6ffbb1ea23a4",
+          "pdf": "qb-pdf/QB_E401/E4_ch01_MC_e.pdf",
+          "pages": [
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            292.2997741699219,
+            155.1429901123047,
+            304.4767761230469
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E401/E4_ch01_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19011115.png",
+          "sourceSha256": "c1d82cd519f3428102927c66f231457d080a710e58f54fe7208fa1e3012e1b1b",
+          "cropBox": [
+            143,
+            61,
+            1050,
+            222
+          ],
+          "published": "practice/electives/crops/PHY19011115.webp",
+          "sha256": "ea239d0de4d934049ef6fa0c551f07e3864e42f51084ec06ab88f663c9d7e7dd"
+        }
+      }
+    },
+    "PHY19011119": {
+      "bank": "QB_E401",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E401/E4_ch01_MC_e.docx",
+          "sha256": "929111856f220d9092094736227ccb7ccd87e8c17c0f78b4080c6ffbb1ea23a4",
+          "pdf": "qb-pdf/QB_E401/E4_ch01_MC_e.pdf",
+          "pages": [
+            8
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            473.19976806640625,
+            155.1429901123047,
+            485.37677001953125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E401/E4_ch01_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19011119.png",
+          "sourceSha256": "a9d3133a0dc02aa8791f7f629add096f1233ddec99db710636a5745103eed421",
+          "cropBox": [
+            142,
+            60,
+            928,
+            317
+          ],
+          "published": "practice/electives/crops/PHY19011119.webp",
+          "sha256": "f4edb70e9e4dbc8a9419140809d40f17af7894558634b72d061e5ee070a68b3d"
+        }
+      }
+    },
+    "PHY19013102": {
+      "bank": "QB_E401",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E401/E4_ch01_LQ_e.docx",
+          "sha256": "146fbfcb8e803d10d1547aac9fde3fa9661270af135e3efcd0fb44e4db5274ac",
+          "pdf": "qb-pdf/QB_E401/E4_ch01_LQ_e.pdf",
+          "pages": [
+            2
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            200.14974975585938,
+            156.4929962158203,
+            212.32675170898438
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E401/E4_ch01_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19013102.png",
+          "sourceSha256": "c2bb30dd46e09519d33a15c709b2683b3eb580ae1971faec2ce87b2b8d39f478",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            431
+          ],
+          "published": "practice/electives/crops/PHY19013102.webp",
+          "sha256": "88d9ee47374ccb76fb51ff60769c51cace4a370cf5b6fa252ac3accaeff1004c"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19013102.ans.png",
+          "sourceSha256": "2a5c7bdce9a089d40e3e0e55f5936ee017669e5da5ba6c7a1767e36ea9af617c",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            1013
+          ],
+          "published": "practice/electives/crops/PHY19013102.ans.webp",
+          "sha256": "b15be4f481296d1e1c21d8cd6ebbede3b85d53d15aaf01eb47263e6f66a4e98d"
+        }
+      }
+    },
+    "PHY19013106": {
+      "bank": "QB_E401",
+      "type": "lq",
+      "marks": 9,
+      "sources": [
+        {
+          "file": "QB_E401/E4_ch01_LQ_e.docx",
+          "sha256": "146fbfcb8e803d10d1547aac9fde3fa9661270af135e3efcd0fb44e4db5274ac",
+          "pdf": "qb-pdf/QB_E401/E4_ch01_LQ_e.pdf",
+          "pages": [
+            5,
+            6
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            675.2997436523438,
+            156.4929962158203,
+            687.4767456054688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E401/E4_ch01_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19013106.png",
+          "sourceSha256": "8c2a1d36c25085f74e6a033cc79ae337d0c1dec4904837f8ed3e50a660d92dc4",
+          "cropBox": [
+            92,
+            61,
+            1087,
+            664
+          ],
+          "published": "practice/electives/crops/PHY19013106.webp",
+          "sha256": "8d9226c9102bd885f5e31b80f272b7ccdb966150cee1e4169e5e1c1debf5dac6"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19013106.ans.png",
+          "sourceSha256": "c633d373a9f59bcbffabce40fcfbc81af18d356d1a231cbed0af2cac60ca8a63",
+          "cropBox": [
+            99,
+            24,
+            1074,
+            512
+          ],
+          "published": "practice/electives/crops/PHY19013106.ans.webp",
+          "sha256": "f5d06275d07ef0e2ada1b2d89968e980ded2bd499f6ecc9155513ce0f6d2e2e9"
+        }
+      }
+    },
+    "PHY19021110": {
+      "bank": "QB_E402",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E402/E4_ch02_MC_e.docx",
+          "sha256": "f590d6e1decf83beb6ecf06ea540151b79f78d9b64afd63743e5b5a009cae36e",
+          "pdf": "qb-pdf/QB_E402/E4_ch02_MC_e.pdf",
+          "pages": [
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            215.29977416992188,
+            155.59298706054688,
+            227.47677612304688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E402/E4_ch02_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19021110.png",
+          "sourceSha256": "6c1386814d666fe9a450cec2a38ee6683e67e997375eaa46055624c1911b7f06",
+          "cropBox": [
+            142,
+            61,
+            1072,
+            317
+          ],
+          "published": "practice/electives/crops/PHY19021110.webp",
+          "sha256": "806f478202847768d310321ca6baf06f8ffa4e743a44c248c8ab620fb52fa94a"
+        }
+      }
+    },
+    "PHY19021111": {
+      "bank": "QB_E402",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E402/E4_ch02_MC_e.docx",
+          "sha256": "f590d6e1decf83beb6ecf06ea540151b79f78d9b64afd63743e5b5a009cae36e",
+          "pdf": "qb-pdf/QB_E402/E4_ch02_MC_e.pdf",
+          "pages": [
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            518.6497802734375,
+            155.1929931640625,
+            530.8267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E402/E4_ch02_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19021111.png",
+          "sourceSha256": "80706958f6368d8225b92c13f3a4b2c019cd496c5bcf35e631f264bd6385ac09",
+          "cropBox": [
+            142,
+            60,
+            963,
+            222
+          ],
+          "published": "practice/electives/crops/PHY19021111.webp",
+          "sha256": "1d5267b2166a55016f2b47d81336ab8da5a9fae4cbe45d22378a921319c4cd28"
+        }
+      }
+    },
+    "PHY19021114": {
+      "bank": "QB_E402",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E402/E4_ch02_MC_e.docx",
+          "sha256": "f590d6e1decf83beb6ecf06ea540151b79f78d9b64afd63743e5b5a009cae36e",
+          "pdf": "qb-pdf/QB_E402/E4_ch02_MC_e.pdf",
+          "pages": [
+            8
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            550.19970703125,
+            155.59298706054688,
+            562.376708984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E402/E4_ch02_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19021114.png",
+          "sourceSha256": "bead8c9d11d01d78bf8c39ec039e942fa1a6981427700b774e966e49862dfd9a",
+          "cropBox": [
+            142,
+            60,
+            1053,
+            344
+          ],
+          "published": "practice/electives/crops/PHY19021114.webp",
+          "sha256": "e43c1f0e8672478730a4133fdda1738bf1da2715235696ef583a90d7d170a0c7"
+        }
+      }
+    },
+    "PHY19021123": {
+      "bank": "QB_E402",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E402/E4_ch02_MC_e.docx",
+          "sha256": "f590d6e1decf83beb6ecf06ea540151b79f78d9b64afd63743e5b5a009cae36e",
+          "pdf": "qb-pdf/QB_E402/E4_ch02_MC_e.pdf",
+          "pages": [
+            12,
+            13
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            629.8497314453125,
+            156.04299926757812,
+            642.0267333984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E402/E4_ch02_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19021123.png",
+          "sourceSha256": "9a1cc9997d59d5eab71ca432cbb3749bb6b7907a5aad05149677d638461e3f32",
+          "cropBox": [
+            142,
+            61,
+            1025,
+            677
+          ],
+          "published": "practice/electives/crops/PHY19021123.webp",
+          "sha256": "f803976bfb61f6ebd5635ec1a2dfbb7a50744c822a5ed3afa4e5e2b36687a5a2"
+        }
+      }
+    },
+    "PHY19023104": {
+      "bank": "QB_E402",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E402/E4_ch02_LQ_e.docx",
+          "sha256": "eea860fa2e7f7a7d38fc0179bfcdc84a65c83587652a972e7201253e979eaa0d",
+          "pdf": "qb-pdf/QB_E402/E4_ch02_LQ_e.pdf",
+          "pages": [
+            5
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            181.24978637695312,
+            156.4929962158203,
+            193.42678833007812
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E402/E4_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19023104.png",
+          "sourceSha256": "b66e89cbdfea8158cb1bfc073c16d08fe52fb31c56654c45d9f607c4fad91ab4",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            248
+          ],
+          "published": "practice/electives/crops/PHY19023104.webp",
+          "sha256": "ed559125785531fb79fe5b1d9a34313d88f10b3e3ca05dea6deb4ae9f45be106"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19023104.ans.png",
+          "sourceSha256": "4ce888c83dfe84978350150fb75471fda5684b1860fcaa3055c4c6e761f2ac2f",
+          "cropBox": [
+            100,
+            24,
+            1074,
+            640
+          ],
+          "published": "practice/electives/crops/PHY19023104.ans.webp",
+          "sha256": "6241cd3c0d9dc7bdccd65eda5c0c134cd2a39418b3093f58781f64dfa86d432a"
+        }
+      }
+    },
+    "PHY19023105": {
+      "bank": "QB_E402",
+      "type": "lq",
+      "marks": 8,
+      "sources": [
+        {
+          "file": "QB_E402/E4_ch02_LQ_e.docx",
+          "sha256": "eea860fa2e7f7a7d38fc0179bfcdc84a65c83587652a972e7201253e979eaa0d",
+          "pdf": "qb-pdf/QB_E402/E4_ch02_LQ_e.pdf",
+          "pages": [
+            5,
+            6
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            655.999755859375,
+            156.4929962158203,
+            668.1767578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E402/E4_ch02_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19023105.png",
+          "sourceSha256": "95ef19335914942506939e7c4518dff2586fb36c2674fe9f7320731a1b9eb13f",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            734
+          ],
+          "published": "practice/electives/crops/PHY19023105.webp",
+          "sha256": "5a8de30029dd4972bfd1a6380fd9af0302be11caebe993fb1241bfd7fb3f42ee"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19023105.ans.png",
+          "sourceSha256": "f3688de3739e24039b32a8b627c0c543a515d78300d5256cecda956e10a736b1",
+          "cropBox": [
+            100,
+            24,
+            1074,
+            555
+          ],
+          "published": "practice/electives/crops/PHY19023105.ans.webp",
+          "sha256": "374dfbbc65fbc1a138093e06e2b5a03a76ab3154d90f838dfc92e0f6c7b62a61"
+        }
+      }
+    },
+    "PHY19031101": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            71.9997787475586,
+            156.04299926757812,
+            84.1767807006836
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031101.png",
+          "sourceSha256": "a4f16ddfccd2eb3ddc9b2ce4ba16aa64175ff5c9ffc87a3eb12a4771c3b8e9ae",
+          "cropBox": [
+            142,
+            60,
+            1082,
+            249
+          ],
+          "published": "practice/electives/crops/PHY19031101.webp",
+          "sha256": "7820668c5e6c1d7e257750ecbc33fe1989d4f1d7edf074609bc7cbbc6c95fec3"
+        }
+      }
+    },
+    "PHY19031102": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            1
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            289.1997985839844,
+            156.04299926757812,
+            301.3768005371094
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031102.png",
+          "sourceSha256": "ea2c70ca707dcd2f25469115fb34922f36099431d2eabe959152a6e6665dbfc4",
+          "cropBox": [
+            142,
+            60,
+            955,
+            222
+          ],
+          "published": "practice/electives/crops/PHY19031102.webp",
+          "sha256": "cb9b961a5d5c4475917628a9302c261fd9a72783ade683e6275df1dffaed7620"
+        }
+      }
+    },
+    "PHY19031107": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            3
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            153.19979858398438,
+            156.04299926757812,
+            165.37680053710938
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031107.png",
+          "sourceSha256": "0b5df75a1d0466ba13b615505655f916a149b9a5be515c91a85332fac1dbec1f",
+          "cropBox": [
+            142,
+            60,
+            1055,
+            281
+          ],
+          "published": "practice/electives/crops/PHY19031107.webp",
+          "sha256": "9d09a8eda941d8d225b4ca01e13d8d58ffe260ab83b3cbdd9621a942a3ca2613"
+        }
+      }
+    },
+    "PHY19031109": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            3
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            591.499755859375,
+            156.04299926757812,
+            603.6767578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031109.png",
+          "sourceSha256": "f5fc661706bfa96cff01a0746a43d51f25f15f8c66acaa54689a8c1f0f3dab1c",
+          "cropBox": [
+            142,
+            60,
+            1072,
+            249
+          ],
+          "published": "practice/electives/crops/PHY19031109.webp",
+          "sha256": "087b4ddf149b325b50b20eea963dff0f186a291d03f52426672b249d09e9ce03"
+        }
+      }
+    },
+    "PHY19031110": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            4
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            210.04977416992188,
+            155.59298706054688,
+            222.22677612304688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031110.png",
+          "sourceSha256": "4901bb4f8ab045426903ea1afc62bea643f682bb2fd9d253287b81c6f04dd981",
+          "cropBox": [
+            142,
+            60,
+            880,
+            316
+          ],
+          "published": "practice/electives/crops/PHY19031110.webp",
+          "sha256": "4d99be9df0120bc7453d880230d199e5100b19c07bdb7bd3d5618cbac03f249e"
+        }
+      }
+    },
+    "PHY19031115": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            5,
+            6
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            595.499755859375,
+            155.59298706054688,
+            607.6767578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "C",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031115.png",
+          "sourceSha256": "c9840a64c6e107ac0384b23bba687d699a4254f470639918128f3064e55334c9",
+          "cropBox": [
+            142,
+            60,
+            1086,
+            304
+          ],
+          "published": "practice/electives/crops/PHY19031115.webp",
+          "sha256": "9c895067b53e7e56994f5e9c7cb25db90fa295db0e0e0e269323fa3a64b3a745"
+        }
+      }
+    },
+    "PHY19031116": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            6
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            173.04977416992188,
+            155.59298706054688,
+            185.22677612304688
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031116.png",
+          "sourceSha256": "e2b5ce31af78816d587b5afb9bb5dcc8c5b7a7ed1137249cc05ed6d2875ea943",
+          "cropBox": [
+            142,
+            60,
+            1027,
+            316
+          ],
+          "published": "practice/electives/crops/PHY19031116.webp",
+          "sha256": "a1259319abbb0fa1bf9a1d7e681100a1848735f8337629c1a078d179a1356f63"
+        }
+      }
+    },
+    "PHY19031117": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            6
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            476.3997802734375,
+            155.59298706054688,
+            488.5767822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031117.png",
+          "sourceSha256": "143755d315126d93b23cae58f254666f0ab82535e92f011d3e0259fbd786c603",
+          "cropBox": [
+            142,
+            61,
+            965,
+            345
+          ],
+          "published": "practice/electives/crops/PHY19031117.webp",
+          "sha256": "49438ddb3b5825e9e4205907708ccff786a50da6791d6f3b2e9927eb698d69e7"
+        }
+      }
+    },
+    "PHY19031118": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            717.6497192382812,
+            155.59298706054688,
+            729.8267211914062
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "A",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031118.png",
+          "sourceSha256": "f9f9710030085b66ae6a9400954d2296452ccb4de8a06217e2c08cad0c7aacd2",
+          "cropBox": [
+            142,
+            395,
+            1079,
+            686
+          ],
+          "published": "practice/electives/crops/PHY19031118.webp",
+          "sha256": "54b0431195bd61ec4c3f16a1226d83bbab8aafd9cd361f0f41eddefd4637ed7a"
+        }
+      }
+    },
+    "PHY19031119": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            338.5497741699219,
+            155.59298706054688,
+            350.7267761230469
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031119.png",
+          "sourceSha256": "f9fc7cf1cc6769f0fc628686b49991a565253887c36b0a08b4f8d8241864f4fc",
+          "cropBox": [
+            142,
+            60,
+            1030,
+            344
+          ],
+          "published": "practice/electives/crops/PHY19031119.webp",
+          "sha256": "cfd3b10163ec7778257402d61476e5c38261626b0131139c26df2837a426e270"
+        }
+      }
+    },
+    "PHY19031122": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            8,
+            9
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            523.69970703125,
+            156.04299926757812,
+            535.876708984375
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "D",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031122.png",
+          "sourceSha256": "4b777db6a3d6564aea11a9db7e958b155cb792eacd9e7411d5a446cda85e2beb",
+          "cropBox": [
+            142,
+            60,
+            973,
+            1447
+          ],
+          "published": "practice/electives/crops/PHY19031122.webp",
+          "sha256": "6efcb3dea4e1f6c50fc827b80fa55ef5085cfd065bbffe186d32d63b47aa897a"
+        }
+      }
+    },
+    "PHY19031135": {
+      "bank": "QB_E403",
+      "type": "mc",
+      "marks": 2,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_MC_e.docx",
+          "sha256": "38a97e61935fcb5e88b4c2cb9cadcbf75b69bc17f2b5d3938945c64d64deafb7",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_MC_e.pdf",
+          "pages": [
+            15
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            161.49978637695312,
+            156.04299926757812,
+            173.67678833007812
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_MC_e.docx",
+      "key": "B",
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031135.png",
+          "sourceSha256": "4f63114f8f1d0356d21ea9d641f21b56a80e535bfd9ffdd758732a0bd3325f15",
+          "cropBox": [
+            92,
+            60,
+            735,
+            319
+          ],
+          "published": "practice/electives/crops/PHY19031135.webp",
+          "sha256": "a31534d373c4d8b4f5d954a0431525524bd906c0403cd056dd0d905deacf8a72"
+        }
+      }
+    },
+    "PHY19033102": {
+      "bank": "QB_E403",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_LQ_e.docx",
+          "sha256": "cdc69eb6d6f574e2ecc609badca68b5e7c1d2e954e6a223075c8e5496f942111",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_LQ_e.pdf",
+          "pages": [
+            2
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            175.69979858398438,
+            156.4929962158203,
+            187.87680053710938
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19033102.png",
+          "sourceSha256": "d89c98cb2d551212cbea5a9bdab6520f1300cc328d6764a4cf3cf0ef29707ed9",
+          "cropBox": [
+            142,
+            60,
+            1087,
+            666
+          ],
+          "published": "practice/electives/crops/PHY19033102.webp",
+          "sha256": "6dc9cced7748746dc929d4ab9acab2b7114715915078e42ec474221d38b492a1"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19033102.ans.png",
+          "sourceSha256": "cb2d6d66302fa00a39d822eea95a0085c2d7720ec93005a11daced19dbc678af",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            1041
+          ],
+          "published": "practice/electives/crops/PHY19033102.ans.webp",
+          "sha256": "a3fa4ea38e23ab21c5361b84aa5740f1071d56185eeedf269d2d650ae1bf98b7"
+        }
+      }
+    },
+    "PHY19033105": {
+      "bank": "QB_E403",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_LQ_e.docx",
+          "sha256": "cdc69eb6d6f574e2ecc609badca68b5e7c1d2e954e6a223075c8e5496f942111",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_LQ_e.pdf",
+          "pages": [
+            5
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            100.44979095458984,
+            156.4929962158203,
+            112.62679290771484
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19033105.png",
+          "sourceSha256": "cbcc8973223262bc5b42fa63fc308dd75da4921728850a7ad13058053521ed8f",
+          "cropBox": [
+            92,
+            61,
+            1087,
+            614
+          ],
+          "published": "practice/electives/crops/PHY19033105.webp",
+          "sha256": "f1ed356289d283defdc948db37fe47cfebb5d381e0f085d0117e76c7b87b800e"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19033105.ans.png",
+          "sourceSha256": "ca9ab483dfcbf1c89460f01dfffe5e93bda2bea148b89aeb3c4929604c0c076e",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            478
+          ],
+          "published": "practice/electives/crops/PHY19033105.ans.webp",
+          "sha256": "c7586558b16b9920f82c4eb993e2a5afeac1e5fdbf082c394f19b41609cd5234"
+        }
+      }
+    },
+    "PHY19033106": {
+      "bank": "QB_E403",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_LQ_e.docx",
+          "sha256": "cdc69eb6d6f574e2ecc609badca68b5e7c1d2e954e6a223075c8e5496f942111",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_LQ_e.pdf",
+          "pages": [
+            5,
+            6
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            689.6497802734375,
+            156.4929962158203,
+            701.8267822265625
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19033106.png",
+          "sourceSha256": "3a4905976a931a0e82f6f8efcef2ee01241f3c2e62d4209dbb0c366e3d5894e7",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            1017
+          ],
+          "published": "practice/electives/crops/PHY19033106.webp",
+          "sha256": "9e092c2532b84d2b9c2eb22be9008d9669664cd850b17b1b0c2ed5e973eccf5d"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19033106.ans.png",
+          "sourceSha256": "995d0d67326ce23541aded3a0925e36472ae2b475924a10f8159d3a8d9a3e5da",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            624
+          ],
+          "published": "practice/electives/crops/PHY19033106.ans.webp",
+          "sha256": "dc4936de19cad863fe1bfaa69181ea43cec3655762beda2d5eee66987a40078b"
+        }
+      }
+    },
+    "PHY19033108": {
+      "bank": "QB_E403",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_LQ_e.docx",
+          "sha256": "cdc69eb6d6f574e2ecc609badca68b5e7c1d2e954e6a223075c8e5496f942111",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_LQ_e.pdf",
+          "pages": [
+            7
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            533.999755859375,
+            156.4929962158203,
+            546.1767578125
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19033108.png",
+          "sourceSha256": "0506526296413275a094f730c5031e607c7570e966d49789325416fe0475d53c",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            275
+          ],
+          "published": "practice/electives/crops/PHY19033108.webp",
+          "sha256": "c366721e8e525436a8680f214b500ce91c797cff8950223b4419b5c5fe75b922"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19033108.ans.png",
+          "sourceSha256": "faa4e01a385821435400e2f1f6850974c983d14a828fa003ef179ff2e59aa85e",
+          "cropBox": [
+            100,
+            24,
+            1074,
+            893
+          ],
+          "published": "practice/electives/crops/PHY19033108.ans.webp",
+          "sha256": "99a851fd52cc204ec05a86e436d7d13f0d1d647dc85e7afaa9a89435de4800c8"
+        }
+      }
+    },
+    "PHY19033112": {
+      "bank": "QB_E403",
+      "type": "lq",
+      "marks": 10,
+      "sources": [
+        {
+          "file": "QB_E403/E4_ch03_LQ_e.docx",
+          "sha256": "cdc69eb6d6f574e2ecc609badca68b5e7c1d2e954e6a223075c8e5496f942111",
+          "pdf": "qb-pdf/QB_E403/E4_ch03_LQ_e.pdf",
+          "pages": [
+            11
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            194.64974975585938,
+            156.04299926757812,
+            206.82675170898438
+          ],
+          "origin": "libreoffice"
+        }
+      ],
+      "answerSource": "QB_E403/E4_ch03_LQ_e.docx",
+      "key": null,
+      "images": {
+        "stem": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19033112.png",
+          "sourceSha256": "2cfab46cb08f9aeaa11169d212624e2eaee31dc615e2fedd7d229103bffd50f8",
+          "cropBox": [
+            92,
+            60,
+            1087,
+            283
+          ],
+          "published": "practice/electives/crops/PHY19033112.webp",
+          "sha256": "a509a9e7c30c84942f86c34bf6a4b3df7e9fa73c0252800834a8203761f057b1"
+        },
+        "answer": {
+          "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19033112.ans.png",
+          "sourceSha256": "7fc1888cba4036e75b538ef45a7216fc4689dd760e69b24bfac07035bdaaccee",
+          "cropBox": [
+            100,
+            25,
+            1074,
+            630
+          ],
+          "published": "practice/electives/crops/PHY19033112.ans.webp",
+          "sha256": "27a5000c91f16c401735289be8f08e5cd847fff4c5d2c735d92ba7a3ed35c990"
+        }
+      }
+    }
+  }
+}
