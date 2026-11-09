@@ -207,9 +207,9 @@ The item records supply the original bank, document, page numbers, and hashes fo
 - Build: `node paper2notes/scripts/build-books.mjs` passes for all 195 routes.
 - Layout and source-contract tests: `node --test paper2notes/scripts/build-books.test.mjs` passes all 10 tests.
 - Source-image comparison: all 158 published images exactly match their recorded source rectangles.
-- Protected-text check: `node paper2notes/scripts/leak-check.mjs` passes, with 1193 existing numeric-overlap warnings.
-- Structural check: `node paper2notes/scripts/ci-check.mjs` still reports the existing Book 1 copy of `js/checks.js`.
-- Quiz audit: `node paper2notes/scripts/quiz-audit.mjs` reports zero page problems and two existing answer-store disagreements.
+- Protected-text check: `node paper2notes/scripts/checks/leak-check.mjs` passes, with 1193 existing numeric-overlap warnings.
+- Structural check: `node paper2notes/scripts/checks/ci-check.mjs` still reports the existing Book 1 copy of `js/checks.js`.
+- Quiz audit: `node paper2notes/scripts/checks/quiz-audit.mjs` reports zero page problems and two existing answer-store disagreements.
 - The existing disagreements are `dse-mc-2013-1` (page key A, store B) and `dse-mc-2021-3` (page key A, store C).
 - Browser driver: all 41 elective lessons pass at 1280×800 and 390×844.
 - Browser checks cover image loading, wrong/correct grading, saved answers, navigation, LQ disclosures, and question-sheet export.
