@@ -1,0 +1,62 @@
+# Vision
+
+`paper2everything` exists so that students can learn from interactive notes and test their understanding on new exam papers.
+It serves students who study from the notes and teachers who manage their exams and classes.
+It owns exactly one thing: the workflow that turns source material into a question database, interactive notes, and new exam papers.
+
+## Build the workflow, not a catalogue of subjects
+
+HKDSE Physics is the material the workflow uses to prove it can do the work.
+Another subject belongs when it tests or improves the same workflow for the database, notes, and new papers.
+Adding a subject for its own sake is not the goal.
+Student pages hide intake notes, internal paths, item IDs, and draft calculations.
+Teachers can see an item ID and how confidently the system filed it under a topic.
+
+## Teach what the question tests
+
+The notes identify what the question-maker meant to test and teach every concept the student needs.
+They use words or an example, whichever explains the idea better.
+An adapted item addresses a common doubt by preserving the idea or trap and writing a new question around it.
+Changing names alone does not make an item new.
+The notes explain common mistakes in plain prose rather than copying protected stems, worked solutions, or examiner commentary.
+A check tests whether a student can apply what the notes teach.
+An interaction earns its place when it helps students understand an idea or challenges them to reason about it.
+A diagram of moving physics shows the motion.
+
+## Write new papers that fit the exam
+
+A new paper uses past items to guide what it tests, not as questions to shuffle.
+It stays inside the syllabus and resembles the past papers for that exam, even when the questions are new.
+A different exam context belongs in a separate project on the same site.
+The practice bank uses original questions, not third-party items.
+Existing public past-paper crops can stay as source references, separate from the original practice bank.
+
+## Improve the teaching with teacher review
+
+The workflow uses a published answer key when one exists and includes the published percentage correct when available.
+When no published key exists, a model can propose an answer, but a teacher approves it through an alert before grading uses it.
+Independent reads can inform that review, and teacher feedback guides later model proposals.
+The workflow records wrong answers and looks for the misunderstanding behind them.
+A teacher approves proposed changes to the notes through an alert before the workflow publishes them.
+A student can privately revisit their own wrong answers and the likely reasons without cluttering the notes.
+The teacher dashboard supports the notes and papers it manages and does not take priority over making the notes readable.
+
+## One layout for every book
+
+A shared layout comes before work on a book, and every book uses it.
+Edit the shared layout or its source pages, not the generated book pages.
+The design-system folder is the source of truth for shared design.
+When a shared pattern gets in the way of learning, change that pattern in the design system rather than bypassing it on one page.
+Pages work at both 1280 by 800 on a laptop and 390 by 844 on a phone.
+
+## Scope
+
+The project does not replace the examining body or the textbook publisher.
+It does not republish a reshuffle of existing papers as a new exam.
+Review images belong on the pull request they support, not in the repository.
+
+A change aligns when it improves how the workflow teaches a tested idea, checks understanding, or writes a new paper that fits the exam.
+It aligns when it keeps student pages clear, uses the shared layout, and preserves teacher review of proposed keys and revisions.
+A change should be resisted when it adds content that does not improve the workflow or controls that do not help students think.
+It should be resisted when it copies a source item into the practice bank or grades students with an unapproved model answer.
+It should also be resisted when it bypasses the design system, puts teacher-only details on the student page, or stores review images in the repository.
