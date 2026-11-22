@@ -7,9 +7,10 @@ It owns exactly one thing: the workflow that turns source material into a questi
 ## Build the workflow, not a catalogue of subjects
 
 HKDSE Physics is the material the workflow uses to prove it can do the work.
-Another subject belongs when it tests or improves the same workflow for the database, notes, and new papers.
+Within the same exam context, another subject belongs when it tests or improves the same workflow for the database, notes, and new papers.
 Adding a subject for its own sake is not the goal.
 Student pages hide intake notes, internal paths, and draft calculations.
+Teaching prose omits item IDs.
 The public catalogue at `/qb/` shows item IDs and lets readers copy them.
 Teachers can see how confidently the system filed an item under a topic.
 
@@ -28,14 +29,18 @@ A diagram of moving physics shows the motion.
 
 A new paper uses past items to guide what it tests, not as questions to shuffle.
 It stays inside the syllabus and resembles the past papers for that exam, even when the questions are new.
+A different exam context belongs in a separate project on the same site.
 Students practise on original questions or work through real past-paper crops by topic in DSE decks and `/qb/`.
 
 ## Improve the teaching with teacher review
 
 The workflow uses a published answer key when one exists and includes the published percentage correct when available.
-When no published key exists, a model can propose an answer, but grading uses it only after a teacher approves it.
+When no published key exists, a model can propose an answer, but a teacher approves it through an alert before grading uses it.
 Independent reads can inform that review, and teacher feedback guides later model proposals.
+The workflow records wrong answers and looks for the misunderstanding behind them.
 Feedback on a wrong answer addresses the likely misunderstanding in the current attempt.
+A teacher approves proposed changes to the notes through an alert before the workflow publishes them.
+Students can privately revisit their own wrong answers and their likely causes without cluttering the notes.
 The teacher dashboard supports the notes and papers it manages and does not take priority over making the notes readable.
 
 ## One layout for every book
@@ -53,7 +58,7 @@ It does not republish a reshuffle of existing papers as a new exam.
 Review images belong on the pull request they support, not in the repository.
 
 A change aligns when it improves how the workflow teaches a tested idea, checks understanding, or writes a new paper that fits the exam.
-It aligns when it keeps student pages clear, uses the shared layout, and preserves teacher approval of model-proposed keys before grading.
+It aligns when it keeps student pages clear, uses the shared layout, and preserves teacher review of proposed keys and notes revisions.
 A change should be resisted when it adds content that does not improve the workflow.
 It should be resisted when a teaching or assessment control does not help students think.
 It should be resisted when it presents a copied source item as a new question or grades students with an unapproved model answer.

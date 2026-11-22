@@ -1,6 +1,6 @@
 # paper2everything: Product Requirements Document
 
-Status: consolidated from the six PRD parts (PRs #71 to #76), verified against `main`. Items not built yet are marked **(planned)**. Where a requirement and the code disagree, the requirement is the target and the code is the gap to close; gaps are listed in section 12.
+Status: consolidated from the six PRD parts (PRs #71 to #76), verified against `main`. Items not built yet are marked **(planned)**. The [vision](../VISION.md) sets product direction. Where a requirement and the code disagree, the requirement is the target and the code is the gap to close; gaps are listed in section 12.
 
 Reader: designers, maintainers and agents. This document is self-contained. Deeper design analysis is in [ARCHITECTURE.md](ARCHITECTURE.md); the repo map and commands are in the root [README](../README.md).
 
@@ -131,7 +131,7 @@ Each chapter is produced from `notes/_source/<book-ch>/` holding `ocr.md`, `outl
 
 ### 4.5 Student-facing content rules
 
-- Student pages never show intake, OCR, QB numbers, "book cut" or textbook-order ledes. Provenance lives in `_source/` or HTML comments (author scratch text was removed in review passes #31 to #35; do not reintroduce it).
+- Teaching prose omits intake, OCR, item IDs, "book cut" and textbook-order ledes. The public catalogue at `/qb/` shows item IDs and lets readers copy them. Provenance lives in `_source/` or HTML comments (author scratch text was removed in review passes #31 to #35; do not reintroduce it).
 - Every figure has a caption, an `aria-label` on its canvas, and an adjacent check.
 - Generated or local content (`notes/**/_local/`) never enters git.
 
@@ -144,200 +144,87 @@ Each chapter is produced from `notes/_source/<book-ch>/` holding `ocr.md`, `outl
 
 ## 6. UI requirements
 
-Reference implementation: `paper2notes/notes/css/notes.css`, the shared sheet every book links (tokens, `.def`, `.stage`, `table.notes`, quiz, breakpoints) and `paper2notes/notes/qb/index.html` (900px breakpoint). The `paper2notes/design-system/` folder is a separate design-system proposal (friendlier, phone-first revamp); where it differs from this section, treat this section as the contract for the current site and the design system as a direction to reconcile (section 13).
-
 ### 6.1 Viewports and layout
 
-Two target viewports are mandatory for every review and every PR: **1280x800 (desktop)** and **390x844 (mobile)**. There is no tablet acceptance target; anything in between must not break.
+Review UI changes at **1280x800 (desktop)** and **390x844 (mobile)**. There is no tablet acceptance target; anything in between must not break. Wide content scrolls inside its own container, not at page level.
 
-| Token | Value |
-|---|---|
-| Page column (`main`) | `max-width: 880px`, centered, padding `1.6rem 1.2rem 4.5rem`; one column, no sidebar |
-| Page column, phone (at 620px and below) | padding `1.3rem 0.85rem 3rem`; side gutter never below 0.85rem |
-| Prose measure | `.lede` max 44rem; any prose block 45ch to 70ch |
-| Figure box | `max-width: 720px`, centered (`figure.fig > .visual`) |
-| Breakpoints | 900 (qb grid), 760 (card, flow, pie and TOC grids go single column), 720 (`.pane-pair` single column), 620 (phone chrome). Add no ad-hoc breakpoints per chapter |
-| Base type | 16px root on phone; serif body, sans UI (`--serif`, `--sans`, `--mono`) |
+### 6.2 Shared design rules
 
-Rules:
+The [design system](../paper2notes/design-system/readme.md) owns shared design rules, tokens and component patterns. The [shared assets](../paper2notes/README.md#shared-assets), including `paper2notes/notes/css/notes.css`, implement the design. Read the shipped CSS to understand current behavior, not to settle a design rule.
 
-1. **No page-level horizontal scroll at 390px.** Wide things (tables, long equations, code) scroll inside their own container.
-2. Grids and flex rows use `minmax(0, 1fr)` or `min-width: 0` children so one wide child cannot widen the page.
-3. Multi-column prose never survives to phone width; two-up panes collapse to one column at 720px.
-4. No text below 12px and no body prose below 14px to make something fit. If it does not fit, the box is wrong.
-5. Tap targets at least 40x40 CSS px on phone (Prev/Next, Replay, chips, nav links, quiz choices), with at least 8px between adjacent targets.
-6. Desktop: sticky `.topbar` with brand and nav on one row. Phone: topbar static, nav a single-row horizontally scrollable strip (`nowrap`, `overflow-x: auto`) so it never wraps into a tall block.
-7. Print and PDF: `@media print` hides topbar, Next links, page tools, DSE sections and Replay; `main` is full width; `.idea` does not split across pages. "Export notes as PDF" sits top-right on each subsection and prints the notes themselves; quiz decks link their own PDFs.
-8. `prefers-reduced-motion: reduce` disables CSS animation and transitions; three.js loops also honour it by rendering one settled frame.
-9. Viewport meta `width=device-width, initial-scale=1` on every page.
+### 6.3 Figures and navigation
 
-### 6.2 Design tokens
+- Frame the apparatus so it fills the canvas without clipping.
+- Give each `data-hud` key a position. Labels stay with their objects during motion and do not overlap.
+- Generate each chapter navigation from one list, without duplicate entries. Only the current item gets `aria-current="page"`.
 
-Use these; do not invent colours per chapter. Source: the legacy-name `:root` block in `notes/css/notes.css`, which points these names at design-system tokens (the values below are the original document palette; Books 2, 4 and 5 now render the design-system values). A book sets only `--tone` and `--tone-soft` in its `css/book.css`.
+### 6.4 Text flow
 
-| Role | Token | Value |
-|---|---|---|
-| Page / panel | `--paper` / `--panel` | `#f7f3eb` / `#fffdf8` |
-| Ink / muted | `--ink` / `--muted` | `#1b2129` / `#5d6673` |
-| Rules | `--rule` / `--rule-soft` | `#d9d2c4` / `#e9e3d6` |
-| Accent (teal) | `--accent` / `--accent-deep` / `--accent-soft` | `#0f5c54` / `#0a413c` / `#e4efec` |
-| Mark (amber, tips) | `--mark` / `--mark-soft` | `#a8690a` / `#fbf1dc` |
-| Right / wrong | `--ok` `--ok-soft` / `--bad` `--bad-soft` | `#1f7a45` `#e6f5ea` / `#a32626` `#fbeaea` |
-| Physics semantics | `--alpha --beta --gamma --proton --neutron --electron` | red, blue, gold, red, green, blue |
-
-- Physics colours are semantic and consistent across books (alpha is always red). Never reuse them for decoration.
-- Text and UI labels meet WCAG AA (4.5:1). Colour is never the only carrier of meaning: right and wrong also show a mark and a word.
-- Figure boxes are plain white, not cream or yellow.
-- Shared rules (stage centering, `.hud-label`, `.def`, tables) belong in the shared sheet `notes/css/notes.css`, not in a book sheet or per-chapter CSS. `paper2notes/README.md` (Shared assets) gives the link order and the Book 6 and Book 9 exception, and `ci-check.mjs` fails any other book that copies a shared file.
-
-### 6.3 Alignment and centering
-
-This is the area with the most repeated bugs (Book 2 fix series #44 to #53).
-
-**Stages and figures**
-
-- `figure.fig > .visual.play.stage` and `.pane-pair` are capped at 720px and centered (`margin: 0 auto`). A stage must carry the classes `visual play stage` for the rule to apply. A single animation box is framed for roughly 2:1; on a wide page an uncentered or oversized box leaves the apparatus floating in empty canvas.
-- Default framing fills the canvas: no tiny apparatus in white space.
-- `.pane-pair` is a two-column grid (canvas height 270px) collapsing to one column at 720px.
-- Default canvas height 300px (tall 400px).
-
-**HUD labels**
-
-- `.hud-label` is `position: absolute`. A label with no `left`/`top` collapses to the canvas corner and labels stack. This is a blocking bug.
-- Every `data-hud` key has its own `left`/`top` (percent of the stage), anchored with `transform: translate(-50%, -50%)` so the coordinates are the label centre, with a card or halo background (white, hairline border) for legibility. Labels are `pointer-events: none` and `white-space: nowrap`.
-- Labels stay on their objects during animation (`placeHud`) and never overlap each other at 390px.
-
-**Definition blocks (`.def`)**
-
-- **Left-aligned text, left-anchored block, full reading-column width.** Do not center definition text: centered multi-line prose has a ragged left edge, breaks the reading edge shared with prose, lists and `.tip`, and is hard to scan. Only a single short term line inside a figure-caption context may be centered.
-- Look: 1px rule border, 4px accent left border, panel background, `0.7rem 0.9rem` padding, small uppercase `.tag` label. The tag is inline-block and shares a line with the first paragraph (`.def p:first-child` has no top margin; later paragraphs get `0.25rem`).
-- The defined term is bold once, at first occurrence. One definition per block; about 4 lines at 880px at most. Longer content becomes a table or list.
-- On phone the block stays full column width: no extra side margin beyond the page gutter and no nested narrow column.
-- `.def` uses the accent colour and `.tip` uses `--mark`, so they do not carry the same visual weight.
-
-**Equations (`.eq`)**
-
-- Left rule 3px `--rule`, about 1.08rem, KaTeX. Display maths inside blocks and in formula sheets is left-aligned with the block (`.katex-display` and `.katex` forced to `text-align: left`, `0.15rem` margin). A lone key formula may be centered only when it is the sole content of its block.
-- Long equations never wrap mid-formula and never widen the page: `.eq` has `overflow-x: auto`. If an equation needs scrolling at 390px, split it into derivation lines.
-- Every symbol is defined next to its formula; no formula without units.
-
-**Tip and worked example**
-
-- `.tip`: amber rule, muted fill, one to three lines, for the classic exam mistake only.
-- `.worked`: bordered panel, uppercase sans heading, numbered `ol.steps`, one line plus equation per step; the numeric answer and unit are the last, visually distinct line.
-
-**Navigation highlight**
-
-- The topbar highlights exactly one current item (`aria-current="page"`). Book 2 once had a duplicated chapter entry after "Map" that produced two highlights (#44, #45, #47 to #53). A nav lists each entry once and is generated from one list per book.
-
-### 6.4 Line breaks and text flow
-
-1. **Break on meaning, not width.** Keep a quantity with its unit (`5 m/s`, `12 V`) using a non-breaking space or `white-space: nowrap` (`.marks`, short labels).
-2. Headings never end a column alone: `break-after: avoid` on h2 and h3; an h3 and its first block stay on one screen at 390px.
-3. No `<br>` in prose; use separate blocks or list items. Allowed only in fixed-form items (an equation line, a formula-sheet row).
-4. Three or more parallel facts are a list or table, never a comma chain.
-5. **Tables:** columns sized to content, the long prose column takes the extra width. On phone `table.notes` is `display: block; overflow-x: auto` with `min-width: 8.5rem` per cell and touch momentum scrolling. No equal-width 100% slabs.
-6. Long tokens (URLs, filenames, QB ids) use `overflow-wrap: anywhere` in narrow containers; student pages should rarely contain them.
-7. Captions: 0.88rem muted, below the figure, at most two lines on desktop; they say what to look at, not restate the heading.
-8. Hyphenation off for headings and labels; `hyphens: auto` only for long prose on phone.
+- Keep quantities with their units and headings with their first block. Use separate blocks or list items instead of `<br>` in prose.
+- Define every symbol next to its formula. If a long equation needs scrolling on a phone, split it into derivation lines.
+- Keep tables readable at narrow widths by scrolling the table, not the page.
+- Meet WCAG AA contrast for text and labels. Never rely on colour alone to convey meaning.
 
 ### 6.5 Interactivity
 
-Interactions teach a dependency, not decorate. Test: can the student answer something they could not from a static picture? If not, draw a static SVG.
+A teaching or assessment control helps students reason about a concept. Navigation and other controls that do not teach or assess a concept are not subject to that test.
 
 **Stage (three.js and canvas)**
 
-- Markup: `<div class="visual play stage" data-autoplay data-scene="<name>"><canvas class="scene-canvas" aria-label="..."></canvas>...</div>` inside `figure.fig`. Scenes are shared renderers in `js/diagrams3d.js` with local `js/lib/three.min.js`. Book 4 alone has about 70 visuals.
-- **Moving physics animates**: autoplay with a replay control (`.stage-replay`). A static frame is acceptable only when the physics is static. Animation starts when the figure enters the viewport, pauses off screen, and settles to a readable static frame (used for print and reduced motion).
-- **Fixed camera by default.** Orbit (drag-rotate) only where depth carries meaning (hand over film, nucleus), declared in `ORBIT_SCENES`; those canvases use `touch-action: none` and a grab cursor. Fixed-camera canvases use `touch-action: pan-y` so they do not trap vertical scroll. No wheel zoom, pinch zoom, dolly, per-box +/- buttons or page-wide scale.
-- **Replay** only for finite clips (knockout, ion-pair capture, film blackening), inside the `.stage`, bottom-right, at least 40px tall on phone. Continuous loops get no Replay button, and there is no empty control row.
-- **Real controls only**: a slider or step control appears only when it changes the physics being inspected, with a visible label, live numeric readout, keyboard operation (arrow keys), 40px tall on phone.
-- WebGL unavailable: fall back to the `aria-label` text and a static figure, never a blank white box.
-- Every figure has an `aria-label` and a caption stating the takeaway; scene labels carry text, not colour alone.
+- Moving physics animates on entering the viewport and pauses off screen. Respect reduced motion in CSS and three.js, using a settled frame for scenes. Provide a readable static figure when WebGL is unavailable.
+- Use a fixed camera unless depth matters to the concept. Keep fixed-camera canvases from trapping vertical scroll.
+- Offer Replay for finite clips, not continuous motion.
+- Give controls visible labels and keyboard operation. When a control changes a physical quantity, show its value.
+- Give each figure a text alternative and a caption stating the takeaway. Do not rely on colour alone.
 
 **Concept checks (`.check`)**
 
-- Placed after the idea they test, one item at a time: stem, options, answer on demand with a one-line reason per wrong option (each distractor a real mix-up from this section).
-- Instant feedback: correct or incorrect state with mark, colour and word. State survives re-render and the feedback space is reserved so the page does not jump.
-- Options are full-width tappable rows of at least 40px, keyboard-operable.
+- Show one item at a time after the idea it tests. Each distractor reflects a real mix-up from the notes. Offer the answer on demand with a short reason for each distractor.
+- Give immediate feedback in text without moving the surrounding content. Preserve the current answer on re-render and keep options keyboard-operable.
 
 **DSE MC and LQ quizzes**
 
-- One item at a time with Prev/Next and progress "n of N". The bar stays within reach on phone.
-- The scan scales to column width, never above native resolution; tap opens full size; question image and options are visible without horizontal scroll at 390px.
-- Answer and marking scheme reveal on demand; afterwards both the student's choice and the correct one show.
-- The header shows the paper id compactly and wraps to its own line at 620px rather than truncating.
-- Quizzes are reached only after the notes idea they test.
+- Show one item at a time with Prev/Next and progress. Keep navigation within reach on phones.
+- Keep the question and options legible without horizontal page scroll. Let students open the scan at full size.
+- Reveal the answer and marking scheme on demand, with the student's choice and the correct one visible.
+- Show the paper ID without truncating it. Link each deck from the idea it tests.
 
 **Navigation and orientation**
 
-- Every chapter page has prev/next subsection links at the bottom, a way back to the book index, and a stable heading anchor per idea.
-- Landing `/` lists the books directly with inline SVG icons; no redirect.
-- Progress (last page, quiz choices) may be kept in `localStorage` wrapped in try/catch; the page must work fully without it.
+- Every chapter page has prev/next subsection links, a way back to the book index, and a stable heading anchor per idea.
+- Landing `/` lists the books directly without redirecting.
+- The page works without `localStorage`, even if it uses local storage for the last page or quiz choices.
 
 **`/qb` bank UI**
 
-- Filter by book, section and topic as chips; active filters and result count always visible; clear-all is one tap.
-- Item cards show the real crop at full column width, topic tags, and year or paper as secondary metadata. Crops are never unreadable thumbnails on phone; tap opens full size.
-- Lists page or lazy-load: a 3,000-item bank must not produce a 3,000-node initial DOM.
-- At 900px and below the filter panel collapses above the list and the list is one column.
+- Let readers filter by book, section and topic. Show active filters and result count, and let readers clear all filters in one action.
+- Show readable crops, item IDs and topic tags. Let readers open crops at full size, search by item ID and copy their selection.
+- Limit the initial render for large banks with paging or lazy loading.
 
-### 6.6 Desktop versus mobile summary
+### 6.6 Print and PDF
 
-| Concern | Desktop 1280x800 | Mobile 390x844 |
-|---|---|---|
-| Reading column | `main` 880px, centered | Full width, gutters 0.85rem |
-| Top bar | Sticky, brand and nav on one row | Static, nav scrolls horizontally in one row |
-| Stages | Single stage 720px centered; `.pane-pair` two columns | Stage fills the column; panes stacked |
-| Grids (cards, flow, pie, TOC) | Multi-column | Single column (760px) |
-| Tables | Full column | Scroll inside own frame, 8.5rem min cell |
-| Equations | Left-aligned in `.eq` | Scroll inside `.eq`, or split into lines |
-| Quiz | Inline Prev/Next | Full-width choices, compact reachable Prev/Next |
-| Touch | n/a | 3D stages with `data-orbit` use `touch-action: none` |
-| Page scroll | n/a | Never horizontal |
+"Export notes as PDF" prints a one-to-two page revision sheet per subsection. Hide navigation, page tools, DSE sections and Replay. Keep each idea together and render moving figures in settled frames. Quiz decks link their own PDFs.
 
-### 6.7 Usability lessons (what went wrong, and the rule it produced)
+### 6.7 Usability lessons
 
-| Lesson | Observed | Rule |
-|---|---|---|
-| Stage not centered | Figures sat left in a wide column across Book 2 ch1 to 10, fixed per chapter (#44 to #53) | Centering lives in the shared sheet; a new chapter needs zero per-chapter layout CSS |
-| HUD labels stacked | Labels collapsed to the canvas corner when the chapter sheet was not linked or a `data-hud` had no rule | Every `data-hud` has an explicit position; chapter pages link the book sheet |
-| Duplicate or wrong nav highlight | Two chapters highlighted, or a duplicate chapter entry | One current item; nav generated from one list |
-| Definition text centered or boxed narrow | Ragged left edge, hard to scan | Left-aligned, full column width |
-| Narrow unreadable prose columns | 20 to 30 characters per line on phone or in review boards | 45ch minimum measure; no fixed 320/360/400px prose boxes (enforced for Lavish boards by `ci-check.mjs`) |
-| Equal-width table slabs | Short headers squashed, empty columns stretched | Content-sized columns; scroll inside the table on phone |
-| Zoom and orbit on flat diagrams | Dolly and zoom made figures drift and broke framing | Fixed camera; orbit only with depth |
-| Replay on looping scenes | Button with nothing to restart | Replay only for finite clips, inside the stage |
-| Prose where a picture was possible | Wall-of-text sections | Figure, then table, then definition, then prose |
-| Reviewing at one width only | Desktop fine, phone broken | Always both 1280x800 and 390x844 |
-| Meta chrome on student pages | OCR and QB references visible | Provenance only in `_source` or comments |
+The Book 2 fixes (#44 to #53) addressed off-centre apparatus, labels stacked in canvas corners and duplicate chapter highlights. Checks at both review sizes catch problems that a desktop-only review misses.
 
 ### 6.8 Quick-digest requirements
 
-Each subsection page:
+Each subsection starts with a summary of what students need to remember. Give each idea a stable anchor and make the current idea identifiable while scrolling.
 
-1. A one-screen summary at the top (three to five bullets or a compact table) answering "what must I remember?", visible without scrolling at 1280x800 and within about two phone screens at 390x844.
-2. Section anchors (chips or contents) to each idea; the current idea stays identifiable while scrolling.
-3. Scan-friendly hierarchy: kicker (amber caps), h2 idea title, then figure. No more than one screen of unbroken text.
-4. Key terms and formulas are extractable: each chapter ends with or links to a formula sheet and a definitions list, one line per entry.
-5. Progressive disclosure: derivations, worked examples and mark schemes collapsed or on demand; the default view is the digest.
-6. Consistent order within an idea across books: Definition, Key formula, Figure, Concept check, Worked example, DSE section.
-7. Export as PDF yields a one-to-two page revision sheet per subsection with figures as settled static frames.
+Each chapter ends with or links to definitions and a formula sheet. Keep derivations, worked examples and mark schemes available on demand.
 
 ### 6.9 Acceptance checklist (per UI change)
 
-Run at **1280x800** and **390x844**, top of page plus the affected section, waiting about 1200ms for stages:
+Review the top of the page and the affected section at **1280x800** and **390x844**:
 
-- [ ] No horizontal page scroll at 390; wide content scrolls only inside its own container.
-- [ ] Definition blocks left-aligned, full column width; no centered multi-line prose; formulae do not overflow.
-- [ ] Figures and `.pane-pair` centered at max 720px; canvases fill their box; no clipped or tiny apparatus.
-- [ ] Every HUD label sits on its object, none overlap, none stacked at a corner; each has a distinct `data-hud` position.
-- [ ] Tables legible: content-sized columns, phone tables scroll internally.
-- [ ] Units attached to values; no orphaned headings; no `<br>` in prose.
-- [ ] Tap targets 40px or more; Replay and quiz navigation reachable without precision.
-- [ ] Moving scenes animate and replay; controls labelled, keyboard-operable, with a visible physics change.
+- [ ] Follow the linked design system for layout, typography, colour and component states.
+- [ ] No horizontal page scroll at 390. Wide content scrolls only inside its own container.
+- [ ] Figures and labels remain readable. Labels stay on their objects without overlap or clipping.
+- [ ] Moving scenes animate, and finite clips can replay. Controls are labelled, reachable and keyboard-operable.
 - [ ] Reduced motion and no-WebGL render a readable static state.
-- [ ] Topbar highlights exactly the current chapter, no duplicate chapter link; prev/next links work.
+- [ ] The top bar highlights exactly the current chapter. Prev/next links work.
 - [ ] Before/after screenshots at both sizes in the PR body; video for motion changes, both sizes unless provably invisible at one.
 - [ ] `node paper2notes/scripts/checks/ci-check.mjs` passes, including `deploy-commit-footer` and anchor ids.
 
@@ -469,7 +356,7 @@ One repository, with paper2notes and paper2db mutually dependent (paper2notes re
 | `paper2mock/` | Reserved for possible future work; F.1 maths content removed pending an HKDSE Physics decision | — |
 | `.github/workflows/` | `deploy-notes` | GitHub Actions Cloud Run deployment |
 | `docs/` | `ARCHITECTURE.md`, this PRD, board notes | Markdown |
-| `paper2notes/design-system/` | Design-system proposal: tokens, components, UI kits | HTML, CSS, JS |
+| `paper2notes/design-system/` | Shared design rules, tokens, components and UI kits | HTML, CSS, JS |
 
 | Tracked (edit and commit) | Generated or local (never `git add`) |
 |---|---|
@@ -505,7 +392,7 @@ The F.1 maths content formerly in `paper2mock/` was removed pending a decision a
 
 ## 12. Known gaps
 
-- **No automated layout check.** The alignment rules (stage centering, no stacked `.hud-label`, left-aligned `.def`, no `<br>` in prose, no fixed narrow prose widths) are written-down forms of existing CSS and the Book 2 fix series. The layout regression tests in `paper2notes/scripts/build-books.test.mjs` enforce one primary navigation and a single `aria-current` per page; the other rules still need a test or `ci-check.mjs` lint.
+- **Limited automated layout checks.** `paper2notes/scripts/build-books.test.mjs` enforces one primary navigation and a single `aria-current` per page. Review figure framing, label placement and text flow by hand.
 - **Book 4 look.** Books 2, 4 and 5 link one shared sheet (`notes/css/notes.css`), shared scripts and one vendored KaTeX and three.js. Book 4 still keeps a "Book 4 look" section in `book4/css/book.css` that preserves where it differed from Books 2 and 5 (top bar, check headings, Show answer, deck buttons, section numbers). Removing those rules moves Book 4 onto the shared look and is a visual change to review. Book 2 and Book 4 scene scripts do not use `js/scene-kit.js` yet.
 - **Book 2 shape.** Book 2 is one long page per chapter; the quick-digest and anchor requirements (section 6.8) are the target and apply fully only to Book 4 and 5 style pages.
 - **Unchecked DSE contract.** Nothing verifies that notes references exist in the snapshot or agree with paper2db classification; the snapshot is synced by hand. `ci-check.mjs` skips `_local/` links.
@@ -520,9 +407,7 @@ The F.1 maths content formerly in `paper2mock/` was removed pending a decision a
 - **Source-material rights.** Past papers and QB documents are third-party. Publication scope (public versus local-only) needs an owner decision; the repo already keeps generated crops gitignored except the curated snapshot.
 - **Classification accuracy.** LLM and keyword classification can mis-tag; review gates and overrides mitigate it but the coverage of manual review is open.
 - **Syllabus scope.** The notes publish Books 1–9 (route coverage in `paper2notes/layout/README.md`); other subjects are undecided **(planned)**.
-- **Learner state.** The student notes site has no accounts or server-side progress.
-- **F.1 maths content:** removed from `paper2mock/` pending a decision about whether it belongs in this HKDSE Physics project or a separate offering.
+- **Learner state.** The live student notes site has no accounts or server-side progress.
+- **F.1 maths content:** removed from `paper2mock/`. The [vision](../VISION.md#write-new-papers-that-fit-the-exam) sets the placement rule for a different exam context.
 - **Lint:** add mechanical-rule lint to `ci-check.mjs` (every `data-hud` has a position rule, no `<br>` in prose, no fixed narrow prose widths)?
-- **Phone quiz navigation:** sticky bottom bar, or inline under the item?
-- **Dark mode:** out of scope, or a required token pass?
-- **Design system:** how far does the `paper2notes/design-system/` revamp (friendlier, phone-first, gamified, wrong answers shown as nudges rather than red) replace the tokens and rules in section 6, and which of the two owns the contract?
+- **Dark mode:** should the student site offer it?
