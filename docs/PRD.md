@@ -28,7 +28,7 @@ Live site: https://paper2notes-152505675251.asia-east2.run.app/
 
 ### Non-goals
 
-- Not an LMS: no accounts, grading, server-side progress or teacher dashboard **(planned, if ever)**.
+- Not a general-purpose learning management system.
 - Not a replacement for the HKEAA or the textbook publisher. The pipeline derives crops from published papers; the user is responsible for appropriate use of the source material.
 - Not a generic PDF-to-anything converter. The pipeline is tuned to HKDSE Physics layouts.
 - No native app, no CDN-hosted dependency, no per-chapter visual themes.
@@ -520,7 +520,7 @@ The F.1 maths content formerly in `paper2mock/` was removed pending a decision a
 - **Source-material rights.** Past papers and QB documents are third-party. Publication scope (public versus local-only) needs an owner decision; the repo already keeps generated crops gitignored except the curated snapshot.
 - **Classification accuracy.** LLM and keyword classification can mis-tag; review gates and overrides mitigate it but the coverage of manual review is open.
 - **Syllabus scope.** The notes publish Books 1–9 (route coverage in `paper2notes/layout/README.md`); other subjects are undecided **(planned)**.
-- **Learner state.** Progress and accounts are out of scope; self-checks are stateless.
+- **Learner state.** The student notes site has no accounts or server-side progress.
 - **F.1 maths content:** removed from `paper2mock/` pending a decision about whether it belongs in this HKDSE Physics project or a separate offering.
 - **Lint:** add mechanical-rule lint to `ci-check.mjs` (every `data-hud` has a position rule, no `<br>` in prose, no fixed narrow prose widths)?
 - **Phone quiz navigation:** sticky bottom bar, or inline under the item?

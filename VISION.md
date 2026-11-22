@@ -9,8 +9,9 @@ It owns exactly one thing: the workflow that turns source material into a questi
 HKDSE Physics is the material the workflow uses to prove it can do the work.
 Another subject belongs when it tests or improves the same workflow for the database, notes, and new papers.
 Adding a subject for its own sake is not the goal.
-Student pages hide intake notes, internal paths, item IDs, and draft calculations.
-Teachers can see an item ID and how confidently the system filed it under a topic.
+Student pages hide intake notes, internal paths, and draft calculations.
+The public catalogue at `/qb/` shows item IDs and lets readers copy them.
+Teachers can see how confidently the system filed an item under a topic.
 
 ## Teach what the question tests
 
@@ -20,25 +21,21 @@ An adapted item addresses a common doubt by preserving the idea or trap and writ
 Changing names alone does not make an item new.
 The notes explain common mistakes in plain prose rather than copying protected stems, worked solutions, or examiner commentary.
 A check tests whether a student can apply what the notes teach.
-An interaction earns its place when it helps students understand an idea or challenges them to reason about it.
+An interaction that teaches or assesses a concept earns its place when it helps students understand the idea or reason about it.
 A diagram of moving physics shows the motion.
 
 ## Write new papers that fit the exam
 
 A new paper uses past items to guide what it tests, not as questions to shuffle.
 It stays inside the syllabus and resembles the past papers for that exam, even when the questions are new.
-A different exam context belongs in a separate project on the same site.
-The practice bank uses original questions, not third-party items.
-Existing public past-paper crops can stay as source references, separate from the original practice bank.
+Students practise on original questions or work through real past-paper crops by topic in DSE decks and `/qb/`.
 
 ## Improve the teaching with teacher review
 
 The workflow uses a published answer key when one exists and includes the published percentage correct when available.
-When no published key exists, a model can propose an answer, but a teacher approves it through an alert before grading uses it.
+When no published key exists, a model can propose an answer, but grading uses it only after a teacher approves it.
 Independent reads can inform that review, and teacher feedback guides later model proposals.
-The workflow records wrong answers and looks for the misunderstanding behind them.
-A teacher approves proposed changes to the notes through an alert before the workflow publishes them.
-A student can privately revisit their own wrong answers and the likely reasons without cluttering the notes.
+Feedback on a wrong answer addresses the likely misunderstanding in the current attempt.
 The teacher dashboard supports the notes and papers it manages and does not take priority over making the notes readable.
 
 ## One layout for every book
@@ -56,7 +53,8 @@ It does not republish a reshuffle of existing papers as a new exam.
 Review images belong on the pull request they support, not in the repository.
 
 A change aligns when it improves how the workflow teaches a tested idea, checks understanding, or writes a new paper that fits the exam.
-It aligns when it keeps student pages clear, uses the shared layout, and preserves teacher review of proposed keys and revisions.
-A change should be resisted when it adds content that does not improve the workflow or controls that do not help students think.
-It should be resisted when it copies a source item into the practice bank or grades students with an unapproved model answer.
-It should also be resisted when it bypasses the design system, puts teacher-only details on the student page, or stores review images in the repository.
+It aligns when it keeps student pages clear, uses the shared layout, and preserves teacher approval of model-proposed keys before grading.
+A change should be resisted when it adds content that does not improve the workflow.
+It should be resisted when a teaching or assessment control does not help students think.
+It should be resisted when it presents a copied source item as a new question or grades students with an unapproved model answer.
+It should also be resisted when it bypasses the design system, puts private teacher details on the student page, or stores review images in the repository.
