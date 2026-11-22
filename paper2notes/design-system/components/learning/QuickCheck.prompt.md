@@ -1,4 +1,4 @@
-The one quick-check format for the whole site: a short prompt, optional figure, big tappable options; wrong answers wobble amber (never red) and you retry; right answers show a one-line why and +XP.
+Quick checks use a prompt, an optional figure, and large tappable options. Wrong answers wobble in amber and let the student retry. Right answers show an explanation and XP.
 
 ```jsx
 <QuickCheck prompt="Which arrow is the displacement?"
@@ -7,6 +7,6 @@ The one quick-check format for the whole site: a short prompt, optional figure, 
 <QuickCheck kind="tf" prompt="Distance can be negative." answer={1} why="Distance is a scalar ≥ 0." />
 ```
 
-- Prompt ≤ 12 words. Prefer figure options over text.
+- Follow the [content guidance](../../readme.md#content-fundamentals). Keep interface feedback brief without cutting the question or the explanations students need.
 - XP: 10 first try, −4 per retry, min 2.
 - DSE MC decks reuse it: `figure={<img src=scan>}`, options A–D.

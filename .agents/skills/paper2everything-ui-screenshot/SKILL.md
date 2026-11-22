@@ -161,7 +161,7 @@ Local copies are optional but useful for the author:
 
 ## 7. Verification checklist
 
-Use the [design system](../../../paper2notes/design-system/readme.md) to review shared design and motion. This checklist governs the evidence, not the design rules.
+Use the [design system](../../../paper2notes/design-system/readme.md) to review shared layouts, components, and motion. Use the [vision](../../../VISION.md) to review what the notes and checks teach. Do not cut teaching prose to meet limits on labels or interface feedback. This checklist governs screenshot evidence.
 
 Paste this checklist into the PR body and check every box before marking the PR ready.
 

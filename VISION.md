@@ -21,7 +21,7 @@ They use words or an example, whichever explains the idea better.
 An adapted item addresses a common doubt by preserving the idea or trap and writing a new question around it.
 Changing names alone does not make an item new.
 The notes explain common mistakes in plain prose rather than copying protected stems, worked solutions, or examiner commentary.
-A check tests whether a student can apply what the notes teach.
+A check tests whether a student can apply what the notes teach and explains why wrong options are wrong.
 In the notes, DSE quizzes come after the ideas they test.
 An interaction that teaches or assesses a concept earns its place when it helps students understand the idea or reason about it.
 A diagram of moving physics shows the motion, following the design system's motion rules.
@@ -35,10 +35,10 @@ Students practise on original questions or work through real past-paper crops by
 
 ## Improve the teaching with teacher review
 
-The workflow uses a published answer key when one exists and includes the published percentage correct when available.
-Teacher-managed grading uses only keys a teacher has approved.
-When no published key exists, a model can propose an answer for teacher-managed grading, but a teacher must approve it through an alert before grading.
-Independent model reads advise the teacher but never replace approval, and teacher feedback guides later proposals.
+The workflow uses an official published key without extra teacher approval and includes the published percentage correct when available.
+When no official key exists, a teacher approves any model-proposed key through an alert before using it for teacher-managed grading.
+Independent model reads advise the teacher but never replace that approval.
+Teacher feedback guides later model proposals.
 For now, existing DSE self-checks may mark answers from agreeing model runs without separate teacher approval.
 The workflow records wrong answers and looks for the misunderstanding behind them.
 Feedback on a wrong answer addresses the likely misunderstanding in the current attempt.
@@ -50,7 +50,9 @@ The teacher dashboard supports the notes and papers it manages and does not take
 
 A shared layout comes before work on a book, and every book uses it.
 Edit the shared layout or its source pages, not the generated book pages.
-The [design system](paper2notes/design-system/readme.md) is the sole authority for shared design, including motion.
+This vision defines what the notes and checks teach.
+The [design system](paper2notes/design-system/readme.md) alone governs shared layouts, components, and motion.
+Short labels and interface feedback do not limit or replace teaching prose.
 When a shared pattern gets in the way of learning, change that pattern in the design system rather than bypassing it on one page.
 Pages work at both 1280 by 800 on a laptop and 390 by 844 on a phone.
 
@@ -61,10 +63,11 @@ It does not republish a reshuffle of existing papers as a new exam.
 Review images belong on the pull request they support, not in the repository.
 
 A change aligns when it improves how the workflow teaches a tested idea, checks understanding, or writes a new paper that fits the exam.
-It aligns when it keeps student pages clear, uses the shared layout, and follows the design system for shared design and motion.
-It aligns when it preserves teacher approval for teacher-managed grading and proposed notes revisions.
+It aligns when it presents the teaching students need using the design system's shared layouts, components, and motion.
+It aligns when teachers approve model-proposed keys before teacher-managed grading and proposed notes revisions before publication.
 A change should be resisted when it adds content that does not improve the workflow.
 It should be resisted when a teaching or assessment control does not help students think.
 It should be resisted when it presents a copied source item as a new question.
-It should be resisted when teacher-managed grading uses a key without teacher approval.
-It should also be resisted when it bypasses the design system, puts private teacher details on the student page, or stores review images in the repository.
+It should be resisted when teacher-managed grading uses a model-proposed key without teacher approval.
+It should be resisted when it bypasses shared design rules or cuts teaching prose to fit limits on interface text.
+It should also be resisted when it exposes private teacher details on a student page or stores review images in the repository.

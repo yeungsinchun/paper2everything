@@ -4,7 +4,7 @@ HKDSE Physics study material from past papers: visual notes and classified quest
 
 **Live site:** https://paper2notes-152505675251.asia-east2.run.app/ (the landing page lists every book; no redirect).
 
-The [vision](VISION.md) owns product policy. The [design system](paper2notes/design-system/readme.md) is the sole authority for shared design, including motion.
+The [vision](VISION.md) defines product policy, including what students need to learn. The [design system](paper2notes/design-system/readme.md) governs how shared layouts, components, and motion present it.
 
 ## What is in this repo
 
@@ -14,7 +14,7 @@ The [vision](VISION.md) owns product policy. The [design system](paper2notes/des
 | `paper2db/` | Past-paper (MC, LQ) and question-bank (QB) pipeline, classified by syllabus section | Python 3, PyMuPDF, Pillow, tesseract, optional LLM API | [`paper2db/README.md`](paper2db/README.md), [`paper2db/AGENTS.md`](paper2db/AGENTS.md) |
 | `paper2mock/` | Reserved for possible future work after removal of the F.1 maths content; see the [exam placement rule](VISION.md#write-new-papers-that-fit-the-exam) | — | [`paper2mock/AGENTS.md`](paper2mock/AGENTS.md) |
 | `docs/` | Architecture map, board notes | Markdown | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| `paper2notes/design-system/` | Authority for shared design and motion | HTML/CSS/JS | [`paper2notes/design-system/readme.md`](paper2notes/design-system/readme.md) |
+| `paper2notes/design-system/` | Authority for shared layouts, components, and motion | HTML/CSS/JS | [`paper2notes/design-system/readme.md`](paper2notes/design-system/readme.md) |
 
 ## Repository layout
 

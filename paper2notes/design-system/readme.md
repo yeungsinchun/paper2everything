@@ -18,15 +18,15 @@ This is a **revamp**, not a recreation. The existing site (flat paper, Palatino 
 ---
 
 ## CONTENT FUNDAMENTALS
-**Rule: if a student wouldn't read it, delete it.** Figures carry the explanation; words only label.
-- **Length caps.** Headings ≤ 5 words. Figure captions: one line, ≤ 12 words. Quick-check prompt ≤ 12 words. "Why" feedback ≤ 8 words. Button labels 1–2 words.
+The [vision](../../VISION.md) defines what students need to learn, including why wrong options are wrong. The design system governs how shared layouts, components, and motion present that material.
+- **Short interface text.** Keep headings to five words, figure captions to one line of up to 12 words, and button labels to one or two words. Keep result messages brief. These limits do not apply to teaching prose, question stems, or explanations of wrong options.
 - **Never on student pages:** hours, syllabus PDF names, `paper2db §05–12`, topic run-on lists, provenance, "Welcome to…", instructions on how to use the site.
 - **Voice:** second person, present tense, calm coach. Short fragments are fine: "Start → end, straight line."
-- **Wrong answers are nudges:** "Not quite. Try another." Never "Wrong!", never red.
+- **Wrong-answer interface feedback is a nudge:** "Not quite. Try another." Never "Wrong!", never red.
 - **Casing:** Sentence case for titles and buttons. UPPERCASE only for tiny `.p2n-label` kickers ("QUICK CHECK", "EXAM TRAP").
 - **Symbols over words:** `→`, `×`, `≥`, units in mono. Physics symbols italic serif (KaTeX) and colour-keyed to the figure.
 - **No emoji.** Icons come from Lucide.
-- Examples — ✗ "Book 2 · 10 chapters · 50 h · Ch.1 Position & displacement → Ch.10 Gravitation · Syllabus II (ch2.pdf)" → ✓ "Force & Motion". ✗ "Correct! The answer is B because…" → ✓ "Back at the start → zero. +10 XP".
+- Examples — ✗ "Book 2 · 10 chapters · 50 h · Ch.1 Position & displacement → Ch.10 Gravitation · Syllabus II (ch2.pdf)" → ✓ "Force & Motion". Use a short result message such as "Correct. +10 XP" alongside the explanation.
 
 ## VISUAL FOUNDATIONS
 - **Colour.** Brand teal (`--teal-600 #137568`, kept from the original `#0f5c54`, brightened). Warm paper page `--paper #FAF7F0`, white cards. Sun yellow = XP/reward, flame orange = streak. Feedback: green `--ok`, amber `--nudge` (red is reserved for force vectors). One hue per book (`--book2` blue, `--book4` violet, `--book5` rose) used only on its icon + progress ring.
