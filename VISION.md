@@ -22,8 +22,9 @@ An adapted item addresses a common doubt by preserving the idea or trap and writ
 Changing names alone does not make an item new.
 The notes explain common mistakes in plain prose rather than copying protected stems, worked solutions, or examiner commentary.
 A check tests whether a student can apply what the notes teach.
+In the notes, DSE quizzes come after the ideas they test.
 An interaction that teaches or assesses a concept earns its place when it helps students understand the idea or reason about it.
-A diagram of moving physics shows the motion.
+A diagram of moving physics shows the motion, following the design system's motion rules.
 
 ## Write new papers that fit the exam
 
@@ -36,9 +37,9 @@ Students practise on original questions or work through real past-paper crops by
 
 The workflow uses a published answer key when one exists and includes the published percentage correct when available.
 Teacher-managed grading uses only keys a teacher has approved.
-When no published key exists, a model can propose an answer, but a teacher approves it through an alert before it is used for teacher-managed grading.
-Independent reads can inform that review, and teacher feedback guides later model proposals.
-For now, existing DSE self-checks may use keys backed by agreeing model runs without separate teacher approval.
+When no published key exists, a model can propose an answer for teacher-managed grading, but a teacher must approve it through an alert before grading.
+Independent model reads advise the teacher but never replace approval, and teacher feedback guides later proposals.
+For now, existing DSE self-checks may mark answers from agreeing model runs without separate teacher approval.
 The workflow records wrong answers and looks for the misunderstanding behind them.
 Feedback on a wrong answer addresses the likely misunderstanding in the current attempt.
 A teacher approves proposed changes to the notes through an alert before the workflow publishes them.
@@ -49,7 +50,7 @@ The teacher dashboard supports the notes and papers it manages and does not take
 
 A shared layout comes before work on a book, and every book uses it.
 Edit the shared layout or its source pages, not the generated book pages.
-The [design-system folder](paper2notes/design-system/) is the sole source of truth for shared design.
+The [design system](paper2notes/design-system/readme.md) is the sole authority for shared design, including motion.
 When a shared pattern gets in the way of learning, change that pattern in the design system rather than bypassing it on one page.
 Pages work at both 1280 by 800 on a laptop and 390 by 844 on a phone.
 
@@ -60,7 +61,8 @@ It does not republish a reshuffle of existing papers as a new exam.
 Review images belong on the pull request they support, not in the repository.
 
 A change aligns when it improves how the workflow teaches a tested idea, checks understanding, or writes a new paper that fits the exam.
-It aligns when it keeps student pages clear, uses the shared layout, and preserves teacher review of keys for teacher-managed grading and of proposed notes revisions.
+It aligns when it keeps student pages clear, uses the shared layout, and follows the design system for shared design and motion.
+It aligns when it preserves teacher approval for teacher-managed grading and proposed notes revisions.
 A change should be resisted when it adds content that does not improve the workflow.
 It should be resisted when a teaching or assessment control does not help students think.
 It should be resisted when it presents a copied source item as a new question.

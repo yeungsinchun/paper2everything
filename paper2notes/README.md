@@ -58,6 +58,8 @@ See `layout/README.md` for generation paths, validation coverage, and existing e
 
 ## Shared assets
 
+The [design system](design-system/readme.md) is the sole authority for shared design and motion. The production stylesheets implement that policy; they do not set it. Production serves KaTeX and three.js from `notes/vendor/`. Asset URLs in design-system examples do not set production hosting requirements.
+
 Every book links one copy of the shared styles, scripts and vendored libraries. A book holds only its own content and a thin book sheet. `scripts/checks/ci-check.mjs` fails a book that keeps its own copy of any of these files, or links a page to anything other than the shared copy.
 Book 6 and Book 9 are the exception: their pages keep their own `notes.css` and `p2n.css` design sheets and do not load the shared sheet. `scripts/checks/ci-check.mjs` allows those four files by exact path.
 
@@ -94,17 +96,17 @@ A chapter page (`notes/book<N>/ch<NN>-<slug>/<page>.html`) links them in this or
 <script src="js/diagrams3d.js"></script>
 ```
 
-The thin book sheet for a new book `N`:
+Use the book identity colours defined by the design system in the thin book sheet for a new book `N`:
 
 ```css
 /* Book N sheet: loaded after ../../css/notes.css. */
 :root {
-  --tone: #2A62A8;        /* or var(--bookN) once the design system defines it */
-  --tone-soft: #E6EEF8;
+  --tone: var(--bookN);
+  --tone-soft: var(--bookN-soft);
 }
 ```
 
-`--tone` colours the kicker, section numbers and chapter-card numbers. Change a shared rule in `notes/css/notes.css`, for every book at once, rather than overriding it in one book. A DSE deck that has no prebuilt PDFs can carry `data-quiz-scan-export` to get an "Export PDF" button that prints its scans.
+`--tone` colours the kicker, section numbers and chapter-card numbers. Change shared design rules in the design system. Apply them in the shared stylesheet rather than overriding them in one book. A DSE deck that has no prebuilt PDFs can carry `data-quiz-scan-export` to get an "Export PDF" button that prints its scans.
 
 ## Question-bank usability audit
 
