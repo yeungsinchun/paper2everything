@@ -35,8 +35,10 @@ Students practise on original questions or work through real past-paper crops by
 ## Improve the teaching with teacher review
 
 The workflow uses a published answer key when one exists and includes the published percentage correct when available.
-When no published key exists, a model can propose an answer, but a teacher approves it through an alert before grading uses it.
+Teacher-managed grading uses only keys a teacher has approved.
+When no published key exists, a model can propose an answer, but a teacher approves it through an alert before it is used for teacher-managed grading.
 Independent reads can inform that review, and teacher feedback guides later model proposals.
+For now, existing DSE self-checks may use keys backed by agreeing model runs without separate teacher approval.
 The workflow records wrong answers and looks for the misunderstanding behind them.
 Feedback on a wrong answer addresses the likely misunderstanding in the current attempt.
 A teacher approves proposed changes to the notes through an alert before the workflow publishes them.
@@ -47,7 +49,7 @@ The teacher dashboard supports the notes and papers it manages and does not take
 
 A shared layout comes before work on a book, and every book uses it.
 Edit the shared layout or its source pages, not the generated book pages.
-The design-system folder is the source of truth for shared design.
+The [design-system folder](paper2notes/design-system/) is the sole source of truth for shared design.
 When a shared pattern gets in the way of learning, change that pattern in the design system rather than bypassing it on one page.
 Pages work at both 1280 by 800 on a laptop and 390 by 844 on a phone.
 
@@ -58,8 +60,9 @@ It does not republish a reshuffle of existing papers as a new exam.
 Review images belong on the pull request they support, not in the repository.
 
 A change aligns when it improves how the workflow teaches a tested idea, checks understanding, or writes a new paper that fits the exam.
-It aligns when it keeps student pages clear, uses the shared layout, and preserves teacher review of proposed keys and notes revisions.
+It aligns when it keeps student pages clear, uses the shared layout, and preserves teacher review of keys for teacher-managed grading and of proposed notes revisions.
 A change should be resisted when it adds content that does not improve the workflow.
 It should be resisted when a teaching or assessment control does not help students think.
-It should be resisted when it presents a copied source item as a new question or grades students with an unapproved model answer.
+It should be resisted when it presents a copied source item as a new question.
+It should be resisted when teacher-managed grading uses a key without teacher approval.
 It should also be resisted when it bypasses the design system, puts private teacher details on the student page, or stores review images in the repository.
