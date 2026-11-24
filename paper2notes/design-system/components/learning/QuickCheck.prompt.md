@@ -1,7 +1,7 @@
-Authored concept checks use a prompt, an optional figure, and large tappable options. Wrong answers wobble in amber and let the student retry. Right answers show an explanation and XP.
+Authored concept checks use a prompt, an optional figure, and large tappable options. Wrong answers wobble in amber and show “Not quite. Try another.” In the examples below, the explanation in `why` appears only after the student picks the correct answer.
 
 ```jsx
-<QuickCheck prompt="A runner follows a curved path. Which arrow shows the displacement?"
+<QuickCheck prompt="A runner follows a curved path and finishes at a different point from the start. Which arrow shows the displacement?"
   options={[
     { label: "A: Along the curved path" },
     { label: "B: Straight from start to finish" },
@@ -14,6 +14,6 @@ Authored concept checks use a prompt, an optional figure, and large tappable opt
 ```
 
 - Follow the [content guidance](../../readme.md#content-fundamentals). Keep interface feedback brief without cutting the question or its teaching prose.
-- Authored concept checks explain why each wrong option is wrong.
+- See the [vision](../../../../VISION.md#teach-what-the-question-tests) for what checks teach.
 - XP: 10 first try, −4 per retry, min 2.
-- Existing DSE MC decks can reuse the layout with a scan and A–D options. Keep their feedback without requiring explanations for each wrong option.
+- Existing DSE MC decks can reuse the layout with a scan and A–D options.

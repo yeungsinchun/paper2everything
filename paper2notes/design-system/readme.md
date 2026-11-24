@@ -18,7 +18,7 @@ This is a **revamp**, not a recreation. The existing site (flat paper, Palatino 
 ---
 
 ## CONTENT FUNDAMENTALS
-The [vision](../../VISION.md) defines what students need to learn, including explanations for wrong options in authored concept checks. The design system governs how shared layouts, components, and motion present that material.
+The [vision](../../VISION.md#teach-what-the-question-tests) defines what students need to learn. The design system governs how shared layouts, components, and motion present that material.
 - **Short interface text.** Keep headings to five words, figure captions to one line of up to 12 words, and button labels to one or two words. Keep result messages brief. These limits do not apply to teaching prose, question stems, or explanations of wrong options.
 - **Never on student pages:** hours, syllabus PDF names, `paper2db §05–12`, topic run-on lists, provenance, "Welcome to…", instructions on how to use the site.
 - **Voice:** second person, present tense, calm coach. Short fragments are fine: "Start → end, straight line."
@@ -55,7 +55,7 @@ Namespace: `window.Paper2NotesDesignSystem_ff940d`.
 - game: **StatPill**, **XPBar**, **AchievementBadge**, **AchievementToast**
 - nav: **ChapterCard**, **TopBar**
 
-Mapping from the original site: `.check` and `.quiz-slides` can share the QuickCheck layout. Existing DSE decks keep their feedback without requiring explanations for each wrong option. Other mappings: `.lo-block` → LearningObjectives; `figure.fig`/`.stage` → FigureFrame; `.eq` → Formula; `.tip`/`.trap` → Trap; `.chapter-cards`/`.book-cards` → ChapterCard; `.topbar` → TopBar.
+Mapping from the original site: `.check` and `.quiz-slides` can share the QuickCheck layout. Other mappings: `.lo-block` → LearningObjectives; `figure.fig`/`.stage` → FigureFrame; `.eq` → Formula; `.tip`/`.trap` → Trap; `.chapter-cards`/`.book-cards` → ChapterCard; `.topbar` → TopBar.
 
 ### Intentional additions
 Not in the source; added for the brief: StatPill, XPBar, AchievementBadge, AchievementToast (gamification), HelpBubble ("Stuck?" pointer to notes locations), ProgressRing (mastery on cards), Icon (Lucide wrapper).
