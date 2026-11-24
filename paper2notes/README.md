@@ -58,7 +58,7 @@ See `layout/README.md` for generation paths, validation coverage, and existing e
 
 ## Shared assets
 
-The [vision](../VISION.md) defines what students need to learn. The [design system](design-system/readme.md) governs presentation in shared layouts, components, and motion. The production stylesheets apply those rules. Production serves KaTeX and three.js from `notes/vendor/`. Asset URLs in design-system examples do not set production hosting requirements.
+The [vision](../VISION.md) defines what students need to learn. The [design system](design-system/readme.md) governs presentation in shared layouts, components, and motion. Production serves KaTeX and three.js from `notes/vendor/`. Asset URLs in design-system examples do not set production hosting requirements.
 
 Every book links one copy of the shared styles, scripts and vendored libraries. A book holds only its own content and a thin book sheet. `scripts/checks/ci-check.mjs` fails a book that keeps its own copy of any of these files, or links a page to anything other than the shared copy.
 Book 6 and Book 9 are the exception: their pages keep their own `notes.css` and `p2n.css` design sheets and do not load the shared sheet. `scripts/checks/ci-check.mjs` allows those four files by exact path.

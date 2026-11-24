@@ -21,8 +21,9 @@ They use words or an example, whichever explains the idea better.
 An adapted item addresses a common doubt by preserving the idea or trap and writing a new question around it.
 Changing names alone does not make an item new.
 The notes explain common mistakes in plain prose rather than copying protected stems, worked solutions, or examiner commentary.
-A check tests whether a student can apply what the notes teach and explains why wrong options are wrong.
+An authored concept check tests what the notes teach and explains why each wrong option is wrong.
 In the notes, DSE quizzes come after the ideas they test.
+Existing DSE decks keep their feedback without requiring explanations for each wrong option.
 An interaction that teaches or assesses a concept earns its place when it helps students understand the idea or reason about it.
 A diagram of moving physics shows the motion, following the design system's motion rules.
 
@@ -41,7 +42,7 @@ Independent model reads advise the teacher but never replace that approval.
 Teacher feedback guides later model proposals.
 For now, existing DSE self-checks may mark answers from agreeing model runs without separate teacher approval.
 The workflow records wrong answers and looks for the misunderstanding behind them.
-Feedback on a wrong answer addresses the likely misunderstanding in the current attempt.
+In authored concept checks, feedback on a wrong answer addresses the likely misunderstanding in the current attempt.
 A teacher approves proposed changes to the notes through an alert before the workflow publishes them.
 Students can privately revisit their own wrong answers and their likely causes without cluttering the notes.
 The teacher dashboard supports the notes and papers it manages and does not take priority over making the notes readable.

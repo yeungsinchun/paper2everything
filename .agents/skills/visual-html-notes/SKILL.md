@@ -5,7 +5,7 @@ description: Write visual-first HTML notes under notes/** as three.js diagrams, 
 
 # Visual HTML notes
 
-Paths in this skill are relative to `paper2notes/` (so `notes/` means `paper2notes/notes/`). Follow the [vision](../../../VISION.md) for what students need to learn, including why wrong options are wrong. Follow the [design system](../../../paper2notes/design-system/readme.md) for presentation in shared layouts, components, and motion. Keep the explanations students need beyond short labels and interface feedback.
+Paths in this skill are relative to `paper2notes/` (so `notes/` means `paper2notes/notes/`). Follow the [vision](../../../VISION.md) for what students need to learn. Explain wrong options in authored concept checks, not as a requirement for existing DSE decks. Follow the [design system](../../../paper2notes/design-system/readme.md) for shared presentation. Keep teaching explanations separate from short labels and interface feedback. Follow its [static figure rule](../../../paper2notes/design-system/readme.md#visual-foundations) for WebGL and reduced motion.
 
 Book pages are generated. Edit `layout/pages/` or `layout/book.html`, then run `node paper2notes/scripts/build-books.mjs`. Open the generated chapter `index.html` in a browser. Do not edit generated HTML under `notes/book*/`. Intake is `notes/_source/<book-ch>/`. Student pages must not show intake, OCR, "book cut", textbook-order ledes, or other meta chrome; keep provenance in `_source` or HTML comments. Follow the [vision](../../../VISION.md) for item IDs: omit them from teaching prose, not the public catalogue.
 
