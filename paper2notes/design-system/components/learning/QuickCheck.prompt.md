@@ -1,9 +1,15 @@
 Authored concept checks use a prompt, an optional figure, and large tappable options. Wrong answers wobble in amber and let the student retry. Right answers show an explanation and XP.
 
 ```jsx
-<QuickCheck prompt="Which arrow is the displacement?"
-  options={[{ label: "A" }, { label: "B" }, { label: "C" }]}
-  answer={1} why="Start → end, straight line." xp={10} />
+<QuickCheck prompt="A runner follows a curved path. Which arrow shows the displacement?"
+  options={[
+    { label: "A: Along the curved path" },
+    { label: "B: Straight from start to finish" },
+    { label: "C: Straight from finish to start" },
+  ]}
+  answer={1}
+  why="A follows the route, not the straight change in position. B points from start to finish. C reverses that direction."
+  xp={10} />
 <QuickCheck kind="tf" prompt="Distance can be negative." answer={1} why="Distance is a scalar ≥ 0." />
 ```
 

@@ -21,7 +21,8 @@ They use words or an example, whichever explains the idea better.
 An adapted item addresses a common doubt by preserving the idea or trap and writing a new question around it.
 Changing names alone does not make an item new.
 The notes explain common mistakes in plain prose rather than copying protected stems, worked solutions, or examiner commentary.
-An authored concept check tests what the notes teach and explains why each wrong option is wrong.
+A check tests whether a student can apply what the notes teach.
+An authored concept check explains why each wrong option is wrong.
 In the notes, DSE quizzes come after the ideas they test.
 Existing DSE decks keep their feedback without requiring explanations for each wrong option.
 An interaction that teaches or assesses a concept earns its place when it helps students understand the idea or reason about it.
