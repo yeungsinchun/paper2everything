@@ -13,7 +13,7 @@ Authored concept checks use a prompt, an optional figure, and large tappable opt
 <QuickCheck kind="tf" prompt="Distance can be negative." answer={1} why="Distance is a scalar ≥ 0." />
 ```
 
-- Follow the [content guidance](../../readme.md#content-fundamentals). Keep interface feedback brief without cutting the question or its teaching prose.
+- Follow the [content guidance](../../readme.md#content-fundamentals).
 - See the [vision](../../../../VISION.md#teach-what-the-question-tests) for what checks teach.
 - XP: 10 first try, −4 per retry, min 2.
 - Existing DSE MC decks can reuse the layout with a scan and A–D options.

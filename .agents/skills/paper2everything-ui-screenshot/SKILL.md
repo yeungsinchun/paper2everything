@@ -161,7 +161,7 @@ Local copies are optional but useful for the author:
 
 ## 7. Verification checklist
 
-Use the [design system](../../../paper2notes/design-system/readme.md) to review shared layouts, components, and motion. Use the [vision](../../../VISION.md) to review what the notes and checks teach. Do not cut teaching prose to meet limits on labels or interface feedback. This checklist governs screenshot evidence.
+Use the [design system](../../../paper2notes/design-system/readme.md) to review shared layouts, components, and motion. Use the [vision](../../../VISION.md) to review what the notes and checks teach. This checklist governs screenshot evidence.
 
 For affected figures, check the [static figure rule](../../../paper2notes/design-system/readme.md#visual-foundations) with WebGL unavailable and with reduced motion requested.
 
