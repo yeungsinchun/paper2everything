@@ -50,7 +50,7 @@ Name the physics, not a private nickname. Bad: "where the EM cut sits". Good: "N
 
 ## Worked concept check
 
-Pull stem and options from the textbook figure, `problems.md`, QB, or DSE. Every distractor must be a real mix-up from this section. Classified paper scans belong in the end-of-section quizzes (see AGENTS.md), not in these in-flow checks.
+Every distractor must be a real mix-up from this section. Classified paper scans belong in the end-of-section quizzes (see AGENTS.md), not in these in-flow checks.
 
 Worked item after Fig. 25.2: "Which of the following is correct about radiation?"
 

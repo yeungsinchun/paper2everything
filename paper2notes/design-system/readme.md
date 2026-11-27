@@ -26,7 +26,7 @@ The [vision](../../VISION.md#teach-what-the-question-tests) defines what student
 - **Casing:** Sentence case for titles and buttons. UPPERCASE only for tiny `.p2n-label` kickers ("QUICK CHECK", "EXAM TRAP").
 - **Symbols over words:** `→`, `×`, `≥`, units in mono. Physics symbols italic serif (KaTeX) and colour-keyed to the figure.
 - **No emoji.** Icons come from Lucide.
-- Examples — ✗ "Book 2 · 10 chapters · 50 h · Ch.1 Position & displacement → Ch.10 Gravitation · Syllabus II (ch2.pdf)" → ✓ "Force & Motion". Keep result messages such as "Correct. +10 XP" separate from any teaching explanation.
+- Examples — ✗ "Book 2 · 10 chapters · 50 h · Ch.1 Position & displacement → Ch.10 Gravitation · Syllabus II (ch2.pdf)" → ✓ "Force & Motion". Example result message: "Correct. +10 XP".
 
 ## VISUAL FOUNDATIONS
 - **Colour.** Brand teal (`--teal-600 #137568`, kept from the original `#0f5c54`, brightened). Warm paper page `--paper #FAF7F0`, white cards. Sun yellow = XP/reward, flame orange = streak. Feedback: green `--ok`, amber `--nudge` (red is reserved for force vectors). One hue per book (`--book2` blue, `--book4` violet, `--book5` rose) used only on its icon + progress ring.
