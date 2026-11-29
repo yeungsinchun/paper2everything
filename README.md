@@ -24,7 +24,7 @@ paper2everything/
 ├── docs/                        ARCHITECTURE.md, lavish-notes-boards.md
 ├── paper2notes/
 │   ├── layout/                  arrangement, components/, books.json, pages/ (source for every book page)
-│   ├── notes/                   the site: landing, book1–book9/ (generated), qb/, dse/ snapshot
+│   ├── notes/                   the site: landing, book1–book9/ (generated), qb/, dse/ snapshot, mock/
 │   │   └── _source/<book-ch>/   intake (ocr.md, outline.md, problems.md, images/, INDEX.md)
 │   ├── scripts/                 build-books.mjs, build-books.test.mjs, checks/, build/ (sync-dse.sh, inject-commit-footer.mjs), audit/
 │   ├── anchors/                 ids.lock.json, moves.json (anchor-id rules; see anchors/README.md)
@@ -37,7 +37,8 @@ paper2everything/
 │   ├── schemas/                 JSON schemas
 │   ├── qb-web-ui-staging/       staged crops and metadata for the /qb UI
 │   └── tests/                   pipeline output trees (mostly gitignored)
-└── .github/workflows/           deploy-notes Cloud Run publication
+├── paper2mock/                  F.1 maths LaTeX sources; see paper2mock/README.md
+└── .github/workflows/           deploy-notes publication and check-mock-papers
 ```
 
 ## Prerequisites
@@ -127,6 +128,7 @@ The image also serves the F.1 maths PDFs tracked in `paper2notes/notes/mock/f1/t
 | `paper2db/qb-web-ui-staging/` (crops and metadata only) | `.audit/` harness output |
 | `paper2notes/notes/dse/{mc,lq}/<section>/` snapshot (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) | |
 | `paper2notes/scripts/checks/leak/` (`fingerprints.v1.json.gz` + `baseline.json`) | |
+| `paper2notes/notes/mock/f1/test1/` catalog and published PDFs | |
 
 ## Checks and deploy
 
