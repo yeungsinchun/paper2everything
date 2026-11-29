@@ -1,5 +1,5 @@
-/* Paper2Notes shared notes sheet: every book page links this first.
-   Contract (docs/PRD.md section 6, paper2notes/README.md "Shared assets"):
+/* Paper2Notes shared notes sheet.
+   Default link order (paper2notes/README.md "Shared assets"):
      <link rel="stylesheet" href="<up to notes/>css/notes.css">
      <link rel="stylesheet" href="../css/book.css">        thin book sheet: --tone, --tone-soft, book-only rules
      <link rel="stylesheet" href="css/notes.css">          optional chapter sheet: that chapter's figures only

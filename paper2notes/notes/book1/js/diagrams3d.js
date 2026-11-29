@@ -1,6 +1,6 @@
 /* Book 1 stage runner, shared by every chapter.
 
-   Markup (PRD 6.5):
+   Markup:
      <figure class="fig" id="...">
        <div class="visual play stage" id="x-vis" data-autoplay data-scene="name">
          <canvas class="scene-canvas" aria-label="what the figure shows"></canvas>
