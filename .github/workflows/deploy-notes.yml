@@ -17,7 +17,6 @@ on:
       - "paper2notes/notes/**"
       - "paper2notes/layout/**"
       - "paper2notes/scripts/build-books.mjs"
-      - "paper2notes/scripts/checks/check-mock-papers.py"
       - "paper2notes/deploy/cloudrun/**"
       - ".dockerignore"
       - ".github/workflows/deploy-notes.yml"

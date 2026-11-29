@@ -3,7 +3,6 @@ name: check-mock-papers
 on:
   pull_request:
     paths:
-      - "paper2mock/f1/**"
       - "paper2notes/notes/index.html"
       - "paper2notes/notes/mock/**"
       - "paper2notes/deploy/cloudrun/**"
