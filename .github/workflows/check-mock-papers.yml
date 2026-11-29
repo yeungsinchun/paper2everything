@@ -1,0 +1,32 @@
+name: check-mock-papers
+
+on:
+  pull_request:
+    paths:
+      - "paper2mock/f1/**"
+      - "paper2notes/notes/index.html"
+      - "paper2notes/notes/mock/**"
+      - "paper2notes/deploy/cloudrun/**"
+      - "paper2notes/scripts/checks/check-mock-papers.py"
+      - ".dockerignore"
+      - ".github/workflows/check-mock-papers.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Check mock papers in the site image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Build the site image
+        run: docker build -f paper2notes/deploy/cloudrun/Dockerfile -t paper2notes-test .
+      - name: Start the site and check the catalog and PDFs
+        run: |
+          docker run --detach --rm --name paper2notes-test --publish 127.0.0.1:8080:8080 paper2notes-test
+          trap 'docker stop paper2notes-test' EXIT
+          url=http://127.0.0.1:8080/
+          curl --fail --silent --show-error --retry 5 --retry-connrefused --output /dev/null "$url"
+          python3 paper2notes/scripts/checks/check-mock-papers.py "$url"

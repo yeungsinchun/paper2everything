@@ -17,6 +17,7 @@ on:
       - "paper2notes/notes/**"
       - "paper2notes/layout/**"
       - "paper2notes/scripts/build-books.mjs"
+      - "paper2notes/scripts/checks/check-mock-papers.py"
       - "paper2notes/deploy/cloudrun/**"
       - ".dockerignore"
       - ".github/workflows/deploy-notes.yml"
@@ -64,3 +65,8 @@ jobs:
           url="$(gcloud run services describe "$GCP_RUN_SERVICE" --project "$GCP_PROJECT_ID" --region "$GCP_REGION" \
             --format='value(status.url)')"
           echo "url=$url/" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the F.1 maths mock papers on the public site
+        env:
+          SITE_URL: ${{ steps.site.outputs.url }}
+        run: python3 paper2notes/scripts/checks/check-mock-papers.py "$SITE_URL"

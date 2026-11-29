@@ -43,7 +43,7 @@ The leak edge has a drift check (`python3 paper2db/scripts/leak_fingerprints.py 
 | `paper2notes/scripts/checks/leak-check.mjs` | Node | imported by `ci-check.mjs`; runnable on its own | L1–L4 protected-text findings, minus `scripts/checks/leak/baseline.json` allowances; level definitions in the script header |
 | `paper2db/scripts/leak_fingerprints.py` | Python 3 | run by hand with `--check` | writes the tracked `paper2notes/scripts/checks/leak/fingerprints.v1.json.gz` (salted 8-grams + numsets) from `qb-web-ui-staging/` and `paper2notes/notes/qb/data/` |
 | `paper2notes/deploy/cloudrun/` | Docker, nginx, gcloud | `deploy.sh` (inject `deploy-commit-footer` + build/push/roll out), `provision.sh` (one-time GCP setup), `Dockerfile` `ARG GIT_COMMIT` fallback | Cloud Run service `paper2notes` in `asia-east2` (every deployed HTML carries muted `deployed commit: <6-char>` footer; see `paper2notes/deploy/cloudrun/README.md`) |
-| `paper2mock/` | [Reserved project directory](#4-paper2mock) | — | — |
+| [`paper2mock/`](#4-paper2mock) | LaTeX (LuaLaTeX) | `f1/test1/<set>/{question-paper,marking-scheme}/main.tex` | Tracked PDFs at `paper2notes/notes/mock/f1/test1/pdf/` |
 
 ## Data-dependency diagram
 
@@ -231,15 +231,17 @@ promises a Tesseract OCR step that the script does not run.
 
 ### 4. paper2mock
 
-The directory remains for possible future work after removal of its F.1 maths
-content. Follow the [vision](../VISION.md#write-new-papers-that-fit-the-exam) for exam placement.
+F.1 maths lives in a separate project under the [exam placement rule](../VISION.md#write-new-papers-that-fit-the-exam).
+Its catalog at `/mock/f1/test1/` links 10 question papers and 10 marking schemes.
+Cloud Run serves the tracked PDFs without compiling LaTeX.
+See [`paper2mock/README.md`](../paper2mock/README.md) for the sources and original release.
 
 ### 5. Automated workflows
 
-The only root workflow is `.github/workflows/deploy-notes.yml`. It publishes
-`paper2notes` to Cloud Run when its configured paths change on `main`.
-The notes check, quiz audits, leak checks and paper2db scripts remain runnable
-by hand. The repository has no automated test workflows.
+`.github/workflows/deploy-notes.yml` publishes `paper2notes` to Cloud Run when configured paths change on `main`.
+It checks the F.1 maths catalog and all 20 PDF links after deployment.
+`.github/workflows/check-mock-papers.yml` runs the same check against the site image on relevant pull requests.
+Run the general notes check, quiz audits, leak checks and paper2db scripts by hand.
 
 ### 6. Cloud Run deploy
 
