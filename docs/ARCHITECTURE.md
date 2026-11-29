@@ -361,8 +361,8 @@ book (Books 2 and 4) or per chapter (Book 5, on the shared scene kit).
 `.gitignore` files overlap. `deploy.sh` still describes a standalone `paper2notes/` build.
 The Dockerfile's root-relative `COPY` paths require the monorepo context.
 
-**A13. No automated checks remain.** The repository has no automated check or
-test workflows. paper2db outputs can still be built by hand.
+**A13. General checks still run by hand.** The [mock workflow](../.github/workflows/check-mock-papers.yml) checks the F.1 maths catalog and PDFs.
+Run the general notes checks and build paper2db outputs by hand.
 
 **A14. Developer docs leak into the student site, and docs drift.** The public
 landing page `paper2notes/notes/index.html` explains the paper2db pipeline and

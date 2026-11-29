@@ -116,4 +116,5 @@ See `deploy/cloudrun/README.md` for Cloud Run hosting and `../docs/ARCHITECTURE.
 
 ## Checks
 
-The repository has no automated check workflows. Run `node scripts/checks/ci-check.mjs` by hand; see `../docs/ARCHITECTURE.md` §5 for the remaining deploy workflow.
+The [mock workflow](../.github/workflows/check-mock-papers.yml) checks the F.1 maths catalog and PDF links on relevant pull requests.
+Run the general notes check by hand with `node scripts/checks/ci-check.mjs` from `paper2notes/`.

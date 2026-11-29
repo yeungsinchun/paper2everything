@@ -5,7 +5,8 @@ on:
     paths:
       - "paper2notes/notes/index.html"
       - "paper2notes/notes/mock/**"
-      - "paper2notes/deploy/cloudrun/**"
+      - "paper2notes/deploy/cloudrun/Dockerfile"
+      - "paper2notes/deploy/cloudrun/nginx.conf"
       - "paper2notes/scripts/checks/check-mock-papers.py"
       - ".dockerignore"
       - ".github/workflows/check-mock-papers.yml"
