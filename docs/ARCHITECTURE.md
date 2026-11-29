@@ -23,9 +23,7 @@ reads paper2notes' committed publication mirrors (`paper2notes/notes/qb/data/`)
 and writes the tracked `paper2notes/scripts/checks/leak/fingerprints.v1.json.gz` that
 `paper2notes/scripts/checks/leak-check.mjs` consumes. The two edges run in opposite
 directions, so paper2notes and paper2db are mutually dependent. The local crop
-sync still relies on an undeclared filesystem layout. `paper2mock/` remains as
-a project directory after removal of its F.1 maths content.
-The [vision](../VISION.md#write-new-papers-that-fit-the-exam) governs exam placement.
+sync still relies on an undeclared filesystem layout.
 CI checks published crop classifications and availability through the guard described in §2.
 The leak edge has a drift check (`python3 paper2db/scripts/leak_fingerprints.py --check`).
 
@@ -45,7 +43,7 @@ The leak edge has a drift check (`python3 paper2db/scripts/leak_fingerprints.py 
 | `paper2notes/scripts/checks/leak-check.mjs` | Node | imported by `ci-check.mjs`; runnable on its own | L1–L4 protected-text findings, minus `scripts/checks/leak/baseline.json` allowances; level definitions in the script header |
 | `paper2db/scripts/leak_fingerprints.py` | Python 3 | run by hand with `--check` | writes the tracked `paper2notes/scripts/checks/leak/fingerprints.v1.json.gz` (salted 8-grams + numsets) from `qb-web-ui-staging/` and `paper2notes/notes/qb/data/` |
 | `paper2notes/deploy/cloudrun/` | Docker, nginx, gcloud | `deploy.sh` (inject `deploy-commit-footer` + build/push/roll out), `provision.sh` (one-time GCP setup), `Dockerfile` `ARG GIT_COMMIT` fallback | Cloud Run service `paper2notes` in `asia-east2` (every deployed HTML carries muted `deployed commit: <6-char>` footer; see `paper2notes/deploy/cloudrun/README.md`) |
-| `paper2mock/` | Reserved for possible future work after removal of the F.1 maths content; see the [exam placement rule](../VISION.md#write-new-papers-that-fit-the-exam) | — | — |
+| `paper2mock/` | [Reserved project directory](#4-paper2mock) | — | — |
 
 ## Data-dependency diagram
 

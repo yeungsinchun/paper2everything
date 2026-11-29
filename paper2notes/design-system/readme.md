@@ -1,8 +1,6 @@
 # paper2notes Design System
 
-Design system for **paper2notes** — visual HKDSE Physics notes built *backwards* from the question bank and DSE past papers: the notes contain just enough to answer every problem in the bank, and nothing else.
-
-This is a **revamp**, not a recreation. The existing site (flat paper, Palatino serif, teal top bar, text-heavy book cards) is the starting point; this system replaces it with a friendly, figure-first, gamified look that works on phones first and can later become native iOS/Android apps.
+This guide owns the shared design rules for **paper2notes**. The examples show a figure-first design that uses progress and rewards.
 
 ## Sources
 - GitHub: https://github.com/yeungsinchun/paper2everything (monorepo, `main`) — explore it for real chapter content, figure code and quiz behaviour.
@@ -10,17 +8,16 @@ This is a **revamp**, not a recreation. The existing site (flat paper, Palatino 
   - `paper2db/` — classified DSE MC/LQ banks + QB items (future source for the "Stuck?" pointer).
 - Live site: https://paper2notes-152505675251.asia-east2.run.app/
 
-## Products
-- **Notes website** (now) — Home → Book → Chapter/section pages with figures, quick checks, DSE MC/LQ decks, learning objectives.
+## Site surfaces
+- **Notes website** — Home → Book → Chapter/section pages with figures, quick checks, DSE MC/LQ decks, learning objectives.
 - **Question bank** (`/qb/`) — DSE + QB selector.
-- **Apps** (later) — same tokens/components, native shells.
 
 ---
 
 ## CONTENT FUNDAMENTALS
 The [vision](../../VISION.md#teach-what-the-question-tests) defines what students need to learn. The design system governs how shared layouts, components, and motion present that material.
 - **Short interface text.** Keep headings to five words, figure captions to one line of up to 12 words, and button labels to one or two words. Keep result messages brief. These limits do not apply to teaching prose, question stems, or explanations of wrong options.
-- **Never on student pages:** hours, syllabus PDF names, `paper2db §05–12`, topic run-on lists, provenance, "Welcome to…", instructions on how to use the site.
+- **Never on student pages:** hours, syllabus PDF names, `paper2db §05–12`, topic run-on lists, internal source notes, "Welcome to…", instructions on how to use the site.
 - **Voice:** second person, present tense, calm coach. Short fragments are fine: "Start → end, straight line."
 - **Wrong-answer interface feedback is a nudge:** "Not quite. Try another." Never "Wrong!", never red.
 - **Casing:** Sentence case for titles and buttons. UPPERCASE only for tiny `.p2n-label` kickers ("QUICK CHECK", "EXAM TRAP").

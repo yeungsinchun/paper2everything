@@ -1,6 +1,6 @@
 # paper2notes
 
-Convert HKDSE Physics source material into HTML notes that prioritize interactive and non-interactive visual diagrams, keep prose minimal, and include concept checks.
+Convert HKDSE Physics source material into HTML notes with diagrams and concept checks. Follow the [vision](../VISION.md#teach-what-the-question-tests) for what the notes teach.
 
 ## Sources (local, not committed)
 
@@ -15,7 +15,7 @@ Convert HKDSE Physics source material into HTML notes that prioritize interactiv
 
 ## Notes
 
-Published HTML notes live under `notes/`. Follow textbook order; prefer visual animation over text.
+Published HTML notes live under `notes/`. Follow textbook order.
 
 ## Shared book layout
 
@@ -58,10 +58,9 @@ See `layout/README.md` for generation paths, validation coverage, and existing e
 
 ## Shared assets
 
-The [vision](../VISION.md) defines what students need to learn. The [design system](design-system/readme.md) governs presentation in shared layouts, components, and motion. Production serves KaTeX and three.js from `notes/vendor/`. Asset URLs in design-system examples do not set production hosting requirements.
+The [design system](design-system/readme.md) governs presentation in shared layouts, components, and motion. Production serves KaTeX and three.js from `notes/vendor/`. Asset URLs in design-system examples do not set production hosting requirements.
 
-Every book links one copy of the shared styles, scripts and vendored libraries. A book holds only its own content and a thin book sheet. `scripts/checks/ci-check.mjs` fails a book that keeps its own copy of any of these files, or links a page to anything other than the shared copy.
-Book 6 and Book 9 are the exception: their pages keep their own `notes.css` and `p2n.css` design sheets and do not load the shared sheet. `scripts/checks/ci-check.mjs` allows those four files by exact path.
+Link shared styles, scripts, and vendored libraries unless the [layout guide](layout/README.md#existing-validation-exceptions) lists an exception. That guide also records the limits of `scripts/checks/ci-check.mjs`.
 
 | Shared file (under `notes/`) | What it holds |
 |---|---|
