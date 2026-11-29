@@ -26,6 +26,7 @@ class Links(HTMLParser):
 
 
 DOCUMENT_KINDS = ("question-paper", "marking-scheme")
+SET_NUMBER = re.compile(r"\bset[\W_]*([0-9]+)\b", re.IGNORECASE)
 
 
 def document_kinds(text):
@@ -117,6 +118,8 @@ def check_catalog(url):
             or any(kinds not in columns for kinds in expected_columns)):
         raise ValueError(f"{url}: expected a set column and one column for each document type")
     set_column = columns.index(set())
+    if not re.search(r"\bsets?\b", header[set_column].text, re.IGNORECASE):
+        raise ValueError(f"{url}: expected a heading that identifies the set column")
     pdf_columns = {kind: columns.index({kind}) for kind in DOCUMENT_KINDS}
 
     remaining = set(range(1, 11))
@@ -125,8 +128,10 @@ def check_catalog(url):
         if len(cells) != 3:
             raise ValueError(f"{url}: expected one set label and two PDF cells in each row")
         cell = cells[set_column]
-        numbers = re.findall(r"\b[0-9]+\b", cell.text)
-        if cell.tag != "th" or cell.scope not in (None, "row") or len(numbers) != 1:
+        heading = cell.text.strip()
+        numbers = re.findall(r"[0-9]+", heading)
+        if (cell.tag != "th" or cell.scope not in (None, "row") or len(numbers) != 1
+                or (heading != numbers[0] and SET_NUMBER.findall(heading) != numbers)):
             raise ValueError(f"{url}: expected a set number in the row heading")
         number = int(numbers[0])
         if number not in remaining:
@@ -141,8 +146,8 @@ def check_catalog(url):
             link = cell.links[0]
             name = (link.label or "").strip() or link.text.strip()
             named_kinds = document_kinds(name)
-            named_sets = {int(value) for value in re.findall(r"\bset[\W_]*([0-9]+)\b", name, re.IGNORECASE)}
-            if not name or named_kinds - {kind} or named_sets - {number}:
+            named_sets = {int(value) for value in SET_NUMBER.findall(name)}
+            if named_kinds != {kind} or named_sets != {number}:
                 raise ValueError(f"{url}: invalid link name for Set {number} / {kind}: {name!r}")
             expected[pdf] += 1
 
