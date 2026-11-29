@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Check the F.1 maths catalog and all 20 linked PDFs over HTTP."""
 
+from __future__ import annotations
+
 import argparse
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
@@ -22,15 +25,27 @@ class Links(HTMLParser):
                 self.hrefs.append(href)
 
 
+DOCUMENT_KINDS = ("question-paper", "marking-scheme")
+
+
+def document_kinds(text):
+    words = re.sub(r"[\W_]+", " ", text.casefold())
+    return {kind for kind in DOCUMENT_KINDS if re.search(rf"\b{kind.replace('-', ' ')}s?\b", words)}
+
+
+@dataclass
+class Link:
+    href: str
+    label: str | None
+    text: str = ""
+
+
 @dataclass
 class Cell:
     tag: str
     scope: str | None
     text: str = ""
-    links: list[tuple[str, str | None]] = field(default_factory=list)
-
-    def heading(self):
-        return self.tag, self.scope, " ".join(self.text.split())
+    links: list[Link] = field(default_factory=list)
 
 
 class Catalog(Links):
@@ -40,6 +55,7 @@ class Catalog(Links):
         self.rows = []
         self.row = None
         self.cell = None
+        self.link = None
 
     def handle_starttag(self, tag, attrs):
         super().handle_starttag(tag, attrs)
@@ -57,8 +73,10 @@ class Catalog(Links):
             self.cell = Cell(tag, attrs.get("scope"))
             self.row.append(self.cell)
         elif self.cell is not None and tag == "a" and attrs.get("href"):
-            label = None if attrs.get("aria-labelledby") else attrs.get("aria-label")
-            self.cell.links.append((attrs["href"], label))
+            if (attrs.get("aria-labelledby") or "").strip():
+                raise ValueError("Cannot check a catalog link named by aria-labelledby")
+            self.link = Link(attrs["href"], attrs.get("aria-label"))
+            self.cell.links.append(self.link)
 
     def handle_endtag(self, tag):
         if tag == "table":
@@ -67,10 +85,14 @@ class Catalog(Links):
             self.row = None
         if tag in ("th", "td", "tr", "table"):
             self.cell = None
+        if tag in ("a", "th", "td", "tr", "table"):
+            self.link = None
 
     def handle_data(self, data):
         if self.cell is not None:
             self.cell.text += data
+        if self.link is not None:
+            self.link.text += data
 
 
 def read_page(url, parser):
@@ -85,24 +107,43 @@ def read_page(url, parser):
 def check_catalog(url):
     catalog = Catalog()
     page_url = read_page(url, catalog)
-    columns = ("Question paper", "Marking scheme")
     if len(catalog.rows) != 11:
         raise ValueError(f"{url}: expected a header and 10 set rows")
     header, *rows = catalog.rows
-    if [cell.heading() for cell in header] != [("th", "col", name) for name in ("Set", *columns)]:
-        raise ValueError(f"{url}: expected Set, Question paper, and Marking scheme columns")
+    columns = [document_kinds(cell.text) for cell in header]
+    expected_columns = [set(), *({kind} for kind in DOCUMENT_KINDS)]
+    if (len(columns) != len(expected_columns)
+            or any(cell.tag != "th" or cell.scope not in (None, "col") for cell in header)
+            or any(kinds not in columns for kinds in expected_columns)):
+        raise ValueError(f"{url}: expected a set column and one column for each document type")
+    set_column = columns.index(set())
+    pdf_columns = {kind: columns.index({kind}) for kind in DOCUMENT_KINDS}
 
+    remaining = set(range(1, 11))
     expected = Counter()
-    for number, cells in enumerate(rows, start=1):
-        if len(cells) != 3 or cells[0].heading() != ("th", "row", str(number)):
-            raise ValueError(f"{url}: expected a row for Set {number} with two PDF columns")
-        for cell, column in zip(cells[1:], columns):
-            kind = column.lower().replace(" ", "-")
+    for cells in rows:
+        if len(cells) != 3:
+            raise ValueError(f"{url}: expected one set label and two PDF cells in each row")
+        cell = cells[set_column]
+        numbers = re.findall(r"\b[0-9]+\b", cell.text)
+        if cell.tag != "th" or cell.scope not in (None, "row") or len(numbers) != 1:
+            raise ValueError(f"{url}: expected a set number in the row heading")
+        number = int(numbers[0])
+        if number not in remaining:
+            raise ValueError(f"{url}: unexpected or repeated Set {number}")
+        remaining.remove(number)
+
+        for kind, column in pdf_columns.items():
+            cell = cells[column]
             pdf = urljoin(url, f"pdf/mock{number}-{kind}.pdf")
-            label = f"Open PDF: Set {number} {column.lower()}"
-            links = [(urljoin(page_url, href), name) for href, name in cell.links]
-            if cell.tag != "td" or links != [(pdf, label)]:
-                raise ValueError(f"{url}: expected Set {number} / {column} to link to {pdf} as {label!r}")
+            if cell.tag != "td" or len(cell.links) != 1 or urljoin(page_url, cell.links[0].href) != pdf:
+                raise ValueError(f"{url}: expected Set {number} / {kind} to link to {pdf}")
+            link = cell.links[0]
+            name = (link.label or "").strip() or link.text.strip()
+            named_kinds = document_kinds(name)
+            named_sets = {int(value) for value in re.findall(r"\bset[\W_]*([0-9]+)\b", name, re.IGNORECASE)}
+            if not name or named_kinds - {kind} or named_sets - {number}:
+                raise ValueError(f"{url}: invalid link name for Set {number} / {kind}: {name!r}")
             expected[pdf] += 1
 
     links = (urljoin(page_url, href) for href in catalog.hrefs)
