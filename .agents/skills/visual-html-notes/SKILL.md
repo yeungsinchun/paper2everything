@@ -7,7 +7,7 @@ description: Write visual-first HTML notes under notes/** as three.js diagrams, 
 
 Paths in this skill are relative to `paper2notes/` (so `notes/` means `paper2notes/notes/`). Follow the [vision](../../../VISION.md#teach-what-the-question-tests) for what students need to learn. Follow the [design system](../../../paper2notes/design-system/readme.md) for shared presentation. Follow its [static figure rule](../../../paper2notes/design-system/readme.md#visual-foundations) for WebGL and reduced motion.
 
-Book pages are generated. Edit `layout/pages/` or `layout/book.html`, then run `node paper2notes/scripts/build-books.mjs`. Open the generated chapter `index.html` in a browser. Do not edit generated HTML under `notes/book*/`. Intake is `notes/_source/<book-ch>/`. Student pages must not show intake, OCR, "book cut", textbook-order ledes, or other meta chrome; keep provenance in `_source` or HTML comments. Follow the [vision](../../../VISION.md) for item IDs.
+Book pages are generated. Edit `layout/pages/` or `layout/book.html`, then run `node paper2notes/scripts/build-books.mjs`. Open the generated chapter `index.html` in a browser. Do not edit generated HTML under `notes/book*/`. Intake is `notes/_source/<book-ch>/`. Follow the [vision](../../../VISION.md#build-the-workflow-not-a-catalogue-of-subjects) for student pages and item IDs. Keep provenance in `_source` or HTML comments. Omit editorial labels such as "book cut" and ledes that describe textbook order.
 
 ## Worked page (25.1 knockout)
 

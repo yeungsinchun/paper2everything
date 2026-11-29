@@ -4,7 +4,7 @@ This guide owns the shared design rules for **paper2notes**. The examples show a
 
 ## Sources
 - GitHub: https://github.com/yeungsinchun/paper2everything (monorepo, `main`) — explore it for real chapter content, figure code and quiz behaviour.
-  - `paper2notes/notes/` — the live notes site (Books 1–9 + QB; book pages are generated from `paper2notes/layout/`, which owns the template). Styles: shared `paper2notes/notes/css/notes.css` plus a thin `book*/css/book.css` (exceptions are listed in `paper2notes/README.md`, Shared assets). Quiz logic: shared `notes/js/checks.js`. Home: `paper2notes/notes/index.html`.
+  - `paper2notes/notes/` — the live notes site (Books 1–9 + QB; book pages are generated from `paper2notes/layout/`, which owns the template). Styles: shared `paper2notes/notes/css/notes.css` plus a thin `book*/css/book.css` (see the [layout guide](../layout/README.md#existing-validation-exceptions) for exceptions). Quiz logic: shared `notes/js/checks.js`. Home: `paper2notes/notes/index.html`.
   - `paper2db/` — classified DSE MC/LQ banks + QB items (future source for the "Stuck?" pointer).
 - Live site: https://paper2notes-152505675251.asia-east2.run.app/
 
@@ -17,7 +17,7 @@ This guide owns the shared design rules for **paper2notes**. The examples show a
 ## CONTENT FUNDAMENTALS
 The [vision](../../VISION.md#teach-what-the-question-tests) defines what students need to learn. The design system governs how shared layouts, components, and motion present that material.
 - **Short interface text.** Keep headings to five words, figure captions to one line of up to 12 words, and button labels to one or two words. Keep result messages brief. These limits do not apply to teaching prose, question stems, or explanations of wrong options.
-- **Never on student pages:** hours, syllabus PDF names, `paper2db §05–12`, topic run-on lists, internal source notes, "Welcome to…", instructions on how to use the site.
+- **Never on student pages:** hours, topic run-on lists, "Welcome to…", instructions on how to use the site. See the [vision](../../VISION.md#build-the-workflow-not-a-catalogue-of-subjects) for source details and item IDs.
 - **Voice:** second person, present tense, calm coach. Short fragments are fine: "Start → end, straight line."
 - **Wrong-answer interface feedback is a nudge:** "Not quite. Try another." Never "Wrong!", never red.
 - **Casing:** Sentence case for titles and buttons. UPPERCASE only for tiny `.p2n-label` kickers ("QUICK CHECK", "EXAM TRAP").
@@ -30,7 +30,7 @@ The [vision](../../VISION.md#teach-what-the-question-tests) defines what student
 - **Figure palette = meaning.** `--fig-force` red, `--fig-velocity` blue, `--fig-accel` orange, `--fig-displacement` violet, `--fig-distance` cyan (dashed), `--fig-energy` gold, `--fig-field` teal, particles α/β/γ, p/n/e (from the original Book 5 tokens). The same quantity is the same colour on every chapter, in formulas and in legends.
 - **Type.** Fredoka (display: headings, buttons, card titles), Nunito (body), JetBrains Mono (numbers, XP, codes). KaTeX for maths. All Google Fonts — see caveats.
 - **Figure guideline.** 480-wide SVG viewBox. Strokes: hair 1.5 (guides/axes, `--fig-guide`), main 2.5 (objects, `--fig-ink`), bold 4 (vectors). Filled arrowhead 10, dots r6, round caps. Labels are symbols (italic serif, quantity colour) or one word in Nunito 700 14px. White background, no gradients, no drop shadows inside figures. 3D (three.js) stages follow the same palette.
-- **Animation.** Figures: one scene ≈ `--fig-anim` 1.4s, steps of 0.4s (draw object → grow vector → label), ease-out, play once then show Replay (never loop). UI: `--dur-fast` 120ms hover/press, `--dur` 240ms open/close, `--dur-slow` 600ms spring pops (XP, toasts). `prefers-reduced-motion` zeroes durations.
+- **Animation.** Figures: one scene ≈ `--fig-anim` 1.4s, steps of 0.4s (draw object → grow vector → label), ease-out. Play a clip with a clear ending once, then show Replay inside the figure frame. Figures such as the EM wave may show continuous motion. Do not add Replay to continuous figures. UI: `--dur-fast` 120ms hover/press, `--dur` 240ms open/close, `--dur-slow` 600ms spring pops (XP, toasts). `prefers-reduced-motion` zeroes durations.
 - **Camera.** Keep the camera fixed for flat figures. Do not add drag rotation or zoom to those figures.
 - **Static figures.** Show a readable static figure when WebGL is unavailable or the reader requests reduced motion.
 - **Surfaces & cards.** White card, 2px `--line` border, radius 20 (`--radius-lg`); no left-border accent bars. Pressable things carry a flat 3px bottom "edge" (`--edge`, `--edge-brand`) and sink 3px on press. Floating things (bubble, toast) use `--shadow-pop`.
