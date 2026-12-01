@@ -71,14 +71,14 @@ for (const selection of manifest.pages) {
       } else {
         assert(state.result === (wrong ? 'wrong' : 'right') && state.disabled && state.feedback === (wrong ? `Not quite. It is ${key}.` : 'Right.'), 'QB grading');
       }
-      return state.result;
+      return state.result ?? null;
     }
     const firstResult = await checkQb(selection.mc[0], true);
     await page.click('#mc-quiz [data-quiz-next]');
     assert(await page.eval(() => document.querySelector('#mc-quiz .quiz-status').textContent) === `2 of ${mcCount}`, 'next slide');
     await checkQb(selection.mc[1], false);
     await page.click('#mc-quiz [data-quiz-prev]');
-    assert(await page.eval(() => document.querySelector('#mc-quiz .is-current').dataset.quizResult) === firstResult, 'answer state survives navigation');
+    assert(await page.eval(() => document.querySelector('#mc-quiz .is-current').dataset.quizResult ?? null) === firstResult, 'answer state survives navigation');
     await page.click('#mc-quiz [data-quiz-prev]');
     assert(await page.eval(() => document.querySelector('#mc-quiz .quiz-status').textContent) === `${mcCount} of ${mcCount}`, 'previous slide wraps');
     const firstDse = atomic.find(it => it.type === 'mc');
