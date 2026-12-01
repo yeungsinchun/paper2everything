@@ -4,7 +4,7 @@
 
 The site links to both PDFs for each set at `/mock/f1/test1/`. It serves the tracked PDFs in [`paper2notes/notes/mock/f1/test1/pdf/`](../paper2notes/notes/mock/f1/test1/pdf/) without running LaTeX.
 
-The initial copies come from `question-papers.zip` and `marking-schemes.zip` in the [original GitHub release](https://github.com/yeungsinchun/paper2everything/releases/tag/build-2224da779fa6c43b61e71dc50d2ff5b1dc1f4dfb). The release uses the same LaTeX sources as this directory.
+The initial copies come from `question-papers.zip` and `marking-schemes.zip` in the [original GitHub release](https://github.com/yeungsinchun/paper2everything/releases/tag/build-2224da779fa6c43b61e71dc50d2ff5b1dc1f4dfb).
 
 ## Build and check
 

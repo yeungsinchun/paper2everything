@@ -27,7 +27,7 @@ Every deployed HTML page (all `paper2notes/notes/**/*.html` except `_source`/`_l
 
 `.github/workflows/deploy-notes.yml` runs `deploy.sh` when configured paths change on `main`, or through a manual request.
 Those paths include notes, layout sources, the compiler, deployment files, `.dockerignore`, and the workflow. It authenticates with Workload Identity Federation, so no cloud key is stored anywhere; the two GitHub secrets `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_DEPLOYER_SERVICE_ACCOUNT` are resource names printed by `provision.sh`.
-After deployment, the workflow checks `/mock/f1/test1/` and all 20 linked PDFs. The `check-mock-papers` workflow runs the same check on the site image before merge.
+After deployment, the workflow checks `/mock/f1/test1/` and all 20 linked PDFs. The `check-mock-papers` workflow runs the same check on the site image. It runs only for the pull request paths in that workflow.
 
 Access model:
 
