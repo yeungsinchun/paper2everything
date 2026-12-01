@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const script = readFileSync(new URL('./elective-practice.browser.mjs', import.meta.url), 'utf8');
 const manifest = JSON.parse(readFileSync(new URL('../practice/electives.json', import.meta.url), 'utf8'));
+const { atomic } = JSON.parse(readFileSync(new URL('../notes/qb/data/electives.json', import.meta.url), 'utf8'));
 const cwd = fileURLToPath(new URL('../../', import.meta.url));
 const env = { ...process.env, CHROME_DEVTOOLS_AXI_SESSION: process.env.CHROME_DEVTOOLS_AXI_SESSION || 'p2e-elective-check' };
 const call = (args, input) => execFileSync('chrome-devtools-axi', args, { cwd, env, input, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
@@ -21,7 +22,11 @@ for (const [width, height, spec] of [[1280, 800, '1280x800x1'], [390, 844, '390x
   const summary = JSON.parse(summaryLine.slice(8));
   assert.deepEqual(summary.failures, [], `Browser failures at ${width}×${height}`);
   assert.equal(summary.pages, manifest.pages.length);
-  for (const kind of ['mc', 'lq']) assert.equal(summary[kind], manifest.pages.reduce((sum, page) => sum + page[kind].length, 0));
+  for (const kind of ['mc', 'lq']) {
+    const qb = manifest.pages.reduce((sum, page) => sum + page[kind].length, 0);
+    const dse = atomic.filter(it => it.type === kind).reduce((sum, it) => sum + it.routes.length, 0);
+    assert.equal(summary[kind], qb + dse);
+  }
   const rows = output.split('\n').filter(line => line.startsWith('PASS '));
   assert.equal(rows.length, manifest.pages.length);
   for (const row of rows) {
@@ -30,5 +35,6 @@ for (const [width, height, spec] of [[1280, 800, '1280x800x1'], [390, 844, '390x
     assert.equal(state.height, height);
   }
   assert.ok(output.split('\n').some(line => line.startsWith('REFERENCE ')), 'Missing Book 1 regression comparison');
+  assert.ok(output.split('\n').some(line => line.startsWith('BANK ')), 'Missing question bank checks');
 }
 console.log('Both viewport checks passed, including the unchanged Book 1 reference behavior.');

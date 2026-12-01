@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, relative, resolve, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadAtomicWorld, renderAtomicWorld } from './render-atomic-world.mjs';
 
 export const project = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const layoutDir = join(project, 'layout');
@@ -185,10 +186,10 @@ export function loadLayout(root = layoutDir) {
     if (!/^book[1-9]\d*$/.test(id) || !book || typeof book.label !== 'string' || typeof book.icon !== 'string' ||
         Object.keys(book).some(key => !['label', 'icon'].includes(key))) throw new Error(`Invalid book identity: ${id}`);
   }
-  return { template, books, components, arrangement };
+  return { template, books, components, arrangement, atomicWorld: loadAtomicWorld() };
 }
 export const defaultFooter = Object.freeze({ commit: 'local', subject: '' });
-export function renderPage(page, { template, books }, footer = defaultFooter) {
+export function renderPage(page, { template, books, atomicWorld }, footer = defaultFooter) {
   const book = page.route.split('/')[0];
   const config = books[book];
   if (!config) throw new Error(`${page.route}: unknown book`);
@@ -215,6 +216,7 @@ export function renderPage(page, { template, books }, footer = defaultFooter) {
   // Component placeholders are already resolved. Replace only these values.
   // Lesson text is a replacement value, so braces inside a lesson stay literal.
   const slots = Object.fromEntries(slotNames.map(name => [name, normalizeSlot(page[name])]));
+  slots.content = renderAtomicWorld(slots.content, page.route, root, atomicWorld);
   const pathPicker = `<script src="${escape(root)}js/path-picker.js" data-manifest="${escape(root)}js/path-manifest.json" data-current="${escape(page.route)}" defer></script>`;
   const values = { ...slots, title: escape(page.title), root, home, book, label: escape(config.label), icon: escape(config.icon), navigation, mainClass: mainClasses[page.type], deployCommit: escape(footer.commit), deploySubject: footer.subject ? ` <span class="deploy-commit-subject">${footer.subject}</span>` : '', pathPicker };
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {

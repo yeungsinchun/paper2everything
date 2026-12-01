@@ -6,7 +6,7 @@ FROM node:24-alpine AS book-layout
 WORKDIR /site
 COPY paper2notes/notes/ ./notes/
 COPY paper2notes/layout/ ./layout/
-COPY paper2notes/scripts/build-books.mjs ./scripts/build-books.mjs
+COPY paper2notes/scripts/build-books.mjs paper2notes/scripts/render-atomic-world.mjs ./scripts/
 RUN node scripts/build-books.mjs
 
 FROM nginxinc/nginx-unprivileged:stable-alpine

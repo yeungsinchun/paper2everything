@@ -17,6 +17,7 @@ on:
       - "paper2notes/notes/**"
       - "paper2notes/layout/**"
       - "paper2notes/scripts/build-books.mjs"
+      - "paper2notes/scripts/render-atomic-world.mjs"
       - "paper2notes/deploy/cloudrun/**"
       - ".dockerignore"
       - ".github/workflows/deploy-notes.yml"

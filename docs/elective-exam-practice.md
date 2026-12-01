@@ -28,19 +28,27 @@ Elective comparison: https://paper2notes-152505675251.asia-east2.run.app/book8/c
 - The next-page link follows that lesson section.
 - Inline concept checks exist, but they are not the reference page's exam-practice sections.
 
-The landing page and `docs/PRD.md` identify Books 6–9 as electives.
+The landing page identifies Books 6–9 as electives.
 The 15 existing “Check the goals” MC headings occur only in Books 1 and 5.
 The resolved label decision renames those headings and uses “Multiple Choice” for the new elective sections.
 The rename leaves unrelated goal labels alone.
 
 ## Implementation and source limits
 
-I added the existing quiz surface to all 41 elective lesson pages.
-Each page has two real MC questions.
-Forty pages also have one real LQ question and its marking scheme.
-The totals are **82 MC placements and 40 LQ placements**.
-They represent **120 distinct questions: 82 MC and 38 LQ**.
+All 41 elective lessons use the existing quiz surface.
+The reviewed question-bank set contributes **82 MC placements and 40 LQ placements**.
+Those placements represent **120 distinct QB questions: 82 MC and 38 LQ**.
 Two LQ questions serve more than one related section.
+
+The approved Atomic World set adds **128 MC and 16 LQ** to the question bank.
+It covers English Paper 2 Section B from 2012–2026 and the sample.
+Each set has eight MC and one LQ.
+All 128 MC scans keep the printed A–D choices, including figures.
+They omit only the separate response marks.
+Book 7 shows **126 MC and 15 LQ** from that set across its nine lessons.
+The question bank keeps three cross-topic questions without assigning them to individual lessons.
+Both sources remain separate under Past papers and Question-bank sets in `/qb/`.
+Each classified card links to its matching lessons.
 
 **No section lacks both MC and LQ sources.**
 **One section lacks an LQ source: Book 6 Section 1.2, Celestial bodies.**
@@ -50,15 +58,27 @@ Its MC deck works normally.
 No other elective section is in that state.
 The mapping notes below identify questions that also use material from another section.
 
-These are existing **question-bank questions, not DSE Paper 2 past-paper questions**.
-The repository's classified DSE stores do not provide elective Paper 2 coverage.
-The pages and exported question sheets identify the question-bank source honestly.
-The pages offer scan-based PDF export because no matching section or chapter PDFs exist.
+Books 6, 8 and 9 use only the reviewed QB set.
+This change does not publish other Paper 2 reviews.
+Book 7 labels HKDSE and QB questions separately in each deck and in the question-sheet export.
+The export includes both parts of the one split DSE question.
 
-The shared quiz script reads each new MC key from its slide's `data-quiz-answer` attribute.
-The source corpus supplies every key.
-LQ decks never add MC answer buttons.
-They reveal the existing marking scheme through the site's disclosure component.
+The [elective catalog](../paper2notes/notes/qb/data/electives.json) supplies shared crop paths and lesson mappings.
+Do not add another DSE copy to the core Paper 1 stores.
+The `atomic-world:mc` and `atomic-world:lq` slots expand inside the existing Book 7 decks at build time.
+The local review record holds source and crop provenance outside the served tree.
+I compared the 128 MC images, 17 LQ image parts and 14 schemes pixel by pixel with the accepted 170-page PDF.
+The site restores the clipped baseline of option D for 2023 question 2.1 from its source page.
+The accepted PDF has SHA-256 `be86df2e3ce425d82973012c7d6705ce556af1fcdffb9ba10d220e509981462b`.
+The original files, local PDFs and boards remain unchanged.
+
+The shared quiz script reads each verified key from its slide's `data-quiz-answer` attribute.
+The QB corpus supplies QB keys.
+The site uses **96 DSE MC keys and 12 LQ schemes** from 2012–2018 and 2021–2025.
+The 2019 and 2020 schemes remain in the local review record pending a publication decision.
+No verified scheme is available for 2026 or the sample.
+Across those four sets, 32 MC questions are ungraded and four LQ questions show a missing-scheme notice.
+LQ decks reveal the available scheme on request and never add MC answer buttons.
 The new practice sections use their lesson topic instead of showing an invented learning-objective label, “LO 0”.
 
 The reviewed mapping lives in `paper2notes/practice/electives.json`.
@@ -71,6 +91,12 @@ Pixel comparison verifies all 158 published images against their recorded source
 Three scans split their parser headers across page breaks.
 I checked all 120 question headers before removing them.
 I changed no source corpus files and added no extraction or classification pipeline.
+
+The QB slides and cards mark the missing diagram for `PHY16011121` and unreadable option C for `PHY16021122`.
+Those two slides do not accept answers.
+The `PHY18023106` answer shows the reviewed source supplement and notes three missing equations.
+Three other QB schemes mark malformed symbols.
+Two stems mark blank Chinese terms; the English is intact.
 
 I rebuilt the generated pages from `paper2notes/layout/pages/`.
 I updated the recorded page checks for the intended changes.
@@ -115,17 +141,17 @@ Overview, map, and summary pages link to practice rather than containing questio
 | `book6/ch04-starlight-messengers-from-the-stars/4-3.html` | 2 | 1 |
 | `book6/ch04-starlight-messengers-from-the-stars/index.html` | 0 | 0 |
 | `book6/index.html` | 0 | 0 |
-| `book7/ch01-photoelectric-effect/1-1.html` | 2 | 1 |
-| `book7/ch01-photoelectric-effect/1-2.html` | 2 | 1 |
+| `book7/ch01-photoelectric-effect/1-1.html` | 11 | 5 |
+| `book7/ch01-photoelectric-effect/1-2.html` | 15 | 2 |
 | `book7/ch01-photoelectric-effect/index.html` | 0 | 0 |
-| `book7/ch02-atomic-models-and-spectra/2-1.html` | 2 | 1 |
-| `book7/ch02-atomic-models-and-spectra/2-2.html` | 2 | 1 |
-| `book7/ch02-atomic-models-and-spectra/2-3.html` | 2 | 1 |
+| `book7/ch02-atomic-models-and-spectra/2-1.html` | 18 | 1 |
+| `book7/ch02-atomic-models-and-spectra/2-2.html` | 22 | 1 |
+| `book7/ch02-atomic-models-and-spectra/2-3.html` | 20 | 9 |
 | `book7/ch02-atomic-models-and-spectra/index.html` | 0 | 0 |
-| `book7/ch03-nanotechnology/3-1.html` | 2 | 1 |
-| `book7/ch03-nanotechnology/3-2.html` | 2 | 1 |
-| `book7/ch03-nanotechnology/3-3.html` | 2 | 1 |
-| `book7/ch03-nanotechnology/3-4.html` | 2 | 1 |
+| `book7/ch03-nanotechnology/3-1.html` | 13 | 1 |
+| `book7/ch03-nanotechnology/3-2.html` | 24 | 3 |
+| `book7/ch03-nanotechnology/3-3.html` | 13 | 1 |
+| `book7/ch03-nanotechnology/3-4.html` | 8 | 1 |
 | `book7/ch03-nanotechnology/index.html` | 0 | 0 |
 | `book7/ch03-nanotechnology/summary.html` | 0 | 0 |
 | `book8/ch01-lighting/1-1.html` | 2 | 1 |
@@ -154,7 +180,10 @@ Overview, map, and summary pages link to practice rather than containing questio
 | `book9/ch03-ionizing-medical-imaging/index.html` | 0 | 0 |
 | `book9/index.html` | 0 | 0 |
 
-## Reviewed elective mappings
+Book 7's counts combine QB and DSE. Each lesson has 2 QB MC and 1 QB LQ.
+The other lessons use QB only. All 41 elective lessons show **208 MC and 55 LQ placements** in total.
+
+## Reviewed QB mappings
 
 The item records supply the original bank, document, page numbers, and hashes for every identifier below.
 
@@ -205,14 +234,15 @@ The item records supply the original bank, document, page numbers, and hashes fo
 ## Validation
 
 - Build: `node paper2notes/scripts/build-books.mjs` passes for all 195 routes.
-- Layout and source-contract tests: `node --test paper2notes/scripts/build-books.test.mjs` passes all 10 tests.
+- Layout, chapter structure and catalog tests pass: `node --test paper2notes/scripts/build-books.test.mjs paper2notes/scripts/chapter-presentation.test.mjs paper2notes/scripts/path-picker.test.mjs`.
 - Source-image comparison: all 158 published images exactly match their recorded source rectangles.
-- Protected-text check: `node paper2notes/scripts/checks/leak-check.mjs` passes, with 1193 existing numeric-overlap warnings.
-- Structural check: `node paper2notes/scripts/checks/ci-check.mjs` still reports the existing Book 1 copy of `js/checks.js`.
+- Protected-text check: `node paper2notes/scripts/checks/leak-check.mjs` passes, with 1190 numeric-overlap warnings.
+- Structural check: `node paper2notes/scripts/checks/ci-check.mjs` reports the same 34 shared asset issues as `origin/main`, in Books 1, 6 and 9.
 - Quiz audit: `node paper2notes/scripts/checks/quiz-audit.mjs` reports zero page problems and two existing answer-store disagreements.
 - The existing disagreements are `dse-mc-2013-1` (page key A, store B) and `dse-mc-2021-3` (page key A, store C).
 - Browser driver: all 41 elective lessons pass at 1280×800 and 390×844.
-- Browser checks cover image loading, wrong/correct grading, saved answers, navigation, LQ disclosures, and question-sheet export.
+- Browser checks cover image loading, grading, saved answers, navigation, LQ disclosures, and question-sheet export.
+- The question-bank browser checks cover both source filters, full-size crop links, scheme links, lesson links, and separate selection counts.
 - On the one gap page the browser checks also require the plain statement and the absence of an LQ deck.
 - The layout tests require an LQ heading and deck only where the manifest lists LQ sources, and the gap statement where it lists none.
 - Book 1 regression: question identifiers, counts, PDF links, navigation, and existing answer behavior match before and after.

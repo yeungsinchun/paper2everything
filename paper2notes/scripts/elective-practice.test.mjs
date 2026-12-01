@@ -8,6 +8,7 @@ import { loadPages, loadLayout, renderPage, project, notesDir } from './build-bo
 // The generated student HTML and this reviewed selection manifest are public output contracts.
 // Browser interaction tests live in elective-practice.browser.mjs.
 const manifest = JSON.parse(readFileSync(join(project, 'practice/electives.json'), 'utf8'));
+const catalog = JSON.parse(readFileSync(join(notesDir, 'qb/data/electives.json'), 'utf8'));
 const pages = loadPages(), layout = loadLayout();
 const digest = data => createHash('sha256').update(data).digest('hex');
 const corpus = new Map();
@@ -79,4 +80,73 @@ test('published questions retain real source references, keys, image origins and
       assert.ok(image.cropBox[0] >= 0 && image.cropBox[1] >= 0 && image.cropBox[2] > image.cropBox[0] && image.cropBox[3] > image.cropBox[1], id);
     }
   }
+});
+
+test('the elective question bank exposes the same QB questions and matching lessons as the review', () => {
+  assert.equal(catalog.schema, 'paper2notes.elective-catalog.v1');
+  assert.deepEqual(catalog.qb.map(it => it.id).sort(), Object.keys(manifest.items).sort());
+  for (const item of catalog.qb) {
+    const published = manifest.items[item.id];
+    assert.equal(item.stem, published.images.stem.published);
+    assert.equal(item.answer, published.images.answer?.published);
+    const routes = manifest.pages.filter(p => p[item.type].includes(item.id)).map(p => p.route);
+    assert.deepEqual(item.routes, routes);
+    for (const route of routes) assert.ok(catalog.qbTopics[route.split('/').slice(0, 2).join('/')]);
+  }
+  const restored = catalog.qb.find(it => it.id === 'PHY18023106');
+  assert.deepEqual(Object.keys(restored.supplement), ['path']);
+  assert.ok(readFileSync(join(notesDir, restored.supplement.path)).length > 0);
+});
+
+test('the Atomic World catalog contains every reviewed Paper 2 question and only verified answer schemes', () => {
+  const years = Array.from({ length: 15 }, (_, i) => String(2012 + i));
+  assert.deepEqual(Object.keys(catalog.schemes).sort(), years.filter(year => !['2019', '2020', '2026'].includes(year)));
+  assert.equal(catalog.atomic.length, 144);
+  assert.equal(new Set(catalog.atomic.map(it => it.id)).size, 144);
+  for (const year of [...years, 'Sample']) {
+    const items = catalog.atomic.filter(it => it.year === year);
+    assert.deepEqual(items.map(it => it.number), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    assert.deepEqual(items.map(it => it.type), [...Array(8).fill('mc'), 'lq']);
+    const scheme = catalog.schemes[year];
+    if (scheme) {
+      assert.match(scheme.mcKeys, /^[A-D]{8}$/);
+      assert.deepEqual(Object.keys(scheme).sort(), ['crop', 'mcKeys']);
+      assert.ok(readFileSync(join(notesDir, scheme.crop.path)).length > 0);
+    }
+  }
+  const assigned = new Set();
+  for (const page of pages.filter(p => /^book7\//.test(p.route))) {
+    const html = renderPage(page, layout);
+    for (const kind of ['mc', 'lq']) {
+      const deck = html.match(new RegExp(`id="${kind}-quiz"[\\s\\S]*?</section>`))?.[0] || '';
+      const actual = [...deck.matchAll(/<article\b[^>]*id="atomic-world-([^"]+)"[^>]*>/g)];
+      const expected = catalog.atomic.filter(it => it.type === kind && it.routes.includes(page.route));
+      assert.deepEqual(actual.map(m => m[1]), expected.map(it => it.id), `${page.route}: ${kind} DSE placement`);
+      for (const [i, row] of expected.entries()) {
+        const key = kind === 'mc' && catalog.schemes[row.year]?.mcKeys[row.number - 1];
+        assert.equal(actual[i][0].match(/data-quiz-answer="([A-D])"/)?.[1], key || undefined, row.id);
+        assert.equal(deck.includes(`id="atomic-world-${row.id}-answer"`), kind === 'lq' && Boolean(catalog.schemes[row.year]), row.id);
+        for (const crop of row.crops) assert.ok(deck.includes(`src="../../${crop.path}"`), row.id);
+        assigned.add(row.id);
+      }
+    }
+  }
+  assert.equal(assigned.size, 141);
+  assert.equal(catalog.atomic.filter(it => it.topic === 'atomic-cross-topic').length, 3);
+  const nano = catalog.atomic.find(it => it.id === '2018-B-MC-2.8');
+  assert.equal(nano.topic, 'atomic-nanomaterials');
+  assert.deepEqual(nano.routes, ['book7/ch03-nanotechnology/3-3.html']);
+  const images = new Set();
+  for (const it of catalog.atomic) {
+    assert.ok(catalog.atomicTopics[it.topic], it.id);
+    assert.equal(it.routes.length, it.topic === 'atomic-cross-topic' ? 0 : 1, it.id);
+    assert.equal(it.sources, undefined, it.id);
+    for (const crop of it.crops) {
+      assert.deepEqual(Object.keys(crop).sort(), ['height', 'path', 'width'], it.id);
+      assert.ok(crop.width > 0 && crop.height > 0 && !images.has(crop.path), it.id);
+      assert.ok(readFileSync(join(notesDir, crop.path)).length > 0);
+      images.add(crop.path);
+    }
+  }
+  assert.equal(images.size, 145);
 });
