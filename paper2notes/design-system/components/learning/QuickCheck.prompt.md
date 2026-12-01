@@ -1,12 +1,19 @@
-The one quick-check format for the whole site: a short prompt, optional figure, big tappable options; wrong answers wobble amber (never red) and you retry; right answers show a one-line why and +XP.
+Authored concept checks use a prompt, an optional figure, and large tappable options. Wrong answers wobble in amber and show “Not quite. Try another.” In the examples below, the explanation in `why` appears only after the student picks the correct answer.
 
 ```jsx
-<QuickCheck prompt="Which arrow is the displacement?"
-  options={[{ label: "A" }, { label: "B" }, { label: "C" }]}
-  answer={1} why="Start → end, straight line." xp={10} />
+<QuickCheck prompt="A runner follows a curved path and finishes at a different point from the start. Which arrow shows the displacement?"
+  options={[
+    { label: "A: Along the curved path" },
+    { label: "B: Straight from start to finish" },
+    { label: "C: Straight from finish to start" },
+  ]}
+  answer={1}
+  why="A follows the route, not the straight change in position. B points from start to finish. C reverses that direction."
+  xp={10} />
 <QuickCheck kind="tf" prompt="Distance can be negative." answer={1} why="Distance is a scalar ≥ 0." />
 ```
 
-- Prompt ≤ 12 words. Prefer figure options over text.
+- Follow the [content guidance](../../readme.md#content-fundamentals).
+- See the [vision](../../../../VISION.md#teach-what-the-question-tests) for what checks teach.
 - XP: 10 first try, −4 per retry, min 2.
-- DSE MC decks reuse it: `figure={<img src=scan>}`, options A–D.
+- Existing DSE MC decks can reuse the layout with a scan and A–D options.

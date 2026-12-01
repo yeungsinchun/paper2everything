@@ -4,7 +4,7 @@
      figure.fig > .visual.play.stage[data-scene="<name>"][data-autoplay]
        > canvas.scene-canvas[aria-label] + span.hud-label[data-hud] ... + p.stage-fallback
 
-   Engine rules (PRD 6.5):
+   Engine rules:
    - fixed orthographic camera, no orbit, no zoom; flat figure palette read from
      the design-system tokens on :root, so a scene never invents a colour;
    - a scene runs only while it is on screen; a finite clip stops on a settled

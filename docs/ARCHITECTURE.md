@@ -23,9 +23,7 @@ reads paper2notes' committed publication mirrors (`paper2notes/notes/qb/data/`)
 and writes the tracked `paper2notes/scripts/checks/leak/fingerprints.v1.json.gz` that
 `paper2notes/scripts/checks/leak-check.mjs` consumes. The two edges run in opposite
 directions, so paper2notes and paper2db are mutually dependent. The local crop
-sync still relies on an undeclared filesystem layout. `paper2mock/` remains as
-a project directory, but its F.1 maths content was removed pending a decision
-about HKDSE Physics relevance.
+sync still relies on an undeclared filesystem layout.
 CI checks published crop classifications and availability through the guard described in §2.
 The leak edge has a drift check (`python3 paper2db/scripts/leak_fingerprints.py --check`).
 
@@ -35,7 +33,7 @@ The leak edge has a drift check (`python3 paper2db/scripts/leak_fingerprints.py 
 |---|---|---|---|
 | `paper2db/` | Python 3 (PyMuPDF, Pillow, OCR, optional LLM API) | `./paper2db/pipeline` (12 stages, `--list-stages`) | MC/LQ crops per year and per syllabus section, section PDFs, answer keys, `dse-item.v1` records, audit JSON, review HTML |
 | `paper2db/scripts/convert-qb-to-pdf.sh` | Bash + LibreOffice | run by hand | `paper2db/qb-pdf/` PDFs from `paper2db/qb/` DOCX |
-| `paper2notes/layout/` | Editable book arrangement, shared components, book identities, and page slots | `node paper2notes/scripts/build-books.mjs` | all 195 published book routes under `notes/book*/` |
+| `paper2notes/layout/` | Editable book arrangement, shared components, book identities, and page slots | `node paper2notes/scripts/build-books.mjs` | all 195 published book routes under `notes/book*/` plus the `notes/js/path-manifest.json` picker inventory |
 | `paper2notes/notes/` | Static HTML/CSS/JS (vendored three.js, KaTeX) | preview generated files directly in a browser | the student site (landing `/`, Books 1–9, `/qb/`) |
 | `paper2notes/notes/dse/` | Static file tree (PNG + PDF) | committed snapshot (since 361de93) | `paper2notes/notes/dse/{mc,lq}/<NN>/` staged to `_local/dse/` by `Dockerfile` |
 | `paper2notes/scripts/checks/quiz-audit.mjs` | Node | run by hand | pass/fail for quiz keys, DSE availability and crop paths, plus answer-store agreement |
@@ -45,7 +43,7 @@ The leak edge has a drift check (`python3 paper2db/scripts/leak_fingerprints.py 
 | `paper2notes/scripts/checks/leak-check.mjs` | Node | imported by `ci-check.mjs`; runnable on its own | L1–L4 protected-text findings, minus `scripts/checks/leak/baseline.json` allowances; level definitions in the script header |
 | `paper2db/scripts/leak_fingerprints.py` | Python 3 | run by hand with `--check` | writes the tracked `paper2notes/scripts/checks/leak/fingerprints.v1.json.gz` (salted 8-grams + numsets) from `qb-web-ui-staging/` and `paper2notes/notes/qb/data/` |
 | `paper2notes/deploy/cloudrun/` | Docker, nginx, gcloud | `deploy.sh` (inject `deploy-commit-footer` + build/push/roll out), `provision.sh` (one-time GCP setup), `Dockerfile` `ARG GIT_COMMIT` fallback | Cloud Run service `paper2notes` in `asia-east2` (every deployed HTML carries muted `deployed commit: <6-char>` footer; see `paper2notes/deploy/cloudrun/README.md`) |
-| `paper2mock/` | Reserved for possible future work; F.1 maths content removed pending an HKDSE Physics decision | — | — |
+| `paper2mock/` | [Reserved project directory](#4-paper2mock) | — | — |
 
 ## Data-dependency diagram
 
@@ -233,8 +231,8 @@ promises a Tesseract OCR step that the script does not run.
 
 ### 4. paper2mock
 
-The directory remains for possible future work. Its F.1 maths content was
-removed pending a decision about whether it belongs in an HKDSE Physics project.
+The directory remains for possible future work after removal of its F.1 maths
+content. Follow the [vision](../VISION.md#write-new-papers-that-fit-the-exam) for exam placement.
 
 ### 5. Automated workflows
 
