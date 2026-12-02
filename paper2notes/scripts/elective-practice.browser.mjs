@@ -176,8 +176,10 @@ try {
     document.querySelector('#dse-grid input[data-id]').click();
     select('dse-type', 'lq');
     const dseLQ = document.querySelectorAll('#dse-grid .qb-card').length;
-    const scheme = document.querySelector('#dse-grid .qb-card-note a[href$="2012-scheme.webp"]');
-    const schemeWorks = scheme && (await fetch(scheme.href)).ok;
+    const schemeWorks = await Promise.all(['2012', '2019', '2020'].map(async year => {
+      const link = document.querySelector(`#dse-grid .qb-card-note a[href$="${year}-scheme.webp"]`);
+      return Boolean(link && (await fetch(link.href)).ok);
+    })).then(results => results.every(Boolean));
     select('qb-topic', 'book7/ch01-photoelectric-effect');
     const qbAll = document.querySelectorAll('#qb-grid .qb-card').length;
     select('qb-type', 'lq');

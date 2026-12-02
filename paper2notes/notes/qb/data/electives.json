@@ -3828,6 +3828,22 @@
       },
       "mcKeys": "CDDACBCB"
     },
+    "2019": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2019-scheme.webp",
+        "width": 928,
+        "height": 1265
+      },
+      "mcKeys": "CDABADBA"
+    },
+    "2020": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2020-scheme.webp",
+        "width": 928,
+        "height": 1265
+      },
+      "mcKeys": "CCBDAABD"
+    },
     "2021": {
       "crop": {
         "path": "practice/electives/atomic-world/2021-scheme.webp",

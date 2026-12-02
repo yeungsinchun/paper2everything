@@ -100,7 +100,9 @@ test('the elective question bank exposes the same QB questions and matching less
 
 test('the Atomic World catalog contains every reviewed Paper 2 question and only verified answer schemes', () => {
   const years = Array.from({ length: 15 }, (_, i) => String(2012 + i));
-  assert.deepEqual(Object.keys(catalog.schemes).sort(), years.filter(year => !['2019', '2020', '2026'].includes(year)));
+  assert.deepEqual(Object.keys(catalog.schemes).sort(), years.slice(0, -1));
+  assert.equal(catalog.schemes['2019'].mcKeys, 'CDABADBA');
+  assert.equal(catalog.schemes['2020'].mcKeys, 'CCBDAABD');
   assert.equal(catalog.atomic.length, 144);
   assert.equal(new Set(catalog.atomic.map(it => it.id)).size, 144);
   for (const year of [...years, 'Sample']) {
@@ -126,6 +128,9 @@ test('the Atomic World catalog contains every reviewed Paper 2 question and only
         const key = kind === 'mc' && catalog.schemes[row.year]?.mcKeys[row.number - 1];
         assert.equal(actual[i][0].match(/data-quiz-answer="([A-D])"/)?.[1], key || undefined, row.id);
         assert.equal(deck.includes(`id="atomic-world-${row.id}-answer"`), kind === 'lq' && Boolean(catalog.schemes[row.year]), row.id);
+        if (kind === 'lq' && catalog.schemes[row.year]) {
+          assert.ok(deck.includes(`src="../../${catalog.schemes[row.year].crop.path}"`), row.id);
+        }
         for (const crop of row.crops) assert.ok(deck.includes(`src="../../${crop.path}"`), row.id);
         assigned.add(row.id);
       }

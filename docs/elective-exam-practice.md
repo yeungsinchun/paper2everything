@@ -74,10 +74,10 @@ The original files, local PDFs and boards remain unchanged.
 
 The shared quiz script reads each verified key from its slide's `data-quiz-answer` attribute.
 The QB corpus supplies QB keys.
-The site uses **96 DSE MC keys and 12 LQ schemes** from 2012–2018 and 2021–2025.
-The 2019 and 2020 schemes remain in the local review record pending a publication decision.
+The site uses **112 DSE MC keys and 14 LQ schemes** from 2012–2025.
+The approved 2019 and 2020 schemes are included.
 No verified scheme is available for 2026 or the sample.
-Across those four sets, 32 MC questions are ungraded and four LQ questions show a missing-scheme notice.
+Across those two sets, 16 MC questions are ungraded and two LQ questions show a missing-scheme notice.
 LQ decks reveal the available scheme on request and never add MC answer buttons.
 The new practice sections use their lesson topic instead of showing an invented learning-objective label, “LO 0”.
 
