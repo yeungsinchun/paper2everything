@@ -721,32 +721,49 @@
       var dot = disc(0.14, aC, 2);
       dot.visible = false;
       S.add(dot);
-      paths.push({ pts: pts, trail: trail, dot: dot });
+      paths.push({ pts: pts, trail: trail, dot: dot, revealed: -1 });
     });
     var clock;
     var order = paths.map(function (p, i) { return i; });
+    var interval = 1.1;
+    var life = 2.4;
+    var cycle = (order.length - 1) * interval + life + 0.3;
+    function clearPath(p) {
+      p.trail.visible = false;
+      p.dot.visible = false;
+      p.revealed = -1;
+      p.trail.children.forEach(function (mesh) { mesh.visible = false; });
+    }
+    // polyline() stores segment meshes first, then joints. Reveal only the
+    // part of the trajectory that the particle has actually traversed.
+    function revealPath(p, j) {
+      p.trail.visible = true;
+      for (var i = p.revealed + 1; i <= j; i += 1) {
+        if (i > 0) p.trail.children[i - 1].visible = true;
+        p.trail.children[p.pts.length - 1 + i].visible = true;
+      }
+      p.revealed = Math.max(p.revealed, j);
+    }
     return {
       gfx: gfx,
       scene: {
-        settleT: 14,
+        settleT: cycle - 0.15,
         reset: function () {
           clock = 0;
-          paths.forEach(function (p) { p.trail.visible = false; p.dot.visible = false; });
+          paths.forEach(clearPath);
         },
         step: function (dt) {
           clock += dt;
-          var cycle = order.length * 1.1 + 1.5;
           var tc = clock % cycle;
-          if (tc < dt) paths.forEach(function (p) { p.trail.visible = false; });
+          if (tc < dt) paths.forEach(clearPath);
           order.forEach(function (idx, k) {
             var p = paths[idx];
-            var start = k * 1.1;
-            var life = 2.4;
+            var start = k * interval;
             var u = (tc - start) / life;
             if (u < 0) { p.dot.visible = false; return; }
-            p.trail.visible = true;
-            if (u > 1) { p.dot.visible = false; return; }
             var j = Math.min(p.pts.length - 1, Math.floor(u * (p.pts.length - 1)));
+            revealPath(p, j);
+            if (u > 1) { p.dot.visible = false; return; }
             p.dot.visible = true;
             p.dot.position.set(p.pts[j][0], p.pts[j][1], 2);
           });
