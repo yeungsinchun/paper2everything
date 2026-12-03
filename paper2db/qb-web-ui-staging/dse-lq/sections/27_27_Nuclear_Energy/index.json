@@ -119,21 +119,21 @@
       ],
       "crop": "crops/2017-q10.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2017-q10-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question on radioactivity was in general well answered. Candidates did well in parts (a) and (c). In (b), quite a number of candidates wrongly thought that the α particles neutralised the charged dust directly. Most candidates knew how to calculate the activity in part (d), only some of them made mistakes in the unit.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: nuclear equation, nucleus; primary=max(S20,S25,S27)",
       "page_from": 16,
       "page_to": 16,
       "png": "output/lq/2017/q10.png",
-      "answer_png": "output/lq/2017/ans/q10.png"
+      "answer_png": "tests/reconstructed/lq/2017/ans/q10.png"
     },
     {
       "id": "2019-q10",
