@@ -24,9 +24,18 @@
         <h2><span class="sec-num">A</span>Two charges, one carrier</h2>
       </header>
       <figure class="fig" id="charges-fig-1">
-        <div class="visual play stage" data-scene="coulomb" data-autoplay>
-          <canvas class="scene-canvas" width="960" height="360" aria-label="Two charges, one carrier"></canvas>
-          <span class="hud-label" data-hud="a">Two charges,</span>
+        <div class="visual stage" data-charge-figure="pairs">
+          <svg viewBox="0 0 480 285" role="img" aria-label="Like charges repel while opposite charges attract. Equal and opposite force arrows act on each pair.">
+            <defs><marker id="arr-q" viewBox="0 0 10 10" markerWidth="2.5" markerHeight="2.5" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--fig-force,#B83A3A)"/></marker></defs>
+            <g fill="var(--fig-ink,#17212B)" style="font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:14px"><text x="20" y="29">Like charges repel</text><text x="20" y="152">Opposite charges attract</text></g>
+            <path d="M24 94H456 M24 217H456" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 6"/>
+            <g data-charge="like-left" transform="translate(120 94)"><circle r="17" fill="var(--fig-field,#137568)"/><text y="6" text-anchor="middle" fill="white" font-size="22" font-weight="700">+</text></g><g data-charge="like-right" transform="translate(360 94)"><circle r="17" fill="var(--fig-field,#137568)"/><text y="6" text-anchor="middle" fill="white" font-size="22" font-weight="700">+</text></g>
+            <path data-force="q-like-left" d="M99,94H83" stroke="var(--fig-force,#B83A3A)" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#arr-q)"/><path data-force="q-like-right" d="M381,94H397" stroke="var(--fig-force,#B83A3A)" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#arr-q)"/>
+            <g data-charge="opp-left" transform="translate(200 217)"><circle r="17" fill="var(--fig-field,#137568)"/><text y="6" text-anchor="middle" fill="white" font-size="22" font-weight="700">+</text></g><g data-charge="opp-right" transform="translate(280 217)"><circle r="17" fill="var(--fig-velocity,#2A62A8)"/><text y="6" text-anchor="middle" fill="white" font-size="22" font-weight="700">−</text></g>
+            <path data-force="q-opp-left" d="M220,217H236" stroke="var(--fig-force,#B83A3A)" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#arr-q)"/><path data-force="q-opp-right" d="M260,217H244" stroke="var(--fig-force,#B83A3A)" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#arr-q)"/>
+            <text x="240" y="45" fill="var(--fig-force,#B83A3A)" text-anchor="middle" style="font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:14px">F</text><text x="240" y="168" fill="var(--fig-force,#B83A3A)" text-anchor="middle" style="font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:14px">F</text>
+          </svg>
+          <button type="button" class="stage-replay" data-charge-replay hidden>Replay</button>
         </div>
         <figcaption><b>Fig. 20.1</b> Like charges repel; opposite charges attract.</figcaption>
       </figure>
@@ -63,9 +72,16 @@
         <h2><span class="sec-num">B</span>Coulomb's law for point charges</h2>
       </header>
       <figure class="fig" id="coulomb-fig-1">
-        <div class="visual play stage" data-scene="coulomb-force" data-autoplay>
-          <canvas class="scene-canvas" width="960" height="360" aria-label="Coulomb's law for point charges"></canvas>
-          <span class="hud-label" data-hud="a">Coulomb's la</span>
+        <div class="visual stage" data-charge-figure="distance">
+          <svg viewBox="0 0 480 240" role="img" aria-label="Doubling the separation between equal positive charges makes the repulsive force one quarter as large.">
+            <defs><marker id="arr-r" viewBox="0 0 10 10" markerWidth="2.5" markerHeight="2.5" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(--fig-force,#B83A3A)"/></marker></defs>
+            <g fill="var(--fig-ink,#17212B)" style="font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:14px"><text x="20" y="29">Same charges</text><text x="240" y="175" text-anchor="middle" data-separation>2r</text><text x="240" y="209" text-anchor="middle" fill="var(--fig-force,#B83A3A)" data-strength>F/4</text></g>
+            <path d="M24 97H456" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 6"/>
+            <g data-charge="left" transform="translate(140 97)"><circle r="17" fill="var(--fig-field,#137568)"/><text y="6" text-anchor="middle" fill="white" font-size="22" font-weight="700">+</text></g><g data-charge="right" transform="translate(340 97)"><circle r="17" fill="var(--fig-field,#137568)"/><text y="6" text-anchor="middle" fill="white" font-size="22" font-weight="700">+</text></g>
+            <path data-force="r-left" d="M121,97H108" stroke="var(--fig-force,#B83A3A)" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#arr-r)"/><path data-force="r-right" d="M359,97H372" stroke="var(--fig-force,#B83A3A)" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#arr-r)"/>
+            <path data-bracket d="M140 132V150H340V132" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <button type="button" class="stage-replay" data-charge-replay hidden>Replay</button>
         </div>
         <figcaption><b>Fig. 20.1</b> Force along the line joining them, falling as \(1/r^2\).</figcaption>
       </figure>
@@ -174,9 +190,69 @@
   <script src="../../js/math.js"></script>
   <script src="../js/quiz-data.js"></script>
   <script src="../../js/checks.js"></script>
-  <script src="../../vendor/three/three.min.js"></script>
-  <script src="../js/diagrams3d.js"></script>
+
+
   <script src="../js/notes.js"></script>
+<script>
+(function () {
+  "use strict";
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll("[data-charge-figure]").forEach(function (stage) {
+    var svg = stage.querySelector("svg");
+    var replay = stage.querySelector("[data-charge-replay]");
+    var pairs = stage.dataset.chargeFigure === "pairs";
+    var elapsed = 0, prior = null, raf = 0, visible = false;
+    var duration = 1400;
+    function charge(key, x, y) { svg.querySelector('[data-charge="' + key + '"]').setAttribute("transform", "translate(" + x + " " + y + ")"); }
+    function force(key, x1, x2, y) { svg.querySelector('[data-force="' + key + '"]').setAttribute("d", "M" + x1 + "," + y + "H" + x2); }
+    function paint(u) {
+      // Equal masses are shown schematically; the fixed-length arrows
+      // indicate direction only. Magnitude is taught in the next figure.
+      if (pairs) {
+        var like = 70 + 50*u*u;
+        var opposite = 70 - 30*u*u;
+        var out = 16;
+        var inward = 16;
+        charge("like-left",240-like,94); charge("like-right",240+like,94);
+        charge("opp-left",240-opposite,217); charge("opp-right",240+opposite,217);
+        force("q-like-left",219-like,219-like-out,94); force("q-like-right",261+like,261+like+out,94);
+        force("q-opp-left",260-opposite,260-opposite+inward,217); force("q-opp-right",220+opposite,220+opposite-inward,217);
+      } else {
+        // Distance is deliberately changed while charge is held fixed:
+        // the arrow length follows F proportional to 1/r^2.
+        var d = 1 + u;
+        var x = 50*d, len = 52/(d*d);
+        charge("left",240-x,97); charge("right",240+x,97);
+        force("r-left",221-x,221-x-len,97); force("r-right",259+x,259+x+len,97);
+        svg.querySelector("[data-bracket]").setAttribute("d","M"+(240-x)+" 132V150H"+(240+x)+"V132");
+        svg.querySelector("[data-separation]").textContent = u===0 ? "r" : u===1 ? "2r" : d.toFixed(2)+"r";
+        svg.querySelector("[data-strength]").textContent = u===0 ? "F" : u===1 ? "F/4" : (1/(d*d)).toFixed(2)+"F";
+      }
+    }
+    function stop(){ if(raf) cancelAnimationFrame(raf); raf=0; prior=null; }
+    function tick(now){
+      if(prior!==null) elapsed += now-prior;
+      prior=now;
+      var u=Math.min(1,elapsed/duration);
+      paint(u);
+      if(u<1) raf=requestAnimationFrame(tick);
+      else { raf=0; prior=null; replay.hidden=false; }
+    }
+    function sync(){
+      stop();
+      if(motion.matches){ paint(1); replay.hidden=true; return; }
+      if(visible&&!document.hidden&&elapsed<duration) raf=requestAnimationFrame(tick);
+    }
+    replay.addEventListener("click",function(){ elapsed=0; replay.hidden=true; paint(0); sync(); });
+    if(!motion.matches) paint(0);
+    if(typeof IntersectionObserver==="function"){
+      new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;sync();},{threshold:.25}).observe(stage);
+    } else { visible=true; sync(); }
+    document.addEventListener("visibilitychange",sync);
+    if(motion.addEventListener)motion.addEventListener("change",sync);
+  });
+})();
+</script>
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="bb3835">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">bb3835</code> <span class="deploy-commit-subject">fix(skills): clarify gh --attach as preferred, drag-drop as fallback for video and crop (#66)</span></footer>
 <script src="../../js/path-picker.js" data-manifest="../../js/path-manifest.json" data-current="book4/ch01-electrostatics/20-1.html" defer></script>
 </body>
