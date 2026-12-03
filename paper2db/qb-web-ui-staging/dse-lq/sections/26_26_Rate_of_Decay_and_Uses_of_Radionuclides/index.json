@@ -53,21 +53,21 @@
       ],
       "crop": "crops/2013-q9.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2013-q9-ans.png",
+      "answer_exists": true,
       "candidate_performance": "In (a), candidates knew how to find the decay constant and the number of C-14 nuclei by different methods. In (c), some candidates confused N and N₀ or A and A₀, thus wrongly substituted the number of C-14 nuclei into the formula and failing to find the correct age of the wood sample.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: half-life, activity, decay constant",
       "page_from": 13,
       "page_to": 13,
       "png": "output/lq/2013/q9.png",
-      "answer_png": "output/lq/2013/ans/q9.png"
+      "answer_png": "tests/reconstructed/lq/2013/ans/q9.png"
     },
     {
       "id": "2014-q10",

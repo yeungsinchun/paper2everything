@@ -21,21 +21,21 @@
       ],
       "crop": "crops/2013-q11.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2013-q11-ans.png",
+      "answer_exists": true,
       "candidate_performance": "In (a), although many candidates were able to quote the formula for calculating the electrostatic force, common mistakes included halving the electrostatic force, wrongly taking 4πε₀ = 9 × 10⁹ N m² C⁻² or r = 5 cm in substitution, drawing incorrect free-body diagrams, etc. In (b)(i), quite a number of candidates omitted this part. Some sketched the whole electric field pattern while a few wrongly identified the resultant field was pointing upwards to the positive charges. In (b)(ii), many mistook the electric potential as a vector quantity. In (b)(iii), less than half of the candidates answered this item correctly. This suggests that many candidates failed to understand the induction of charges on a conductor, and the effect of nearby charges or an electric field.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: point charge",
       "page_from": 16,
       "page_to": 17,
       "png": "output/lq/2013/q11.png",
-      "answer_png": "output/lq/2013/ans/q11.png"
+      "answer_png": "tests/reconstructed/lq/2013/ans/q11.png"
     },
     {
       "id": "2016-q8",

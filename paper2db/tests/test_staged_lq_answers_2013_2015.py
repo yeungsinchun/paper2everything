@@ -38,7 +38,14 @@ class TestStagedLQAnswers2013To2015(unittest.TestCase):
                         self.assertEqual(image.format, "PNG")
                         image.load()
                     for section_number in item["all_sections"]:
-                        section_crop = STAGING / sections[section_number]["staging_dir"] / filename
+                        section_dir = STAGING / sections[section_number]["staging_dir"]
+                        section_catalog = json.loads((section_dir / "index.json").read_text(encoding="utf-8"))
+                        section_items = [entry for entry in section_catalog["items"] if entry["id"] == item_id]
+                        self.assertEqual(len(section_items), 1)
+                        section_item = section_items[0]
+                        for field in ("answer_crop", "answer_png", "answer_exists", "missing_flags", "has_missing"):
+                            self.assertEqual(section_item[field], item[field], f"Section {section_number}: {field}")
+                        section_crop = section_dir / Path(section_item["answer_crop"]).name
                         self.assertEqual(section_crop.read_bytes(), crop.read_bytes())
 
     def test_catalog_answer_totals_follow_item_availability(self):
