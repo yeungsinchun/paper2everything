@@ -185,21 +185,21 @@
       ],
       "crop": "crops/2023-q6.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2023-q6-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' knowledge and understanding of wave motion in the context of a rainbow. Candidates' performance was satisfactory. Most were able to find the angle of refraction in (a)(i). Although candidates were able to obtain the critical angle c in (a)(ii), some did not compare it with the angle of incidence within the water droplet or wrongly compared it with the angle in the air, i.e. 45°. Not many candidates obtained full marks in (b)(i) as quite a number of them failed to draw the normal (through O) correctly and thus failed to sketch the light rays properly. The performance of candidates in (b)(ii) was poor. Candidates did mention points related to energy loss in their answers, however, few were able to give concise explanations including energy absorbed by water droplet via a longer path or leakage of light (energy) due to one more reflection.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: refractive index, total internal reflection, critical angle",
       "page_from": 10,
       "page_to": 11,
       "png": "output/lq/2023/q6.png",
-      "answer_png": "output/lq/2023/ans/q6.png"
+      "answer_png": "tests/reconstructed/lq/2023/ans/q6.png"
     },
     {
       "id": "2024-q8",

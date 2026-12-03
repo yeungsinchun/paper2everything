@@ -469,21 +469,21 @@
       ],
       "crop": "crops/2022-q8.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2022-q8-ans.png",
+      "answer_exists": true,
       "candidate_performance": "Candidates' performance was fair. Most were able to comprehend the circuit in (a) for finding the I-V characteristics of the light bulb. Many candidates correctly calculated the bulb's rated resistance in (b)(i). In (b)(ii), most knew that the bulb's resistance increased with the applied voltage but few pointed out that there was an increase in current/power. Candidates did poorly in (c). Many did not realise that in the circuit concerned the bulb was not working at its rated values. Thus even for those who correctly drew the required straight line on the I-V characteristics graph, not many were able to utilize the pair of current and voltage readings to find the power in (c)(ii).",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: resistance, circuit",
       "page_from": 14,
       "page_to": 15,
       "png": "output/lq/2022/q8.png",
-      "answer_png": "output/lq/2022/ans/q8.png"
+      "answer_png": "tests/reconstructed/lq/2022/ans/q8.png"
     },
     {
       "id": "2023-q7",
@@ -565,21 +565,21 @@
       ],
       "crop": "crops/2024-q11.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2024-q11-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' understanding of simple circuits in the context of a kind of deformation sensors known as strain gauge. The overall performance was satisfactory. Candidates knew that the metal foil's resistance increases in (a), however, many overlooked that the cross-sectional area *A* of the foil decreased when the foil was stretched. (b)(i) was well answered while some candidates were not careful enough in substituting the resistance values into the given equation in (b)(ii). Less than half of the candidates made a correct deduction in (b)(iii)(II).",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: resistance, circuit",
       "page_from": 12,
       "page_to": 13,
       "png": "output/lq/2024/q11.png",
-      "answer_png": "output/lq/2024/ans/q11.png"
+      "answer_png": "tests/reconstructed/lq/2024/ans/q11.png"
     },
     {
       "id": "2025-q2",
