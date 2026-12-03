@@ -11,8 +11,8 @@
     "total_questions": 170,
     "crops_exist": 170,
     "crops_missing": 0,
-    "answers_exist": 122,
-    "answers_missing": 48,
+    "answers_exist": 130,
+    "answers_missing": 40,
     "candidate_performance_exist": 144,
     "candidate_performance_missing": 26,
     "sections_used": 26
@@ -34,14 +34,6 @@
       "2017-q6",
       "2017-q7",
       "2017-q8",
-      "2022-q10",
-      "2022-q8",
-      "2022-q9",
-      "2023-q5",
-      "2023-q6",
-      "2024-q11",
-      "2024-q12",
-      "2024-q13",
       "2026-q1",
       "2026-q10",
       "2026-q11",
@@ -3777,21 +3769,21 @@
       ],
       "crop": "crops/2022-q8.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2022-q8-ans.png",
+      "answer_exists": true,
       "candidate_performance": "Candidates' performance was fair. Most were able to comprehend the circuit in (a) for finding the I-V characteristics of the light bulb. Many candidates correctly calculated the bulb's rated resistance in (b)(i). In (b)(ii), most knew that the bulb's resistance increased with the applied voltage but few pointed out that there was an increase in current/power. Candidates did poorly in (c). Many did not realise that in the circuit concerned the bulb was not working at its rated values. Thus even for those who correctly drew the required straight line on the I-V characteristics graph, not many were able to utilize the pair of current and voltage readings to find the power in (c)(ii).",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: resistance, circuit",
       "page_from": 14,
       "page_to": 15,
       "png": "output/lq/2022/q8.png",
-      "answer_png": "output/lq/2022/ans/q8.png"
+      "answer_png": "tests/reconstructed/lq/2022/ans/q8.png"
     },
     {
       "id": "2022-q9",
@@ -3809,21 +3801,21 @@
       ],
       "crop": "crops/2022-q9.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2022-q9-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' knowledge and understanding of electromagnetic induction in the context of a metal loop entering a magnetic field. The performance of candidates was unsatisfactory. Most were able to indicate the direction of the induced current in (a). A few wrongly drew currents flowing inside or around the magnetic field. In (b), quite a number of the candidates mistook that the induced e.m.f. (ε = Blv) only applied to the wire cutting the magnetic field and not the loop (i.e. the complete circuit). A few wrongly equated magnetic force on current-carrying wire with magnetic and/or electric forces on moving charges. Weaker candidates considered 'induced e.m.f.' (Blv) to be the 'magnetic force' exerted on a current-carrying wire. In (c)(i), candidates often mistook the IR drop within the wire YZ as the potential difference (p.d.) across it. Some considered the induced e.m.f. or one-quarter of it to be the p.d. across YZ. (c)(ii) revealed that candidates did not have a clear understanding of the relationship between induced e.m.f., p.d. and IR drop across a resistor.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: magnetic field; primary=max(S21,S23)",
       "page_from": 16,
       "page_to": 16,
       "png": "output/lq/2022/q9.png",
-      "answer_png": "output/lq/2022/ans/q9.png"
+      "answer_png": "tests/reconstructed/lq/2022/ans/q9.png"
     },
     {
       "id": "2022-q10",
@@ -3841,21 +3833,21 @@
       ],
       "crop": "crops/2022-q10.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2022-q10-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' knowledge and understanding of nuclear fission and fusion. The performance of candidates was far from satisfactory. In (a), most were able to calculate the mass defect correctly. Quite a number of them mistook this mass defect for two deuterium nuclides as the maximum energy produced by one mole of hydrogen/deuterium nuclides. In their calculations, some did not realise that two deuterium nuclides were required for each reaction. A few weaker candidates mistook the mass of a deuterium nuclide or the total mass of helium and neutron as the energy produced. About one-third of the candidates correctly gave an alternate fusion reaction in (b). Many candidates employed general terms in (c) to explain the advantages of fusion over fission: e.g. more stable/safe, less harmful/pollution, higher efficiency, cleaner, etc., without further elaboration. Their answers also revealed a misconception that the energy released by one fusion reaction was greater than that released by one fission reaction.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: fusion, mev",
       "page_from": 17,
       "page_to": 17,
       "png": "output/lq/2022/q10.png",
-      "answer_png": "output/lq/2022/ans/q10.png"
+      "answer_png": "tests/reconstructed/lq/2022/ans/q10.png"
     },
     {
       "id": "2023-q1",
@@ -4001,21 +3993,21 @@
       ],
       "crop": "crops/2023-q5.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2023-q5-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' basic understanding of longitudinal waves. The overall performance was good. Candidates did well in (a). A few made rudimentary mistakes in the calculations in (b)(i)(ii), e.g. wrongly converting 200 cm to 0.2 m. More than half of the candidates correctly deduced the displacement-time graph for particle m in (b)(iii). Some failed to state clearly the change on the position of particle h in (c).",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: centripetal, angular speed",
       "page_from": 8,
       "page_to": 9,
       "png": "output/lq/2023/q5.png",
-      "answer_png": "output/lq/2023/ans/q5.png"
+      "answer_png": "tests/reconstructed/lq/2023/ans/q5.png"
     },
     {
       "id": "2023-q6",
@@ -4033,21 +4025,21 @@
       ],
       "crop": "crops/2023-q6.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2023-q6-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' knowledge and understanding of wave motion in the context of a rainbow. Candidates' performance was satisfactory. Most were able to find the angle of refraction in (a)(i). Although candidates were able to obtain the critical angle c in (a)(ii), some did not compare it with the angle of incidence within the water droplet or wrongly compared it with the angle in the air, i.e. 45°. Not many candidates obtained full marks in (b)(i) as quite a number of them failed to draw the normal (through O) correctly and thus failed to sketch the light rays properly. The performance of candidates in (b)(ii) was poor. Candidates did mention points related to energy loss in their answers, however, few were able to give concise explanations including energy absorbed by water droplet via a longer path or leakage of light (energy) due to one more reflection.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: refractive index, total internal reflection, critical angle",
       "page_from": 10,
       "page_to": 11,
       "png": "output/lq/2023/q6.png",
-      "answer_png": "output/lq/2023/ans/q6.png"
+      "answer_png": "tests/reconstructed/lq/2023/ans/q6.png"
     },
     {
       "id": "2023-q7",
@@ -4485,21 +4477,21 @@
       ],
       "crop": "crops/2024-q11.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2024-q11-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' understanding of simple circuits in the context of a kind of deformation sensors known as strain gauge. The overall performance was satisfactory. Candidates knew that the metal foil's resistance increases in (a), however, many overlooked that the cross-sectional area *A* of the foil decreased when the foil was stretched. (b)(i) was well answered while some candidates were not careful enough in substituting the resistance values into the given equation in (b)(ii). Less than half of the candidates made a correct deduction in (b)(iii)(II).",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: resistance, circuit",
       "page_from": 12,
       "page_to": 13,
       "png": "output/lq/2024/q11.png",
-      "answer_png": "output/lq/2024/ans/q11.png"
+      "answer_png": "tests/reconstructed/lq/2024/ans/q11.png"
     },
     {
       "id": "2024-q12",
@@ -4517,21 +4509,21 @@
       ],
       "crop": "crops/2024-q12.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2024-q12-ans.png",
+      "answer_exists": true,
       "candidate_performance": "Candidates did poorly in this question. Most knew the direction of the magnetic field in (a) but failed to sketch precisely the field pattern. In explaining the electromagnetic induction between the transmitting and receiving coils in (b)(i), quite a number of the candidates failed to spell out explicitly that the transmitting coil produced a changing magnetic field. In (b)(ii), very few candidates realised that the amplitude of the voltage induced in coil *R* would double when the frequency was doubled. In (c), not many candidates realised that the use of non-metallic back covers for mobile phones was to facilitate the passage of magnetic field between the transmitting and receiving coils. Some wrongly thought that 'electric shock may occur as metals are conductors' or 'current may flow through the metallic cover and cause a heating effect'.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: magnetic field; primary=max(S22,S23)",
       "page_from": 14,
       "page_to": 15,
       "png": "output/lq/2024/q12.png",
-      "answer_png": "output/lq/2024/ans/q12.png"
+      "answer_png": "tests/reconstructed/lq/2024/ans/q12.png"
     },
     {
       "id": "2024-q13",
@@ -4549,21 +4541,21 @@
       ],
       "crop": "crops/2024-q13.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2024-q13-ans.png",
+      "answer_exists": true,
       "candidate_performance": "Candidates' performance was satisfactory. Many obtained the correct numerical answers in (a)(i)(ii). In (a)(iii), not many candidates realised that radon, being a gas and an α-emitter, would be harmful to human when inhaled since α particles have limited penetrating power. A few wrongly held that it was the α particles being inhaled instead of radon. Part (b) was well answered except for the omission of arrows for indication by some candidates.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: half-life, activity, decay constant",
       "page_from": 16,
       "page_to": 17,
       "png": "output/lq/2024/q13.png",
-      "answer_png": "output/lq/2024/ans/q13.png"
+      "answer_png": "tests/reconstructed/lq/2024/ans/q13.png"
     },
     {
       "id": "2025-q1",

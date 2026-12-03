@@ -251,21 +251,21 @@
       ],
       "crop": "crops/2024-q13.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2024-q13-ans.png",
+      "answer_exists": true,
       "candidate_performance": "Candidates' performance was satisfactory. Many obtained the correct numerical answers in (a)(i)(ii). In (a)(iii), not many candidates realised that radon, being a gas and an α-emitter, would be harmful to human when inhaled since α particles have limited penetrating power. A few wrongly held that it was the α particles being inhaled instead of radon. Part (b) was well answered except for the omission of arrows for indication by some candidates.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: half-life, activity, decay constant",
       "page_from": 16,
       "page_to": 17,
       "png": "output/lq/2024/q13.png",
-      "answer_png": "output/lq/2024/ans/q13.png"
+      "answer_png": "tests/reconstructed/lq/2024/ans/q13.png"
     },
     {
       "id": "2025-q12",

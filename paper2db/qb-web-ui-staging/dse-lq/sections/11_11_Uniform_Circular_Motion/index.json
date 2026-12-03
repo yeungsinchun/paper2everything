@@ -117,21 +117,21 @@
       ],
       "crop": "crops/2023-q5.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2023-q5-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' basic understanding of longitudinal waves. The overall performance was good. Candidates did well in (a). A few made rudimentary mistakes in the calculations in (b)(i)(ii), e.g. wrongly converting 200 cm to 0.2 m. More than half of the candidates correctly deduced the displacement-time graph for particle m in (b)(iii). Some failed to state clearly the change on the position of particle h in (c).",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: centripetal, angular speed",
       "page_from": 8,
       "page_to": 9,
       "png": "output/lq/2023/q5.png",
-      "answer_png": "output/lq/2023/ans/q5.png"
+      "answer_png": "tests/reconstructed/lq/2023/ans/q5.png"
     },
     {
       "id": "2024-q4",

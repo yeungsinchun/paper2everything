@@ -213,21 +213,21 @@
       ],
       "crop": "crops/2022-q9.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2022-q9-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' knowledge and understanding of electromagnetic induction in the context of a metal loop entering a magnetic field. The performance of candidates was unsatisfactory. Most were able to indicate the direction of the induced current in (a). A few wrongly drew currents flowing inside or around the magnetic field. In (b), quite a number of the candidates mistook that the induced e.m.f. (ε = Blv) only applied to the wire cutting the magnetic field and not the loop (i.e. the complete circuit). A few wrongly equated magnetic force on current-carrying wire with magnetic and/or electric forces on moving charges. Weaker candidates considered 'induced e.m.f.' (Blv) to be the 'magnetic force' exerted on a current-carrying wire. In (c)(i), candidates often mistook the IR drop within the wire YZ as the potential difference (p.d.) across it. Some considered the induced e.m.f. or one-quarter of it to be the p.d. across YZ. (c)(ii) revealed that candidates did not have a clear understanding of the relationship between induced e.m.f., p.d. and IR drop across a resistor.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: magnetic field; primary=max(S21,S23)",
       "page_from": 16,
       "page_to": 16,
       "png": "output/lq/2022/q9.png",
-      "answer_png": "output/lq/2022/ans/q9.png"
+      "answer_png": "tests/reconstructed/lq/2022/ans/q9.png"
     },
     {
       "id": "2023-q8",
@@ -277,21 +277,21 @@
       ],
       "crop": "crops/2024-q12.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2024-q12-ans.png",
+      "answer_exists": true,
       "candidate_performance": "Candidates did poorly in this question. Most knew the direction of the magnetic field in (a) but failed to sketch precisely the field pattern. In explaining the electromagnetic induction between the transmitting and receiving coils in (b)(i), quite a number of the candidates failed to spell out explicitly that the transmitting coil produced a changing magnetic field. In (b)(ii), very few candidates realised that the amplitude of the voltage induced in coil *R* would double when the frequency was doubled. In (c), not many candidates realised that the use of non-metallic back covers for mobile phones was to facilitate the passage of magnetic field between the transmitting and receiving coils. Some wrongly thought that 'electric shock may occur as metals are conductors' or 'current may flow through the metallic cover and cause a heating effect'.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: magnetic field; primary=max(S22,S23)",
       "page_from": 14,
       "page_to": 15,
       "png": "output/lq/2024/q12.png",
-      "answer_png": "output/lq/2024/ans/q12.png"
+      "answer_png": "tests/reconstructed/lq/2024/ans/q12.png"
     },
     {
       "id": "2025-q8",
