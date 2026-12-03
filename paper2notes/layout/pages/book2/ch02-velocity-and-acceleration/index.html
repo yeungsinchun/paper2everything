@@ -7,6 +7,7 @@
 <!-- slot:head -->
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
   <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
   <link rel="stylesheet" href="css/notes.css">
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
 <!-- slot:content -->
@@ -29,10 +30,21 @@
     <section class="idea" id="speed-velocity">
       <header><h2><span class="sec-num">A</span>Speed and velocity</h2></header>
       <figure class="fig" id="speed-velocity--fig-1">
-        <div class="visual play stage" id="st-vt-vis" data-autoplay data-scene="st-vt">
-          <canvas class="scene-canvas" width="960" height="420" aria-label="s-t slope is velocity, v-t area is displacement"></canvas>
-          <span class="hud-label" data-hud="slope">slope = \( v \)</span><span class="hud-label" data-hud="area">area = \( s \)</span>
-          <button type="button" class="stage-replay" data-replay="st-vt-vis">Replay</button>
+        <div class="visual stage physics-figure" id="st-vt-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Displacement over time is a straight line for constant velocity; its rise divided by run equals velocity. Velocity over time is horizontal; the shaded area equals displacement." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="st-vt-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="st-vt-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="st-vt-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <text x="125" y="24">Displacement</text><text x="355" y="24">Velocity</text>
+            <path class="guide" d="M40 54 V200 H215"/><text x="205" y="220">t</text><text x="48" y="44">s</text><path class="guide" d="M270 54 V200 H445"/><text x="435" y="220">t</text><text x="278" y="44">v</text>
+            <path class="velocity" data-reveal d="M40 200 L205 70"/>
+            <path class="guide" stroke-dasharray="5 4" d="M95 157 H180 V90"/>
+            <text x="137" y="177">Δt</text><text x="191" y="130">Δs</text>
+            <rect x="270" y="98" width="165" height="102" fill="var(--fig-velocity)" opacity=".18"/>
+            <path class="velocity" data-reveal d="M270 98 H435"/>
+            <path class="guide" d="M435 98 V200"/>
+            <text x="350" y="154">Area = s</text><text x="125" y="246">Slope = v</text><text x="355" y="246">Constant v</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 2.1</b> \( s\!-\!t \) slope is velocity; \( v\!-\!t \) area is displacement.</figcaption>
         <details class="fig-more"><summary>More</summary><p>On \( s\!-\!t \), slope is velocity; on \( v\!-\!t \), area under the curve is displacement. Instantaneous = tangent at that time; average = secant over an interval.</p></details>
@@ -62,10 +74,19 @@
     <section class="idea" id="uam">
       <header><h2><span class="sec-num">B</span>Constant acceleration equations</h2></header>
       <figure class="fig" id="uam--fig-1">
-        <div class="visual play stage" id="uam-vis" data-autoplay data-scene="uam">
-          <canvas class="scene-canvas" width="960" height="420" aria-label="UAM: v-t straight line, s-t parabola, dots speed up uniformly"></canvas>
-          <span class="hud-label" data-hud="vt">\( v = u + at \)</span><span class="hud-label" data-hud="st">\( s = ut + \tfrac12 at^2 \)</span>
-          <button type="button" class="stage-replay" data-replay="uam-vis">Replay</button>
+        <div class="visual stage physics-figure" id="uam-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="With a constant positive acceleration from rest, the position follows a parabola and velocity follows a straight line. Equal time intervals give increasingly wide ticker dots." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="uam-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="uam-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="uam-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <text x="125" y="24">Displacement</text><text x="355" y="24">Velocity</text>
+            <path class="guide" d="M40 40 V160 H215"/><text x="205" y="180">t</text><text x="48" y="30">s</text><path class="guide" d="M270 40 V160 H445"/><text x="435" y="180">t</text><text x="278" y="30">v</text>
+            <path class="velocity" data-reveal d="M40 160 Q122.5 160 205 45"/>
+            <path class="accel" data-reveal d="M270 160 L435 45"/>
+            <path class="guide" d="M36 215 H444"/>
+            <circle cx="70" cy="215" r="5" class="velocity-fill" data-fade data-start="0"/><circle cx="82" cy="215" r="5" class="velocity-fill" data-fade data-start="0.12"/><circle cx="118" cy="215" r="5" class="velocity-fill" data-fade data-start="0.24"/><circle cx="178" cy="215" r="5" class="velocity-fill" data-fade data-start="0.36"/><circle cx="262" cy="215" r="5" class="velocity-fill" data-fade data-start="0.48"/><circle cx="370" cy="215" r="5" class="velocity-fill" data-fade data-start="0.6"/>
+            <text x="240" y="246">Equal time steps · increasing distance</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 2.2</b> Constant \( a \): \( v\!-\!t \) straight, \( s\!-\!t \) parabola.</figcaption>
         <details class="fig-more"><summary>More</summary><p>With constant acceleration, \( v\!-\!t \) is straight (slope \( a \)), \( s\!-\!t \) is a parabola. Ticker-tape dots are equally spaced in speed increase.</p></details>
@@ -99,10 +120,20 @@
     <section class="idea" id="freefall">
       <header><h2><span class="sec-num">C</span>Free-fall and \( g \)</h2></header>
       <figure class="fig" id="freefall--fig-1">
-        <div class="visual play stage" id="freefall-vis" data-autoplay data-scene="freefall">
-          <canvas class="scene-canvas" width="960" height="420" aria-label="Free-fall with g, air drag makes lighter object fall slower"></canvas>
-          <span class="hud-label" data-hud="g">\( g \approx 9.81\ \text{m s}^{-2} \)</span><span class="hud-label" data-hud="air">air drag</span>
-          <button type="button" class="stage-replay" data-replay="freefall-vis">Replay</button>
+        <div class="visual stage physics-figure" id="freefall-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Two different masses fall together in vacuum. In the air comparison, drag opposes the lighter object more for the same shape, so it gains speed more slowly." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="freefall-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="freefall-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="freefall-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <text x="130" y="24">Vacuum</text><text x="350" y="24">Air</text>
+            <path class="guide" d="M240 38 V230 M42 214 H218 M262 214 H438"/>
+            <path class="guide" stroke-dasharray="4 4" d="M42 60 H218 M262 60 H438"/>
+            <g data-move="0,145" data-ease-y="quadratic" transform="translate(0 145)"><circle cx="95" cy="60" r="9" class="ink-fill"/><circle cx="165" cy="60" r="9" class="velocity-fill"/></g>
+            <g data-move="0,145" data-ease-y="quadratic" transform="translate(0 145)"><circle cx="315" cy="60" r="9" class="velocity-fill"/></g>
+            <g data-move="0,97" data-ease-y="quadratic" transform="translate(0 97)"><circle cx="385" cy="60" r="9" class="ink-fill"/><path class="force" d="M385 48 V18" marker-end="url(#freefall-vis-force)"/></g>
+            <text x="95" y="244">Light</text><text x="165" y="244">Heavy</text>
+            <text x="315" y="244">Heavy</text><text x="385" y="244">Light</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 2.3</b> In vacuum every mass falls with the same \( g \).</figcaption>
         <details class="fig-more"><summary>More</summary><p>In vacuum, all masses fall with same \( g \) downward. With air, drag grows with speed → slower net acceleration; measured \( g \) from slope of \( v\!-\!t \) after correcting for drag.</p></details>
@@ -121,9 +152,16 @@
     <section class="idea" id="graphs-detail">
       <header><h2><span class="sec-num">D</span>Graphs and ticker tape</h2></header>
       <figure class="fig" id="graphs-detail--fig-1">
-        <div class="visual play stage" id="ticker-vis" data-scene="ticker">
-          <canvas class="scene-canvas" width="960" height="280" aria-label="Ticker tape dots getting farther apart as speed increases"></canvas>
-          <span class="hud-label" data-hud="dots">dots · time interval constant</span>
+        <div class="visual stage physics-figure" id="ticker-vis" data-motion="once">
+          <svg viewBox="0 0 480 170" role="img" aria-label="A ticker tape marked at equal time intervals. Dots become increasingly far apart." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="ticker-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="ticker-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="ticker-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <rect class="object" x="25" y="70" width="430" height="50" rx="8"/>
+            <circle cx="55" cy="95" r="5" class="ink-fill" data-fade data-start="0"/><circle cx="68" cy="95" r="5" class="ink-fill" data-fade data-start="0.13"/><circle cx="107" cy="95" r="5" class="ink-fill" data-fade data-start="0.26"/><circle cx="172" cy="95" r="5" class="ink-fill" data-fade data-start="0.39"/><circle cx="263" cy="95" r="5" class="ink-fill" data-fade data-start="0.52"/><circle cx="380" cy="95" r="5" class="ink-fill" data-fade data-start="0.65"/>
+            <path class="velocity" marker-end="url(#ticker-vis-velocity)" d="M60 49 H410"/>
+            <text class="velocity-text" x="235" y="35">Motion</text><text x="240" y="152">Each interval takes the same time</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 2.4</b> Equal time per dot; wider spacing → faster.</figcaption>
         <details class="fig-more"><summary>More</summary><p>Ticker tape: each dot is constant time (e.g. 0.02 s). Wider spacing → faster. Slope of \( v\!-\!t \) is \( a \); area under \( v\!-\!t \) is displacement.</p></details>
@@ -146,9 +184,24 @@
     <section class="idea" id="freefall-meas">
       <header><h2><span class="sec-num">E</span>Measuring \( g \)</h2></header>
       <figure class="fig" id="freefall-meas--fig-1">
-        <div class="visual play stage" id="g-vis" data-scene="g">
-          <canvas class="scene-canvas" width="960" height="320" aria-label="Light gate measuring g"></canvas>
-          <span class="hud-label" data-hud="gate">light gate · \( g = \Delta v/\Delta t \)</span>
+        <div class="visual stage physics-figure" id="g-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="A fence of equally spaced opaque strips falls through two light gates. Its speed at the lower light gate is larger." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="g-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="g-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="g-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <path class="guide" d="M150 34 V225 M330 34 V225"/>
+            <rect class="object" x="141" y="82" width="198" height="29" rx="5"/>
+            <rect class="object" x="141" y="170" width="198" height="29" rx="5"/>
+            <path stroke="var(--fig-energy)" stroke-width="3" stroke-dasharray="4 4" d="M154 96 H326 M154 185 H326"/>
+            <g data-move="0,120" data-ease-y="quadratic" transform="translate(0 120)">
+              <rect x="216" y="20" width="48" height="78" class="object"/>
+              <path class="ink" d="M216 30 H264"/><path class="ink" d="M216 50 H264"/><path class="ink" d="M216 70 H264"/><path class="ink" d="M216 90 H264"/>
+            </g>
+            <text x="98" y="101">Gate 1</text><text x="98" y="190">Gate 2</text>
+            <path class="velocity" marker-end="url(#g-vis-velocity)" d="M359 82 V110"/><path class="velocity" marker-end="url(#g-vis-velocity)" d="M359 164 V221"/>
+            <text class="velocity-text" x="385" y="103">v₁</text><text class="velocity-text" x="385" y="199">v₂</text>
+            <text x="240" y="244">v₂ &gt; v₁</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 2.5</b> Light gate: \( g = (v_2 - v_1)/t \).</figcaption>
         <details class="fig-more"><summary>More</summary><p>Free-fall in the lab: a picket fence through a light gate gives \( v \) at two heights; \( g = (v_2 - v_1)/t \). Without air, \( g \approx 9.81\ \text{m s}^{-2} \) downward everywhere near the ground.</p></details>
@@ -173,6 +226,5 @@
   <script src="../../vendor/katex/auto-render.min.js"></script>
   <script src="../../js/math.js"></script>
   <script src="../../js/checks.js"></script>
-  <script src="../../vendor/three/three.min.js"></script>
-  <script src="../js/diagrams3d.js"></script>
+  <script src="../js/figure-motion.js"></script>
 <!-- slot:trailing -->
