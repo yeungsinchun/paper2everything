@@ -9,6 +9,31 @@
   <link rel="stylesheet" href="../css/book.css">
 
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+.state-motion { max-width:560px; width:100%; margin:0 auto; padding-bottom:3rem; }
+.state-motion svg { width:100%; height:auto; display:block; }
+.state-motion .liquid { fill:var(--fig-distance); fill-opacity:.12; stroke:var(--fig-ink); stroke-width:var(--fig-stroke); }
+.state-motion .particle { fill:var(--fig-ink); }
+.state-motion .bubble { fill:var(--fig-bg); stroke:var(--fig-ink); stroke-width:var(--fig-stroke); }
+.state-motion .guide { fill:none; stroke:var(--fig-guide); stroke-width:var(--fig-stroke-hair); }
+.state-motion .label { font:700 16px var(--font-body, Nunito, sans-serif); text-anchor:middle; fill:var(--fig-ink); }
+.state-motion .stage-replay[hidden] { display:none; }
+.state-motion .stage-replay { min-height:44px; }
+.state-motion.running .evaporation-escape { animation: state-escape var(--fig-anim) ease-out both; }
+.state-motion.running .surface-escape { animation: surface-escape var(--fig-anim) ease-out both; }
+.state-motion.running .boiling-bubble-a { animation: bubble-a var(--fig-anim) ease-out both; }
+.state-motion.running .boiling-bubble-b { animation: bubble-b var(--fig-anim) ease-out both; }
+.state-motion.running .boiling-bubble-c { animation: bubble-c var(--fig-anim) ease-out both; }
+@keyframes state-escape { from { transform:translateY(82px); } to { transform:translateY(0); } }
+@keyframes surface-escape { from { transform:translateY(40px); } to { transform:translateY(0); } }
+@keyframes bubble-a { from { transform:translateY(70px); } to { transform:translateY(0); } }
+@keyframes bubble-b { from { transform:translateY(38px); } to { transform:translateY(0); } }
+@keyframes bubble-c { from { transform:translateY(65px); } to { transform:translateY(0); } }
+@media (prefers-reduced-motion:reduce),print {
+ .state-motion.running svg * { animation:none!important; }
+ .state-motion .stage-replay { display:none; }
+}
+</style>
 <!-- slot:content -->
 <p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
     <p class="kicker">Section 3.1</p>
@@ -22,40 +47,19 @@
         <h2><span class="sec-num">A</span>Surface changes and energy</h2>
       </header>
       <figure class="fig" id="evaporation-fig-particles">
-        <div class="visual">
-          <svg viewbox="0 0 600 260" role="img" aria-label="Liquid molecules move randomly; a fast molecule escapes from the surface into the gas, leaving lower average kinetic energy in the liquid." xmlns="http://www.w3.org/2000/svg">
-          <rect width="600" height="260" fill="white"></rect>
-          <path d="M45 156 Q110 147 175 156T305 156T435 156T555 156V220H45Z" fill="#e4efec" stroke="#0f5c54" stroke-width="3"></path>
-          <g fill="#0f5c54">
-            <circle cx="100" cy="188" r="8"></circle>
-            <circle cx="154" cy="177" r="8"></circle>
-            <circle cx="211" cy="198" r="8"></circle>
-            <circle cx="265" cy="179" r="8"></circle>
-            <circle cx="324" cy="196" r="8"></circle>
-            <circle cx="382" cy="177" r="8"></circle>
-            <circle cx="443" cy="195" r="8"></circle>
-            <circle cx="500" cy="177" r="8"></circle>
+        <div class="visual stage state-motion">
+          <svg viewBox="0 0 480 260" role="img" aria-label="A high kinetic-energy molecule escapes upward from the liquid surface. Molecules remaining in the liquid have lower average kinetic energy." xmlns="http://www.w3.org/2000/svg">
+          <path class="liquid" d="M40 142 Q140 135 240 142 T440 142 V234 H40Z"/>
+          <circle class="particle" cx="83" cy="165" r="5"/><circle class="particle" cx="125" cy="194" r="5"/><circle class="particle" cx="170" cy="216" r="5"/><circle class="particle" cx="214" cy="175" r="5"/><circle class="particle" cx="244" cy="209" r="5"/><circle class="particle" cx="294" cy="194" r="5"/><circle class="particle" cx="337" cy="167" r="5"/><circle class="particle" cx="380" cy="210" r="5"/><circle class="particle" cx="408" cy="178" r="5"/>
+          <path class="guide" stroke-dasharray="5 4" d="M245 136 V55"/>
+          <g class="evaporation-escape trace">
+            <circle cx="245" cy="60" r="7" fill="var(--fig-energy)"/>
           </g>
-          <circle cx="324" cy="103" r="9" fill="#a8690a"></circle>
-          <path d="M324 153V117" stroke="#a8690a" stroke-width="4" marker-end="url(#arrow)"></path>
-          <defs>
-            <marker id="arrow" markerwidth="8" markerheight="8" refx="5" refy="3" orient="auto">
-              <path d="M0 0L6 3L0 6" fill="none" stroke="#a8690a" stroke-width="1.5"></path>
-            </marker>
-          </defs>
-          <text x="52" y="45" fill="#1b2129" font-size="18">
-            gas above liquid
-          </text>
-          <text x="52" y="246" fill="#1b2129" font-size="18">
-            liquid: remaining molecules have lower average KE
-          </text>
-          <text x="348" y="104" fill="#1b2129" font-size="18">
-            escaping molecule
-          </text></svg>
+          <text class="label" x="245" y="31">Fast molecule escapes</text>
+          <text class="label" x="240" y="252">Lower average KE remains</text></svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
-        <figcaption>
-          <b>Evaporation cools the liquid.</b> More energetic molecules escape from its surface.
-        </figcaption>
+        <figcaption><b>Evaporation cools the liquid.</b> More energetic molecules escape from its surface.</figcaption>
       </figure>
       <div class="def" id="evaporation-def">
         <span class="tag">Evaporation</span>
@@ -122,39 +126,20 @@
         <h2><span class="sec-num">C</span>Boiling is not evaporation</h2>
       </header>
       <figure class="fig" id="boiling-fig-compare">
-        <div class="visual">
-          <svg viewbox="0 0 600 250" role="img" aria-label="Comparison: evaporation has molecules leaving only the liquid surface; boiling has vapour bubbles forming throughout the liquid." xmlns="http://www.w3.org/2000/svg">
-          <rect width="600" height="250" fill="white"></rect>
-          <g stroke="#0f5c54" stroke-width="3">
-            <path d="M35 100Q100 94 165 100T295 100V210H35Z" fill="#e4efec"></path>
-            <path d="M325 100Q390 94 455 100T565 100V210H325Z" fill="#e4efec"></path>
-          </g>
-          <g fill="#0f5c54">
-            <circle cx="90" cy="150" r="7"></circle>
-            <circle cx="155" cy="174" r="7"></circle>
-            <circle cx="250" cy="154" r="7"></circle>
-            <circle cx="395" cy="165" r="7"></circle>
-            <circle cx="500" cy="180" r="7"></circle>
-          </g>
-          <g fill="white" stroke="#0f5c54" stroke-width="3">
-            <circle cx="385" cy="130" r="14"></circle>
-            <circle cx="445" cy="150" r="17"></circle>
-            <circle cx="520" cy="123" r="12"></circle>
-          </g>
-          <g stroke="#a8690a" stroke-width="3">
-            <path d="M120 94V47"></path>
-            <path d="M220 94V42"></path>
-          </g>
-          <text x="78" y="235" font-size="18" fill="#1b2129">
-            evaporation: surface only
-          </text>
-          <text x="355" y="235" font-size="18" fill="#1b2129">
-            boiling: bubbles throughout
-          </text></svg>
+        <div class="visual stage state-motion">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Both evaporation and boiling form vapour. Evaporation releases surface molecules; boiling produces bubbles throughout the bulk liquid." xmlns="http://www.w3.org/2000/svg">
+          <text class="label" x="125" y="26">Evaporation</text><text class="label" x="355" y="26">Boiling</text>
+          <path class="liquid" d="M26 106 Q75.5 99 125 106 T224 106 V210 H26Z"/><path class="liquid" d="M256 106 Q305.5 99 355 106 T454 106 V210 H256Z"/>
+          <circle class="particle" cx="64" cy="150" r="5"/><circle class="particle" cx="95" cy="185" r="5"/><circle class="particle" cx="145" cy="142" r="5"/><circle class="particle" cx="186" cy="185" r="5"/><circle class="particle" cx="285" cy="158" r="5"/><circle class="particle" cx="328" cy="185" r="5"/><circle class="particle" cx="370" cy="135" r="5"/><circle class="particle" cx="419" cy="181" r="5"/>
+          <g class="surface-escape trace"><circle cx="100" cy="60" r="6" fill="var(--fig-energy)"/><circle cx="166" cy="77" r="6" fill="var(--fig-energy)"/></g>
+          <path class="guide" stroke-dasharray="4 4" d="M100 102 V62 M166 102 V77"/>
+          <g class="boiling-bubble-a"><circle class="bubble" cx="300" cy="120" r="12"/></g>
+          <g class="boiling-bubble-b"><circle class="bubble" cx="353" cy="150" r="13"/></g>
+          <g class="boiling-bubble-c"><circle class="bubble" cx="411" cy="126" r="10"/></g>
+          <text class="label" x="125" y="242">Surface only</text><text class="label" x="355" y="242">Bubbles inside</text></svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
-        <figcaption>
-          <b>Both form vapour.</b> Only boiling forms vapour bubbles throughout the liquid.
-        </figcaption>
+        <figcaption><b>Both form vapour.</b> Only boiling forms vapour bubbles throughout the liquid.</figcaption>
       </figure>
       <div class="def" id="boiling-def">
         <span class="tag">Boiling point</span>
@@ -249,4 +234,5 @@
   <script src="../../js/math.js"></script>
   <script src="../../js/checks.js"></script><script src="../js/quiz-data.js"></script>
   <script src="../js/notes.js"></script>
+<script src="js/state-motion.js"></script>
 <!-- slot:trailing -->
