@@ -121,7 +121,7 @@ test('the Atomic World catalog contains every reviewed Paper 2 question and only
     const html = renderPage(page, layout);
     for (const kind of ['mc', 'lq']) {
       const deck = html.match(new RegExp(`id="${kind}-quiz"[\\s\\S]*?</section>`))?.[0] || '';
-      const actual = [...deck.matchAll(/<article\b[^>]*id="atomic-world-([^"]+)"[^>]*>/g)];
+      const actual = [...deck.matchAll(/<article\b[^>]*id="atomic-world-([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
       const expected = catalog.atomic.filter(it => it.type === kind && it.routes.includes(page.route));
       assert.deepEqual(actual.map(m => m[1]), expected.map(it => it.id), `${page.route}: ${kind} DSE placement`);
       for (const [i, row] of expected.entries()) {
@@ -131,20 +131,29 @@ test('the Atomic World catalog contains every reviewed Paper 2 question and only
         if (kind === 'lq' && catalog.schemes[row.year]) {
           assert.ok(deck.includes(`src="../../${catalog.schemes[row.year].crop.path}"`), row.id);
         }
-        for (const crop of row.crops) assert.ok(deck.includes(`src="../../${crop.path}"`), row.id);
+        for (const crop of row.crops) assert.ok(actual[i][0].includes(`src="../../${crop.path}"`), row.id);
+        assert.equal(actual[i][0].match(/<p data-practice-notice>([^<]+)<\/p>/)?.[1], row.note, row.id);
         assigned.add(row.id);
       }
     }
   }
-  assert.equal(assigned.size, 141);
-  assert.equal(catalog.atomic.filter(it => it.topic === 'atomic-cross-topic').length, 3);
+  assert.equal(assigned.size, 144);
+  const crossTopicRoutes = {
+    '2016-B-MC-2.2': ['book7/ch01-photoelectric-effect/1-2.html', 'book7/ch03-nanotechnology/3-1.html'],
+    '2025-B-LQ-Q2': ['book7/ch01-photoelectric-effect/1-2.html', 'book7/ch02-atomic-models-and-spectra/2-3.html'],
+    'Sample-B-MC-B7': ['book7/ch01-photoelectric-effect/1-2.html', 'book7/ch02-atomic-models-and-spectra/2-2.html', 'book7/ch03-nanotechnology/3-1.html'],
+  };
+  assert.deepEqual(Object.fromEntries(catalog.atomic.filter(it => it.topic === 'atomic-cross-topic').map(it => [it.id, it.routes])), crossTopicRoutes);
+  const incomplete = catalog.atomic.find(it => it.id === '2015-B-LQ-structured');
+  assert.equal(incomplete.note, 'INCOMPLETE QUESTION: The n = 1 energy level is missing from the diagram in part (d)(iii). Do not attempt that part from this scan.');
   const nano = catalog.atomic.find(it => it.id === '2018-B-MC-2.8');
   assert.equal(nano.topic, 'atomic-nanomaterials');
   assert.deepEqual(nano.routes, ['book7/ch03-nanotechnology/3-3.html']);
   const images = new Set();
   for (const it of catalog.atomic) {
     assert.ok(catalog.atomicTopics[it.topic], it.id);
-    assert.equal(it.routes.length, it.topic === 'atomic-cross-topic' ? 0 : 1, it.id);
+    assert.equal(it.routes.length, crossTopicRoutes[it.id]?.length ?? 1, it.id);
+    assert.ok(it.routes.every(route => pages.some(p => p.route === route && p.type === 'section')), it.id);
     assert.equal(it.sources, undefined, it.id);
     for (const crop of it.crops) {
       assert.deepEqual(Object.keys(crop).sort(), ['height', 'path', 'width'], it.id);

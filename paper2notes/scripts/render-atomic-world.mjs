@@ -36,8 +36,9 @@ function slide(item, root) {
           <div class="worked-body">${scan(item.scheme.crop, `${item.year} Section B marking scheme`, root)}</div>
         </details>` : '';
   const gap = item.scheme ? '' : '<p>No marking scheme is available here for this paper.</p>';
+  const notice = item.note ? `<p data-practice-notice>${escape(item.note)}</p>\n        ` : '';
   return `      <article class="quiz-slide" hidden id="${id}" data-practice-source="hkdse"${key ? ` data-quiz-answer="${key}"` : ''}>
-        ${stems.join('\n        ')}${answer}${gap ? `\n        ${gap}` : ''}
+        ${notice}${stems.join('\n        ')}${answer}${gap ? `\n        ${gap}` : ''}
       </article>`;
 }
 

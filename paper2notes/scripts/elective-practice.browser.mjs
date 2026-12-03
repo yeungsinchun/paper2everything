@@ -123,12 +123,16 @@ for (const selection of manifest.pages) {
     await page.click('#mc-quiz [data-quiz-export]');
     const exported = await page.eval(() => {
       const sheet = new DOMParser().parseFromString(window.__practiceExport.html, 'text/html');
-      return { prints: window.__practiceExport.prints, papers: sheet.querySelectorAll('.paper').length, captions: [...sheet.querySelectorAll('.paper h2')].map(h => h.textContent) };
+      return { prints: window.__practiceExport.prints, papers: sheet.querySelectorAll('.paper').length, captions: [...sheet.querySelectorAll('.paper h2')].map(h => h.textContent),
+        notices: [...sheet.querySelectorAll('.paper p')].map(p => ({ src: p.parentElement.querySelector('img').getAttribute('src'), text: p.textContent })) };
     });
     const parts = atomic.reduce((count, it) => count + it.crops.length, 0);
     assert(exported.prints === 1 && exported.papers === selection.mc.length + selection.lq.length + parts, 'PDF export must include every question page');
     assert(exported.captions.some(title => title.includes('Question bank')), 'PDF export must identify question-bank questions');
     assert(exported.captions.filter(title => title.includes('HKDSE Physics')).length === parts, 'PDF export must identify past-paper questions');
+    for (const item of atomic.filter(it => it.note)) {
+      assert(exported.notices.some(n => n.src.endsWith(`/${item.crops[0].path}`) && n.text === item.note), `PDF export missing notice for ${item.id}`);
+    }
     results.push({ route: selection.route, mc: mc.slides.length, lq: lq?.slides.length ?? 0, width: state.width, height: state.height });
     console.log('PASS', selection.route, JSON.stringify(results[results.length - 1]));
   } catch (error) { failures.push({ route: selection.route, error: String(error) }); console.log('FAIL', selection.route, String(error)); }
@@ -166,7 +170,13 @@ try {
       field.value = value;
       field.dispatchEvent(new Event('change'));
     };
-    const dseAll = document.querySelectorAll('#dse-grid .qb-card').length;
+    const cards = [...document.querySelectorAll('#dse-grid .qb-card')];
+    const dseAll = cards.length;
+    const dseNotes = cards.map(card => ({
+      id: card.querySelector('input[data-id]').dataset.id.slice(4),
+      routes: [...card.querySelectorAll('.qb-card-note a[href^="../book7/"]')].map(a => a.getAttribute('href').slice(3)),
+      text: card.querySelector('.qb-card-note')?.textContent || '',
+    }));
     select('dse-type', 'mc');
     const dseMC = document.querySelectorAll('#dse-grid .qb-card').length;
     const crop = document.querySelector('#dse-grid .qb-fig img');
@@ -187,10 +197,15 @@ try {
     const lesson = document.querySelector('#qb-grid .qb-card-note a[href$="1-1.html"]');
     const lessonWorks = lesson && (await fetch(lesson.href)).ok;
     document.querySelector('#qb-grid input[data-id]').click();
-    return { dseAll, dseMC, dseLQ, qbAll, qbLQ, fullSize, schemeWorks, lessonWorks,
+    return { dseAll, dseMC, dseLQ, qbAll, qbLQ, fullSize, schemeWorks, lessonWorks, dseNotes,
       counts: document.querySelector('#sel-split').textContent, overflow: document.documentElement.scrollWidth > innerWidth + 1 };
   });
   assert(bank.dseAll === 144 && bank.dseMC === 128 && bank.dseLQ === 16, 'Atomic World filters do not expose the approved questions');
+  for (const item of catalog.atomic) {
+    const card = bank.dseNotes.find(n => n.id === item.id);
+    assert(card && JSON.stringify(card.routes) === JSON.stringify(item.routes), `QB lesson links differ for ${item.id}`);
+    if (item.note) assert(card.text.includes(item.note), `QB card missing notice for ${item.id}`);
+  }
   const photo = catalog.qb.filter(it => it.routes.some(r => r.startsWith('book7/ch01-photoelectric-effect/')));
   assert(bank.qbAll === photo.length && bank.qbLQ === photo.filter(it => it.type === 'lq').length, 'elective question-bank filters');
   assert(bank.fullSize && bank.schemeWorks && bank.lessonWorks, 'question bank links');

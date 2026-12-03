@@ -1827,7 +1827,8 @@
           "width": 1221,
           "height": 1134
         }
-      ]
+      ],
+      "note": "INCOMPLETE QUESTION: The n = 1 energy level is missing from the diagram in part (d)(iii). Do not attempt that part from this scan."
     },
     {
       "id": "2016-B-MC-2.1",
@@ -1854,7 +1855,10 @@
       "label": "2.2",
       "type": "mc",
       "topic": "atomic-cross-topic",
-      "routes": [],
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html",
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
       "crops": [
         {
           "path": "practice/electives/atomic-world/2016-B-MC-2.2.webp",
@@ -3437,7 +3441,10 @@
       "label": "Q.2",
       "type": "lq",
       "topic": "atomic-cross-topic",
-      "routes": [],
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html",
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
       "crops": [
         {
           "path": "practice/electives/atomic-world/2025-B-LQ-Q2-1.webp",
@@ -3724,7 +3731,11 @@
       "label": "B7",
       "type": "mc",
       "topic": "atomic-cross-topic",
-      "routes": [],
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html",
+        "book7/ch02-atomic-models-and-spectra/2-2.html",
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
       "crops": [
         {
           "path": "practice/electives/atomic-world/Sample-B-MC-B7.webp",

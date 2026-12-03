@@ -7047,6 +7047,7 @@
         "qb-mc-PHY17011128",
         "atomic-world-2012-B-MC-2.3",
         "atomic-world-2014-B-MC-2.5",
+        "atomic-world-2016-B-MC-2.2",
         "atomic-world-2017-B-MC-2.3",
         "atomic-world-2019-B-MC-2.3",
         "atomic-world-2021-B-MC-2.3",
@@ -7058,12 +7059,15 @@
         "atomic-world-Sample-B-MC-B2",
         "atomic-world-Sample-B-MC-B5",
         "atomic-world-Sample-B-MC-B6",
+        "atomic-world-Sample-B-MC-B7",
         "lq-quiz",
         "lq-quiz-heading",
         "qb-lq-PHY17013110",
         "qb-lq-PHY17013110-answer",
         "atomic-world-2013-B-LQ-structured",
-        "atomic-world-2013-B-LQ-structured-answer"
+        "atomic-world-2013-B-LQ-structured-answer",
+        "atomic-world-2025-B-LQ-Q2",
+        "atomic-world-2025-B-LQ-Q2-answer"
       ],
       "links": [
         "#photons",
@@ -7306,6 +7310,7 @@
         "atomic-world-2023-B-MC-2.2",
         "atomic-world-2024-B-MC-2.3",
         "atomic-world-2025-B-MC-2.4",
+        "atomic-world-Sample-B-MC-B7",
         "lq-quiz",
         "lq-quiz-heading",
         "qb-lq-PHY17023117",
@@ -7422,6 +7427,8 @@
         "atomic-world-2023-B-LQ-structured-answer",
         "atomic-world-2024-B-LQ-Q2",
         "atomic-world-2024-B-LQ-Q2-answer",
+        "atomic-world-2025-B-LQ-Q2",
+        "atomic-world-2025-B-LQ-Q2-answer",
         "atomic-world-2026-B-LQ-Q2"
       ],
       "links": [
@@ -7553,6 +7560,7 @@
         "qb-mc-PHY17021130",
         "atomic-world-2012-B-MC-2.6",
         "atomic-world-2014-B-MC-2.7",
+        "atomic-world-2016-B-MC-2.2",
         "atomic-world-2016-B-MC-2.5",
         "atomic-world-2017-B-MC-2.5",
         "atomic-world-2019-B-MC-2.6",
@@ -7562,6 +7570,7 @@
         "atomic-world-2023-B-MC-2.6",
         "atomic-world-2024-B-MC-2.6",
         "atomic-world-2025-B-MC-2.5",
+        "atomic-world-Sample-B-MC-B7",
         "lq-quiz",
         "lq-quiz-heading",
         "qb-lq-PHY17033101",

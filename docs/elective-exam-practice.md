@@ -45,8 +45,11 @@ It covers English Paper 2 Section B from 2012–2026 and the sample.
 Each set has eight MC and one LQ.
 All 128 MC scans keep the printed A–D choices, including figures.
 They omit only the separate response marks.
-Book 7 shows **126 MC and 15 LQ** from that set across its nine lessons.
-The question bank keeps three cross-topic questions without assigning them to individual lessons.
+Book 7 shows all **128 MC and 16 LQ** from that set across its nine lessons.
+The three cross-topic questions have multiple verified lesson placements, giving **131 MC and 17 LQ placements**.
+The 2016 MC 2.2 links to Sections 1.2 and 3.1 for light and matter waves.
+The 2025 LQ Q.2 links to Sections 1.2 and 2.3 for photoemission and hydrogen transitions.
+Sample MC B7 links to Sections 1.2, 2.2 and 3.1 for photons, spectra and matter waves.
 Both sources remain separate under Past papers and Question-bank sets in `/qb/`.
 Each classified card links to its matching lessons.
 
@@ -69,6 +72,9 @@ The `atomic-world:mc` and `atomic-world:lq` slots expand inside the existing Boo
 The local review record holds source and crop provenance outside the served tree.
 I compared the 128 MC images, 17 LQ image parts and 14 schemes pixel by pixel with the accepted 170-page PDF.
 The site restores the clipped baseline of option D for 2023 question 2.1 from its source page.
+The 2015 LQ Q.2 scan omits the ground-state energy level in part (d)(iii).
+The original question page was unavailable for this correction.
+The question bank, lesson and question-sheet export mark the missing diagram content instead of reconstructing it.
 The accepted PDF has SHA-256 `be86df2e3ce425d82973012c7d6705ce556af1fcdffb9ba10d220e509981462b`.
 The original files, local PDFs and boards remain unchanged.
 
@@ -142,13 +148,13 @@ Overview, map, and summary pages link to practice rather than containing questio
 | `book6/ch04-starlight-messengers-from-the-stars/index.html` | 0 | 0 |
 | `book6/index.html` | 0 | 0 |
 | `book7/ch01-photoelectric-effect/1-1.html` | 11 | 5 |
-| `book7/ch01-photoelectric-effect/1-2.html` | 15 | 2 |
+| `book7/ch01-photoelectric-effect/1-2.html` | 17 | 3 |
 | `book7/ch01-photoelectric-effect/index.html` | 0 | 0 |
 | `book7/ch02-atomic-models-and-spectra/2-1.html` | 18 | 1 |
-| `book7/ch02-atomic-models-and-spectra/2-2.html` | 22 | 1 |
-| `book7/ch02-atomic-models-and-spectra/2-3.html` | 20 | 9 |
+| `book7/ch02-atomic-models-and-spectra/2-2.html` | 23 | 1 |
+| `book7/ch02-atomic-models-and-spectra/2-3.html` | 20 | 10 |
 | `book7/ch02-atomic-models-and-spectra/index.html` | 0 | 0 |
-| `book7/ch03-nanotechnology/3-1.html` | 13 | 1 |
+| `book7/ch03-nanotechnology/3-1.html` | 15 | 1 |
 | `book7/ch03-nanotechnology/3-2.html` | 24 | 3 |
 | `book7/ch03-nanotechnology/3-3.html` | 13 | 1 |
 | `book7/ch03-nanotechnology/3-4.html` | 8 | 1 |
