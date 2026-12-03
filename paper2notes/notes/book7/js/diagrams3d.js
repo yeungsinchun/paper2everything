@@ -871,36 +871,31 @@
       photon: host.querySelector('[data-hud="photon"]')
     };
     var clock, theta, phase;
-    var T_JUMP = 2.6;
-    var T_LAND = 3.1;
-    /* end while the photon is still in the box, so the settled frame shows it */
-    var DUR = 3.9;
+    var T_JUMP = 1.4;
+    /* A single transition between allowed orbits, then show the emitted
+       photon before the finite clip settles; no intermediate orbit. */
+    var DUR = 2.8;
     return {
       gfx: gfx,
       scene: {
         duration: DUR,
-        reset: function () { clock = 0; theta = 2.2; phase = 0; ph.visible = false; },
+        reset: function () { clock = 0; theta = -0.77; phase = 0; ph.visible = false; },
         step: function (dt) {
-          clock += dt;
-          var r;
-          if (clock < T_JUMP) {
-            r = R1 * 9;
-            theta += dt * 0.55;
-          } else if (clock < T_LAND) {
-            var u = (clock - T_JUMP) / (T_LAND - T_JUMP);
-            r = R1 * (9 - 5 * u);
-            theta += dt * (0.55 + 1.3 * u);
-          } else {
-            r = R1 * 4;
-            theta += dt * 1.85;
+          var nextClock = clock + dt;
+          var beforeJump = Math.max(0, Math.min(dt, T_JUMP - clock));
+          theta += beforeJump * 0.55;
+          if (clock < T_JUMP && nextClock >= T_JUMP) {
+            phase = theta;
+            ph.visible = true;
+            ph.rotation.z = phase;
           }
+          theta += (dt - beforeJump) * 1.85;
+          clock = nextClock;
+          var r = clock < T_JUMP ? R1 * 9 : R1 * 4;
           eDot.position.set(r * Math.cos(theta), r * Math.sin(theta), 3);
-          if (clock >= T_JUMP) {
-            if (!ph.visible) { ph.visible = true; phase = theta; }
+          if (ph.visible) {
             var d = (clock - T_JUMP) * 2.2;
-            var a = phase;
-            ph.rotation.z = a;
-            ph.position.set((R1 * 6.5 + d) * Math.cos(a), (R1 * 6.5 + d) * Math.sin(a), 2);
+            ph.position.set((R1 * 4 + d) * Math.cos(phase), (R1 * 4 + d) * Math.sin(phase), 2);
           }
         },
         draw: function () {
