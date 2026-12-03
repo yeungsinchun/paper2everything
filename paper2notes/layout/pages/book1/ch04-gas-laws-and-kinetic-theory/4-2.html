@@ -9,6 +9,18 @@
   <link rel="stylesheet" href="../css/book.css">
 
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+.boyle-stage { max-width: 560px; margin: 0 auto; width: 100%; padding-bottom: 3rem; }
+.boyle-stage svg { display:block; width:100%; height:auto; }
+.boyle-stage text { font:700 14px var(--font-body, Nunito, sans-serif); fill:var(--fig-ink); text-anchor:middle; }
+.boyle-object { fill:var(--fig-bg); stroke:var(--fig-ink); stroke-width:var(--fig-stroke); }
+.boyle-guide { fill:none; stroke:var(--fig-guide); stroke-width:var(--fig-stroke-hair); }
+.boyle-curve { stroke:var(--fig-ink); stroke-width:var(--fig-stroke); stroke-linecap:round; fill:none; }
+.boyle-dot { fill:var(--fig-force); }
+.boyle-stage .stage-replay { min-height:44px; }
+.boyle-stage .stage-replay[hidden] { display:none; }
+@media (prefers-reduced-motion:reduce), print { .boyle-stage .stage-replay { display:none; } }
+</style>
 <!-- slot:content -->
 <p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
     <p class="kicker">Section 4.2</p>
@@ -22,28 +34,34 @@
         <h2><span class="sec-num">A</span>Boyle's law: fixed temperature</h2>
       </header>
       <figure class="fig" id="boyle-fig">
-        <div class="visual">
-          <svg viewbox="0 0 600 250" role="img" aria-label="At fixed temperature, pressure rises as volume falls; a pressure against reciprocal volume graph is a straight line." xmlns="http://www.w3.org/2000/svg">
-          <rect width="600" height="250" fill="white"></rect>
-          <path d="M70 25V205H285" fill="none" stroke="#1b2129" stroke-width="2"></path>
-          <path d="M90 190C125 100 175 65 265 45" fill="none" stroke="#0f5c54" stroke-width="5"></path>
-          <path d="M345 25V205H560" fill="none" stroke="#1b2129" stroke-width="2"></path>
-          <path d="M370 185L535 45" fill="none" stroke="#0f5c54" stroke-width="5"></path>
-          <text x="36" y="35" fill="#1b2129" font-size="17">
-            p
-          </text>
-          <text x="274" y="229" fill="#1b2129" font-size="17">
-            V
-          </text>
-          <text x="315" y="229" fill="#1b2129" font-size="17">
-            1/V
-          </text>
-          <text x="100" y="230" fill="#5d6673" font-size="15">
-            curved inverse relation
-          </text>
-          <text x="385" y="230" fill="#5d6673" font-size="15">
-            straight line through origin
-          </text></svg>
+        <div class="visual stage boyle-stage" id="boyle-motion">
+          <svg viewBox="0 0 480 350" role="img" aria-label="At constant temperature, compressing a gas from its initial volume to half gives twice the pressure. The pressure-volume graph decreases; pressure against reciprocal volume rises through the origin." xmlns="http://www.w3.org/2000/svg">
+            <rect class="boyle-object" x="50" y="30" width="250" height="100" rx="4"/>
+            <path class="boyle-guide" stroke-dasharray="5 4" d="M300 22 V139"/>
+            <path class="boyle-object" id="boyle-piston" d="M175 30 V130" stroke-width="5"/>
+            <circle data-boyle-gas="0.12" cx="65" cy="58" r="5" fill="var(--fig-ink)"/><circle data-boyle-gas="0.3" cx="87.5" cy="87" r="5" fill="var(--fig-ink)"/><circle data-boyle-gas="0.44" cx="105" cy="52" r="5" fill="var(--fig-ink)"/><circle data-boyle-gas="0.59" cx="123.75" cy="105" r="5" fill="var(--fig-ink)"/><circle data-boyle-gas="0.65" cx="131.25" cy="74" r="5" fill="var(--fig-ink)"/><circle data-boyle-gas="0.81" cx="151.25" cy="55" r="5" fill="var(--fig-ink)"/><circle data-boyle-gas="0.87" cx="158.75" cy="101" r="5" fill="var(--fig-ink)"/>
+            <path class="boyle-guide" d="M50 144 H300 M50 140 V148 M300 140 V148"/>
+            <text x="175" y="165">Initial volume</text>
+            <text x="385" y="50">Same temperature</text>
+            <text id="boyle-volume" x="385" y="83">V/V₀ = 0.50</text>
+            <text id="boyle-pressure" x="385" y="107">p/p₀ = 2.00</text>
+            <path class="boyle-guide" d="M50 168 V310 H230 M270 168 V310 H455"/>
+            <path class="boyle-curve" d="M116.0 172.5 L117.7 175.9 L119.3 179.0 L121.0 182.1 L122.6 185.0 L124.3 187.8 L125.9 190.4 L127.6 193.0 L129.2 195.4 L130.8 197.8 L132.5 200.0 L134.2 202.2 L135.8 204.2 L137.4 206.2 L139.1 208.1 L140.8 210.0 L142.4 211.8 L144.1 213.5 L145.7 215.2 L147.4 216.8 L149.0 218.3 L150.6 219.8 L152.3 221.3 L153.9 222.7 L155.6 224.1 L157.3 225.4 L158.9 226.7 L160.6 227.9 L162.2 229.1 L163.8 230.3 L165.5 231.4 L167.1 232.5 L168.8 233.6 L170.4 234.7 L172.1 235.7 L173.8 236.7 L175.4 237.6 L177.1 238.6 L178.7 239.5 L180.3 240.4 L182.0 241.3 L183.7 242.1 L185.3 242.9 L187.0 243.7 L188.6 244.5 L190.3 245.3 L191.9 246.0 L193.6 246.8 L195.2 247.5 L196.8 248.2 L198.5 248.9 L200.2 249.6 L201.8 250.2 L203.5 250.9 L205.1 251.5 L206.8 252.1 L208.4 252.7 L210.1 253.3 L211.7 253.9 L213.3 254.4 L215.0 255.0 L216.7 255.5 L218.3 256.1 L220.0 256.6 L221.6 257.1 L223.3 257.6"/>
+            <path class="boyle-curve" d="M270 310 L445 172.5"/>
+            <g class="boyle-guide" stroke-dasharray="4 3">
+              <path d="M50 255 H215 M50 200 H132.5 M132.5 310 V200 M215 310 V255"/>
+              <path d="M270 255 H340 V310 M270 200 H410 V310"/>
+            </g>
+            <circle id="boyle-v-dot" cx="132.5" cy="200" r="6" class="boyle-dot"/>
+            <circle id="boyle-inverse-dot" cx="410" cy="200" r="6" class="boyle-dot"/>
+            <text x="62" y="182">p/p₀</text><text x="282" y="182">p/p₀</text>
+            <text x="36" y="260">1</text><text x="36" y="205">2</text>
+            <text x="256" y="260">1</text><text x="256" y="205">2</text>
+            <text x="132.5" y="329">0.5</text><text x="215" y="329">1</text>
+            <text x="340" y="329">1</text><text x="410" y="329">2</text>
+            <text x="140" y="347">V/V₀</text><text x="365" y="347">V₀/V</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption>
           <b>Boyle relation.</b> Compressing the same gas at fixed temperature raises its pressure.
@@ -313,4 +331,5 @@
   <script src="../../js/math.js"></script>
   <script src="../../js/checks.js"></script><script src="../js/quiz-data.js"></script>
   <script src="../js/notes.js"></script>
+<script src="js/boyle-motion.js"></script>
 <!-- slot:trailing -->
