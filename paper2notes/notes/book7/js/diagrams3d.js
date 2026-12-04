@@ -904,8 +904,9 @@
           placeHud(hud.n3, gfx, 0, -R1 * 9 + 0.32);
           if (hud.photon) {
             hud.photon.hidden = !ph.visible;
-            var a = ph.rotation.z;
-            placeHud(hud.photon, gfx, ph.position.x + Math.cos(a) * 0.8, ph.position.y + Math.sin(a) * 0.8 + 0.45);
+            // Anchor the label beside the outgoing photon without letting it follow
+            // the wave beyond the right edge of narrow screens.
+            placeHud(hud.photon, gfx, 3.1, 1.25);
           }
         }
       }
