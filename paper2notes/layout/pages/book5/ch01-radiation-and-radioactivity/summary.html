@@ -31,11 +31,39 @@
 <details class="fig-more"><summary>More</summary><p>Heated filament emits electrons; a very high voltage accelerates them across a vacuum; they stop in a heavy metal target and part of their kinetic energy leaves as X-rays. X-rays are ionizing EM waves of very short wavelength; they are not nuclear radiation and a radioactive source never emits them.</p></details>
       </figure>
       <figure class="fig" id="pictures-fig-2">
-        <div class="visual play stage" id="sum-paths" data-scene="sumpaths">
-          <canvas class="scene-canvas" width="960" height="280" aria-label="Alpha, beta and gamma paths in E or B"></canvas>
-          <span class="hud-label" data-hud="alpha">α</span>
-          <span class="hud-label" data-hud="beta">β</span>
-          <span class="hud-label" data-hud="gamma">γ</span>
+        <div class="visual play stage svg-fig" id="sum-paths">
+          <svg viewBox="0 0 480 250" role="img" aria-label="Schematic comparison: alpha curves slightly to one side; beta curves much further to the opposite side; gamma continues straight.">
+            <g fill="none" stroke-width="2.5" stroke-linecap="round">
+              <path d="M42 105 Q230 104 405 71" stroke="var(--fig-alpha)"/>
+              <path d="M42 105 H425" stroke="var(--fig-gamma)" stroke-dasharray="4 5"/>
+              <path d="M42 105 Q230 106 405 201" stroke="var(--fig-beta)"/>
+            </g>
+            <circle cx="42" cy="105" r="4" fill="var(--fig-ink)"/>
+            <g fill="var(--fig-ink)" font-size="16" text-anchor="middle">
+              <text x="42" y="89">Start</text>
+              <text x="240" y="24">Opposite directions</text>
+            </g>
+            <g font-family="serif" font-style="italic" font-size="21">
+              <text x="425" y="66" fill="var(--fig-alpha)">α</text>
+              <text x="436" y="111" fill="var(--fig-gamma)">γ</text>
+              <text x="425" y="210" fill="var(--fig-beta)">β</text>
+            </g>
+            <g class="path-marker" visibility="hidden" aria-hidden="true">
+              <g>
+                <circle r="7" fill="var(--fig-alpha)"/>
+                <animateMotion begin="indefinite" dur="2.4s" fill="freeze" path="M42 105 Q230 104 405 71"/>
+              </g>
+              <g>
+                <path d="M-10 0Q-5-6 0 0T10 0" fill="none" stroke="var(--fig-gamma)" stroke-width="3"/>
+                <animateMotion begin="indefinite" dur="2.4s" fill="freeze" path="M42 105 H425"/>
+              </g>
+              <g>
+                <circle r="5.5" fill="var(--fig-beta)"/>
+                <animateMotion begin="indefinite" dur="2.4s" fill="freeze" path="M42 105 Q230 106 405 201"/>
+              </g>
+            </g>
+          </svg>
+          <button type="button" class="stage-replay" id="sum-paths-replay" hidden style="position:static;display:none;margin-left:auto">Replay</button>
         </div>
         <figcaption><b>Three paths in a field.</b> β curves far more than α: tiny mass.</figcaption>
 <details class="fig-more"><summary>More</summary><p>α and β curve to opposite sides, β far more because of its tiny mass (not because of a larger force); γ goes straight. Reverse the field and both curves swap sides.</p></details>
@@ -210,4 +238,46 @@
   <script src="../../js/scene-kit.js"></script>
   <script src="js/diagrams3d.js"></script>
   <script src="js/notes.js"></script>
+  <script>
+  (function () {
+    var host = document.getElementById("sum-paths");
+    var markers = host.querySelector(".path-marker");
+    var moves = Array.prototype.slice.call(host.querySelectorAll("animateMotion"));
+    var replay = document.getElementById("sum-paths-replay");
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var timer;
+    function play() {
+      if (reduced.matches || moves.some(function (move) { return typeof move.beginElement !== "function"; })) return;
+      markers.setAttribute("visibility", "visible");
+      replay.hidden = true;
+      replay.style.display = "none";
+      moves.forEach(function (move) { move.beginElement(); });
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        if (!reduced.matches) { replay.hidden = false; replay.style.display = "block"; }
+      }, 2400);
+    }
+    function reduce() {
+      if (!reduced.matches) {
+        if (moves.every(function (move) { return typeof move.beginElement === "function"; })) { replay.hidden = false; replay.style.display = "block"; }
+        return;
+      }
+      window.clearTimeout(timer);
+      markers.setAttribute("visibility", "hidden");
+      replay.hidden = true;
+      replay.style.display = "none";
+    }
+    replay.addEventListener("click", play);
+    if (reduced.addEventListener) reduced.addEventListener("change", reduce);
+    if (typeof IntersectionObserver === "function") {
+      var observer = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          observer.disconnect();
+          play();
+        }
+      }, { threshold: 0.45 });
+      observer.observe(host);
+    } else play();
+  })();
+  </script>
 <!-- slot:trailing -->
