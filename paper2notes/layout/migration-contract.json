@@ -4873,13 +4873,11 @@
         "../../js/math.js",
         "../js/quiz-data.js",
         "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js",
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "5eb9df29f26f6a4fc54e507338efbb12c3565feffb6c9dcedb843777d233a026",
-      "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
+      "normalizedContentSha256": "a5066fd66066aec0fc9b672e6cd22f388f3bab4fdf430117bfbb46c315b9b7cb",
+      "normalizedScriptsSha256": "b5963438189be41e049ec2ac7a8a186f6a2d4b35ddb0998c0f11c5b46634ec9b",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
