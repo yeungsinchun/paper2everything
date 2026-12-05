@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Validate tracked HKDSE Paper 2 (E01-E04 / Sections A-D / Books 6-9) metadata.
 
-Checks schema compliance, 576-question coverage across 2012-2026 + Sample,
-bidirectional context links, Book 6-9 layout route existence, placement and
-uncertainty invariants, marking-scheme boundaries, crop hash/dimension shapes,
-index rollups, and privacy/storage boundaries (no local paths, external URLs,
-or invented cloud bucket URIs).
+Checks the schema tags and identity keys, 576-question coverage across
+2012-2026 + Sample, bidirectional context links, Book 6-9 layout route
+existence, placement and uncertainty invariants, marking-scheme boundaries,
+crop hash/dimension shapes, index rollups, and privacy/storage boundaries (no
+local paths, external URLs, or invented cloud bucket URIs).
 """
 from __future__ import annotations
 

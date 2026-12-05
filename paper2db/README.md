@@ -49,7 +49,7 @@ Generated crops, section PDFs and `.lavish/` HTML are **not committed** (see `.g
 
 `metadata/qb/banks.json` (46 banks, 169 DOCX → 3847 items, 1881 in-scope) and `metadata/qb/source-manifest.json` (sha256 per DOCX) are the tracked QB census and manifest, validated before conversion by `scripts/qb_banks.py` and `scripts/qb_manifest.py verify`.
 
-`metadata/p2/` holds the reviewed Paper 2 E01–E04 classification metadata (topics, contexts, verified marking schemes, question crop hashes) and its index. Run `python3 scripts/validate_p2_classifications.py` to check it; `tests/test_p2_classifications.py` covers the same contract.
+`metadata/p2/` holds the reviewed Paper 2 E01–E04 classification metadata (topics, contexts, verified marking schemes, question crop hashes) and its index; `metadata/p2/README.md` owns the record contract and its known gaps. Run `python3 scripts/validate_p2_classifications.py` to check it; `tests/test_p2_classifications.py` covers the same contract.
 
 ## Layout
 
@@ -78,7 +78,7 @@ Generated crops, section PDFs and `.lavish/` HTML are **not committed** (see `.g
 | `metadata/qb/source-manifest.json` | Tracked QB source manifest (sha256 per DOCX) — verified by `scripts/qb_manifest.py verify` |
 | `metadata/p2/index.json` | Tracked Paper 2 E01–E04 classification index (576 questions: 512 MC, 64 LQ) — verified by `scripts/validate_p2_classifications.py` |
 | `metadata/p2/e0*.json` | Tracked per-elective Paper 2 classification metadata (topics, contexts, verified schemes, question crop hashes) |
-| `scripts/` | Stage implementations (called by `./pipeline`) plus standalone tools (`pointers.py`, `leak_fingerprints.py`) |
+| `scripts/` | Stage implementations (called by `./pipeline`) plus standalone tools (`pointers.py`, `leak_fingerprints.py`, `validate_p2_classifications.py`) |
 | `scripts/answer_key_overrides.json` | Hand-verified MC answer-key patches where OCR is unreliable |
 | `tests/reconstructed/lq/<year>/ans_starts.json` | Per-year marking-scheme page map for LQ answer crops (whole 1-based PDF pages per question; replaces OCR label detection) |
 | `scripts/build_ans_starts.py` | Generate `ans_starts.json` candidates from an ans PDF (human-verified before tracking) |
@@ -140,7 +140,7 @@ All commands default to both corpora; `--corpus qb` or `--corpus dse` selects on
 .venv/bin/python -m unittest discover -s tests   # seconds; needs no build
 ```
 
-The suite runs against fixtures (`tests/fixtures/lq_ocr/`, temp trees) and covers the Book 5 listing rule, the reconstructed layout joiner, the upright section-PDF packing and QB extraction. Tests that inspect generated banks (`tests/sections/`, `tests/reconstructed/`) skip until `./pipeline` has built them. A full rebuild, especially QB conversion and OCR, can take much longer than the fixture suite. For past-paper evidence, build one track - e.g. `./pipeline --only lq-pages,lq-crops,lq-answers,classify-lq,keys,section-pdfs --yes` for the LQ banks (`section-pdfs` needs `keys`) - or one year with `--years`.
+The suite runs against fixtures (`tests/fixtures/lq_ocr/`, temp trees) and covers the Book 5 listing rule, the reconstructed layout joiner, the upright section-PDF packing, QB extraction and the Paper 2 classification contract (`validate_p2_classifications.py`). Tests that inspect generated banks (`tests/sections/`, `tests/reconstructed/`) skip until `./pipeline` has built them. A full rebuild, especially QB conversion and OCR, can take much longer than the fixture suite. For past-paper evidence, build one track - e.g. `./pipeline --only lq-pages,lq-crops,lq-answers,classify-lq,keys,section-pdfs --yes` for the LQ banks (`section-pdfs` needs `keys`) - or one year with `--years`.
 
 ## Quality bar
 

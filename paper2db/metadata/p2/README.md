@@ -16,14 +16,14 @@ Paper 2 metadata lives under `paper2db/metadata/p2/`, completely separate from P
 
 ## Preserved classification invariants
 
-- **Identity keys:** Every record carries `year`, `paper=2`, `lang="en"`, `section` (`A`–`D`), `elective` (`E01`–`E04`), `book` (`6`–`9`), `type` (`mc`|`lq`), and `role` (`question`|`context`|`answer`), plus both the preserved source `id` and the normalized `YEAR-P2-section.item` `canonical_id`.
+- **Identity keys:** Every question, context and scheme record carries `year`, `paper=2`, `lang="en"`, `section` (`A`–`D`), `elective` (`E01`–`E04`), `book` (`6`–`9`), `role` (`question`|`context`|`answer`) and the preserved source `id`. Question records also carry `type` (`mc`|`lq`), `number` and the normalized `YEAR-P2-section.item` `canonical_id`; the validator cross-checks `id`, `label`, `number` and `canonical_id` against each other.
 - **Crop integrity without binary duplication:** Every question part, shared context, and verified scheme records the independently verified decoded RGB `image_rgb_sha256`, pixel `width` × `height`, and placement `bounds`. No binary image crops are committed here.
 - **Question-level answer availability:** `scheme_available` is true only when the question links a verified answer record through `scheme_id`, so MC questions stay false unless a verified MC key exists. Year-level source evidence lives in `marking_schemes.verified_years`.
 - **Explicit uncertainty, boundary, cross-topic, and unclassified preservation:**
-  - **E01 (Astronomy):** 15 cross-topic questions (4 MC, 11 LQ), 1 explicit boundary placement (`2014-A-MC-1.8`), 24 related-topic notes, and 4 shared contexts (`2012-A-context-318`, `2014-A-context-414`, `Sample-A-context-385`, `Sample-A-context-94`).
-  - **E02 (Atomic World):** 3 cross-topic questions (2 MC, 1 LQ) and 1 preserved `unclassified` question (`2018-B-MC-2.8`), matching the 2026-12-05 restoration record.
+  - **E01 (Astronomy):** 15 cross-topic questions (4 MC, 11 LQ), 1 explicit boundary placement (`2014-A-MC-1.8`), related-topic links on questions that draw on a second elective topic, and 4 shared contexts (`2012-A-context-318`, `2014-A-context-414`, `Sample-A-context-385`, `Sample-A-context-94`).
+  - **E02 (Atomic World):** 3 cross-topic questions (2 MC, 1 LQ) and 1 preserved `unclassified` question (`2018-B-MC-2.8`) whose own `note` records why it stays unclassified.
   - **E03 (Energy):** 14 cross-topic questions (5 MC, 9 LQ) and 14 explicit `boundary` placements with alternate-topic rationale.
-  - **E04 (Medical Physics):** 15 cross-topic questions (8 MC, 7 LQ), 2 explicit `uncertain` placements (`2018-D-MC-4.8`, `2019-D-MC-4.2`), 4 secondary-topic notes, and 1 shared Sample tissue table (`Sample-D-context-94`).
+  - **E04 (Medical Physics):** 15 cross-topic questions (8 MC, 7 LQ), 2 explicit `uncertain` placements (`2018-D-MC-4.8`, `2019-D-MC-4.2`), related-topic links on questions that draw on a second elective topic, and 1 shared Sample tissue table (`Sample-D-context-94`).
 - **Book 6–9 route alignment:** Every topic's `routes` list maps directly to verified lesson files under `paper2notes/layout/pages/book{6,7,8,9}/`. Cross-topic and unclassified groups keep `routes: []` so multi-concept items are not forced into a single lesson.
 - **Private source boundary:** No local filesystem paths, private scan locations, external mirror URLs, or invented cloud bucket URIs appear in tracked metadata.
 
