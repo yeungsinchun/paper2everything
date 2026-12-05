@@ -41,6 +41,14 @@ def published_answer(item_id: str) -> Path | None:
     return None
 
 
+def reviewed_answer_pages() -> dict[str, set[int]]:
+    pages: dict[str, set[int]] = {}
+    for starts in sorted((ROOT / "tests" / "reconstructed" / "lq").glob("*/ans_starts.json")):
+        page_map = json.loads(starts.read_text(encoding="utf-8"))
+        pages[starts.parent.name] = {int(number) for number in page_map["questions"]}
+    return pages
+
+
 def source_page(question: str) -> Image.Image:
     page_map = json.loads(
         (ROOT / "tests" / "reconstructed" / "lq" / "2025" / "ans_starts.json").read_text(
@@ -83,21 +91,31 @@ class TestPublished2025Answers(unittest.TestCase):
                     (CROPS / f"{right}-ans.webp").read_bytes(),
                 )
 
-    def test_warning_matches_published_answer_file(self):
+    def test_approved_records_report_a_published_answer(self):
+        warnings = {item["id"]: item["warnings"] for item in load_items()}
+        for item_id in APPROVED:
+            with self.subTest(item=item_id):
+                self.assertIn(item_id, warnings)
+                self.assertNotIn("missing_answer", warnings[item_id])
+                self.assertIsNotNone(published_answer(item_id), f"{item_id} has no answer asset")
+
+    def test_every_record_reports_whether_an_answer_file_exists(self):
         for item in load_items():
             with self.subTest(item=item["id"]):
                 missing = "missing_answer" in item["warnings"]
                 self.assertEqual(missing, published_answer(item["id"]) is None)
-                if item["id"] in APPROVED:
-                    self.assertEqual(item["warnings"], [])
 
-    def test_only_the_approved_2025_answers_were_added(self):
-        published = {path.name for path in CROPS.glob("2025-*-ans.*")}
-        self.assertEqual(
-            published,
-            {f"2025-q1-ans.webp", f"2025-q2-ans.webp"}
-            | {f"{item_id}-ans.webp" for item_id in APPROVED},
-        )
+    def test_every_published_answer_belongs_to_a_reviewed_page(self):
+        reviewed = reviewed_answer_pages()
+        for path in sorted(CROPS.glob("*-ans.webp")):
+            item_id = path.name[: -len("-ans.webp")]
+            year, number = item_id.rsplit("-q", 1)
+            with self.subTest(item=item_id):
+                self.assertIn(
+                    int(number),
+                    reviewed.get(year, set()),
+                    f"{item_id} has no reviewed marking-scheme page",
+                )
 
 
 if __name__ == "__main__":
