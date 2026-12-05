@@ -102,12 +102,19 @@ class TrackedP2MetadataTests(unittest.TestCase):
 
         e02 = json.loads((P2_DIR / "e02_atomic_world.json").read_text(encoding="utf-8"))
         e02_q = {q["id"]: q for q in e02["questions"]}
+        e02_t = {t["id"]: t for t in e02["topics"]}
         self.assertEqual(len(e02["schemes"]), 14)
         self.assertEqual(e02["marking_schemes"]["missing_years"], ["2026", "Sample"])
         self.assertEqual(e02_q["2018-B-MC-2.8"]["placement"], "unclassified")
-        self.assertEqual(e02_q["2018-B-MC-2.8"]["routes"], [])
+        self.assertEqual(e02_t[e02_q["2018-B-MC-2.8"]["topic"]]["routes"], [])
         self.assertFalse(e02_q["2026-B-LQ-Q2"]["scheme_available"])
+        self.assertFalse(e02_q["2026-B-LQ-Q2"]["year_scheme_verified"])
+        self.assertEqual(e02_q["2026-B-LQ-Q2"]["scheme_id"], None)
         self.assertTrue(e02_q["2012-B-LQ-structured"]["scheme_available"])
+        self.assertTrue(e02_q["2012-B-LQ-structured"]["year_scheme_verified"])
+        self.assertEqual(e02_q["2012-B-LQ-structured"]["scheme_id"], "2012-B-scheme")
+        self.assertFalse(e02_q["2012-B-MC-2.1"]["scheme_available"])
+        self.assertTrue(e02_q["2012-B-MC-2.1"]["year_scheme_verified"])
         self.assertEqual(len(e02_q["2012-B-LQ-structured"]["crops"]), 2)
 
         e03 = json.loads((P2_DIR / "e03_energy.json").read_text(encoding="utf-8"))
@@ -131,6 +138,21 @@ class TrackedP2MetadataTests(unittest.TestCase):
         self.assertEqual(len(e04_q["2015-D-LQ-structured"]["crops"]), 2)
         self.assertEqual(len(e04_q["2018-D-LQ-structured"]["crops"]), 2)
 
+    def test_tracked_metadata_matches_declared_json_schemas(self) -> None:
+        from scripts import dse_items
+
+        schemas_dir = REPO_ROOT / "paper2db" / "schemas"
+        index_schema = json.loads((schemas_dir / "p2-classification-index.v1.json").read_text(encoding="utf-8"))
+        index = json.loads((P2_DIR / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(dse_items.validate(index, index_schema, index_schema), [])
+
+        elective_schema = json.loads(
+            (schemas_dir / "p2-elective-classification.v1.json").read_text(encoding="utf-8")
+        )
+        for entry in index["electives"]:
+            doc = json.loads((P2_DIR / entry["file"]).read_text(encoding="utf-8"))
+            self.assertEqual(dse_items.validate(doc, elective_schema, elective_schema), [], msg=entry["file"])
+
     def test_no_overlap_with_paper1_or_qb_identifiers(self) -> None:
         index = json.loads((P2_DIR / "index.json").read_text(encoding="utf-8"))
         p2_ids = set()
@@ -148,12 +170,14 @@ class TrackedP2MetadataTests(unittest.TestCase):
         index = json.loads((P2_DIR / "index.json").read_text(encoding="utf-8"))
         for entry in index["electives"]:
             doc = json.loads((P2_DIR / entry["file"]).read_text(encoding="utf-8"))
+            topics = {t["id"]: t for t in doc["topics"]}
             for q in doc["questions"]:
+                routes = topics[q["topic"]]["routes"]
                 if q["placement"] in ("cross-topic", "unclassified"):
-                    self.assertEqual(q["routes"], [])
+                    self.assertEqual(routes, [], msg=f"{q['id']} topic {q['topic']} should not pin routes")
                 else:
-                    self.assertTrue(q["routes"], msg=f"{q['id']} should map to at least one Book route")
-                    for route in q["routes"]:
+                    self.assertTrue(routes, msg=f"{q['id']} should map to at least one Book route")
+                    for route in routes:
                         self.assertTrue((LAYOUT_PAGES / route).is_file(), msg=f"Missing route {route}")
 
 
@@ -190,6 +214,32 @@ class ValidatorNegativeTests(unittest.TestCase):
         errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
         self.assertTrue(any("publisher QB identifier" in e for e in errors))
 
+    def test_rejects_question_number_out_of_range_or_duplicated(self) -> None:
+        doc = copy.deepcopy(self.e01)
+        doc["questions"][0]["number"] = 9
+        errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+        self.assertTrue(any("outside 1-8" in e for e in errors), msg=errors)
+
+        doc = copy.deepcopy(self.e01)
+        doc["questions"][1]["number"] = doc["questions"][0]["number"]
+        errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+        self.assertTrue(any("duplicate number" in e for e in errors), msg=errors)
+
+    def test_rejects_scheme_availability_without_answer_record(self) -> None:
+        e02 = json.loads((P2_DIR / "e02_atomic_world.json").read_text(encoding="utf-8"))
+        doc = copy.deepcopy(e02)
+        mc = next(q for q in doc["questions"] if q["type"] == "mc" and q["year"] == "2012")
+        mc["scheme_available"] = True
+        errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+        self.assertTrue(any("scheme_available" in e for e in errors), msg=errors)
+
+        doc = copy.deepcopy(e02)
+        lq = next(q for q in doc["questions"] if q["type"] == "lq" and q["year"] == "2012")
+        lq["scheme_id"] = None
+        lq["scheme_available"] = False
+        errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+        self.assertTrue(any("scheme_id" in e for e in errors), msg=errors)
+
     def test_rejects_broken_context_link(self) -> None:
         doc = copy.deepcopy(self.e01)
         doc["contexts"][0]["linked_questions"] = ["2012-A-MC-1.7"]
@@ -216,6 +266,33 @@ class ValidatorNegativeTests(unittest.TestCase):
                 rc = p2val.main(["--dir", str(tmp_dir), "--layout-pages", str(LAYOUT_PAGES)])
             self.assertEqual(rc, 1)
             self.assertIn("totals mismatch", err.getvalue())
+
+    def test_rejects_index_metadata_drift(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp) / "p2"
+            shutil.copytree(P2_DIR, tmp_dir)
+            idx_path = tmp_dir / "index.json"
+            idx = json.loads(idx_path.read_text(encoding="utf-8"))
+            entry = idx["electives"][0]
+            entry["section"] = "B"
+            entry["book"] = 7
+            entry["book_slug"] = "book7"
+            entry["title"] = "Wrong title"
+            entry["marking_schemes"]["status"] = "partial"
+            entry["marking_schemes"]["verified_years"] = ["2012"]
+            idx_path.write_text(json.dumps(idx), encoding="utf-8")
+            e01_path = tmp_dir / "e01_astronomy.json"
+            doc = json.loads(e01_path.read_text(encoding="utf-8"))
+            doc["asset_delivery_status"] = "live"
+            e01_path.write_text(json.dumps(doc), encoding="utf-8")
+
+            errors = p2val.validate_p2_directory(tmp_dir, layout_pages_dir=LAYOUT_PAGES)
+            for field in ("section", "book", "book_slug", "title", "marking_schemes.status", "marking_schemes.verified_years"):
+                self.assertTrue(
+                    any(f"index.E01: {field}=" in e for e in errors),
+                    msg=f"missing {field}: {errors}",
+                )
+            self.assertTrue(any("asset_delivery_status" in e for e in errors), msg=errors)
 
 
 if __name__ == "__main__":

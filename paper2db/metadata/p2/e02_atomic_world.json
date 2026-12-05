@@ -458,16 +458,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -497,16 +494,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -536,17 +530,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -576,17 +566,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -616,16 +602,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -655,16 +638,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -694,17 +674,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -734,17 +710,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -774,16 +746,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2012-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -825,16 +794,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -864,16 +830,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -903,16 +866,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -942,16 +902,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -981,16 +938,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1020,16 +974,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1059,16 +1010,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1098,17 +1046,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1138,17 +1082,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2013-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -1178,16 +1118,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1217,16 +1154,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1256,16 +1190,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1295,16 +1226,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1334,17 +1262,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1374,17 +1298,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1414,16 +1334,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1453,17 +1370,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1493,16 +1406,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2014-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -1532,16 +1442,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1571,16 +1478,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1610,17 +1514,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1650,16 +1550,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1689,17 +1586,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1729,16 +1622,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1768,16 +1658,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1807,17 +1694,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1847,16 +1730,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2015-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -1886,16 +1766,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1925,9 +1802,6 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "atomic-photoelectric",
@@ -1935,7 +1809,9 @@
       ],
       "context_ids": [],
       "note": "Photoelectric effect and electron diffraction.",
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1965,16 +1841,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2004,16 +1877,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2043,16 +1913,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2082,16 +1949,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2121,16 +1985,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2160,17 +2021,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2200,17 +2057,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2016-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -2240,16 +2093,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2279,17 +2129,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2319,17 +2165,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2359,16 +2201,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2398,16 +2237,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2437,16 +2273,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2476,17 +2309,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2516,16 +2345,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2555,16 +2381,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2017-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -2594,16 +2417,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2633,16 +2453,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2672,16 +2489,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2711,16 +2525,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2750,16 +2561,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2789,16 +2597,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2828,16 +2633,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2867,14 +2669,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-unclassified",
-      "topic_code": "U",
-      "chapter": null,
-      "routes": [],
       "placement": "unclassified",
       "related_topics": [],
       "context_ids": [],
       "note": "Retained as unclassified per the 2026-12-05 Atomic World restoration review; Book 7 placement remains pending explicit reconciliation.",
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2904,17 +2705,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2018-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -2944,16 +2741,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2983,17 +2777,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3023,17 +2813,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3063,16 +2849,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3102,16 +2885,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3141,16 +2921,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3180,16 +2957,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3219,17 +2993,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3259,16 +3029,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2019-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -3298,16 +3065,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3337,16 +3101,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3376,16 +3137,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3415,16 +3173,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3454,16 +3209,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3493,16 +3245,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3532,16 +3281,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3571,17 +3317,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3611,17 +3353,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2020-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -3651,16 +3389,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3690,16 +3425,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3729,17 +3461,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3769,17 +3497,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3809,16 +3533,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3848,16 +3569,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3887,16 +3605,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3926,17 +3641,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3966,16 +3677,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2021-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -4005,16 +3713,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4044,16 +3749,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4083,16 +3785,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4122,16 +3821,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4161,16 +3857,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4200,16 +3893,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4239,16 +3929,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4278,17 +3965,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4318,17 +4001,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2022-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -4358,16 +4037,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4397,16 +4073,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4436,16 +4109,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4475,17 +4145,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4515,17 +4181,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4555,16 +4217,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4594,16 +4253,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4633,17 +4289,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4673,16 +4325,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2023-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -4712,16 +4361,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4751,16 +4397,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4790,16 +4433,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4829,17 +4469,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4869,17 +4505,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4909,16 +4541,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4948,16 +4577,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4987,17 +4613,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5027,16 +4649,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2024-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -5066,16 +4685,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5105,16 +4721,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5144,16 +4757,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5183,16 +4793,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-spectra",
-      "topic_code": "SP",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5222,16 +4829,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-matter-waves",
-      "topic_code": "MW",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5261,16 +4865,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5300,16 +4901,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5339,17 +4937,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "scheme_available": true,
+      "year_scheme_verified": true,
+      "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5379,9 +4973,6 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "atomic-bohr",
@@ -5389,7 +4980,9 @@
       ],
       "context_ids": [],
       "note": "Hydrogen transitions and photoemission.",
+      "year_scheme_verified": true,
       "scheme_available": true,
+      "scheme_id": "2025-B-scheme",
       "crops": [
         {
           "part": 1,
@@ -5419,16 +5012,13 @@
       "number": 1,
       "label": "2.1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5458,17 +5048,13 @@
       "number": 2,
       "label": "2.2",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5498,17 +5084,13 @@
       "number": 3,
       "label": "2.3",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5538,17 +5120,13 @@
       "number": 4,
       "label": "2.4",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5578,16 +5156,13 @@
       "number": 5,
       "label": "2.5",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5617,16 +5192,13 @@
       "number": 6,
       "label": "2.6",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5656,16 +5228,13 @@
       "number": 7,
       "label": "2.7",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5695,17 +5264,13 @@
       "number": 8,
       "label": "2.8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5735,16 +5300,13 @@
       "number": 9,
       "label": "Q.2",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5774,16 +5336,13 @@
       "number": 1,
       "label": "B1",
       "topic": "atomic-rutherford",
-      "topic_code": "RU",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5813,17 +5372,13 @@
       "number": 2,
       "label": "B2",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5853,16 +5408,13 @@
       "number": 3,
       "label": "B3",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5892,16 +5444,13 @@
       "number": 4,
       "label": "B4",
       "topic": "atomic-bohr",
-      "topic_code": "BO",
-      "chapter": "book7/ch02-atomic-models-and-spectra",
-      "routes": [
-        "book7/ch02-atomic-models-and-spectra/2-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5931,17 +5480,13 @@
       "number": 5,
       "label": "B5",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5971,17 +5516,13 @@
       "number": 6,
       "label": "B6",
       "topic": "atomic-photoelectric",
-      "topic_code": "PE",
-      "chapter": "book7/ch01-photoelectric-effect",
-      "routes": [
-        "book7/ch01-photoelectric-effect/1-1.html",
-        "book7/ch01-photoelectric-effect/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -6011,9 +5552,6 @@
       "number": 7,
       "label": "B7",
       "topic": "atomic-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "atomic-photoelectric",
@@ -6022,7 +5560,9 @@
       ],
       "context_ids": [],
       "note": "Photoelectric effect, electron diffraction and atomic spectra.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -6052,17 +5592,13 @@
       "number": 8,
       "label": "B8",
       "topic": "atomic-nanomaterials",
-      "topic_code": "NA",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-3.html",
-        "book7/ch03-nanotechnology/3-4.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -6092,16 +5628,13 @@
       "number": 9,
       "label": "B9",
       "topic": "atomic-microscopy",
-      "topic_code": "MI",
-      "chapter": "book7/ch03-nanotechnology",
-      "routes": [
-        "book7/ch03-nanotechnology/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,

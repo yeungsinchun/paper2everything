@@ -184,17 +184,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-lighting-tech",
-      "topic_code": "LT",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-1.html",
-        "book8/ch01-lighting/1-2.html"
-      ],
       "placement": "boundary",
       "related_topics": [],
       "context_ids": [],
       "note": "The printed stem says end-use efficiency but supplies luminous flux and power. (Alternate/related: Lighting technology and efficacy)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -224,16 +220,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -263,16 +256,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -302,16 +292,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -341,16 +328,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -380,16 +364,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -419,16 +400,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-hydroelectric",
-      "topic_code": "HY",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -458,16 +436,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -497,18 +472,15 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "boundary",
       "related_topics": [
         "e03-energy-sources"
       ],
       "context_ids": [],
       "note": "Solar aircraft dominates; part (d) compares renewable sources. (Alternate/related: Energy sources and renewability)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -550,17 +522,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-lighting-tech",
-      "topic_code": "LT",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-1.html",
-        "book8/ch01-lighting/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -590,16 +558,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -629,16 +594,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -668,18 +630,15 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "boundary",
       "related_topics": [
         "e03-hydroelectric"
       ],
       "context_ids": [],
       "note": "Wind output drives a water pump; water is not generating electricity here. (Alternate/related: Hydroelectric storage)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -709,16 +668,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -748,16 +704,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -787,16 +740,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-cooking-heating",
-      "topic_code": "CK",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-1.html"
-      ],
       "placement": "boundary",
       "related_topics": [],
       "context_ids": [],
       "note": "Water-heater label and thermal output; grouped with household heating. (Alternate/related: Domestic heating rather than cooking)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -826,16 +776,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -865,9 +812,6 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-lighting-tech",
@@ -876,7 +820,9 @@
       ],
       "context_ids": [],
       "note": "Lighting + building heat + air-conditioning: Illuminance, glare, cooling load and electricity cost.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -906,17 +852,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-lighting-tech",
-      "topic_code": "LT",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-1.html",
-        "book8/ch01-lighting/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -946,16 +888,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -985,16 +924,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1024,16 +960,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1063,16 +996,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1102,16 +1032,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1141,16 +1068,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1180,16 +1104,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1219,16 +1140,15 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-energy-sources"
       ],
       "context_ids": [],
       "note": "Transport + generation efficiency and emissions: EV charging and braking; comparison of power supply modes.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1258,16 +1178,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1297,16 +1214,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1336,16 +1250,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1375,17 +1286,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-lighting-tech",
-      "topic_code": "LT",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-1.html",
-        "book8/ch01-lighting/1-2.html"
-      ],
       "placement": "boundary",
       "related_topics": [],
       "context_ids": [],
       "note": "Coal generation and transmission are context; lamp end-use efficiency is assessed. (Alternate/related: Energy conversion and efficiency)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1415,11 +1322,6 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "boundary",
       "related_topics": [
         "e03-lighting-tech",
@@ -1427,7 +1329,9 @@
       ],
       "context_ids": [],
       "note": "Window glass choice is the task; light and cooling demands are consequences. (Alternate/related: Lighting and air-conditioning)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1457,16 +1361,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1496,16 +1397,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-hydroelectric",
-      "topic_code": "HY",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1535,16 +1433,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1574,16 +1469,13 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1625,18 +1517,15 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "boundary",
       "related_topics": [
         "e03-lighting-tech"
       ],
       "context_ids": [],
       "note": "Reflector and glare question is placed with light distribution. (Alternate/related: Lighting technology and efficacy)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1666,16 +1555,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1705,16 +1591,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1744,16 +1627,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1783,9 +1663,6 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-air-conditioning",
@@ -1793,7 +1670,9 @@
       ],
       "context_ids": [],
       "note": "Air-conditioning + thermal insulation: Steady temperature depends on cooling capacity and wall heat transfer.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1823,9 +1702,6 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-lighting-tech",
@@ -1834,7 +1710,9 @@
       ],
       "context_ids": [],
       "note": "Lighting + solar energy + thermal insulation: Compares units of luminous flux, solar constant and thermal transmittance.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1864,16 +1742,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1903,9 +1778,6 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-air-conditioning",
@@ -1913,7 +1785,9 @@
       ],
       "context_ids": [],
       "note": "Building heat transfer + air-conditioning: Uses OTTV and internal heat gain to size cooling capacity.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1943,9 +1817,6 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-wind-energy",
@@ -1953,7 +1824,9 @@
       ],
       "context_ids": [],
       "note": "Wind + pumped hydroelectric storage: Wind power output, electricity demand and water pumping.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -1983,16 +1856,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2022,17 +1892,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-lighting-tech",
-      "topic_code": "LT",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-1.html",
-        "book8/ch01-lighting/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2062,16 +1928,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-cooking-heating",
-      "topic_code": "CK",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2101,16 +1964,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2140,16 +2000,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2179,16 +2036,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2218,16 +2072,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-hydroelectric",
-      "topic_code": "HY",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2257,16 +2108,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2296,9 +2144,6 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-lighting-tech",
@@ -2307,7 +2152,9 @@
       ],
       "context_ids": [],
       "note": "Refrigeration + insulation + lighting: Refrigeration cycle, truck insulation and LED advantages.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2337,16 +2184,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2376,16 +2220,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2415,16 +2256,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2454,16 +2292,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-cooking-heating",
-      "topic_code": "CK",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2493,16 +2328,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "boundary",
       "related_topics": [],
       "context_ids": [],
       "note": "Plastic box rather than a building, but the same insulation relation is assessed. (Alternate/related: General heat conduction)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2532,16 +2364,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2571,16 +2400,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2610,16 +2436,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2649,9 +2472,6 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-illuminance",
@@ -2659,7 +2479,9 @@
       ],
       "context_ids": [],
       "note": "Lighting technology + light distribution: Lamp efficiency, eye sensitivity, illuminance and tunnel lighting layout.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2689,16 +2511,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2728,16 +2547,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2767,16 +2583,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2806,16 +2619,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2845,16 +2655,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2884,16 +2691,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2923,16 +2727,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -2962,16 +2763,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3001,16 +2799,13 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3040,16 +2835,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3079,18 +2871,15 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "boundary",
       "related_topics": [
         "e03-cooking-heating"
       ],
       "context_ids": [],
       "note": "Solar furnace uses thermal energy, not photovoltaic conversion. (Alternate/related: Domestic heating)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3120,16 +2909,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3159,16 +2945,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-cooking-heating",
-      "topic_code": "CK",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3198,16 +2981,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3237,9 +3017,6 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-air-conditioning",
@@ -3247,7 +3024,9 @@
       ],
       "context_ids": [],
       "note": "Air-conditioning + thermal insulation: Balances radiation and conduction against cooling capacity.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3277,16 +3056,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3316,18 +3092,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-energy-sources",
-      "topic_code": "ES",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-1.html",
-        "book8/ch04-different-sources-of-energy/4-2.html",
-        "book8/ch04-different-sources-of-energy/4-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3357,16 +3128,13 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3396,17 +3164,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-lighting-tech",
-      "topic_code": "LT",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-1.html",
-        "book8/ch01-lighting/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3436,16 +3200,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3475,16 +3236,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3514,16 +3272,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3553,16 +3308,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3592,16 +3344,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3631,16 +3380,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-hydroelectric",
-      "topic_code": "HY",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3670,16 +3416,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3709,16 +3452,13 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3748,17 +3488,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-lighting-tech",
-      "topic_code": "LT",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-1.html",
-        "book8/ch01-lighting/1-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3788,16 +3524,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3827,16 +3560,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-hydroelectric",
-      "topic_code": "HY",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3866,16 +3596,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3905,16 +3632,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3944,16 +3668,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "boundary",
       "related_topics": [],
       "context_ids": [],
       "note": "Container rather than a building, but the same U-value relation is assessed. (Alternate/related: General heat conduction)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -3983,16 +3704,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4022,16 +3740,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4061,18 +3776,15 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "boundary",
       "related_topics": [
         "e03-wind-energy"
       ],
       "context_ids": [],
       "note": "Photovoltaic system dominates; part (c) compares wind power. (Alternate/related: Wind energy)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4102,19 +3814,15 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-lighting-tech",
-      "topic_code": "LT",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-1.html",
-        "book8/ch01-lighting/1-2.html"
-      ],
       "placement": "boundary",
       "related_topics": [
         "e03-illuminance"
       ],
       "context_ids": [],
       "note": "Lamp label and efficacy dominate; distinguishes illuminance. (Alternate/related: Illuminance and light distribution)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4144,16 +3852,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4183,16 +3888,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4222,16 +3924,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4261,16 +3960,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4300,16 +3996,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4339,16 +4032,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4378,18 +4068,15 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "boundary",
       "related_topics": [
         "e03-energy-sources"
       ],
       "context_ids": [],
       "note": "Nuclear energy dominates; renewability is one statement. (Alternate/related: Energy sources and renewability)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4419,16 +4106,13 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4458,16 +4142,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-cooking-heating",
-      "topic_code": "CK",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4497,16 +4178,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4536,16 +4214,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4575,16 +4250,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4614,16 +4286,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4653,9 +4322,6 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-air-conditioning",
@@ -4663,7 +4329,9 @@
       ],
       "context_ids": [],
       "note": "Air-conditioning + building heat transfer: Uses OTTV heat gain and cooling capacity to find cooling time.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4693,16 +4361,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4732,16 +4397,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4771,9 +4433,6 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-lighting-tech",
@@ -4781,7 +4440,9 @@
       ],
       "context_ids": [],
       "note": "Solar energy + lighting: Solar charging, lamp efficacy and illuminance.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4811,16 +4472,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4850,16 +4508,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-cooking-heating",
-      "topic_code": "CK",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4889,16 +4544,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4928,16 +4580,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -4967,16 +4616,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5006,16 +4652,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5045,16 +4688,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5084,16 +4724,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5123,9 +4760,6 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-lighting-tech",
@@ -5134,7 +4768,9 @@
       ],
       "context_ids": [],
       "note": "Lighting + building heat + air-conditioning: LED choice, heat gain, cooling and electricity cost.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5164,16 +4800,13 @@
       "number": 1,
       "label": "3.1",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5203,16 +4836,13 @@
       "number": 2,
       "label": "3.2",
       "topic": "e03-cooking-heating",
-      "topic_code": "CK",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5242,16 +4872,13 @@
       "number": 3,
       "label": "3.3",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5281,16 +4908,13 @@
       "number": 4,
       "label": "3.4",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5320,16 +4944,13 @@
       "number": 5,
       "label": "3.5",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5359,16 +4980,13 @@
       "number": 6,
       "label": "3.6",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5398,16 +5016,13 @@
       "number": 7,
       "label": "3.7",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5437,16 +5052,13 @@
       "number": 8,
       "label": "3.8",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5476,16 +5088,15 @@
       "number": 9,
       "label": "Q.3",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-hydroelectric"
       ],
       "context_ids": [],
       "note": "Transport + hydroelectric power: EV energy, charging and braking; hydroelectric head calculation.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5515,16 +5126,13 @@
       "number": 1,
       "label": "C1",
       "topic": "e03-air-conditioning",
-      "topic_code": "AC",
-      "chapter": "book8/ch02-cooking-and-air-conditioning",
-      "routes": [
-        "book8/ch02-cooking-and-air-conditioning/2-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5554,16 +5162,13 @@
       "number": 2,
       "label": "C2",
       "topic": "e03-illuminance",
-      "topic_code": "IL",
-      "chapter": "book8/ch01-lighting",
-      "routes": [
-        "book8/ch01-lighting/1-3.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5593,16 +5198,13 @@
       "number": 3,
       "label": "C3",
       "topic": "e03-nuclear-energy",
-      "topic_code": "NU",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5632,16 +5234,13 @@
       "number": 4,
       "label": "C4",
       "topic": "e03-transportation-ev",
-      "topic_code": "TR",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5671,16 +5270,13 @@
       "number": 5,
       "label": "C5",
       "topic": "e03-buildings-insulation",
-      "topic_code": "BD",
-      "chapter": "book8/ch03-buildings-and-transportation",
-      "routes": [
-        "book8/ch03-buildings-and-transportation/3-1.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5710,16 +5306,13 @@
       "number": 6,
       "label": "C6",
       "topic": "e03-solar-energy",
-      "topic_code": "SO",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5749,16 +5342,13 @@
       "number": 7,
       "label": "C7",
       "topic": "e03-wind-energy",
-      "topic_code": "WI",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-2.html"
-      ],
       "placement": "single-topic",
       "related_topics": [],
       "context_ids": [],
       "note": null,
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5788,20 +5378,15 @@
       "number": 8,
       "label": "C8",
       "topic": "e03-energy-sources",
-      "topic_code": "ES",
-      "chapter": "book8/ch04-different-sources-of-energy",
-      "routes": [
-        "book8/ch04-different-sources-of-energy/4-1.html",
-        "book8/ch04-different-sources-of-energy/4-2.html",
-        "book8/ch04-different-sources-of-energy/4-3.html"
-      ],
       "placement": "boundary",
       "related_topics": [
         "e03-transportation-ev"
       ],
       "context_ids": [],
       "note": "Fuel cell is assessed as an energy source, not as a vehicle component. (Alternate/related: Transportation and electric vehicles)",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,
@@ -5831,9 +5416,6 @@
       "number": 9,
       "label": "C9",
       "topic": "e03-cross-topic",
-      "topic_code": "X",
-      "chapter": null,
-      "routes": [],
       "placement": "cross-topic",
       "related_topics": [
         "e03-lighting-tech",
@@ -5841,7 +5423,9 @@
       ],
       "context_ids": [],
       "note": "Cooking + lighting: Cooker efficiency and cost; lamp technology trade-offs.",
+      "year_scheme_verified": false,
       "scheme_available": false,
+      "scheme_id": null,
       "crops": [
         {
           "part": 1,

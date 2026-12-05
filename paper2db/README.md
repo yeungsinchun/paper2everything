@@ -49,6 +49,8 @@ Generated crops, section PDFs and `.lavish/` HTML are **not committed** (see `.g
 
 `metadata/qb/banks.json` (46 banks, 169 DOCX → 3847 items, 1881 in-scope) and `metadata/qb/source-manifest.json` (sha256 per DOCX) are the tracked QB census and manifest, validated before conversion by `scripts/qb_banks.py` and `scripts/qb_manifest.py verify`.
 
+`metadata/p2/` holds the reviewed Paper 2 E01–E04 classification metadata (topics, contexts, verified marking schemes, question crop hashes) and its index. Run `python3 scripts/validate_p2_classifications.py` to check it; `tests/test_p2_classifications.py` covers the same contract.
+
 ## Layout
 
 | Path | Role |
@@ -74,6 +76,10 @@ Generated crops, section PDFs and `.lavish/` HTML are **not committed** (see `.g
 | `metadata/lq/llm_classifications.json` | Tracked LQ classification decisions |
 | `metadata/qb/banks.json` | Tracked QB census per bank (46 banks, 169 DOCX → 3847 items, 1881 in-scope) — source of truth for counts |
 | `metadata/qb/source-manifest.json` | Tracked QB source manifest (sha256 per DOCX) — verified by `scripts/qb_manifest.py verify` |
+| `metadata/p2/index.json` | Tracked Paper 2 E01–E04 classification index (576 questions: 512 MC, 64 LQ) — verified by `scripts/validate_p2_classifications.py` |
+| `metadata/p2/e0*.json` | Tracked per-elective Paper 2 classification metadata (topics, contexts, verified schemes, question crop hashes) |
+| `schemas/p2-classification-index.v1.json` | `paper2db.p2-classification-index.v1` Paper 2 index contract |
+| `schemas/p2-elective-classification.v1.json` | `paper2db.p2-elective-classification.v1` Paper 2 elective contract |
 | `scripts/` | Stage implementations (called by `./pipeline`) plus standalone tools (`pointers.py`, `leak_fingerprints.py`) |
 | `scripts/answer_key_overrides.json` | Hand-verified MC answer-key patches where OCR is unreliable |
 | `tests/reconstructed/lq/<year>/ans_starts.json` | Per-year marking-scheme page map for LQ answer crops (whole 1-based PDF pages per question; replaces OCR label detection) |

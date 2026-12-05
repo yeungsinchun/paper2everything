@@ -130,6 +130,14 @@ def validate_elective_doc(
                 errors.append(f"{elective}.{tid}: invalid route {route!r} for {exp_slug}")
             elif not (layout_pages_dir / route).is_file():
                 errors.append(f"{elective}.{tid}: route does not exist under layout/pages: {route}")
+        chapter = t.get("chapter")
+        if not routes:
+            if chapter is not None:
+                errors.append(f"{elective}.{tid}: topic with no routes must have chapter null")
+        elif not isinstance(chapter, str) or not chapter:
+            errors.append(f"{elective}.{tid}: topic with routes must record its chapter")
+        elif chapter != routes[0].rsplit("/", 1)[0]:
+            errors.append(f"{elective}.{tid}: chapter {chapter!r} does not match route {routes[0]!r}")
 
     # Marking schemes
     ms = doc.get("marking_schemes", {})
@@ -145,6 +153,7 @@ def validate_elective_doc(
         errors.append(f"{elective}: schemes must be a list")
         schemes = []
     scheme_years = []
+    scheme_by_year: dict[str, dict[str, Any]] = {}
     for s in schemes:
         sid = s.get("id", "<missing>")
         if s.get("role") != "answer" or s.get("paper") != 2 or s.get("section") != exp_section or s.get("elective") != elective:
@@ -153,6 +162,7 @@ def validate_elective_doc(
             errors.append(f"{elective}.scheme.{sid}: invalid source_sha256")
         _validate_crop(s.get("crop"), f"{elective}.scheme.{sid}", errors)
         scheme_years.append(s.get("year"))
+        scheme_by_year[s.get("year")] = s
     if sorted(scheme_years) != sorted(verified_years):
         errors.append(f"{elective}: scheme entries {scheme_years} do not match verified_years {verified_years}")
 
@@ -182,6 +192,7 @@ def validate_elective_doc(
 
     seen_ids: set[str] = set()
     seen_canonical: set[str] = set()
+    seen_numbers: set[tuple[str, int]] = set()
     year_kind_counts: Counter[tuple[str, str]] = Counter()
     topic_mc: Counter[str] = Counter()
     topic_lq: Counter[str] = Counter()
@@ -229,15 +240,26 @@ def validate_elective_doc(
 
         year_kind_counts[(str(year), str(qtype))] += 1
 
+        number = q.get("number")
+        if not isinstance(number, int) or isinstance(number, bool):
+            errors.append(f"{elective}.{qid}: invalid question number {number!r}")
+        else:
+            if qtype == "mc" and not 1 <= number <= 8:
+                errors.append(f"{elective}.{qid}: MC number {number} outside 1-8")
+            elif qtype == "lq" and number != 9:
+                errors.append(f"{elective}.{qid}: LQ number {number} is not 9")
+            year_number = (str(year), number)
+            if year_number in seen_numbers:
+                errors.append(f"{elective}.{qid}: duplicate number {number} in {year}")
+            seen_numbers.add(year_number)
+
         tid = q.get("topic")
+        topic_routes: list[str] = []
         if tid not in topic_by_id:
             errors.append(f"{elective}.{qid}: unknown topic {tid!r}")
         else:
             tmeta = topic_by_id[tid]
-            if q.get("topic_code") != tmeta.get("code"):
-                errors.append(f"{elective}.{qid}: topic_code {q.get('topic_code')!r} != {tmeta.get('code')!r}")
-            if q.get("chapter") != tmeta.get("chapter") or q.get("routes") != tmeta.get("routes"):
-                errors.append(f"{elective}.{qid}: chapter/routes do not match topic {tid}")
+            topic_routes = tmeta.get("routes", [])
             if qtype == "mc":
                 topic_mc[tid] += 1
             elif qtype == "lq":
@@ -249,7 +271,7 @@ def validate_elective_doc(
         else:
             if placement == "cross-topic":
                 cross_count += 1
-                if q.get("routes"):
+                if topic_routes:
                     errors.append(f"{elective}.{qid}: cross-topic question should not pin lesson routes")
                 if not q.get("note"):
                     errors.append(f"{elective}.{qid}: cross-topic question must carry a note")
@@ -259,17 +281,26 @@ def validate_elective_doc(
                     errors.append(f"{elective}.{qid}: {placement} question must carry a note")
             elif placement == "unclassified":
                 unclass_count += 1
-                if q.get("routes"):
+                if topic_routes:
                     errors.append(f"{elective}.{qid}: unclassified question should not pin lesson routes")
                 if not q.get("note"):
                     errors.append(f"{elective}.{qid}: unclassified question must carry a note")
+            elif tid in topic_by_id and not topic_routes:
+                errors.append(f"{elective}.{qid}: {placement} question topic {tid!r} has no lesson route")
 
         for rel in q.get("related_topics", []):
             if rel not in topic_by_id:
                 errors.append(f"{elective}.{qid}: unknown related topic {rel!r}")
 
-        if q.get("scheme_available") != (year in verified_years):
-            errors.append(f"{elective}.{qid}: scheme_available={q.get('scheme_available')!r} disagrees with verified_years")
+        scheme_id = q.get("scheme_id")
+        expected_scheme = scheme_by_year.get(str(year)) if qtype == "lq" else None
+        expected_scheme_id = expected_scheme.get("id") if expected_scheme else None
+        if scheme_id != expected_scheme_id:
+            errors.append(f"{elective}.{qid}: scheme_id {scheme_id!r} != {expected_scheme_id!r}")
+        if q.get("scheme_available") != (scheme_id is not None):
+            errors.append(f"{elective}.{qid}: scheme_available={q.get('scheme_available')!r} disagrees with scheme_id")
+        if q.get("year_scheme_verified") != (year in verified_years):
+            errors.append(f"{elective}.{qid}: year_scheme_verified={q.get('year_scheme_verified')!r} disagrees with verified_years")
 
         for ctx_id in q.get("context_ids", []):
             if ctx_id not in ctx_by_id:
@@ -372,6 +403,20 @@ def validate_p2_directory(
         errors.extend(sub_errors)
         if not summary:
             continue
+
+        for field in ("elective", "section", "book", "book_slug", "title"):
+            if entry.get(field) != doc.get(field):
+                errors.append(f"index.{el}: {field}={entry.get(field)!r} != file {doc.get(field)!r}")
+        for field in ("status", "verified_years", "missing_years"):
+            entry_value = entry.get("marking_schemes", {}).get(field)
+            doc_value = doc.get("marking_schemes", {}).get(field)
+            if entry_value != doc_value:
+                errors.append(f"index.{el}: marking_schemes.{field}={entry_value!r} != file {doc_value!r}")
+        if doc.get("asset_delivery_status") != index.get("asset_delivery", {}).get("status"):
+            errors.append(
+                f"index.{el}: asset_delivery_status={doc.get('asset_delivery_status')!r} "
+                f"!= index.asset_delivery.status {index.get('asset_delivery', {}).get('status')!r}"
+            )
 
         # Check index entry counts match file
         expected_counts = {k: v for k, v in summary.items() if k not in ("question_ids", "canonical_ids")}
