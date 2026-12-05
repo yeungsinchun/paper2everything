@@ -225,6 +225,42 @@ class ValidatorNegativeTests(unittest.TestCase):
         errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
         self.assertTrue(any("duplicate number" in e for e in errors), msg=errors)
 
+    def test_rejects_swapped_question_number(self) -> None:
+        doc = copy.deepcopy(self.e01)
+        doc["questions"][0]["number"], doc["questions"][1]["number"] = 2, 1
+        errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+        self.assertTrue(any("does not match label" in e for e in errors), msg=errors)
+
+    def test_rejects_question_id_label_and_canonical_drift(self) -> None:
+        cases = [
+            ("label", lambda q: q.__setitem__("label", "9.9"), "does not match label"),
+            ("id", lambda q: q.__setitem__("id", "2012-A-MC-1.9"), "id does not match label"),
+            ("canonical", lambda q: q.__setitem__("canonical_id", "2012-P2-A.X.1"), "canonical_id does not match label"),
+            ("year", lambda q: q.__setitem__("id", "2013-A-MC-1.1"), "id does not start with"),
+        ]
+        for name, mutate, expected in cases:
+            with self.subTest(name):
+                doc = copy.deepcopy(self.e01)
+                mutate(doc["questions"][0])
+                errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+                self.assertTrue(any(expected in e for e in errors), msg=errors)
+
+    def test_rejects_context_year_mismatch(self) -> None:
+        doc = copy.deepcopy(self.e01)
+        context = next(c for c in doc["contexts"] if c["year"] == "2014")
+        question = next(q for q in doc["questions"] if q["id"] == "2012-A-MC-1.1")
+        context["linked_questions"].append(question["id"])
+        question["context_ids"].append(context["id"])
+        errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+        self.assertTrue(any("!= context year" in e for e in errors), msg=errors)
+
+    def test_rejects_duplicate_scheme_id(self) -> None:
+        e02 = json.loads((P2_DIR / "e02_atomic_world.json").read_text(encoding="utf-8"))
+        doc = copy.deepcopy(e02)
+        doc["schemes"][1]["id"] = doc["schemes"][0]["id"]
+        errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+        self.assertTrue(any("duplicate scheme id" in e for e in errors), msg=errors)
+
     def test_rejects_scheme_availability_without_answer_record(self) -> None:
         e02 = json.loads((P2_DIR / "e02_atomic_world.json").read_text(encoding="utf-8"))
         doc = copy.deepcopy(e02)
@@ -251,6 +287,12 @@ class ValidatorNegativeTests(unittest.TestCase):
         doc["topics"][0]["routes"] = ["book6/ch01-a-cosmic-journey/9-9.html"]
         errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
         self.assertTrue(any("route does not exist" in e for e in errors))
+
+    def test_reports_non_string_route_without_crashing(self) -> None:
+        doc = copy.deepcopy(self.e01)
+        doc["topics"][0]["routes"] = [5]
+        errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+        self.assertTrue(any("invalid route" in e for e in errors), msg=errors)
 
     def test_cli_returns_nonzero_on_invalid_copy(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

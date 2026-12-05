@@ -134,10 +134,11 @@ def validate_elective_doc(
         if not routes:
             if chapter is not None:
                 errors.append(f"{elective}.{tid}: topic with no routes must have chapter null")
-        elif not isinstance(chapter, str) or not chapter:
-            errors.append(f"{elective}.{tid}: topic with routes must record its chapter")
-        elif chapter != routes[0].rsplit("/", 1)[0]:
-            errors.append(f"{elective}.{tid}: chapter {chapter!r} does not match route {routes[0]!r}")
+        elif isinstance(routes[0], str):
+            if not isinstance(chapter, str) or not chapter:
+                errors.append(f"{elective}.{tid}: topic with routes must record its chapter")
+            elif chapter != routes[0].rsplit("/", 1)[0]:
+                errors.append(f"{elective}.{tid}: chapter {chapter!r} does not match route {routes[0]!r}")
 
     # Marking schemes
     ms = doc.get("marking_schemes", {})
@@ -154,8 +155,12 @@ def validate_elective_doc(
         schemes = []
     scheme_years = []
     scheme_by_year: dict[str, dict[str, Any]] = {}
+    seen_scheme_ids: set[Any] = set()
     for s in schemes:
         sid = s.get("id", "<missing>")
+        if sid in seen_scheme_ids:
+            errors.append(f"{elective}: duplicate scheme id {sid!r}")
+        seen_scheme_ids.add(sid)
         if s.get("role") != "answer" or s.get("paper") != 2 or s.get("section") != exp_section or s.get("elective") != elective:
             errors.append(f"{elective}.scheme.{sid}: identity key mismatch")
         if s.get("source_sha256") is not None and not HEX64_RE.fullmatch(str(s["source_sha256"])):
@@ -205,6 +210,9 @@ def validate_elective_doc(
     for q in questions:
         qid = q.get("id")
         cid = q.get("canonical_id")
+        year = q.get("year")
+        qtype = q.get("type")
+        label = q.get("label")
         if not isinstance(qid, str) or not qid:
             errors.append(f"{elective}: question missing id")
             continue
@@ -215,6 +223,8 @@ def validate_elective_doc(
         seen_ids.add(qid)
         q_by_id[qid] = q
 
+        id_prefix = f"{year}-{exp_section}-"
+        canonical_prefix = f"{year}-P2-{exp_section}."
         if not isinstance(cid, str) or not cid or f"-P2-{exp_section}." not in cid:
             errors.append(f"{elective}.{qid}: invalid canonical_id {cid!r}")
         elif cid in seen_canonical:
@@ -222,8 +232,24 @@ def validate_elective_doc(
         else:
             seen_canonical.add(cid)
 
-        year = q.get("year")
-        qtype = q.get("type")
+        if not isinstance(label, str) or not label:
+            errors.append(f"{elective}.{qid}: invalid label {label!r}")
+        if not qid.startswith(id_prefix):
+            errors.append(f"{elective}.{qid}: id does not start with {id_prefix!r}")
+        elif qtype == "mc" and not qid.startswith(f"{id_prefix}MC-"):
+            errors.append(f"{elective}.{qid}: MC id is missing its MC marker")
+        elif qtype == "lq" and not qid.startswith(f"{id_prefix}LQ"):
+            errors.append(f"{elective}.{qid}: LQ id is missing its LQ marker")
+        elif qtype == "mc" and isinstance(label, str) and qid != f"{id_prefix}MC-{label}":
+            errors.append(f"{elective}.{qid}: id does not match label {label!r}")
+
+        if isinstance(cid, str) and cid.startswith(canonical_prefix) and isinstance(label, str):
+            canonical_tail = cid[len(canonical_prefix):]
+            if qtype == "mc" and canonical_tail != label:
+                errors.append(f"{elective}.{qid}: canonical_id does not match label {label!r}")
+            elif qtype == "lq" and canonical_tail not in ("LQ", label):
+                errors.append(f"{elective}.{qid}: canonical_id does not match LQ or label {label!r}")
+
         if year not in EXPECTED_YEARS:
             errors.append(f"{elective}.{qid}: unexpected year {year!r}")
         if qtype not in ("mc", "lq"):
@@ -248,6 +274,10 @@ def validate_elective_doc(
                 errors.append(f"{elective}.{qid}: MC number {number} outside 1-8")
             elif qtype == "lq" and number != 9:
                 errors.append(f"{elective}.{qid}: LQ number {number} is not 9")
+            if qtype == "mc" and isinstance(label, str):
+                label_tail = re.search(r"(\d+)$", label)
+                if not label_tail or number != int(label_tail.group(1)):
+                    errors.append(f"{elective}.{qid}: MC number {number} does not match label {label!r}")
             year_number = (str(year), number)
             if year_number in seen_numbers:
                 errors.append(f"{elective}.{qid}: duplicate number {number} in {year}")
@@ -326,6 +356,11 @@ def validate_elective_doc(
                 errors.append(f"{elective}.context.{cid}: linked question {qid!r} does not exist")
             elif cid not in q_by_id[qid].get("context_ids", []):
                 errors.append(f"{elective}.context.{cid}: question {qid!r} missing context_ids entry {cid!r}")
+            elif q_by_id[qid].get("year") != ctx.get("year"):
+                errors.append(
+                    f"{elective}.context.{cid}: linked question {qid!r} year "
+                    f"{q_by_id[qid].get('year')!r} != context year {ctx.get('year')!r}"
+                )
 
     # Coverage check: 8 MC + 1 LQ per year/Sample
     for y in EXPECTED_YEARS:
