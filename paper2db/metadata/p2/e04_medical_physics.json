@@ -1,0 +1,5856 @@
+{
+  "schema": "paper2db.p2-elective-classification.v1",
+  "elective": "E04",
+  "section": "D",
+  "book": 9,
+  "book_slug": "book9",
+  "title": "Medical Physics",
+  "paper": 2,
+  "lang": "en",
+  "asset_delivery_status": "parked-pending-cloud-contract",
+  "source_review_pdf_sha256": "7c7a7a5210d029e9c768bb12189ee41005bcaf79ac0a6cf8f83798dd84045807",
+  "marking_schemes": {
+    "status": "unverified",
+    "verified_years": [],
+    "missing_years": [
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026",
+      "Sample"
+    ],
+    "note": "Section D marking schemes remain missing/unverified and are omitted."
+  },
+  "topics": [
+    {
+      "id": "e04-vision",
+      "code": "V",
+      "label": "Vision and corrective lenses",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "mc": 20,
+      "lq": 1
+    },
+    {
+      "id": "e04-hearing",
+      "code": "H",
+      "label": "Hearing and sound intensity",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "mc": 20,
+      "lq": 2
+    },
+    {
+      "id": "e04-ultrasound",
+      "code": "U",
+      "label": "Ultrasound imaging",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "mc": 22,
+      "lq": 3
+    },
+    {
+      "id": "e04-endoscopy",
+      "code": "E",
+      "label": "Optical fibres and endoscopy",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "mc": 12,
+      "lq": 1
+    },
+    {
+      "id": "e04-xrays",
+      "code": "X",
+      "label": "X-rays and radiographic imaging",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "mc": 15,
+      "lq": 0
+    },
+    {
+      "id": "e04-ct",
+      "code": "T",
+      "label": "Computed tomography (CT)",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-2.html"
+      ],
+      "mc": 5,
+      "lq": 0
+    },
+    {
+      "id": "e04-radionuclide",
+      "code": "R",
+      "label": "Radionuclide imaging",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "mc": 21,
+      "lq": 2
+    },
+    {
+      "id": "e04-radiation-safety",
+      "code": "S",
+      "label": "Radiation dose and safety",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-4.html"
+      ],
+      "mc": 5,
+      "lq": 0
+    },
+    {
+      "id": "e04-cross-topic",
+      "code": "C",
+      "label": "Cross-topic questions",
+      "chapter": null,
+      "routes": [],
+      "mc": 8,
+      "lq": 7
+    }
+  ],
+  "contexts": [
+    {
+      "id": "Sample-D-context-94",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "role": "context",
+      "description": "Shared Sample ultrasound tissue data table (linked to Sample-D-MC-D4)",
+      "linked_questions": [
+        "Sample-D-MC-D4"
+      ],
+      "crop": {
+        "image_rgb_sha256": "08f093d21e8903edada32edb1f4a5f3145902b8e9f2f3c326cdb4e71e7deddb2",
+        "width": 1009,
+        "height": 310,
+        "bounds": [
+          30.0,
+          78.0,
+          565.0,
+          242.37
+        ]
+      }
+    }
+  ],
+  "schemes": [],
+  "questions": [
+    {
+      "id": "2012-D-MC-4.1",
+      "canonical_id": "2012-P2-D.4.1",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "847427094afc5d0f0afea556eaf7c2d4ee3cd602228cc542964ed862970a8526",
+          "width": 1408,
+          "height": 263,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            177.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-D-MC-4.2",
+      "canonical_id": "2012-P2-D.4.2",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "15cd31dc34c27e3bc83947954a8ee1401e7f361e6e1033cd670c00aee0acd24b",
+          "width": 1409,
+          "height": 1286,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            566.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-D-MC-4.3",
+      "canonical_id": "2012-P2-D.4.3",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8424c6bebe906f58c3bb7f90e2cf19b5cc4c50b373ace19beb075ff860eb5309",
+          "width": 1414,
+          "height": 796,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            379.17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-D-MC-4.4",
+      "canonical_id": "2012-P2-D.4.4",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1713dbd89737eb914edb48eb55f1dac236a2ce11be4776b71220140177835deb",
+          "width": 1025,
+          "height": 848,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            520.61
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-D-MC-4.5",
+      "canonical_id": "2012-P2-D.4.5",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ca0ab77ba85ef419d88bb8d0eaf62b943a11464c18dc85cd3f187379bce7e49c",
+          "width": 1407,
+          "height": 327,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            202.34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-D-MC-4.6",
+      "canonical_id": "2012-P2-D.4.6",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "53ccf5506471d15cffedc82288246256f5f856a8b4731197455db303eb48f455",
+          "width": 1412,
+          "height": 258,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.75
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-D-MC-4.7",
+      "canonical_id": "2012-P2-D.4.7",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f7260a068dd1509d362a4239b0fee014c07aa9af06ef67e6357fa31a84e45515",
+          "width": 1414,
+          "height": 794,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            378.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-D-MC-4.8",
+      "canonical_id": "2012-P2-D.4.8",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ae464c60d7df3d98d714c0e95040713cedc63a6963528dc2a519b0268b27df6f",
+          "width": 1387,
+          "height": 371,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            221.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-D-LQ-structured",
+      "canonical_id": "2012-P2-D.LQ",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d45c77dd82b25a1017c661e9291b3f90ac1cc3fd0f1a4a519962fdbc8fd681c7",
+          "width": 1186,
+          "height": 1751,
+          "bounds": [
+            30.0,
+            78.0,
+            521.74,
+            804.0
+          ]
+        },
+        {
+          "part": 2,
+          "image_rgb_sha256": "cb0f6f86eac8eb17395c64f5720f0a4b5996d529e5cd9d1022e051521fdc0f3b",
+          "width": 1184,
+          "height": 1832,
+          "bounds": [
+            30.0,
+            78.0,
+            499.21,
+            804.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-D-MC-4.1",
+      "canonical_id": "2013-P2-D.4.1",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8eabc038ad535929f702b36f429c79ce1d64ecb4c9d8529721af22e427470fd0",
+          "width": 1413,
+          "height": 548,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            285.49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-D-MC-4.2",
+      "canonical_id": "2013-P2-D.4.2",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "38aed5a277c19d9a0b7fc549d6d412f7e750eae0ef980d2c7a6a21e7db832af2",
+          "width": 1414,
+          "height": 304,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            193.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-D-MC-4.3",
+      "canonical_id": "2013-P2-D.4.3",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "25fe010e1e8cc7f6287ea2c273a3be7956ea710ed27a473913d19b2b02ba73cd",
+          "width": 1414,
+          "height": 622,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            313.34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-D-MC-4.4",
+      "canonical_id": "2013-P2-D.4.4",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "24d5dc49bfa5c788f1745467d5ca9bf00f62c45e02ac7445f382288bf13071c3",
+          "width": 1415,
+          "height": 440,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            244.36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-D-MC-4.5",
+      "canonical_id": "2013-P2-D.4.5",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "df2de2671293ba22fa8833e48135e57237b8071b52cfb0a1e4f800372c0b82e6",
+          "width": 1585,
+          "height": 331,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            189.73
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-D-MC-4.6",
+      "canonical_id": "2013-P2-D.4.6",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f025374369fb76766efc468721e268e2c89adf28540747c9c0faed479a18692d",
+          "width": 1591,
+          "height": 745,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            328.52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-D-MC-4.7",
+      "canonical_id": "2013-P2-D.4.7",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ffff453b1c76a6cd91ddccd6cd669bee5e09f943a22ee9b3dcb0107bc3b8e275",
+          "width": 1596,
+          "height": 385,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            207.06
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-D-MC-4.8",
+      "canonical_id": "2013-P2-D.4.8",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-ultrasound",
+        "e04-endoscopy",
+        "e04-xrays",
+        "e04-ct"
+      ],
+      "context_ids": [],
+      "note": "Ultrasound, endoscopy, X-ray and CT selection.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "325d949a94864c052ab1aad03c50e3f877654ac7cd38b795d7ae116e9d3a5ddb",
+          "width": 1416,
+          "height": 272,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            180.77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-D-LQ-structured",
+      "canonical_id": "2013-P2-D.LQ",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-xrays",
+        "e04-ct"
+      ],
+      "context_ids": [],
+      "note": "X-ray attenuation and CT comparison.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "685e2d05c793d122e2b6e5700a21e66960988bb0733c635c335430a2004c44db",
+          "width": 1408,
+          "height": 1864,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            786.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-D-MC-4.1",
+      "canonical_id": "2014-P2-D.4.1",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "327a4c8ac071e16e6dc6ca7f0125347b765a28e0bd2a587eeb63694090ae5447",
+          "width": 1504,
+          "height": 759,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            347.99
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-D-MC-4.2",
+      "canonical_id": "2014-P2-D.4.2",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "264de58b96f876eef425c87d709e0c3415db28ea20e16ee6e7f5cae3a89b11c4",
+          "width": 1557,
+          "height": 367,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            204.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-D-MC-4.3",
+      "canonical_id": "2014-P2-D.4.3",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "25e6ffa54d1e91e1496e31e37f583c21054a8bcd3be0720077a7364610761c82",
+          "width": 1487,
+          "height": 777,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            357.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-D-MC-4.4",
+      "canonical_id": "2014-P2-D.4.4",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c17ce00c06f95db4a02d6847bd8b1d971b4bec789f3d3d2108016b8286ca3a28",
+          "width": 888,
+          "height": 453,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            350.92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-D-MC-4.5",
+      "canonical_id": "2014-P2-D.4.5",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-xrays",
+        "e04-ct",
+        "e04-ultrasound",
+        "e04-radionuclide"
+      ],
+      "context_ids": [],
+      "note": "Real-time imaging method selection among X-ray, CT, ultrasound and RNI.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7624be09b1af362b55b457f140942ab980eaddf3809bd7ca3575c3e46745d5bb",
+          "width": 1412,
+          "height": 354,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            212.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-D-MC-4.6",
+      "canonical_id": "2014-P2-D.4.6",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d1422dcb24193cc30137907d216a8c971551f52ec57cfed0f9c5281f6128795a",
+          "width": 1377,
+          "height": 592,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            308.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-D-MC-4.7",
+      "canonical_id": "2014-P2-D.4.7",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "439020837988c209c5dfe9060d8ddc360c5d6b834ee8e29ff83ab0cefbc6aa5b",
+          "width": 1399,
+          "height": 266,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            179.72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-D-MC-4.8",
+      "canonical_id": "2014-P2-D.4.8",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "747c3a12c3bd685006a5898f06bfe306ac8db7955e8ebfbf03ed773884c58afa",
+          "width": 1416,
+          "height": 279,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            183.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-D-LQ-structured",
+      "canonical_id": "2014-P2-D.LQ",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-ultrasound",
+        "e04-vision"
+      ],
+      "context_ids": [],
+      "note": "Ultrasound and vision.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5f7b7d934fdd7eeaba59fd142a9f9814824105198cf6c45f7b7a45733b72b85e",
+          "width": 1408,
+          "height": 1839,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            776.77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-D-MC-4.1",
+      "canonical_id": "2015-P2-D.4.1",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1330b2a83bfba8d80b56e3aa60bfde8979b294fdcb881b4f4013dbc0f910e2cc",
+          "width": 1416,
+          "height": 783,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            373.84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-D-MC-4.2",
+      "canonical_id": "2015-P2-D.4.2",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "dffc41c6d7c49d2cc7a1aa66fc85c993805ba463f47499be62e3cbd9bde8c5e0",
+          "width": 1030,
+          "height": 354,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            261.87
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-D-MC-4.3",
+      "canonical_id": "2015-P2-D.4.3",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "251273fb6e7a7bab1f0295df08680df06794b4bfcfa6f9e22d892e436ec6c2e7",
+          "width": 1414,
+          "height": 759,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            365.17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-D-MC-4.4",
+      "canonical_id": "2015-P2-D.4.4",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7d46ea39e248d2257507f1bb0b8840b151a6ed05886470245aa9d9011fa6021d",
+          "width": 979,
+          "height": 357,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            273.09
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-D-MC-4.5",
+      "canonical_id": "2015-P2-D.4.5",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "67e8d24b59c787dd385cbbae71474cf3c8e44605da37433a18cdbf903f758241",
+          "width": 1416,
+          "height": 730,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            353.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-D-MC-4.6",
+      "canonical_id": "2015-P2-D.4.6",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-ct",
+      "topic_code": "T",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "10562a98f0ed8d1c9490b405b062d8f34b207bbfac37372be9fca4c0a5fe7536",
+          "width": 1417,
+          "height": 262,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            176.92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-D-MC-4.7",
+      "canonical_id": "2015-P2-D.4.7",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1ab8d5c1cdc759e575cf95667409a73bcf1bc133cd4aee630f4b0437bf4371f7",
+          "width": 1415,
+          "height": 339,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            206.17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-D-MC-4.8",
+      "canonical_id": "2015-P2-D.4.8",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fe44f99b54a8cf63e49594f893b08dd11b76bf707ebddbec2add186942363af0",
+          "width": 1416,
+          "height": 268,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            179.26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-D-LQ-structured",
+      "canonical_id": "2015-P2-D.LQ",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5c26defebbde8e640eca0717410026433fe46d7f0b28bb0f5b1bc1a0a6aed16c",
+          "width": 1410,
+          "height": 1834,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            773.88
+          ]
+        },
+        {
+          "part": 2,
+          "image_rgb_sha256": "eec7a12aae934da416861e041ed9eb7d35faaf695b5d1f9092940e83a5e46a2d",
+          "width": 1410,
+          "height": 1939,
+          "bounds": [
+            30.0,
+            78.0,
+            557.93,
+            804.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-D-MC-4.1",
+      "canonical_id": "2016-P2-D.4.1",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "83653d73dcd87cc08bcd961c8c61c3ee678a49173191a34da79095e6b29a2149",
+          "width": 1414,
+          "height": 403,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            230.48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-D-MC-4.2",
+      "canonical_id": "2016-P2-D.4.2",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f6a3851f3c42db6173b3313b70019887686edb54e8bc6708e5dd9162b7b67007",
+          "width": 1414,
+          "height": 262,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            177.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-D-MC-4.3",
+      "canonical_id": "2016-P2-D.4.3",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "747ca894ede7766b43dfd10ca56766532d83027b0b352d18293201d45b538292",
+          "width": 1413,
+          "height": 363,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            215.44
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-D-MC-4.4",
+      "canonical_id": "2016-P2-D.4.4",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "82466e9c12281d73f73b6bd9264b6a83ddf805cb0c76eb61e2c6b8fe394918a0",
+          "width": 1412,
+          "height": 405,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            231.45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-D-MC-4.5",
+      "canonical_id": "2016-P2-D.4.5",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c8ee449be9a6c920861c3f9de27beff8fcc0199e506f9998617d453daa9e9279",
+          "width": 1414,
+          "height": 293,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            188.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-D-MC-4.6",
+      "canonical_id": "2016-P2-D.4.6",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9750f311f7534d2a0078b619a77229cc5cee2e041bf6deae9de96c0d8e33ff00",
+          "width": 1413,
+          "height": 264,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            177.96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-D-MC-4.7",
+      "canonical_id": "2016-P2-D.4.7",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "524ae77ef58a8863ee9821cafc0ba5a1244a6ac1efcf428cd9be336d217ad05f",
+          "width": 1414,
+          "height": 856,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            401.88
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-D-MC-4.8",
+      "canonical_id": "2016-P2-D.4.8",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-ct",
+      "topic_code": "T",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e8fe374e0e9b7593886cd57eb490830dc992500936ae48066dcab18866c397a0",
+          "width": 1414,
+          "height": 440,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            244.48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-D-LQ-structured",
+      "canonical_id": "2016-P2-D.LQ",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [
+        "e04-cross-topic"
+      ],
+      "context_ids": [],
+      "note": "Secondary topic: comparison of imaging methods.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2db41dc0d7b2741a7b07a6b08d858dc62c4531d5198e97f5f984915fd72db27a",
+          "width": 1408,
+          "height": 1833,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            774.49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-D-MC-4.1",
+      "canonical_id": "2017-P2-D.4.1",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7d0a4ae7d42460f0bd66542427776ae394add83eed8b05090d1cf5dc94296f6e",
+          "width": 907,
+          "height": 585,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            423.07
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-D-MC-4.2",
+      "canonical_id": "2017-P2-D.4.2",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e5793a6e36e8ca611c695ba528b449b516b58df82aa6f8f15c7f35ff10bcdbf6",
+          "width": 1265,
+          "height": 353,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            227.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-D-MC-4.3",
+      "canonical_id": "2017-P2-D.4.3",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e82d26dbce5a95d7d9d1284d3528f3ac173c2adea2b2ba142f29661690c243ab",
+          "width": 1342,
+          "height": 297,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            196.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-D-MC-4.4",
+      "canonical_id": "2017-P2-D.4.4",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b1b92fb7e6497a742f1c7492d9713d80d6fa09001ea19c9c27f19c0b93784754",
+          "width": 1279,
+          "height": 520,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            295.51
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-D-MC-4.5",
+      "canonical_id": "2017-P2-D.4.5",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a2adeb4ccd22727a44cf1c1ddf2c3a3085a45b7035faab4847f6edf7a59c2d18",
+          "width": 1338,
+          "height": 1001,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            478.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-D-MC-4.6",
+      "canonical_id": "2017-P2-D.4.6",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ca275c1946589c1a05f2e78d64613fda44f59008f9fc0944869f919c7da27d9e",
+          "width": 1160,
+          "height": 217,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            178.08
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-D-MC-4.7",
+      "canonical_id": "2017-P2-D.4.7",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "186956489419d09074ceae0641a9fe13d66705dd5633ff4c43ac22a7b1d6581a",
+          "width": 1339,
+          "height": 254,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            179.49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-D-MC-4.8",
+      "canonical_id": "2017-P2-D.4.8",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "dc54a690df52f252e87caf0c99127e1f9b5b4ddee563231ded8fbff4f149291b",
+          "width": 1214,
+          "height": 216,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            173.19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-D-LQ-structured",
+      "canonical_id": "2017-P2-D.LQ",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-xrays",
+        "e04-ct",
+        "e04-radiation-safety"
+      ],
+      "context_ids": [],
+      "note": "X-rays, CT, radiation dose and imaging choice.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b5f61190536eea1f8f2d34adab0a17a582552013ea1885e379a477d99b3788cf",
+          "width": 1409,
+          "height": 1792,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            758.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-D-MC-4.1",
+      "canonical_id": "2018-P2-D.4.1",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4015be11021c44290af1b8d545501d31dd9550edc49de29ed34f64370095fad0",
+          "width": 1390,
+          "height": 533,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            283.15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-D-MC-4.2",
+      "canonical_id": "2018-P2-D.4.2",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5c11342ef610720505631cc491236eb085e1f9ca016dafe10c139ae4cd50ce6b",
+          "width": 1394,
+          "height": 393,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            228.83
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-D-MC-4.3",
+      "canonical_id": "2018-P2-D.4.3",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "71522a6fe94f35ee456947a1d5c8c77e3316cdc29838eb082b1c7f7bae7afc51",
+          "width": 1272,
+          "height": 789,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            409.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-D-MC-4.4",
+      "canonical_id": "2018-P2-D.4.4",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1dfc86ff76cbe4ee0f0d23f90dcf0dac0931405e333c094321193ff71fc2f2a5",
+          "width": 1402,
+          "height": 290,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            188.66
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-D-MC-4.5",
+      "canonical_id": "2018-P2-D.4.5",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "53b20cd2f3f49c85fd249a5e63fbd826d7588c2ff0e79cbd2a178ac69c6f2dcb",
+          "width": 1407,
+          "height": 663,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            330.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-D-MC-4.6",
+      "canonical_id": "2018-P2-D.4.6",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7a32987b71db27121b11dbde8855ac519b44d71176e292d0149db8e8894e2f43",
+          "width": 1182,
+          "height": 347,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            235.06
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-D-MC-4.7",
+      "canonical_id": "2018-P2-D.4.7",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-radiation-safety",
+      "topic_code": "S",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-4.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "366ffd0d6d9c747df124770da005759cca8245ee87a78c9f199bcb63aaae3252",
+          "width": 1406,
+          "height": 315,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            197.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-D-MC-4.8",
+      "canonical_id": "2018-P2-D.4.8",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "uncertain",
+      "related_topics": [
+        "e04-ct"
+      ],
+      "context_ids": [],
+      "note": "Placement uncertain: X-ray attenuation profile also relates to CT projection; placed under X-rays.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "193a6db9fd2657765f18770426a39a19259cf4003193acdbb714534e5a5ee481",
+          "width": 1390,
+          "height": 1380,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            609.15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-D-LQ-structured",
+      "canonical_id": "2018-P2-D.LQ",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d251934a8b9f57b735bd607f9f1e38598c663020628ed92ab100d25f0eea7050",
+          "width": 1323,
+          "height": 1797,
+          "bounds": [
+            30.0,
+            78.0,
+            564.5,
+            804.0
+          ]
+        },
+        {
+          "part": 2,
+          "image_rgb_sha256": "ce41143b9223192f7eb17ec75c2e07909a8b3abe3d27631e1c4daec07de234ee",
+          "width": 1323,
+          "height": 1843,
+          "bounds": [
+            30.0,
+            78.0,
+            551.16,
+            804.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-D-MC-4.1",
+      "canonical_id": "2019-P2-D.4.1",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7c89638c7a2b184655a40c79c3bf3e566060270381787ba0b2d4c9f845a1b83d",
+          "width": 1432,
+          "height": 331,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            201.66
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-D-MC-4.2",
+      "canonical_id": "2019-P2-D.4.2",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "uncertain",
+      "related_topics": [],
+      "context_ids": [],
+      "note": "Placement uncertain: generic lens-power calculation with no explicit eye context; placed under vision.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5014e5713f4d7469ae8f9035c3eeadffa1ee0e799edf85f2c1a515eb3535bcf1",
+          "width": 1432,
+          "height": 272,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            179.62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-D-MC-4.3",
+      "canonical_id": "2019-P2-D.4.3",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8ce956cae811a291e5e476a40c0cb3fb41fd06c94b750c35f255be565c9f9697",
+          "width": 1431,
+          "height": 298,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            189.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-D-MC-4.4",
+      "canonical_id": "2019-P2-D.4.4",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-endoscopy",
+        "e04-ultrasound"
+      ],
+      "context_ids": [],
+      "note": "Invasive and non-invasive imaging methods.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "be8c83889d5caefdc8b89e577d1e41b34982df6e1f5be17034518b33674850fa",
+          "width": 971,
+          "height": 370,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            281.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-D-MC-4.5",
+      "canonical_id": "2019-P2-D.4.5",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-xrays",
+        "e04-ct"
+      ],
+      "context_ids": [],
+      "note": "Radiography versus CT.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "11c5c108bce7ce0941fce46953e308f2d4b71e66277cd7b0ed68d6be0b375da3",
+          "width": 1237,
+          "height": 357,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            232.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-D-MC-4.6",
+      "canonical_id": "2019-P2-D.4.6",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3b72dd002e1f11dff9211c8a3ad0b172d0165e232c33e3b2bc7db9ed4bf11f7d",
+          "width": 1157,
+          "height": 391,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            258.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-D-MC-4.7",
+      "canonical_id": "2019-P2-D.4.7",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8b122d4bf91fa0ce2b0a54dee5644818caebbcfe121ed7e1cd3bde1bb7be4778",
+          "width": 1497,
+          "height": 262,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            171.63
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-D-MC-4.8",
+      "canonical_id": "2019-P2-D.4.8",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-radiation-safety",
+      "topic_code": "S",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-4.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4cfde61dd3d853aaf2980879a387ee98747db4304a6988d9635be06d4fefb6e8",
+          "width": 1431,
+          "height": 296,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            188.66
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-D-LQ-structured",
+      "canonical_id": "2019-P2-D.LQ",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-endoscopy",
+        "e04-ultrasound",
+        "e04-xrays"
+      ],
+      "context_ids": [],
+      "note": "Endoscopy and ultrasound; X-ray comparison.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9ce4bc09b37be965e7ed5d3bd653cf5ab663cef1c16ec2c72ca7cecf65d8f3c5",
+          "width": 1409,
+          "height": 1830,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            772.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-D-MC-4.1",
+      "canonical_id": "2020-P2-D.4.1",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c42b50c60b195b0c27621db031cec019856506720e0fb75787689b1a9e897788",
+          "width": 1421,
+          "height": 406,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            230.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-D-MC-4.2",
+      "canonical_id": "2020-P2-D.4.2",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "600e78d9e3119d95538406c5a47ebbd78ef787b025090ce81601a311839c635d",
+          "width": 1421,
+          "height": 848,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            397.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-D-MC-4.3",
+      "canonical_id": "2020-P2-D.4.3",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-endoscopy",
+        "e04-ultrasound",
+        "e04-ct"
+      ],
+      "context_ids": [],
+      "note": "Endoscopy, ultrasound and CT selection.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8ae2f547e979982c046e473b120d22c9524e70ed5ccde0e61fd74bef9435a644",
+          "width": 1422,
+          "height": 407,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            231.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-D-MC-4.4",
+      "canonical_id": "2020-P2-D.4.4",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "98c626cf77d9fabca476f08ad9345f622ac604913ea1778468261afbae42cbb2",
+          "width": 1424,
+          "height": 370,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            217.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-D-MC-4.5",
+      "canonical_id": "2020-P2-D.4.5",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f9ff15df2eeaededf810d093956d7da282cbbe20ce5b53f888006ce45d018028",
+          "width": 1421,
+          "height": 493,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            263.61
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-D-MC-4.6",
+      "canonical_id": "2020-P2-D.4.6",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fb93c34816f25e7d7aeceaf7243efd06e9f88f1abf085706fff00ed7bd120a82",
+          "width": 1049,
+          "height": 471,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            318.21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-D-MC-4.7",
+      "canonical_id": "2020-P2-D.4.7",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "da956ff556234f97e50bbaf1c86ebc0351e2b031c54b0bfab2a2ae6bf0bea4f4",
+          "width": 1421,
+          "height": 365,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            215.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-D-MC-4.8",
+      "canonical_id": "2020-P2-D.4.8",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "991a9b7142901251cabe1c4eceefaa5d3df307e282a433eb25dc7c70967ec793",
+          "width": 1418,
+          "height": 1955,
+          "bounds": [
+            30.0,
+            78.0,
+            556.58,
+            804.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-D-LQ-structured",
+      "canonical_id": "2020-P2-D.LQ",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-xrays",
+        "e04-radiation-safety",
+        "e04-ct"
+      ],
+      "context_ids": [],
+      "note": "Radiography, attenuation, dose and CT.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2764e31506452aebec8889ad2baa15a755e3defe4740c2bae266479e9478a779",
+          "width": 1408,
+          "height": 1844,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            778.67
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-D-MC-4.1",
+      "canonical_id": "2021-P2-D.4.1",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "36a554bf9b13c388af9e09c544adb224dc55c9e8d43d9e9770bcc39b50f5fed8",
+          "width": 1064,
+          "height": 584,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            371.65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-D-MC-4.2",
+      "canonical_id": "2021-P2-D.4.2",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "251013095d3b18dc77803b99755b31df8efe7e7d7c884771df96c482f8cb568e",
+          "width": 1432,
+          "height": 397,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            226.32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-D-MC-4.3",
+      "canonical_id": "2021-P2-D.4.3",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1b85a321fff461ac7800fb565e7ebc821f24a99e6b9775bf5938771c4471bce6",
+          "width": 1534,
+          "height": 370,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            207.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-D-MC-4.4",
+      "canonical_id": "2021-P2-D.4.4",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-ct",
+        "e04-xrays",
+        "e04-ultrasound",
+        "e04-endoscopy"
+      ],
+      "context_ids": [],
+      "note": "CT, X-ray, ultrasound and endoscopy.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e87bca01c31cbab65f7ebd82cd894a922783f739b762b69da4f384710d14e228",
+          "width": 1428,
+          "height": 442,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            243.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-D-MC-4.5",
+      "canonical_id": "2021-P2-D.4.5",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "90576c0e7f7d212d33f5dabbbdecc7e041321d661971d7edb68f90bfbeaaedde",
+          "width": 1429,
+          "height": 868,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            402.97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-D-MC-4.6",
+      "canonical_id": "2021-P2-D.4.6",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a6558630c398ed1cf7449f4f2ade2f0557f67f462a34c8a31475f2f10c7d5817",
+          "width": 1430,
+          "height": 261,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-D-MC-4.7",
+      "canonical_id": "2021-P2-D.4.7",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0545dbe5e4acd677ec83320902696d9ae30a58565c76012e19540da8e0aa708f",
+          "width": 1118,
+          "height": 385,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            262.24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-D-MC-4.8",
+      "canonical_id": "2021-P2-D.4.8",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-radiation-safety",
+      "topic_code": "S",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-4.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d72142a6986bfaa3c4b39bbe1c577e450c6ab194064e6aaa90294d76e565074d",
+          "width": 1340,
+          "height": 483,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            270.84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-D-LQ-structured",
+      "canonical_id": "2021-P2-D.LQ",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-vision",
+        "e04-ultrasound"
+      ],
+      "context_ids": [],
+      "note": "Corrective lenses and ultrasound.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "63e6cf54351bfc82bc181d1575f5ef238e09761ece37e4c7dc38c6c660dc071f",
+          "width": 1408,
+          "height": 1829,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            772.97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-D-MC-4.1",
+      "canonical_id": "2022-P2-D.4.1",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "83c58fa9638709d15491b97c3171ad53562eb2146944fb800c7b79d2ad957ff2",
+          "width": 1426,
+          "height": 305,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            192.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-D-MC-4.2",
+      "canonical_id": "2022-P2-D.4.2",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c3de52c0af3e573251b02991fb6e168cd3e123dff2f26562229af4c58c486ab6",
+          "width": 1427,
+          "height": 1051,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            472.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-D-MC-4.3",
+      "canonical_id": "2022-P2-D.4.3",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d9981614e6e0786330289347bb29d1aff077ba5a2b16968cf2ed14528af5167b",
+          "width": 1426,
+          "height": 915,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            421.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-D-MC-4.4",
+      "canonical_id": "2022-P2-D.4.4",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "62963fc5e55937da4df8b13f99d02e9d0c299c106d24bb19d3307abc14215e4c",
+          "width": 1426,
+          "height": 264,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            177.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-D-MC-4.5",
+      "canonical_id": "2022-P2-D.4.5",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5c8708ef36c4eabae2df4df3399b207538ff7b548bb11a7e03022226eadb0f72",
+          "width": 1179,
+          "height": 302,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            215.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-D-MC-4.6",
+      "canonical_id": "2022-P2-D.4.6",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4523f59085728a66e403b195b53197058710b15ffd5dbce5b338dddfbe71fcbc",
+          "width": 1431,
+          "height": 455,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            248.11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-D-MC-4.7",
+      "canonical_id": "2022-P2-D.4.7",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "caa8774d7f28c63614eb13e6878a121ebe55ca1860f7a7a5abbbec7f2a1354ff",
+          "width": 1429,
+          "height": 351,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            209.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-D-MC-4.8",
+      "canonical_id": "2022-P2-D.4.8",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-ct",
+        "e04-radionuclide",
+        "e04-xrays"
+      ],
+      "context_ids": [],
+      "note": "CT, radionuclide and X-ray scan times.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0a77cad31345ea428d327cf0732bb136ad1dc8403b761f1ea7b9d6c2e5a3e25e",
+          "width": 1426,
+          "height": 269,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            178.92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-D-LQ-structured",
+      "canonical_id": "2022-P2-D.LQ",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-ultrasound",
+        "e04-radionuclide",
+        "e04-xrays"
+      ],
+      "context_ids": [],
+      "note": "Ultrasound, radionuclide and X-ray.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5c95b4713bec0af8253b6015265491127f85acee1b84821874fc3e56bfe4da97",
+          "width": 1408,
+          "height": 1831,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            773.73
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-D-MC-4.1",
+      "canonical_id": "2023-P2-D.4.1",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "11f62e48bdd29fac0247bdecd946ef3cc455f58ca7d35bdddb1b1eda4f1a223b",
+          "width": 1437,
+          "height": 708,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            341.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-D-MC-4.2",
+      "canonical_id": "2023-P2-D.4.2",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f8f338e1ce3b994e5cb3b57f5865b9b30bfd78aa39b8a73366a22d6e51228afd",
+          "width": 1437,
+          "height": 922,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            421.26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-D-MC-4.3",
+      "canonical_id": "2023-P2-D.4.3",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "86a5902e94f7ea47d0ef0a27ba09bc2542a2c8c571dfde44580acf40960c2bbe",
+          "width": 1381,
+          "height": 744,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            366.23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-D-MC-4.4",
+      "canonical_id": "2023-P2-D.4.4",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-ct",
+      "topic_code": "T",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a3a908aa4994997ee0bd0a6a76003aaf8a597da29f88bdede0a63779c78e5c96",
+          "width": 1016,
+          "height": 398,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            287.58
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-D-MC-4.5",
+      "canonical_id": "2023-P2-D.4.5",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-cross-topic",
+      "topic_code": "C",
+      "chapter": null,
+      "routes": [],
+      "placement": "cross-topic",
+      "related_topics": [
+        "e04-ultrasound",
+        "e04-endoscopy",
+        "e04-radionuclide"
+      ],
+      "context_ids": [],
+      "note": "Ultrasound, endoscopy and radionuclide method selection.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0a33da73272b4dbe2ec33d4522ceff3dabfab3c053e3fe88a63d7ac24f3222a5",
+          "width": 1422,
+          "height": 405,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            230.37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-D-MC-4.6",
+      "canonical_id": "2023-P2-D.4.6",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "cda9a5d1f6f10dcbe6db8aa337898f2383446ec47f414e8d7f12b887162933e8",
+          "width": 1429,
+          "height": 764,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            364.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-D-MC-4.7",
+      "canonical_id": "2023-P2-D.4.7",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ae3acf316de9cd0827ec101eb82c4549d53c30cb423ab8c82bbde811ec073e87",
+          "width": 1204,
+          "height": 967,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            507.69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-D-MC-4.8",
+      "canonical_id": "2023-P2-D.4.8",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "61083716c2305d550bdd8276a2f8ecc9766da397afae480ecba61d613f1e2df1",
+          "width": 1422,
+          "height": 298,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            190.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-D-LQ-structured",
+      "canonical_id": "2023-P2-D.LQ",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "97b02d6ce2271ac15b0a95746d0be099e7044f9ed7c823dc3362054003b4af8f",
+          "width": 1409,
+          "height": 1843,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            777.79
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-D-MC-4.1",
+      "canonical_id": "2024-P2-D.4.1",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "03cf50ea589392771850394fca18ba202ffa640b7f20a74b2890f8ce7d114876",
+          "width": 1431,
+          "height": 285,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            184.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-D-MC-4.2",
+      "canonical_id": "2024-P2-D.4.2",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "caa2bf25cdf5e5706edf1c0944c108f6c38806e70f78918353277b47650c5cad",
+          "width": 927,
+          "height": 331,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            269.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-D-MC-4.3",
+      "canonical_id": "2024-P2-D.4.3",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4a5901dc95c0286393a8bde5b9cf23c44aeb8661267d54dab7159211295d8c15",
+          "width": 1558,
+          "height": 446,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            231.15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-D-MC-4.4",
+      "canonical_id": "2024-P2-D.4.4",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d33cb19b1378ec91e4f00e55a45c7f48f4485313d6b6157905aca456cf305a3d",
+          "width": 1432,
+          "height": 461,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            250.23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-D-MC-4.5",
+      "canonical_id": "2024-P2-D.4.5",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "aed8d7f89b4a4c8feb31a65830ce51b85b470b89ac8aec5c7d8a8875653cb402",
+          "width": 1428,
+          "height": 684,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            334.26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-D-MC-4.6",
+      "canonical_id": "2024-P2-D.4.6",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "affe460d534ab56f72a13c65ef80fc99e9536fe52846a9a4568862e5ac783b28",
+          "width": 1257,
+          "height": 740,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            392.96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-D-MC-4.7",
+      "canonical_id": "2024-P2-D.4.7",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-ct",
+      "topic_code": "T",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f4138676244d74d8cac26b75b9a0c2ade7b17b0d8835aaa14f1dac36ca17d220",
+          "width": 1339,
+          "height": 841,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            414.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-D-MC-4.8",
+      "canonical_id": "2024-P2-D.4.8",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "031b860c109dbc6e603dd12ad8cb8c1a5db41a8560dc09fc5d6a64be78ad8738",
+          "width": 1562,
+          "height": 405,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            216.72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-D-LQ-structured",
+      "canonical_id": "2024-P2-D.LQ",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7ede704a6366c6b7e9b78452494d639adbd091f471a98397f563c6207ff30106",
+          "width": 1409,
+          "height": 1831,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            773.23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-D-MC-4.1",
+      "canonical_id": "2025-P2-D.4.1",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4b88a54fddcb4ad933c240712e15ca86564746e25fc8c50d1e506473cd14b41d",
+          "width": 976,
+          "height": 603,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            408.54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-D-MC-4.2",
+      "canonical_id": "2025-P2-D.4.2",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "782cd791210d95f8a0806a89810becdc3584f867a6e4899e1bfc4331fa27cd24",
+          "width": 1424,
+          "height": 263,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            176.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-D-MC-4.3",
+      "canonical_id": "2025-P2-D.4.3",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "45eb03ab7536ce7e353eac157d71502cc21696f67eea769b12fd26a46e5f24a1",
+          "width": 1421,
+          "height": 953,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            436.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-D-MC-4.4",
+      "canonical_id": "2025-P2-D.4.4",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "85975fc2a6377611694d4c50fcaef419f86202aeb48b6258dd5adfff30b93567",
+          "width": 1132,
+          "height": 368,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            251.92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-D-MC-4.5",
+      "canonical_id": "2025-P2-D.4.5",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [
+        "e04-radiation-safety"
+      ],
+      "context_ids": [],
+      "note": "Secondary topic: radiation safety.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2588056b4cddd6025265386d3e77af39f5b679f01ce32a91b051865ee0edff26",
+          "width": 1131,
+          "height": 369,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            252.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-D-MC-4.6",
+      "canonical_id": "2025-P2-D.4.6",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-radiation-safety",
+      "topic_code": "S",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-4.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f68cf30992c8b22ba407f96d859c1409a19528c0d2ed89c742db7436588ab9f1",
+          "width": 1599,
+          "height": 295,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            176.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-D-MC-4.7",
+      "canonical_id": "2025-P2-D.4.7",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-ct",
+      "topic_code": "T",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "11be3d4a0976d39b6fac1e484bb8dd577ae82006adf2116cef62c0e322983310",
+          "width": 1425,
+          "height": 470,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            254.46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-D-MC-4.8",
+      "canonical_id": "2025-P2-D.4.8",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a24f9f612c1a4208d9b37d55835d1a890c352a215ff90e35aa990b8690022484",
+          "width": 1422,
+          "height": 232,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            165.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-D-LQ-structured",
+      "canonical_id": "2025-P2-D.LQ",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "14a28185e31c83bea57f120a527ec78089b23ff7f628f2d9fcb96137fb98173c",
+          "width": 1448,
+          "height": 1716,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            712.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-D-MC-4.1",
+      "canonical_id": "2026-P2-D.4.1",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "4.1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2b6a97579ca9a023b7b30d5125bc2883f20a5ad94830fe3b42c152e6b8202007",
+          "width": 1428,
+          "height": 358,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            212.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-D-MC-4.2",
+      "canonical_id": "2026-P2-D.4.2",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "4.2",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "cecec5cff888d1f284e9642b9f5a25192556ca21973021dcbf7abcff15eaaea5",
+          "width": 1427,
+          "height": 534,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            278.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-D-MC-4.3",
+      "canonical_id": "2026-P2-D.4.3",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "4.3",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "bcbf26bf7ea0edb93fd8bd5b8822da2555456b7a35871143a6fcebbb80b5683d",
+          "width": 1430,
+          "height": 440,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            242.62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-D-MC-4.4",
+      "canonical_id": "2026-P2-D.4.4",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "4.4",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9cba2efcf02e7941c54f748f3038dac6bece55ee7c25ec063076303afc86fd2e",
+          "width": 1427,
+          "height": 439,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            242.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-D-MC-4.5",
+      "canonical_id": "2026-P2-D.4.5",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "4.5",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "28ac1afb61d2ae89d1aaceb9d501d59c1fb990a7a038a9af3f0502fd93830b21",
+          "width": 856,
+          "height": 367,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            307.38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-D-MC-4.6",
+      "canonical_id": "2026-P2-D.4.6",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "4.6",
+      "topic": "e04-hearing",
+      "topic_code": "H",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a00c6eb1f007dba00c71271eb582eb5c48cb527d35a27d0820184aec7b408ee2",
+          "width": 1167,
+          "height": 498,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            306.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-D-MC-4.7",
+      "canonical_id": "2026-P2-D.4.7",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "4.7",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1f2f89ebe34cc519075326469e72c2f8fac89f75c86f571f9aea6fa911e05486",
+          "width": 1429,
+          "height": 335,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            203.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-D-MC-4.8",
+      "canonical_id": "2026-P2-D.4.8",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "4.8",
+      "topic": "e04-radiation-safety",
+      "topic_code": "S",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-4.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [
+        "e04-radionuclide"
+      ],
+      "context_ids": [],
+      "note": "Secondary topic: radionuclide imaging.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4f0bc98995605587da30c5273c38281e0375020da706655083aefbfaf3875086",
+          "width": 1046,
+          "height": 265,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            213.54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-D-LQ-structured",
+      "canonical_id": "2026-P2-D.LQ",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.4",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [
+        "e04-ct"
+      ],
+      "context_ids": [],
+      "note": "Secondary topic: CT comparison.",
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1091547235c6323ddd19f46a06cd32b694b9ff13cad3fd7a38d41ed8c1857843",
+          "width": 1408,
+          "height": 1843,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            778.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-D-MC-D1",
+      "canonical_id": "Sample-P2-D.D1",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "D1",
+      "topic": "e04-vision",
+      "topic_code": "V",
+      "chapter": "book9/ch01-vision-and-hearing",
+      "routes": [
+        "book9/ch01-vision-and-hearing/1-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "400fb7f43551954e69e0fa480b2e742c425a118bf8bdf94d515fc645f96519a6",
+          "width": 1414,
+          "height": 871,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            407.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-D-MC-D2",
+      "canonical_id": "Sample-P2-D.D2",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "D2",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "33e4f632ac3a095bb4eaf0614fceb6cceba7599fdd8c6b79a0b61ac6a279d341",
+          "width": 1415,
+          "height": 395,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            227.35
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-D-MC-D3",
+      "canonical_id": "Sample-P2-D.D3",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "D3",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "11ceacb687c19158cfcaaf0c41f34f990bbac573c9f0937f2b7c0cf988f5826d",
+          "width": 1415,
+          "height": 256,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            174.79
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-D-MC-D4",
+      "canonical_id": "Sample-P2-D.D4",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "D4",
+      "topic": "e04-ultrasound",
+      "topic_code": "U",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-2.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [
+        "Sample-D-context-94"
+      ],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3886f6fae08e0b3c33381bdd9c38846b0f9e05a541245e2fd821a9c1eba896d5",
+          "width": 1419,
+          "height": 547,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            284.23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-D-MC-D5",
+      "canonical_id": "Sample-P2-D.D5",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "D5",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3e35d83a2c88db1c9f7f13afed5c2121b10932dc0c7dcf78b21e84abe28fd3ce",
+          "width": 1415,
+          "height": 429,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            240.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-D-MC-D6",
+      "canonical_id": "Sample-P2-D.D6",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "D6",
+      "topic": "e04-xrays",
+      "topic_code": "X",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-1.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "70d203b9a29ebf6172c9eb61d3b0139d2eae1829945ea4f2501dcf07ca9a4486",
+          "width": 1415,
+          "height": 255,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            174.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-D-MC-D7",
+      "canonical_id": "Sample-P2-D.D7",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "D7",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "32d994339ef38eb3a00586048a55d934098f8940d858d56ea723a4a36ad58997",
+          "width": 1415,
+          "height": 393,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            226.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-D-MC-D8",
+      "canonical_id": "Sample-P2-D.D8",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "D8",
+      "topic": "e04-radionuclide",
+      "topic_code": "R",
+      "chapter": "book9/ch03-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch03-ionizing-medical-imaging/3-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2d1ea38372b6971290da8a8df82329f829c4c7337c1bdcb597bf382b4b88f967",
+          "width": 1415,
+          "height": 340,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            206.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-D-LQ-D9",
+      "canonical_id": "Sample-P2-D.D9",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "D",
+      "elective": "E04",
+      "book": 9,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "D9",
+      "topic": "e04-endoscopy",
+      "topic_code": "E",
+      "chapter": "book9/ch02-non-ionizing-medical-imaging",
+      "routes": [
+        "book9/ch02-non-ionizing-medical-imaging/2-3.html"
+      ],
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e01d3782ca5a20d5d301f7bba6045d2903da65e8abbf77a5a315489c076345a0",
+          "width": 1190,
+          "height": 1752,
+          "bounds": [
+            30.0,
+            78.0,
+            523.12,
+            804.0
+          ]
+        }
+      ]
+    }
+  ]
+}
