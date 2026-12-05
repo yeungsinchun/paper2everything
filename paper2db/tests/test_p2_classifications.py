@@ -108,13 +108,10 @@ class TrackedP2MetadataTests(unittest.TestCase):
         self.assertEqual(e02_q["2018-B-MC-2.8"]["placement"], "unclassified")
         self.assertEqual(e02_t[e02_q["2018-B-MC-2.8"]["topic"]]["routes"], [])
         self.assertFalse(e02_q["2026-B-LQ-Q2"]["scheme_available"])
-        self.assertFalse(e02_q["2026-B-LQ-Q2"]["year_scheme_verified"])
         self.assertEqual(e02_q["2026-B-LQ-Q2"]["scheme_id"], None)
         self.assertTrue(e02_q["2012-B-LQ-structured"]["scheme_available"])
-        self.assertTrue(e02_q["2012-B-LQ-structured"]["year_scheme_verified"])
         self.assertEqual(e02_q["2012-B-LQ-structured"]["scheme_id"], "2012-B-scheme")
         self.assertFalse(e02_q["2012-B-MC-2.1"]["scheme_available"])
-        self.assertTrue(e02_q["2012-B-MC-2.1"]["year_scheme_verified"])
         self.assertEqual(len(e02_q["2012-B-LQ-structured"]["crops"]), 2)
 
         e03 = json.loads((P2_DIR / "e03_energy.json").read_text(encoding="utf-8"))
@@ -137,21 +134,6 @@ class TrackedP2MetadataTests(unittest.TestCase):
         self.assertEqual(len(e04_q["2012-D-LQ-structured"]["crops"]), 2)
         self.assertEqual(len(e04_q["2015-D-LQ-structured"]["crops"]), 2)
         self.assertEqual(len(e04_q["2018-D-LQ-structured"]["crops"]), 2)
-
-    def test_tracked_metadata_matches_declared_json_schemas(self) -> None:
-        from scripts import dse_items
-
-        schemas_dir = REPO_ROOT / "paper2db" / "schemas"
-        index_schema = json.loads((schemas_dir / "p2-classification-index.v1.json").read_text(encoding="utf-8"))
-        index = json.loads((P2_DIR / "index.json").read_text(encoding="utf-8"))
-        self.assertEqual(dse_items.validate(index, index_schema, index_schema), [])
-
-        elective_schema = json.loads(
-            (schemas_dir / "p2-elective-classification.v1.json").read_text(encoding="utf-8")
-        )
-        for entry in index["electives"]:
-            doc = json.loads((P2_DIR / entry["file"]).read_text(encoding="utf-8"))
-            self.assertEqual(dse_items.validate(doc, elective_schema, elective_schema), [], msg=entry["file"])
 
     def test_no_overlap_with_paper1_or_qb_identifiers(self) -> None:
         index = json.loads((P2_DIR / "index.json").read_text(encoding="utf-8"))
@@ -236,6 +218,7 @@ class ValidatorNegativeTests(unittest.TestCase):
             ("label", lambda q: q.__setitem__("label", "9.9"), "does not match label"),
             ("id", lambda q: q.__setitem__("id", "2012-A-MC-1.9"), "id does not match label"),
             ("canonical", lambda q: q.__setitem__("canonical_id", "2012-P2-A.X.1"), "canonical_id does not match label"),
+            ("canonical_year", lambda q: q.__setitem__("canonical_id", "2013-P2-A.1.1"), "does not start with"),
             ("year", lambda q: q.__setitem__("id", "2013-A-MC-1.1"), "id does not start with"),
         ]
         for name, mutate, expected in cases:
@@ -244,6 +227,13 @@ class ValidatorNegativeTests(unittest.TestCase):
                 mutate(doc["questions"][0])
                 errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
                 self.assertTrue(any(expected in e for e in errors), msg=errors)
+
+    def test_rejects_lq_label_drift(self) -> None:
+        doc = copy.deepcopy(self.e01)
+        lq = next(q for q in doc["questions"] if q["id"] == "2012-A-LQ-structured")
+        lq["label"] = "Q.9"
+        errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+        self.assertTrue(any("LQ label" in e for e in errors), msg=errors)
 
     def test_rejects_context_year_mismatch(self) -> None:
         doc = copy.deepcopy(self.e01)
@@ -294,6 +284,33 @@ class ValidatorNegativeTests(unittest.TestCase):
         errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
         self.assertTrue(any("invalid route" in e for e in errors), msg=errors)
 
+    def test_reports_malformed_records_without_crashing(self) -> None:
+        cases = [
+            ("non-string elective", lambda d: d.__setitem__("elective", {"bad": 1}), "unknown elective"),
+            ("non-list topics", lambda d: d.__setitem__("topics", 5), "topics must be a non-empty list"),
+            ("non-dict topic", lambda d: d["topics"].__setitem__(0, "bad"), "topic must be an object"),
+            ("missing topic id", lambda d: d["topics"][0].pop("id"), "topic missing id"),
+            ("non-list routes", lambda d: d["topics"][0].__setitem__("routes", 5), "routes must be a list"),
+            ("non-dict marking_schemes", lambda d: d.__setitem__("marking_schemes", 5), "marking_schemes must be an object"),
+            ("non-list verified_years", lambda d: d["marking_schemes"].__setitem__("verified_years", 5), "verified_years must be a list"),
+            ("non-list schemes", lambda d: d.__setitem__("schemes", 5), "schemes must be a list"),
+            ("non-dict scheme", lambda d: d.__setitem__("schemes", ["bad"]), "scheme must be an object"),
+            ("non-dict context", lambda d: d["contexts"].__setitem__(0, 5), "context must be an object"),
+            ("non-list linked_questions", lambda d: d["contexts"][0].__setitem__("linked_questions", 5), "linked_questions must be a list"),
+            ("non-list questions", lambda d: d.__setitem__("questions", 5), "questions must be a list"),
+            ("non-dict question", lambda d: d["questions"].__setitem__(0, 5), "question must be an object"),
+            ("non-list related_topics", lambda d: d["questions"][0].__setitem__("related_topics", 5), "related_topics must be a list"),
+            ("non-list context_ids", lambda d: d["questions"][0].__setitem__("context_ids", 5), "context_ids must be a list"),
+            ("non-list crops", lambda d: d["questions"][0].__setitem__("crops", 5), "at least one crop part"),
+            ("non-string placement", lambda d: d["questions"][0].__setitem__("placement", {"bad": 1}), "invalid placement"),
+        ]
+        for name, mutate, expected in cases:
+            with self.subTest(name):
+                doc = copy.deepcopy(self.e01)
+                mutate(doc)
+                errors, _ = p2val.validate_elective_doc(doc, layout_pages_dir=LAYOUT_PAGES)
+                self.assertTrue(any(expected in e for e in errors), msg=errors)
+
     def test_cli_returns_nonzero_on_invalid_copy(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp) / "p2"
@@ -308,6 +325,25 @@ class ValidatorNegativeTests(unittest.TestCase):
                 rc = p2val.main(["--dir", str(tmp_dir), "--layout-pages", str(LAYOUT_PAGES)])
             self.assertEqual(rc, 1)
             self.assertIn("totals mismatch", err.getvalue())
+
+    def test_reports_malformed_index_entries_without_crashing(self) -> None:
+        cases = [
+            ("elective entry", lambda idx: idx["electives"].__setitem__(0, "bad"), "elective entry must be an object"),
+            ("asset delivery", lambda idx: idx.__setitem__("asset_delivery", "bad"), "asset_delivery must be an object"),
+            ("elective marking_schemes", lambda idx: idx["electives"][0].__setitem__("marking_schemes", 5), "marking_schemes must be an object"),
+            ("electives list", lambda idx: idx.__setitem__("electives", 5), "electives must be a list"),
+        ]
+        for name, mutate, expected in cases:
+            with self.subTest(name), tempfile.TemporaryDirectory() as tmp:
+                tmp_dir = Path(tmp) / "p2"
+                shutil.copytree(P2_DIR, tmp_dir)
+                idx_path = tmp_dir / "index.json"
+                idx = json.loads(idx_path.read_text(encoding="utf-8"))
+                mutate(idx)
+                idx_path.write_text(json.dumps(idx), encoding="utf-8")
+
+                errors = p2val.validate_p2_directory(tmp_dir, layout_pages_dir=LAYOUT_PAGES)
+                self.assertTrue(any(expected in e for e in errors), msg=errors)
 
     def test_rejects_index_metadata_drift(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

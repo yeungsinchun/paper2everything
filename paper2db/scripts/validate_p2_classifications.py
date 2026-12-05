@@ -84,10 +84,12 @@ def validate_elective_doc(
     layout_pages_dir: Path = DEFAULT_LAYOUT_PAGES,
 ) -> tuple[list[str], dict[str, Any]]:
     errors: list[str] = []
+    if not isinstance(doc, dict):
+        return [f"document must be an object, got {type(doc).__name__}"], {}
     if doc.get("schema") != "paper2db.p2-elective-classification.v1":
         errors.append(f"unexpected schema: {doc.get('schema')!r}")
     elective = doc.get("elective")
-    if elective not in EXPECTED_ELECTIVES:
+    if not isinstance(elective, str) or elective not in EXPECTED_ELECTIVES:
         errors.append(f"unknown elective: {elective!r}")
         return errors, {}
 
@@ -114,6 +116,9 @@ def validate_elective_doc(
         return errors, {}
     topic_by_id: dict[str, dict[str, Any]] = {}
     for t in topics:
+        if not isinstance(t, dict):
+            errors.append(f"{elective}: topic must be an object, got {type(t).__name__}")
+            continue
         tid = t.get("id")
         if not isinstance(tid, str) or not tid:
             errors.append(f"{elective}: topic missing id")
@@ -142,8 +147,21 @@ def validate_elective_doc(
 
     # Marking schemes
     ms = doc.get("marking_schemes", {})
+    if not isinstance(ms, dict):
+        errors.append(f"{elective}: marking_schemes must be an object")
+        ms = {}
     verified_years = ms.get("verified_years", [])
     missing_years = ms.get("missing_years", [])
+    if not isinstance(verified_years, list):
+        errors.append(f"{elective}: marking_schemes.verified_years must be a list")
+        verified_years = []
+    if not isinstance(missing_years, list):
+        errors.append(f"{elective}: marking_schemes.missing_years must be a list")
+        missing_years = []
+    if not all(isinstance(y, str) for y in verified_years) or not all(isinstance(y, str) for y in missing_years):
+        errors.append(f"{elective}: marking_schemes year values must be strings")
+        verified_years = [y for y in verified_years if isinstance(y, str)]
+        missing_years = [y for y in missing_years if isinstance(y, str)]
     if set(verified_years) & set(missing_years):
         errors.append(f"{elective}: overlapping verified_years and missing_years")
     if set(verified_years) | set(missing_years) != set(EXPECTED_YEARS):
@@ -157,18 +175,32 @@ def validate_elective_doc(
     scheme_by_year: dict[str, dict[str, Any]] = {}
     seen_scheme_ids: set[Any] = set()
     for s in schemes:
+        if not isinstance(s, dict):
+            errors.append(f"{elective}: scheme must be an object, got {type(s).__name__}")
+            continue
         sid = s.get("id", "<missing>")
-        if sid in seen_scheme_ids:
-            errors.append(f"{elective}: duplicate scheme id {sid!r}")
-        seen_scheme_ids.add(sid)
-        if s.get("role") != "answer" or s.get("paper") != 2 or s.get("section") != exp_section or s.get("elective") != elective:
+        if not isinstance(sid, str) or not sid:
+            errors.append(f"{elective}: scheme missing id")
+        else:
+            if sid in seen_scheme_ids:
+                errors.append(f"{elective}: duplicate scheme id {sid!r}")
+            seen_scheme_ids.add(sid)
+        if (
+            s.get("role") != "answer"
+            or s.get("paper") != 2
+            or s.get("section") != exp_section
+            or s.get("elective") != elective
+            or s.get("book") != exp_book
+        ):
             errors.append(f"{elective}.scheme.{sid}: identity key mismatch")
         if s.get("source_sha256") is not None and not HEX64_RE.fullmatch(str(s["source_sha256"])):
             errors.append(f"{elective}.scheme.{sid}: invalid source_sha256")
         _validate_crop(s.get("crop"), f"{elective}.scheme.{sid}", errors)
-        scheme_years.append(s.get("year"))
-        scheme_by_year[s.get("year")] = s
-    if sorted(scheme_years) != sorted(verified_years):
+        scheme_year = s.get("year")
+        scheme_years.append(scheme_year)
+        if isinstance(scheme_year, str):
+            scheme_by_year[scheme_year] = s
+    if sorted(scheme_years, key=str) != sorted(verified_years, key=str):
         errors.append(f"{elective}: scheme entries {scheme_years} do not match verified_years {verified_years}")
 
     # Contexts
@@ -178,6 +210,9 @@ def validate_elective_doc(
         contexts = []
     ctx_by_id: dict[str, dict[str, Any]] = {}
     for c in contexts:
+        if not isinstance(c, dict):
+            errors.append(f"{elective}: context must be an object, got {type(c).__name__}")
+            continue
         cid = c.get("id")
         if not isinstance(cid, str) or not cid:
             errors.append(f"{elective}: context missing id")
@@ -185,8 +220,16 @@ def validate_elective_doc(
         if cid in ctx_by_id:
             errors.append(f"{elective}: duplicate context id {cid}")
         ctx_by_id[cid] = c
-        if c.get("role") != "context" or c.get("paper") != 2 or c.get("section") != exp_section or c.get("elective") != elective:
+        if (
+            c.get("role") != "context"
+            or c.get("paper") != 2
+            or c.get("section") != exp_section
+            or c.get("elective") != elective
+            or c.get("book") != exp_book
+        ):
             errors.append(f"{elective}.context.{cid}: identity key mismatch")
+        if not isinstance(c.get("linked_questions"), list):
+            errors.append(f"{elective}.context.{cid}: linked_questions must be a list")
         _validate_crop(c.get("crop"), f"{elective}.context.{cid}", errors)
 
     # Questions
@@ -208,6 +251,9 @@ def validate_elective_doc(
     q_by_id: dict[str, dict[str, Any]] = {}
 
     for q in questions:
+        if not isinstance(q, dict):
+            errors.append(f"{elective}: question must be an object, got {type(q).__name__}")
+            continue
         qid = q.get("id")
         cid = q.get("canonical_id")
         year = q.get("year")
@@ -225,12 +271,34 @@ def validate_elective_doc(
 
         id_prefix = f"{year}-{exp_section}-"
         canonical_prefix = f"{year}-P2-{exp_section}."
-        if not isinstance(cid, str) or not cid or f"-P2-{exp_section}." not in cid:
+        if not isinstance(cid, str) or not cid:
             errors.append(f"{elective}.{qid}: invalid canonical_id {cid!r}")
-        elif cid in seen_canonical:
-            errors.append(f"{elective}: duplicate canonical_id {cid}")
         else:
+            if cid in seen_canonical:
+                errors.append(f"{elective}: duplicate canonical_id {cid}")
             seen_canonical.add(cid)
+            if not cid.startswith(canonical_prefix):
+                errors.append(
+                    f"{elective}.{qid}: canonical_id {cid!r} does not start with {canonical_prefix!r}"
+                )
+            elif isinstance(label, str):
+                canonical_tail = cid[len(canonical_prefix):]
+                section_index = ord(exp_section) - ord("A") + 1
+                if qtype == "mc":
+                    if canonical_tail != label:
+                        errors.append(f"{elective}.{qid}: canonical_id does not match label {label!r}")
+                elif qtype == "lq":
+                    if canonical_tail not in ("LQ", label):
+                        errors.append(f"{elective}.{qid}: canonical_id does not match LQ or label {label!r}")
+                    elif canonical_tail == "LQ":
+                        if label != f"Q.{section_index}":
+                            errors.append(
+                                f"{elective}.{qid}: LQ label {label!r} does not match section {exp_section!r}"
+                            )
+                    elif label != f"{exp_section}9":
+                        errors.append(
+                            f"{elective}.{qid}: LQ label {label!r} does not match section {exp_section!r}"
+                        )
 
         if not isinstance(label, str) or not label:
             errors.append(f"{elective}.{qid}: invalid label {label!r}")
@@ -242,13 +310,6 @@ def validate_elective_doc(
             errors.append(f"{elective}.{qid}: LQ id is missing its LQ marker")
         elif qtype == "mc" and isinstance(label, str) and qid != f"{id_prefix}MC-{label}":
             errors.append(f"{elective}.{qid}: id does not match label {label!r}")
-
-        if isinstance(cid, str) and cid.startswith(canonical_prefix) and isinstance(label, str):
-            canonical_tail = cid[len(canonical_prefix):]
-            if qtype == "mc" and canonical_tail != label:
-                errors.append(f"{elective}.{qid}: canonical_id does not match label {label!r}")
-            elif qtype == "lq" and canonical_tail not in ("LQ", label):
-                errors.append(f"{elective}.{qid}: canonical_id does not match LQ or label {label!r}")
 
         if year not in EXPECTED_YEARS:
             errors.append(f"{elective}.{qid}: unexpected year {year!r}")
@@ -285,7 +346,7 @@ def validate_elective_doc(
 
         tid = q.get("topic")
         topic_routes: list[str] = []
-        if tid not in topic_by_id:
+        if not isinstance(tid, str) or tid not in topic_by_id:
             errors.append(f"{elective}.{qid}: unknown topic {tid!r}")
         else:
             tmeta = topic_by_id[tid]
@@ -296,7 +357,7 @@ def validate_elective_doc(
                 topic_lq[tid] += 1
 
         placement = q.get("placement")
-        if placement not in VALID_PLACEMENTS:
+        if not isinstance(placement, str) or placement not in VALID_PLACEMENTS:
             errors.append(f"{elective}.{qid}: invalid placement {placement!r}")
         else:
             if placement == "cross-topic":
@@ -318,8 +379,12 @@ def validate_elective_doc(
             elif tid in topic_by_id and not topic_routes:
                 errors.append(f"{elective}.{qid}: {placement} question topic {tid!r} has no lesson route")
 
-        for rel in q.get("related_topics", []):
-            if rel not in topic_by_id:
+        related_topics = q.get("related_topics", [])
+        if not isinstance(related_topics, list):
+            errors.append(f"{elective}.{qid}: related_topics must be a list")
+            related_topics = []
+        for rel in related_topics:
+            if not isinstance(rel, str) or rel not in topic_by_id:
                 errors.append(f"{elective}.{qid}: unknown related topic {rel!r}")
 
         scheme_id = q.get("scheme_id")
@@ -329,13 +394,15 @@ def validate_elective_doc(
             errors.append(f"{elective}.{qid}: scheme_id {scheme_id!r} != {expected_scheme_id!r}")
         if q.get("scheme_available") != (scheme_id is not None):
             errors.append(f"{elective}.{qid}: scheme_available={q.get('scheme_available')!r} disagrees with scheme_id")
-        if q.get("year_scheme_verified") != (year in verified_years):
-            errors.append(f"{elective}.{qid}: year_scheme_verified={q.get('year_scheme_verified')!r} disagrees with verified_years")
 
-        for ctx_id in q.get("context_ids", []):
-            if ctx_id not in ctx_by_id:
+        context_ids = q.get("context_ids", [])
+        if not isinstance(context_ids, list):
+            errors.append(f"{elective}.{qid}: context_ids must be a list")
+            context_ids = []
+        for ctx_id in context_ids:
+            if not isinstance(ctx_id, str) or ctx_id not in ctx_by_id:
                 errors.append(f"{elective}.{qid}: references unknown context {ctx_id!r}")
-            elif qid not in ctx_by_id[ctx_id].get("linked_questions", []):
+            elif isinstance(ctx_by_id[ctx_id].get("linked_questions"), list) and qid not in ctx_by_id[ctx_id]["linked_questions"]:
                 errors.append(f"{elective}.{qid}: context {ctx_id!r} missing back-link")
 
         crops = q.get("crops")
@@ -349,10 +416,12 @@ def validate_elective_doc(
     # Check every context's linked_questions points to an existing question carrying that context_id
     for cid, ctx in ctx_by_id.items():
         linked = ctx.get("linked_questions", [])
+        if not isinstance(linked, list):
+            linked = []
         if not linked:
             errors.append(f"{elective}.context.{cid}: linked_questions is empty")
         for qid in linked:
-            if qid not in q_by_id:
+            if not isinstance(qid, str) or qid not in q_by_id:
                 errors.append(f"{elective}.context.{cid}: linked question {qid!r} does not exist")
             elif cid not in q_by_id[qid].get("context_ids", []):
                 errors.append(f"{elective}.context.{cid}: question {qid!r} missing context_ids entry {cid!r}")
@@ -371,17 +440,23 @@ def validate_elective_doc(
 
     # Topic count check
     for t in topics:
-        tid = t["id"]
-        if t.get("mc") != topic_mc[tid] or t.get("lq") != topic_lq[tid]:
+        if not isinstance(t, dict):
+            continue
+        tid = t.get("id")
+        if not isinstance(tid, str) or not tid:
+            continue
+        actual_mc = topic_mc.get(tid, 0)
+        actual_lq = topic_lq.get(tid, 0)
+        if t.get("mc") != actual_mc or t.get("lq") != actual_lq:
             errors.append(
                 f"{elective}.{tid}: recorded counts ({t.get('mc')} MC, {t.get('lq')} LQ) "
-                f"!= actual ({topic_mc[tid]} MC, {topic_lq[tid]} LQ)"
+                f"!= actual ({actual_mc} MC, {actual_lq} LQ)"
             )
 
     summary = {
         "questions": len(questions),
-        "mc": sum(1 for q in questions if q.get("type") == "mc"),
-        "lq": sum(1 for q in questions if q.get("type") == "lq"),
+        "mc": sum(1 for q in questions if isinstance(q, dict) and q.get("type") == "mc"),
+        "lq": sum(1 for q in questions if isinstance(q, dict) and q.get("type") == "lq"),
         "question_crop_parts": question_crop_parts,
         "context_crops": len(contexts),
         "scheme_crops": len(schemes),
@@ -406,18 +481,27 @@ def validate_p2_directory(
         return [f"missing index file: {index_path}"]
 
     index = json.loads(index_path.read_text(encoding="utf-8"))
+    if not isinstance(index, dict):
+        return [f"index must be an object, got {type(index).__name__}"]
     if index.get("schema") != "paper2db.p2-classification-index.v1":
         errors.append(f"index: unexpected schema {index.get('schema')!r}")
     if index.get("paper") != 2 or index.get("lang") != "en":
         errors.append("index: paper/lang must be 2/'en'")
     if index.get("years") != EXPECTED_YEARS:
         errors.append("index: years list does not match 2012-2026 + Sample")
-    if index.get("asset_delivery", {}).get("status") != "parked-pending-cloud-contract":
+    asset_delivery = index.get("asset_delivery", {})
+    if not isinstance(asset_delivery, dict):
+        errors.append("index: asset_delivery must be an object")
+        asset_delivery = {}
+    if asset_delivery.get("status") != "parked-pending-cloud-contract":
         errors.append("index: asset_delivery.status must be 'parked-pending-cloud-contract'")
 
     _check_privacy(index, "index", errors)
 
     entries = index.get("electives", [])
+    if not isinstance(entries, list):
+        errors.append("index: electives must be a list")
+        entries = []
     if len(entries) != 4:
         errors.append(f"index: expected 4 electives, got {len(entries)}")
 
@@ -427,6 +511,9 @@ def validate_p2_directory(
     agg = Counter()
 
     for entry in entries:
+        if not isinstance(entry, dict):
+            errors.append(f"index: elective entry must be an object, got {type(entry).__name__}")
+            continue
         el = entry.get("elective")
         seen_electives.add(str(el))
         fpath = p2_dir / str(entry.get("file", ""))
@@ -442,15 +529,23 @@ def validate_p2_directory(
         for field in ("elective", "section", "book", "book_slug", "title"):
             if entry.get(field) != doc.get(field):
                 errors.append(f"index.{el}: {field}={entry.get(field)!r} != file {doc.get(field)!r}")
+        entry_ms = entry.get("marking_schemes", {})
+        if not isinstance(entry_ms, dict):
+            errors.append(f"index.{el}: marking_schemes must be an object")
+            entry_ms = {}
+        doc_ms = doc.get("marking_schemes", {})
+        if not isinstance(doc_ms, dict):
+            errors.append(f"index.{el}: file marking_schemes must be an object")
+            doc_ms = {}
         for field in ("status", "verified_years", "missing_years"):
-            entry_value = entry.get("marking_schemes", {}).get(field)
-            doc_value = doc.get("marking_schemes", {}).get(field)
+            entry_value = entry_ms.get(field)
+            doc_value = doc_ms.get(field)
             if entry_value != doc_value:
                 errors.append(f"index.{el}: marking_schemes.{field}={entry_value!r} != file {doc_value!r}")
-        if doc.get("asset_delivery_status") != index.get("asset_delivery", {}).get("status"):
+        if doc.get("asset_delivery_status") != asset_delivery.get("status"):
             errors.append(
                 f"index.{el}: asset_delivery_status={doc.get('asset_delivery_status')!r} "
-                f"!= index.asset_delivery.status {index.get('asset_delivery', {}).get('status')!r}"
+                f"!= index.asset_delivery.status {asset_delivery.get('status')!r}"
             )
 
         # Check index entry counts match file

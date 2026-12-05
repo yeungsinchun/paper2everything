@@ -178,7 +178,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -214,7 +213,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -250,7 +248,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -286,7 +283,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -322,7 +318,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -358,7 +353,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -394,7 +388,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -430,7 +423,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -466,7 +458,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -514,7 +505,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -550,7 +540,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -586,7 +575,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -622,7 +610,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -658,7 +645,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -694,7 +680,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -730,7 +715,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -771,7 +755,6 @@
       ],
       "context_ids": [],
       "note": "Ultrasound, endoscopy, X-ray and CT selection.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -810,7 +793,6 @@
       ],
       "context_ids": [],
       "note": "X-ray attenuation and CT comparison.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -846,7 +828,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -882,7 +863,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -918,7 +898,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -954,7 +933,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -995,7 +973,6 @@
       ],
       "context_ids": [],
       "note": "Real-time imaging method selection among X-ray, CT, ultrasound and RNI.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1031,7 +1008,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1067,7 +1043,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1103,7 +1078,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1142,7 +1116,6 @@
       ],
       "context_ids": [],
       "note": "Ultrasound and vision.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1178,7 +1151,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1214,7 +1186,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1250,7 +1221,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1286,7 +1256,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1322,7 +1291,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1358,7 +1326,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1394,7 +1361,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1430,7 +1396,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1466,7 +1431,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1514,7 +1478,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1550,7 +1513,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1586,7 +1548,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1622,7 +1583,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1658,7 +1618,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1694,7 +1653,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1730,7 +1688,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1766,7 +1723,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1804,7 +1760,6 @@
       ],
       "context_ids": [],
       "note": "Secondary topic: comparison of imaging methods.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1840,7 +1795,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1876,7 +1830,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1912,7 +1865,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1948,7 +1900,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1984,7 +1935,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2020,7 +1970,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2056,7 +2005,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2092,7 +2040,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2132,7 +2079,6 @@
       ],
       "context_ids": [],
       "note": "X-rays, CT, radiation dose and imaging choice.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2168,7 +2114,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2204,7 +2149,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2240,7 +2184,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2276,7 +2219,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2312,7 +2254,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2348,7 +2289,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2384,7 +2324,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2422,7 +2361,6 @@
       ],
       "context_ids": [],
       "note": "Placement uncertain: X-ray attenuation profile also relates to CT projection; placed under X-rays.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2458,7 +2396,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2506,7 +2443,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2542,7 +2478,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": "Placement uncertain: generic lens-power calculation with no explicit eye context; placed under vision.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2578,7 +2513,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2617,7 +2551,6 @@
       ],
       "context_ids": [],
       "note": "Invasive and non-invasive imaging methods.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2656,7 +2589,6 @@
       ],
       "context_ids": [],
       "note": "Radiography versus CT.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2692,7 +2624,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2728,7 +2659,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2764,7 +2694,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2804,7 +2733,6 @@
       ],
       "context_ids": [],
       "note": "Endoscopy and ultrasound; X-ray comparison.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2840,7 +2768,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2876,7 +2803,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2916,7 +2842,6 @@
       ],
       "context_ids": [],
       "note": "Endoscopy, ultrasound and CT selection.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2952,7 +2877,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2988,7 +2912,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3024,7 +2947,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3060,7 +2982,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3096,7 +3017,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3136,7 +3056,6 @@
       ],
       "context_ids": [],
       "note": "Radiography, attenuation, dose and CT.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3172,7 +3091,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3208,7 +3126,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3244,7 +3161,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3285,7 +3201,6 @@
       ],
       "context_ids": [],
       "note": "CT, X-ray, ultrasound and endoscopy.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3321,7 +3236,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3357,7 +3271,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3393,7 +3306,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3429,7 +3341,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3468,7 +3379,6 @@
       ],
       "context_ids": [],
       "note": "Corrective lenses and ultrasound.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3504,7 +3414,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3540,7 +3449,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3576,7 +3484,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3612,7 +3519,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3648,7 +3554,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3684,7 +3589,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3720,7 +3624,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3760,7 +3663,6 @@
       ],
       "context_ids": [],
       "note": "CT, radionuclide and X-ray scan times.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3800,7 +3702,6 @@
       ],
       "context_ids": [],
       "note": "Ultrasound, radionuclide and X-ray.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3836,7 +3737,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3872,7 +3772,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3908,7 +3807,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3944,7 +3842,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3984,7 +3881,6 @@
       ],
       "context_ids": [],
       "note": "Ultrasound, endoscopy and radionuclide method selection.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4020,7 +3916,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4056,7 +3951,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4092,7 +3986,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4128,7 +4021,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4164,7 +4056,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4200,7 +4091,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4236,7 +4126,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4272,7 +4161,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4308,7 +4196,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4344,7 +4231,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4380,7 +4266,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4416,7 +4301,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4452,7 +4336,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4488,7 +4371,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4524,7 +4406,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4560,7 +4441,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4596,7 +4476,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4634,7 +4513,6 @@
       ],
       "context_ids": [],
       "note": "Secondary topic: radiation safety.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4670,7 +4548,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4706,7 +4583,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4742,7 +4618,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4778,7 +4653,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4814,7 +4688,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4850,7 +4723,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4886,7 +4758,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4922,7 +4793,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4958,7 +4828,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4994,7 +4863,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5030,7 +4898,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5068,7 +4935,6 @@
       ],
       "context_ids": [],
       "note": "Secondary topic: radionuclide imaging.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5106,7 +4972,6 @@
       ],
       "context_ids": [],
       "note": "Secondary topic: CT comparison.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5142,7 +5007,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5178,7 +5042,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5214,7 +5077,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5252,7 +5114,6 @@
         "Sample-D-context-94"
       ],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5288,7 +5149,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5324,7 +5184,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5360,7 +5219,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5396,7 +5254,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5432,7 +5289,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [

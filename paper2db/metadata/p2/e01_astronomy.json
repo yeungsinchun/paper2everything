@@ -301,7 +301,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -337,7 +336,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -373,7 +371,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -409,7 +406,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -445,7 +441,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -481,7 +476,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -521,7 +515,6 @@
         "2012-A-context-318"
       ],
       "note": "Shared H-R plot; colour and temperature are the tested concepts.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -561,7 +554,6 @@
         "2012-A-context-318"
       ],
       "note": "Shared H-R plot; absorption lines are the tested concept.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -601,7 +593,6 @@
       ],
       "context_ids": [],
       "note": "Stellar radius, distance uncertainty, parallax and observed brightness.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -649,7 +640,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -685,7 +675,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -721,7 +710,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -757,7 +745,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -793,7 +780,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -829,7 +815,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -865,7 +850,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -901,7 +885,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -939,7 +922,6 @@
       ],
       "context_ids": [],
       "note": "Orbital transfer, mechanical energy and period.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -977,7 +959,6 @@
       ],
       "context_ids": [],
       "note": "Solar-system geometry; distance scale is the main test.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1013,7 +994,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1049,7 +1029,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1085,7 +1064,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1121,7 +1099,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1157,7 +1134,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1197,7 +1173,6 @@
         "2014-A-context-414"
       ],
       "note": "Shared spectrum with the radius question.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1237,7 +1212,6 @@
         "2014-A-context-414"
       ],
       "note": "Borderline placement: radius inference from a shared spectrum; kept with 1.7.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1276,7 +1250,6 @@
       ],
       "context_ids": [],
       "note": "Radiation balance, inverse-square intensity and spectral class.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1312,7 +1285,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1348,7 +1320,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1384,7 +1355,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1420,7 +1390,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1456,7 +1425,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1492,7 +1460,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1528,7 +1495,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1564,7 +1530,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1603,7 +1568,6 @@
       ],
       "context_ids": [],
       "note": "Binary-star orbital motion, mass and spectral shifts.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1639,7 +1603,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1675,7 +1638,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1711,7 +1673,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1747,7 +1708,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1783,7 +1743,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1819,7 +1778,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1857,7 +1815,6 @@
       ],
       "context_ids": [],
       "note": "Parallax sets distances for the brightness comparison.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1893,7 +1850,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1931,7 +1887,6 @@
       ],
       "context_ids": [],
       "note": "Magnitudes appear before the H-R and Stefan law questions.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -1967,7 +1922,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2003,7 +1957,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2039,7 +1992,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2075,7 +2027,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2111,7 +2062,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2147,7 +2097,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2185,7 +2134,6 @@
       ],
       "context_ids": [],
       "note": "Spectral class and luminosity comparison.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2221,7 +2169,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2261,7 +2208,6 @@
       ],
       "context_ids": [],
       "note": "Orbital laws, Doppler shift and galaxy mass discrepancy.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2297,7 +2243,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2333,7 +2278,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2369,7 +2313,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2405,7 +2348,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2441,7 +2383,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2477,7 +2418,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2513,7 +2453,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2551,7 +2490,6 @@
       ],
       "context_ids": [],
       "note": "Kepler’s law and the galaxy rotation curve.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2593,7 +2531,6 @@
       ],
       "context_ids": [],
       "note": "Parallax, stellar luminosity, stellar wobble and planet irradiation.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2629,7 +2566,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2665,7 +2601,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2701,7 +2636,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2737,7 +2671,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2773,7 +2706,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2809,7 +2741,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2845,7 +2776,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2881,7 +2811,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2919,7 +2848,6 @@
       ],
       "context_ids": [],
       "note": "Orbital rendezvous and mechanical energy.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2955,7 +2883,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -2991,7 +2918,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3027,7 +2953,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3063,7 +2988,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3101,7 +3025,6 @@
       ],
       "context_ids": [],
       "note": "Binary orbit radius inferred from Doppler measurements.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3137,7 +3060,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3173,7 +3095,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3209,7 +3130,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3250,7 +3170,6 @@
       ],
       "context_ids": [],
       "note": "Light travel, magnitude, H-R diagram and expanding gas.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3286,7 +3205,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3322,7 +3240,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3358,7 +3275,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3394,7 +3310,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3432,7 +3347,6 @@
       ],
       "context_ids": [],
       "note": "Parallax enters a brightness/luminosity ratio.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3468,7 +3382,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3507,7 +3420,6 @@
       ],
       "context_ids": [],
       "note": "Spectral classification and radial velocity are both tested.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3545,7 +3457,6 @@
       ],
       "context_ids": [],
       "note": "Doppler effect on a blackbody spectrum.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3586,7 +3497,6 @@
       ],
       "context_ids": [],
       "note": "Angular size, Kepler’s law, radial velocity and black hole escape speed.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3622,7 +3532,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3658,7 +3567,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3694,7 +3602,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3732,7 +3639,6 @@
       ],
       "context_ids": [],
       "note": "Elliptical binary orbital motion and radial velocity.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3771,7 +3677,6 @@
       ],
       "context_ids": [],
       "note": "Apparent magnitude and temperature determine a radius ratio.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3809,7 +3714,6 @@
       ],
       "context_ids": [],
       "note": "Parallax from relative brightness.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3845,7 +3749,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3884,7 +3787,6 @@
       ],
       "context_ids": [],
       "note": "H-R diagram reading and distance from magnitudes.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3924,7 +3826,6 @@
       ],
       "context_ids": [],
       "note": "Gravity, launch energy and cosmic redshift.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3960,7 +3861,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -3998,7 +3898,6 @@
       ],
       "context_ids": [],
       "note": "Parallax as evidence against a geocentric model.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4034,7 +3933,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4070,7 +3968,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4106,7 +4003,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4142,7 +4038,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4180,7 +4075,6 @@
       ],
       "context_ids": [],
       "note": "Distance ranking is expressed as parallax.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4216,7 +4110,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4257,7 +4150,6 @@
       ],
       "context_ids": [],
       "note": "Stellar radius, brightness, Doppler shift and parallax.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4293,7 +4185,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4329,7 +4220,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4365,7 +4255,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4401,7 +4290,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4439,7 +4327,6 @@
       ],
       "context_ids": [],
       "note": "Binary-star masses inferred from Doppler curves.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4475,7 +4362,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4511,7 +4397,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4547,7 +4432,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4587,7 +4471,6 @@
       ],
       "context_ids": [],
       "note": "Moon orbital motion, radiation and telescope site.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4623,7 +4506,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4659,7 +4541,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4695,7 +4576,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4734,7 +4614,6 @@
       ],
       "context_ids": [],
       "note": "Colour/temperature and observed brightness tested separately.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4770,7 +4649,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4806,7 +4684,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4844,7 +4721,6 @@
       ],
       "context_ids": [],
       "note": "Apparent magnitude versus H-R coordinates.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4880,7 +4756,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4918,7 +4793,6 @@
       ],
       "context_ids": [],
       "note": "Orbital speed, weightlessness and launch energy.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4954,7 +4828,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -4994,7 +4867,6 @@
       ],
       "context_ids": [],
       "note": "Galaxy contents, spectral shifts and rotation evidence.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5030,7 +4902,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5066,7 +4937,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5102,7 +4972,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5138,7 +5007,6 @@
       "related_topics": [],
       "context_ids": [],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5176,7 +5044,6 @@
       ],
       "context_ids": [],
       "note": "Temperature/colour and apparent brightness distinction.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5214,7 +5081,6 @@
       ],
       "context_ids": [],
       "note": "Absolute magnitude in the H-R diagram.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5254,7 +5120,6 @@
       ],
       "context_ids": [],
       "note": "Parallax, orbital period and spectral shift.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5292,7 +5157,6 @@
         "Sample-A-context-94"
       ],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5330,7 +5194,6 @@
         "Sample-A-context-94"
       ],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5368,7 +5231,6 @@
         "Sample-A-context-94"
       ],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5406,7 +5268,6 @@
         "Sample-A-context-94"
       ],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5444,7 +5305,6 @@
         "Sample-A-context-94"
       ],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5482,7 +5342,6 @@
         "Sample-A-context-94"
       ],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5521,7 +5380,6 @@
         "Sample-A-context-94"
       ],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5560,7 +5418,6 @@
         "Sample-A-context-94"
       ],
       "note": null,
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
@@ -5601,7 +5458,6 @@
         "Sample-A-context-94"
       ],
       "note": "Angular size, spectral shift and expansion age.",
-      "year_scheme_verified": false,
       "scheme_available": false,
       "scheme_id": null,
       "crops": [
