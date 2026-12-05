@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import io
+import hashlib
 import json
 import tempfile
 import unittest
@@ -13,7 +14,7 @@ from scripts import pointers
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def ptr(item_id: str, tier: str = "derived", path: str = "metadata/qb-catalog/README.md", **target) -> dict:
+def ptr(item_id: str, tier: str = "derived", path: str = "metadata/qb-catalog/dse-mc/index.json", **target) -> dict:
     return {
         "item_id": item_id,
         "tier": tier,
@@ -262,6 +263,64 @@ class ResolveStoreTests(unittest.TestCase):
     def test_unknown_corpus_has_no_derived_pointers(self):
         with self.assertRaises(pointers.PointerError):
             pointers.derived_pointers("mc")
+
+
+class CropInventoryTests(unittest.TestCase):
+    def test_records_restaged_crops_and_keeps_other_entries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staging = root / "qb-web-ui-staging"
+            catalog = root / "metadata" / "qb-catalog"
+            (staging / "dse-lq" / "crops").mkdir(parents=True)
+            catalog.mkdir(parents=True)
+            inventory_path = catalog / "crop-sha256.json"
+            inventory_path.write_text(
+                json.dumps(
+                    {
+                        "qb/crops/PHY1.png": "a" * 64,
+                        "dse-lq/crops/2020-q1-ans.png": "b" * 64,
+                        "dse-lq/crops/gone-ans.png": "c" * 64,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            restaged = staging / "dse-lq" / "crops" / "2020-q1-ans.png"
+            restaged.write_bytes(b"restaged")
+            removed = staging / "dse-lq" / "crops" / "gone-ans.png"
+            with (
+                mock.patch.object(pointers, "STAGING_ROOT", staging),
+                mock.patch.object(pointers, "CATALOG", catalog),
+            ):
+                changed = pointers.record_crop_hashes([restaged], removed=[removed])
+            inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+        self.assertEqual(changed, 2)
+        self.assertEqual(inventory["qb/crops/PHY1.png"], "a" * 64)
+        self.assertEqual(inventory["dse-lq/crops/2020-q1-ans.png"], hashlib.sha256(b"restaged").hexdigest())
+        self.assertNotIn("dse-lq/crops/gone-ans.png", inventory)
+
+    def test_unchanged_crops_do_not_rewrite_the_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staging = root / "qb-web-ui-staging"
+            catalog = root / "metadata" / "qb-catalog"
+            (staging / "qb" / "crops").mkdir(parents=True)
+            catalog.mkdir(parents=True)
+            inventory_path = catalog / "crop-sha256.json"
+            crop = staging / "qb" / "crops" / "PHY1.png"
+            crop.write_bytes(b"crop")
+            inventory_path.write_text(
+                json.dumps({"qb/crops/PHY1.png": hashlib.sha256(b"crop").hexdigest()}),
+                encoding="utf-8",
+            )
+            before = inventory_path.stat().st_mtime_ns
+            with (
+                mock.patch.object(pointers, "STAGING_ROOT", staging),
+                mock.patch.object(pointers, "CATALOG", catalog),
+            ):
+                changed = pointers.record_crop_hashes([crop])
+            after = inventory_path.stat().st_mtime_ns
+        self.assertEqual(changed, 0)
+        self.assertEqual(before, after)
 
 
 class CheckTests(unittest.TestCase):

@@ -1,11 +1,21 @@
 """Keep verified 2022–2024 Paper 1B answers visible in staging indexes."""
 from __future__ import annotations
 
+import hashlib
 import json
+import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import pointers  # noqa: E402
+import stage_lq_answer_patch as answer_patch  # noqa: E402
+import stage_lq_qb_web_ui as lq_stage  # noqa: E402
+
 CATALOG = ROOT / "metadata" / "qb-catalog"
 STAGING = CATALOG / "dse-lq"
 # These existing crops were checked against the original marking schemes.
@@ -24,6 +34,51 @@ VERIFIED = {
 
 def load_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def lq_item(year: str, question: int, sections: list[int], reason: str = "") -> dict:
+    return {
+        "id": f"{year}-q{question}",
+        "year": year,
+        "question": question,
+        "primary_section": sections[0],
+        "all_sections": sections,
+        "crop": f"crops/{year}-q{question}.png",
+        "crop_exists": True,
+        "answer_crop": None,
+        "answer_exists": False,
+        "candidate_performance": None,
+        "has_candidate_performance": False,
+        "missing_flags": {"crop": False, "answer": True, "candidate_performance": True},
+        "has_missing": True,
+        "reason": reason,
+        "png": f"tests/reconstructed/lq/{year}/q{question}.png",
+        "answer_png": f"output/lq/{year}/ans/q{question}.png",
+    }
+
+
+def lq_manifest(items: list[dict]) -> dict:
+    return {
+        "name": "qb-web-ui DSE LQ staging",
+        "generated_at": "2026-01-01T00:00:00Z",
+        "counts": {
+            "total_questions": len(items),
+            "answers_exist": sum(1 for item in items if item["answer_exists"]),
+            "answers_missing": sum(1 for item in items if not item["answer_exists"]),
+        },
+        "missing": {"answers": [item["id"] for item in items if not item["answer_exists"]]},
+        "sections": [
+            {
+                "section": 5,
+                "book": "02_Force_and_Motion",
+                "folder": "05_Motion",
+                "name": "Motion",
+                "count": len(items),
+                "staging_dir": "sections/05_05_Motion",
+            }
+        ],
+        "items": items,
+    }
 
 
 class TestStagedAnswers(unittest.TestCase):
@@ -79,6 +134,119 @@ class TestStagedAnswers(unittest.TestCase):
         matches = [i for i in inventory["items"] if i["id"] == question_id]
         self.assertEqual(len(matches), 1)
         return matches[0]
+
+
+class TestAnswerPatchPublishesCatalog(unittest.TestCase):
+    def test_patched_answer_reaches_catalog_and_crop_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staging = root / "qb-web-ui-staging" / "dse-lq"
+            recon = root / "tests" / "reconstructed" / "lq"
+            catalog = root / "metadata" / "qb-catalog"
+            catalog_lq = catalog / "dse-lq"
+            section_dir = catalog_lq / "sections" / "05_05_Motion"
+            (staging / "crops").mkdir(parents=True)
+            (staging / "sections" / "05_05_Motion").mkdir(parents=True)
+            (recon / "2020" / "ans").mkdir(parents=True)
+            (recon / "2020" / "ans" / "q1.png").write_bytes(b"source")
+            patched_source = lq_item("2020", 1, [5])
+            untouched_local = lq_item("2021", 1, [5], reason="local-stale")
+            untouched_catalogued = lq_item("2021", 1, [5], reason="catalog-only")
+            (staging / "manifest.json").write_text(
+                json.dumps(lq_manifest([patched_source, untouched_local])), encoding="utf-8"
+            )
+            catalog_lq.mkdir(parents=True)
+            (catalog_lq / "manifest.json").write_text(
+                json.dumps(lq_manifest([patched_source, untouched_catalogued])), encoding="utf-8"
+            )
+            (catalog_lq / "index.json").write_text(
+                json.dumps(lq_manifest([patched_source, untouched_catalogued])), encoding="utf-8"
+            )
+            section_dir.mkdir(parents=True)
+            (section_dir / "index.json").write_text(
+                json.dumps({"section": 5, "count": 2, "items": [patched_source, untouched_catalogued]}),
+                encoding="utf-8",
+            )
+            (catalog / "crop-sha256.json").write_text(
+                json.dumps({"qb/crops/PHY1.png": "a" * 64}), encoding="utf-8"
+            )
+
+            def save(src, dest, label=""):
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(b"restaged crop")
+
+            with (
+                mock.patch.object(answer_patch, "STAGING", staging),
+                mock.patch.object(answer_patch, "RECON_LQ", recon),
+                mock.patch.object(answer_patch, "save_optimized", save),
+                mock.patch.object(lq_stage, "CATALOG_LQ", catalog_lq),
+                mock.patch.object(pointers, "CATALOG", catalog),
+                mock.patch.object(pointers, "STAGING_ROOT", root / "qb-web-ui-staging"),
+                mock.patch.object(sys, "argv", ["stage_lq_answer_patch.py", "--years", "2020"]),
+            ):
+                answer_patch.main()
+            manifest = load_json(catalog_lq / "manifest.json")
+            index = load_json(catalog_lq / "index.json")
+            section_index = load_json(section_dir / "index.json")
+            inventory = load_json(catalog / "crop-sha256.json")
+            local = load_json(staging / "manifest.json")
+        patched = {item["id"]: item for item in manifest["items"]}["2020-q1"]
+        self.assertEqual(patched["answer_crop"], "crops/2020-q1-ans.png")
+        self.assertTrue(patched["answer_exists"])
+        self.assertFalse(patched["missing_flags"]["answer"])
+        self.assertEqual(patched["answer_png"], "tests/reconstructed/lq/2020/ans/q1.png")
+        self.assertEqual(manifest["counts"]["answers_exist"], 1)
+        self.assertEqual(manifest["missing"]["answers"], ["2021-q1"])
+        self.assertEqual(index["items"], manifest["items"])
+        self.assertTrue({item["id"]: item for item in local["items"]}["2020-q1"]["answer_exists"])
+        self.assertEqual(
+            {item["id"]: item for item in section_index["items"]}["2020-q1"]["answer_exists"], True
+        )
+        self.assertEqual(
+            {item["id"]: item for item in manifest["items"]}["2021-q1"]["reason"], "catalog-only"
+        )
+        self.assertEqual(
+            inventory["dse-lq/crops/2020-q1-ans.png"],
+            hashlib.sha256(b"restaged crop").hexdigest(),
+        )
+        self.assertIn("dse-lq/sections/05_05_Motion/2020-q1-ans.png", inventory)
+        self.assertEqual(inventory["qb/crops/PHY1.png"], "a" * 64)
+
+    def test_full_stage_without_local_crops_keeps_cataloged_records(self):
+        catalogued = lq_item("2020", 1, [5])
+        catalogued.update(
+            {
+                "answer_crop": "crops/2020-q1-ans.png",
+                "answer_exists": True,
+                "missing_flags": {"crop": False, "answer": False, "candidate_performance": True},
+            }
+        )
+        local = lq_item("2020", 1, [5])
+        local.update(
+            {
+                "crop": None,
+                "crop_exists": False,
+                "missing_flags": {"crop": True, "answer": True, "candidate_performance": True},
+            }
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog_lq = Path(tmp) / "metadata" / "qb-catalog" / "dse-lq"
+            catalog_lq.mkdir(parents=True)
+            (catalog_lq / "manifest.json").write_text(
+                json.dumps(lq_manifest([catalogued])), encoding="utf-8"
+            )
+            with mock.patch.object(lq_stage, "CATALOG_LQ", catalog_lq):
+                lq_stage.publish_catalog(lq_manifest([local]))
+            manifest = load_json(catalog_lq / "manifest.json")
+            index = load_json(catalog_lq / "index.json")
+            section_index = load_json(
+                catalog_lq / "sections" / "05_05_Motion" / "index.json"
+            )
+        self.assertEqual(manifest["items"], [catalogued])
+        self.assertEqual(index["items"], [catalogued])
+        self.assertEqual(section_index["items"], [catalogued])
+        self.assertEqual(manifest["counts"]["crops_exist"], 1)
+        self.assertEqual(manifest["counts"]["answers_exist"], 1)
 
 
 if __name__ == "__main__":

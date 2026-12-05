@@ -9,6 +9,7 @@ Pointers that need no hand editing are derived from the tracked crop inventory:
 every cataloged answer crop gets a `derived` `crop` pointer to its local staging
 path. A reviewed record for the same item wins. The inventory records the last
 published staging data; it does not assert that local crops have been generated.
+Staging stages record their crop hashes with `record_crop_hashes`.
 
 Item universes come from the tracked indexes under `metadata/qb-catalog/`:
   qb   qb/items/index.json   (id as-is; in-scope banks from metadata/qb/banks.json)
@@ -24,6 +25,7 @@ Commands:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from collections import Counter
@@ -38,6 +40,7 @@ SCHEMA_ID = "paper2db.answer-pointer.v1"
 POINTERS_DIR = ROOT / "metadata" / "pointers"
 CATALOG = ROOT / "metadata" / "qb-catalog"
 STAGING_REL = "qb-web-ui-staging"
+STAGING_ROOT = ROOT / STAGING_REL
 CORPORA = ("qb", "dse")
 # Higher rank wins on merge.
 TIERS = {"verified": 3, "derived": 2, "inferred": 1}
@@ -245,6 +248,27 @@ def load_crop_inventory() -> dict[str, str]:
     if not isinstance(inventory, dict):
         raise PointerError(f"{path}: expected a mapping of crop paths to SHA-256 hashes")
     return inventory
+
+
+def record_crop_hashes(paths: list[Path], removed: list[Path] = ()) -> int:
+    """Record SHA-256 for staging crop files, keeping every other catalog entry."""
+    inventory = load_crop_inventory()
+    changed = 0
+    for path in removed:
+        if inventory.pop(path.relative_to(STAGING_ROOT).as_posix(), None) is not None:
+            changed += 1
+    for path in paths:
+        key = path.relative_to(STAGING_ROOT).as_posix()
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if inventory.get(key) != digest:
+            inventory[key] = digest
+            changed += 1
+    if changed:
+        inventory_path = CATALOG / "crop-sha256.json"
+        inventory_path.write_text(
+            json.dumps(dict(sorted(inventory.items())), indent=2) + "\n", encoding="utf-8"
+        )
+    return changed
 
 
 def load_items(corpus: str) -> list[dict]:

@@ -7,6 +7,8 @@ Generates the local, gitignored paper2db/qb-web-ui-staging/dse-lq/ with:
   - manifest.json / index.json with per-question metadata and missing flags
   - sections/ per-section indexes (optional, for parity with tests/sections)
   - README.md
+It also writes the tracked metadata/qb-catalog/dse-lq/ records and the
+metadata/qb-catalog/crop-sha256.json fingerprints for the crops it stages.
 
 Source of truth:
   - tests/reconstructed/lq/<year>/qN.png (whole-page stacks) and ans/qN.png
@@ -25,12 +27,17 @@ import shutil
 import datetime
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 CLASSIFIED_LQ = ROOT / "tests" / "sections" / "lq"
 METADATA_LQ = ROOT / "metadata" / "lq" / "llm_classifications.json"
 RECON_LQ = ROOT / "tests" / "reconstructed" / "lq"
 STAGING = ROOT / "qb-web-ui-staging" / "dse-lq"
+CATALOG_LQ = ROOT / "metadata" / "qb-catalog" / "dse-lq"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from pointers import record_crop_hashes  # noqa: E402
 
 # Same taxonomy as classify_mc_llm
 SECTIONS = [
@@ -119,8 +126,98 @@ def ensure_dirs():
     (STAGING / "sections").mkdir(parents=True, exist_ok=True)
     (STAGING / "raw").mkdir(parents=True, exist_ok=True)
 
+
+def publish_catalog(manifest: dict, item_ids: set[str] | None = None) -> None:
+    """Merge staged item records into the tracked dse-lq catalog.
+
+    Only the records this run restaged are replaced, so a partial run keeps the
+    catalog entries and crop fingerprints it never touched.
+    """
+    catalog_path = CATALOG_LQ / "manifest.json"
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    by_id = {item["id"]: item for item in catalog["items"]}
+    for item in manifest["items"]:
+        if item_ids is not None and item["id"] not in item_ids:
+            continue
+        previous = by_id.get(item["id"])
+        if (
+            item_ids is None
+            and previous is not None
+            and not item["crop_exists"]
+            and previous["crop_exists"]
+        ):
+            continue
+        by_id[item["id"]] = item
+    items = sorted(by_id.values(), key=lambda it: (it["year"], it["question"]))
+    sections = []
+    for sec in manifest["sections"]:
+        n = sec["section"]
+        count = sum(1 for it in items if n in it["all_sections"])
+        sections.append(
+            {
+                **sec,
+                "count": count,
+                "staging_dir": f"sections/{n:02d}_{sec['folder']}" if count else None,
+            }
+        )
+    missing = {
+        "crops": sorted(it["id"] for it in items if not it["crop_exists"]),
+        "answers": sorted(it["id"] for it in items if not it["answer_exists"]),
+        "candidate_performance": sorted(
+            it["id"] for it in items if not it["has_candidate_performance"]
+        ),
+    }
+    catalog.update(
+        {
+            "generated_at": datetime.datetime.utcnow().isoformat() + "Z",
+            "counts": {
+                "total_questions": len(items),
+                "crops_exist": len(items) - len(missing["crops"]),
+                "crops_missing": len(missing["crops"]),
+                "answers_exist": len(items) - len(missing["answers"]),
+                "answers_missing": len(missing["answers"]),
+                "candidate_performance_exist": len(items) - len(missing["candidate_performance"]),
+                "candidate_performance_missing": len(missing["candidate_performance"]),
+                "sections_used": sum(1 for sec in sections if sec["count"]),
+            },
+            "missing": missing,
+            "sections": sections,
+            "items": items,
+        }
+    )
+    text = json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
+    (CATALOG_LQ / "manifest.json").write_text(text, encoding="utf-8")
+    (CATALOG_LQ / "index.json").write_text(text, encoding="utf-8")
+    for sec in sections:
+        if not sec["count"]:
+            continue
+        n = sec["section"]
+        book, folder, name = SECTION_BY_NUM[n]
+        sec_items = [it for it in items if n in it["all_sections"]]
+        sec_path = CATALOG_LQ / f"sections/{n:02d}_{folder}" / "index.json"
+        sec_path.parent.mkdir(parents=True, exist_ok=True)
+        sec_path.write_text(
+            json.dumps(
+                {
+                    "section": n,
+                    "name": name,
+                    "book": book,
+                    "folder": folder,
+                    "count": len(sec_items),
+                    "items": sec_items,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+    print(f"Updated tracked catalog {CATALOG_LQ}: {len(items)} items")
+
+
 def stage():
     ensure_dirs()
+    written: list[Path] = []
     rows = load_classification()
     llm_meta = load_llm_meta()
     perf = load_candidate_performance()
@@ -167,6 +264,7 @@ def stage():
             dest_crop.parent.mkdir(parents=True, exist_ok=True)
             try:
                 shutil.copy2(src_crop, dest_crop)
+                written.append(dest_crop)
             except Exception as e:
                 print(f"warn copy {src_crop} -> {dest_crop}: {e}")
                 missing_crop = True
@@ -187,6 +285,7 @@ def stage():
             ans_exist += 1
             try:
                 shutil.copy2(src_ans, dest_ans)
+                written.append(dest_ans)
             except Exception as e:
                 print(f"warn copy ans {src_ans}: {e}")
                 ans_exists_flag = False
@@ -285,6 +384,7 @@ def stage():
                 if not dest.is_file():
                     try:
                         shutil.copy2(src, dest)
+                        written.append(dest)
                     except:
                         pass
             src_ans = STAGING / "crops" / f"{year}-q{q}-ans.png"
@@ -293,6 +393,7 @@ def stage():
                 if not dest_ans.is_file():
                     try:
                         shutil.copy2(src_ans, dest_ans)
+                        written.append(dest_ans)
                     except:
                         pass
 
@@ -374,6 +475,8 @@ def stage():
     }
     (STAGING / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (STAGING / "index.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    publish_catalog(manifest)
+    record_crop_hashes(written)
 
     # Summary README
     readme = f"""# DSE LQ staging for qb-web-ui

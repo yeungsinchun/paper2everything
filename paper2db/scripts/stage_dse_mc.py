@@ -16,6 +16,8 @@ Writes:
     stats.json                    (counts per year/section, missing data flags)
     manifest.json                 (file list and counts)
     README.md
+  metadata/qb-catalog/dse-mc/index.json   (tracked copy of index.json)
+  metadata/qb-catalog/crop-sha256.json    (tracked SHA-256 of every staged crop)
 
 Image optimization:
   - PNG: convert RGB -> P (adaptive 256-color palette) + optimize => ~45% size
@@ -52,8 +54,10 @@ ANSWER_OVERRIDES = ROOT / "scripts" / "answer_key_overrides.json"
 # labels are not detectable by mc-anchors (see README).
 YEARS = [str(y) for y in range(2012, 2027)] + ["pp"]
 # SECTIONS map from classify_mc_llm.py
+sys.path.insert(0, str(ROOT / "scripts"))
+from pointers import record_crop_hashes  # noqa: E402
+
 try:
-    sys.path.insert(0, str(ROOT / "scripts"))
     from classify_mc_llm import SECTIONS
     SECTION_MAP = {num: {"book": book, "section": sec, "title": title} for num, book, sec, title in SECTIONS}
 except Exception:
@@ -162,6 +166,26 @@ def verify_staged_answers_current(index_path=None):
         )
     return not drift
 
+def write_catalog(items):
+    """Write the tracked MC catalog index, keeping records this run did not restage."""
+    previous = {}
+    if CATALOG_INDEX.is_file():
+        previous = {it["id"]: it for it in json.loads(CATALOG_INDEX.read_text(encoding="utf-8"))}
+    catalog = []
+    for item in items:
+        old = previous.get(item["id"])
+        if old and not item["image"]["pngExists"] and old["image"].get("pngExists"):
+            item = {
+                **item,
+                "image": old["image"],
+                "warnings": [w for w in item["warnings"] if w != "missing_crop"],
+            }
+        catalog.append(item)
+    CATALOG_INDEX.parent.mkdir(parents=True, exist_ok=True)
+    CATALOG_INDEX.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Wrote {CATALOG_INDEX} with {len(catalog)} items")
+
+
 def optimize_images():
     from PIL import Image
     staged_crops = STAGING / "crops"
@@ -170,6 +194,7 @@ def optimize_images():
     total_png = 0
     total_webp = 0
     count = 0
+    written = []
     for year in YEARS:
         src_dir = RECON_MC / year
         if not src_dir.is_dir():
@@ -202,6 +227,7 @@ def optimize_images():
             # WebP
             im.save(dst_webp, "WEBP", quality=85, method=6)
             total_webp += dst_webp.stat().st_size
+            written.extend([dst_png, dst_webp])
             count += 1
             im.close()
             im_p.close()
@@ -210,7 +236,7 @@ def optimize_images():
     print(f"  optimized palette PNG total: {total_png/1024/1024:.1f} MB ({total_png/total_orig:.0%} of original)")
     print(f"  WebP total: {total_webp/1024/1024:.1f} MB ({total_webp/total_orig:.0%} of original)")
     print(f"  combined staged: {(total_png+total_webp)/1024/1024:.1f} MB")
-    return count, total_orig, total_png, total_webp
+    return count, total_orig, total_png, total_webp, written
 
 def build_metadata(count, total_orig, total_png, total_webp):
     classifications = load_classifications()
@@ -307,6 +333,7 @@ def build_metadata(count, total_orig, total_png, total_webp):
     # Write index.json
     (STAGING / "index.json").write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {STAGING/'index.json'} with {len(items)} items")
+    write_catalog(items)
 
     # sections.json
     sections_list = []
@@ -354,7 +381,7 @@ def build_metadata(count, total_orig, total_png, total_webp):
                 "png": len(list((STAGING/"crops").rglob("*.png"))),
                 "webp": len(list((STAGING/"crops").rglob("*.webp"))),
             },
-            "metadata": ["index.json", "sections.json", "stats.json", "manifest.json", "README.md", ".gitignore"],
+            "metadata": ["index.json", "sections.json", "stats.json", "manifest.json", "README.md"],
             "pdfExcluded": True,
         },
         "imageStats": stats["imageStats"],
@@ -420,7 +447,9 @@ def main():
     if args.verify_only:
         raise SystemExit(0 if verify_staged_answers_current(CATALOG_INDEX) else 1)
     STAGING.mkdir(parents=True, exist_ok=True)
-    count, total_orig, total_png, total_webp = optimize_images()
+    count, total_orig, total_png, total_webp, written = optimize_images()
+    changed = record_crop_hashes(written)
+    print(f"Recorded {changed} new crop fingerprints in the tracked catalog")
     build_metadata(count, total_orig, total_png, total_webp)
     print(f"Done staging to {STAGING}")
     if not verify_staged_answers_current():

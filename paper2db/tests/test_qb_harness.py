@@ -12,9 +12,11 @@ from __future__ import annotations
 import json
 import re
 import sys
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
@@ -23,6 +25,7 @@ NOTES = REPO / "paper2notes" / "notes" / "qb"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import pointers  # noqa: E402
+import qb_items  # noqa: E402
 
 SHIPPED_DATA = (
     "dse_mc.json",
@@ -113,8 +116,43 @@ class QbStagingTests(unittest.TestCase):
                     self.assertIn(path.removesuffix(".ans.png") + ".png", inventory)
 
 
+class QbCatalogPublishTests(unittest.TestCase):
+    def test_partial_bank_publish_keeps_other_catalog_records(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "items"
+            catalog.mkdir()
+            (catalog / "QB_101.json").write_text('{"bank": "QB_101"}', encoding="utf-8")
+            (catalog / "index.json").write_text(
+                json.dumps(
+                    {
+                        "generated_at": "old",
+                        "total": 1,
+                        "tool_versions": {},
+                        "items": [{"id": "PHY1110101", "has_crop": True}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            bank = Path(tmp) / "QB_102.json"
+            bank.write_text('{"bank": "QB_102"}', encoding="utf-8")
+            payload = {
+                "generated_at": "new",
+                "total": 1,
+                "tool_versions": {},
+                "items": [{"id": "PHY1210101", "has_crop": True}],
+            }
+            with mock.patch.object(qb_items, "CATALOG_ITEMS", catalog):
+                qb_items.publish_catalog([bank], payload)
+            index = load(catalog / "index.json")
+            self.assertEqual(load(catalog / "QB_101.json"), {"bank": "QB_101"})
+            self.assertEqual(load(catalog / "QB_102.json"), {"bank": "QB_102"})
+        self.assertEqual(index["total"], 2)
+        self.assertEqual([entry["id"] for entry in index["items"]], ["PHY1110101", "PHY1210101"])
+        self.assertEqual(index["generated_at"], "new")
+
+
 class AnswerPointerTests(unittest.TestCase):
-    """Every resolved pointer names an item and a cataloged or local artifact."""
+    """Every resolved pointer names a real item and a real answer artifact."""
 
     def test_check_passes_on_the_tracked_stores(self) -> None:
         self.assertEqual(pointers.check(), [])

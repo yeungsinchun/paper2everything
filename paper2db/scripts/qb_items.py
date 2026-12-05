@@ -45,6 +45,9 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF = ROOT / "qb-pdf"
+STAGING_ROOT = ROOT / "qb-web-ui-staging"
+STAGING_ITEMS = STAGING_ROOT / "qb" / "items"
+CATALOG_ITEMS = ROOT / "metadata" / "qb-catalog" / "qb" / "items"
 # Corpus-agnostic (F01): only $P2DB_QB_ROOT (env) and ROOT/qb are trusted.
 # The paper2notes fallbacks were legacy pollution paths and are no longer searched.
 CANDIDATE_QB_ROOTS = [
@@ -61,6 +64,7 @@ QB_SOURCE_MANIFEST = ROOT / "qb" / "source-manifest.json"
 
 from qb_banks import get_in_scope_banks as _central_get_in_scope
 from qb_banks import load_banks as _central_load_banks
+from pointers import record_crop_hashes
 
 # Symbol font mapping (Adobe Symbol encoding, full; every U+F0xx seen in corpus)
 SYMBOL_MAP = {
@@ -812,6 +816,33 @@ def resolve_answer(variants_sorted: list[dict], pdf_only_keys: dict[str, tuple[s
     return {"status": "missing", "key": None, "worked": "", "marking": [], "source": None, "warnings": ["key_missing"]}
 
 
+def publish_catalog(bank_files: list[Path], index_payload: dict) -> None:
+    """Write generated bank records into the tracked catalog, keeping other banks."""
+    for bank_file in bank_files:
+        text = bank_file.read_text(encoding="utf-8")
+        (CATALOG_ITEMS / bank_file.name).write_text(text, encoding="utf-8")
+    index_path = CATALOG_ITEMS / "index.json"
+    by_id = {
+        entry["id"]: entry
+        for entry in json.loads(index_path.read_text(encoding="utf-8"))["items"]
+    }
+    by_id.update({entry["id"]: entry for entry in index_payload["items"]})
+    index_path.write_text(
+        json.dumps(
+            {
+                **index_payload,
+                "total": len(by_id),
+                "items": sorted(by_id.values(), key=lambda entry: entry["id"]),
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(f"Updated tracked catalog {CATALOG_ITEMS}: {len(by_id)} items")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--qb-root", default=None)
@@ -836,6 +867,9 @@ def main() -> None:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     crop_dir.mkdir(parents=True, exist_ok=True)
+    bank_files: list[Path] = []
+    crop_files: list[Path] = []
+    deleted_crops: list[Path] = []
 
     all_docx = sorted(qb_root.rglob("*.docx"))
     real_docx = [p for p in all_docx if not p.name.startswith("~$")]
@@ -944,6 +978,8 @@ def main() -> None:
             selected_next = next_code
 
             for stale in (crop_dir / f"{code}.png", crop_dir / f"{code}.ans.png"):
+                if stale.exists():
+                    deleted_crops.append(stale)
                 stale.unlink(missing_ok=True)
             stem_png: Path | None = None
             ans_png: Path | None = None
@@ -967,6 +1003,7 @@ def main() -> None:
                 pass
             if stem_png is not None:
                 crop_ok += 1
+                crop_files.extend(p for p in (stem_png, ans_png) if p is not None)
             else:
                 crop_fail += 1
             ocr_text = ""
@@ -1064,6 +1101,7 @@ def main() -> None:
             "items": json_items,
         }
         bank_out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+        bank_files.append(bank_out)
         print(f"  {bank}: {len(json_items)} items -> {bank_out}")
 
     index_path = out_dir / "index.json"
@@ -1075,6 +1113,13 @@ def main() -> None:
     }
     index_path.write_text(json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n")
     print(f"\nWrote {index_path}  total={len(all_index)}")
+    if out_dir.resolve() == STAGING_ITEMS.resolve():
+        publish_catalog(bank_files, index_payload)
+    if crop_dir.resolve().is_relative_to(STAGING_ROOT):
+        record_crop_hashes(
+            [path for path in crop_files if path.is_file()],
+            removed=[path for path in deleted_crops if path.is_relative_to(STAGING_ROOT)],
+        )
 
     in_scope_index = [e for e in all_index if e["bank"] in in_scope_banks]
     print(f"Crops: {crop_ok} ok, {crop_fail} failed")

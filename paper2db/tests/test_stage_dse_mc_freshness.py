@@ -89,6 +89,43 @@ class TestStagedAnswersFreshness(unittest.TestCase):
             ):
                 self.assertFalse(stage.verify_staged_answers_current())
 
+    def test_catalog_write_keeps_restaged_answers_and_untouched_image_facts(self) -> None:
+        restaged = {
+            "id": "dse-mc-2018-1",
+            "image": {
+                "png": "crops/2018/q01.png",
+                "webp": "crops/2018/q01.webp",
+                "pngExists": False,
+                "webpExists": False,
+                "width": None,
+                "height": None,
+            },
+            "warnings": ["missing_crop"],
+            "answer": {"option": "B", "percentage": 40, "deleted": False, "missing": False},
+        }
+        catalogued = {
+            **restaged,
+            "image": {
+                "png": "crops/2018/q01.png",
+                "webp": "crops/2018/q01.webp",
+                "pngExists": True,
+                "webpExists": True,
+                "width": 1049,
+                "height": 687,
+            },
+            "warnings": [],
+            "answer": {"option": "A", "percentage": 55, "deleted": False, "missing": False},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            index = Path(tmp) / "index.json"
+            index.write_text(json.dumps([catalogued]), encoding="utf-8")
+            with mock.patch.object(stage, "CATALOG_INDEX", index):
+                stage.write_catalog([restaged])
+            written = json.loads(index.read_text(encoding="utf-8"))
+        self.assertEqual(written[0]["answer"], restaged["answer"])
+        self.assertEqual(written[0]["image"], catalogued["image"])
+        self.assertEqual(written[0]["warnings"], [])
+
     def test_current_staging_has_no_drift(self) -> None:
         keys = stage.ANSWER_KEYS
         index = stage.CATALOG_INDEX
