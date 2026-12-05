@@ -1241,6 +1241,7 @@
         "inertia-vis-force",
         "inertia-vis-velocity",
         "inertia-vis-ink",
+        "inertia-vis-friction-mask",
         "newton1-friction--def-1",
         "newton1-friction--check-1",
         "newton1-friction--explain-1",
@@ -1275,7 +1276,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "34a632958f1db0a849ded27ae94cf7631d6b2362ab2470e20e9ccf3522a21671",
+      "normalizedContentSha256": "2d81dc1b2502b18d464a134e6bd1acb42da64b53f39e0c4cfcf0e9e8232244c2",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
