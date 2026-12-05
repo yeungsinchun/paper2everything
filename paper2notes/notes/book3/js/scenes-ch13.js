@@ -147,29 +147,29 @@
         var f = api.param("f", 1);
         var v = speed();
         var lam = v / f;
-        if (last != null) shift += (t - last) * v;
+        if (last != null) shift = (shift + (t - last) * v) % lam;
         last = t;
         if (B3.reduced) shift = 0;
         var phase = function (x) { return TAU * (x - shift) / lam; };
         api.line(0, 0, 10, 0, C.guide, 1.2, [5, 5]);
         api.curve(function (x) { return A * Math.sin(phase(x)); }, 0, 10, C.disp, 2.6);
-        /* first crest at or after x = 0.5 */
-        var xc = shift + lam / 4;
-        xc = xc - Math.floor((xc - 0.5) / lam) * lam;
-        if (xc + lam <= 9.8) {
-          api.line(xc, A, xc, A + 0.55, C.guide, 1, [3, 3]);
-          api.line(xc + lam, A, xc + lam, A + 0.55, C.guide, 1, [3, 3]);
-          api.span(xc, A + 0.42, xc + lam, A + 0.42, C.dist);
-          api.hud("lam", xc + lam / 2, A + 0.62);
-        } else {
-          api.hud("lam", 0, 0, null, true);
-        }
+        // Track the first crest in the frame. At large wavelengths there
+        // may be only one crest on-screen, so keep a true-to-scale lambda
+        // ruler rather than dropping the wavelength label.
+        var xc = ((shift + lam / 4) % lam + lam) % lam;
+        if (xc < 0.15 && xc + lam <= 9.85) xc += lam;
+        var xt = (xc + lam / 2) % lam;
+        if (xt < 0.15 && xt + lam <= 9.85) xt += lam;
+        var left = (10 - lam) / 2;
+        var right = left + lam;
+        api.span(left, 1.25, right, 1.25, C.dist);
+        api.hud("lam", 5, 1.55, "λ");
+        // A ruler across the graph is independent of which crest is
+        // visible, but its length is exactly the crest spacing.
         api.span(xc, 0, xc, A, C.dist);
-        api.hud("amp", xc + 0.12, A / 2, null);
-        api.hud("crest", xc + lam, A + 0.24, null, xc + lam > 9.8);
-        var xt = xc + lam / 2;
-        if (xt > 9.8) xt -= lam;
-        api.hud("trough", xt, -A - 0.32);
+        api.hud("amp", Math.min(9.6, xc + 0.35), A / 2, "A");
+        api.hud("crest", xc, A + 0.25);
+        api.hud("trough", xt, -A - 0.35);
         api.hud("eq", 9.3, 0.2);
       }
     };
