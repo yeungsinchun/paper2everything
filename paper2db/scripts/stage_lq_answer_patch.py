@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage regenerated LQ answer crops into qb-web-ui-staging/dse-lq without a full restage.
+"""Stage regenerated LQ answer crops into local qb-web-ui-staging/dse-lq without a full restage.
 
 For each --years entry, copies tests/reconstructed/lq/<year>/ans/qN.png to
 crops/<year>-qN-ans.png (and each section folder the question lives in), then
@@ -7,7 +7,7 @@ updates manifest.json: item.answer_crop / answer_exists / missing_flags,
 counts.answers_exist/answers_missing and missing.answers.
 
 Each staged crop is put through preprocess_lq_answers.upright_answer_crop(), so a
-crop that reaches the tracked staging tree reads upright or the stage fails.
+crop that reaches the local staging tree reads upright or the stage fails.
 
 Usage: python3 scripts/stage_lq_answer_patch.py --years 2025
 """
@@ -42,6 +42,8 @@ def main() -> None:
     args = parser.parse_args()
 
     manifest_path = STAGING / "manifest.json"
+    if not manifest_path.is_file():
+        sys.exit(f"Missing local staging manifest {manifest_path}; run scripts/stage_lq_qb_web_ui.py first.")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     sections_by_num = {s["section"]: s for s in manifest["sections"]}
     patched = 0

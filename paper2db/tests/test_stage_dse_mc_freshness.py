@@ -91,12 +91,13 @@ class TestStagedAnswersFreshness(unittest.TestCase):
 
     def test_current_staging_has_no_drift(self) -> None:
         keys = stage.ANSWER_KEYS
-        index = stage.STAGING / "index.json"
-        if not (keys.is_file() or stage.ALT_ANSWER_KEYS.is_file()) or not index.is_file():
+        index = stage.CATALOG_INDEX
+        self.assertTrue(index.is_file(), "tracked MC catalog missing")
+        if not (keys.is_file() or stage.ALT_ANSWER_KEYS.is_file()):
             self.skipTest("generated bank not built; run ./pipeline --only keys first")
         self.assertTrue(
-            stage.verify_staged_answers_current(),
-            "staged dse-mc answers differ from a fresh keys run",
+            stage.verify_staged_answers_current(index),
+            "cataloged dse-mc answers differ from a fresh keys run",
         )
 
 

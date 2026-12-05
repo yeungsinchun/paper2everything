@@ -1,6 +1,6 @@
 # Problem shortlist: book9-ch03 — Ionizing Medical Imaging (Medical Physics elective)
 
-Ordered to match the textbook flow. Sources: textbook checkpoints, examples and exercises (page images in the local scan) and the publisher bank `QB_E403` (staged at `paper2db/qb-web-ui-staging/qb/items/QB_E403.json`).
+Ordered to match the textbook flow. Sources: textbook checkpoints, examples and exercises (page images in the local scan) and the publisher bank `QB_E403` (cataloged at `paper2db/metadata/qb-catalog/qb/items/QB_E403.json`).
 
 **Role:** `concept-check` = in-flow check written fresh; `worked-example` = guided solution with new numbers; `skip` = not used.
 

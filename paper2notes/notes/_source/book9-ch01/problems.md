@@ -1,6 +1,6 @@
 # Problem shortlist: book9-ch01 — Vision and Hearing (Medical Physics elective)
 
-Ordered to match the textbook flow. Sources: the textbook's own checkpoints, examples and chapter exercise (page images in the local scan), and the publisher bank `QB_E401` (staged at `paper2db/qb-web-ui-staging/qb/items/QB_E401.json`).
+Ordered to match the textbook flow. Sources: the textbook's own checkpoints, examples and chapter exercise (page images in the local scan), and the publisher bank `QB_E401` (cataloged at `paper2db/metadata/qb-catalog/qb/items/QB_E401.json`).
 
 **Role:** `concept-check` = an in-flow check written fresh for the notes page (same idea, new wording and numbers); `worked-example` = a guided solution with new numbers; `skip` = not used.
 

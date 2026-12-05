@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Join staged DSE (MC + LQ) and QB_201-210 into the Book 2 (Force and Motion) DB.
 
-Reads (all tracked staging, nothing regenerated here):
-  qb-web-ui-staging/dse-mc/index.json       DSE Paper 1A items (crop + key + sections)
-  qb-web-ui-staging/dse-lq/manifest.json    DSE Paper 1B items (crop + answer crop + sections)
-  qb-web-ui-staging/qb/items/QB_2NN.json    QB_201..QB_210 items (chapter 01..10)
+Reads tracked metadata from metadata/qb-catalog/:
+  dse-mc/index.json       DSE Paper 1A items (crop + key + sections)
+  dse-lq/manifest.json    DSE Paper 1B items (crop + answer crop + sections)
+  qb/items/QB_2NN.json    QB_201..QB_210 items (chapter 01..10)
 
-Writes qb-web-ui-staging/book2-db/:
+Requires local crops under qb-web-ui-staging/ (see paper2db/README.md).
+Writes gitignored qb-web-ui-staging/book2-db/:
   book2.json    every in-scope problem, one record each, MC vs LQ and by topic
   summary.json  counts per topic x kind x source
   audit.json    every integrity check with its failing ids (empty list = pass)
@@ -29,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGING = ROOT / "qb-web-ui-staging"
+CATALOG = ROOT / "metadata" / "qb-catalog"
 OUT = STAGING / "book2-db"
 
 SECTIONS = {
@@ -92,7 +94,7 @@ def scoped(sections):
 
 
 def dse_mc_records():
-    for it in json.loads((STAGING / "dse-mc" / "index.json").read_text()):
+    for it in json.loads((CATALOG / "dse-mc" / "index.json").read_text()):
         secs = scoped(it["sections"])
         if not secs:
             continue
@@ -114,7 +116,7 @@ def dse_lq_records():
     """DSE LQ rows. Sections come from the tracked classification decisions
     (metadata/lq/llm_classifications.json, sections[0] = primary), not from the
     staged manifest, whose section assignment drifted from those decisions."""
-    manifest = json.loads((STAGING / "dse-lq" / "manifest.json").read_text())
+    manifest = json.loads((CATALOG / "dse-lq" / "manifest.json").read_text())
     decisions = json.loads((ROOT / "metadata" / "lq" / "llm_classifications.json").read_text())
     for it in manifest["items"]:
         secs = scoped(decisions[it["id"]]["sections"])
@@ -139,7 +141,7 @@ def dse_lq_records():
 
 def qb_records():
     for bank in QB_BANKS:
-        data = json.loads((STAGING / "qb" / "items" / f"{bank}.json").read_text())
+        data = json.loads((CATALOG / "qb" / "items" / f"{bank}.json").read_text())
         for it in data["items"]:
             chapter = int(it["chapter"])
             stem = it["images"]["stem"]

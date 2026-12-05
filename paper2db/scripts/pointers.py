@@ -5,12 +5,12 @@ Pointers live in tracked `metadata/pointers/{qb,dse}.json` (`schemas/answer-poin
 Several pointers may exist per item; `merge` keeps the highest tier
 (verified > derived > inferred). Two different targets at the same top tier are a conflict.
 
-Pointers that need no hand editing are derived from the tracked staging tree: every
-staged question crop with an answer crop beside it gets a `derived` `crop` pointer at
-that file. A tracked record for the same item wins, so the store stays the place for
-reviewed pointers and `derive` shows what the staging tree alone gives.
+Pointers that need no hand editing are derived from the tracked crop inventory:
+every cataloged answer crop gets a `derived` `crop` pointer to its local staging
+path. A reviewed record for the same item wins. The inventory records the last
+published staging data; it does not assert that local crops have been generated.
 
-Item universes come from the tracked staging indexes under `qb-web-ui-staging/`:
+Item universes come from the tracked indexes under `metadata/qb-catalog/`:
   qb   qb/items/index.json   (id as-is; in-scope banks from metadata/qb/banks.json)
   dse  dse-mc/index.json     (id as-is, e.g. dse-mc-2012-1)
        dse-lq/index.json     (id prefixed, e.g. dse-lq-2012-q1)
@@ -36,8 +36,8 @@ from qb_banks import get_in_scope_banks  # noqa: E402
 
 SCHEMA_ID = "paper2db.answer-pointer.v1"
 POINTERS_DIR = ROOT / "metadata" / "pointers"
-STAGING = ROOT / "qb-web-ui-staging"
-STAGING_REL = STAGING.relative_to(ROOT).as_posix()
+CATALOG = ROOT / "metadata" / "qb-catalog"
+STAGING_REL = "qb-web-ui-staging"
 CORPORA = ("qb", "dse")
 # Higher rank wins on merge.
 TIERS = {"verified": 3, "derived": 2, "inferred": 1}
@@ -47,13 +47,13 @@ DERIVED_SOURCE = "scripts/pointers.py derive (staged answer crop)"
 # none: an MC item's answer is the correct option in the generated answer-key file.
 DERIVED_CROPS = {
     "qb": {
-        "index": STAGING / "qb" / "items" / "index.json",
+        "index": CATALOG / "qb" / "items" / "index.json",
         "crops": f"{STAGING_REL}/qb/crops",
         "suffix": ".ans.png",
         "prefix": "",
     },
     "dse": {
-        "index": STAGING / "dse-lq" / "index.json",
+        "index": CATALOG / "dse-lq" / "index.json",
         "crops": f"{STAGING_REL}/dse-lq/crops",
         "suffix": "-ans.png",
         "prefix": "dse-lq-",
@@ -186,18 +186,21 @@ def merge_all(corpora: tuple[str, ...] = CORPORA) -> dict[str, dict[str, dict]]:
 
 
 def derived_pointers(corpus: str) -> list[dict]:
-    """Pointers to the answer crop staged beside each question crop.
+    """Pointers to cataloged answer crops, independent of local generation.
 
-    These are computed, not authored: every item in the staged index whose answer
-    crop exists gets one `derived` record, so resolution never depends on hand
-    editing. Items whose corpus stages no answer crop get nothing.
+    The crop inventory preserves the actual files in the last tracked staging
+    snapshot, including answers whose index flags were out of date.
     """
     spec = DERIVED_CROPS.get(corpus)
     if spec is None:
         raise PointerError(f"no staged answer crops for corpus {corpus!r}")
     suffix = spec["suffix"]
-    crop_dir = ROOT / spec["crops"]
-    names = {path.name[: -len(suffix)] for path in crop_dir.glob(f"*{suffix}")}
+    crop_dir = spec["crops"].removeprefix(f"{STAGING_REL}/")
+    inventory = load_crop_inventory()
+    names = {
+        Path(path).name[: -len(suffix)] for path in inventory
+        if Path(path).parent.as_posix() == crop_dir and path.endswith(suffix)
+    }
     index = _load_json(spec["index"])
     rows = index["items"] if isinstance(index, dict) else index
     return [
@@ -236,18 +239,26 @@ def _load_json(path: Path) -> object:
         raise PointerError(f"{path} invalid JSON: {e}") from e
 
 
+def load_crop_inventory() -> dict[str, str]:
+    path = CATALOG / "crop-sha256.json"
+    inventory = _load_json(path)
+    if not isinstance(inventory, dict):
+        raise PointerError(f"{path}: expected a mapping of crop paths to SHA-256 hashes")
+    return inventory
+
+
 def load_items(corpus: str) -> list[dict]:
     """Staged items for a corpus, with normalized `id`, `type` and `in_scope`."""
     items: list[dict] = []
     if corpus == "qb":
-        data = _load_json(STAGING / "qb" / "items" / "index.json")
+        data = _load_json(CATALOG / "qb" / "items" / "index.json")
         in_scope = get_in_scope_banks()
         for raw in data["items"]:
             items.append({**raw, "in_scope": raw["bank"] in in_scope})
     elif corpus == "dse":
-        for raw in _load_json(STAGING / "dse-mc" / "index.json"):
+        for raw in _load_json(CATALOG / "dse-mc" / "index.json"):
             items.append({**raw, "in_scope": True})
-        for raw in _load_json(STAGING / "dse-lq" / "index.json")["items"]:
+        for raw in _load_json(CATALOG / "dse-lq" / "index.json")["items"]:
             items.append({**raw, "id": f"dse-lq-{raw['id']}", "type": "lq", "in_scope": True})
     else:
         raise PointerError(f"unknown corpus {corpus!r}")
@@ -305,6 +316,7 @@ def check(corpora: tuple[str, ...] = CORPORA) -> list[str]:
             continue
         try:
             known = {item["id"] for item in load_items(corpus)}
+            crop_inventory = load_crop_inventory()
         except PointerError as e:
             problems.append(str(e))
             continue
@@ -319,7 +331,10 @@ def check(corpora: tuple[str, ...] = CORPORA) -> list[str]:
             if pointer["item_id"] not in known:
                 problems.append(f"{where}: item_id not in {corpus} staging index")
             path = pointer["target"]["path"]
-            if not path.startswith(GENERATED_ROOTS) and not (ROOT / path).is_file():
+            if path.startswith(f"{STAGING_REL}/"):
+                if path.removeprefix(f"{STAGING_REL}/") not in crop_inventory:
+                    problems.append(f"{where}: target {path} is not in the crop inventory")
+            elif not path.startswith(GENERATED_ROOTS) and not (ROOT / path).is_file():
                 problems.append(f"{where}: target {path} does not exist")
         try:
             merge(records)

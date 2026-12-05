@@ -5,10 +5,9 @@ import json
 import unittest
 from pathlib import Path
 
-from PIL import Image
-
 ROOT = Path(__file__).resolve().parents[1]
-STAGING = ROOT / "qb-web-ui-staging" / "dse-lq"
+CATALOG = ROOT / "metadata" / "qb-catalog"
+STAGING = CATALOG / "dse-lq"
 # These existing crops were checked against the original marking schemes.
 # The page maps deliberately share whole pages for some question IDs.
 VERIFIED = {
@@ -32,6 +31,7 @@ class TestStagedAnswers(unittest.TestCase):
         manifest = load_json(STAGING / "manifest.json")
         index = load_json(STAGING / "index.json")
         sections = {s["section"]: s for s in manifest["sections"]}
+        crop_hashes = load_json(CATALOG / "crop-sha256.json")
         for question_id, pages in VERIFIED.items():
             with self.subTest(question=question_id):
                 year, question = question_id.split("-q")
@@ -59,12 +59,11 @@ class TestStagedAnswers(unittest.TestCase):
                     self.assertEqual(
                         item["answer_png"], f"tests/reconstructed/lq/{year}/ans/q{question}.png"
                     )
-                crop = STAGING / expected_crop
-                with Image.open(crop) as image:
-                    self.assertEqual(image.format, "PNG")
-                    image.verify()
+                crop = f"dse-lq/{expected_crop}"
+                self.assertIn(crop, crop_hashes)
                 for folder in section_dirs:
-                    self.assertEqual((folder / crop.name).read_bytes(), crop.read_bytes())
+                    section_crop = (folder / Path(crop).name).relative_to(CATALOG).as_posix()
+                    self.assertEqual(crop_hashes[section_crop], crop_hashes[crop])
 
     def test_staging_answer_totals_agree_with_items(self):
         for filename in ("manifest.json", "index.json"):

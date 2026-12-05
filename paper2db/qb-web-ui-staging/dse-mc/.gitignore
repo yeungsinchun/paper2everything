@@ -1,9 +1,0 @@
-# Never commit full PDFs, only crops
-*.pdf
-*.PDF
-# Keep staging metadata and crops
-!*.json
-!*.png
-!*.webp
-!*.md
-!crops/

@@ -13,7 +13,7 @@ from scripts import pointers
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def ptr(item_id: str, tier: str = "derived", path: str = "qb-web-ui-staging/qb/README.md", **target) -> dict:
+def ptr(item_id: str, tier: str = "derived", path: str = "metadata/qb-catalog/README.md", **target) -> dict:
     return {
         "item_id": item_id,
         "tier": tier,
@@ -208,7 +208,8 @@ class StagedStoreTests(unittest.TestCase):
         self.assertIn("dse-mc-2012-1", dse)
         self.assertIn("dse-lq-2012-q1", dse)
 
-    def test_derived_pointers_resolve_to_real_items_and_files(self):
+    def test_derived_pointers_resolve_to_real_items_and_cataloged_files(self):
+        inventory = pointers.load_crop_inventory()
         for corpus in pointers.CORPORA:
             with self.subTest(corpus=corpus):
                 known = {item["id"] for item in pointers.load_items(corpus)}
@@ -219,7 +220,7 @@ class StagedStoreTests(unittest.TestCase):
                     self.assertIn(pointer["item_id"], known)
                     self.assertEqual(pointer["tier"], "derived")
                     self.assertEqual(pointer["kind"], "crop")
-                    self.assertTrue((ROOT / pointer["target"]["path"]).is_file())
+                    self.assertIn(pointer["target"]["path"].removeprefix(f"{pointers.STAGING_REL}/"), inventory)
 
     def test_staged_answer_crops_cover_the_in_scope_items_they_can(self):
         for corpus in pointers.CORPORA:
@@ -294,7 +295,7 @@ class CheckTests(unittest.TestCase):
     def test_unknown_item_and_missing_target(self):
         problems = self.run_check("dse", [ptr("dse-mc-1999-1", path="qb-web-ui-staging/nope.png")])
         self.assertTrue(any("not in dse staging index" in p for p in problems))
-        self.assertTrue(any("does not exist" in p for p in problems))
+        self.assertTrue(any("is not in the crop inventory" in p for p in problems))
 
     def test_generated_root_target_not_required_on_disk(self):
         self.assertEqual(self.run_check("dse", [ptr("dse-mc-2012-1", path="tests/sections/mc/x.png")]), [])
@@ -302,9 +303,8 @@ class CheckTests(unittest.TestCase):
     def test_valid_pointer_passes(self):
         self.assertEqual(self.run_check("dse", [ptr("dse-mc-2012-1", "verified", "qb-web-ui-staging/dse-mc/crops/2012/q01.png")]), [])
 
-    def test_derived_missing_answer_crop_is_reported(self):
-        # A derived pointer is built from the staging tree, so its target exists by
-        # construction; losing the crop file must not go unnoticed.
+    def test_derived_missing_inventory_entry_is_reported(self):
+        # A cataloged target must exist in the inventory, even without local crops.
         with tempfile.TemporaryDirectory() as tmp:
             store = Path(tmp) / "qb.json"
             store.write_text(
@@ -313,9 +313,9 @@ class CheckTests(unittest.TestCase):
             )
             missing = pointers.derived_pointers("qb")[0]
             with mock.patch.object(pointers, "derived_pointers", return_value=[missing]):
-                with mock.patch.object(pointers, "ROOT", Path(tmp)):
+                with mock.patch.object(pointers, "load_crop_inventory", return_value={}):
                     problems = pointers.check(("qb",))
-        self.assertIn(f"derived pointers[0] ({missing['item_id']}): target {missing['target']['path']} does not exist", problems)
+        self.assertIn(f"derived pointers[0] ({missing['item_id']}): target {missing['target']['path']} is not in the crop inventory", problems)
 
     def test_conflict_reported(self):
         plist = [ptr("dse-mc-2012-1", path="tests/a.png"), ptr("dse-mc-2012-1", path="tests/b.png")]

@@ -1,11 +1,11 @@
 """End-to-end checks on the tracked question-bank data.
 
 These read only tracked files (`metadata/qb`, `metadata/pointers`,
-`qb-web-ui-staging` and the shipped `paper2notes/notes/qb` pages), so they run on
+`metadata/qb-catalog` and the shipped `paper2notes/notes/qb` pages), so they run on
 a fresh clone with no pipeline run, no DOCX corpus and no third-party package.
 They pin the contract the QB harness promises: the staging index, the bank census
 and the shipped pages load the same records, every crop the pages reference exists,
-and every answer pointer resolves to a real item and a real answer file.
+and every answer pointer resolves to a real item and a cataloged answer file.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
-STAGING = ROOT / "qb-web-ui-staging"
+STAGING = ROOT / "metadata" / "qb-catalog"
 NOTES = REPO / "paper2notes" / "notes" / "qb"
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -60,7 +60,7 @@ def strings(node):
 
 
 class QbStagingTests(unittest.TestCase):
-    """`qb-web-ui-staging/qb` is the item universe the pointer store resolves against."""
+    """The catalog is the item universe the pointer store resolves against."""
 
     @classmethod
     def setUpClass(cls) -> None:
@@ -90,26 +90,37 @@ class QbStagingTests(unittest.TestCase):
             indexed.setdefault(row["bank"], set()).add(row["id"])
         self.assertEqual(by_bank, indexed)
 
+    def test_crop_inventory_is_well_formed(self) -> None:
+        inventory = pointers.load_crop_inventory()
+        for path, digest in inventory.items():
+            with self.subTest(path=path):
+                self.assertIn(path.split("/", 1)[0], {"qb", "dse-mc", "dse-lq"})
+                self.assertNotIn("..", path.split("/"))
+                self.assertTrue(path.endswith((".png", ".webp")))
+                self.assertRegex(digest, r"^[0-9a-f]{64}$")
+
     def test_has_crop_flag_matches_the_staged_crops(self) -> None:
-        crops = STAGING / "qb" / "crops"
+        inventory = pointers.load_crop_inventory()
         for row in self.rows:
             with self.subTest(item=row["id"]):
-                self.assertEqual(row["has_crop"], (crops / f"{row['id']}.png").is_file())
+                self.assertEqual(row["has_crop"], f"qb/crops/{row['id']}.png" in inventory)
 
     def test_answer_crops_sit_beside_their_question_crop(self) -> None:
-        crops = STAGING / "qb" / "crops"
-        for path in crops.glob("*.ans.png"):
-            with self.subTest(item=path.name[: -len(".ans.png")]):
-                self.assertTrue((crops / path.name[: -len(".ans.png")]).with_suffix(".png").is_file())
+        inventory = pointers.load_crop_inventory()
+        for path in inventory:
+            if path.startswith("qb/crops/") and path.endswith(".ans.png"):
+                with self.subTest(item=path):
+                    self.assertIn(path.removesuffix(".ans.png") + ".png", inventory)
 
 
 class AnswerPointerTests(unittest.TestCase):
-    """Every resolved pointer names a real item and a real answer artifact."""
+    """Every resolved pointer names an item and a cataloged or local artifact."""
 
     def test_check_passes_on_the_tracked_stores(self) -> None:
         self.assertEqual(pointers.check(), [])
 
-    def test_resolved_pointers_resolve_to_existing_answer_files(self) -> None:
+    def test_resolved_pointers_resolve_to_cataloged_answer_files(self) -> None:
+        inventory = pointers.load_crop_inventory()
         for corpus in pointers.CORPORA:
             resolved = pointers.resolve_store(corpus)
             with self.subTest(corpus=corpus):
@@ -119,7 +130,10 @@ class AnswerPointerTests(unittest.TestCase):
                     if target.startswith(pointers.GENERATED_ROOTS):
                         continue
                     with self.subTest(item=item_id):
-                        self.assertTrue((ROOT / target).is_file())
+                        if target.startswith(f"{pointers.STAGING_REL}/"):
+                            self.assertIn(target.removeprefix(f"{pointers.STAGING_REL}/"), inventory)
+                        else:
+                            self.assertTrue((ROOT / target).is_file())
                         self.assertEqual(pointers.validate_pointer(pointer, "p"), [])
 
     def test_every_staged_answer_crop_becomes_a_pointer(self) -> None:

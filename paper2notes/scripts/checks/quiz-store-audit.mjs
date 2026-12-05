@@ -18,7 +18,7 @@
 
      2. dse-mc-key-not-in-store / dse-mc-key-unsupported /
         dse-mc-key-disagrees-with-store
-        A quizKeys entry that paper2db/qb-web-ui-staging/dse-mc/index.json
+        A quizKeys entry that paper2db/metadata/qb-catalog/dse-mc/index.json
         does not back: no record, answer.missing = true, answer.option null, or
         an option/percentage that differs from the store. The store is derived
         from paper2db/paper/ans/<year>ans.pdf, so the page must follow it and
@@ -43,7 +43,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = resolve(HERE, "..", "..", "..");
 export const NOTES_DIR = join(REPO_ROOT, "paper2notes", "notes");
 export const DSE_DIR = join(NOTES_DIR, "dse");
-export const MC_STORE = join(REPO_ROOT, "paper2db", "qb-web-ui-staging", "dse-mc", "index.json");
+export const MC_STORE = join(REPO_ROOT, "paper2db", "metadata", "qb-catalog", "dse-mc", "index.json");
 const SKIP = new Set(["_local", "vendor", "lib", "crops", "css", "data", "js", "_source"]);
 
 /* ---------- tiny HTML helpers (shared with quiz-audit.mjs) ---------- */

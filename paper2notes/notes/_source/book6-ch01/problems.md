@@ -1,6 +1,6 @@
 # Problem shortlist: Book 6 Ch.1 / elective E1 (a)
 
-Ordered to textbook flow. Quality over coverage. Item ids are safe to cite here; stems are not copied (they live in `paper2db/qb-web-ui-staging/qb/items/QB_E101.json`).
+Ordered to textbook flow. Quality over coverage. Item ids are safe to cite here; stems are not copied (they live in `paper2db/metadata/qb-catalog/qb/items/QB_E101.json`).
 
 **Home set:** textbook Ch.1 (Example 1.1, Checkpoints 1-2, Exercise 1-12) and QB_E101 items on scales and celestial bodies. QB_E101 covers textbook Ch.1 and Ch.2 together; the history items are listed in `book6-ch02/problems.md`.
 

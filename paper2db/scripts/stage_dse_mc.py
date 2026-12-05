@@ -16,17 +16,16 @@ Writes:
     stats.json                    (counts per year/section, missing data flags)
     manifest.json                 (file list and counts)
     README.md
-    .gitignore                    (ignore *.pdf)
 
 Image optimization:
   - PNG: convert RGB -> P (adaptive 256-color palette) + optimize => ~45% size
   - WebP: quality 85, method 6 => ~20% size of original PNG
   Total staged PNG+WebP ≈ 55-60% of original 82MB.
-  If only WebP were committed, ~18% (≈15 MB). Both are committed here.
+  The staging tree is local and gitignored; tracked metadata lives in
+  metadata/qb-catalog/dse-mc/.
 
 Full PDFs (paper/mc/*.pdf, tests/reconstructed/mc/combined.pdf,
-tests/reconstructed/mc/<year>/combined.pdf) are NOT copied; staging
-.gitignore excludes *.pdf so they stay out even if someone tries.
+tests/reconstructed/mc/<year>/combined.pdf) are NOT copied.
 """
 from __future__ import annotations
 
@@ -39,6 +38,7 @@ from collections import Counter, defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
 STAGING = ROOT / "qb-web-ui-staging" / "dse-mc"
+CATALOG_INDEX = ROOT / "metadata" / "qb-catalog" / "dse-mc" / "index.json"
 RECON_MC = ROOT / "tests" / "reconstructed" / "mc"
 METADATA_MC = ROOT / "metadata" / "mc" / "llm_classifications.json"
 ANSWER_KEYS = ROOT / "tests" / "sections" / "mc" / "answer_keys.json"
@@ -122,7 +122,7 @@ def expected_answers():
     merged.update(load_answer_overrides())
     return merged
 
-def verify_staged_answers_current():
+def verify_staged_answers_current(index_path=None):
     """Report staged MC answers that a fresh keys run would not produce.
 
     Staging used to drift from the keys (dse-mc-2018-1 lost its `deleted` flag)
@@ -130,10 +130,11 @@ def verify_staged_answers_current():
     content, not timestamps: mtimes say nothing about content and are equal on a
     fresh clone, so they cannot catch a stale stage.
     """
-    index_path = STAGING / "index.json"
+    if index_path is None:
+        index_path = STAGING / "index.json"
     if not index_path.is_file():
         print(f"verify: no staged index at {index_path}")
-        return True
+        return False
     if not (ANSWER_KEYS.is_file() or ALT_ANSWER_KEYS.is_file()):
         print("verify: no tests/sections/mc/answer_keys.json; run ./pipeline --only keys first")
         return True
@@ -380,7 +381,7 @@ Generated from `paper2db` pipeline stages `mc-anchors` + `mc-split` + `keys`.
 - **Metadata:** `index.json` per-question (year, question, paper 1A, type MC, marks 1, sections + reason, statementPreview, answer option + percentage, image paths, warnings)
 - **Sections:** `sections.json` 27 sections with counts; see `stats.json` for per-year/section breakdown
 - **Answer keys:** from `tests/sections/mc/answer_keys.json` (OCR + manual overrides) plus unanimous entries merged from `metadata/derived_keys.json`; missing keys flagged as `warnings: ["missing_answer"]` and `missing_percentage`
-- **PDFs excluded:** Full DSE PDFs (`paper/mc/*.pdf`, `tests/reconstructed/mc/combined.pdf`, per-year `combined.pdf`) are NOT staged; `.gitignore` keeps `*.pdf` out
+- **PDFs excluded:** Full DSE PDFs (`paper/mc/*.pdf`, `tests/reconstructed/mc/combined.pdf`, per-year `combined.pdf`) are NOT staged. The entire staging tree is gitignored.
 
 ## File types and counts
 
@@ -407,19 +408,17 @@ Intermediate anchors: `intermediate/mc/<year>/anchor.pdf` (blue dots, not staged
 """
     (STAGING / "README.md").write_text(readme, encoding="utf-8")
 
-    # .gitignore
-    (STAGING / ".gitignore").write_text("# Never commit full PDFs, only crops\n*.pdf\n*.PDF\n# Keep staging metadata and crops\n!*.json\n!*.png\n!*.webp\n!*.md\n!crops/\n", encoding="utf-8")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--verify-only",
         action="store_true",
-        help="only check the staged answers against a fresh keys run; exit 1 on drift",
+        help="check the tracked catalog answers against a fresh keys run; exit 1 on drift",
     )
     args = parser.parse_args()
     if args.verify_only:
-        raise SystemExit(0 if verify_staged_answers_current() else 1)
+        raise SystemExit(0 if verify_staged_answers_current(CATALOG_INDEX) else 1)
     STAGING.mkdir(parents=True, exist_ok=True)
     count, total_orig, total_png, total_webp = optimize_images()
     build_metadata(count, total_orig, total_png, total_webp)

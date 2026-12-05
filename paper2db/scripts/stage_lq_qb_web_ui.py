@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage DSE LQ crops for qb-web-ui.
 
-Generates paper2db/qb-web-ui-staging/dse-lq/ with:
+Generates the local, gitignored paper2db/qb-web-ui-staging/dse-lq/ with:
   - crops/ : 170 whole-page LQ PNGs (plus answer crops where available)
   - candidate_performance.json with missing flags
   - manifest.json / index.json with per-question metadata and missing flags

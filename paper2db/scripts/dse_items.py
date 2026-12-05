@@ -10,7 +10,7 @@ Reads (all under the paper2db root):
   tests/sections/mc/answer_keys.json          MC keys + correct-% (keys)
   tests/sections/lq/candidate_performance.json  LQ notes         (lq-performance)
   metadata/pointers/dse.json                 answer-pointer store
-  qb-web-ui-staging/dse-lq/crops/*-ans.png   derived answer pointers
+  metadata/qb-catalog/crop-sha256.json     cataloged answer crops for derived pointers
 
 Writes `paper2db.dse-item.v1` records (schemas/dse-item.v1.json):
   tests/sections/items/<section folder>.json  full records listed under that section
