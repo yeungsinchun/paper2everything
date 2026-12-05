@@ -10,6 +10,12 @@
   <link rel="stylesheet" href="../css/figure-motion.css">
   <link rel="stylesheet" href="css/notes.css">
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <style>
+    /* Ch.2 only: quantity colors for displacement graphs. */
+    .physics-figure svg .displacement { stroke: var(--fig-displacement); stroke-width: var(--fig-stroke-bold); fill: none; stroke-linecap: round; }
+    .physics-figure svg .displacement-text { fill: var(--fig-displacement); }
+    .physics-figure svg .displacement-guide { stroke: var(--fig-displacement); stroke-width: var(--fig-stroke-hair); fill: none; }
+  </style>
 </head>
 <body>
 <header class="p2n-top" data-book="book2">
@@ -40,15 +46,15 @@
           <svg viewBox="0 0 480 260" role="img" aria-label="Displacement over time is a straight line for constant velocity; its rise divided by run equals velocity. Velocity over time is horizontal; the shaded area equals displacement." xmlns="http://www.w3.org/2000/svg">
             <defs><marker id="st-vt-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="st-vt-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="st-vt-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
 
-            <text x="125" y="24">Displacement</text><text x="355" y="24">Velocity</text>
-            <path class="guide" d="M40 54 V200 H215"/><text x="205" y="220">t</text><text x="48" y="44">s</text><path class="guide" d="M270 54 V200 H445"/><text x="435" y="220">t</text><text x="278" y="44">v</text>
-            <path class="velocity" data-reveal d="M40 200 L205 70"/>
-            <path class="guide" stroke-dasharray="5 4" d="M95 157 H180 V90"/>
-            <text x="137" y="177">Δt</text><text x="191" y="130">Δs</text>
-            <rect x="270" y="98" width="165" height="102" fill="var(--fig-velocity)" opacity=".18"/>
+            <text class="displacement-text" x="125" y="24">Displacement</text><text class="velocity-text" x="355" y="24">Velocity</text>
+            <path class="guide" d="M40 54 V200 H215"/><text x="205" y="220">t</text><text class="displacement-text" x="48" y="44">s</text><path class="guide" d="M270 54 V200 H445"/><text x="435" y="220">t</text><text class="velocity-text" x="278" y="44">v</text>
+            <path class="displacement" data-reveal d="M40 200 L205 70"/>
+            <path class="guide" stroke-dasharray="5 4" d="M95 157 H180"/><path class="displacement-guide" stroke-dasharray="5 4" d="M180 157 V90"/>
+            <text x="137" y="177">Δt</text><text class="displacement-text" x="191" y="130">Δs</text>
+            <rect x="270" y="98" width="165" height="102" fill="var(--fig-displacement)" opacity=".18"/>
             <path class="velocity" data-reveal d="M270 98 H435"/>
             <path class="guide" d="M435 98 V200"/>
-            <text x="350" y="154">Area = s</text><text x="125" y="246">Slope = v</text><text x="355" y="246">Constant v</text>
+            <text class="displacement-text" x="350" y="154">Area = s</text><text class="velocity-text" x="125" y="246">Slope = v</text><text class="velocity-text" x="355" y="246">Constant v</text>
           </svg>
           <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
@@ -84,12 +90,13 @@
           <svg viewBox="0 0 480 260" role="img" aria-label="With a constant positive acceleration from rest, the position follows a parabola and velocity follows a straight line. Equal time intervals give increasingly wide ticker dots." xmlns="http://www.w3.org/2000/svg">
             <defs><marker id="uam-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="uam-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="uam-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
 
-            <text x="125" y="24">Displacement</text><text x="355" y="24">Velocity</text>
-            <path class="guide" d="M40 40 V160 H215"/><text x="205" y="180">t</text><text x="48" y="30">s</text><path class="guide" d="M270 40 V160 H445"/><text x="435" y="180">t</text><text x="278" y="30">v</text>
-            <path class="velocity" data-reveal d="M40 160 Q122.5 160 205 45"/>
-            <path class="accel" data-reveal d="M270 160 L435 45"/>
+            <text class="displacement-text" x="125" y="24">Displacement</text><text class="velocity-text" x="355" y="24">Velocity</text>
+            <path class="guide" d="M40 40 V160 H215"/><text x="205" y="180">t</text><text class="displacement-text" x="48" y="30">s</text><path class="guide" d="M270 40 V160 H445"/><text x="435" y="180">t</text><text class="velocity-text" x="278" y="30">v</text>
+            <path class="displacement" data-reveal d="M40 160 Q122.5 160 205 45"/>
+            <path class="velocity" data-reveal d="M270 160 L435 45"/>
+            <text class="velocity-text" x="125" y="194">Slope = v</text><text class="accel-text" x="355" y="194">Slope = a</text>
             <path class="guide" d="M36 215 H444"/>
-            <circle cx="70" cy="215" r="5" class="velocity-fill" data-fade data-start="0"/><circle cx="82" cy="215" r="5" class="velocity-fill" data-fade data-start="0.12"/><circle cx="118" cy="215" r="5" class="velocity-fill" data-fade data-start="0.24"/><circle cx="178" cy="215" r="5" class="velocity-fill" data-fade data-start="0.36"/><circle cx="262" cy="215" r="5" class="velocity-fill" data-fade data-start="0.48"/><circle cx="370" cy="215" r="5" class="velocity-fill" data-fade data-start="0.6"/>
+            <circle cx="70" cy="215" r="5" class="ink-fill" data-fade data-start="0"/><circle cx="82" cy="215" r="5" class="ink-fill" data-fade data-start="0.12"/><circle cx="118" cy="215" r="5" class="ink-fill" data-fade data-start="0.24"/><circle cx="178" cy="215" r="5" class="ink-fill" data-fade data-start="0.36"/><circle cx="262" cy="215" r="5" class="ink-fill" data-fade data-start="0.48"/><circle cx="370" cy="215" r="5" class="ink-fill" data-fade data-start="0.6"/>
             <text x="240" y="246">Equal time steps · increasing distance</text>
           </svg>
           <button type="button" class="stage-replay" hidden>Replay</button>
@@ -133,9 +140,9 @@
             <text x="130" y="24">Vacuum</text><text x="350" y="24">Air</text>
             <path class="guide" d="M240 38 V230 M42 214 H218 M262 214 H438"/>
             <path class="guide" stroke-dasharray="4 4" d="M42 60 H218 M262 60 H438"/>
-            <g data-move="0,145" data-ease-y="quadratic" transform="translate(0 145)"><circle cx="95" cy="60" r="9" class="ink-fill"/><circle cx="165" cy="60" r="9" class="velocity-fill"/></g>
-            <g data-move="0,145" data-ease-y="quadratic" transform="translate(0 145)"><circle cx="315" cy="60" r="9" class="velocity-fill"/></g>
-            <g data-move="0,97" data-ease-y="quadratic" transform="translate(0 97)"><circle cx="385" cy="60" r="9" class="ink-fill"/><path class="force" d="M385 48 V18" marker-end="url(#freefall-vis-force)"/></g>
+            <g data-move="0,145" data-ease-y="quadratic" transform="translate(0 145)"><circle cx="95" cy="60" r="9" class="object"/><circle cx="165" cy="60" r="9" class="ink-fill"/></g>
+            <g data-move="0,145" data-ease-y="quadratic" transform="translate(0 145)"><circle cx="315" cy="60" r="9" class="ink-fill"/></g>
+            <g data-move="0,97" data-ease-y="quadratic" transform="translate(0 97)"><circle cx="385" cy="60" r="9" class="object"/><path class="force" d="M385 48 V18" marker-end="url(#freefall-vis-force)"/></g>
             <text x="95" y="244">Light</text><text x="165" y="244">Heavy</text>
             <text x="315" y="244">Heavy</text><text x="385" y="244">Light</text>
           </svg>
