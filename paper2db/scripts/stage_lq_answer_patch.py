@@ -81,7 +81,8 @@ def main() -> None:
     counts["answers_missing"] = len(items) - counts["answers_exist"]
     manifest["missing"]["answers"] = sorted(i["id"] for i in items if not i["answer_exists"])
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    publish_catalog(manifest, patched_ids)
+    if patched_ids:
+        publish_catalog(manifest, patched_ids)
     record_crop_hashes(written)
     print(f"patched {patched} items; answers_exist={counts['answers_exist']} missing={counts['answers_missing']}")
 

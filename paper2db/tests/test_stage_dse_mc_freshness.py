@@ -126,6 +126,39 @@ class TestStagedAnswersFreshness(unittest.TestCase):
         self.assertEqual(written[0]["image"], catalogued["image"])
         self.assertEqual(written[0]["warnings"], [])
 
+    def test_missing_answer_keys_fail_closed(self) -> None:
+        staged = [
+            item(
+                "dse-mc-2018-1",
+                2018,
+                1,
+                {"option": "A", "percentage": 40, "deleted": False, "missing": False},
+            )
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            index = Path(tmp) / "index.json"
+            index.write_text(json.dumps(staged), encoding="utf-8")
+            with (
+                mock.patch.object(stage, "ANSWER_KEYS", Path(tmp) / "missing.json"),
+                mock.patch.object(stage, "ALT_ANSWER_KEYS", Path(tmp) / "missing-alt.json"),
+                mock.patch.object(stage, "ANSWER_OVERRIDES", Path(tmp) / "missing-overrides.json"),
+            ):
+                self.assertFalse(stage.verify_staged_answers_current(index))
+
+    def test_stage_refuses_to_write_without_answer_keys(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            staging = Path(tmp) / "dse-mc"
+            with (
+                mock.patch.object(stage, "STAGING", staging),
+                mock.patch.object(stage, "ANSWER_KEYS", Path(tmp) / "missing.json"),
+                mock.patch.object(stage, "ALT_ANSWER_KEYS", Path(tmp) / "missing-alt.json"),
+                mock.patch.object(sys, "argv", ["stage_dse_mc.py"]),
+            ):
+                with self.assertRaises(SystemExit) as raised:
+                    stage.main()
+            self.assertTrue(raised.exception.code)
+            self.assertFalse(staging.exists())
+
     def test_current_staging_has_no_drift(self) -> None:
         keys = stage.ANSWER_KEYS
         index = stage.CATALOG_INDEX

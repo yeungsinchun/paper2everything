@@ -126,6 +126,13 @@ def expected_answers():
     merged.update(load_answer_overrides())
     return merged
 
+def require_answer_keys() -> None:
+    if not (ANSWER_KEYS.is_file() or ALT_ANSWER_KEYS.is_file()):
+        raise SystemExit(
+            "Missing tests/sections/mc/answer_keys.json; run ./pipeline --only keys first."
+        )
+
+
 def verify_staged_answers_current(index_path=None):
     """Report staged MC answers that a fresh keys run would not produce.
 
@@ -139,9 +146,6 @@ def verify_staged_answers_current(index_path=None):
     if not index_path.is_file():
         print(f"verify: no staged index at {index_path}")
         return False
-    if not (ANSWER_KEYS.is_file() or ALT_ANSWER_KEYS.is_file()):
-        print("verify: no tests/sections/mc/answer_keys.json; run ./pipeline --only keys first")
-        return True
     expected = expected_answers()
     drift = []
     staged = json.loads(index_path.read_text(encoding="utf-8"))
@@ -444,6 +448,7 @@ def main():
         help="check the tracked catalog answers against a fresh keys run; exit 1 on drift",
     )
     args = parser.parse_args()
+    require_answer_keys()
     if args.verify_only:
         raise SystemExit(0 if verify_staged_answers_current(CATALOG_INDEX) else 1)
     STAGING.mkdir(parents=True, exist_ok=True)

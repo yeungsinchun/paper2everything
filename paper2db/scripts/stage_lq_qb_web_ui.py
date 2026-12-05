@@ -127,6 +127,31 @@ def ensure_dirs():
     (STAGING / "raw").mkdir(parents=True, exist_ok=True)
 
 
+def with_catalogued_facts(item: dict, previous: dict) -> dict:
+    """Keep catalogued facts this run could not produce (partial regeneration)."""
+    merged = dict(item)
+    flags = dict(item["missing_flags"])
+    if not item["crop_exists"] and previous["crop_exists"]:
+        merged.update(crop=previous["crop"], crop_exists=True, png=previous["png"])
+        flags["crop"] = False
+    if not item["answer_exists"] and previous["answer_exists"]:
+        merged.update(
+            answer_crop=previous["answer_crop"],
+            answer_exists=True,
+            answer_png=previous["answer_png"],
+        )
+        flags["answer"] = False
+    if not item["has_candidate_performance"] and previous["has_candidate_performance"]:
+        merged.update(
+            candidate_performance=previous["candidate_performance"],
+            has_candidate_performance=True,
+        )
+        flags["candidate_performance"] = False
+    merged["missing_flags"] = flags
+    merged["has_missing"] = any(flags.values())
+    return merged
+
+
 def publish_catalog(manifest: dict, item_ids: set[str] | None = None) -> None:
     """Merge staged item records into the tracked dse-lq catalog.
 
@@ -140,13 +165,8 @@ def publish_catalog(manifest: dict, item_ids: set[str] | None = None) -> None:
         if item_ids is not None and item["id"] not in item_ids:
             continue
         previous = by_id.get(item["id"])
-        if (
-            item_ids is None
-            and previous is not None
-            and not item["crop_exists"]
-            and previous["crop_exists"]
-        ):
-            continue
+        if item_ids is None and previous is not None:
+            item = with_catalogued_facts(item, previous)
         by_id[item["id"]] = item
     items = sorted(by_id.values(), key=lambda it: (it["year"], it["question"]))
     sections = []

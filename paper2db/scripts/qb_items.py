@@ -816,17 +816,43 @@ def resolve_answer(variants_sorted: list[dict], pdf_only_keys: dict[str, tuple[s
     return {"status": "missing", "key": None, "worked": "", "marking": [], "source": None, "warnings": ["key_missing"]}
 
 
-def publish_catalog(bank_files: list[Path], index_payload: dict) -> None:
-    """Write generated bank records into the tracked catalog, keeping other banks."""
+def publish_catalog(
+    bank_files: list[Path],
+    index_payload: dict,
+    *,
+    crops_staged: bool,
+    ocr_staged: bool,
+) -> None:
+    """Write generated bank records into the tracked catalog, keeping unstaged facts."""
     for bank_file in bank_files:
-        text = bank_file.read_text(encoding="utf-8")
-        (CATALOG_ITEMS / bank_file.name).write_text(text, encoding="utf-8")
+        payload = json.loads(bank_file.read_text(encoding="utf-8"))
+        catalog_path = CATALOG_ITEMS / bank_file.name
+        if catalog_path.is_file():
+            previous = {
+                item["id"]: item
+                for item in json.loads(catalog_path.read_text(encoding="utf-8"))["items"]
+            }
+            for item in payload["items"]:
+                old = previous.get(item["id"])
+                if old is None:
+                    continue
+                if not crops_staged and not item["images"]["stem"] and old["images"]["stem"]:
+                    item["images"] = old["images"]
+                if not ocr_staged and not item["stem"]["ocr"] and old["stem"]["ocr"]:
+                    item["stem"]["ocr"] = old["stem"]["ocr"]
+        catalog_path.write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
     index_path = CATALOG_ITEMS / "index.json"
     by_id = {
         entry["id"]: entry
         for entry in json.loads(index_path.read_text(encoding="utf-8"))["items"]
     }
-    by_id.update({entry["id"]: entry for entry in index_payload["items"]})
+    for entry in index_payload["items"]:
+        old = by_id.get(entry["id"])
+        if old and not crops_staged and not entry["has_crop"] and old["has_crop"]:
+            entry = {**entry, "has_crop": True}
+        by_id[entry["id"]] = entry
     index_path.write_text(
         json.dumps(
             {
@@ -1114,7 +1140,12 @@ def main() -> None:
     index_path.write_text(json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n")
     print(f"\nWrote {index_path}  total={len(all_index)}")
     if out_dir.resolve() == STAGING_ITEMS.resolve():
-        publish_catalog(bank_files, index_payload)
+        publish_catalog(
+            bank_files,
+            index_payload,
+            crops_staged=any(pdf_root.rglob("*.pdf")),
+            ocr_staged=any(pdf_root.rglob("*.pdf.txt")),
+        )
     if crop_dir.resolve().is_relative_to(STAGING_ROOT):
         record_crop_hashes(
             [path for path in crop_files if path.is_file()],

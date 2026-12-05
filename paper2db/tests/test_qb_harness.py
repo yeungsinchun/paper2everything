@@ -142,13 +142,103 @@ class QbCatalogPublishTests(unittest.TestCase):
                 "items": [{"id": "PHY1210101", "has_crop": True}],
             }
             with mock.patch.object(qb_items, "CATALOG_ITEMS", catalog):
-                qb_items.publish_catalog([bank], payload)
+                qb_items.publish_catalog(
+                    [bank], payload, crops_staged=True, ocr_staged=True
+                )
             index = load(catalog / "index.json")
             self.assertEqual(load(catalog / "QB_101.json"), {"bank": "QB_101"})
             self.assertEqual(load(catalog / "QB_102.json"), {"bank": "QB_102"})
         self.assertEqual(index["total"], 2)
         self.assertEqual([entry["id"] for entry in index["items"]], ["PHY1110101", "PHY1210101"])
         self.assertEqual(index["generated_at"], "new")
+
+    def test_publish_keeps_catalogued_crops_and_ocr_when_none_were_staged(self) -> None:
+        catalogued = {
+            "id": "PHY1110101",
+            "stem": {"ocr": "catalogued ocr text"},
+            "images": {"stem": ["crops/PHY1110101.png"], "answer": ["crops/PHY1110101.ans.png"]},
+        }
+        fresh = {"id": "PHY1110101", "stem": {"ocr": ""}, "images": {"stem": [], "answer": []}}
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "items"
+            catalog.mkdir()
+            (catalog / "QB_101.json").write_text(
+                json.dumps({"bank": "QB_101", "items": [catalogued]}), encoding="utf-8"
+            )
+            (catalog / "index.json").write_text(
+                json.dumps(
+                    {
+                        "generated_at": "old",
+                        "total": 1,
+                        "tool_versions": {},
+                        "items": [{"id": "PHY1110101", "has_crop": True}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            bank = Path(tmp) / "QB_101.json"
+            bank.write_text(
+                json.dumps({"bank": "QB_101", "items": [fresh]}), encoding="utf-8"
+            )
+            payload = {
+                "generated_at": "new",
+                "total": 1,
+                "tool_versions": {},
+                "items": [{"id": "PHY1110101", "has_crop": False}],
+            }
+            with mock.patch.object(qb_items, "CATALOG_ITEMS", catalog):
+                qb_items.publish_catalog(
+                    [bank], payload, crops_staged=False, ocr_staged=False
+                )
+            written = load(catalog / "QB_101.json")
+            index = load(catalog / "index.json")
+        self.assertEqual(written["items"][0]["images"], catalogued["images"])
+        self.assertEqual(written["items"][0]["stem"]["ocr"], "catalogued ocr text")
+        self.assertEqual(index["items"][0]["has_crop"], True)
+
+    def test_staged_run_without_a_crop_records_the_missing_crop(self) -> None:
+        catalogued = {
+            "id": "PHY1110101",
+            "stem": {"ocr": "catalogued ocr text"},
+            "images": {"stem": ["crops/PHY1110101.png"], "answer": []},
+        }
+        fresh = {"id": "PHY1110101", "stem": {"ocr": "fresh ocr"}, "images": {"stem": [], "answer": []}}
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "items"
+            catalog.mkdir()
+            (catalog / "QB_101.json").write_text(
+                json.dumps({"bank": "QB_101", "items": [catalogued]}), encoding="utf-8"
+            )
+            (catalog / "index.json").write_text(
+                json.dumps(
+                    {
+                        "generated_at": "old",
+                        "total": 1,
+                        "tool_versions": {},
+                        "items": [{"id": "PHY1110101", "has_crop": True}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            bank = Path(tmp) / "QB_101.json"
+            bank.write_text(
+                json.dumps({"bank": "QB_101", "items": [fresh]}), encoding="utf-8"
+            )
+            payload = {
+                "generated_at": "new",
+                "total": 1,
+                "tool_versions": {},
+                "items": [{"id": "PHY1110101", "has_crop": False}],
+            }
+            with mock.patch.object(qb_items, "CATALOG_ITEMS", catalog):
+                qb_items.publish_catalog(
+                    [bank], payload, crops_staged=True, ocr_staged=True
+                )
+            written = load(catalog / "QB_101.json")
+            index = load(catalog / "index.json")
+        self.assertEqual(written["items"][0]["images"]["stem"], [])
+        self.assertEqual(written["items"][0]["stem"]["ocr"], "fresh ocr")
+        self.assertEqual(index["items"][0]["has_crop"], False)
 
 
 class AnswerPointerTests(unittest.TestCase):

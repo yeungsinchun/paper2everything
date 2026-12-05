@@ -24,8 +24,8 @@ tests/sections/
 .lavish/
 
 # QB pipeline (copyrighted DOCX/PDF/crops — gitignored per plan D3)
-/qb/
-/qb-pdf/
+qb/
+qb-pdf/
 
 # Local staging for crop generation; the metadata catalog is tracked separately.
 /qb-web-ui-staging/
@@ -34,3 +34,10 @@ tests/sections/
 !metadata/qb/
 !metadata/qb/banks.json
 !metadata/qb/source-manifest.json
+# The retained QB catalog sits under a directory named qb; re-include its JSON records only.
+!metadata/qb-catalog/qb/
+metadata/qb-catalog/qb/*
+!metadata/qb-catalog/qb/*.json
+!metadata/qb-catalog/qb/items/
+metadata/qb-catalog/qb/items/*
+!metadata/qb-catalog/qb/items/*.json
