@@ -76,8 +76,13 @@
             </g>
             <g data-move="125,0" data-ease-x="out" transform="translate(125 0)">
               <rect class="object" x="48" y="183" width="66" height="40" rx="6"/>
+              <!-- Mask keeps kinetic friction visible until this block settles; static frame has no applied horizontal force. -->
+              <mask id="inertia-vis-friction-mask" maskUnits="userSpaceOnUse" x="20" y="150" width="80" height="40" style="mask-type:luminance">
+                <rect x="20" y="150" width="80" height="40" fill="white"/>
+                <rect x="20" y="150" width="80" height="40" fill="black" opacity="1" data-fade data-start=".999" data-end="1"/>
+              </mask>
+              <g mask="url(#inertia-vis-friction-mask)"><path class="force" d="M81 171 H33" marker-end="url(#inertia-vis-force)"/></g>
             </g>
-            <path class="force" d="M130 171 H82" marker-end="url(#inertia-vis-force)"/>
             <text class="velocity-text" x="390" y="44">Constant v</text><text class="force-text" x="128" y="247">Friction while sliding</text><text x="350" y="183">Comes to rest</text>
           </svg>
           <button type="button" class="stage-replay" hidden>Replay</button>
