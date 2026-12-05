@@ -1224,7 +1224,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "397ebbe2fcd15f43b85a7d23632a08f4a0d3a7cc589a16d2a42309106f750733",
+      "normalizedContentSha256": "bc45d16290c7f6c1f166acb46077a19704a2126810289ce6944fcad4d7bad4dd",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
