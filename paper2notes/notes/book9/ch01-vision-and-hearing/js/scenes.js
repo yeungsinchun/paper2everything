@@ -352,32 +352,49 @@
 
   S.scene("cochlea", {
     state: { f: 50 },
+    /* Freeze at an extremum for reduced-motion readers: the envelope and
+       peak marker communicate the same pitch/place relationship. */
+    still: 0,
     draw: function (g, t, st) {
       var c = g.c;
       var f = freqFromSlider(st.f);
       var x0 = 90, x1 = 600, yMid = 150;
-      /* the tube narrows from base to apex; the membrane does the opposite */
+      /* The tube narrows from base to apex; the membrane does the opposite. */
       g.poly([[x0, yMid - 70], [x1, yMid - 40], [x1 + 18, yMid], [x1, yMid + 40], [x0, yMid + 70]], { c: c.ink, w: 2.5, fill: c.teal50 });
       g.line(x0, yMid - 70, x0, yMid + 70, { c: c.ink, w: 2.5 });
       g.circle(x0, yMid - 36, 10, { c: c.ink, w: 2, fill: c.bg });
       g.circle(x0, yMid + 36, 10, { c: c.ink, w: 2, fill: c.bg });
       g.text("oval window", x0 - 4, yMid - 90, { size: 12, align: "left", c: c.muted, weight: 600 });
       g.text("round window", x0 - 4, yMid + 92, { size: 12, align: "left", c: c.muted, weight: 600 });
+
+      /* Keep the resonance centre inside the membrane, even at the two
+         slider extremes. The travelling wave grows before this centre
+         and falls away quickly after it. The dotted envelope is stationary:
+         the place of greatest displacement does not travel with a wave crest. */
       var place = placeFor(f);
-      var peakX = x0 + place * (x1 - x0);
-      var pts = [];
-      var phase = t * 7;
+      var centre = 0.045 + 0.91 * place;
+      var membrane0 = x0 + 16;
+      var peakX = membrane0 + centre * (x1 - membrane0);
+      var pts = [], upper = [], lower = [];
+      var phase = t * 5.6;
       for (var i = 0; i <= 240; i += 1) {
         var s = i / 240;
-        var x = x0 + s * (x1 - x0);
-        var env = Math.exp(-Math.pow((s - place) / 0.07, 2)) * (s <= place ? 1 : Math.exp(-(s - place) * 30));
-        var grow = s <= place ? 0.15 + 0.85 * Math.pow(s / Math.max(place, 0.01), 3) : 1;
-        var a = 26 * env * grow + 1.5 * (s < place ? (s / Math.max(place, 0.01)) : 0);
-        pts.push([x, yMid + a * Math.sin(phase - s * 40)]);
+        var x = membrane0 + s * (x1 - membrane0);
+        var spread = s <= centre ? 0.16 : 0.047;
+        var a = 32 * Math.exp(-Math.pow((s - centre) / spread, 2));
+        upper.push([x, yMid - a]);
+        lower.push([x, yMid + a]);
+        pts.push([x, yMid + a * Math.cos(phase - (s - centre) * 55)]);
       }
-      g.poly(pts, { c: c.teal700, w: 3 });
-      g.line(peakX, yMid - 46, peakX, yMid + 46, { c: c.sun700, w: 1.5, dash: [4, 4] });
-      g.text("largest vibration", peakX, yMid - 112 + (place > 0.85 ? 0 : 0), { size: 13, c: c.sun700 });
+      g.line(membrane0, yMid, x1, yMid, { c: c.guide, w: 1.5, dash: [5, 5] });
+      g.poly(upper, { c: c.displacement, w: 1.5, dash: [3, 5], alpha: 0.65 });
+      g.poly(lower, { c: c.displacement, w: 1.5, dash: [3, 5], alpha: 0.65 });
+      g.poly(pts, { c: c.displacement, w: 3 });
+      /* A short marker spans the peak envelope without crossing the windows.
+         Keep the text inside the canvas at both viewport sizes. */
+      g.line(peakX, yMid - 37, peakX, yMid + 37, { c: c.displacement, w: 1.5, dash: [3, 4] });
+      var labelX = clamp(peakX, g.px(52), g.W - g.px(52));
+      g.text("peak vibration", labelX, 27, { size: 13, c: c.displacement });
       g.text("base: narrow, stiff", x0 + 70, 290, { size: 12, c: c.muted, weight: 600 });
       g.text("apex: wide, floppy", x1 - 60, 290, { size: 12, c: c.muted, weight: 600 });
     },
