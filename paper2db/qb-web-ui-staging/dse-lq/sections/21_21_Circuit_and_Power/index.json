@@ -213,21 +213,21 @@
       ],
       "crop": "crops/2017-q4.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2017-q4-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' knowledge and understanding on projectiles. In general, candidates' performance was fair. Most answered part (a)(i) correctly. However, some failed to distinguish the horizontal uniform motion and the vertical uniformly accelerated motion of a projectile in (a)(ii). Weaker ones even employed v² = u² + 2as to compute the resultant speed of the projected bearing. Part (b) revealed that quite a number of the candidates had misconceptions about Newton's third law of motion - taking weight and air resistance as an action-and-reaction pair in this case.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: resistance",
       "page_from": 4,
       "page_to": 5,
       "png": "output/lq/2017/q4.png",
-      "answer_png": "output/lq/2017/ans/q4.png"
+      "answer_png": "tests/reconstructed/lq/2017/ans/q4.png"
     },
     {
       "id": "2017-q8",
@@ -245,21 +245,21 @@
       ],
       "crop": "crops/2017-q8.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2017-q8-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' understanding of the relationship among voltage, current and resistance in a circuit. Candidates' performance was poor. Part (a) was well answered. In (b), few were able to state explicitly that the temperature increase led to the increase in resistance. Not many pointed out that by definition R = V/I in part (c). Although most were able to obtain the correct resistances in (d), not many realised that the one corresponding to room temperature should be employed to find the length of the tungsten filament in part (e).",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: resistance, circuit",
       "page_from": 12,
       "page_to": 13,
       "png": "output/lq/2017/q8.png",
-      "answer_png": "output/lq/2017/ans/q8.png"
+      "answer_png": "tests/reconstructed/lq/2017/ans/q8.png"
     },
     {
       "id": "2019-q3",

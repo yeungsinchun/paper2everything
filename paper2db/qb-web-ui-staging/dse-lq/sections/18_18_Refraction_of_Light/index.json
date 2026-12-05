@@ -87,21 +87,21 @@
       ],
       "crop": "crops/2017-q7.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2017-q7-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question was well answered. Most were able to obtain the correct answers in parts (a)(i)(ii). Some candidates failed to recognise that in (a)(iii) the light ray would eventually emerge from the plastic block as the incident angle within the block becomes smaller than the critical angle. Weaker ones drew a light ray bending towards the normal when the light ray emerged from the block to the air. Part (b) was in general well answered.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: refractive index, critical angle",
       "page_from": 10,
       "page_to": 11,
       "png": "output/lq/2017/q7.png",
-      "answer_png": "output/lq/2017/ans/q7.png"
+      "answer_png": "tests/reconstructed/lq/2017/ans/q7.png"
     },
     {
       "id": "2020-q7",

@@ -119,21 +119,21 @@
       ],
       "crop": "crops/2017-q6.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2017-q6-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question tested candidates' basic knowledge of wave motion. Candidates' performance was satisfactory. Part (a) was well answered. In (b)(i), some candidates only stated 'crest meets trough at Q' to explain why a minimum occurred there. Quite a number of them did not know that in (b)(iii) the amplitude of the water waves would decrease gradually with the distance from the source.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: wave speed, frequency; dual with S5 (significant earlier part)",
       "page_from": 8,
       "page_to": 9,
       "png": "output/lq/2017/q6.png",
-      "answer_png": "output/lq/2017/ans/q6.png"
+      "answer_png": "tests/reconstructed/lq/2017/ans/q6.png"
     },
     {
       "id": "2023-q3",
