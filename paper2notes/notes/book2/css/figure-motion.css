@@ -1,0 +1,25 @@
+/* Shared fixed-camera SVG figure presentation for Book 2. */
+figure.fig > .physics-figure { width: 100%; max-width: 560px; margin: 0 auto; }
+.physics-figure svg { display: block; width: 100%; height: auto; }
+.physics-figure svg text { font: 700 15px var(--font-body, Nunito, sans-serif); fill: var(--fig-ink); text-anchor: middle; }
+.physics-figure svg .object { fill: var(--fig-bg); stroke: var(--fig-ink); stroke-width: var(--fig-stroke); stroke-linecap: round; stroke-linejoin: round; }
+.physics-figure svg .ink { stroke: var(--fig-ink); stroke-width: var(--fig-stroke); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.physics-figure svg .guide { stroke: var(--fig-guide); stroke-width: var(--fig-stroke-hair); fill: none; stroke-linecap: round; }
+.physics-figure svg .force { stroke: var(--fig-force); stroke-width: var(--fig-stroke-bold); fill: none; stroke-linecap: round; }
+.physics-figure svg .velocity { stroke: var(--fig-velocity); stroke-width: var(--fig-stroke-bold); fill: none; stroke-linecap: round; }
+.physics-figure svg .accel { stroke: var(--fig-accel); stroke-width: var(--fig-stroke-bold); fill: none; stroke-linecap: round; }
+.physics-figure svg .force-text { fill: var(--fig-force); }
+.physics-figure svg .velocity-text { fill: var(--fig-velocity); }
+.physics-figure svg .accel-text { fill: var(--fig-accel); }
+.physics-figure svg .energy-text { fill: var(--fig-energy); }
+.physics-figure svg .ink-fill { fill: var(--fig-ink); }
+.physics-figure svg .velocity-fill { fill: var(--fig-velocity); }
+.physics-figure svg .force-fill { fill: var(--fig-force); }
+.physics-figure svg .energy-fill { fill: var(--fig-energy); }
+.physics-figure .stage-replay[hidden] { display: none; }
+.physics-figure.stage { padding-bottom: 3rem; }
+.physics-figure.stage .stage-replay { min-height: 44px; }
+.physics-figure[data-motion="continuous"] { padding-bottom: var(--space-6); }
+@media (prefers-reduced-motion: reduce), print {
+  .physics-figure .stage-replay { display: none; }
+}
