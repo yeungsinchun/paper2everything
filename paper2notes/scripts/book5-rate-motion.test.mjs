@@ -150,7 +150,7 @@ function harness(initialReduced, withObserver = true) {
     box: mesh,
     axes() {},
     curveLine: () => new T.Line(),
-    placeHud() {},
+    placeHud(el, _canvas, _camera, point) { if (el) el.anchor = [point.x, point.y]; },
   };
   vm.runInContext(scripts[1], context, { filename: 'diagrams3d.js' });
   vm.runInContext(scripts[2], context, { filename: 'notes.js' });
@@ -214,6 +214,10 @@ test('initial reduced motion has meaningful stationary figures and synchronized 
   assert.equal(h.bgOut.textContent, '10 h');
   assert.equal(h.bgPresets[1].getAttribute('aria-pressed'), 'true');
   assert.equal(h.outputs.countbg.rec.textContent, 'recorded = 440 min⁻¹');
+  assert.ok(h.huds.countbg.rec.anchor[1] > h.huds.countbg.target.anchor[1] + 1,
+    'recorded and target labels occupy different rows near their identical rate');
+  assert.ok(h.huds.activityN.a.anchor[1] > 2.5, 'activity readout is above nuclei');
+  assert.ok(h.huds.activityA.a.anchor[1] > 2.5, 'activity readout is above decay curve');
   for (const name of ['halfN', 'countbg']) {
     assert.equal(h.replays[name].hidden, true);
     assert.equal(h.replays[name].style.display, 'none');
