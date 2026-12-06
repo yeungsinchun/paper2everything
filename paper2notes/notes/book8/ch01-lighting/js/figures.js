@@ -201,11 +201,14 @@
         });
         var ex = xL + (xR - xL) * 0.34;
         var dx = xL + (xR - xL) * 0.77;
-        var ey = u < 0.24 ? k.lerp(y1, top, k.smooth(u / 0.24)) : u < 0.48 ? top : y1;
-        // Show excitation and the emitted photon as distinct events.
+        // Energy is quantized: hold the electron on each allowed level. The
+        // arrows show energy transfer, not a path through intermediate energies.
+        var ey = u >= 0.24 && u < 0.48 ? top : y1;
         if (u < 0.24) {
           k.arrow(dx, y1 - 8, dx, top + 8, { color: C.heat, width: 2.5, head: 9 });
           k.label("energy in", w * 0.74, 20, { dot: C.heat });
+        } else if (u < 0.48) {
+          k.label("excited state", w * 0.74, 20, { dot: C.electron });
         } else {
           k.arrow(dx, top + 8, dx, y1 - 8, { color: C.ink3, width: 1.5, dash: [4, 4], head: 8 });
           k.text("ΔE", dx + 7, (top + y1) / 2, { align: "left", size: 12 });
