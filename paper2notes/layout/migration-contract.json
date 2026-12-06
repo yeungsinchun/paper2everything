@@ -885,6 +885,12 @@
       "ids": [
         "boyle",
         "boyle-fig",
+        "boyle-motion",
+        "boyle-piston",
+        "boyle-volume",
+        "boyle-pressure",
+        "boyle-v-dot",
+        "boyle-inverse-dot",
         "boyle-def",
         "boyle-eq",
         "boyle-check",
@@ -951,11 +957,12 @@
         "../../js/math.js",
         "../../js/checks.js",
         "../js/quiz-data.js",
-        "../js/notes.js"
+        "../js/notes.js",
+        "js/boyle-motion.js"
       ],
       "scriptsSha256": "c363a7448b88a477e211c6d99a23b0ce0f507b5d066f6c760961c44ea3c98576",
-      "normalizedContentSha256": "862276df0d450e9032c483596d3c80d4ef4a3cc52ba665f36c96c8ce38015249",
-      "normalizedScriptsSha256": "e1863d2030bc5a4d04ff8fb39dceeb174eed3599a03ea9ddca6f194ef5ae521a",
+      "normalizedContentSha256": "2e14e63f648e09a439e5438ec4846f9869e8a3db19f60b53231dd92d83bd6923",
+      "normalizedScriptsSha256": "6a25f1c53cf9ae3992392c3b1746a596406b67b24e0c4a5575c71cdd18383311",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
