@@ -1,0 +1,18 @@
+/* Chapter 2: fixed-camera optical and acoustic figures. The default SVG is the
+   complete readable diagram; reserve space inside FigureFrame for Replay only
+   when the motion helper is active. */
+.medical-trace[data-motion-ready] {
+  padding-bottom: calc(var(--space-3) + 58px);
+}
+.medical-trace .stage-replay { min-height: 44px; }
+.medical-trace .stage-replay[hidden] { display: none; }
+.medical-trace .fig-svg text { font-size: 15px; }
+.medical-trace .fig-svg .trace-symbol { font-size: 17px; }
+@media (max-width: 620px) {
+  .medical-trace .fig-svg text { font-size: 18px; }
+  .medical-trace .fig-svg .trace-symbol { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .medical-trace[data-motion-ready] { padding-bottom: var(--space-3); }
+  .medical-trace .stage-replay { display: none; }
+}
