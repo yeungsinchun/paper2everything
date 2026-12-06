@@ -597,6 +597,61 @@ test("fetch-public-crops CLI accepts the stored manifest and rejects drifted sum
   }
 });
 
+test("verify-only CLI rejects a manifest whose assets[] is absent, empty, or not an array instead of verifying nothing", () => {
+  const tmp = mkdtempSync(join(tmpdir(), "p2e-crops-verify-"));
+  try {
+    const buf = Buffer.from("verify-only-fixture-png-bytes");
+    const entry = entryForBytes("dse/mc/01/2012_q1.png", "dse-mc-crop", buf);
+    const { manifestPath } = makeSampleManifest(tmp, [entry]);
+    const notesDir = join(tmp, "notes");
+    const materialized = join(notesDir, ...entry.notes_path.split("/"));
+    mkdirSync(dirname(materialized), { recursive: true });
+    writeFileSync(materialized, buf);
+
+    const healthy = runFetcherCli([
+      "--verify-only",
+      "--repo-root",
+      tmp,
+      "--manifest",
+      manifestPath,
+      "--notes-dir",
+      notesDir,
+    ]);
+    assert.equal(healthy.status, 0, healthy.output);
+    assert.match(healthy.output, /verify OK: 1\/1/);
+
+    const base = JSON.parse(readFileSync(manifestPath, "utf8"));
+    const cases = [
+      ["missing", (m) => delete m.assets],
+      ["empty", (m) => {
+        m.assets = [];
+      }],
+      ["non-array", (m) => {
+        m.assets = "not-an-array";
+      }],
+    ];
+    for (const [label, mutate] of cases) {
+      const copy = structuredClone(base);
+      mutate(copy);
+      const brokenPath = join(tmp, `verify-${label}.json`);
+      writeFileSync(brokenPath, JSON.stringify(copy, null, 2));
+      const res = runFetcherCli([
+        "--verify-only",
+        "--repo-root",
+        tmp,
+        "--manifest",
+        brokenPath,
+        "--notes-dir",
+        notesDir,
+      ]);
+      assert.equal(res.status, 1, `${label}: ${res.output}`);
+      assert.match(res.output, /assets\[\] must be a non-empty array/, label);
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 function parseDeployWorkflow(text) {
   const triggerPaths = [];
   const steps = [];

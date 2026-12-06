@@ -531,7 +531,15 @@ export function verifyMaterialized({
     : existsSync(join(repoRoot, "paper2notes", "notes"))
       ? join(repoRoot, "paper2notes", "notes")
       : join(repoRoot, "notes");
-  const selected = manifest.assets || [];
+  const selected = Array.isArray(manifest.assets) ? manifest.assets : null;
+  if (!selected || selected.length === 0) {
+    return {
+      ok: false,
+      total: 0,
+      verified: 0,
+      errors: ["Manifest assets[] must be a non-empty array"],
+    };
+  }
   const errors = [];
   let verified = 0;
 
@@ -687,7 +695,7 @@ export async function fetchPublicCrops({
       ? join(repoRoot, "paper2notes", "notes")
       : join(repoRoot, "notes");
 
-  const selected = manifest.assets || [];
+  const selected = manifest.assets;
 
   // Group selected entries by sha256 so each unique object is downloaded once.
   const groups = new Map();
