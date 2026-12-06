@@ -6,8 +6,173 @@
 -->
 <!-- slot:head -->
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../css/notes.css"><link rel="stylesheet" href="../css/p2n.css">
+<style>
+.kepler-figure svg text.kepler-symbol,
+.kepler-figure svg text.kepler-distance { font-family: Georgia, serif; font-style: italic; }
+.kepler-figure svg text.kepler-distance { fill: var(--fig-distance); }
+[data-kepler-areas] .kepler-controls { display: flex; justify-content: flex-end; min-height: var(--hit, 44px); }
+[data-kepler-areas] .kepler-controls[hidden],
+[data-kepler-areas] .stage-replay[hidden] { display: none; }
+[data-kepler-areas] .stage-replay { position: static; margin: 0; }
+</style>
 <!-- slot:content -->
-<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 3.1</p><h1>Kepler’s laws</h1><p class="lede">Kepler’s laws connect orbital shape, speed, gravity and energy.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#elliptical-orbits"><span>A</span>Elliptical orbits</a><a href="#equal-areas-in-equal-times"><span>B</span>Equal areas in equal times</a><a href="#period-and-orbit-size"><span>C</span>Period and orbit size</a></nav><section class="idea" id="elliptical-orbits"><header><h2><span class="sec-num">A</span>Elliptical orbits</h2></header><div class="def" id="elliptical-orbits-definition"><span class="tag">Key idea</span><p>A planet follows an ellipse with the Sun at one focus. The semi-major axis a is half the longest diameter; perihelion and aphelion are nearest and farthest.</p></div><p class="points" id="elliptical-orbits-formula">a = (rp + ra)/2. For a circle, the foci coincide.</p><figure class="fig" id="elliptical-orbits-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 220" role="img" aria-label="Elliptical orbit with the Sun at one focus and nearest and farthest points marked"><ellipse cx="320" cy="110" rx="240" ry="82" fill="none" stroke="var(--accent)" stroke-width="4"/><circle cx="245" cy="110" r="13" fill="var(--mark)"/><circle cx="80" cy="110" r="6" fill="var(--accent)"/><circle cx="560" cy="110" r="6" fill="var(--accent)"/><line x1="80" y1="174" x2="560" y2="174" stroke="var(--rule)" stroke-width="2"/><text x="245" y="91" text-anchor="middle" font-size="15">Sun at focus</text><text x="80" y="202" text-anchor="middle" font-size="14">perihelion</text><text x="560" y="202" text-anchor="middle" font-size="14">aphelion</text><text x="320" y="163" text-anchor="middle" font-size="14">a</text></svg></div><figcaption>a = (rp + ra)/2. For a circle, the foci coincide.</figcaption></figure><div class="check" id="elliptical-orbits-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Where is the Sun in a general planetary ellipse?</p><div class="choices"><button type="button" data-choice="A">At one focus</button><button type="button" data-choice="B">At the centre</button></div><p class="feedback"></p><div class="explain" hidden><p>It is at one focus, not generally at the centre.</p></div></div></section><section class="idea" id="equal-areas-in-equal-times"><header><h2><span class="sec-num">B</span>Equal areas in equal times</h2></header><div class="def" id="equal-areas-in-equal-times-definition"><span class="tag">Key idea</span><p>The line from planet to Sun sweeps equal areas in equal time intervals. The planet moves faster near perihelion and slower near aphelion.</p></div><p class="points" id="equal-areas-in-equal-times-formula">This is Kepler’s second law; it follows from angular momentum conservation under a central force.</p><figure class="fig" id="equal-areas-in-equal-times-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 220" role="img" aria-label="Two equal-area orbital sectors show a planet moving faster near perihelion"><ellipse cx="320" cy="110" rx="245" ry="82" fill="none" stroke="var(--accent)" stroke-width="3"/><circle cx="110" cy="110" r="12" fill="var(--mark)"/><path d="M110 110L78 37A82 82 0 0 1 157 47Z" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M110 110L286 31A82 82 0 0 1 361 35Z" fill="var(--mark-soft)" stroke="var(--mark)"/><circle cx="154" cy="48" r="7" fill="var(--accent)"/><circle cx="323" cy="33" r="7" fill="var(--accent)"/><text x="100" y="26" font-size="14">same area</text><text x="314" y="15" font-size="14">same time</text><text x="145" y="199" font-size="14">faster near the Sun</text></svg></div><figcaption>This is Kepler’s second law; it follows from angular momentum conservation under a central force.</figcaption></figure><div class="check" id="equal-areas-in-equal-times-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Where is the planet fastest?</p><div class="choices"><button type="button" data-choice="A">Perihelion</button><button type="button" data-choice="B">Aphelion</button></div><p class="feedback"></p><div class="explain" hidden><p>At perihelion, where it is closest to the Sun.</p></div></div></section><section class="idea" id="period-and-orbit-size"><header><h2><span class="sec-num">C</span>Period and orbit size</h2></header><div class="def" id="period-and-orbit-size-definition"><span class="tag">Key idea</span><p>For objects orbiting the same central mass, T²/a³ is constant. In solar units, T² = a³ when T is measured in years and a in AU.</p></div><p class="points" id="period-and-orbit-size-formula">A = 4 AU gives T = 8 years. The shortcut applies only to the Sun in these units.</p><figure class="fig" id="period-and-orbit-size-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Period and orbit size"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Period and orbit size</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">A = 4 AU gives T = 8 years. Th</text></svg></div><figcaption>A = 4 AU gives T = 8 years. The shortcut applies only to the Sun in these units.</figcaption></figure><div class="check" id="period-and-orbit-size-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>If a doubles, the period factor is?</p><div class="choices"><button type="button" data-choice="A">2√2</button><button type="button" data-choice="B">2</button></div><p class="feedback"></p><div class="explain" hidden><p>T scales as a^(3/2), giving 2√2.</p></div></div><details class="worked" id="halley-period-example"><summary>Worked example <span>Halley’s orbit</span></summary><div class="worked-body"><h3>From orbit size to period</h3><ol class="steps"><li>Use the rounded perihelion and aphelion distances: a = (0.59 + 35.1)/2 = 17.845 AU.</li><li>In solar units, T² = a³, so T = 17.845<sup>3/2</sup> ≈ 75.4 years.</li></ol><p class="answer">Halley’s period is about 75 years.</p></div></details></section><p class="next"><a class="prev" href="index.html">← Previous</a><a href="3-2.html">Next →</a></p>
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 3.1</p><h1>Kepler’s laws</h1><p class="lede">Kepler’s laws connect orbital shape, speed, gravity and energy.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#elliptical-orbits"><span>A</span>Elliptical orbits</a><a href="#equal-areas-in-equal-times"><span>B</span>Equal areas in equal times</a><a href="#period-and-orbit-size"><span>C</span>Period and orbit size</a></nav><section class="idea" id="elliptical-orbits"><header><h2><span class="sec-num">A</span>Elliptical orbits</h2></header><div class="def" id="elliptical-orbits-definition"><span class="tag">Key idea</span><p>A planet follows an ellipse with the Sun at one focus. The semi-major axis a is half the longest diameter; perihelion and aphelion are nearest and farthest.</p></div><p class="points" id="elliptical-orbits-formula">a = (rp + ra)/2. For a circle, the foci coincide.</p><figure class="fig" id="elliptical-orbits-figure">
+  <div class="visual svg-fig kepler-figure">
+    <svg viewBox="0 0 480 406" role="img" aria-label="Schematic planetary ellipse with semi-major axis a: the Sun is at the left focus, not the centre. Perihelion is the nearest endpoint and aphelion the farthest. The distances from the Sun to those endpoints are r p and r a; the semi-major axis runs from centre to endpoint.">
+      <ellipse cx="240" cy="170" rx="180" ry="144" fill="none" stroke="var(--accent)" stroke-width="3"/>
+      <path d="M60 170H420" fill="none" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <g stroke="var(--fig-guide)" stroke-width="1.5" fill="none">
+        <path d="M132 125V154 M240 150V162 M348 125V162 M60 162V74 M420 162V74"/>
+      </g>
+      <circle cx="132" cy="170" r="12" fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <circle cx="240" cy="170" r="4" fill="var(--fig-ink)"/>
+      <circle cx="348" cy="170" r="5" fill="var(--fig-bg)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <g fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5">
+        <circle cx="60" cy="170" r="7"/><circle cx="420" cy="170" r="7"/>
+      </g>
+      <g font-size="18" font-weight="700" text-anchor="middle">
+        <text x="132" y="119">Sun at focus</text>
+        <text x="240" y="144">Centre</text>
+        <text x="348" y="119">Other focus</text>
+        <text x="60" y="63">Perihelion</text>
+        <text x="420" y="63">Aphelion</text>
+      </g>
+      <g stroke="var(--fig-distance)" stroke-width="2" fill="none">
+        <path d="M60 331H132 M132 331H420 M60 325V337 M132 325V337 M420 325V337"/>
+        <path d="M240 370H420 M240 364V376 M420 364V376"/>
+      </g>
+      <g text-anchor="middle" font-size="22">
+        <text x="96" y="355" class="kepler-distance">rₚ</text>
+        <text x="276" y="355" class="kepler-distance">rₐ</text>
+        <text x="330" y="395" class="kepler-distance">a</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>The Sun occupies a focus, not the ellipse’s centre.</figcaption>
+</figure><div class="check" id="elliptical-orbits-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Where is the Sun in a general planetary ellipse?</p><div class="choices"><button type="button" data-choice="A">At one focus</button><button type="button" data-choice="B">At the centre</button></div><p class="feedback"></p><div class="explain" hidden><p>It is at one focus, not generally at the centre.</p></div></div></section><section class="idea" id="equal-areas-in-equal-times"><header><h2><span class="sec-num">B</span>Equal areas in equal times</h2></header><div class="def" id="equal-areas-in-equal-times-definition"><span class="tag">Key idea</span><p>The line from planet to Sun sweeps equal areas in equal time intervals. The planet moves faster near perihelion and slower near aphelion.</p></div><p class="points" id="equal-areas-in-equal-times-formula">This is Kepler’s second law; it follows from angular momentum conservation under a central force.</p><figure class="fig" id="equal-areas-in-equal-times-figure">
+  <div class="visual svg-fig stage kepler-figure" data-kepler-areas>
+    <svg viewBox="0 0 480 416" role="img" aria-label="Two exactly equal shaded sectors swept from the left focus of the same elliptical planetary orbit in equal time. Near perihelion the sector spans a longer arc; near aphelion it spans a shorter arc. Both start and end points remain visible without motion.">
+      <text x="240" y="25" text-anchor="middle" font-size="21" font-weight="700">Equal shaded areas</text>
+      <ellipse cx="240" cy="183" rx="180" ry="144" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+      <g fill="var(--fig-displacement)" fill-opacity=".17" stroke="var(--fig-displacement)" stroke-width="2">
+        <path d="M132 183 L128.110 295.799 A180 144 0 0 1 128.110 70.201 Z"/>
+        <path d="M132 183 L413.480 144.594 A180 144 0 0 1 413.480 221.406 Z"/>
+      </g>
+      <g fill="none" stroke="var(--fig-displacement)" stroke-width="4" stroke-linecap="round">
+        <path d="M128.110 295.799 A180 144 0 0 1 128.110 70.201"/><path d="M413.480 144.594 A180 144 0 0 1 413.480 221.406"/>
+      </g>
+      <circle cx="132" cy="183" r="12" fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <path d="M148 158L138 172" fill="none" stroke="var(--fig-guide)" stroke-width="1.5"/>
+      <text x="148" y="152" font-size="19" font-weight="700">Sun</text>
+      <g fill="var(--fig-bg)" stroke="var(--fig-displacement)" stroke-width="2.5">
+        <circle cx="128.110" cy="295.799" r="4.5"/>
+        <circle cx="128.110" cy="70.201" r="4.5"/>
+        <circle cx="413.480" cy="144.594" r="4.5"/>
+        <circle cx="413.480" cy="221.406" r="4.5"/>
+      </g>
+        <circle data-kepler-marker="near" cx="128.110" cy="295.799" r="7" fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5" visibility="hidden" aria-hidden="true">
+          <animate attributeName="cx" begin="indefinite" dur="1.4s" fill="freeze" values="128.110;122.076;116.074;110.129;104.272;98.537;92.966;87.609;82.521;77.767;73.419;69.551;66.244;63.573;61.608;60.405;60.000;60.405;61.608;63.573;66.244;69.551;73.419;77.767;82.521;87.609;92.966;98.537;104.272;110.129;116.074;122.076;128.110"/>
+          <animate attributeName="cy" begin="indefinite" dur="1.4s" fill="freeze" values="295.799;291.794;287.437;282.707;277.582;272.042;266.065;259.637;252.744;245.383;237.557;229.284;220.598;211.549;202.207;192.657;183.000;173.343;163.793;154.451;145.402;136.716;128.443;120.617;113.256;106.363;99.935;93.958;88.418;83.293;78.563;74.206;70.201"/>
+        </circle>
+        <circle data-kepler-marker="far" cx="413.480" cy="144.594" r="7" fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5" visibility="hidden" aria-hidden="true">
+          <animate attributeName="cx" begin="indefinite" dur="1.4s" fill="freeze" values="413.480;414.271;415.012;415.700;416.337;416.923;417.458;417.941;418.374;418.755;419.085;419.365;419.594;419.771;419.898;419.975;420.000;419.975;419.898;419.771;419.594;419.365;419.085;418.755;418.374;417.941;417.458;416.923;416.337;415.700;415.012;414.271;413.480"/>
+          <animate attributeName="cy" begin="indefinite" dur="1.4s" fill="freeze" values="144.594;146.960;149.334;151.713;154.098;156.489;158.884;161.283;163.686;166.093;168.503;170.915;173.329;175.746;178.163;180.581;183.000;185.419;187.837;190.254;192.671;195.085;197.497;199.907;202.314;204.717;207.116;209.511;211.902;214.287;216.666;219.040;221.406"/>
+        </circle>
+      <g text-anchor="middle" font-size="20" font-weight="700">
+        <text x="108" y="352">Near Sun</text>
+        <text x="372" y="352">Far from Sun</text>
+      </g>
+      <g text-anchor="middle" font-size="19">
+        <text x="108" y="377">Long arc</text>
+        <text x="372" y="377">Short arc</text>
+        <text x="240" y="405">Same time Δt</text>
+      </g>
+    </svg>
+    <div class="kepler-controls" hidden><button type="button" class="stage-replay" data-kepler-replay aria-label="Replay equal-time orbital sectors" hidden>Replay</button></div>
+  </div>
+  <figcaption>Equal times sweep equal areas; the near arc is longer.</figcaption>
+</figure><div class="check" id="equal-areas-in-equal-times-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Where is the planet fastest?</p><div class="choices"><button type="button" data-choice="A">Perihelion</button><button type="button" data-choice="B">Aphelion</button></div><p class="feedback"></p><div class="explain" hidden><p>At perihelion, where it is closest to the Sun.</p></div></div></section><section class="idea" id="period-and-orbit-size"><header><h2><span class="sec-num">C</span>Period and orbit size</h2></header><div class="def" id="period-and-orbit-size-definition"><span class="tag">Key idea</span><p>For objects orbiting the same central mass, T²/a³ is constant. In solar units, T² = a³ when T is measured in years and a in AU.</p></div><p class="points" id="period-and-orbit-size-formula">A = 4 AU gives T = 8 years. The shortcut applies only to the Sun in these units.</p><figure class="fig" id="period-and-orbit-size-figure">
+  <div class="visual svg-fig kepler-figure">
+    <svg viewBox="0 0 480 306" role="img" aria-label="For planetary orbits around the same central mass, the normalized period T over T zero grows as normalized semi-major axis a over a zero to the power three halves. Doubling the orbit size gives period factor two square root two; quadrupling gives eight.">
+      <text x="240" y="23" text-anchor="middle" font-size="21" font-weight="700">Same central mass</text>
+      <text x="82" y="37" font-size="21" class="kepler-symbol">T / T₀</text>
+      <path d="M82 44V247H456" stroke="var(--fig-ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M82 39L77 49H87Z M461 247L451 242V252Z" fill="var(--fig-ink)"/>
+      <g stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5" fill="none">
+        <path d="M82 222.25H173.50V247"/>
+        <path d="M82 177.00H265.00V247"/>
+        <path d="M82 49.00H448.00V247"/>
+      </g>
+      <g text-anchor="end" font-size="19">
+        <text x="69" y="228.25">1</text>
+        <text x="69" y="183.00">2√2</text>
+        <text x="69" y="55.00">8</text>
+        <text x="69" y="253">0</text>
+      </g>
+      <g text-anchor="middle" font-size="19">
+        <text x="173.50" y="273">1</text>
+        <text x="265.00" y="273">2</text>
+        <text x="448.00" y="273">4</text>
+      </g>
+      <path d="M82.00 247.00 L89.63 246.40 L97.25 245.32 L104.88 243.91 L112.50 242.24 L120.13 240.34 L127.75 238.25 L135.38 235.97 L143.00 233.53 L150.63 230.92 L158.25 228.17 L165.88 225.28 L173.50 222.25 L181.13 219.09 L188.75 215.81 L196.38 212.41 L204.00 208.89 L211.63 205.27 L219.25 201.53 L226.88 197.69 L234.50 193.75 L242.13 189.70 L249.75 185.56 L257.38 181.33 L265.00 177.00 L272.63 172.58 L280.25 168.07 L287.88 163.47 L295.50 158.79 L303.13 154.02 L310.75 149.17 L318.38 144.23 L326.00 139.22 L333.63 134.13 L341.25 128.96 L348.88 123.72 L356.50 118.40 L364.13 113.00 L371.75 107.53 L379.38 101.99 L387.00 96.38 L394.63 90.69 L402.25 84.94 L409.88 79.12 L417.50 73.23 L425.13 67.27 L432.75 61.25 L440.38 55.16 L448.00 49.00" stroke="var(--accent)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1.5">
+        <circle cx="173.50" cy="222.25" r="6"/>
+        <circle cx="265.00" cy="177.00" r="6"/>
+        <circle cx="448.00" cy="49.00" r="6"/>
+      </g>
+      <text x="245" y="94" text-anchor="middle" font-size="24" class="kepler-symbol">T ∝ a<tspan font-size="16" baseline-shift="super">3/2</tspan></text>
+      <text x="269" y="298" text-anchor="middle" font-size="21" class="kepler-distance">a / a₀</text>
+    </svg>
+  </div>
+  <figcaption>Doubling orbit size multiplies the period by 2√2.</figcaption>
+</figure><div class="check" id="period-and-orbit-size-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>If a doubles, the period factor is?</p><div class="choices"><button type="button" data-choice="A">2√2</button><button type="button" data-choice="B">2</button></div><p class="feedback"></p><div class="explain" hidden><p>T scales as a^(3/2), giving 2√2.</p></div></div><details class="worked" id="halley-period-example"><summary>Worked example <span>Halley’s orbit</span></summary><div class="worked-body"><h3>From orbit size to period</h3><ol class="steps"><li>Use the rounded perihelion and aphelion distances: a = (0.59 + 35.1)/2 = 17.845 AU.</li><li>In solar units, T² = a³, so T = 17.845<sup>3/2</sup> ≈ 75.4 years.</li></ol><p class="answer">Halley’s period is about 75 years.</p></div></details></section><p class="next"><a class="prev" href="index.html">← Previous</a><a href="3-2.html">Next →</a></p>
 <!-- slot:scripts -->
 <script src="../../js/checks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var host = document.querySelector("[data-kepler-areas]");
+  if (!host) return;
+  var markers = Array.prototype.slice.call(host.querySelectorAll("[data-kepler-marker]"));
+  var animations = Array.prototype.slice.call(host.querySelectorAll("[data-kepler-marker] animate"));
+  var controls = host.querySelector(".kepler-controls");
+  var replay = host.querySelector("[data-kepler-replay]");
+  var media = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var timer;
+  function supported() { return animations.length === 4 && animations.every(function (a) { return typeof a.beginElement === "function"; }); }
+  function reduced() { return !!(media && media.matches); }
+  function ready(on) { controls.hidden = !on; replay.hidden = !on; }
+  function still() {
+    window.clearTimeout(timer);
+    markers.forEach(function (m) { m.setAttribute("visibility", "hidden"); });
+    ready(false);
+  }
+  function play() {
+    if (reduced() || !supported()) return;
+    window.clearTimeout(timer);
+    controls.hidden = false;
+    replay.hidden = true;
+    markers.forEach(function (m) { m.setAttribute("visibility", "visible"); });
+    animations.forEach(function (a) { a.beginElement(); });
+    timer = window.setTimeout(function () { if (!reduced()) ready(true); }, 1400);
+  }
+  replay.addEventListener("click", play);
+  function changed() {
+    if (reduced() || !supported()) still();
+    else ready(true);
+  }
+  if (media && media.addEventListener) media.addEventListener("change", changed);
+  else if (media && media.addListener) media.addListener(changed);
+  if (!reduced() && supported()) controls.hidden = false;
+  if (typeof IntersectionObserver === "function") {
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries.some(function (entry) { return entry.intersectionRatio >= 0.4; })) {
+        observer.disconnect();
+        play();
+      }
+    }, { threshold: 0.4 });
+    observer.observe(host);
+  } else play();
+})();
+</script>
 <!-- slot:trailing -->
