@@ -6,11 +6,20 @@
 -->
 <!-- slot:head -->
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css"><link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+#total-internal-reflection-diagram [data-tir-print] { display: none; }
+@media print {
+  #total-internal-reflection-diagram [data-tir-screen-visual],
+  #total-internal-reflection-diagram [data-tir-controls],
+  #total-internal-reflection-diagram [data-tir-screen-status] { display: none !important; }
+  #total-internal-reflection-diagram [data-tir-print] { display: block !important; }
+}
+</style>
 <!-- slot:content -->
 <p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 6.3</p><h1>Total internal reflection</h1><p class="lede">Total internal reflection needs travel from higher to lower refractive index and incidence above the critical angle; sin C = n₂/n₁.</p>
 <nav aria-label="Ideas on this page"><ul class="idea-jump"><li><a href="#model"><b>A</b>Model and key relation</a></li><li><a href="#apply"><b>B</b>Apply the idea</a></li></ul></nav>
 <section class="idea" id="model"><header><h2><span class="sec-num">A</span>Core model: Total internal reflection</h2></header><figure class="fig" id="total-internal-reflection-diagram" data-tir-state="above">
-  <div class="visual svg-fig">
+  <div class="visual svg-fig" data-tir-screen-visual>
     <svg viewBox="0 0 480 320" data-tir-visual role="img" aria-labelledby="refraction-ray-title refraction-ray-desc">
       <title id="refraction-ray-title">Total internal reflection at a glass-air boundary</title>
       <desc id="refraction-ray-desc">Light in glass of refractive index 1.50 strikes its boundary with air of index 1.00 at 55 degrees, above the 41.8 degree critical angle. It reflects entirely in glass; there is no refracted ray.</desc>
@@ -47,6 +56,37 @@
       </g>
     </svg>
   </div>
+  <div class="visual svg-fig" data-tir-print>
+    <svg viewBox="0 0 480 320" data-tir-print-visual role="img" aria-labelledby="tir-print-title tir-print-desc">
+      <title id="tir-print-title">Total internal reflection above the critical angle</title>
+      <desc id="tir-print-desc">Light in glass of refractive index 1.50 strikes its boundary with air of index 1.00 at 55 degrees, above the 41.8 degree critical angle. It reflects entirely in glass; there is no refracted ray.</desc>
+      <defs>
+        <marker id="tir-print-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+          <path d="M1 1L9 5L1 9Z" fill="var(--fig-energy,#C89A10)"/>
+        </marker>
+      </defs>
+      <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+        <text x="24" y="30">Air · n₂ = 1.00</text>
+        <text x="24" y="178">Glass · n₁ = 1.50</text>
+        <text x="456" y="30" text-anchor="end">C ≈ 41.8°</text>
+        <text x="250" y="52" font-size="14">normal</text>
+      </g>
+      <path d="M22 150H458" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M240 54V308" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <g fill="none" stroke="var(--fig-energy,#C89A10)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#tir-print-arrow)">
+        <path d="M120.4 233.7L180.2 191.9L240 150"/>
+        <path d="M240 150L299.8 191.9L359.6 233.7"/>
+      </g>
+      <g fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="1.5" stroke-linecap="round">
+        <path d="M240 188A38 38 0 0 1 208.9 171.8"/>
+      </g>
+      <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+        <text x="112.4" y="253.7" text-anchor="end">incident</text>
+        <text x="367.6" y="253.7">reflected</text>
+        <text x="216" y="200" font-family="Georgia, serif" font-style="italic">i</text>
+      </g>
+      </svg>
+  </div>
   <figcaption>Compare refraction, a grazing ray and total internal reflection.</figcaption>
   <div data-tir-controls hidden>
     <div class="row" role="group" aria-label="Incidence compared with the critical angle">
@@ -56,10 +96,15 @@
       <button type="button" data-tir-case="above" aria-pressed="true" aria-label="Incidence above the critical angle">i &gt; C</button>
     </div>
   </div>
-  <div class="row" role="status">
+  <div class="row" role="status" data-tir-screen-status>
     <span class="readout" data-tir-incidence>i = 55°</span>
     <span class="readout" data-tir-refraction>No refracted ray</span>
     <span data-tir-outcome>Total internal reflection</span>
+  </div>
+  <div data-tir-print>
+    <p><b>Below C:</b> i = 30°, r ≈ 48.6°. Refraction and partial reflection.</p>
+    <p><b>At C ≈ 41.8°:</b> r = 90°. The refracted ray lies along the boundary.</p>
+    <p><b>Above C (shown):</b> i = 55°. Total internal reflection, with no refracted ray.</p>
   </div>
 </figure><div class="def" id="total-internal-reflection-definition"><span class="tag">Key idea</span><p>Total internal reflection needs travel from higher to lower refractive index and incidence above the critical angle; sin C = n₂/n₁.</p></div><div class="eq" id="total-internal-reflection-formula"><p>sin C = n₂/n₁  (n₁ &gt; n₂)</p><p>C is the critical angle; total internal reflection requires incidence greater than C.</p></div></section>
 <section class="idea" id="apply"><header><h2><span class="sec-num">B</span>Apply it carefully</h2></header><details class="worked" id="total-internal-reflection-example"><summary>Worked example</summary><div class="worked-body"><h3>For glass-to-air, take n₁ = 1.5 and n₂ = 1.0.</h3><p>sin C = 1.0/1.5, so C ≈ 41.8°. Incidence greater than this gives total internal reflection.</p></div></details><div class="tip" id="total-internal-reflection-tip"><span class="tag">Common mix-up</span><p>State the condition that applies here, then distinguish the ray, wave pattern and particle motion.</p></div><div class="check" id="total-internal-reflection-check" data-check="mc" data-answer="D"><h3>Quick check</h3><p>Light travels from glass into air. Its incidence angle exceeds the critical angle. What happens?</p><div class="choices"><button type="button" data-choice="A">It refracts along the boundary</button><button type="button" data-choice="B">It speeds up and stops</button><button type="button" data-choice="C">It is absorbed completely</button><button type="button" data-choice="D">It undergoes total internal reflection</button></div><p class="feedback"></p><div class="explain" hidden><p><b>D</b>. The higher-to-lower index condition and i &gt; C produce total internal reflection.</p></div></div></div></section>
