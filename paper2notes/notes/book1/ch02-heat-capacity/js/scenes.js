@@ -21,8 +21,8 @@
     opt = opt || {};
     var left = f.wide ? 110 : 64;
     var right = f.W - (f.wide ? 60 : 24);
-    var top = 34;
-    var bottom = f.H - 46;
+    var top = 34 + (opt.topInset || 0);
+    var bottom = f.H - 46 - (opt.bottomInset || 0);
     var X = function (x) { return left + x / xmax * (right - left); };
     var Y = function (y) { return bottom - (y - ymin) / (ymax - ymin) * (bottom - top); };
     var g = ctx.g;
@@ -54,6 +54,20 @@
     g.restore();
   }
 
+  /* Power readouts are measured in screen pixels rather than plot units.
+     Reserve only the space a wrapped pill needs, independent of the graph scale. */
+  function powerPill(ctx, key, text) {
+    var el = ctx.hud(key);
+    if (!el) return { width: 0, height: 22 };
+    el.style.width = "max-content";
+    el.style.maxWidth = "calc(100% - 16px)";
+    el.style.boxSizing = "border-box";
+    el.style.whiteSpace = "normal";
+    el.style.textAlign = "center";
+    if (el.textContent !== text) el.textContent = text;
+    return { width: el.offsetWidth, height: el.offsetHeight };
+  }
+
   /* ---------- 2.1: energy against time at constant power ---------- */
 
   S.register("power", {
@@ -67,13 +81,34 @@
         snapshot: function () { return { powerKW: P, energyAt60sKJ: P * 60 }; },
         draw: function () {
           var f = ctx.frame([720, 320], [440, 340]);
-          var p = plot(ctx, f, 60, 0, 180, { gridX: [0, 20, 40, 60], gridY: [0, 60, 120, 180], x: "t / s", y: "E / kJ" });
-          line(ctx, [[p.X(0), p.Y(0)], [p.X(60), p.Y(60)]], C.guide, 2, [6, 6]);
           var tEnd = Math.min(60, 180 / P);
-          line(ctx, [[p.X(0), p.Y(0)], [p.X(tEnd), p.Y(P * tEnd)]], C.teal, 3.5);
-          /* slope triangle from 10 s to 30 s */
           var t1 = 10;
           var t2 = Math.min(30, tEnd);
+          var slopeText = "slope = " + fmt(P * (t2 - t1), 0) + " kJ ÷ " +
+            fmt(t2 - t1, 0) + " s = " + fmt(P, 1) + " kW";
+          var endText = "E = " + fmt(P * tEnd, 0) + " kJ after " + fmt(tEnd, 0) + " s";
+          var slopeBox = powerPill(ctx, "slope", slopeText);
+          var endBox = powerPill(ctx, "end", endText);
+          var refBox = powerPill(ctx, "ref", "1 kW");
+          var pad = 8;
+          var topRoom = ctx.oy + 34 * ctx.k;
+          var bottomRoom = ctx.h - (ctx.oy + (f.H - 46) * ctx.k);
+          // Separate the top energy readout and bottom slope calculation from the graph.
+          // The footer also clears the time-axis tick labels (14 px below the axis).
+          // Right-align the energy readout above the graph. If the available width is
+          // smaller than the readout plus the y-axis title, reserve their vertical gap.
+          var axisTitleRight = ctx.ox + (f.wide ? 110 : 64) * ctx.k + 8 + 45;
+          var endLeft = ctx.w - pad - endBox.width;
+          var headerGap = endLeft < axisTitleRight + pad ? 28 : 6;
+          var topInset = ctx.px(Math.max(0, pad + endBox.height + headerGap - topRoom));
+          var bottomInset = ctx.px(Math.max(0, 30 + slopeBox.height + pad - bottomRoom));
+          var p = plot(ctx, f, 60, 0, 180, {
+            gridX: [0, 20, 40, 60], gridY: [0, 60, 120, 180], x: "t / s", y: "E / kJ",
+            topInset: topInset, bottomInset: bottomInset
+          });
+          line(ctx, [[p.X(0), p.Y(0)], [p.X(60), p.Y(60)]], C.guide, 2, [6, 6]);
+          line(ctx, [[p.X(0), p.Y(0)], [p.X(tEnd), p.Y(P * tEnd)]], C.teal, 3.5);
+          /* slope triangle from 10 s to 30 s */
           var g = ctx.g;
           g.fillStyle = "rgba(31,149,133,0.12)";
           g.beginPath();
@@ -84,11 +119,13 @@
           g.fill();
           line(ctx, [[p.X(t1), p.Y(P * t1)], [p.X(t2), p.Y(P * t1)], [p.X(t2), p.Y(P * t2)]], C.tealDeep, 2);
           ctx.dot(g, p.X(tEnd), p.Y(P * tEnd), ctx.px(5), C.tealDeep);
-          ctx.placeV("ref", p.X(60) - ctx.px(40), p.Y(60) + ctx.px(16), "1 kW");
-          ctx.placeV("slope", (p.X(t1) + p.X(t2)) / 2 + ctx.px(20), p.Y(P * t1) + ctx.px(18),
-            "slope = " + fmt(P * (t2 - t1), 0) + " kJ ÷ " + fmt(t2 - t1, 0) + " s = " + fmt(P, 1) + " kW");
-          ctx.placeV("end", Math.min(p.X(tEnd), p.right - ctx.px(60)), p.Y(P * tEnd) - ctx.px(18),
-            "E = " + fmt(P * tEnd, 0) + " kJ after " + fmt(tEnd, 0) + " s");
+          // Place the reference on the side of the dashed line away from the selected line.
+          var guideSlope = (p.Y(0) - p.Y(60)) / (p.X(60) - p.X(0));
+          var refGap = 4 + refBox.width / 2 * guideSlope;
+          var refTime = f.wide ? 50 : 47;
+          ctx.placeV("ref", p.X(refTime), p.Y(refTime) + ctx.px(P < 1 ? -refBox.height - refGap : refGap), "1 kW");
+          ctx.place("slope", ctx.w / 2, ctx.h - pad - slopeBox.height, slopeText);
+          ctx.place("end", ctx.w - pad - endBox.width / 2, pad, endText);
         }
       };
     }
