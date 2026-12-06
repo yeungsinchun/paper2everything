@@ -212,6 +212,65 @@ class TestAnswerPatchPublishesCatalog(unittest.TestCase):
         self.assertIn("dse-lq/sections/05_05_Motion/2020-q1-ans.png", inventory)
         self.assertEqual(inventory["qb/crops/PHY1.png"], "a" * 64)
 
+    def test_patch_keeps_catalogued_candidate_performance(self):
+        catalogued = lq_item("2020", 1, [5], reason="catalogued")
+        catalogued.update(
+            {
+                "candidate_performance": "Candidates handled (b) well.",
+                "has_candidate_performance": True,
+            }
+        )
+        local = lq_item("2020", 1, [5], reason="staged")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staging = root / "qb-web-ui-staging" / "dse-lq"
+            recon = root / "tests" / "reconstructed" / "lq"
+            catalog = root / "metadata" / "qb-catalog"
+            catalog_lq = catalog / "dse-lq"
+            (staging / "crops").mkdir(parents=True)
+            (staging / "sections" / "05_05_Motion").mkdir(parents=True)
+            (recon / "2020" / "ans").mkdir(parents=True)
+            (recon / "2020" / "ans" / "q1.png").write_bytes(b"source")
+            (staging / "manifest.json").write_text(
+                json.dumps(lq_manifest([local])), encoding="utf-8"
+            )
+            catalog_lq.mkdir(parents=True)
+            (catalog_lq / "manifest.json").write_text(
+                json.dumps(lq_manifest([catalogued])), encoding="utf-8"
+            )
+            (catalog_lq / "index.json").write_text(
+                json.dumps(lq_manifest([catalogued])), encoding="utf-8"
+            )
+            (catalog / "crop-sha256.json").write_text("{}", encoding="utf-8")
+
+            def save(src, dest, label=""):
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(b"restaged crop")
+
+            with (
+                mock.patch.object(answer_patch, "STAGING", staging),
+                mock.patch.object(answer_patch, "RECON_LQ", recon),
+                mock.patch.object(answer_patch, "save_optimized", save),
+                mock.patch.object(lq_stage, "CATALOG_LQ", catalog_lq),
+                mock.patch.object(pointers, "CATALOG", catalog),
+                mock.patch.object(pointers, "STAGING_ROOT", root / "qb-web-ui-staging"),
+                mock.patch.object(sys, "argv", ["stage_lq_answer_patch.py", "--years", "2020"]),
+            ):
+                answer_patch.main()
+            manifest = load_json(catalog_lq / "manifest.json")
+            section_index = load_json(
+                catalog_lq / "sections" / "05_05_Motion" / "index.json"
+            )
+        for inventory in (manifest, section_index):
+            item = {entry["id"]: entry for entry in inventory["items"]}["2020-q1"]
+            self.assertTrue(item["answer_exists"])
+            self.assertEqual(item["candidate_performance"], "Candidates handled (b) well.")
+            self.assertTrue(item["has_candidate_performance"])
+            self.assertFalse(item["missing_flags"]["candidate_performance"])
+            self.assertFalse(item["has_missing"])
+        self.assertEqual(manifest["counts"]["candidate_performance_exist"], 1)
+        self.assertEqual(manifest["missing"]["candidate_performance"], [])
+
     def test_no_op_patch_leaves_the_catalog_untouched(self):
         local = lq_item("2020", 1, [5], reason="local-stale")
         catalogued = lq_item("2020", 1, [5], reason="catalog-only")

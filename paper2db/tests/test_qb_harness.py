@@ -143,7 +143,7 @@ class QbCatalogPublishTests(unittest.TestCase):
             }
             with mock.patch.object(qb_items, "CATALOG_ITEMS", catalog):
                 qb_items.publish_catalog(
-                    [bank], payload, crops_staged=True, ocr_staged=True
+                    [bank], payload, unstaged_crops=set(), unstaged_ocr=set()
                 )
             index = load(catalog / "index.json")
             self.assertEqual(load(catalog / "QB_101.json"), {"bank": "QB_101"})
@@ -188,7 +188,10 @@ class QbCatalogPublishTests(unittest.TestCase):
             }
             with mock.patch.object(qb_items, "CATALOG_ITEMS", catalog):
                 qb_items.publish_catalog(
-                    [bank], payload, crops_staged=False, ocr_staged=False
+                    [bank],
+                    payload,
+                    unstaged_crops={"PHY1110101"},
+                    unstaged_ocr={"PHY1110101"},
                 )
             written = load(catalog / "QB_101.json")
             index = load(catalog / "index.json")
@@ -232,13 +235,34 @@ class QbCatalogPublishTests(unittest.TestCase):
             }
             with mock.patch.object(qb_items, "CATALOG_ITEMS", catalog):
                 qb_items.publish_catalog(
-                    [bank], payload, crops_staged=True, ocr_staged=True
+                    [bank], payload, unstaged_crops=set(), unstaged_ocr=set()
                 )
             written = load(catalog / "QB_101.json")
             index = load(catalog / "index.json")
         self.assertEqual(written["items"][0]["images"]["stem"], [])
         self.assertEqual(written["items"][0]["stem"]["ocr"], "fresh ocr")
         self.assertEqual(index["items"][0]["has_crop"], False)
+
+    def test_clear_staged_crops_keeps_crops_when_the_source_pdf_is_absent(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            crop_dir = Path(tmp)
+            stem = crop_dir / "PHY1110101.png"
+            answer = crop_dir / "PHY1110101.ans.png"
+            stem.write_bytes(b"stem")
+            answer.write_bytes(b"answer")
+            removed: list[Path] = []
+            qb_items.clear_staged_crops("PHY1110101", crop_dir, None, removed)
+            self.assertEqual(removed, [])
+            self.assertTrue(stem.is_file())
+            self.assertTrue(answer.is_file())
+
+            source = Path(tmp) / "pdf" / "1_ch01_LQ_e.pdf"
+            source.parent.mkdir()
+            source.write_bytes(b"pdf")
+            qb_items.clear_staged_crops("PHY1110101", crop_dir, source, removed)
+            self.assertEqual(removed, [stem, answer])
+            self.assertFalse(stem.exists())
+            self.assertFalse(answer.exists())
 
 
 class AnswerPointerTests(unittest.TestCase):

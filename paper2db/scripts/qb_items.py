@@ -816,12 +816,24 @@ def resolve_answer(variants_sorted: list[dict], pdf_only_keys: dict[str, tuple[s
     return {"status": "missing", "key": None, "worked": "", "marking": [], "source": None, "warnings": ["key_missing"]}
 
 
+def clear_staged_crops(
+    code: str, crop_dir: Path, crop_source: Path | None, removed: list[Path]
+) -> None:
+    """Drop the item's staged crops only when this run has the PDF to rebuild them."""
+    if crop_source is None:
+        return
+    for stale in (crop_dir / f"{code}.png", crop_dir / f"{code}.ans.png"):
+        if stale.exists():
+            removed.append(stale)
+        stale.unlink(missing_ok=True)
+
+
 def publish_catalog(
     bank_files: list[Path],
     index_payload: dict,
     *,
-    crops_staged: bool,
-    ocr_staged: bool,
+    unstaged_crops: set[str],
+    unstaged_ocr: set[str],
 ) -> None:
     """Write generated bank records into the tracked catalog, keeping unstaged facts."""
     for bank_file in bank_files:
@@ -836,9 +848,17 @@ def publish_catalog(
                 old = previous.get(item["id"])
                 if old is None:
                     continue
-                if not crops_staged and not item["images"]["stem"] and old["images"]["stem"]:
+                if (
+                    item["id"] in unstaged_crops
+                    and not item["images"]["stem"]
+                    and old["images"]["stem"]
+                ):
                     item["images"] = old["images"]
-                if not ocr_staged and not item["stem"]["ocr"] and old["stem"]["ocr"]:
+                if (
+                    item["id"] in unstaged_ocr
+                    and not item["stem"]["ocr"]
+                    and old["stem"]["ocr"]
+                ):
                     item["stem"]["ocr"] = old["stem"]["ocr"]
         catalog_path.write_text(
             json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -850,7 +870,12 @@ def publish_catalog(
     }
     for entry in index_payload["items"]:
         old = by_id.get(entry["id"])
-        if old and not crops_staged and not entry["has_crop"] and old["has_crop"]:
+        if (
+            old
+            and entry["id"] in unstaged_crops
+            and not entry["has_crop"]
+            and old["has_crop"]
+        ):
             entry = {**entry, "has_crop": True}
         by_id[entry["id"]] = entry
     index_path.write_text(
@@ -896,6 +921,8 @@ def main() -> None:
     bank_files: list[Path] = []
     crop_files: list[Path] = []
     deleted_crops: list[Path] = []
+    unstaged_crops: set[str] = set()
+    unstaged_ocr: set[str] = set()
 
     all_docx = sorted(qb_root.rglob("*.docx"))
     real_docx = [p for p in all_docx if not p.name.startswith("~$")]
@@ -1002,11 +1029,11 @@ def main() -> None:
                 pdf_candidates = [pdf_root / bank / (best["_docx"].stem + ".pdf")]
             pdf_for_crop = pdf_candidates[0]
             selected_next = next_code
+            crop_source = next((p for p in pdf_candidates if p.is_file()), None)
+            if crop_source is None:
+                unstaged_crops.add(code)
 
-            for stale in (crop_dir / f"{code}.png", crop_dir / f"{code}.ans.png"):
-                if stale.exists():
-                    deleted_crops.append(stale)
-                stale.unlink(missing_ok=True)
+            clear_staged_crops(code, crop_dir, crop_source, deleted_crops)
             stem_png: Path | None = None
             ans_png: Path | None = None
             crop_info: dict = {"pages": [], "bbox_pt": None, "warnings": []}
@@ -1033,12 +1060,14 @@ def main() -> None:
             else:
                 crop_fail += 1
             ocr_text = ""
+            ocr_source = pdf_for_crop.with_suffix(".pdf.txt")
             if stem_png is not None:
-                ocr_path = pdf_for_crop.with_suffix(".pdf.txt")
-                if ocr_path.is_file():
-                    if ocr_path not in ocr_cache:
-                        ocr_cache[ocr_path] = ocr_path.read_text(encoding="utf-8", errors="ignore")
-                    ocr_text = ocr_slice(ocr_cache[ocr_path], code, selected_next)
+                if ocr_source.is_file():
+                    if ocr_source not in ocr_cache:
+                        ocr_cache[ocr_source] = ocr_source.read_text(encoding="utf-8", errors="ignore")
+                    ocr_text = ocr_slice(ocr_cache[ocr_source], code, selected_next)
+            if stem_png is None or not ocr_source.is_file():
+                unstaged_ocr.add(code)
             for w in crop_info["warnings"]:
                 if w not in warnings:
                     warnings.append(w)
@@ -1143,8 +1172,8 @@ def main() -> None:
         publish_catalog(
             bank_files,
             index_payload,
-            crops_staged=any(pdf_root.rglob("*.pdf")),
-            ocr_staged=any(pdf_root.rglob("*.pdf.txt")),
+            unstaged_crops=unstaged_crops,
+            unstaged_ocr=unstaged_ocr,
         )
     if crop_dir.resolve().is_relative_to(STAGING_ROOT):
         record_crop_hashes(

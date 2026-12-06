@@ -165,7 +165,7 @@ def publish_catalog(manifest: dict, item_ids: set[str] | None = None) -> None:
         if item_ids is not None and item["id"] not in item_ids:
             continue
         previous = by_id.get(item["id"])
-        if item_ids is None and previous is not None:
+        if previous is not None:
             item = with_catalogued_facts(item, previous)
         by_id[item["id"]] = item
     items = sorted(by_id.values(), key=lambda it: (it["year"], it["question"]))
