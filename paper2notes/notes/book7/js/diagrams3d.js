@@ -469,7 +469,8 @@
         draw: function () {
           placeHud(hudLight, gfx, -4.9, 2.7);
           placeHud(hudMetal, gfx, 0, -2.5);
-          placeHud(hudE, gfx, 4.6, 2.7);
+          // Leave space for the fixed-size label on narrow canvases.
+          placeHud(hudE, gfx, gfx.canvas.clientWidth < 520 ? 3.8 : 4.6, 2.7);
         }
       }
     };
@@ -857,8 +858,11 @@
         },
         draw: function () {
           placeHud(hudN, gfx, 0, -0.62);
-          placeHud(hudE, gfx, -4.6, 2.6);
-          placeHud(hudR, gfx, 4.4, 2.6);
+          // On phones the labels keep their font size even as the camera fits
+          // the scene to a narrower canvas. Pull both away from its edges.
+          var narrow = gfx.canvas.clientWidth < 520;
+          placeHud(hudE, gfx, narrow ? -3.2 : -4.6, 2.6);
+          placeHud(hudR, gfx, narrow ? 3.2 : 4.4, 2.6);
         }
       }
     };
