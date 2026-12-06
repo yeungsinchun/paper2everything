@@ -8597,7 +8597,7 @@
         "js/medical-trace.js"
       ],
       "scriptsSha256": "312889c81470a85be386b8c86e82af1d1929e355b1bc13f2367e1030c855e9cf",
-      "normalizedContentSha256": "1d3e8aa11a1329ccd0770d5a6907b63615bd9d18c77192882df2d10641833a62",
+      "normalizedContentSha256": "42d559a47037d5d1b8f5a889e7ad03c47984f5b9d3c547e5820c2023435e3322",
       "normalizedScriptsSha256": "bd65207d11b38e8847db68df89ae6e259be695d338a4338cca7d8915e4c980c8",
       "stylesheets": [
         "../../css/p2n-shell.css",
