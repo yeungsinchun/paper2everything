@@ -1,0 +1,5301 @@
+{
+  "schema": "paper2db.p2-elective-classification.v1",
+  "elective": "E03",
+  "section": "C",
+  "book": 8,
+  "book_slug": "book8",
+  "title": "Energy and Use of Energy",
+  "paper": 2,
+  "lang": "en",
+  "asset_delivery_status": "parked-pending-cloud-contract",
+  "source_review_pdf_sha256": "d1fb357ea6c98cf2d264c015d0114406012ec66ab3332acb68cc3b2c75b35e04",
+  "marking_schemes": {
+    "status": "unverified",
+    "verified_years": [],
+    "missing_years": [
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026",
+      "Sample"
+    ],
+    "note": "Section C marking schemes remain unverified and are omitted."
+  },
+  "topics": [
+    {
+      "id": "e03-illuminance",
+      "code": "IL",
+      "label": "Illuminance and light distribution",
+      "chapter": "book8/ch01-lighting",
+      "routes": [
+        "book8/ch01-lighting/1-3.html"
+      ],
+      "mc": 12,
+      "lq": 0
+    },
+    {
+      "id": "e03-lighting-tech",
+      "code": "LT",
+      "label": "Lighting technology and efficacy",
+      "chapter": "book8/ch01-lighting",
+      "routes": [
+        "book8/ch01-lighting/1-1.html",
+        "book8/ch01-lighting/1-2.html"
+      ],
+      "mc": 8,
+      "lq": 0
+    },
+    {
+      "id": "e03-cooking-heating",
+      "code": "CK",
+      "label": "Cooking and domestic heating",
+      "chapter": "book8/ch02-cooking-and-air-conditioning",
+      "routes": [
+        "book8/ch02-cooking-and-air-conditioning/2-1.html"
+      ],
+      "mc": 7,
+      "lq": 0
+    },
+    {
+      "id": "e03-air-conditioning",
+      "code": "AC",
+      "label": "Air-conditioning and refrigeration",
+      "chapter": "book8/ch02-cooking-and-air-conditioning",
+      "routes": [
+        "book8/ch02-cooking-and-air-conditioning/2-2.html"
+      ],
+      "mc": 14,
+      "lq": 2
+    },
+    {
+      "id": "e03-buildings-insulation",
+      "code": "BD",
+      "label": "Thermal insulation and buildings",
+      "chapter": "book8/ch03-buildings-and-transportation",
+      "routes": [
+        "book8/ch03-buildings-and-transportation/3-1.html"
+      ],
+      "mc": 24,
+      "lq": 0
+    },
+    {
+      "id": "e03-transportation-ev",
+      "code": "TR",
+      "label": "Transportation and electric vehicles",
+      "chapter": "book8/ch03-buildings-and-transportation",
+      "routes": [
+        "book8/ch03-buildings-and-transportation/3-2.html"
+      ],
+      "mc": 12,
+      "lq": 1
+    },
+    {
+      "id": "e03-solar-energy",
+      "code": "SO",
+      "label": "Solar energy",
+      "chapter": "book8/ch04-different-sources-of-energy",
+      "routes": [
+        "book8/ch04-different-sources-of-energy/4-2.html"
+      ],
+      "mc": 11,
+      "lq": 3
+    },
+    {
+      "id": "e03-wind-energy",
+      "code": "WI",
+      "label": "Wind energy",
+      "chapter": "book8/ch04-different-sources-of-energy",
+      "routes": [
+        "book8/ch04-different-sources-of-energy/4-2.html"
+      ],
+      "mc": 13,
+      "lq": 0
+    },
+    {
+      "id": "e03-hydroelectric",
+      "code": "HY",
+      "label": "Hydroelectric power and storage",
+      "chapter": "book8/ch04-different-sources-of-energy",
+      "routes": [
+        "book8/ch04-different-sources-of-energy/4-2.html"
+      ],
+      "mc": 5,
+      "lq": 0
+    },
+    {
+      "id": "e03-nuclear-energy",
+      "code": "NU",
+      "label": "Nuclear energy and power plants",
+      "chapter": "book8/ch04-different-sources-of-energy",
+      "routes": [
+        "book8/ch04-different-sources-of-energy/4-2.html"
+      ],
+      "mc": 15,
+      "lq": 1
+    },
+    {
+      "id": "e03-energy-sources",
+      "code": "ES",
+      "label": "Energy sources and renewability",
+      "chapter": "book8/ch04-different-sources-of-energy",
+      "routes": [
+        "book8/ch04-different-sources-of-energy/4-1.html",
+        "book8/ch04-different-sources-of-energy/4-2.html",
+        "book8/ch04-different-sources-of-energy/4-3.html"
+      ],
+      "mc": 2,
+      "lq": 0
+    },
+    {
+      "id": "e03-cross-topic",
+      "code": "X",
+      "label": "Cross-topic questions",
+      "chapter": null,
+      "routes": [],
+      "mc": 5,
+      "lq": 9
+    }
+  ],
+  "contexts": [],
+  "schemes": [],
+  "questions": [
+    {
+      "id": "2012-C-MC-3.1",
+      "canonical_id": "2012-P2-C.3.1",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-lighting-tech",
+      "placement": "boundary",
+      "related_topics": [],
+      "context_ids": [],
+      "note": "The printed stem says end-use efficiency but supplies luminous flux and power. (Alternate/related: Lighting technology and efficacy)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1751e0f3f0b478c6ca2c66659586e6d32e77f90944ea3df0a6bb52d0c6e7ff67",
+          "width": 972,
+          "height": 287,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            235.97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-C-MC-3.2",
+      "canonical_id": "2012-P2-C.3.2",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3694dd4b171ba9be36dd7ec92707f5727940c979168dc04f99c310b5d76972a2",
+          "width": 1409,
+          "height": 1019,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            464.92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-C-MC-3.3",
+      "canonical_id": "2012-P2-C.3.3",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "aedb161c80afb42d6e0f23dc57c35e66a74f5a791c7b2cb229cdcf48f128a169",
+          "width": 1410,
+          "height": 287,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            186.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-C-MC-3.4",
+      "canonical_id": "2012-P2-C.3.4",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fa2ea616c4ae21a3f171af71d2e122a82daa1df8381cfd6be2b747c74901b794",
+          "width": 1431,
+          "height": 794,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            374.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-C-MC-3.5",
+      "canonical_id": "2012-P2-C.3.5",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0962e86af76eef3bc80e98b9cba064b2d380c78214def69f7a35499dd32a0486",
+          "width": 1436,
+          "height": 331,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            201.32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-C-MC-3.6",
+      "canonical_id": "2012-P2-C.3.6",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ef9e7259c742f45c78e937b7aad536c73aec99a4ad580d9bb1db710b7b6caa9b",
+          "width": 1437,
+          "height": 295,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            187.83
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-C-MC-3.7",
+      "canonical_id": "2012-P2-C.3.7",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-hydroelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "92a43bc52152ca45b368b3e2af2eb87339f27f63d937d13de40ac99c39942266",
+          "width": 1435,
+          "height": 300,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            189.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-C-MC-3.8",
+      "canonical_id": "2012-P2-C.3.8",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "dd16eea6f1fb7d615431bbd11e3bfd34f7eabc7f19cb257a99c6c076f7cee099",
+          "width": 1085,
+          "height": 220,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            186.48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-C-LQ-structured",
+      "canonical_id": "2012-P2-C.LQ",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-solar-energy",
+      "placement": "boundary",
+      "related_topics": [
+        "e03-energy-sources"
+      ],
+      "context_ids": [],
+      "note": "Solar aircraft dominates; part (d) compares renewable sources. (Alternate/related: Energy sources and renewability)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f9da0d874e36224ddb97421aafbdebabc731f864f1904e46f1add3f39e5a3827",
+          "width": 1183,
+          "height": 1748,
+          "bounds": [
+            30.0,
+            78.0,
+            521.34,
+            804.0
+          ]
+        },
+        {
+          "part": 2,
+          "image_rgb_sha256": "daf144549ddd392c7bc8906173994d03ca03bbf4f324bb1aabdadab95c71e957",
+          "width": 1185,
+          "height": 1832,
+          "bounds": [
+            30.0,
+            78.0,
+            499.6,
+            804.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-C-MC-3.1",
+      "canonical_id": "2013-P2-C.3.1",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-lighting-tech",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "eb341abce9f6be946663072fd71350abb9df242893612f99ca335ce742f6d5a4",
+          "width": 1268,
+          "height": 231,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-C-MC-3.2",
+      "canonical_id": "2013-P2-C.3.2",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "497f841f338b4770ea84cc892f7302c509c251b6bb03a31547b825080c2a1a6a",
+          "width": 1430,
+          "height": 429,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            238.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-C-MC-3.3",
+      "canonical_id": "2013-P2-C.3.3",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4889839c165e9d683ef54952a1954e251dcff8f949ca9852dc196625772c31ab",
+          "width": 1411,
+          "height": 510,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            271.37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-C-MC-3.4",
+      "canonical_id": "2013-P2-C.3.4",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-wind-energy",
+      "placement": "boundary",
+      "related_topics": [
+        "e03-hydroelectric"
+      ],
+      "context_ids": [],
+      "note": "Wind output drives a water pump; water is not generating electricity here. (Alternate/related: Hydroelectric storage)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5fa6953e01d319895f5cd41e79209692d99392b4609f529e425b05f0197edc3a",
+          "width": 1411,
+          "height": 341,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            207.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-C-MC-3.5",
+      "canonical_id": "2013-P2-C.3.5",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "781d1689fbfad85a5840d5f6bca71e93bfb97f963b1a02a8bbd60399b2271ea9",
+          "width": 1417,
+          "height": 301,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            191.65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-C-MC-3.6",
+      "canonical_id": "2013-P2-C.3.6",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a13dc87480005c5cd2bccf6238215ac33b85a90b97b82c895c6384edb3a1de24",
+          "width": 1414,
+          "height": 388,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            224.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-C-MC-3.7",
+      "canonical_id": "2013-P2-C.3.7",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-cooking-heating",
+      "placement": "boundary",
+      "related_topics": [],
+      "context_ids": [],
+      "note": "Water-heater label and thermal output; grouped with household heating. (Alternate/related: Domestic heating rather than cooking)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0aa279332e4b3a81d0975366686335f1e3abe967ad0b2d6d0cef229bab7c11dd",
+          "width": 1412,
+          "height": 960,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            441.74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-C-MC-3.8",
+      "canonical_id": "2013-P2-C.3.8",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0ee13e17b51c1bdde0814006b4c564e6442c38ddbd4692c7ee4d5d789f388c16",
+          "width": 1417,
+          "height": 389,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            224.87
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-C-LQ-structured",
+      "canonical_id": "2013-P2-C.LQ",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-lighting-tech",
+        "e03-air-conditioning",
+        "e03-buildings-insulation"
+      ],
+      "context_ids": [],
+      "note": "Lighting + building heat + air-conditioning: Illuminance, glare, cooling load and electricity cost.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1e273a47fe7fe3880b7208dfea962c9a6fcf45b36f9758e2941cc7b2ef73ecc7",
+          "width": 1408,
+          "height": 1860,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            784.75
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-C-MC-3.1",
+      "canonical_id": "2014-P2-C.3.1",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-lighting-tech",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7bb2a3550fe1c323d1e0ecb8c5111400530ff5c88407ce7580e722367a25f79e",
+          "width": 1356,
+          "height": 369,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            223.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-C-MC-3.2",
+      "canonical_id": "2014-P2-C.3.2",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7db114332e56f8f8d6e975e6997078756d5f52fb29413d569a89bb906f325136",
+          "width": 1413,
+          "height": 326,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            201.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-C-MC-3.3",
+      "canonical_id": "2014-P2-C.3.3",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0c7b20f6d4dbc12150b31e4eb1d349e4200499bdf6ff1a6c6f4b8b95a17a03b4",
+          "width": 1312,
+          "height": 295,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            198.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-C-MC-3.4",
+      "canonical_id": "2014-P2-C.3.4",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e65da3286bf3a503f32b2c8adbf1bdc3ec652b45b25a3a600ece7d73a6294263",
+          "width": 1258,
+          "height": 227,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            174.54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-C-MC-3.5",
+      "canonical_id": "2014-P2-C.3.5",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "eae6f6a9365c190ea2e4c5ab61caab59b21a32181ddc078bea9dba5cc9968603",
+          "width": 1412,
+          "height": 337,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            205.69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-C-MC-3.6",
+      "canonical_id": "2014-P2-C.3.6",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7dc3ff1f27ad35d9c478a9d48ac27fc74a45e8a6ae4842af4c4e8febb7b38d42",
+          "width": 1414,
+          "height": 443,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            245.61
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-C-MC-3.7",
+      "canonical_id": "2014-P2-C.3.7",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a597cc21d36c168cfa8b670381a6a975fba0dc708af0b039017927e22bb31d03",
+          "width": 1219,
+          "height": 1131,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            574.38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-C-MC-3.8",
+      "canonical_id": "2014-P2-C.3.8",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b0dc834abf8b5f3b8151852ef074392a944ecba77f60532779df2601d93290c5",
+          "width": 1414,
+          "height": 444,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            245.99
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-C-LQ-structured",
+      "canonical_id": "2014-P2-C.LQ",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-energy-sources"
+      ],
+      "context_ids": [],
+      "note": "Transport + generation efficiency and emissions: EV charging and braking; comparison of power supply modes.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9d2375a28bc9f4296f7de0eba2b6c1469f1fc6e1323e388d5604d7983df3ce8d",
+          "width": 1408,
+          "height": 1842,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            777.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-C-MC-3.1",
+      "canonical_id": "2015-P2-C.3.1",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ff6abef82365ab91952711d068da637704d3499747e42ee9c55724ad01c630b8",
+          "width": 1416,
+          "height": 539,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            281.65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-C-MC-3.2",
+      "canonical_id": "2015-P2-C.3.2",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f49006d8e7dd673b4380e3a259a778d43681306051fdf6dc0f90ee4fb4d8a704",
+          "width": 1414,
+          "height": 764,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            367.07
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-C-MC-3.3",
+      "canonical_id": "2015-P2-C.3.3",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "543b86cfffcb4220f0b842eaa49d68ba16277fd61be5e077bdd0a4ba25a80553",
+          "width": 1413,
+          "height": 303,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            192.72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-C-MC-3.4",
+      "canonical_id": "2015-P2-C.3.4",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-lighting-tech",
+      "placement": "boundary",
+      "related_topics": [],
+      "context_ids": [],
+      "note": "Coal generation and transmission are context; lamp end-use efficiency is assessed. (Alternate/related: Energy conversion and efficiency)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1f46ddbb69610149cef3800d1ad005b65366062fb0d6fe65cdd5df16c69d15ec",
+          "width": 1416,
+          "height": 558,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            288.83
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-C-MC-3.5",
+      "canonical_id": "2015-P2-C.3.5",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-buildings-insulation",
+      "placement": "boundary",
+      "related_topics": [
+        "e03-lighting-tech",
+        "e03-air-conditioning"
+      ],
+      "context_ids": [],
+      "note": "Window glass choice is the task; light and cooling demands are consequences. (Alternate/related: Lighting and air-conditioning)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d40ea1f5c79d8aa76f2c34d7c581417954c06332e0d73a8b7a9708a418c8235e",
+          "width": 1416,
+          "height": 853,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            400.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-C-MC-3.6",
+      "canonical_id": "2015-P2-C.3.6",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "15897bf285fb5e932f900ad26bce3132eaa87ed3b2f6fcd684504f3eae0b58c9",
+          "width": 1395,
+          "height": 464,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            255.95
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-C-MC-3.7",
+      "canonical_id": "2015-P2-C.3.7",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-hydroelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "12d3be2e8842b0a129b5b49f9bdfa61ab72c42acce09a3762f1001a65d98b8fe",
+          "width": 1420,
+          "height": 850,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            398.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-C-MC-3.8",
+      "canonical_id": "2015-P2-C.3.8",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4930c7774a04721b190a51eeadd1c838a6338eb8e19daced3715593c82fb980e",
+          "width": 1066,
+          "height": 230,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            193.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-C-LQ-structured",
+      "canonical_id": "2015-P2-C.LQ",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "55e684d10f7077f991e830f2011b85a83ec5cd2a388fe03ecc71c1834871af3b",
+          "width": 1410,
+          "height": 1831,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            772.74
+          ]
+        },
+        {
+          "part": 2,
+          "image_rgb_sha256": "4eb8b5c6b3596056f54d3edc0a502396e085dc9c5d6009ebe9b424ec799dc29e",
+          "width": 1410,
+          "height": 1939,
+          "bounds": [
+            30.0,
+            78.0,
+            557.93,
+            804.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-C-MC-3.1",
+      "canonical_id": "2016-P2-C.3.1",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-illuminance",
+      "placement": "boundary",
+      "related_topics": [
+        "e03-lighting-tech"
+      ],
+      "context_ids": [],
+      "note": "Reflector and glare question is placed with light distribution. (Alternate/related: Lighting technology and efficacy)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "085258dc9cc7264160d981ea83c72534b81f22165889347d602bf84fb429ad01",
+          "width": 1387,
+          "height": 468,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            258.52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-C-MC-3.2",
+      "canonical_id": "2016-P2-C.3.2",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9f82407bfcad6c2b53cc6e6769c080d10a3599435801d5972e954921a1c4a25e",
+          "width": 1412,
+          "height": 564,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            291.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-C-MC-3.3",
+      "canonical_id": "2016-P2-C.3.3",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "95dd9aa32036d29caefad899d0e39524acd941402f0bf8487b06b460cd64e032",
+          "width": 1362,
+          "height": 652,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            334.11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-C-MC-3.4",
+      "canonical_id": "2016-P2-C.3.4",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c056c3950a3b0bff82a410c5679558043e9adeb87dae6228f6f8326d1e6e2da1",
+          "width": 886,
+          "height": 326,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            274.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-C-MC-3.5",
+      "canonical_id": "2016-P2-C.3.5",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-air-conditioning",
+        "e03-buildings-insulation"
+      ],
+      "context_ids": [],
+      "note": "Air-conditioning + thermal insulation: Steady temperature depends on cooling capacity and wall heat transfer.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "315997e9246ba6c8bd5234e015c927cb7e6fdfe7ecf8fb190e8503a94727138b",
+          "width": 1411,
+          "height": 386,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            224.36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-C-MC-3.6",
+      "canonical_id": "2016-P2-C.3.6",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-lighting-tech",
+        "e03-buildings-insulation",
+        "e03-solar-energy"
+      ],
+      "context_ids": [],
+      "note": "Lighting + solar energy + thermal insulation: Compares units of luminous flux, solar constant and thermal transmittance.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "28c2d814b971ca1793b23dd56b4d86ed390e43b4d0c583706affe7a726b0ca25",
+          "width": 834,
+          "height": 368,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            314.07
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-C-MC-3.7",
+      "canonical_id": "2016-P2-C.3.7",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4c5f57d498cd12e528163ee8a22b96011774fae993e19df0c0a3abbb410dd25d",
+          "width": 1413,
+          "height": 293,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            188.94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-C-MC-3.8",
+      "canonical_id": "2016-P2-C.3.8",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-air-conditioning",
+        "e03-buildings-insulation"
+      ],
+      "context_ids": [],
+      "note": "Building heat transfer + air-conditioning: Uses OTTV and internal heat gain to size cooling capacity.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7aec34275236f40443dcbadd9867836e914ba4dbb645097a63b5c752514ab046",
+          "width": 1413,
+          "height": 560,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            290.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-C-LQ-structured",
+      "canonical_id": "2016-P2-C.LQ",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-wind-energy",
+        "e03-hydroelectric"
+      ],
+      "context_ids": [],
+      "note": "Wind + pumped hydroelectric storage: Wind power output, electricity demand and water pumping.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9c18ed4f6b0c41bdf5d846655809da773069ca29b4cb7e7016b2f9e206248b38",
+          "width": 1408,
+          "height": 1829,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            772.97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-C-MC-3.1",
+      "canonical_id": "2017-P2-C.3.1",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d6e7cf6044e654424bcc48d8c871c764243d0013a5467acb95f29d74ebfaa6a0",
+          "width": 1339,
+          "height": 783,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            390.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-C-MC-3.2",
+      "canonical_id": "2017-P2-C.3.2",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-lighting-tech",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9a77c98d4ac64df39c2ff0c44ff47c7a1fe1f146c5b22fb8194bfe03eeacf2d8",
+          "width": 1022,
+          "height": 356,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            264.36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-C-MC-3.3",
+      "canonical_id": "2017-P2-C.3.3",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-cooking-heating",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "91a3d0a398c7f61891fd1a6c8eec95c6256f9085568fe017e42748db87af3597",
+          "width": 1339,
+          "height": 247,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            176.69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-C-MC-3.4",
+      "canonical_id": "2017-P2-C.3.4",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8db05548f320d19a99dad72929c6c37761e644ccdd0ace6b6e623f938cfd306f",
+          "width": 1340,
+          "height": 255,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            179.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-C-MC-3.5",
+      "canonical_id": "2017-P2-C.3.5",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "6f08ee2fa9af1067190b723fbde86cace4f5f45ce49e104026dcc6c813fd2814",
+          "width": 1339,
+          "height": 725,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            367.68
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-C-MC-3.6",
+      "canonical_id": "2017-P2-C.3.6",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d2360f369604d5f16c8b0c6be8d9587c4cbff2aa7764cf23652fe91e6a5395ab",
+          "width": 1337,
+          "height": 842,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            414.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-C-MC-3.7",
+      "canonical_id": "2017-P2-C.3.7",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-hydroelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "6fea9c279acc7c8e213a97203bcefa692638bc98018c25b4c0a7e654a3d9f4cf",
+          "width": 1340,
+          "height": 716,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            363.87
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-C-MC-3.8",
+      "canonical_id": "2017-P2-C.3.8",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c41beb999f8075ecc8526fb1f1862580b177edb5dece973869b58419d5a14335",
+          "width": 1312,
+          "height": 984,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            479.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-C-LQ-structured",
+      "canonical_id": "2017-P2-C.LQ",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-lighting-tech",
+        "e03-air-conditioning",
+        "e03-buildings-insulation"
+      ],
+      "context_ids": [],
+      "note": "Refrigeration + insulation + lighting: Refrigeration cycle, truck insulation and LED advantages.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2b06c4e1486d0fe1bf28e2b9626a197b1629f525a770e70bb7e47b4c616de72c",
+          "width": 1409,
+          "height": 1787,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            756.53
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-C-MC-3.1",
+      "canonical_id": "2018-P2-C.3.1",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b4a67c56026db7743f5bad68ddaa448a1a9f9083aee2adb3d831340e04a038ac",
+          "width": 1406,
+          "height": 415,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            235.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-C-MC-3.2",
+      "canonical_id": "2018-P2-C.3.2",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8cc5113079ba3a8a93157d72ec09026f7e7ff8d952bde9ea54c14c5def81b0f6",
+          "width": 1407,
+          "height": 383,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            223.63
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-C-MC-3.3",
+      "canonical_id": "2018-P2-C.3.3",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "754e7a796dde8e715579d23585ce41797b3bea8629dc21a3dea848b67c8b91b0",
+          "width": 1409,
+          "height": 297,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            190.77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-C-MC-3.4",
+      "canonical_id": "2018-P2-C.3.4",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-cooking-heating",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "abd992b751a63f1a215afc94fa6ef3654d9194538ab11fe6f65ec645aad34f2e",
+          "width": 1405,
+          "height": 378,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            221.94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-C-MC-3.5",
+      "canonical_id": "2018-P2-C.3.5",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-buildings-insulation",
+      "placement": "boundary",
+      "related_topics": [],
+      "context_ids": [],
+      "note": "Plastic box rather than a building, but the same insulation relation is assessed. (Alternate/related: General heat conduction)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "04765adfc0eef256bbfb3484dc8e479e2d3c0fb26722fa925e56e88f6508d58c",
+          "width": 1386,
+          "height": 894,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            423.09
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-C-MC-3.6",
+      "canonical_id": "2018-P2-C.3.6",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "948448229ab1e88a2d7347367dcf7f703f27da1244d49a95c1710c96b773474f",
+          "width": 959,
+          "height": 348,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            272.14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-C-MC-3.7",
+      "canonical_id": "2018-P2-C.3.7",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0d98d68c441343c018948fc832b5f2672faba3be75b561dc5fa59ce6365f0367",
+          "width": 1390,
+          "height": 286,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            188.08
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-C-MC-3.8",
+      "canonical_id": "2018-P2-C.3.8",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e331f47b2b7e4f9307ca2510941d76723beba572dcc47d86a0f9d5a3bb131027",
+          "width": 1388,
+          "height": 295,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            191.71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-C-LQ-structured",
+      "canonical_id": "2018-P2-C.LQ",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-illuminance",
+        "e03-lighting-tech"
+      ],
+      "context_ids": [],
+      "note": "Lighting technology + light distribution: Lamp efficiency, eye sensitivity, illuminance and tunnel lighting layout.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c413d83d471c93238c8ea028c10a5e057a6250e428203e8d9ebdfef6347a39dd",
+          "width": 1323,
+          "height": 1773,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            794.97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-C-MC-3.1",
+      "canonical_id": "2019-P2-C.3.1",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "710eb51a04db9bd832ec4ef68c29e5fc279a2492c0568bd344abbd05c42877eb",
+          "width": 1431,
+          "height": 653,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            322.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-C-MC-3.2",
+      "canonical_id": "2019-P2-C.3.2",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c1f1f8c2141d58e934aad4d62ea4fc559478e8339237be7945d5bea26bccb0db",
+          "width": 1491,
+          "height": 288,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            181.34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-C-MC-3.3",
+      "canonical_id": "2019-P2-C.3.3",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9e6593808616a96d365887a71012d11db6a5f9a29e1796587cdeae1cedc39cb4",
+          "width": 1430,
+          "height": 432,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            239.62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-C-MC-3.4",
+      "canonical_id": "2019-P2-C.3.4",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "aba158b8a150148a275b760e69f07d5af7c89def828a6b4c2ba2eda04429d20d",
+          "width": 1430,
+          "height": 481,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            257.95
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-C-MC-3.5",
+      "canonical_id": "2019-P2-C.3.5",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fb93fffb3cc6427b7581ee2328b72d525ace28fe1304503d814e0632f24384d3",
+          "width": 1429,
+          "height": 711,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            344.19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-C-MC-3.6",
+      "canonical_id": "2019-P2-C.3.6",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3995254fc47a269ea89ffdc559c18c52708bce236615a560af16651bdb6dbc6f",
+          "width": 1418,
+          "height": 364,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            215.33
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-C-MC-3.7",
+      "canonical_id": "2019-P2-C.3.7",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "917602b581385b03fdc770422e41378605dad7f45d05da6281632aa3a3b1076d",
+          "width": 1430,
+          "height": 262,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            176.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-C-MC-3.8",
+      "canonical_id": "2019-P2-C.3.8",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5c24cafb43be8d8fa7a7d02d1391774d547fcc505f4e7b80c7d967fa9c2289c5",
+          "width": 1429,
+          "height": 732,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            352.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-C-LQ-structured",
+      "canonical_id": "2019-P2-C.LQ",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "bb125286c72c279d83d393e0df751366097b3de3c1eec5ebdfdaebca1e505f22",
+          "width": 1409,
+          "height": 1847,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            779.31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-C-MC-3.1",
+      "canonical_id": "2020-P2-C.3.1",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "67eed92369ab4703a9801eb0554df23514fcbf3ade7fdf7943f21e98d5114779",
+          "width": 1435,
+          "height": 824,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            385.21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-C-MC-3.2",
+      "canonical_id": "2020-P2-C.3.2",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-solar-energy",
+      "placement": "boundary",
+      "related_topics": [
+        "e03-cooking-heating"
+      ],
+      "context_ids": [],
+      "note": "Solar furnace uses thermal energy, not photovoltaic conversion. (Alternate/related: Domestic heating)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c0f7971dce982f6faa37439c47ebe6860b3521572527c7deb990693885d58e22",
+          "width": 1435,
+          "height": 330,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            201.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-C-MC-3.3",
+      "canonical_id": "2020-P2-C.3.3",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e342747aefc80447da20108582ce59d4d8e072d3c55c3b9050f5b7ec9a4de98c",
+          "width": 1435,
+          "height": 292,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            186.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-C-MC-3.4",
+      "canonical_id": "2020-P2-C.3.4",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-cooking-heating",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "57b543ebbf59a74e196064bc16f8f749fd4cc1ae1bbd71b897430c4764f9b2c9",
+          "width": 1368,
+          "height": 374,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            224.26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-C-MC-3.5",
+      "canonical_id": "2020-P2-C.3.5",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "828bb2f466aa0b14f2ec4bfb5c7d188fb8882ec262882b946dbf70825f738be3",
+          "width": 1420,
+          "height": 400,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            228.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-C-MC-3.6",
+      "canonical_id": "2020-P2-C.3.6",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-air-conditioning",
+        "e03-buildings-insulation"
+      ],
+      "context_ids": [],
+      "note": "Air-conditioning + thermal insulation: Balances radiation and conduction against cooling capacity.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "bdd0f04fc7514bba5f1e99e6cac51065dae18c4561adb0d30ef5ff83293f6ef3",
+          "width": 1421,
+          "height": 368,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            216.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-C-MC-3.7",
+      "canonical_id": "2020-P2-C.3.7",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "766cd0ab5fc38f5afb89f806826701626b3a36184f9860a1a164f51697d77949",
+          "width": 1420,
+          "height": 873,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            406.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-C-MC-3.8",
+      "canonical_id": "2020-P2-C.3.8",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-energy-sources",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "25c3a7cfdb821b28bbf240d794c3eecaf1f022bafda01a0cbc60ba476758e7c3",
+          "width": 825,
+          "height": 371,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            318.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-C-LQ-structured",
+      "canonical_id": "2020-P2-C.LQ",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b7f4bdf6b447ade96a81ef4da8034d37c0dcc354801dbb3ef87557143c65e2fb",
+          "width": 1408,
+          "height": 1841,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            777.53
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-C-MC-3.1",
+      "canonical_id": "2021-P2-C.3.1",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-lighting-tech",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b022e69bb01c246d9e88eb5dcc634c7465e81cdb4000d6a4e56425e462b34d49",
+          "width": 1429,
+          "height": 325,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            199.68
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-C-MC-3.2",
+      "canonical_id": "2021-P2-C.3.2",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e0713bb7e619d7b5d1c754a2c4b9e3519c503494aecc6535eecc11605e955a3b",
+          "width": 1588,
+          "height": 397,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            211.75
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-C-MC-3.3",
+      "canonical_id": "2021-P2-C.3.3",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "98e2bb0610a8df0783d935d5771099c1848c70525b55f9fba4d2375db18968fb",
+          "width": 1435,
+          "height": 262,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.68
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-C-MC-3.4",
+      "canonical_id": "2021-P2-C.3.4",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "55916942f9797985918f9384e0581545122fb8cff05321e775d64fd737da843d",
+          "width": 1380,
+          "height": 579,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            302.47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-C-MC-3.5",
+      "canonical_id": "2021-P2-C.3.5",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ebae0bb0f0515a5a04257aa22a982c06ef7f013a197aad4cd96ebf4bbb6fd6bf",
+          "width": 1427,
+          "height": 892,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            412.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-C-MC-3.6",
+      "canonical_id": "2021-P2-C.3.6",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "587ac80d294df1dcae83aaf11b7f47da7a14aa5cc27c70cb15d29b61b750c72a",
+          "width": 1404,
+          "height": 1097,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            496.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-C-MC-3.7",
+      "canonical_id": "2021-P2-C.3.7",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-hydroelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "80f2c4627807164fc74fae6734f1029aa652801def9b2d79c5e963a80254e737",
+          "width": 1329,
+          "height": 895,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            438.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-C-MC-3.8",
+      "canonical_id": "2021-P2-C.3.8",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3906663829b2f3875d1d8c5e6307bdda33e3521a717cf1a88c160926e66daef9",
+          "width": 1326,
+          "height": 672,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            349.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-C-LQ-structured",
+      "canonical_id": "2021-P2-C.LQ",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e743f9878aa1c5068fb20452597d8c609b718730f1746b8e39a0e54fd82b4642",
+          "width": 1408,
+          "height": 1830,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            773.35
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-C-MC-3.1",
+      "canonical_id": "2022-P2-C.3.1",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-lighting-tech",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "10912ed132de3f605f24e03c1a7a030ed7508a7da6b82fc9fcb05205ed1a2078",
+          "width": 1428,
+          "height": 671,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            329.39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-C-MC-3.2",
+      "canonical_id": "2022-P2-C.3.2",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d1b2d196c1cfa7a7650e0176443cdc79a15364c47b0d2fa0e773e09bd4a8c1ab",
+          "width": 1426,
+          "height": 807,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            380.77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-C-MC-3.3",
+      "canonical_id": "2022-P2-C.3.3",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-hydroelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2d7b5b846177453c41864a10390ab2a6a5d75ba56f80c26f82f4447fcd71de22",
+          "width": 1424,
+          "height": 340,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            205.74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-C-MC-3.4",
+      "canonical_id": "2022-P2-C.3.4",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f6839824c38226e25bf3541a712402d72d177892847d32e61907fe517ed8ac19",
+          "width": 1428,
+          "height": 444,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            244.34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-C-MC-3.5",
+      "canonical_id": "2022-P2-C.3.5",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "dad98876632ab225bfd0a42506bda9b7eee5c1a7ceabd75a06726783d8125be0",
+          "width": 1427,
+          "height": 292,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            187.47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-C-MC-3.6",
+      "canonical_id": "2022-P2-C.3.6",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-buildings-insulation",
+      "placement": "boundary",
+      "related_topics": [],
+      "context_ids": [],
+      "note": "Container rather than a building, but the same U-value relation is assessed. (Alternate/related: General heat conduction)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f6f291426e2c9da02925cbbe8ea35b58b8e06de218259d7e2ab39113cd24e97a",
+          "width": 1428,
+          "height": 812,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            382.22
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-C-MC-3.7",
+      "canonical_id": "2022-P2-C.3.7",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e4588b6560b5419dd5a870405aa7d33f1497a09f7d0993638889965f613d54de",
+          "width": 1434,
+          "height": 915,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            419.37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-C-MC-3.8",
+      "canonical_id": "2022-P2-C.3.8",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2053dac1b144da2cebf1a7a5bd01b17eafafaa81404a5045c50a07906a063228",
+          "width": 1012,
+          "height": 374,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            275.72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-C-LQ-structured",
+      "canonical_id": "2022-P2-C.LQ",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-solar-energy",
+      "placement": "boundary",
+      "related_topics": [
+        "e03-wind-energy"
+      ],
+      "context_ids": [],
+      "note": "Photovoltaic system dominates; part (c) compares wind power. (Alternate/related: Wind energy)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "97040e65bb76cefb8152a38cc1820752705f0d41780d34e0ca45836b8ce12fd2",
+          "width": 1408,
+          "height": 1848,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            780.19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-C-MC-3.1",
+      "canonical_id": "2023-P2-C.3.1",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-lighting-tech",
+      "placement": "boundary",
+      "related_topics": [
+        "e03-illuminance"
+      ],
+      "context_ids": [],
+      "note": "Lamp label and efficacy dominate; distinguishes illuminance. (Alternate/related: Illuminance and light distribution)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "175a4c51da991c30e6c880ddf6b73b9058767e2cede9b9a20b1a0eda4a5dcf3b",
+          "width": 1353,
+          "height": 1052,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            493.98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-C-MC-3.2",
+      "canonical_id": "2023-P2-C.3.2",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c24e8c15bc52656c7631e44e22d9805a54894e1448de0df74cf93d9f3fe88cd5",
+          "width": 1421,
+          "height": 804,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            380.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-C-MC-3.3",
+      "canonical_id": "2023-P2-C.3.3",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b42c5f4dd0b40f42bb9212dad2d4c0aadfe6046b53797dad65ed01807602f05c",
+          "width": 1410,
+          "height": 501,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            268.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-C-MC-3.4",
+      "canonical_id": "2023-P2-C.3.4",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1a8ba7e41bf29439bdb2bfc124f7cfac0416d897be234578a1367e3b49c1d664",
+          "width": 1424,
+          "height": 797,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            377.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-C-MC-3.5",
+      "canonical_id": "2023-P2-C.3.5",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "26a1355af403c7e85789c20b8fe61855ce0b3e4b33fb96d4bb7191041fa5d543",
+          "width": 1422,
+          "height": 296,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            189.36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-C-MC-3.6",
+      "canonical_id": "2023-P2-C.3.6",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "527d41c435bf76d2401592dbefee5943f35506ac5933f1775d5ba9bfc2b23812",
+          "width": 913,
+          "height": 295,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            250.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-C-MC-3.7",
+      "canonical_id": "2023-P2-C.3.7",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7dddb6ede97ef6ca3aa94a8e49df004c67a4f02888aae39a787b627c82109377",
+          "width": 1422,
+          "height": 293,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            188.24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-C-MC-3.8",
+      "canonical_id": "2023-P2-C.3.8",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "boundary",
+      "related_topics": [
+        "e03-energy-sources"
+      ],
+      "context_ids": [],
+      "note": "Nuclear energy dominates; renewability is one statement. (Alternate/related: Energy sources and renewability)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "aa405f4b29314a29c09346f20cc8bde1ab7b13561111f21c92c9eac10d36bb74",
+          "width": 1420,
+          "height": 368,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            216.65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-C-LQ-structured",
+      "canonical_id": "2023-P2-C.LQ",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7352eb67fe04d230ab182e5cca33af961af9a5eb4cdf1ab2271e1dd26ffa7a3d",
+          "width": 1409,
+          "height": 1847,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            779.31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-C-MC-3.1",
+      "canonical_id": "2024-P2-C.3.1",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-cooking-heating",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8a044b8c3b001c475daee664f2d3bca635352fdb2f4cd69c0219be155c434dd0",
+          "width": 1429,
+          "height": 715,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            345.69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-C-MC-3.2",
+      "canonical_id": "2024-P2-C.3.2",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "17f7a77b29756d527811807e6b4bccc5909843f17456d4fd461436e1147e7715",
+          "width": 1580,
+          "height": 1184,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            478.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-C-MC-3.3",
+      "canonical_id": "2024-P2-C.3.3",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "904f3d97246f08dde90d79ad3b3760d29a2902f4c48526d549ae2a942b5fa44e",
+          "width": 1428,
+          "height": 279,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            182.53
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-C-MC-3.4",
+      "canonical_id": "2024-P2-C.3.4",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e86f9c7c242cbbdb685ebb69edc3ef26897296e6d47f0723abf5fa3d19057330",
+          "width": 1139,
+          "height": 366,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            249.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-C-MC-3.5",
+      "canonical_id": "2024-P2-C.3.5",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "63dbf0401c81216547e5ec4264c01d1b9a3efbd96e7b038c668438dc12d77925",
+          "width": 1430,
+          "height": 432,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            239.62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-C-MC-3.6",
+      "canonical_id": "2024-P2-C.3.6",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-air-conditioning",
+        "e03-buildings-insulation"
+      ],
+      "context_ids": [],
+      "note": "Air-conditioning + building heat transfer: Uses OTTV heat gain and cooling capacity to find cooling time.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e8a6b98c9a98cc82aa73118cb6c2b963873b29a12a9f5835a1565f231063445d",
+          "width": 1433,
+          "height": 364,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            213.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-C-MC-3.7",
+      "canonical_id": "2024-P2-C.3.7",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "6a4477851d1a917642290deade548435c8c53437b0a2714088c51273c29f59fa",
+          "width": 1432,
+          "height": 331,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            201.66
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-C-MC-3.8",
+      "canonical_id": "2024-P2-C.3.8",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3c5e384aa9ecd4dc42cd7d18f1a0aeade02fe06b6e108da0c011f02602a16da4",
+          "width": 1692,
+          "height": 944,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            376.49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-C-LQ-structured",
+      "canonical_id": "2024-P2-C.LQ",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-lighting-tech",
+        "e03-solar-energy"
+      ],
+      "context_ids": [],
+      "note": "Solar energy + lighting: Solar charging, lamp efficacy and illuminance.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c20cbf8195d1c2e5d0947595a339509707f93dfe22c3e80988e21d8e276abf32",
+          "width": 1409,
+          "height": 1830,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            772.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-C-MC-3.1",
+      "canonical_id": "2025-P2-C.3.1",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5a027a1c0c42ec0eebe209a685198b52158e08fed38f94c39bb767f0da75cdf7",
+          "width": 1424,
+          "height": 1047,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            471.36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-C-MC-3.2",
+      "canonical_id": "2025-P2-C.3.2",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-cooking-heating",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "63c11b5860d573e7ed7f5bf4373cb95258e31484ed7858f258003a3294146a4a",
+          "width": 1168,
+          "height": 369,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            247.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-C-MC-3.3",
+      "canonical_id": "2025-P2-C.3.3",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "91c627d83c9b0393646f7620d24bfd8aa4a373fc10f0a1b8224d0e455f2359ee",
+          "width": 1421,
+          "height": 406,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            230.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-C-MC-3.4",
+      "canonical_id": "2025-P2-C.3.4",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f6abbe788ff3db99d951e16db8b65a881f9966b2b02c5ffb65aa69015fd5e32e",
+          "width": 1421,
+          "height": 799,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            378.82
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-C-MC-3.5",
+      "canonical_id": "2025-P2-C.3.5",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "242af95fd15136000984e6eb5de218614b9dbc4033c59da832094db9d1606f0f",
+          "width": 1602,
+          "height": 1229,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            488.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-C-MC-3.6",
+      "canonical_id": "2025-P2-C.3.6",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e4577db4660a55b95ac9fb7c9fd3aa2a8241ecbc2b5b1a47dcf1fa6fd680e30d",
+          "width": 1422,
+          "height": 554,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            286.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-C-MC-3.7",
+      "canonical_id": "2025-P2-C.3.7",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "cf55ae17983cf3c553b2ee06ceaa3adbe648f20b33b9e62a1a48575c6b1db682",
+          "width": 1421,
+          "height": 629,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            314.82
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-C-MC-3.8",
+      "canonical_id": "2025-P2-C.3.8",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3826aabe8dee24b0900b96e3c46a4ccc21ba51eebc05c487aa1b2bc45e5b6f80",
+          "width": 1145,
+          "height": 368,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            249.95
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-C-LQ-structured",
+      "canonical_id": "2025-P2-C.LQ",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-lighting-tech",
+        "e03-air-conditioning",
+        "e03-buildings-insulation"
+      ],
+      "context_ids": [],
+      "note": "Lighting + building heat + air-conditioning: LED choice, heat gain, cooling and electricity cost.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4d8836dc130c307ccf05bbabc34952d3553a6b3bb74275004772568e6fd58225",
+          "width": 1448,
+          "height": 1712,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            710.54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-C-MC-3.1",
+      "canonical_id": "2026-P2-C.3.1",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "3.1",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "cb8d643075e84a4f2f90ed5a73306ec9e2154ba569ad9c3805edc4f66f7dbf5a",
+          "width": 1425,
+          "height": 841,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            393.74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-C-MC-3.2",
+      "canonical_id": "2026-P2-C.3.2",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "3.2",
+      "topic": "e03-cooking-heating",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f7a9b22252abce5478f2acf461da6f5a52e7639625fc4dc8ed03204b856ca976",
+          "width": 1424,
+          "height": 435,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            241.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-C-MC-3.3",
+      "canonical_id": "2026-P2-C.3.3",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "3.3",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1f7d51d6143910503aa273ae198c68334190fcf981da76b047e1f0cc46d4b6e0",
+          "width": 1339,
+          "height": 853,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            418.82
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-C-MC-3.4",
+      "canonical_id": "2026-P2-C.3.4",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "3.4",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c4c4390b0f3b073e22f3ab393cdfbe8fcf593baa464e26bdc71651625fe6ac86",
+          "width": 1426,
+          "height": 765,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            365.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-C-MC-3.5",
+      "canonical_id": "2026-P2-C.3.5",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "3.5",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "6bf5e98bb1d193fdb21561527a8ff5b2edc11f3c249db4c267cff5885e023210",
+          "width": 1426,
+          "height": 296,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            189.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-C-MC-3.6",
+      "canonical_id": "2026-P2-C.3.6",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "3.6",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "69e9d23af90b093e5130620a4beadf2f381d298703496deb07b4993612eb1cd9",
+          "width": 1427,
+          "height": 331,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            202.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-C-MC-3.7",
+      "canonical_id": "2026-P2-C.3.7",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "3.7",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a0bc3651128e8ef36e333fa5a00b32463fac82a038429027f02fdef12f8d38ee",
+          "width": 988,
+          "height": 604,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            405.06
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-C-MC-3.8",
+      "canonical_id": "2026-P2-C.3.8",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "3.8",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d29dba7b1c9945e923abf532c68c8c10827610a8a610ec10c60390b8b03d0ca9",
+          "width": 1217,
+          "height": 369,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            240.21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-C-LQ-structured",
+      "canonical_id": "2026-P2-C.LQ",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.3",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-hydroelectric"
+      ],
+      "context_ids": [],
+      "note": "Transport + hydroelectric power: EV energy, charging and braking; hydroelectric head calculation.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "50fd17c9d44295ad1f34ee8fbe566c2bfb044a99d0279b030bf44ff2b61a3955",
+          "width": 1408,
+          "height": 1838,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            776.39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-C-MC-C1",
+      "canonical_id": "Sample-P2-C.C1",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "C1",
+      "topic": "e03-air-conditioning",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e4c40a73b481ced8bed5ca68e472fdcd5e45c88a890fa602a49cf0776ac2c184",
+          "width": 1419,
+          "height": 290,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            187.34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-C-MC-C2",
+      "canonical_id": "Sample-P2-C.C2",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "C2",
+      "topic": "e03-illuminance",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "caed00461481709211efc2acb655b1a04378ec3292f10a43f88d97380c20728c",
+          "width": 1422,
+          "height": 635,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            316.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-C-MC-C3",
+      "canonical_id": "Sample-P2-C.C3",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "C3",
+      "topic": "e03-nuclear-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a3a51162ac723da7088cab00922eb83359a686be04056987bf2b8f604f3f7177",
+          "width": 1419,
+          "height": 292,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            188.09
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-C-MC-C4",
+      "canonical_id": "Sample-P2-C.C4",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "C4",
+      "topic": "e03-transportation-ev",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "93e05e09a673e603c1357a972bab1fc89cd317fed18cb67b55dd53e8289ccaf8",
+          "width": 1416,
+          "height": 257,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-C-MC-C5",
+      "canonical_id": "Sample-P2-C.C5",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "C5",
+      "topic": "e03-buildings-insulation",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d3695e822adbbe6c6e4fd0901383be116b997f6d932aede30a8747a0deb9c6dc",
+          "width": 1415,
+          "height": 257,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-C-MC-C6",
+      "canonical_id": "Sample-P2-C.C6",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "C6",
+      "topic": "e03-solar-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "68f2ae54dedd43e2f2af5249c1739ffb73b400dcaa349d2d432a4f247eac0808",
+          "width": 1420,
+          "height": 297,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            189.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-C-MC-C7",
+      "canonical_id": "Sample-P2-C.C7",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "C7",
+      "topic": "e03-wind-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5fe7a8132b23e584ef3f5ba151682a171af00225c4ba9d029687984d15001d7e",
+          "width": 1416,
+          "height": 395,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            227.24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-C-MC-C8",
+      "canonical_id": "Sample-P2-C.C8",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "C8",
+      "topic": "e03-energy-sources",
+      "placement": "boundary",
+      "related_topics": [
+        "e03-transportation-ev"
+      ],
+      "context_ids": [],
+      "note": "Fuel cell is assessed as an energy source, not as a vehicle component. (Alternate/related: Transportation and electric vehicles)",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "bf8b21a541c0508f2f9238a119fdb249da3d68c21f070113cbff7bca44c8973b",
+          "width": 1416,
+          "height": 257,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-C-LQ-C9",
+      "canonical_id": "Sample-P2-C.C9",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "C",
+      "elective": "E03",
+      "book": 8,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "C9",
+      "topic": "e03-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e03-lighting-tech",
+        "e03-cooking-heating"
+      ],
+      "context_ids": [],
+      "note": "Cooking + lighting: Cooker efficiency and cost; lamp technology trade-offs.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b2a6230ad6f86c5af96b0954d2a0255b364ce2587f17a7ad050e727d72442653",
+          "width": 1190,
+          "height": 1756,
+          "bounds": [
+            30.0,
+            78.0,
+            521.99,
+            804.0
+          ]
+        }
+      ]
+    }
+  ]
+}
