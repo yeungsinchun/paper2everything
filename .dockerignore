@@ -4,7 +4,9 @@
 !paper2notes/notes/
 !paper2notes/layout/
 !paper2notes/scripts/build-books.mjs
-!paper2notes/scripts/render-atomic-world.mjs
+!paper2notes/scripts/render-elective-practice.mjs
+!paper2notes/practice/electives.json
+!paper2notes/practice/atomic-world.json
 !paper2notes/deploy/cloudrun/nginx.conf
 
 # Intake/OCR provenance and gitignored local material are never published.

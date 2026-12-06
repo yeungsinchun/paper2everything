@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, cpSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
-import { loadPages, loadLayout, renderPage, project, notesDir } from './build-books.mjs';
+import { checkBooks, loadPages, loadLayout, renderPage, project, notesDir } from './build-books.mjs';
 
 // The generated student HTML and this reviewed selection manifest are public output contracts.
 // Browser interaction tests live in elective-practice.browser.mjs.
@@ -27,13 +28,20 @@ test('every elective lesson renders practice for exactly its reviewed sources an
     const page = sections.find(p => p.route === selection.route);
     const html = renderPage(page, layout);
     for (const kind of ['mc', 'lq']) {
-      const actual = [...html.matchAll(new RegExp(`<article\\b[^>]*id="qb-${kind}-(PHY[0-9]+)"[^>]*>`, 'g'))];
+      const actual = [...html.matchAll(new RegExp(`<article\\b[^>]*id="qb-${kind}-(PHY[0-9]+)"[^>]*>[\\s\\S]*?<\\/article>`, 'g'))];
       assert.deepEqual(actual.map(m => m[1]), selection[kind], `${selection.route}: ${kind} selection`);
       assert.equal(new Set(selection[kind]).size, selection[kind].length, selection.route);
       const heading = new RegExp(`id="${kind}-quiz-heading">${headings[kind]}</h2>`, 'g');
       if (selection[kind].length) {
         assert.equal((html.match(heading) || []).length, 1, `${selection.route}: ${kind} heading`);
-        assert.match(html, new RegExp(`<section\\b[^>]*data-quiz="${kind}"`), `${selection.route}: ${kind} deck missing`);
+        const deck = html.match(new RegExp(`<section\\b[^>]*data-quiz="${kind}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
+        assert.ok(deck, `${selection.route}: ${kind} deck missing`);
+        const intro = deck.match(/<\/header>\s*<p>([^<]+)<\/p>/)[1];
+        const count = selection[kind].length;
+        const label = kind === 'mc' ? 'multiple-choice' : 'long-question';
+        assert.ok(intro.startsWith(`${count} ${label} item${count === 1 ? '' : 's'} from the question bank.`), selection.route);
+        const dseCount = catalog.atomic.filter(it => it.type === kind && it.routes.includes(selection.route)).length;
+        assert.equal(intro.match(/(\d+) from HKDSE Physics Paper 2, Section B\./)?.[1], dseCount ? String(dseCount) : undefined, selection.route);
       } else {
         assert.ok(selection.note.length > 0, `${selection.route}: missing explanation of source gap`);
         assert.equal(html.match(heading), null, `${selection.route}: empty ${kind} practice surface`);
@@ -54,9 +62,15 @@ test('every elective lesson renders practice for exactly its reviewed sources an
         } else {
           assert.ok(html.includes(`id="qb-lq-${id}-answer"`), `${id}: answer disclosure missing`);
         }
-        for (const image of Object.values(manifest.items[id].images)) {
-          assert.ok(html.includes(`src="../../${image.published}"`), `${id}: published scan missing`);
+        const reviewed = manifest.items[id];
+        for (const image of Object.values(reviewed.images)) {
+          assert.ok(match[0].includes(`src="../../${image.published}"`), `${id}: published scan missing`);
         }
+        assert.equal(match[0].split('>')[0].includes('data-practice-incomplete'), Boolean(reviewed.incomplete), id);
+        for (const notice of Object.values(reviewed.notices || {})) {
+          assert.ok(match[0].includes(notice.replaceAll('"', '&quot;')), `${id}: missing source notice`);
+        }
+        if (reviewed.supplement) assert.ok(match[0].includes(`src="../../${reviewed.supplement.path}"`), id);
         used.add(id);
       }
     }
@@ -93,9 +107,60 @@ test('the elective question bank exposes the same QB questions and matching less
     assert.deepEqual(item.routes, routes);
     for (const route of routes) assert.ok(catalog.qbTopics[route.split('/').slice(0, 2).join('/')]);
   }
+  for (const item of catalog.qb) {
+    assert.equal(item.marks, manifest.items[item.id].marks, item.id);
+    assert.equal(item.type, manifest.items[item.id].type, item.id);
+    assert.deepEqual(item.notices, manifest.items[item.id].notices, item.id);
+    assert.equal(item.supplement?.path, manifest.items[item.id].supplement?.path, item.id);
+  }
+  assert.deepEqual(catalog.qbTopics, manifest.qbTopics);
   const restored = catalog.qb.find(it => it.id === 'PHY18023106');
   assert.deepEqual(Object.keys(restored.supplement), ['path']);
   assert.ok(readFileSync(join(notesDir, restored.supplement.path)).length > 0);
+});
+
+test('review edits regenerate both catalog links and lesson decks in every elective book', () => {
+  const temp = mkdtempSync(join(tmpdir(), 'elective-practice-review-'));
+  try {
+    const output = join(temp, 'notes'), practice = join(temp, 'practice');
+    mkdirSync(output);
+    cpSync(join(project, 'practice'), practice, { recursive: true });
+    const reviewPath = join(practice, 'electives.json');
+    const edited = JSON.parse(readFileSync(reviewPath, 'utf8'));
+    const options = { output, practice };
+    assert.deepEqual(checkBooks({ ...options, write: true }).errors, []);
+    const changed = [];
+    for (const book of [6, 7, 8, 9]) {
+      const [first, second] = edited.pages.filter(p => p.route.startsWith(`book${book}/`));
+      [first.mc[0], second.mc[1]] = [second.mc[1], first.mc[0]];
+      [first.lq, second.lq] = [second.lq, first.lq];
+      first.note = first.lq.length ? '' : 'No reviewed long question in this selection.';
+      second.note = '';
+      changed.push(first, second);
+    }
+    writeFileSync(reviewPath, JSON.stringify(edited));
+    assert.deepEqual(checkBooks(options).errors.map(e => e.split(':')[0]).sort(),
+      [...changed.map(p => p.route), 'qb/data/electives.json'].sort());
+    assert.deepEqual(checkBooks({ ...options, write: true }).errors, []);
+    assert.deepEqual(checkBooks(options).errors, []);
+    const published = JSON.parse(readFileSync(join(output, 'qb/data/electives.json'), 'utf8'));
+    for (const item of published.qb) {
+      assert.deepEqual(item.routes, edited.pages.filter(p => p[item.type].includes(item.id)).map(p => p.route), item.id);
+    }
+    for (const selection of changed) {
+      const html = readFileSync(join(output, selection.route), 'utf8');
+      for (const kind of ['mc', 'lq']) {
+        const ids = [...html.matchAll(new RegExp(`<article\\b[^>]*id="qb-${kind}-(PHY[0-9]+)"`, 'g'))].map(m => m[1]);
+        assert.deepEqual(ids, selection[kind], selection.route);
+      }
+      assert.equal(html.includes('id="lq-quiz"'), Boolean(selection.lq.length), selection.route);
+    }
+    assert.match(readFileSync(join(output, changed[0].route), 'utf8'), /<p class="tip" data-practice-gap><span class="tag">Long questions<\/span>No reviewed long question in this selection\.<\/p>/);
+    assert.equal(readFileSync(join(output, changed[1].route), 'utf8').includes('data-practice-gap'), false);
+    edited.pages[0].mc.push('PHY99999999');
+    writeFileSync(reviewPath, JSON.stringify(edited));
+    assert.throws(() => checkBooks(options), /invalid mc question PHY99999999/);
+  } finally { rmSync(temp, { recursive: true, force: true }); }
 });
 
 test('the Atomic World catalog contains every reviewed Paper 2 question and only verified answer schemes', () => {
@@ -138,6 +203,11 @@ test('the Atomic World catalog contains every reviewed Paper 2 question and only
     }
   }
   assert.equal(assigned.size, 144);
+  for (const [kind, total] of [['mc', 213], ['lq', 57]]) {
+    const qbCount = manifest.pages.reduce((count, p) => count + p[kind].length, 0);
+    const dseCount = catalog.atomic.filter(it => it.type === kind).reduce((count, it) => count + it.routes.length, 0);
+    assert.equal(qbCount + dseCount, total);
+  }
   const crossTopicRoutes = {
     '2016-B-MC-2.2': ['book7/ch01-photoelectric-effect/1-2.html', 'book7/ch03-nanotechnology/3-1.html'],
     '2025-B-LQ-Q2': ['book7/ch01-photoelectric-effect/1-2.html', 'book7/ch02-atomic-models-and-spectra/2-3.html'],

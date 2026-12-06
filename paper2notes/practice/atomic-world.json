@@ -1,0 +1,2733 @@
+{
+  "atomicTopics": {
+    "atomic-photoelectric": "Photoelectric effect and photons",
+    "atomic-rutherford": "Rutherford and alpha scattering",
+    "atomic-spectra": "Atomic spectra",
+    "atomic-bohr": "Bohr model and energy levels",
+    "atomic-matter-waves": "Matter waves",
+    "atomic-microscopy": "Microscopy and resolving power",
+    "atomic-nanomaterials": "Nanomaterials and applications",
+    "atomic-cross-topic": "Cross-topic questions"
+  },
+  "atomic": [
+    {
+      "id": "2012-B-MC-2.1",
+      "year": "2012",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2012-B-MC-2.1.webp",
+          "width": 1035,
+          "height": 319
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.2",
+      "year": "2012",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2012-B-MC-2.2.webp",
+          "width": 1223,
+          "height": 351
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.3",
+      "year": "2012",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2012-B-MC-2.3.webp",
+          "width": 1223,
+          "height": 265
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.4",
+      "year": "2012",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2012-B-MC-2.4.webp",
+          "width": 1224,
+          "height": 666
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.5",
+      "year": "2012",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2012-B-MC-2.5.webp",
+          "width": 1222,
+          "height": 247
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.6",
+      "year": "2012",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2012-B-MC-2.6.webp",
+          "width": 774,
+          "height": 199
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.7",
+      "year": "2012",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-4.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2012-B-MC-2.7.webp",
+          "width": 755,
+          "height": 195
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.8",
+      "year": "2012",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2012-B-MC-2.8.webp",
+          "width": 1225,
+          "height": 346
+        }
+      ]
+    },
+    {
+      "id": "2012-B-LQ-structured",
+      "year": "2012",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2012-B-LQ-structured-1.webp",
+          "width": 1225,
+          "height": 1140
+        },
+        {
+          "path": "practice/electives/atomic-world/2012-B-LQ-structured-2.webp",
+          "width": 1226,
+          "height": 399
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.1",
+      "year": "2013",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2013-B-MC-2.1.webp",
+          "width": 1220,
+          "height": 237
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.2",
+      "year": "2013",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2013-B-MC-2.2.webp",
+          "width": 1221,
+          "height": 236
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.3",
+      "year": "2013",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2013-B-MC-2.3.webp",
+          "width": 606,
+          "height": 320
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.4",
+      "year": "2013",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2013-B-MC-2.4.webp",
+          "width": 1222,
+          "height": 481
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.5",
+      "year": "2013",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2013-B-MC-2.5.webp",
+          "width": 1357,
+          "height": 215
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.6",
+      "year": "2013",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2013-B-MC-2.6.webp",
+          "width": 1216,
+          "height": 675
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.7",
+      "year": "2013",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2013-B-MC-2.7.webp",
+          "width": 1220,
+          "height": 257
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.8",
+      "year": "2013",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2013-B-MC-2.8.webp",
+          "width": 1220,
+          "height": 227
+        }
+      ]
+    },
+    {
+      "id": "2013-B-LQ-structured",
+      "year": "2013",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2013-B-LQ-structured-1.webp",
+          "width": 1226,
+          "height": 1785
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.1",
+      "year": "2014",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2014-B-MC-2.1.webp",
+          "width": 1222,
+          "height": 334
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.2",
+      "year": "2014",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2014-B-MC-2.2.webp",
+          "width": 1220,
+          "height": 335
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.3",
+      "year": "2014",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2014-B-MC-2.3.webp",
+          "width": 1221,
+          "height": 367
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.4",
+      "year": "2014",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2014-B-MC-2.4.webp",
+          "width": 1221,
+          "height": 625
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.5",
+      "year": "2014",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2014-B-MC-2.5.webp",
+          "width": 1219,
+          "height": 232
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.6",
+      "year": "2014",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2014-B-MC-2.6.webp",
+          "width": 1222,
+          "height": 410
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.7",
+      "year": "2014",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2014-B-MC-2.7.webp",
+          "width": 1221,
+          "height": 347
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.8",
+      "year": "2014",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-4.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2014-B-MC-2.8.webp",
+          "width": 1163,
+          "height": 308
+        }
+      ]
+    },
+    {
+      "id": "2014-B-LQ-structured",
+      "year": "2014",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2014-B-LQ-structured-1.webp",
+          "width": 1220,
+          "height": 926
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.1",
+      "year": "2015",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2015-B-MC-2.1.webp",
+          "width": 1164,
+          "height": 392
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.2",
+      "year": "2015",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2015-B-MC-2.2.webp",
+          "width": 1046,
+          "height": 298
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.3",
+      "year": "2015",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2015-B-MC-2.3.webp",
+          "width": 1224,
+          "height": 646
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.4",
+      "year": "2015",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2015-B-MC-2.4.webp",
+          "width": 1222,
+          "height": 237
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.5",
+      "year": "2015",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2015-B-MC-2.5.webp",
+          "width": 1220,
+          "height": 645
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.6",
+      "year": "2015",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2015-B-MC-2.6.webp",
+          "width": 1223,
+          "height": 277
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.7",
+      "year": "2015",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2015-B-MC-2.7.webp",
+          "width": 1157,
+          "height": 310
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.8",
+      "year": "2015",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-4.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2015-B-MC-2.8.webp",
+          "width": 1099,
+          "height": 303
+        }
+      ]
+    },
+    {
+      "id": "2015-B-LQ-structured",
+      "year": "2015",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2015-B-LQ-structured-1.webp",
+          "width": 1221,
+          "height": 1134
+        }
+      ],
+      "note": "INCOMPLETE QUESTION: The n = 1 energy level is missing from the diagram in part (d)(iii). Do not attempt that part from this scan."
+    },
+    {
+      "id": "2016-B-MC-2.1",
+      "year": "2016",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2016-B-MC-2.1.webp",
+          "width": 1220,
+          "height": 576
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.2",
+      "year": "2016",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-cross-topic",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html",
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2016-B-MC-2.2.webp",
+          "width": 882,
+          "height": 311
+        }
+      ],
+      "note": "Photoelectric effect and electron diffraction"
+    },
+    {
+      "id": "2016-B-MC-2.3",
+      "year": "2016",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2016-B-MC-2.3.webp",
+          "width": 1219,
+          "height": 704
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.4",
+      "year": "2016",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2016-B-MC-2.4.webp",
+          "width": 1221,
+          "height": 222
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.5",
+      "year": "2016",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2016-B-MC-2.5.webp",
+          "width": 1221,
+          "height": 218
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.6",
+      "year": "2016",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2016-B-MC-2.6.webp",
+          "width": 1221,
+          "height": 224
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.7",
+      "year": "2016",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2016-B-MC-2.7.webp",
+          "width": 1220,
+          "height": 229
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.8",
+      "year": "2016",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-4.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2016-B-MC-2.8.webp",
+          "width": 1031,
+          "height": 311
+        }
+      ]
+    },
+    {
+      "id": "2016-B-LQ-structured",
+      "year": "2016",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2016-B-LQ-structured-1.webp",
+          "width": 1225,
+          "height": 1662
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.1",
+      "year": "2017",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2017-B-MC-2.1.webp",
+          "width": 937,
+          "height": 297
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.2",
+      "year": "2017",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2017-B-MC-2.2.webp",
+          "width": 1160,
+          "height": 561
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.3",
+      "year": "2017",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2017-B-MC-2.3.webp",
+          "width": 1158,
+          "height": 308
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.4",
+      "year": "2017",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2017-B-MC-2.4.webp",
+          "width": 1157,
+          "height": 210
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.5",
+      "year": "2017",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2017-B-MC-2.5.webp",
+          "width": 1157,
+          "height": 213
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.6",
+      "year": "2017",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2017-B-MC-2.6.webp",
+          "width": 1156,
+          "height": 246
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.7",
+      "year": "2017",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2017-B-MC-2.7.webp",
+          "width": 1157,
+          "height": 326
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.8",
+      "year": "2017",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2017-B-MC-2.8.webp",
+          "width": 1160,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "id": "2017-B-LQ-structured",
+      "year": "2017",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2017-B-LQ-structured-1.webp",
+          "width": 1161,
+          "height": 907
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.1",
+      "year": "2018",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2018-B-MC-2.1.webp",
+          "width": 1211,
+          "height": 226
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.2",
+      "year": "2018",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2018-B-MC-2.2.webp",
+          "width": 1165,
+          "height": 345
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.3",
+      "year": "2018",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2018-B-MC-2.3.webp",
+          "width": 1214,
+          "height": 338
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.4",
+      "year": "2018",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2018-B-MC-2.4.webp",
+          "width": 1210,
+          "height": 330
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.5",
+      "year": "2018",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2018-B-MC-2.5.webp",
+          "width": 1195,
+          "height": 215
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.6",
+      "year": "2018",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2018-B-MC-2.6.webp",
+          "width": 1191,
+          "height": 408
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.7",
+      "year": "2018",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2018-B-MC-2.7.webp",
+          "width": 1196,
+          "height": 370
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.8",
+      "year": "2018",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2018-B-MC-2.8.webp",
+          "width": 749,
+          "height": 309
+        }
+      ]
+    },
+    {
+      "id": "2018-B-LQ-Q2",
+      "year": "2018",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2018-B-LQ-Q2-1.webp",
+          "width": 1219,
+          "height": 1792
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.1",
+      "year": "2019",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2019-B-MC-2.1.webp",
+          "width": 1155,
+          "height": 197
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.2",
+      "year": "2019",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2019-B-MC-2.2.webp",
+          "width": 1236,
+          "height": 871
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.3",
+      "year": "2019",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2019-B-MC-2.3.webp",
+          "width": 1240,
+          "height": 217
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.4",
+      "year": "2019",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2019-B-MC-2.4.webp",
+          "width": 1095,
+          "height": 302
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.5",
+      "year": "2019",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2019-B-MC-2.5.webp",
+          "width": 1235,
+          "height": 651
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.6",
+      "year": "2019",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2019-B-MC-2.6.webp",
+          "width": 1237,
+          "height": 313
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.7",
+      "year": "2019",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2019-B-MC-2.7.webp",
+          "width": 1238,
+          "height": 249
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.8",
+      "year": "2019",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2019-B-MC-2.8.webp",
+          "width": 1238,
+          "height": 335
+        }
+      ]
+    },
+    {
+      "id": "2019-B-LQ-structured",
+      "year": "2019",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2019-B-LQ-structured-1.webp",
+          "width": 1239,
+          "height": 1312
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.1",
+      "year": "2020",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2020-B-MC-2.1.webp",
+          "width": 1238,
+          "height": 364
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.2",
+      "year": "2020",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2020-B-MC-2.2.webp",
+          "width": 1250,
+          "height": 563
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.3",
+      "year": "2020",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2020-B-MC-2.3.webp",
+          "width": 1242,
+          "height": 482
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.4",
+      "year": "2020",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2020-B-MC-2.4.webp",
+          "width": 1240,
+          "height": 338
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.5",
+      "year": "2020",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2020-B-MC-2.5.webp",
+          "width": 1242,
+          "height": 258
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.6",
+      "year": "2020",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2020-B-MC-2.6.webp",
+          "width": 1241,
+          "height": 434
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.7",
+      "year": "2020",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2020-B-MC-2.7.webp",
+          "width": 1155,
+          "height": 304
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.8",
+      "year": "2020",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2020-B-MC-2.8.webp",
+          "width": 1075,
+          "height": 313
+        }
+      ]
+    },
+    {
+      "id": "2020-B-LQ-structured",
+      "year": "2020",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2020-B-LQ-structured-1.webp",
+          "width": 1241,
+          "height": 1322
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.1",
+      "year": "2021",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2021-B-MC-2.1.webp",
+          "width": 1236,
+          "height": 374
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.2",
+      "year": "2021",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2021-B-MC-2.2.webp",
+          "width": 1240,
+          "height": 754
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.3",
+      "year": "2021",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2021-B-MC-2.3.webp",
+          "width": 1243,
+          "height": 355
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.4",
+      "year": "2021",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2021-B-MC-2.4.webp",
+          "width": 1236,
+          "height": 671
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.5",
+      "year": "2021",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2021-B-MC-2.5.webp",
+          "width": 1239,
+          "height": 682
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.6",
+      "year": "2021",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2021-B-MC-2.6.webp",
+          "width": 1235,
+          "height": 474
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.7",
+      "year": "2021",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2021-B-MC-2.7.webp",
+          "width": 1237,
+          "height": 367
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.8",
+      "year": "2021",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2021-B-MC-2.8.webp",
+          "width": 988,
+          "height": 311
+        }
+      ]
+    },
+    {
+      "id": "2021-B-LQ-structured",
+      "year": "2021",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2021-B-LQ-structured-1.webp",
+          "width": 1235,
+          "height": 1124
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.1",
+      "year": "2022",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2022-B-MC-2.1.webp",
+          "width": 1236,
+          "height": 519
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.2",
+      "year": "2022",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2022-B-MC-2.2.webp",
+          "width": 1233,
+          "height": 367
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.3",
+      "year": "2022",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2022-B-MC-2.3.webp",
+          "width": 1234,
+          "height": 620
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.4",
+      "year": "2022",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2022-B-MC-2.4.webp",
+          "width": 1232,
+          "height": 335
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.5",
+      "year": "2022",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2022-B-MC-2.5.webp",
+          "width": 1232,
+          "height": 294
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.6",
+      "year": "2022",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2022-B-MC-2.6.webp",
+          "width": 1233,
+          "height": 402
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.7",
+      "year": "2022",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2022-B-MC-2.7.webp",
+          "width": 1232,
+          "height": 724
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.8",
+      "year": "2022",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2022-B-MC-2.8.webp",
+          "width": 685,
+          "height": 310
+        }
+      ]
+    },
+    {
+      "id": "2022-B-LQ-structured",
+      "year": "2022",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2022-B-LQ-structured-1.webp",
+          "width": 1237,
+          "height": 1563
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.1",
+      "year": "2023",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2023-B-MC-2.1.webp",
+          "width": 1231,
+          "height": 353
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.2",
+      "year": "2023",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2023-B-MC-2.2.webp",
+          "width": 1215,
+          "height": 319
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.3",
+      "year": "2023",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2023-B-MC-2.3.webp",
+          "width": 1224,
+          "height": 329
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.4",
+      "year": "2023",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2023-B-MC-2.4.webp",
+          "width": 1230,
+          "height": 363
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.5",
+      "year": "2023",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2023-B-MC-2.5.webp",
+          "width": 1229,
+          "height": 722
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.6",
+      "year": "2023",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2023-B-MC-2.6.webp",
+          "width": 1233,
+          "height": 222
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.7",
+      "year": "2023",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2023-B-MC-2.7.webp",
+          "width": 1231,
+          "height": 255
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.8",
+      "year": "2023",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-4.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2023-B-MC-2.8.webp",
+          "width": 1231,
+          "height": 368
+        }
+      ]
+    },
+    {
+      "id": "2023-B-LQ-structured",
+      "year": "2023",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2023-B-LQ-structured-1.webp",
+          "width": 1229,
+          "height": 1601
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.1",
+      "year": "2024",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2024-B-MC-2.1.webp",
+          "width": 1241,
+          "height": 608
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.2",
+      "year": "2024",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2024-B-MC-2.2.webp",
+          "width": 1085,
+          "height": 318
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.3",
+      "year": "2024",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2024-B-MC-2.3.webp",
+          "width": 1242,
+          "height": 645
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.4",
+      "year": "2024",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2024-B-MC-2.4.webp",
+          "width": 1230,
+          "height": 715
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.5",
+      "year": "2024",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2024-B-MC-2.5.webp",
+          "width": 1232,
+          "height": 227
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.6",
+      "year": "2024",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2024-B-MC-2.6.webp",
+          "width": 1235,
+          "height": 440
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.7",
+      "year": "2024",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2024-B-MC-2.7.webp",
+          "width": 1238,
+          "height": 515
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.8",
+      "year": "2024",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-4.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2024-B-MC-2.8.webp",
+          "width": 1239,
+          "height": 283
+        }
+      ]
+    },
+    {
+      "id": "2024-B-LQ-Q2",
+      "year": "2024",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2024-B-LQ-Q2-1.webp",
+          "width": 1230,
+          "height": 824
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.1",
+      "year": "2025",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2025-B-MC-2.1.webp",
+          "width": 1231,
+          "height": 386
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.2",
+      "year": "2025",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2025-B-MC-2.2.webp",
+          "width": 1228,
+          "height": 347
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.3",
+      "year": "2025",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2025-B-MC-2.3.webp",
+          "width": 1231,
+          "height": 236
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.4",
+      "year": "2025",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2025-B-MC-2.4.webp",
+          "width": 1229,
+          "height": 1012
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.5",
+      "year": "2025",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-matter-waves",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2025-B-MC-2.5.webp",
+          "width": 1231,
+          "height": 376
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.6",
+      "year": "2025",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2025-B-MC-2.6.webp",
+          "width": 1231,
+          "height": 290
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.7",
+      "year": "2025",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2025-B-MC-2.7.webp",
+          "width": 1231,
+          "height": 338
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.8",
+      "year": "2025",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2025-B-MC-2.8.webp",
+          "width": 1182,
+          "height": 308
+        }
+      ]
+    },
+    {
+      "id": "2025-B-LQ-Q2",
+      "year": "2025",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-cross-topic",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html",
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2025-B-LQ-Q2-1.webp",
+          "width": 1234,
+          "height": 1242
+        }
+      ],
+      "note": "Hydrogen transitions and photoemission"
+    },
+    {
+      "id": "2026-B-MC-2.1",
+      "year": "2026",
+      "number": 1,
+      "label": "2.1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2026-B-MC-2.1.webp",
+          "width": 974,
+          "height": 315
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.2",
+      "year": "2026",
+      "number": 2,
+      "label": "2.2",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2026-B-MC-2.2.webp",
+          "width": 1235,
+          "height": 383
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.3",
+      "year": "2026",
+      "number": 3,
+      "label": "2.3",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2026-B-MC-2.3.webp",
+          "width": 971,
+          "height": 314
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.4",
+      "year": "2026",
+      "number": 4,
+      "label": "2.4",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2026-B-MC-2.4.webp",
+          "width": 1231,
+          "height": 809
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.5",
+      "year": "2026",
+      "number": 5,
+      "label": "2.5",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2026-B-MC-2.5.webp",
+          "width": 1236,
+          "height": 323
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.6",
+      "year": "2026",
+      "number": 6,
+      "label": "2.6",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2026-B-MC-2.6.webp",
+          "width": 1235,
+          "height": 345
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.7",
+      "year": "2026",
+      "number": 7,
+      "label": "2.7",
+      "type": "mc",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2026-B-MC-2.7.webp",
+          "width": 1236,
+          "height": 377
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.8",
+      "year": "2026",
+      "number": 8,
+      "label": "2.8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2026-B-MC-2.8.webp",
+          "width": 563,
+          "height": 308
+        }
+      ]
+    },
+    {
+      "id": "2026-B-LQ-Q2",
+      "year": "2026",
+      "number": 9,
+      "label": "Q.2",
+      "type": "lq",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/2026-B-LQ-Q2-1.webp",
+          "width": 1233,
+          "height": 1453
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B1",
+      "year": "Sample",
+      "number": 1,
+      "label": "B1",
+      "type": "mc",
+      "topic": "atomic-rutherford",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/Sample-B-MC-B1.webp",
+          "width": 1081,
+          "height": 300
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B2",
+      "year": "Sample",
+      "number": 2,
+      "label": "B2",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/Sample-B-MC-B2.webp",
+          "width": 696,
+          "height": 186
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B3",
+      "year": "Sample",
+      "number": 3,
+      "label": "B3",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/Sample-B-MC-B3.webp",
+          "width": 1204,
+          "height": 215
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B4",
+      "year": "Sample",
+      "number": 4,
+      "label": "B4",
+      "type": "mc",
+      "topic": "atomic-bohr",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/Sample-B-MC-B4.webp",
+          "width": 1223,
+          "height": 637
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B5",
+      "year": "Sample",
+      "number": 5,
+      "label": "B5",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/Sample-B-MC-B5.webp",
+          "width": 1218,
+          "height": 208
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B6",
+      "year": "Sample",
+      "number": 6,
+      "label": "B6",
+      "type": "mc",
+      "topic": "atomic-photoelectric",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/Sample-B-MC-B6.webp",
+          "width": 1222,
+          "height": 421
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B7",
+      "year": "Sample",
+      "number": 7,
+      "label": "B7",
+      "type": "mc",
+      "topic": "atomic-cross-topic",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-2.html",
+        "book7/ch02-atomic-models-and-spectra/2-2.html",
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/Sample-B-MC-B7.webp",
+          "width": 1068,
+          "height": 295
+        }
+      ],
+      "note": "Photoelectric effect, electron diffraction and atomic spectra"
+    },
+    {
+      "id": "Sample-B-MC-B8",
+      "year": "Sample",
+      "number": 8,
+      "label": "B8",
+      "type": "mc",
+      "topic": "atomic-nanomaterials",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/Sample-B-MC-B8.webp",
+          "width": 1223,
+          "height": 218
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-LQ-B9",
+      "year": "Sample",
+      "number": 9,
+      "label": "B9",
+      "type": "lq",
+      "topic": "atomic-microscopy",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "crops": [
+        {
+          "path": "practice/electives/atomic-world/Sample-B-LQ-B9-1.webp",
+          "width": 1230,
+          "height": 1582
+        }
+      ]
+    }
+  ],
+  "schemes": {
+    "2012": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2012-scheme.webp",
+        "width": 919,
+        "height": 1257
+      },
+      "mcKeys": "DABCCABD"
+    },
+    "2013": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2013-scheme.webp",
+        "width": 928,
+        "height": 1265
+      },
+      "mcKeys": "DCCDABBA"
+    },
+    "2014": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2014-scheme.webp",
+        "width": 928,
+        "height": 1265
+      },
+      "mcKeys": "ADCCDBAB"
+    },
+    "2015": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2015-scheme.webp",
+        "width": 919,
+        "height": 1257
+      },
+      "mcKeys": "DADBCCAB"
+    },
+    "2016": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2016-scheme.webp",
+        "width": 919,
+        "height": 1257
+      },
+      "mcKeys": "CDCBBDAA"
+    },
+    "2017": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2017-scheme.webp",
+        "width": 928,
+        "height": 1265
+      },
+      "mcKeys": "BACCBAAD"
+    },
+    "2018": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2018-scheme.webp",
+        "width": 1033,
+        "height": 1033
+      },
+      "mcKeys": "CDDACBCB"
+    },
+    "2019": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2019-scheme.webp",
+        "width": 928,
+        "height": 1265
+      },
+      "mcKeys": "CDABADBA"
+    },
+    "2020": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2020-scheme.webp",
+        "width": 928,
+        "height": 1265
+      },
+      "mcKeys": "CCBDAABD"
+    },
+    "2021": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2021-scheme.webp",
+        "width": 934,
+        "height": 1297
+      },
+      "mcKeys": "CADBCADB"
+    },
+    "2022": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2022-scheme.webp",
+        "width": 870,
+        "height": 1185
+      },
+      "mcKeys": "ADCABDCB"
+    },
+    "2023": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2023-scheme.webp",
+        "width": 928,
+        "height": 1265
+      },
+      "mcKeys": "BACADABC"
+    },
+    "2024": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2024-scheme.webp",
+        "width": 1047,
+        "height": 1219
+      },
+      "mcKeys": "CAADCBBD"
+    },
+    "2025": {
+      "crop": {
+        "path": "practice/electives/atomic-world/2025-scheme.webp",
+        "width": 981,
+        "height": 1249
+      },
+      "mcKeys": "DCACABDB"
+    }
+  }
+}

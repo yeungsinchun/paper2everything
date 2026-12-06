@@ -720,7 +720,11 @@
           "published": "practice/electives/crops/PHY16011121.webp",
           "sha256": "c66e465a999baee2e5987b8cb92fcea66c89506abb7393c208c3beccce72736c"
         }
-      }
+      },
+      "notices": {
+        "stem": "INCOMPLETE QUESTION: The planetary-path diagram is absent from the available scan. Do not attempt this item."
+      },
+      "incomplete": true
     },
     "PHY16011123": {
       "bank": "QB_E101",
@@ -1178,7 +1182,11 @@
           "published": "practice/electives/crops/PHY16021122.webp",
           "sha256": "42c1cbe95d50a5f22247c7a0edf9782bfc823382cb464ca9f725181609387f9c"
         }
-      }
+      },
+      "notices": {
+        "stem": "INCOMPLETE QUESTION: Option C is unreadable in the available scan. Do not attempt this item."
+      },
+      "incomplete": true
     },
     "PHY16021130": {
       "bank": "QB_E102",
@@ -1395,6 +1403,9 @@
           "published": "practice/electives/crops/PHY16023106.ans.webp",
           "sha256": "a68e38cfc372ff27ecaa5b7c20af1af7a1bdea6d29b73ed28a46d266b96c8dd8"
         }
+      },
+      "notices": {
+        "answer": "SOURCE RENDER LIMIT: Some mathematical symbols in part (a)(i) are malformed. This preview retains the available scan without guessing replacements."
       }
     },
     "PHY16023109": {
@@ -1445,6 +1456,9 @@
           "published": "practice/electives/crops/PHY16023109.ans.webp",
           "sha256": "82c0fd70d3cc9d36e791700864767f0b0fb48b6b691fb3d39da307956aadbe44"
         }
+      },
+      "notices": {
+        "answer": "SOURCE RENDER LIMIT: Some mathematical symbols in part (a) are malformed. This preview retains the available scan without guessing replacements."
       }
     },
     "PHY16023113": {
@@ -1826,6 +1840,9 @@
           "published": "practice/electives/crops/PHY16033106.ans.webp",
           "sha256": "f540aed7275409674763a1067f17c12890235947d5eff7d7c0986f1bb73ea8fb"
         }
+      },
+      "notices": {
+        "answer": "SOURCE RENDER LIMIT: Some mathematical symbols in part (c) are malformed. This preview retains the available scan without guessing replacements."
       }
     },
     "PHY16033108": {
@@ -3399,6 +3416,9 @@
           "published": "practice/electives/crops/PHY18013105.ans.webp",
           "sha256": "bdd34f8b5798183c773b9b20dd49d663ffe552152d24949575f6824223e2e5f2"
         }
+      },
+      "notices": {
+        "stem": "SOURCE RENDER LIMIT: The parenthetical Chinese term after \"Halogen ovens\" is blank in the scan. The English question remains visible."
       }
     },
     "PHY18021101": {
@@ -3653,6 +3673,13 @@
           "published": "practice/electives/crops/PHY18023106.ans.webp",
           "sha256": "e8200a437768a7b248bea70fe6c1642b284b5ad1be9de82240e1e9e554b915bf"
         }
+      },
+      "notices": {
+        "answer": "This scan omits the table values in part (b) and the answer to part (c). The source supplement restores available text and data. Three equation objects remain unavailable."
+      },
+      "supplement": {
+        "path": "practice/electives/crops/PHY18023106-supplement.webp",
+        "caption": "Source supplement: part (c) and table values for part (b)"
       }
     },
     "PHY18031106": {
@@ -5215,6 +5242,9 @@
           "published": "practice/electives/crops/PHY19031122.webp",
           "sha256": "6efcb3dea4e1f6c50fc827b80fa55ef5085cfd065bbffe186d32d63b47aa897a"
         }
+      },
+      "notices": {
+        "stem": "SOURCE RENDER LIMIT: The parenthetical Chinese term after \"oesophagus\" is blank in the scan. The English question remains visible."
       }
     },
     "PHY19031135": {
@@ -5506,5 +5536,21 @@
         }
       }
     }
+  },
+  "qbTopics": {
+    "book6/ch01-a-cosmic-journey": "Book 6 · Ch.1 A cosmic journey",
+    "book6/ch02-modelling-the-universe": "Book 6 · Ch.2 Modelling the universe",
+    "book6/ch03-orbital-motions-under-gravity": "Book 6 · Ch.3 Orbital motions under gravity",
+    "book6/ch04-starlight-messengers-from-the-stars": "Book 6 · Ch.4 Starlight: messengers from the stars",
+    "book7/ch01-photoelectric-effect": "Book 7 · Ch.1 Photoelectric effect",
+    "book7/ch02-atomic-models-and-spectra": "Book 7 · Ch.2 Atomic models and spectra",
+    "book7/ch03-nanotechnology": "Book 7 · Ch.3 Nanotechnology",
+    "book8/ch01-lighting": "Book 8 · Ch.1 Lighting",
+    "book8/ch02-cooking-and-air-conditioning": "Book 8 · Ch.2 Cooking and air conditioning",
+    "book8/ch03-buildings-and-transportation": "Book 8 · Ch.3 Buildings and transportation",
+    "book8/ch04-different-sources-of-energy": "Book 8 · Ch.4 Different sources of energy",
+    "book9/ch01-vision-and-hearing": "Book 9 · Ch.1 Vision and hearing",
+    "book9/ch02-non-ionizing-medical-imaging": "Book 9 · Ch.2 Non-ionizing medical imaging",
+    "book9/ch03-ionizing-medical-imaging": "Book 9 · Ch.3 Ionizing medical imaging"
   }
 }

@@ -5,7 +5,11 @@
 The compiler uses Node.js built-ins only.
 It reads `book.html`, `components/*.html`, `books.json`, and `pages/book*/**/*.html`.
 It writes the same routes under `../notes/`, plus the `notes/js/path-manifest.json` picker inventory.
-It does not write `book.html`, component files, or page sources.
+It reads `../practice/electives.json` and `../practice/atomic-world.json` to generate elective practice in Books 6–9.
+The `<!-- elective-practice -->` slot marks where the compiler inserts each lesson's decks.
+The compiler also generates `../notes/qb/data/electives.json` from these inputs.
+Edit the reviewed practice inputs, not the generated catalog or decks.
+It does not write `book.html`, component files, page sources, or reviewed practice inputs.
 The output contains complete HTML and works without JavaScript for navigation and notes.
 The compiler never inserts or hides navigation at browser runtime.
 The compiler inserts the generated-file notice only into generated pages.

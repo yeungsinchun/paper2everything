@@ -66,9 +66,10 @@ This change does not publish other Paper 2 reviews.
 Book 7 labels HKDSE and QB questions separately in each deck and in the question-sheet export.
 The export includes both parts of the one split DSE question.
 
-The [elective catalog](../paper2notes/notes/qb/data/electives.json) supplies shared crop paths and lesson mappings.
+The book compiler generates the [elective catalog](../paper2notes/notes/qb/data/electives.json) and lesson practice from the reviewed inputs.
 Do not add another DSE copy to the core Paper 1 stores.
-The `atomic-world:mc` and `atomic-world:lq` slots expand inside the existing Book 7 decks at build time.
+The `elective-practice` slot expands into practice decks for Books 6–9 at build time.
+`paper2notes/practice/atomic-world.json` supplies the reviewed Atomic World placements and schemes.
 The local review record holds source and crop provenance outside the served tree.
 I compared the 128 MC images, 17 LQ image parts and 14 schemes pixel by pixel with the accepted 170-page PDF.
 The site restores the clipped baseline of option D for 2023 question 2.1 from its source page.
@@ -87,8 +88,11 @@ Across those two sets, 16 MC questions are ungraded and two LQ questions show a 
 LQ decks reveal the available scheme on request and never add MC answer buttons.
 The new practice sections use their lesson topic instead of showing an invented learning-objective label, “LO 0”.
 
-The reviewed mapping lives in `paper2notes/practice/electives.json`.
+The reviewed QB mapping lives in `paper2notes/practice/electives.json`.
 It records the source files, page numbers, keys, crop rectangles, and content hashes.
+Edit this manifest for QB placements, crop notices, and supplements.
+Run `node paper2notes/scripts/build-books.mjs` to regenerate both the catalog and lesson decks.
+The compiler's `--check` mode rejects stale copies.
 The source items live in `paper2db/qb-web-ui-staging/qb/items/QB_E*.json`.
 The published scans live in `paper2notes/notes/practice/electives/crops/`.
 I removed parser labels and white outer margins from the existing source images.
@@ -187,55 +191,12 @@ Overview, map, and summary pages link to practice rather than containing questio
 | `book9/index.html` | 0 | 0 |
 
 Book 7's counts combine QB and DSE. Each lesson has 2 QB MC and 1 QB LQ.
-The other lessons use QB only. All 41 elective lessons show **208 MC and 55 LQ placements** in total.
+The other lessons use QB only. All 41 elective lessons show **213 MC and 57 LQ placements** in total.
 
 ## Reviewed QB mappings
 
-The item records supply the original bank, document, page numbers, and hashes for every identifier below.
-
-| Lesson | MC source identifiers | LQ source identifiers | Scope note |
-| --- | --- | --- | --- |
-| `book6/ch01-a-cosmic-journey/1-1.html` | `PHY16011107`, `PHY16011111` | `PHY16033106` | The long question also uses stellar parallax from Section 4.1. Focus here on distance units in part (b). |
-| `book6/ch01-a-cosmic-journey/1-2.html` | `PHY16011109`, `PHY16011116` | No source | No long-question source exists for this section yet. Multiple-choice practice is available above. |
-| `book6/ch02-modelling-the-universe/2-1.html` | `PHY16011121`, `PHY16011123` | `PHY16013104` | Focus on apparent planetary motion in part (a). The remaining parts compare the models in Sections 2.2–2.3. |
-| `book6/ch02-modelling-the-universe/2-2.html` | `PHY16011101`, `PHY16011124` | `PHY16013102` | The long question also uses Galileo’s observations from Section 2.3. |
-| `book6/ch02-modelling-the-universe/2-3.html` | `PHY16011104`, `PHY16011126` | `PHY16013103` | — |
-| `book6/ch03-orbital-motions-under-gravity/3-1.html` | `PHY16021108`, `PHY16021109` | `PHY16023113` | — |
-| `book6/ch03-orbital-motions-under-gravity/3-2.html` | `PHY16021122`, `PHY16021130` | `PHY16023105` | — |
-| `book6/ch03-orbital-motions-under-gravity/3-3.html` | `PHY16021118`, `PHY16021145` | `PHY16023109` | — |
-| `book6/ch03-orbital-motions-under-gravity/3-4.html` | `PHY16021102`, `PHY16021134` | `PHY16023106` | — |
-| `book6/ch04-starlight-messengers-from-the-stars/4-1.html` | `PHY16031105`, `PHY16031111` | `PHY16033106` | — |
-| `book6/ch04-starlight-messengers-from-the-stars/4-2.html` | `PHY16031106`, `PHY16031117` | `PHY16033104` | — |
-| `book6/ch04-starlight-messengers-from-the-stars/4-3.html` | `PHY16031101`, `PHY16031103` | `PHY16033108` | — |
-| `book7/ch01-photoelectric-effect/1-1.html` | `PHY17011101`, `PHY17011121` | `PHY17013103` | — |
-| `book7/ch01-photoelectric-effect/1-2.html` | `PHY17011120`, `PHY17011128` | `PHY17013110` | — |
-| `book7/ch02-atomic-models-and-spectra/2-1.html` | `PHY17021101`, `PHY17021107` | `PHY17023103` | — |
-| `book7/ch02-atomic-models-and-spectra/2-2.html` | `PHY17021111`, `PHY17021124` | `PHY17023117` | — |
-| `book7/ch02-atomic-models-and-spectra/2-3.html` | `PHY17021109`, `PHY17021125` | `PHY17023107` | — |
-| `book7/ch03-nanotechnology/3-1.html` | `PHY17021113`, `PHY17021130` | `PHY17033101` | The long question also applies matter waves to the microscopes in Section 3.2. |
-| `book7/ch03-nanotechnology/3-2.html` | `PHY17031108`, `PHY17031114` | `PHY17033105` | — |
-| `book7/ch03-nanotechnology/3-3.html` | `PHY17031112`, `PHY17031113` | `PHY17033103` | — |
-| `book7/ch03-nanotechnology/3-4.html` | `PHY17031104`, `PHY17031117` | `PHY17033104` | — |
-| `book8/ch01-lighting/1-1.html` | `PHY18011120`, `PHY18011124` | `PHY18013105` | The long question applies end-use efficiency in part (b). It also uses cooking methods from Section 2.1. |
-| `book8/ch01-lighting/1-2.html` | `PHY18021101`, `PHY18021105` | `PHY18023104` | The long question also includes illumination calculations from Section 1.3. |
-| `book8/ch01-lighting/1-3.html` | `PHY18021109`, `PHY18021113` | `PHY18023106` | — |
-| `book8/ch02-cooking-and-air-conditioning/2-1.html` | `PHY18011101`, `PHY18011104` | `PHY18013103` | — |
-| `book8/ch02-cooking-and-air-conditioning/2-2.html` | `PHY18011102`, `PHY18011107` | `PHY18013101` | — |
-| `book8/ch03-buildings-and-transportation/3-1.html` | `PHY18031107`, `PHY18031113` | `PHY18033102` | — |
-| `book8/ch03-buildings-and-transportation/3-2.html` | `PHY18031106`, `PHY18031110` | `PHY18033101` | — |
-| `book8/ch04-different-sources-of-energy/4-1.html` | `PHY18041110`, `PHY18041111` | `PHY18043102` | Focus on electricity generation and energy conversion in part (a). Later parts extend to hydroelectric power in Section 4.2. |
-| `book8/ch04-different-sources-of-energy/4-2.html` | `PHY18041101`, `PHY18041102` | `PHY18043103` | — |
-| `book8/ch04-different-sources-of-energy/4-3.html` | `PHY18041114`, `PHY18041127` | `PHY18043105` | — |
-| `book9/ch01-vision-and-hearing/1-1.html` | `PHY19011111`, `PHY19011112` | `PHY19013106` | — |
-| `book9/ch01-vision-and-hearing/1-2.html` | `PHY19021111`, `PHY19021114` | `PHY19023104` | — |
-| `book9/ch02-non-ionizing-medical-imaging/2-1.html` | `PHY19031116`, `PHY19031118` | `PHY19033112` | The long question compares X-ray and ultrasound imaging. Detailed methods follow in Sections 2.2 and 3.1. |
-| `book9/ch02-non-ionizing-medical-imaging/2-2.html` | `PHY19021110`, `PHY19021123` | `PHY19023105` | — |
-| `book9/ch02-non-ionizing-medical-imaging/2-3.html` | `PHY19011115`, `PHY19011119` | `PHY19013102` | — |
-| `book9/ch03-ionizing-medical-imaging/3-1.html` | `PHY19031101`, `PHY19031110` | `PHY19033108` | — |
-| `book9/ch03-ionizing-medical-imaging/3-2.html` | `PHY19031107`, `PHY19031117` | `PHY19033105` | — |
-| `book9/ch03-ionizing-medical-imaging/3-3.html` | `PHY19031102`, `PHY19031109` | `PHY19033102` | — |
-| `book9/ch03-ionizing-medical-imaging/3-4.html` | `PHY19031119`, `PHY19031135` | `PHY19033106` | — |
-| `book9/ch03-ionizing-medical-imaging/3-5.html` | `PHY19031115`, `PHY19031122` | `PHY19033112` | — |
+The [review manifest](../paper2notes/practice/electives.json) records all lesson selections and scope notes.
+Each item record preserves the original bank, document, page numbers, and hashes.
 
 ## Validation
 
