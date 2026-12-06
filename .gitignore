@@ -19,6 +19,11 @@ paper2notes/dse-classified/
 paper2notes/notes/_local/
 paper2notes/notes/**/_local/
 paper2notes/notes/_source/**/_scratch/
+# Public DSE and QB crops materialized at build/dev time from GCS
+# (tracked manifest: paper2notes/assets/public-crops.manifest.json; keep notes/dse/availability.json tracked)
+paper2notes/notes/qb/crops/
+paper2notes/notes/dse/mc/
+paper2notes/notes/dse/lq/
 paper2notes/bk2-*.png
 paper2notes/bk4-*.png
 

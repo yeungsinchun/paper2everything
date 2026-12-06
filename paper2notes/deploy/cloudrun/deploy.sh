@@ -41,6 +41,17 @@ else
 fi
 if [ ! -d "$repo_root/$notes_src/book5" ]; then echo "deploy: $notes_src/book5 missing under $repo_root" >&2; exit 1; fi
 
+# Fetch and hash-verify public DSE and QB crops from GCS before compiling and building.
+crop_fetcher="$maybe_p2n/scripts/build/fetch-public-crops.mjs"
+if [ -f "$crop_fetcher" ]; then
+  if [ "${P2E_SKIP_CROP_FETCH:-0}" = "1" ]; then
+    node "$crop_fetcher" --repo-root "$repo_root" --check-manifest --verify-only
+  else
+    node "$crop_fetcher" --repo-root "$repo_root" --check-manifest
+    node "$crop_fetcher" --repo-root "$repo_root"
+  fi
+fi
+
 # Compile authoritative book slots before footer injection and image creation.
 node "$maybe_p2n/scripts/build-books.mjs"
 
@@ -71,8 +82,8 @@ gcloud run deploy "$SERVICE" --project "$PROJECT_ID" --region "$REGION" \
 
 url="$(gcloud run services describe "$SERVICE" --project "$PROJECT_ID" --region "$REGION" \
   --format='value(status.url)')"
-# Book entries, then one file from each shared folder every book links.
-for path in "/" "/book2/" "/book4/" "/book5/" "/css/notes.css" "/js/checks.js" "/vendor/katex/katex.min.js" "/vendor/three/three.min.js"; do
+# Book entries, shared assets, and representative GCS-fetched public DSE/QB crops.
+for path in "/" "/book2/" "/book4/" "/book5/" "/qb/" "/css/notes.css" "/js/checks.js" "/vendor/katex/katex.min.js" "/vendor/three/three.min.js" "/dse/mc/25/2022_q31.png" "/book5/_local/dse/mc/25/2022_q31.png" "/qb/crops/dse-mc/2012_q1.webp" "/qb/crops/qb/PHY15011101.webp"; do
   echo "deploy: verifying $url$path"
   ok=0
   for _ in 1 2 3 4 5; do

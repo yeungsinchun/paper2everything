@@ -105,6 +105,15 @@ if [ -d "$P2DB/output" ]; then
   echo "  note: paper2db/output present"
 fi
 
+# 2.5) Materialized GCS public snapshot under paper2notes/notes/dse/{mc,lq}
+#      (populated by `node paper2notes/scripts/build/fetch-public-crops.mjs`).
+if [ "$found" -eq 0 ] && { [ -d "$ROOT/notes/dse/mc" ] || [ -d "$ROOT/notes/dse/lq" ]; }; then
+  echo "  source: paper2notes/notes/dse (materialized from GCS manifest)"
+  if [ -d "$ROOT/notes/dse/mc" ]; then sync_sections "$ROOT/notes/dse/mc" "$LOCAL/mc"; fi
+  if [ -d "$ROOT/notes/dse/lq" ]; then sync_sections "$ROOT/notes/dse/lq" "$LOCAL/lq"; fi
+  found=1
+fi
+
 # 3) Legacy snapshot in paper2notes (gitignored, present only on some disks)
 if [ "$found" -eq 0 ] && [ -d "$ROOT/dse-classified" ]; then
   echo "  fallback: paper2notes/dse-classified snapshot"

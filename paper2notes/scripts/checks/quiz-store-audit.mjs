@@ -36,6 +36,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { manifestPathSet } from "../build/fetch-public-crops.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = resolve(HERE, "..", "..", "..");
@@ -173,6 +174,7 @@ export function auditAgainstStore({ notesDir = NOTES_DIR, storePath = MC_STORE, 
   }
   const store = loadStore(storePath);
   const storePath_ = relative(root, storePath);
+  const manifestPaths = manifestPathSet(root);
 
   /* rule 1 */
   let slides = 0;
@@ -186,11 +188,13 @@ export function auditAgainstStore({ notesDir = NOTES_DIR, storePath = MC_STORE, 
       }
       if (/^(https?:)?\/\//.test(slide.src) || slide.src.startsWith("data:")) continue;
       const tracked = trackedCrop(file, slide.src, notesDir);
-      if (!existsSync(tracked)) {
+      const trackedRel = relative(root, tracked).split(sep).join("/");
+      const inManifest = manifestPaths ? manifestPaths.has(trackedRel) : false;
+      if (!existsSync(tracked) && !inManifest) {
         problems.push({
           kind: "dse-slide-image-missing",
           where: rel,
-          detail: `slide ${slide.id} points at ${slide.src}, but ${relative(root, tracked)} is not published`,
+          detail: `slide ${slide.id} points at ${slide.src}, but ${trackedRel} is not published (missing on disk and in public-crops.manifest.json)`,
         });
       }
     }
