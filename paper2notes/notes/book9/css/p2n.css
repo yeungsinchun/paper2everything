@@ -329,14 +329,6 @@ figure.fig figcaption b {
   box-shadow: var(--edge);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast), background var(--dur-fast);
 }
-.stage .stage-replay::before {
-  content: "";
-  width: 1.1em;
-  height: 1.1em;
-  background: var(--teal-600);
-  -webkit-mask: url("https://unpkg.com/lucide-static@0.468.0/icons/rotate-ccw.svg") center/contain no-repeat;
-  mask: url("https://unpkg.com/lucide-static@0.468.0/icons/rotate-ccw.svg") center/contain no-repeat;
-}
 .stage .stage-replay:hover { background: var(--teal-50); border-color: var(--teal-300); }
 .stage .stage-replay:active { transform: translateY(3px); box-shadow: none; }
 
