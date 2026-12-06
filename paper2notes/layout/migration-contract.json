@@ -3347,12 +3347,16 @@
     },
     "book3/ch07-lenses/19-1.html": {
       "type": "section",
-      "contentSha256": "6dbb4f0abd4dcff4562ce3eebdc28d7c236277b2a0e6a7f3e8c8102ce5839d25",
+      "contentSha256": "27ab76be4e0a989fcd4852dbe44a8811bebc17cfd2b823b35649a0e48d72bac5",
       "ids": [
         "model",
         "basics-of-lenses-diagram",
         "lens-rays-title",
         "lens-rays-desc",
+        "basic-converging-light",
+        "lens-basics-diverging-title",
+        "lens-basics-diverging-desc",
+        "basic-diverging-light",
         "basics-of-lenses-definition",
         "basics-of-lenses-formula",
         "apply",
@@ -3399,9 +3403,9 @@
         "../js/quiz-data.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "353dcee4a164ce8e2c12aac61560308626fe1eab59f7d83706ad06d7354857a1",
-      "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
+      "scriptsSha256": "a5dc9682f714cd22554d54931b1538d81b6c5fd2680c41e4c93cfdd1492dddac",
+      "normalizedContentSha256": "4f7549dff03e0605d3db142da4115f6b07b21e85fbcfae8d64c9cbf565ac9982",
+      "normalizedScriptsSha256": "f52dc90be795cd9144023f6c6547064c06709fc1e20e4508f169b8bcea2753ec",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
