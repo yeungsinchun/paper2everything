@@ -10,10 +10,11 @@
         naturalWidth 0, so the student sees a broken image where the question
         should be.
         Chapter pages reference crops as ../_local/dse/<kind>/<section>/<file>.
-        notes/_local/ is gitignored and the Cloud Run image fills it at build
-        time (deploy/cloudrun/Dockerfile copies notes/dse/* into _local/dse),
-        so the tracked file that must exist is the notes/dse/ one. This check
-        resolves the src through that same mapping.
+        notes/_local/ is gitignored, and the Cloud Run image serves those URLs
+        from the single hash-verified notes/dse/ tree (nginx.conf rewrites
+        /_local/dse/* and /book<N>/_local/dse/* to /dse/*), so the file that
+        must exist is the notes/dse/ one. This check resolves the src through
+        that same mapping.
 
      2. dse-mc-key-not-in-store / dse-mc-key-unsupported /
         dse-mc-key-disagrees-with-store
@@ -109,8 +110,8 @@ export function quizKeys(scriptHtml) {
 /* ---------- rule 1: the crop a slide points at must be published ---------- */
 
 /* notes/book5/_local/dse/mc/25/pp_q35.png -> notes/dse/mc/25/pp_q35.png.
-   That is the file the Docker image copies into place, so it is the one that
-   has to be committed. A src outside any _local/dse/ path is checked as-is. */
+   That is the file the image serves through the nginx rewrite, so it is the one
+   that has to exist. A src outside any _local/dse/ path is checked as-is. */
 export function trackedCrop(pageFile, src, notesDir = NOTES_DIR) {
   const abs = resolve(dirname(pageFile), src.split(/[?#]/)[0]);
   const parts = relative(notesDir, abs).split(sep).filter(Boolean);

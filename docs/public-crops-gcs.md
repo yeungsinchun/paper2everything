@@ -19,10 +19,10 @@ No live IAM change, separate managed folder, bucket modification, cloud deletion
 
 ## Storage Coverage vs Approved Public Website Build
 
-Storage coverage in `p2e-derived-152505675251` (10,500 verified unique objects) is explicitly separated from website build publication (`assets[]`, 1,756 paths / 1,748 unique objects):
+Storage coverage in `p2e-derived-152505675251` (11,089 verified unique objects) is explicitly separated from website build publication (`assets[]`, 1,756 paths / 1,748 unique objects):
 
 - **Approved public website build (`assets[]`):** ONLY currently published DSE Paper I MC/LQ crops, currently linked compiled topic PDFs, and currently published `/qb/` crops (`QB_501–503` + DSE MC/LQ). Every entry carries topic classification (`topics[]`) and stable source identity (`source_identity`).
-- **Private storage only (NOT baked into the public website):** 8,752 additional unique objects belonging to unpublished publisher QB banks and staging crops remain in the single private bucket and are never inferred as approved for website publication.
+- **Private storage only (NOT baked into the public website):** 9,341 additional unique objects remain in the single private bucket and are never inferred as approved for website publication: 8,752 unpublished publisher QB bank / staging objects, plus the 589 stored Paper 2 E01–E04 question and context parts whose website wiring is owned by `fm/p2e-elective-exam-practice-i1-clean`.
 
 ### Approved Website Build Inventory by Category
 
@@ -80,8 +80,9 @@ Merged metadata in `paper2db/metadata/p2/index.json` (PR https://github.com/yeun
 - **14 excluded Atomic World (E02) LQ marking-scheme crops**, recorded separately under `planned_electives.excluded_marking_schemes` with `approved_for_public_delivery: false` (preserved privately unless separately approved).
 
 Key contract invariants enforced by `fetch-public-crops.mjs --check-manifest`:
-- **Decoded RGB vs encoded-object hash distinction:** `image_rgb_sha256` hashes decoded RGB pixels; GCS object keys `v1/sha256/<encoded_sha256>` hash raw encoded file bytes. Both identities are retained separately (`encoded_sha256` and `gcs_key` remain `null` until actual upload — no invented live URIs). Upon future upload, ingestion must decode each encoded object and verify exact `width`, `height`, and `image_rgb_sha256`.
-- **Live bucket gap:** 0 of the 589 authorized Paper 2 question/context parts are currently stored in `p2e-derived-152505675251` (all 10,500 live objects belong to pre-PR-#177 Paper 1 and QB assets). Uploading them requires explicit cloud-write approval.
+- **Decoded RGB vs encoded-object hash distinction:** `image_rgb_sha256` hashes decoded RGB pixels; GCS object keys `v1/sha256/<encoded_sha256>` hash raw encoded file bytes. Both identities are recorded separately, and every stored item also carries `md5`, `size`, `format`, `content_type`, and `gcs_generation`.
+- **Storage status:** all 589 authorized Paper 2 question/context PNG parts (129,926,154 bytes) are stored create-only (`ifGenerationMatch=0`) in `p2e-derived-152505675251` under `v1/sha256/<encoded_sha256>`, and each was read back generation-pinned and verified against both hashes. `planned_electives.totals.present_in_gcs_derived_bucket` is 589 and `missing_from_gcs_derived_bucket` is 0. The 14 excluded E02 marking-scheme crops were not uploaded (`planned_electives.excluded_marking_schemes.approved_for_public_delivery: false`).
+- **Website build boundary:** stored Paper 2 parts are NOT in `assets[]`, so they never enter the Cloud Run image until the Book 6–9 consumers land.
 - **Consumer ownership:** Branch `fm/p2e-elective-exam-practice-i1-clean` owns Book 6–9 decks, electives catalog, and `/qb/` elective views. This PR avoids duplicating those consumers or modifying Book 6–9 layout pages or `paper2db/metadata/p2/`.
 
 ## Build, Local Preview, and Verification

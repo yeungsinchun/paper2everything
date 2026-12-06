@@ -16,9 +16,8 @@
  *   --manifest <path>       Manifest JSON path (default: paper2notes/assets/public-crops.manifest.json)
  *   --repo-root <path>      Monorepo root (default: auto-detected from script location)
  *   --notes-dir <path>      Override notes directory (default: <repo-root>/paper2notes/notes)
- *   --category <c1,c2>      Comma-separated subset of categories to process
  *   --check-manifest        Validate manifest structure, arithmetic, and catalog coverage
- *   --verify-only           Verify all selected assets exist on disk with exact SHA-256 (offline)
+ *   --verify-only           Verify every manifest asset exists on disk with exact SHA-256 (offline)
  *   --source-dir <path>     Hydrate from a local content-addressed directory (<dir>/<gcs_key>)
  *   --cache-dir <path>      Local content-addressed cache directory (or env P2E_CROP_CACHE_DIR)
  *   --api-base <url>        Override GCS JSON API base (default: https://storage.googleapis.com/storage/v1/b)
@@ -34,13 +33,14 @@ import {
   mkdirSync,
   readFileSync,
   readdirSync,
+  realpathSync,
   renameSync,
   statSync,
   unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_REPO_ROOT = resolve(__dirname, "../../..");
@@ -51,6 +51,8 @@ export const MANIFEST_SCHEMA = "paper2notes.public-crops-manifest.v1";
 const ALLOWED_PREFIXES = ["paper2notes/notes/dse/", "paper2notes/notes/qb/crops/"];
 const FORBIDDEN_SEGMENTS = new Set(["..", ".", "_local", "_source"]);
 const SHA256_RE = /^[0-9a-f]{64}$/;
+const BASE64_MD5_RE = /^[A-Za-z0-9+/]{22}==$/;
+const CONTENT_TYPE_BY_FORMAT = { png: "image/png", webp: "image/webp", pdf: "application/pdf" };
 const TOKEN_TTL_MS = 35 * 60 * 1000;
 
 export function resolveManifestPath(repoRoot = DEFAULT_REPO_ROOT, override = null) {
@@ -283,15 +285,26 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   if (summary.unique_object_bytes !== uniqueBytes) {
     errors.push(`summary.unique_object_bytes (${summary.unique_object_bytes}) !== ${uniqueBytes}`);
   }
-  for (const [cat, stat] of Object.entries(catCounts)) {
-    const rec = summary.by_category?.[cat];
-    if (!rec) {
-      errors.push(`summary.by_category missing ${cat}`);
-      continue;
+  for (const field of ["by_category", "by_format"]) {
+    const group = field === "by_category" ? catCounts : fmtCounts;
+    const declared = summary[field] || {};
+    for (const [key, stat] of Object.entries(group)) {
+      const rec = declared[key];
+      if (!rec) {
+        errors.push(`summary.${field} missing ${key}`);
+        continue;
+      }
+      if (rec.paths !== stat.paths || rec.unique_objects !== stat.hashes.size || rec.bytes !== stat.bytes) {
+        errors.push(`summary.${field}.${key} does not match assets[] totals`);
+      }
     }
-    if (rec.paths !== stat.paths || rec.unique_objects !== stat.hashes.size || rec.bytes !== stat.bytes) {
-      errors.push(`summary.by_category.${cat} does not match assets[] totals`);
+    for (const key of Object.keys(declared)) {
+      if (!group[key]) errors.push(`summary.${field} declares ${key} but assets[] has none`);
     }
+  }
+  const deduplicatedPaths = assets.length - uniqueSizes.size;
+  if (summary.deduplicated_paths !== deduplicatedPaths) {
+    errors.push(`summary.deduplicated_paths (${summary.deduplicated_paths}) !== assets.length - unique_objects (${deduplicatedPaths})`);
   }
 
   // Verify /qb/ catalog JSON crop references are 100% covered by the manifest
@@ -315,12 +328,134 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
     }
   }
 
-  // Verify planned_electives stays synchronized with paper2db/metadata/p2/index.json
-  // and enforces the 589 authorized question/context parts (excluding the 14 E02 schemes).
+  // Verify planned_electives storage fields, per-elective totals, and (when the
+  // Paper 2 metadata index is present) synchronization with paper2db/metadata/p2/index.json.
+  const pe = manifest.planned_electives;
   const p2IndexPath = join(repoRoot, "paper2db", "metadata", "p2", "index.json");
-  if (existsSync(p2IndexPath) && manifest.planned_electives) {
+  let plannedStoredObjects = 0;
+  let plannedStoredBytes = 0;
+  if (pe) {
+    const electiveCounts = new Map(
+      (pe.electives || []).map((e) => [e.elective, { present: 0, missing: 0 }]),
+    );
+    const storedHashes = new Set();
+    if (!Array.isArray(pe.items)) {
+      errors.push("planned_electives.items must be an array");
+    } else {
+      for (let i = 0; i < pe.items.length; i += 1) {
+        const it = pe.items[i];
+        if (it.role !== "question" && it.role !== "context") {
+          errors.push(`planned_electives.items[${i}] (${it.source_id}) has non-authorized role ${JSON.stringify(it.role)}`);
+        }
+        if (!SHA256_RE.test(String(it.image_rgb_sha256 || ""))) {
+          errors.push(`planned_electives.items[${i}] (${it.source_id}) missing valid decoded image_rgb_sha256`);
+        }
+        if (!Number.isInteger(it.part) || it.part < 1) {
+          errors.push(`planned_electives.items[${i}] (${it.source_id}) missing valid 1-based part order`);
+        }
+        const counts = electiveCounts.get(it.elective);
+        if (!counts) {
+          errors.push(`planned_electives.items[${i}] (${it.source_id}) uses undeclared elective ${JSON.stringify(it.elective)}`);
+        }
+        if (it.delivery_status === "stored-verified-in-gcs") {
+          plannedStoredObjects += 1;
+          if (counts) counts.present += 1;
+          if (!SHA256_RE.test(String(it.encoded_sha256 || ""))) {
+            errors.push(`planned_electives.items[${i}] (${it.source_id}) has invalid encoded_sha256: ${JSON.stringify(it.encoded_sha256)}`);
+          }
+          if (it.gcs_key !== `${keyPrefix}${it.encoded_sha256}`) {
+            errors.push(`planned_electives.items[${i}] (${it.source_id}) gcs_key ${JSON.stringify(it.gcs_key)} !== ${keyPrefix}${it.encoded_sha256}`);
+          }
+          if (!BASE64_MD5_RE.test(String(it.md5 || ""))) {
+            errors.push(`planned_electives.items[${i}] (${it.source_id}) has invalid md5: ${JSON.stringify(it.md5)}`);
+          }
+          if (!Number.isInteger(it.size) || it.size <= 0) {
+            errors.push(`planned_electives.items[${i}] (${it.source_id}) has invalid size: ${JSON.stringify(it.size)}`);
+          }
+          if (CONTENT_TYPE_BY_FORMAT[it.format] !== it.content_type) {
+            errors.push(
+              `planned_electives.items[${i}] (${it.source_id}) content_type ${JSON.stringify(it.content_type)} does not match format ${JSON.stringify(it.format)}`,
+            );
+          }
+          if (!/^\d+$/.test(String(it.gcs_generation || ""))) {
+            errors.push(`planned_electives.items[${i}] (${it.source_id}) has invalid gcs_generation: ${JSON.stringify(it.gcs_generation)}`);
+          }
+          if (storedHashes.has(it.encoded_sha256)) {
+            errors.push(`planned_electives.items[${i}] (${it.source_id}) reuses encoded object ${it.encoded_sha256}`);
+          }
+          storedHashes.add(it.encoded_sha256);
+          plannedStoredBytes += it.size;
+        } else if (it.delivery_status === "pending-upload") {
+          if (counts) counts.missing += 1;
+          if (it.encoded_sha256 !== null || it.gcs_key !== null || it.content_type !== null) {
+            errors.push(`planned_electives.items[${i}] (${it.source_id}) is pending-upload but claims an encoded GCS object`);
+          }
+        } else {
+          errors.push(
+            `planned_electives.items[${i}] (${it.source_id}) has unknown delivery_status ${JSON.stringify(it.delivery_status)}`,
+          );
+        }
+      }
+    }
+    if (pe.totals?.present_in_gcs_derived_bucket !== plannedStoredObjects) {
+      errors.push(
+        `planned_electives.totals.present_in_gcs_derived_bucket (${pe.totals?.present_in_gcs_derived_bucket}) !== ${plannedStoredObjects} stored items`,
+      );
+    }
+    if (pe.totals?.missing_from_gcs_derived_bucket !== (pe.items?.length || 0) - plannedStoredObjects) {
+      errors.push(
+        `planned_electives.totals.missing_from_gcs_derived_bucket (${pe.totals?.missing_from_gcs_derived_bucket}) !== ${(pe.items?.length || 0) - plannedStoredObjects} pending items`,
+      );
+    }
+    if (pe.totals?.unique_encoded_objects !== undefined && pe.totals.unique_encoded_objects !== storedHashes.size) {
+      errors.push(`planned_electives.totals.unique_encoded_objects (${pe.totals.unique_encoded_objects}) !== ${storedHashes.size}`);
+    }
+    if (pe.totals?.stored_verified_bytes !== undefined && pe.totals.stored_verified_bytes !== plannedStoredBytes) {
+      errors.push(`planned_electives.totals.stored_verified_bytes (${pe.totals.stored_verified_bytes}) !== ${plannedStoredBytes}`);
+    }
+    for (const [elective, counts] of electiveCounts) {
+      const rec = (pe.electives || []).find((e) => e.elective === elective);
+      if (rec.present_in_gcs_derived_bucket !== counts.present) {
+        errors.push(`planned_electives ${elective} present_in_gcs_derived_bucket (${rec.present_in_gcs_derived_bucket}) !== ${counts.present}`);
+      }
+      if (rec.missing_from_gcs_derived_bucket !== counts.missing) {
+        errors.push(`planned_electives ${elective} missing_from_gcs_derived_bucket (${rec.missing_from_gcs_derived_bucket}) !== ${counts.missing}`);
+      }
+      if (counts.present + counts.missing !== rec.authorized_question_context_parts) {
+        errors.push(
+          `planned_electives ${elective} present+pending (${counts.present + counts.missing}) !== authorized parts (${rec.authorized_question_context_parts})`,
+        );
+      }
+    }
+  }
+
+  // Storage coverage must account for every derived-bucket object exactly once:
+  // published website objects, storage-only staging objects, and stored Paper 2 parts.
+  const coverage = manifest.storage_coverage;
+  if (coverage) {
+    const publicUnique = uniqueSizes.size;
+    const stagingOnly = manifest.excluded_inventory?.unpublished_qb_staging?.staging_only_unique_hashes;
+    if (coverage.public_website_build_unique_objects !== publicUnique) {
+      errors.push(`storage_coverage.public_website_build_unique_objects (${coverage.public_website_build_unique_objects}) !== ${publicUnique}`);
+    }
+    if (Number.isInteger(stagingOnly)) {
+      const accounted =
+        (coverage.public_website_build_unique_objects || 0) + stagingOnly + plannedStoredObjects;
+      if (coverage.derived_bucket_total_objects !== accounted) {
+        errors.push(
+          `storage_coverage.derived_bucket_total_objects (${coverage.derived_bucket_total_objects}) !== public (${coverage.public_website_build_unique_objects}) + staging-only (${stagingOnly}) + planned stored (${plannedStoredObjects}) = ${accounted}`,
+        );
+      }
+      if (coverage.non_published_storage_only_unique_objects !== stagingOnly + plannedStoredObjects) {
+        errors.push(
+          `storage_coverage.non_published_storage_only_unique_objects (${coverage.non_published_storage_only_unique_objects}) !== staging-only (${stagingOnly}) + planned stored (${plannedStoredObjects})`,
+        );
+      }
+    }
+  }
+
+  if (existsSync(p2IndexPath) && pe) {
     const p2 = JSON.parse(readFileSync(p2IndexPath, "utf8"));
-    const pe = manifest.planned_electives;
     const expectedAuthorized = (p2.totals?.question_crop_parts || 0) + (p2.totals?.context_crops || 0);
     const expectedSchemes = p2.totals?.scheme_crops || 0;
     if (pe.totals?.authorized_question_context_parts !== expectedAuthorized) {
@@ -340,19 +475,6 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
     }
     if (!Array.isArray(pe.items) || pe.items.length !== expectedAuthorized) {
       errors.push(`planned_electives.items length (${pe.items?.length}) !== ${expectedAuthorized}`);
-    } else {
-      for (let i = 0; i < pe.items.length; i += 1) {
-        const it = pe.items[i];
-        if (it.role !== "question" && it.role !== "context") {
-          errors.push(`planned_electives.items[${i}] (${it.source_id}) has non-authorized role ${JSON.stringify(it.role)}`);
-        }
-        if (!SHA256_RE.test(String(it.image_rgb_sha256 || ""))) {
-          errors.push(`planned_electives.items[${i}] (${it.source_id}) missing valid decoded image_rgb_sha256`);
-        }
-        if (!Number.isInteger(it.part) || it.part < 1) {
-          errors.push(`planned_electives.items[${i}] (${it.source_id}) missing valid 1-based part order`);
-        }
-      }
     }
     if (pe.excluded_marking_schemes?.approved_for_public_delivery !== false) {
       errors.push("planned_electives.excluded_marking_schemes.approved_for_public_delivery must be false");
@@ -381,24 +503,10 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   return { ok: errors.length === 0, errors, manifest };
 }
 
-function selectAssets(manifest, categoriesFilter = null) {
-  const assets = manifest.assets || [];
-  if (!categoriesFilter || categoriesFilter.length === 0) return assets;
-  const wanted = new Set(categoriesFilter);
-  const declared = new Set(Object.keys(manifest.categories || {}));
-  for (const cat of wanted) {
-    if (!declared.has(cat)) {
-      throw new Error(`Unknown category ${JSON.stringify(cat)}; valid categories: ${[...declared].sort().join(", ")}`);
-    }
-  }
-  return assets.filter((a) => wanted.has(a.category));
-}
-
 export function verifyMaterialized({
   repoRoot = DEFAULT_REPO_ROOT,
   manifestPath = null,
   notesDir = null,
-  categories = null,
 } = {}) {
   const { manifest } = loadManifest(resolveManifestPath(repoRoot, manifestPath));
   const targetNotesDir = notesDir
@@ -406,7 +514,7 @@ export function verifyMaterialized({
     : existsSync(join(repoRoot, "paper2notes", "notes"))
       ? join(repoRoot, "paper2notes", "notes")
       : join(repoRoot, "notes");
-  const selected = selectAssets(manifest, categories);
+  const selected = manifest.assets || [];
   const errors = [];
   let verified = 0;
 
@@ -543,7 +651,6 @@ export async function fetchPublicCrops({
   repoRoot = DEFAULT_REPO_ROOT,
   manifestPath = null,
   notesDir = null,
-  categories = null,
   sourceDir = null,
   cacheDir = process.env.P2E_CROP_CACHE_DIR || null,
   apiBase = DEFAULT_API_BASE,
@@ -563,7 +670,7 @@ export async function fetchPublicCrops({
       ? join(repoRoot, "paper2notes", "notes")
       : join(repoRoot, "notes");
 
-  const selected = selectAssets(manifest, categories);
+  const selected = manifest.assets || [];
 
   // Group selected entries by sha256 so each unique object is downloaded once.
   const groups = new Map();
@@ -716,7 +823,6 @@ function parseArgs(argv) {
     manifestPath: null,
     repoRoot: DEFAULT_REPO_ROOT,
     notesDir: null,
-    categories: null,
     checkManifest: false,
     verifyOnly: false,
     sourceDir: null,
@@ -736,7 +842,6 @@ function parseArgs(argv) {
     if (arg === "--manifest") opts.manifestPath = next();
     else if (arg === "--repo-root") opts.repoRoot = resolve(next());
     else if (arg === "--notes-dir") opts.notesDir = resolve(next());
-    else if (arg === "--category") opts.categories = next().split(",").map((s) => s.trim()).filter(Boolean);
     else if (arg === "--check-manifest") opts.checkManifest = true;
     else if (arg === "--verify-only") opts.verifyOnly = true;
     else if (arg === "--source-dir") opts.sourceDir = resolve(next());
@@ -777,7 +882,6 @@ async function main() {
       repoRoot: opts.repoRoot,
       manifestPath: opts.manifestPath,
       notesDir: opts.notesDir,
-      categories: opts.categories,
     });
     if (!res.ok) {
       const preview = res.errors.slice(0, 20).join("\n  - ");
@@ -794,7 +898,16 @@ async function main() {
   await fetchPublicCrops(opts);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+function isMainModule() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isMainModule()) {
   main().catch((err) => {
     console.error(`fetch-public-crops: ${err.message}`);
     process.exit(1);
