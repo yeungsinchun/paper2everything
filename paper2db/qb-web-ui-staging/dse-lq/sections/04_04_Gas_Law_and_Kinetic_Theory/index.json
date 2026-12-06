@@ -117,21 +117,21 @@
       ],
       "crop": "crops/2017-q3.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2017-q3-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question was on the microscopic properties of gases. Candidates' performance was fair. In (a), most candidates knew that the root-mean-square speed of gas molecules was related to the gas temperature, but some forgot to take the square root of the ratio of temperatures. Quite a number of them had a misconception in part (b) that the collisions among gas molecules themselves would contribute to the gas pressure.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: gas molecules, monatomic gas, avogadro",
       "page_from": 3,
       "page_to": 3,
       "png": "output/lq/2017/q3.png",
-      "answer_png": "output/lq/2017/ans/q3.png"
+      "answer_png": "tests/reconstructed/lq/2017/ans/q3.png"
     },
     {
       "id": "2018-q2",
