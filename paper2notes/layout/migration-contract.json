@@ -4023,7 +4023,7 @@
     },
     "book4/ch03-series-parallel-and-internal-resistance/21-3.html": {
       "type": "section",
-      "contentSha256": "d7983a88e4ab8522f8bbbc7af1f57b21eba82f481d76d94c592ea409456ba473",
+      "contentSha256": "7c871b4450dc6a71a3665a24173c7216484ea9cf83ed862b319a9c175a827ecc",
       "ids": [
         "series-parallel",
         "series-parallel-fig-1",
@@ -4089,7 +4089,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "428bfb1c44e74969697033f5c0337f488decdf4d48157869f8381efebf841591",
-      "normalizedContentSha256": "01cc1f9f0917460ea8e0c91d3ce5da431e8e1cf25a28f509103d10b59bb4f532",
+      "normalizedContentSha256": "341f1a7aa4f610952f420f22fee4ee62d2d090c78f87b83fd62b200fc9f4474c",
       "normalizedScriptsSha256": "8d3ec0a8856d6ae06807b69604b44d25474e5018da89a53bab3de30d91c035db",
       "stylesheets": [
         "../../css/p2n-shell.css",
