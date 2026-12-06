@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const canObserve = typeof IntersectionObserver === "function";
   const ease = (p, type) => type === "quadratic" ? p * p :
     type === "out" ? 1 - (1 - p) ** 2 : p;
   const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -11,7 +12,7 @@
     const duration = continuous ? Number(stage.dataset.period) || 4000 : clip;
     const button = stage.querySelector(".stage-replay");
     const parts = Array.from(stage.querySelectorAll("[data-move],[data-rotate],[data-reveal],[data-fade]"));
-    let frameId = 0, last = 0, elapsed = 0, started = false, visible = false;
+    let frameId = 0, last = 0, elapsed = 0, started = false, visible = !canObserve;
     function paint(p) {
       for (const part of parts) {
         const start = Number(part.dataset.start || 0);
@@ -65,8 +66,9 @@
       if (!continuous) elapsed = duration;
     }
     if (button) button.addEventListener("click", () => start(true));
-    if (reduced.matches || typeof IntersectionObserver !== "function") settle();
-    else {
+    // Without visibility information, stay settled until the reader explicitly replays.
+    if (reduced.matches || !canObserve) settle();
+    if (canObserve) {
       const observer = new IntersectionObserver(entries => {
         visible = entries.some(entry => entry.intersectionRatio >= 0.35);
         if (!visible) stop();
@@ -74,7 +76,11 @@
       }, {threshold: 0.35});
       observer.observe(stage);
     }
-    reduced.addEventListener("change", () => { if (reduced.matches) settle(); else if (visible) start(true); });
+    reduced.addEventListener("change", () => {
+      started = false;
+      if (!reduced.matches && canObserve && visible) start(true);
+      else settle();
+    });
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (visible && started) start(false); });
     addEventListener("beforeprint", settle);
   });
