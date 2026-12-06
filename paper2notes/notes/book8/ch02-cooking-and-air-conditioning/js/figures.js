@@ -184,7 +184,15 @@
         var fills = [k.rgba(C.cold, 0.1), C.card, k.rgba(C.hot, 0.1)];
         for (i = 0; i < 3; i += 1) {
           k.rect(boxL[i], midY - bh / 2, bwid[i], bh, { fill: fills[i], stroke: C.ink, width: 2, radius: 12 });
-          k.text(names[i], boxL[i] + bwid[i] / 2, midY, { size: 13 });
+          var center = boxL[i] + bwid[i] / 2;
+          // Keep the original 13px type instead of squeezing it into a narrow box.
+          if (k.measure(names[i], { size: 13 }) > bwid[i] - 10) {
+            var words = names[i].split(" ");
+            k.text(words[0], center, midY - 8, { size: 13 });
+            k.text(words[1], center, midY + 8, { size: 13 });
+          } else {
+            k.text(names[i], center, midY, { size: 13 });
+          }
         }
         k.label("work W " + W.toFixed(2) + " kW", boxL[1] + bwid[1] / 2, 22, { dot: C.electric });
         k.label("QC 3.0 kW", (boxL[0] + bwid[0] + boxL[1]) / 2, midY + bh / 2 + 34, { dot: C.cold });
