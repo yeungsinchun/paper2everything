@@ -6447,8 +6447,8 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "45aada206ac004b1e3dfc2e4cfbabb39684d6adadd6b58514dd499bbe806c1ba",
-      "normalizedContentSha256": "f93ad20aff723cd2bb88e4c4ccb72d9f892f5b513769bb1b6a7174183c45cc4c",
-      "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
+      "normalizedContentSha256": "6d3c7d0de01954037f166878276a600e4ca80fb9ee20b6545d3eace481d6d962",
+      "normalizedScriptsSha256": "02365f1c0abaa4e9dce0bcad700b1981dac55d4441b63cc479a708a0fcdc6349",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
