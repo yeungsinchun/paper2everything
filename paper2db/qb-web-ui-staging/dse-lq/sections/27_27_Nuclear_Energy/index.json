@@ -53,21 +53,21 @@
       ],
       "crop": "crops/2015-q10.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2015-q10-ans.png",
+      "answer_exists": true,
       "candidate_performance": "Candidates only did well in (a). A few candidates had difficulty in dealing with the units eV and J. In (b)(i), not many knew that the energy used for overcoming the repulsion between the two positive nuclei became electrical potential energy. Some wrongly thought that it turned into kinetic energy, heat or nuclear energy. In (b)(iii), most candidates failed to relate the average kinetic energy of the nuclei to the large amount of work done needed. A few even wrongly employed E = 17.58 MeV in (a) in their calculations.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: fusion, energy released, mev, nucleus",
       "page_from": 16,
       "page_to": 17,
       "png": "output/lq/2015/q10.png",
-      "answer_png": "output/lq/2015/ans/q10.png"
+      "answer_png": "tests/reconstructed/lq/2015/ans/q10.png"
     },
     {
       "id": "2016-q9",
