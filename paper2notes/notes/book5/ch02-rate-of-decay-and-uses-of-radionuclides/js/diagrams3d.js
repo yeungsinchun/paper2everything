@@ -44,8 +44,20 @@
     if (el && el.textContent !== text) el.textContent = text;
   }
 
+  var motionPreference = global.matchMedia
+    ? global.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
   function reducedMotion() {
-    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    return !!(motionPreference && motionPreference.matches);
+  }
+
+  /* Only the rate-of-decay figures below subscribe. If motion is reduced
+     while a clip is playing, settle it immediately instead of restarting. */
+  function onReduceMotion(settle) {
+    if (!motionPreference) return;
+    function change() { if (motionPreference.matches) settle(); }
+    if (motionPreference.addEventListener) motionPreference.addEventListener("change", change);
+    else if (motionPreference.addListener) motionPreference.addListener(change);
   }
 
   function dice(host) {
@@ -102,10 +114,22 @@
           c.mesh.position.y = 0.08;
         }
       });
+      if (throwsDone === 8) playing = false;
     }
 
-    host.addEventListener("notes-replay", reset);
-    reset();
+    function settle() {
+      while (throwsDone < 8) throwOnce();
+      playing = false;
+    }
+
+    function replay() {
+      reset();
+      if (reducedMotion()) settle();
+    }
+
+    host.addEventListener("notes-replay", replay);
+    onReduceMotion(function () { if (playing) settle(); });
+    replay();
 
     function frame(now) {
       if (playing && now - t0 > 700) {
@@ -113,7 +137,7 @@
         throwOnce();
       }
       placeHud(hudLive, canvas, gfx.camera, new THREE.Vector3(0, 2.6, -3.2));
-      if (hudLive) hudLive.textContent = remaining + " undecayed";
+      setText(hudLive, remaining + " undecayed · " + throwsDone + (throwsDone === 1 ? " throw" : " throws"));
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
     }
@@ -124,10 +148,11 @@
           remaining: remaining,
           nTotal: 100,
           throwsDone: throwsDone,
+          playing: playing,
           p: 1 / 6
         };
       },
-      replay: reset,
+      replay: replay,
       orbitBy: function (dx, dy) { gfx.orbit.nudge(dx, dy); }
     };
   }
@@ -216,21 +241,25 @@
       host.dispatchEvent(new CustomEvent("notes-scene-tick", { detail: { t: tDays, playing: playing } }));
     }
     function replay() {
-      playing = true;
+      playing = !reducedMotion();
       t0 = performance.now();
-      place(0);
+      place(playing ? 0 : SPAN);
     }
     function pause() {
       playing = false;
       place(tDays);
     }
     function play() {
+      if (reducedMotion()) { pause(); return; }
       if (tDays >= SPAN) tDays = 0;
       t0 = performance.now() - (tDays / SPAN) * DURATION;
       playing = true;
       place(tDays);
     }
     host.addEventListener("notes-replay", replay);
+    onReduceMotion(function () {
+      if (playing) { playing = false; place(SPAN); }
+    });
     place(tDays);
     function frame(now) {
       if (playing) {
@@ -282,7 +311,7 @@
       gfx.scene.add(b);
       nuclei.push(b);
     }
-    var step = 0;
+    var step = reducedMotion() ? 1 : 0;
     var t0 = performance.now();
     function layout(live) {
       var i;
@@ -295,8 +324,7 @@
       }
     }
     function frame(now) {
-      var u = ((now - t0) / 2600) % 3;
-      step = Math.floor(u);
+      step = reducedMotion() ? 1 : Math.floor(((now - t0) / 2600) % 3);
       var live = [32, 16, 8][step];
       var activity = [4000, 2000, 1000][step];
       layout(live);
@@ -339,11 +367,10 @@
     curveLine(gfx.scene, pts, 0xc47a12);
     var marker = ball(0.14, 0xc47a12);
     gfx.scene.add(marker);
-    var tDays = 0;
+    var tDays = reducedMotion() ? 8 : 0;
     var t0 = performance.now();
     function frame(now) {
-      var u = ((now - t0) / 9000) % 1;
-      tDays = u * 24;
+      tDays = reducedMotion() ? 8 : (((now - t0) / 9000) % 1) * 24;
       var a = 1000 * Math.pow(0.5, tDays / 8);
       var x = -5.2 + tDays * (10.2 / 24);
       var y = -2.4 + a * (4.8 / 1000);
@@ -435,21 +462,25 @@
       host.dispatchEvent(new CustomEvent("notes-scene-tick", { detail: { t: tH, playing: playing } }));
     }
     function replay() {
-      playing = true;
+      playing = !reducedMotion();
       t0 = performance.now();
-      place(0);
+      place(playing ? 0 : HALF);
     }
     function pause() {
       playing = false;
       place(tH);
     }
     function play() {
+      if (reducedMotion()) { pause(); return; }
       if (tH >= SPAN) tH = 0;
       t0 = performance.now() - (tH / SPAN) * DURATION;
       playing = true;
       place(tH);
     }
     host.addEventListener("notes-replay", replay);
+    onReduceMotion(function () {
+      if (playing) { playing = false; place(HALF); }
+    });
     place(tH);
     function frame(now) {
       if (playing) {
