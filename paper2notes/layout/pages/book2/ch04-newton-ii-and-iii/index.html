@@ -7,6 +7,7 @@
 <!-- slot:head -->
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
   <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
   <link rel="stylesheet" href="css/notes.css">
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
 <!-- slot:content -->
@@ -29,9 +30,28 @@
     <section class="idea" id="newton2">
       <header><h2><span class="sec-num">A</span>\( F_{\text{net}}=ma \) and free-body</h2></header>
       <figure class="fig" id="newton2--fig-1">
-        <div class="visual play stage" id="connected-vis" data-scene="connected">
-          <canvas class="scene-canvas" width="960" height="420" aria-label="Blocks 3 kg and 5 kg with 24 N pull, tension between them, same acceleration"></canvas>
-          <span class="hud-label" data-hud="24N">\( 24\ \text{N} \)</span><span class="hud-label" data-hud="T">\( T \)</span><span class="hud-label" data-hud="a">\( a \)</span>
+        <div class="visual stage physics-figure" id="connected-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="A 5 kg rear block and 3 kg front block connected by a taut string move right together. The 24 N external pull produces 3 metres per second squared acceleration. Tension on rear and front blocks points in opposite directions." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="connected-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="connected-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="connected-vis-accel" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-accel)"/></marker><marker id="connected-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <path class="guide" d="M25 184 H452"/>
+            <g data-move="85,0" data-ease-x="quadratic" transform="translate(85 0)">
+              <rect class="object" x="46" y="102" width="78" height="80" rx="4"/>
+              <rect class="object" x="179" y="125" width="67" height="57" rx="4"/>
+              <path class="ink" d="M124 145 H179"/>
+              <text x="85" y="133">Y</text><text x="85" y="156">5 kg</text>
+              <text x="212" y="145">X</text><text x="212" y="170">3 kg</text>
+              <path class="force" d="M125 90 L179 90" marker-end="url(#connected-vis-force)"/><path class="force" d="M179 61 L125 61" marker-end="url(#connected-vis-force)"/>
+              <text class="force-text" x="152" y="83">T</text><text class="force-text" x="152" y="47">T</text>
+              <path class="force" d="M247 142 L333 142" marker-end="url(#connected-vis-force)"/>
+              <text class="force-text" x="291" y="130">24 N</text>
+              <path class="accel" d="M105 29 L215 29" marker-end="url(#connected-vis-accel)"/>
+              <text class="accel-text" x="160" y="18">Same a</text>
+            </g>
+            <text x="240" y="225">Total mass = 8 kg</text>
+            <text class="accel-text" x="240" y="247">a = 3 m/s²</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 4.1</b> Same \( a = 24/8 = 3\ \text{m s}^{-2} \); isolate Y for \( T \).</figcaption>
         <details class="fig-more"><summary>More</summary><p>X (3 kg) and Y (5 kg) on smooth ground pulled by 24 N. Same \( a = F/M = 24/8 =3\ \text{m s}^{-2} \) — isolate Y: \( T = m_Y a = 15\ \text{N} \) (or isolate X: \( 24-T = m_X a \)). The free-body shows every force on one body only.</p></details>
@@ -61,9 +81,20 @@
     <section class="idea" id="newton3">
       <header><h2><span class="sec-num">B</span>Newton III, mass and weight</h2></header>
       <figure class="fig" id="newton3--fig-1">
-        <div class="visual play stage" id="action-vis" data-scene="action">
-          <canvas class="scene-canvas" width="960" height="420" aria-label="Action-reaction: block pushes Earth, Earth pulls block, different bodies"></canvas>
-          <span class="hud-label" data-hud="action">action</span><span class="hud-label" data-hud="reaction">reaction</span>
+        <div class="visual stage physics-figure" id="action-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="A block presses down on a table. The table pushes up on the block with an equal and opposite normal force. The arrows act on different objects." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="action-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="action-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="action-vis-accel" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-accel)"/></marker><marker id="action-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <rect class="object" x="105" y="63" width="92" height="80" rx="6"/>
+            <path class="object" d="M45 143 H255 V163 H45 Z M67 163 V224 M231 163 V224"/>
+            <path class="force" d="M151 143 L151 76" marker-end="url(#action-vis-force)"/>
+            <g data-fade data-start=".35"><path class="force" d="M151 143 L151 210" marker-end="url(#action-vis-force)"/></g>
+            <text x="151" y="44">Block</text>
+            <g data-fade data-start=".1"><text class="force-text" x="352" y="92">On block</text><path class="guide" d="M197 92 H285"/></g>
+            <g data-fade data-start=".35"><text class="force-text" x="352" y="190">On table</text><path class="guide" d="M161 190 H285"/></g>
+            <text x="240" y="249">Equal · opposite · different bodies</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 4.2</b> Action and reaction act on different bodies.</figcaption>
         <details class="fig-more"><summary>More</summary><p>Action–reaction are equal opposite but on <b>different</b> bodies (block on table vs table on block; block weight vs block pull on Earth). A free-body never contains both — weight and normal on the same block are not a pair.</p></details>
@@ -81,9 +112,20 @@
     <section class="idea" id="experiment">
       <header><h2><span class="sec-num">C</span>Verifying \( F=ma \)</h2></header>
       <figure class="fig" id="experiment--fig-1">
-        <div class="visual play stage" id="exp-vis" data-scene="exp">
-          <canvas class="scene-canvas" width="960" height="320" aria-label="Trolley experiment varying mass and force"></canvas>
-          <span class="hud-label" data-hud="aF">\( a \propto F \) (m fixed)</span><span class="hud-label" data-hud="am">\( a \propto 1/m \) (F fixed)</span>
+        <div class="visual stage physics-figure" id="exp-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Acceleration is directly proportional to applied force at fixed mass, and directly proportional to reciprocal mass at fixed force. Both ideal graphs pass through the origin." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="exp-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="exp-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="exp-vis-accel" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-accel)"/></marker><marker id="exp-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <text x="125" y="25">Same mass</text><text x="355" y="25">Same force</text>
+            <path class="guide" d="M45 55 V200 H220 M270 55 V200 H445"/>
+            <text x="50" y="47">a</text><text x="275" y="47">a</text>
+            <text x="215" y="224">F</text><text x="435" y="224">1/m</text>
+            <path class="accel" data-reveal d="M45 200 L204 70"/>
+            <path class="accel" data-reveal d="M270 200 L429 70"/>
+            <circle cx="76.8" cy="174" r="5" fill="var(--fig-accel)" data-fade data-start="0.2"/><circle cx="301.8" cy="174" r="5" fill="var(--fig-accel)" data-fade data-start="0.2"/><circle cx="108.6" cy="148" r="5" fill="var(--fig-accel)" data-fade data-start="0.4"/><circle cx="333.6" cy="148" r="5" fill="var(--fig-accel)" data-fade data-start="0.4"/><circle cx="140.39999999999998" cy="122" r="5" fill="var(--fig-accel)" data-fade data-start="0.6"/><circle cx="365.4" cy="122" r="5" fill="var(--fig-accel)" data-fade data-start="0.6"/><circle cx="172.2" cy="96" r="5" fill="var(--fig-accel)" data-fade data-start="0.8"/><circle cx="397.2" cy="96" r="5" fill="var(--fig-accel)" data-fade data-start="0.8"/>
+            <text x="125" y="248">a ∝ F</text><text x="355" y="248">a ∝ 1/m</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 4.3</b> Constant mass: \( a\!-\!F \) is a line through the origin.</figcaption>
         <details class="fig-more"><summary>More</summary><p>Constant mass: \( a\!-\!F \) straight through origin, slope \( 1/m \). Constant force: \( a \) vs \( 1/m \) also straight. Compensation removes friction.</p></details>
@@ -99,9 +141,26 @@
     <section class="idea" id="inclined">
       <header><h2><span class="sec-num">D</span>Inclined plane</h2></header>
       <figure class="fig" id="inclined--fig-1">
-        <div class="visual play stage" id="incline-vis" data-scene="incline">
-          <canvas class="scene-canvas" width="960" height="320" aria-label="Block on rough incline, components mg sin theta"></canvas>
-          <span class="hud-label" data-hud="mgsin">\( mg\sin\theta \)</span><span class="hud-label" data-hud="mgcos">\( mg\cos\theta \)</span>
+        <div class="visual stage physics-figure" id="incline-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Resolve the weight vector vertically down into components parallel to a downward-sloping incline and perpendicular into the surface. Friction opposes sliding; the normal reaction is perpendicular out of the surface." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="incline-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="incline-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="incline-vis-accel" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-accel)"/></marker><marker id="incline-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <path class="object" d="M70 36 L410 232 H70 Z"/>
+            <g transform="rotate(30 235 100)"><rect class="object" x="205" y="73" width="60" height="54" rx="4"/></g>
+            <circle cx="235" cy="100" r="5" class="ink-fill"/>
+            <path class="force" d="M235 100 L235 200" marker-end="url(#incline-vis-force)"/>
+            <text class="force-text" x="250" y="211">mg</text>
+            <path class="guide" stroke-dasharray="4 4" d="M278.3 125 L235 200 L191.7 175"/>
+            <g data-fade data-start=".25"><path class="force" d="M235 100 L278.3 125" marker-end="url(#incline-vis-force)"/><text class="force-text" x="351" y="119">mg sin θ</text><path class="guide" d="M285 125 L306 120"/></g>
+            <g data-fade data-start=".5"><path class="force" d="M235 100 L191.7 175" marker-end="url(#incline-vis-force)"/><text class="force-text" x="150" y="182">mg cos θ</text><path class="guide" d="M189 175 H174"/></g>
+            <path class="force" d="M235 100 L278.3 25" marker-end="url(#incline-vis-force)"/>
+            <text class="force-text" x="292" y="24">N</text>
+            <path class="force" d="M235 100 L187 72" marker-end="url(#incline-vis-force)"/>
+            <text class="force-text" x="178" y="62">f</text>
+            <path class="guide" d="M350 232 A60 60 0 0 1 358 202"/>
+            <text x="334" y="222">θ</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 4.4</b> Down-slope \( mg\sin\theta \); into the plane \( mg\cos\theta \).</figcaption>
         <details class="fig-more"><summary>More</summary><p>On a rough incline, resolve weight: down-slope \( mg\sin\theta \), into plane \( mg\cos\theta \). Acceleration \( a = g\sin\theta - f/m \). Push up → velocity falls then reverses.</p></details>
@@ -136,6 +195,5 @@
   <script src="../../vendor/katex/auto-render.min.js"></script>
   <script src="../../js/math.js"></script>
   <script src="../../js/checks.js"></script>
-  <script src="../../vendor/three/three.min.js"></script>
-  <script src="../js/diagrams3d.js"></script>
+  <script src="../js/figure-motion.js"></script>
 <!-- slot:trailing -->
