@@ -785,13 +785,9 @@ h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
 .next a.prev:hover { background: var(--teal-50); }
 .next a:only-child { margin-left: auto; }
 
-/* Wide tables scroll inside their own frame on a phone; cells never widen the page. */
+/* Wide tables scroll within one column grid on a phone. */
 @media (max-width: 620px) {
-  table.notes th,
-  table.notes td { min-width: 0; }
-  table.notes thead,
-  table.notes tbody { display: table; min-width: max-content; }
-  table.notes td { max-width: 15rem; }
+  table.notes { overflow-x: auto; overflow-y: hidden; }
   .stage canvas.scene-canvas.tall { height: 360px; }
   .sim-controls .row-label { min-width: 100%; }
 }
