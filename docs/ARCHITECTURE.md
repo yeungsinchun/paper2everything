@@ -17,7 +17,8 @@ Three subprojects share one git repository and two code-level dependencies
 connect them. **paper2notes reads paper2db's generated DSE crops**: in local
 development via `paper2notes/scripts/build/sync-dse.sh` into gitignored `_local/`
 folders, in production via the curated snapshot at `paper2notes/notes/dse/`
-(`mc`/`lq`) staged into the image by the `Dockerfile`; see §2 for the publication contract.
+(`mc`/`lq`), which `fetch-public-crops.mjs` fetches and hash-verifies from GCS during the image build;
+see §2 for the publication contract.
 The reverse edge is the leak guard: `paper2db/scripts/leak_fingerprints.py`
 reads paper2notes' committed publication mirrors (`paper2notes/notes/qb/data/`)
 and writes the tracked `paper2notes/scripts/checks/leak/fingerprints.v1.json.gz` that
@@ -50,7 +51,8 @@ The leak edge has a drift check (`python3 paper2db/scripts/leak_fingerprints.py 
 Solid arrows are automated steps (a script or workflow moves the data). Dashed
 arrows are manual or agent-driven steps (a person or agent reads one artifact and
 writes another). Boxes marked **tracked** are in git; **gitignored** boxes exist
-only on a machine that generated them.
+only on a machine that generated them; **manifest-backed** boxes are fetched from
+GCS during the build and verified against the tracked manifest.
 
 ```mermaid
 flowchart LR
@@ -75,7 +77,7 @@ flowchart LR
     direction TB
     LOCALSRC["active-physics/ · ch1-5.pdf · dse-classified/<br/>textbooks, syllabus<br/><b>gitignored</b>"]
     SRC["notes/_source/&lt;book-ch&gt;/<br/>ocr.md · outline.md · problems.md<br/><b>tracked</b>"]
-    PUB["notes/dse/{mc,lq}/&lt;NN&gt;/<br/>curated snapshot (see §2)<br/><b>tracked</b>"]
+    PUB["notes/dse/{mc,lq}/&lt;NN&gt;/<br/>curated snapshot (see §2)<br/><b>manifest-backed, fetched from GCS</b>"]
     SYNC(["scripts/build/sync-dse.sh<br/>local dev only"])
     LOCAL["notes/_local/dse/{mc,lq}/&lt;NN&gt;/<br/><b>gitignored</b>, local sync output"]
     BOOKLOCAL["notes/book{2,4,5}/_local/dse/<br/>3 mirrors, <b>gitignored</b>"]
@@ -182,7 +184,10 @@ second copy in `paper2db/scripts/classify_mc_sections.py`.
 ### 2. DSE crops: paper2db → paper2notes (published snapshot + local sync)
 
 Published snapshot (deployed): `paper2notes/notes/dse/{mc,lq}/<NN>/` is a
-curated, tracked set of PNG crops and `combined.pdf` exports beside `availability.json`.
+curated set of PNG crops and `combined.pdf` exports beside `availability.json`.
+Only `availability.json` and `paper2notes/assets/public-crops.manifest.json` are tracked.
+`fetch-public-crops.mjs` materializes the binaries from GCS and verifies each one against the manifest.
+`docs/public-crops-gcs.md` owns that delivery contract.
 The snapshot copies crops from the paper2db output (`tests/sections/`).
 `availability.json` owns the section inventory.
 Run `paper2db/scripts/check_lq_crop_orientation.py` before publishing LQ crops; its docstring owns the checks and command options.
@@ -257,14 +262,14 @@ See `paper2notes/layout/README.md` for the generation inventory and route covera
 
 The deploy script builds the Dockerfile with the repository root as context.
 The Dockerfile also compiles book sources in a Node stage, so direct image builds use the authoritative layout.
-The root `.dockerignore` admits static notes, layout sources, the compiler, and nginx configuration.
+The root `.dockerignore` admits static notes, layout sources, the compiler, the public-crops manifest and verifier, and nginx configuration.
 It excludes `_source/` and `**/_local/`.
-The final nginx image contains static files, not the compiler or layout sources.
-The Dockerfile retains footer injection through `ARG GIT_COMMIT` and mirrors the tracked DSE snapshot into local asset paths.
+The final nginx image contains static files, not the compiler, layout sources, manifest, or verifier.
+The Dockerfile retains footer injection through `ARG GIT_COMMIT` and verifies the materialized crops against the manifest before nginx serves `_local/dse/…` from the single `dse/` tree through the `nginx.conf` rewrite.
 
 The deploy script pushes to `asia-east2-docker.pkg.dev/paper2notes-site/paper2notes/site` and updates Cloud Run.
-It checks `/`, `/book2/`, `/book4/`, `/book5/`, and shared CSS, script, KaTeX, and three.js addresses.
-The workflow also triggers on layout-source and compiler changes.
+It checks `/`, `/book2/`, `/book4/`, `/book5/`, `/qb/`, shared CSS, script, KaTeX, and three.js addresses, plus representative `/dse/`, `/_local/dse/`, `/book<N>/_local/dse/`, and `/qb/crops/` crops.
+The workflow also triggers on layout-source, compiler, crop-manifest, and crop-fetcher changes.
 nginx serves static files on port 8080 with `absolute_redirect off`.
 `provision.sh` still owns the cloud resources and authentication setup.
 `paper2notes/deploy/cloudrun/README.md` and `paper2notes/scripts/build/inject-commit-footer.mjs` own deployment-footer details.
@@ -375,10 +380,10 @@ not show provenance. `paper2notes/README.md` now points to `../docs/ARCHITECTURE
 ### What is sound
 
 - The two paper2notes ↔ paper2db edges are derived from tracked inputs: the
-  production crops are a committed snapshot, and the leak fingerprints can be checked with
+  production crops follow a tracked SHA-256 manifest fetched from GCS, and the leak fingerprints can be checked with
   `leak_fingerprints.py --check`.
-- DSE crops now ship to production via the committed `notes/dse/` snapshot
-  staged into the image, so decks render without a local `sync-dse.sh`.
+- DSE crops ship to production from the manifest-verified `notes/dse/` snapshot,
+  so decks render without a local `sync-dse.sh`.
 - Paid LLM classification results are tracked as inputs, so rebuilding does not
   re-bill or re-randomise classification.
 - The Cloud Run design (runtime SA with no roles, deployer limited to
@@ -386,9 +391,10 @@ not show provenance. `paper2notes/README.md` now points to `../docs/ARCHITECTURE
 
 ## Recommendations (not implemented here)
 
-1. DSE crops now ship via the committed `paper2notes/notes/dse/` snapshot
-   staged in `Dockerfile` (A1 resolved at 361de93). Follow-up is to keep the
-   snapshot in sync with HTML references and paper2db reclassifications (see
+1. DSE crops now ship via the manifest-verified `paper2notes/notes/dse/`
+   snapshot fetched during the image build (A1 resolved at 361de93; GCS delivery
+   contract in `docs/public-crops-gcs.md`). Follow-up is to keep the manifest in
+   sync with HTML references and paper2db reclassifications (see
    recommendation 2).
 2. Give paper2db an explicit export: an `export` stage writing a flat
    `dist/dse/{mc,lq}/<NN>/` plus a manifest (section, year, question, file), and

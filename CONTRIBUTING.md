@@ -7,7 +7,7 @@ Before/after screenshots at **BOTH** laptop **1280×800** and mobile **390×844*
 
 ## Crop pull requests
 
-Any PR that adds, removes, or changes crops (question, figure, table or answer crops, DSE or QB) — including `paper2notes/notes/qb/crops/**`, `paper2notes/notes/dse/**`, or `paper2db` pipeline outputs (`tests/sections/**`, `intermediate/**`, `qb-web-ui-staging/**`) — must load `.agents/skills/paper2everything-crop-screenshot/SKILL.md` before launch.
+Any PR that adds, removes, or changes crops (question, figure, table or answer crops, DSE or QB) — including `paper2notes/assets/public-crops.manifest.json`, `paper2notes/notes/qb/crops/**`, `paper2notes/notes/dse/**`, or `paper2db` pipeline outputs (`tests/sections/**`, `intermediate/**`, `qb-web-ui-staging/**`) — must load `.agents/skills/paper2everything-crop-screenshot/SKILL.md` before launch.
 Representative PNG screenshots (before/after grid or sample where a crop changed, sample of new crops where added, at readable resolution, uploaded as GitHub file attachments so they render inline) are required in the PR body — see the skill's checklist (section 7). PRs that include a video must also follow `.agents/skills/paper2everything-pr-video/SKILL.md` for inline video via attachment upload.
 
 ## Dev preview

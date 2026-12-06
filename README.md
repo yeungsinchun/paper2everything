@@ -75,7 +75,7 @@ pip install -r paper2db/requirements.txt
 
 Options (`--years`, `--from`, `--only`) are in [`paper2db/README.md`](paper2db/README.md).
 
-**Preview DSE decks locally** (production uses the tracked snapshot `paper2notes/notes/dse/` and needs no sync). Run after the pipeline:
+**Preview DSE decks locally** (production fetches and hash-verifies the `paper2notes/notes/dse/` crops from GCS and needs no sync; see the [crops delivery contract](docs/public-crops-gcs.md)). Run after the pipeline:
 
 ```bash
 ./paper2notes/scripts/build/sync-dse.sh
@@ -112,7 +112,7 @@ DSE banks cover 27 syllabus sections (MC and LQ). The question bank holds 46 ban
 
 ## Data flow
 
-`paper2notes` is a read-only consumer of `paper2db`: pipeline output is published as the tracked snapshot `paper2notes/notes/dse/`, which ships in the Docker image. Diagram and design findings: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+`paper2notes` is a read-only consumer of `paper2db`: pipeline output is published as the snapshot `paper2notes/notes/dse/`, which the build fetches and hash-verifies from GCS before baking it into the Docker image ([crops delivery contract](docs/public-crops-gcs.md)). Diagram and design findings: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Tracked versus generated
 
@@ -123,7 +123,7 @@ DSE banks cover 27 syllabus sections (MC and LQ). The question bank holds 46 ban
 | `paper2db/scripts/overrides_*.json`, `answer_key_overrides.json` | `paper2db/qb/`, `paper2db/qb-pdf/` |
 | `paper2db/tests/reconstructed/lq/*/starts.json`, `paper2db/tests/reconstructed/lq/*/ans_starts.json` | `paper2notes/notes/**/_local/` |
 | `paper2db/qb-web-ui-staging/` (crops and metadata only) | `.audit/` harness output |
-| `paper2notes/notes/dse/{mc,lq}/<section>/` snapshot (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) | |
+| `paper2notes/assets/public-crops.manifest.json` (see [crops delivery contract](docs/public-crops-gcs.md)) | `paper2notes/notes/dse/{mc,lq}/<section>/` and `paper2notes/notes/qb/crops/**` crops fetched by `fetch-public-crops.mjs` (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) |
 | `paper2notes/scripts/checks/leak/` (`fingerprints.v1.json.gz` + `baseline.json`) | |
 
 ## Checks and deploy
