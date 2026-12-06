@@ -1,0 +1,28 @@
+/* Chapter diagrams use shared figure palette, stage frame and Replay pattern. */
+.moment-diagram { position: relative; width: 100%; max-width: 480px; }
+.moment-diagram svg { display: block; width: 100%; height: auto; overflow: visible; }
+.moment-diagram svg text { font: 700 15px var(--font-body, Nunito, sans-serif); fill: var(--fig-ink); text-anchor: middle; }
+.moment-diagram svg .object { fill: var(--fig-bg); stroke: var(--fig-ink); stroke-width: var(--fig-stroke); stroke-linecap: round; stroke-linejoin: round; }
+.moment-diagram svg .guide { stroke: var(--fig-guide); stroke-width: var(--fig-stroke-hair); stroke-linecap: round; fill: none; }
+.moment-diagram svg .force { stroke: var(--fig-force); stroke-width: var(--fig-stroke-bold); stroke-linecap: round; fill: none; }
+.moment-diagram svg text.force-text { fill: var(--fig-force); }
+.moment-diagram svg .ink-fill { fill: var(--fig-ink); }
+.moment-diagram .stage-replay[hidden] { display: none; }
+.moment-diagram.stage { padding-bottom: 2.5rem; }
+.moment-diagram .lever-moving { transform-origin: 205px 140px; transform: rotate(8deg); }
+.moment-diagram .lever-load-arrow { transform: translate(-2px,-12px); }
+.moment-diagram .lever-effort-arrow { transform: translate(-2px,26px); }
+.moment-diagram.running .lever-moving { animation: lever-lift var(--fig-anim) ease-out both; }
+.moment-diagram.running .lever-load-arrow { animation: load-rise var(--fig-anim) ease-out both; }
+.moment-diagram.running .lever-effort-arrow { animation: effort-fall var(--fig-anim) ease-out both; }
+.moment-diagram.running .plumb-second { animation: plumb-reveal var(--fig-anim) ease-out both; }
+.moment-diagram.running .cg-mark { animation: cg-reveal var(--fig-anim) ease-out both; }
+@keyframes lever-lift { 0%, 20% { transform: rotate(0); } 100% { transform: rotate(8deg); } }
+@keyframes load-rise { 0%, 20% { transform: translate(0,0); } 100% { transform: translate(-2px,-12px); } }
+@keyframes effort-fall { 0%, 20% { transform: translate(0,0); } 100% { transform: translate(-2px,26px); } }
+@keyframes plumb-reveal { 0%, 40% { opacity: 0; } 65%,100% { opacity: 1; } }
+@keyframes cg-reveal { 0%,75% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce), print {
+  .moment-diagram.running svg * { animation: none !important; }
+  .moment-diagram .stage-replay { display:none; }
+}
