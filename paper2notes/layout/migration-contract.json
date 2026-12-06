@@ -3186,12 +3186,16 @@
     },
     "book3/ch06-refraction-of-light/18-3.html": {
       "type": "section",
-      "contentSha256": "2398a4ead5dd2498b5dd5f140631762a9c5a625ab76bfed360b481baf298b85d",
+      "contentSha256": "c105480421d6f0d881706e138fc6b59e403da991ab3164834641851eef1956a1",
       "ids": [
         "model",
         "total-internal-reflection-diagram",
         "refraction-ray-title",
         "refraction-ray-desc",
+        "tir-ray-arrow",
+        "tir-print-title",
+        "tir-print-desc",
+        "tir-print-arrow",
         "total-internal-reflection-definition",
         "total-internal-reflection-formula",
         "apply",
@@ -3242,9 +3246,9 @@
         "../js/quiz-data.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "0a75ff3b3cde656e5fd4896359950434309afabe751d57990ff011db94013ead",
-      "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
+      "scriptsSha256": "adb7687277d3fc1d5f1de8c4c49c520afffe51e3f7fbfdcbac79890934d90b15",
+      "normalizedContentSha256": "ec3542745bb3d72c4aa83a5ed67face04bf9834ba60cc3f97546bf83b9121125",
+      "normalizedScriptsSha256": "b8a8f9d6ff13f488faeb48ac76990e9cef9147972e94c1f8d8e405c2cd23e05b",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
