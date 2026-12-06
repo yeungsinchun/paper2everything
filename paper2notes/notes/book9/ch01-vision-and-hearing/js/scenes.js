@@ -83,7 +83,7 @@
         heights.forEach(function (h) {
           g.line(srcX, axisY, EYE.lens, axisY + h, { c: c.energy, w: 2 });
         });
-        g.text("u = " + (m.u >= 1 ? fmt(m.u, 1) + " m" : fmt(m.u * 100, 0) + " cm"), srcX, axisY - 26, { size: 13, mono: true });
+        g.text("u = " + (m.u >= 1 ? fmt(m.u, 1) + " m" : fmt(m.u * 100, 0) + " cm"), srcX, axisY - 26, { size: 13, mono: true, align: srcX < g.px(46) ? "left" : "center" });
       }
       heights.forEach(function (h) {
         var endX = Math.min(meetX, EYE.retina);
@@ -96,9 +96,9 @@
       });
       if (m.sharp) {
         g.circle(EYE.retina, axisY, 5, { fill: c.ok });
-        g.text("sharp image on the retina", EYE.cx, axisY + EYE.r + 22, { size: 13, c: c.ok });
+        g.text("Focus on retina: sharp", g.W / 2, axisY + EYE.r + 22, { size: 13, c: c.ok });
       } else {
-        g.text("closer than the near point: blurred", EYE.cx, axisY + EYE.r + 22, { size: 13, c: c.nudge });
+        g.text("Inside near point: blurred", g.W / 2, axisY + EYE.r + 22, { size: 13, c: c.nudge });
       }
       g.text("lens", EYE.lens + 8, axisY - 88, { size: 13 });
       g.text("retina", EYE.retina + 12, axisY - 92, { size: 13, c: c.teal700 });
@@ -154,7 +154,10 @@
     draw: function (g, t, st) {
       var c = g.c;
       var m = resolveModel(st);
-      var x0 = 40, x1 = 600, yBase = 210, h = 150;
+      var x0 = 40, x1 = 600, yBase = 210, h = 125;
+      /* The two independent profiles and their sum share one intensity scale.
+         Their summed peak can be 2; do not cap a close pair at 1.25. */
+      var gain = h / 2;
       var span = 900e-6; /* plotted angle range, rad, each side */
       function X(phi) { return x0 + (phi + span) / (2 * span) * (x1 - x0); }
       g.line(x0, yBase, x1, yBase, { c: c.guide, w: 1.5 });
@@ -163,9 +166,9 @@
         var phi = -span + (2 * span) * i / 280;
         var ia = airy(phi + m.sep / 2, m.tmin);
         var ib = airy(phi - m.sep / 2, m.tmin);
-        a.push([X(phi), yBase - ia * h]);
-        b.push([X(phi), yBase - ib * h]);
-        sum.push([X(phi), yBase - Math.min(ia + ib, 1.25) * h * 0.8]);
+        a.push([X(phi), yBase - ia * gain]);
+        b.push([X(phi), yBase - ib * gain]);
+        sum.push([X(phi), yBase - (ia + ib) * gain]);
       }
       g.poly(a, { c: c.guide, w: 1.5, dash: [5, 5] });
       g.poly(b, { c: c.guide, w: 1.5, dash: [5, 5] });
@@ -174,12 +177,13 @@
       var stripY = 240, stripH = 34;
       for (var j = 0; j < 140; j += 1) {
         var p = -span + (2 * span) * (j + 0.5) / 140;
-        var v = Math.min(airy(p + m.sep / 2, m.tmin) + airy(p - m.sep / 2, m.tmin), 1);
+        var v = (airy(p + m.sep / 2, m.tmin) + airy(p - m.sep / 2, m.tmin)) / 2;
         g.rect(X(p) - (x1 - x0) / 280 - 0.5, stripY, (x1 - x0) / 140 + 1, stripH, { fill: c.ink, alpha: v });
       }
       g.rect(x0, stripY, x1 - x0, stripH, { c: c.line, w: 1.5 });
       g.text("image on the retina", (x0 + x1) / 2, stripY + stripH + 18, { size: 13, c: c.muted, weight: 600 });
-      g.text(m.ok ? "two dots: resolved" : "one blur: not resolved", (x0 + x1) / 2, 34, { size: 15, c: m.ok ? c.teal700 : c.nudge });
+      g.text(m.ok ? "Resolved" : "Not resolved", (x0 + x1) / 2, 29, { size: 15, c: m.ok ? c.teal700 : c.nudge });
+      g.text("Dashed: each source · solid: sum", (x0 + x1) / 2, 57, { size: 12, c: c.muted, weight: 600 });
     },
     outputs: function (st) {
       var m = resolveModel(st);
@@ -273,41 +277,7 @@
       var heights = [-36, -14, 14, 36];
       var specX = 300;
       var srcX = 70;
-      heights.forEach(function (h) {
-        var entryY = axisY + h;
-        if (st.obj === "far") {
-          if (st.lens === "on" && st.eye === "short") {
-            g.line(20, axisY + h * 0.7, specX, axisY + h * 0.7, { c: c.energy, w: 2 });
-            g.line(specX, axisY + h * 0.7, EYE.cornea, entryY, { c: c.energy, w: 2 });
-          } else {
-            g.line(20, entryY, EYE.cornea, entryY, { c: c.energy, w: 2 });
-          }
-        } else {
-          if (st.lens === "on" && st.eye === "long") {
-            g.line(srcX, axisY, specX, axisY + h * 1.2, { c: c.energy, w: 2 });
-            g.line(specX, axisY + h * 1.2, EYE.cornea, entryY, { c: c.energy, w: 2 });
-          } else {
-            g.line(srcX, axisY, EYE.cornea, entryY, { c: c.energy, w: 2 });
-          }
-        }
-        var endX = Math.min(meetX, EYE.retina);
-        if (meetX < EYE.retina) {
-          g.line(EYE.cornea, entryY, meetX, axisY, { c: c.energy, w: 2 });
-          var k = (EYE.retina - EYE.cornea) / (meetX - EYE.cornea);
-          g.line(meetX, axisY, EYE.retina, entryY + (axisY - entryY) * k, { c: c.energy, w: 2 });
-        } else {
-          var kk = (endX - EYE.cornea) / (meetX - EYE.cornea);
-          g.line(EYE.cornea, entryY, endX, entryY + (axisY - entryY) * kk, { c: c.energy, w: 2 });
-          if (meetX > EYE.retina + 1) g.line(endX, entryY + (axisY - entryY) * kk, meetX, axisY, { c: c.energy, w: 1.5, dash: [4, 5], alpha: 0.7 });
-        }
-      });
-      if (st.obj === "near") {
-        g.circle(srcX, axisY, 7, { fill: c.energy });
-        g.text("near object", srcX, axisY + 30, { size: 13, c: c.muted, weight: 600 });
-      } else {
-        g.text("far object", 70, axisY + 58, { size: 13, c: c.muted, weight: 600 });
-      }
-      if (st.lens === "on" && st.eye !== "normal") {
+      if (corrected) {
         var concave = st.eye === "short";
         g.ctx.beginPath();
         g.style({ c: c.ink, w: 2.5, fill: c.teal50 });
@@ -328,17 +298,55 @@
         g.ctx.stroke();
         g.text(concave ? "concave lens" : "convex lens", specX, axisY - 78, { size: 13 });
       }
+      heights.forEach(function (h) {
+        var entryY = axisY + h;
+        /* Conceptual ray directions, not a prescription calculation. A concave
+           correction increases divergence; a convex correction reduces it.
+           Apply that bend for either object distance when glasses are shown. */
+        if (corrected) {
+          var far = st.obj === "far";
+          var travel = EYE.cornea - specX;
+          var incidentDivergence = far ? 0 : travel / (specX - srcX);
+          var bend = st.eye === "short" ? -0.35 : 0.23;
+          var lensY = axisY + h / (1 + incidentDivergence - bend);
+          g.line(far ? 20 : srcX, far ? lensY : axisY, specX, lensY, { c: c.energy, w: 2 });
+          g.line(specX, lensY, EYE.cornea, entryY, { c: c.energy, w: 2 });
+        } else if (st.obj === "far") {
+          g.line(20, entryY, EYE.cornea, entryY, { c: c.energy, w: 2 });
+        } else {
+          g.line(srcX, axisY, EYE.cornea, entryY, { c: c.energy, w: 2 });
+        }
+        var endX = Math.min(meetX, EYE.retina);
+        if (meetX < EYE.retina) {
+          g.line(EYE.cornea, entryY, meetX, axisY, { c: c.energy, w: 2 });
+          var k = (EYE.retina - EYE.cornea) / (meetX - EYE.cornea);
+          g.line(meetX, axisY, EYE.retina, entryY + (axisY - entryY) * k, { c: c.energy, w: 2 });
+        } else {
+          var kk = (endX - EYE.cornea) / (meetX - EYE.cornea);
+          g.line(EYE.cornea, entryY, endX, entryY + (axisY - entryY) * kk, { c: c.energy, w: 2 });
+          if (meetX > EYE.retina + 1) g.line(endX, entryY + (axisY - entryY) * kk, meetX, axisY, { c: c.energy, w: 1.5, dash: [4, 5], alpha: 0.7 });
+        }
+      });
+      if (st.obj === "near") {
+        g.circle(srcX, axisY, 7, { fill: c.energy });
+        g.text("Near object", 20, axisY + 36, { size: 13, c: c.muted, weight: 600, align: "left" });
+      } else {
+        g.text("Far object", 20, axisY + 58, { size: 13, c: c.muted, weight: 600, align: "left" });
+      }
       var sharp = Math.abs(meetX - EYE.retina) < 1;
-      var msg = sharp ? "focus on the retina: sharp" : (meetX < EYE.retina ? "focus in front of the retina: blurred" : "focus behind the retina: blurred");
-      g.text(msg, EYE.cx - 20, axisY + EYE.r + 24, { size: 13, c: sharp ? c.ok : c.nudge });
+      var msg = sharp ? "Focus on retina: sharp" : (meetX < EYE.retina ? "Focus before retina: blurred" : "Focus behind retina: blurred");
+      g.text(msg, g.W / 2, axisY + EYE.r + 24, { size: 13, c: sharp ? c.ok : c.nudge });
     },
     outputs: function (st) {
-      var txt = {
-        normal: "Normal eye: far point at infinity, near point 25 cm.",
-        short: "Short sight: eye too strong or eyeball too long. Far objects blur.",
-        long: "Long sight: eye too weak or eyeball too short. Near objects blur."
-      };
-      return { what: txt[st.eye] };
+      if (st.eye === "normal") return { what: st.lens === "on"
+        ? "Normal eye shown without corrective lens."
+        : "Normal eye: far point at infinity, near point 25 cm." };
+      if (st.lens === "on") return { what: st.eye === "short"
+        ? "The concave lens increases divergence; this model focuses at the retina."
+        : "The convex lens converges the rays; this model focuses at the retina." };
+      return { what: st.eye === "short"
+        ? (st.obj === "far" ? "Short sight: far focus is in front of the retina." : "Short sight: this near object can focus.")
+        : (st.obj === "near" ? "Long sight: near focus is behind the retina." : "Long sight: this far object can focus.") };
     }
   });
 
