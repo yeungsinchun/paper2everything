@@ -8397,7 +8397,7 @@
         "js/scenes.js"
       ],
       "scriptsSha256": "e5a49862f27e147495ba9f8823f6098cdb5ee8aed20ec8f12e60f2347dd6e344",
-      "normalizedContentSha256": "009c489bcaed3bb9007b1db2191e64db53ba279340575e2ed28f092b68d85035",
+      "normalizedContentSha256": "73f19e0f5fd36754e1a028c7fb9b8a61730677fb86724c44331bd77e15c7d14b",
       "normalizedScriptsSha256": "31875d8364f0f161483d3eb783aac368465c2acaace3bc53c4de575b0820ea28",
       "stylesheets": [
         "../../css/p2n-shell.css",
