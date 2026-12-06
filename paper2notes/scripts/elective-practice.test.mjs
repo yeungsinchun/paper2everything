@@ -10,6 +10,7 @@ import { checkBooks, loadPages, loadLayout, renderPage, project, notesDir } from
 // Browser interaction tests live in elective-practice.browser.mjs.
 const manifest = JSON.parse(readFileSync(join(project, 'practice/electives.json'), 'utf8'));
 const catalog = JSON.parse(readFileSync(join(notesDir, 'qb/data/electives.json'), 'utf8'));
+const reviewedAtomic = JSON.parse(readFileSync(join(project, 'practice/atomic-world.json'), 'utf8'));
 const pages = loadPages(), layout = loadLayout();
 const digest = data => createHash('sha256').update(data).digest('hex');
 const corpus = new Map();
@@ -32,7 +33,7 @@ test('every elective lesson renders practice for exactly its reviewed sources an
       assert.deepEqual(actual.map(m => m[1]), selection[kind], `${selection.route}: ${kind} selection`);
       assert.equal(new Set(selection[kind]).size, selection[kind].length, selection.route);
       const heading = new RegExp(`id="${kind}-quiz-heading">${headings[kind]}</h2>`, 'g');
-      const dseCount = catalog.atomic.filter(it => it.type === kind && it.routes.includes(selection.route)).length;
+      const dseCount = reviewedAtomic.atomic.filter(it => it.type === kind && it.routes.includes(selection.route)).length;
       if (selection[kind].length + dseCount) {
         assert.equal((html.match(heading) || []).length, 1, `${selection.route}: ${kind} heading`);
         const deck = html.match(new RegExp(`<section\\b[^>]*data-quiz="${kind}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
@@ -129,8 +130,16 @@ test('review edits regenerate both catalog links and lesson decks in every elect
     cpSync(join(project, 'practice'), practice, { recursive: true });
     const reviewPath = join(practice, 'electives.json');
     const edited = JSON.parse(readFileSync(reviewPath, 'utf8'));
+    const atomicPath = join(practice, 'atomic-world.json');
+    const editedAtomic = JSON.parse(readFileSync(atomicPath, 'utf8'));
     const options = { output, practice };
     assert.deepEqual(checkBooks({ ...options, write: true }).errors, []);
+    const [firstAtomic, secondAtomic] = edited.pages.filter(p => p.route.startsWith('book7/'));
+    const moved = editedAtomic.atomic.find(it => it.routes.length === 1 && it.routes[0] === firstAtomic.route);
+    moved.routes = [secondAtomic.route];
+    writeFileSync(atomicPath, JSON.stringify(editedAtomic));
+    assert.deepEqual(checkBooks(options).errors.map(e => e.split(':')[0]).sort(),
+      [firstAtomic.route, secondAtomic.route, 'qb/data/electives.json'].sort());
     const changed = [];
     for (const book of [6, 7, 8, 9]) {
       const [first, second] = edited.pages.filter(p => p.route.startsWith(`book${book}/`));
@@ -151,6 +160,9 @@ test('review edits regenerate both catalog links and lesson decks in every elect
     assert.deepEqual(checkBooks({ ...options, write: true }).errors, []);
     assert.deepEqual(checkBooks(options).errors, []);
     const published = JSON.parse(readFileSync(join(output, 'qb/data/electives.json'), 'utf8'));
+    assert.deepEqual(published.atomic, editedAtomic.atomic);
+    assert.deepEqual(published.atomicTopics, editedAtomic.atomicTopics);
+    assert.deepEqual(published.schemes, editedAtomic.schemes);
     for (const item of published.qb) {
       assert.deepEqual(item.routes, edited.pages.filter(p => p[item.type].includes(item.id)).map(p => p.route), item.id);
     }
@@ -159,7 +171,7 @@ test('review edits regenerate both catalog links and lesson decks in every elect
       for (const kind of ['mc', 'lq']) {
         const ids = [...html.matchAll(new RegExp(`<article\\b[^>]*id="qb-${kind}-(PHY[0-9]+)"`, 'g'))].map(m => m[1]);
         assert.deepEqual(ids, selection[kind], selection.route);
-        const dse = published.atomic.filter(it => it.type === kind && it.routes.includes(selection.route));
+        const dse = editedAtomic.atomic.filter(it => it.type === kind && it.routes.includes(selection.route));
         const deck = html.match(new RegExp(`<section\\b[^>]*id="${kind}-quiz"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
         assert.equal(Boolean(deck), Boolean(selection[kind].length + dse.length), selection.route);
         if (deck) {
@@ -178,17 +190,20 @@ test('review edits regenerate both catalog links and lesson decks in every elect
 });
 
 test('the Atomic World catalog contains every reviewed Paper 2 question and only verified answer schemes', () => {
+  assert.deepEqual(catalog.atomic, reviewedAtomic.atomic);
+  assert.deepEqual(catalog.atomicTopics, reviewedAtomic.atomicTopics);
+  assert.deepEqual(catalog.schemes, reviewedAtomic.schemes);
   const years = Array.from({ length: 15 }, (_, i) => String(2012 + i));
-  assert.deepEqual(Object.keys(catalog.schemes).sort(), years.slice(0, -1));
-  assert.equal(catalog.schemes['2019'].mcKeys, 'CDABADBA');
-  assert.equal(catalog.schemes['2020'].mcKeys, 'CCBDAABD');
-  assert.equal(catalog.atomic.length, 144);
-  assert.equal(new Set(catalog.atomic.map(it => it.id)).size, 144);
+  assert.deepEqual(Object.keys(reviewedAtomic.schemes).sort(), years.slice(0, -1));
+  assert.equal(reviewedAtomic.schemes['2019'].mcKeys, 'CDABADBA');
+  assert.equal(reviewedAtomic.schemes['2020'].mcKeys, 'CCBDAABD');
+  assert.equal(reviewedAtomic.atomic.length, 144);
+  assert.equal(new Set(reviewedAtomic.atomic.map(it => it.id)).size, 144);
   for (const year of [...years, 'Sample']) {
-    const items = catalog.atomic.filter(it => it.year === year);
+    const items = reviewedAtomic.atomic.filter(it => it.year === year);
     assert.deepEqual(items.map(it => it.number), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
     assert.deepEqual(items.map(it => it.type), [...Array(8).fill('mc'), 'lq']);
-    const scheme = catalog.schemes[year];
+    const scheme = reviewedAtomic.schemes[year];
     if (scheme) {
       assert.match(scheme.mcKeys, /^[A-D]{8}$/);
       assert.deepEqual(Object.keys(scheme).sort(), ['crop', 'mcKeys']);
@@ -201,18 +216,18 @@ test('the Atomic World catalog contains every reviewed Paper 2 question and only
     for (const kind of ['mc', 'lq']) {
       const deck = html.match(new RegExp(`id="${kind}-quiz"[\\s\\S]*?</section>`))?.[0] || '';
       const actual = [...deck.matchAll(/<article\b[^>]*id="atomic-world-([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
-      const expected = catalog.atomic.filter(it => it.type === kind && it.routes.includes(page.route));
+      const expected = reviewedAtomic.atomic.filter(it => it.type === kind && it.routes.includes(page.route));
       assert.deepEqual(actual.map(m => m[1]), expected.map(it => it.id), `${page.route}: ${kind} DSE placement`);
       for (const [i, row] of expected.entries()) {
-        const key = kind === 'mc' && catalog.schemes[row.year]?.mcKeys[row.number - 1];
+        const key = kind === 'mc' && reviewedAtomic.schemes[row.year]?.mcKeys[row.number - 1];
         assert.equal(actual[i][0].match(/data-quiz-answer="([A-D])"/)?.[1], key || undefined, row.id);
-        assert.equal(deck.includes(`id="atomic-world-${row.id}-answer"`), kind === 'lq' && Boolean(catalog.schemes[row.year]), row.id);
-        if (kind === 'lq' && catalog.schemes[row.year]) {
-          assert.ok(deck.includes(`src="../../${catalog.schemes[row.year].crop.path}"`), row.id);
+        assert.equal(deck.includes(`id="atomic-world-${row.id}-answer"`), kind === 'lq' && Boolean(reviewedAtomic.schemes[row.year]), row.id);
+        if (kind === 'lq' && reviewedAtomic.schemes[row.year]) {
+          assert.ok(actual[i][0].includes(`src="../../${reviewedAtomic.schemes[row.year].crop.path}"`), row.id);
         }
         for (const crop of row.crops) assert.ok(actual[i][0].includes(`src="../../${crop.path}"`), row.id);
         assert.equal(actual[i][0].match(/<p data-practice-notice>([^<]+)<\/p>/)?.[1], row.note, row.id);
-        assert.equal(actual[i][0].includes('<p data-practice-scheme-gap>No marking scheme is available here for this paper.</p>'), !catalog.schemes[row.year], row.id);
+        assert.equal(actual[i][0].includes('<p data-practice-scheme-gap>No marking scheme is available here for this paper.</p>'), !reviewedAtomic.schemes[row.year], row.id);
         assigned.add(row.id);
       }
     }
@@ -220,7 +235,7 @@ test('the Atomic World catalog contains every reviewed Paper 2 question and only
   assert.equal(assigned.size, 144);
   for (const [kind, total] of [['mc', 213], ['lq', 57]]) {
     const qbCount = manifest.pages.reduce((count, p) => count + p[kind].length, 0);
-    const dseCount = catalog.atomic.filter(it => it.type === kind).reduce((count, it) => count + it.routes.length, 0);
+    const dseCount = reviewedAtomic.atomic.filter(it => it.type === kind).reduce((count, it) => count + it.routes.length, 0);
     assert.equal(qbCount + dseCount, total);
   }
   const crossTopicRoutes = {
@@ -228,15 +243,15 @@ test('the Atomic World catalog contains every reviewed Paper 2 question and only
     '2025-B-LQ-Q2': ['book7/ch01-photoelectric-effect/1-2.html', 'book7/ch02-atomic-models-and-spectra/2-3.html'],
     'Sample-B-MC-B7': ['book7/ch01-photoelectric-effect/1-2.html', 'book7/ch02-atomic-models-and-spectra/2-2.html', 'book7/ch03-nanotechnology/3-1.html'],
   };
-  assert.deepEqual(Object.fromEntries(catalog.atomic.filter(it => it.topic === 'atomic-cross-topic').map(it => [it.id, it.routes])), crossTopicRoutes);
-  const incomplete = catalog.atomic.find(it => it.id === '2015-B-LQ-structured');
+  assert.deepEqual(Object.fromEntries(reviewedAtomic.atomic.filter(it => it.topic === 'atomic-cross-topic').map(it => [it.id, it.routes])), crossTopicRoutes);
+  const incomplete = reviewedAtomic.atomic.find(it => it.id === '2015-B-LQ-structured');
   assert.equal(incomplete.note, 'INCOMPLETE QUESTION: The n = 1 energy level is missing from the diagram in part (d)(iii). Do not attempt that part from this scan.');
-  const nano = catalog.atomic.find(it => it.id === '2018-B-MC-2.8');
+  const nano = reviewedAtomic.atomic.find(it => it.id === '2018-B-MC-2.8');
   assert.equal(nano.topic, 'atomic-nanomaterials');
   assert.deepEqual(nano.routes, ['book7/ch03-nanotechnology/3-3.html']);
   const images = new Set();
-  for (const it of catalog.atomic) {
-    assert.ok(catalog.atomicTopics[it.topic], it.id);
+  for (const it of reviewedAtomic.atomic) {
+    assert.ok(reviewedAtomic.atomicTopics[it.topic], it.id);
     assert.equal(it.routes.length, crossTopicRoutes[it.id]?.length ?? 1, it.id);
     assert.ok(it.routes.every(route => pages.some(p => p.route === route && p.type === 'section')), it.id);
     assert.equal(it.sources, undefined, it.id);

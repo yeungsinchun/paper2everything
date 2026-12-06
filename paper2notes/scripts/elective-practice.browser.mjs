@@ -11,14 +11,14 @@ const manifest = await page.eval(async () => {
   if (!response.ok) throw new Error('practice manifest unavailable');
   return response.json();
 });
-const catalog = await page.eval(async () => {
-  const response = await fetch('qb/data/electives.json');
-  if (!response.ok) throw new Error('elective catalog unavailable');
+const reviewedAtomic = await page.eval(async () => {
+  const response = await fetch('../practice/atomic-world.json');
+  if (!response.ok) throw new Error('Atomic World review manifest unavailable');
   return response.json();
 });
 const results = [], failures = [];
 for (const selection of manifest.pages) {
-  const atomic = catalog.atomic.filter(it => it.routes.includes(selection.route));
+  const atomic = reviewedAtomic.atomic.filter(it => it.routes.includes(selection.route));
   const mcCount = selection.mc.length + atomic.filter(it => it.type === 'mc').length;
   const lqCount = selection.lq.length + atomic.filter(it => it.type === 'lq').length;
   try {
@@ -76,8 +76,8 @@ for (const selection of manifest.pages) {
       const expected = [
         ...selection[kind].map(id => ({ ...manifest.items[id], id: `qb-${kind}-${id}`, source: 'qb' })),
         ...atomic.filter(it => it.type === kind).map(it => ({ ...it, id: `atomic-world-${it.id}`, source: 'hkdse',
-          key: kind === 'mc' ? catalog.schemes[it.year]?.mcKeys[it.number - 1] : undefined,
-          scheme: catalog.schemes[it.year] })),
+          key: kind === 'mc' ? reviewedAtomic.schemes[it.year]?.mcKeys[it.number - 1] : undefined,
+          scheme: reviewedAtomic.schemes[it.year] })),
       ];
       const deck = state.decks.find(d => d.kind === kind);
       const gap = state.gaps.find(g => g.text.startsWith(headings[kind]));
@@ -174,7 +174,8 @@ try {
     const dseAll = cards.length;
     const dseNotes = cards.map(card => ({
       id: card.querySelector('input[data-id]').dataset.id.slice(4),
-      routes: [...card.querySelectorAll('.qb-card-note a[href^="../book7/"]')].map(a => a.getAttribute('href').slice(3)),
+      routes: [...card.querySelectorAll('.qb-card-note a[href^="../book"]')].map(a => a.getAttribute('href').slice(3)),
+      schemes: [...card.querySelectorAll('.qb-card-note a:not([href^="../book"])')].map(a => a.getAttribute('href').slice(3)),
       text: card.querySelector('.qb-card-note')?.textContent || '',
       visible: visible(card.querySelector('.qb-card-note')),
     }));
@@ -187,10 +188,8 @@ try {
     document.querySelector('#dse-grid input[data-id]').click();
     select('dse-type', 'lq');
     const dseLQ = document.querySelectorAll('#dse-grid .qb-card').length;
-    const schemeWorks = await Promise.all(['2012', '2019', '2020'].map(async year => {
-      const link = document.querySelector(`#dse-grid .qb-card-note a[href$="${year}-scheme.webp"]`);
-      return Boolean(link && (await fetch(link.href)).ok);
-    })).then(results => results.every(Boolean));
+    const schemeLinks = [...new Set(dseNotes.flatMap(card => card.schemes))];
+    const schemeWorks = (await Promise.all(schemeLinks.map(async path => (await fetch(`../${path}`)).ok))).every(Boolean);
     const qbTopics = [], lessonLinks = new Set();
     let qbSelected = false;
     for (const option of document.querySelectorAll('#qb-topic option')) {
@@ -214,12 +213,14 @@ try {
     return { dseAll, dseMC, dseLQ, fullSize, schemeWorks, lessonWorks, dseNotes, qbTopics,
       counts: document.querySelector('#sel-split').textContent, overflow: document.documentElement.scrollWidth > innerWidth + 1 };
   });
-  assert(bank.dseAll === 144 && bank.dseMC === 128 && bank.dseLQ === 16, 'Atomic World filters do not expose the approved questions');
-  for (const item of catalog.atomic) {
+  assert(bank.dseAll === reviewedAtomic.atomic.length && bank.dseMC === reviewedAtomic.atomic.filter(it => it.type === 'mc').length && bank.dseLQ === reviewedAtomic.atomic.filter(it => it.type === 'lq').length, 'Atomic World filters do not expose the approved questions');
+  for (const item of reviewedAtomic.atomic) {
     const card = bank.dseNotes.find(n => n.id === item.id);
     assert(card && JSON.stringify(card.routes) === JSON.stringify(item.routes), `QB lesson links differ for ${item.id}`);
     if (item.note) assert(card.visible && card.text.includes(item.note), `QB card missing visible notice for ${item.id}`);
-    if (!catalog.schemes[item.year]) assert(card.visible && card.text.includes('No marking scheme available here.'), `QB card missing visible scheme gap for ${item.id}`);
+    const scheme = reviewedAtomic.schemes[item.year];
+    assert(JSON.stringify(card.schemes) === JSON.stringify(item.type === 'lq' && scheme ? [scheme.crop.path] : []), `QB marking scheme link differs for ${item.id}`);
+    if (!scheme) assert(card.visible && card.text.includes('No marking scheme available here.'), `QB card missing visible scheme gap for ${item.id}`);
   }
   const reviewedQb = Object.entries(manifest.items).map(([id, item]) => ({ id, ...item,
     routes: manifest.pages.filter(p => p[item.type].includes(id)).map(p => p.route) }));

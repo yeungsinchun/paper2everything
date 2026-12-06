@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const script = readFileSync(new URL('./elective-practice.browser.mjs', import.meta.url), 'utf8');
 const manifest = JSON.parse(readFileSync(new URL('../practice/electives.json', import.meta.url), 'utf8'));
-const { atomic } = JSON.parse(readFileSync(new URL('../notes/qb/data/electives.json', import.meta.url), 'utf8'));
+const { atomic } = JSON.parse(readFileSync(new URL('../practice/atomic-world.json', import.meta.url), 'utf8'));
 const cwd = fileURLToPath(new URL('../../', import.meta.url));
 const env = { ...process.env, CHROME_DEVTOOLS_AXI_SESSION: process.env.CHROME_DEVTOOLS_AXI_SESSION || 'p2e-elective-check' };
 const call = (args, input) => execFileSync('chrome-devtools-axi', args, { cwd, env, input, encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
