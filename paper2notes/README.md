@@ -16,6 +16,11 @@ Convert HKDSE Physics source material into HTML notes with diagrams and concept 
 ## Notes
 
 Published HTML notes live under `notes/`. Follow textbook order.
+Books 6–9 include elective exam practice at the end of each lesson.
+Lessons show MC and long questions where reviewed material exists, with visible notices for missing material.
+Browse the same reviewed material in `/qb/`: choose an elective chapter under **Question-bank sets**, or Atomic World under **Past papers**.
+Use the lesson links on question cards to return to the corresponding notes.
+See [elective practice coverage and omissions](../docs/elective-exam-practice.md).
 
 ## Shared book layout
 
@@ -38,11 +43,12 @@ node paper2notes/scripts/checks/ci-check.mjs
 ```
 
 Run these commands from the repository root.
-Commit the source and generated HTML together.
+Commit the source and generated outputs together.
+For elective question placements and catalog generation, follow the [layout guide](layout/README.md#elective-practice).
 `build-books.mjs --check` rejects stale outputs and published book routes without sources.
 Local previews still serve `notes/` directly without browser-side rendering or a framework dependency.
 Both `deploy.sh` and the Docker build compile the layout before deployment.
-The deploy workflow also responds to changes in layout sources and the compiler.
+See the [deploy guide](deploy/cloudrun/README.md) for the workflow's build inputs.
 Deployment still owns commit-footer values; rebuilding preserves those values.
 
 The migration covers 195 routes across Books 1–9.
@@ -65,7 +71,7 @@ Link shared styles, scripts, and vendored libraries unless the [layout guide](la
 | Shared file (under `notes/`) | What it holds |
 |---|---|
 | `css/notes.css` | Design-system tokens, page frame, top bar and nav, sections, figures and stages, HUD labels, `.def` `.tip` `.eq` `.worked`, `table.notes`, concept checks, DSE quiz decks, chapter cards, traps, formula sheet, learning primitives (`.p2n-defs`, `.p2n-formula`, `.p2n-compare`, readouts, `.fig-frame`, `.scene-toolbar`), print and reduced-motion rules |
-| `js/checks.js` | MC, true/false and Show answer checks; DSE decks (Prev/Next, A to D grading, PDF links); Export notes as PDF |
+| `js/checks.js` | MC, true/false and Show answer checks; practice decks (Prev/Next, MC grading, question-sheet export); Export notes as PDF |
 | `js/math.js` | KaTeX auto-render with `\(...\)`, `\[...\]` and `$$...$$` (a single `$` is not maths) |
 | `js/scene-kit.js` | `window.P2NScene` three.js helpers: `stage`, `placeHud`, `projectXY`, `wavyArrow`, `ball`, `box`, `axes`, `curveLine` |
 | `js/path-picker.js` | fzf-like path picker (scope chooser) opened from the mobile ellipsis or with Cmd+/ on macOS and Ctrl+/ on Windows; reads the generated `js/path-manifest.json` inventory |
@@ -97,7 +103,7 @@ A chapter page (`notes/book<N>/ch<NN>-<slug>/<page>.html`) links them in this or
 
 Follow the [design system](design-system/readme.md#visual-foundations) for book colours. Apply shared rules in the shared stylesheet rather than overriding them in one book.
 
-A DSE deck that has no prebuilt PDFs can carry `data-quiz-scan-export` to get an "Export PDF" button that prints its scans.
+A practice deck without prebuilt PDFs can carry `data-quiz-scan-export` to print the lesson's question scans as a question sheet.
 
 ## Question-bank usability audit
 

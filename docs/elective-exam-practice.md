@@ -35,6 +35,8 @@ The rename leaves unrelated goal labels alone.
 
 ## Implementation and source limits
 
+The counts and omissions in this section describe the reviewed integration snapshot.
+The reviewed manifests own the current question selections.
 All 41 elective lessons use the existing quiz surface.
 The reviewed question-bank set contributes **82 MC placements and 40 LQ placements**.
 Those placements represent **120 distinct QB questions: 82 MC and 38 LQ**.
@@ -66,10 +68,8 @@ This change does not publish other Paper 2 reviews.
 Book 7 labels HKDSE and QB questions separately in each deck and in the question-sheet export.
 The export includes both parts of the one split DSE question.
 
-The book compiler generates the [elective catalog](../paper2notes/notes/qb/data/electives.json) and lesson practice from the reviewed inputs.
+Follow the [layout guide](../paper2notes/layout/README.md#elective-practice) when editing question placements or rebuilding practice.
 Do not add another DSE copy to the core Paper 1 stores.
-The `elective-practice` slot expands into practice decks for Books 6–9 at build time.
-`paper2notes/practice/atomic-world.json` supplies the reviewed Atomic World placements and schemes.
 The local review record holds source and crop provenance outside the served tree.
 I compared the 128 MC images, 17 LQ image parts and 14 schemes pixel by pixel with the accepted 170-page PDF.
 The site restores the clipped baseline of option D for 2023 question 2.1 from its source page.
@@ -88,16 +88,13 @@ Across those two sets, 16 MC questions are ungraded and two LQ questions show a 
 LQ decks reveal the available scheme on request and never add MC answer buttons.
 The new practice sections use their lesson topic instead of showing an invented learning-objective label, “LO 0”.
 
-The reviewed QB mapping lives in `paper2notes/practice/electives.json`.
-It records the source files, page numbers, keys, crop rectangles, and content hashes.
-Edit this manifest for QB placements, crop notices, and supplements.
-Run `node paper2notes/scripts/build-books.mjs` to regenerate both the catalog and lesson decks.
-The compiler's `--check` mode rejects stale copies.
+The reviewed QB manifest records the source files, page numbers, keys, crop rectangles and content hashes.
 The source items live in `paper2db/qb-web-ui-staging/qb/items/QB_E*.json`.
 The published scans live in `paper2notes/notes/practice/electives/crops/`.
 I removed parser labels and white outer margins from the existing source images.
 I saved each crop as WebP without changing its retained pixels.
-Pixel comparison verifies all 158 published images against their recorded source rectangles.
+Pixel comparison verified the 158 stem and answer crops against their recorded source rectangles.
+The separately reviewed supplement is not included in those 158 crops.
 Three scans split their parser headers across page breaks.
 I checked all 120 question headers before removing them.
 I changed no source corpus files and added no extraction or classification pipeline.
@@ -114,7 +111,7 @@ I rebuilt the generated pages from `paper2notes/layout/pages/`.
 I updated the recorded page checks for the intended changes.
 Those checks still cover every route, existing anchor, script, stylesheet, and lesson link.
 
-## Counts on every affected page
+## Reviewed counts on affected pages
 
 These counts describe exam-practice questions, not inline concept checks.
 Overview, map, and summary pages link to practice rather than containing question slides.
@@ -195,16 +192,12 @@ Overview, map, and summary pages link to practice rather than containing questio
 Book 7's counts combine QB and DSE. Each lesson has 2 QB MC and 1 QB LQ.
 The other lessons use QB only. All 41 elective lessons show **213 MC and 57 LQ placements** in total.
 
-## Reviewed QB mappings
+## Recorded validation
 
-The [review manifest](../paper2notes/practice/electives.json) records all lesson selections and scope notes.
-Each item record preserves the original bank, document, page numbers, and hashes.
-
-## Validation
+These are results from the integration review, not a substitute for running the checks after later edits.
 
 - Build: `node paper2notes/scripts/build-books.mjs` passes for all 195 routes.
 - Layout, chapter structure and catalog tests pass: `node --test paper2notes/scripts/build-books.test.mjs paper2notes/scripts/chapter-presentation.test.mjs paper2notes/scripts/path-picker.test.mjs`.
-- Source-image comparison: all 158 published images exactly match their recorded source rectangles.
 - Protected-text check: `node paper2notes/scripts/checks/leak-check.mjs` passes, with 1190 numeric-overlap warnings.
 - Structural check: `node paper2notes/scripts/checks/ci-check.mjs` reports the same 34 shared asset issues as `origin/main`, in Books 1, 6 and 9.
 - Quiz audit: `node paper2notes/scripts/checks/quiz-audit.mjs` reports zero page problems and two existing answer-store disagreements.
@@ -213,7 +206,7 @@ Each item record preserves the original bank, document, page numbers, and hashes
 - Browser checks cover image loading, grading, saved answers, navigation, LQ disclosures, and question-sheet export.
 - The question-bank browser checks cover both source filters, full-size crop links, scheme links, lesson links, and separate selection counts.
 - On the one gap page the browser checks also require the plain statement and the absence of an LQ deck.
-- The layout tests require an LQ heading and deck only where the manifest lists LQ sources, and the gap statement where it lists none.
+- The elective practice tests require a deck only where either reviewed manifest lists questions of that kind.
 - Book 1 regression: question identifiers, counts, PDF links, navigation, and existing answer behavior match before and after.
 - Book 1 still reports “Answer key not available for this paper” on the first practice item, before and after.
 
@@ -226,6 +219,9 @@ Keep that snapshot under `.lavish/elective-practice/before/paper2notes/notes/`.
 For this change, the pre-change revision is `dc66fb0c`.
 Populate both copies' `_local/dse/{mc,lq}/01/` directories from the tracked DSE snapshot before checking Book 1 images.
 The driver requires an empty `SUMMARY.failures` list and returns failure when any browser check fails.
+The unit and browser checks derive their placement expectations independently from both reviewed manifests, not the generated catalog.
+The browser checks require question notices and missing-scheme notices to be visible.
+They check answer notices when the student opens the answer disclosure.
 Export checks inspect the generated question sheet and intercept the print call.
 They do not verify PDF pagination.
 

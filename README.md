@@ -55,7 +55,7 @@ paper2everything/
 
 ## Quick start
 
-**Preview the notes** (no install; build book pages first if you edited `layout/`):
+**Preview the notes** (no install; rebuild first after editing layout or reviewed elective practice inputs):
 
 ```bash
 node paper2notes/scripts/build-books.mjs
@@ -75,7 +75,7 @@ pip install -r paper2db/requirements.txt
 
 Options (`--years`, `--from`, `--only`) are in [`paper2db/README.md`](paper2db/README.md).
 
-**Preview DSE decks locally** (production uses the tracked snapshot `paper2notes/notes/dse/` and needs no sync). Run after the pipeline:
+**Preview Paper 1 DSE decks locally** (production uses the tracked snapshot `paper2notes/notes/dse/` and needs no sync). Run after the pipeline:
 
 ```bash
 ./paper2notes/scripts/build/sync-dse.sh
@@ -108,7 +108,8 @@ node paper2notes/scripts/checks/ci-check.mjs
 
 Book pages are generated from `paper2notes/layout/`; per-book page coverage is in [`paper2notes/layout/README.md`](paper2notes/layout/README.md).
 
-DSE banks cover 27 syllabus sections (MC and LQ). The question bank holds 46 banks and 3,847 items (1,881 in scope).
+Paper 1 DSE banks cover 27 syllabus sections (MC and LQ). The source question bank holds 46 banks and 3,847 items (1,881 in scope).
+See the [notes guide](paper2notes/README.md#notes) for the published elective practice and question-bank filters.
 
 ## Data flow
 
@@ -154,6 +155,7 @@ Full rules: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 |---|---|
 | [`VISION.md`](VISION.md) | Product direction and acceptance policy |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Diagram, data flows, design findings |
+| [`docs/elective-exam-practice.md`](docs/elective-exam-practice.md) | Reviewed elective coverage, omissions, and browser checks |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution rules |
 | [`AGENTS.md`](AGENTS.md) | Agent-facing map |
 | [`paper2notes/README.md`](paper2notes/README.md) | Audit harness, sources, hosting pointer |

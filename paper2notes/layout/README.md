@@ -5,10 +5,7 @@
 The compiler uses Node.js built-ins only.
 It reads `book.html`, `components/*.html`, `books.json`, and `pages/book*/**/*.html`.
 It writes the same routes under `../notes/`, plus the `notes/js/path-manifest.json` picker inventory.
-It reads `../practice/electives.json` and `../practice/atomic-world.json` to generate elective practice in Books 6–9.
-The `<!-- elective-practice -->` slot marks where the compiler inserts each lesson's decks.
-The compiler also generates `../notes/qb/data/electives.json` from these inputs.
-Edit the reviewed practice inputs, not the generated catalog or decks.
+It also generates elective practice and the public catalog as described below.
 It does not write `book.html`, component files, page sources, or reviewed practice inputs.
 The output contains complete HTML and works without JavaScript for navigation and notes.
 The compiler never inserts or hides navigation at browser runtime.
@@ -22,6 +19,19 @@ The remaining comments delimit four raw HTML slots:
 - `content`: the unchanged contents of the main page, including lesson-local subsections and idea links.
 - `scripts`: scripts after the main page, in their original order.
 - `trailing`: existing comments after the document.
+
+## Elective practice
+
+`../practice/electives.json` owns reviewed QB question placements, source references, notices and supplements for Books 6–9.
+`../practice/atomic-world.json` owns reviewed Paper 2 question placements and verified schemes for Book 7.
+The `<!-- elective-practice -->` slot marks where the compiler inserts each section lesson's decks from both reviewed inputs.
+The compiler also writes `../notes/qb/data/electives.json` from these inputs.
+It keeps internal QB source references out of the student output.
+A lesson with no reviewed questions of one kind shows a source-gap note instead of an empty deck.
+Edit the reviewed inputs, not the generated catalog or decks.
+Run `node paper2notes/scripts/build-books.mjs` from the repository root and commit both inputs and generated outputs.
+The compiler's `--check` mode rejects stale decks or catalog data.
+See the [elective practice review](../../docs/elective-exam-practice.md) for coverage, known omissions and browser checks.
 
 ## Editable components
 
@@ -120,18 +130,18 @@ The arrangement and component files own shared markup outside the main page.
 | --- | --- | --- |
 | `notes/book*/**/*.html` | Static student pages, previously authored with copied shells | Generated output for every published book route |
 | `notes/js/path-manifest.json` | Generated path-picker inventory (one node per book, chapter, section, and summary) | Compiler derives it from real routes; the picker reads it at runtime |
-| `scripts/build-books.mjs` | New authoritative compiler | Reads the arrangement, shared components, and explicit page slots |
+| `scripts/build-books.mjs` | Authoritative compiler | Reads the layout sources and reviewed elective inputs |
 | `scripts/checks/ci-check.mjs` | Links, shared assets, anchors, protected text, publication checks | Adds output freshness and layout regression tests |
 | `deploy/cloudrun/deploy.sh` | Footer injection, Docker build, Cloud Run publication | Compiles book sources before footer injection |
 | `deploy/cloudrun/Dockerfile` | Static nginx image with footer fallback and DSE aliases | Compiles sources in a Node stage, then copies static output |
-| `.github/workflows/deploy-notes.yml` | Main-branch publication | Also triggers for layout sources and compiler changes |
+| `.github/workflows/deploy-notes.yml` | Main-branch publication | See the [deploy guide](../deploy/cloudrun/README.md) for build inputs and triggers |
 | `scripts/build/inject-commit-footer.mjs` | Deployment metadata | Keeps ownership of footer values after compilation |
 | `scripts/build/sync-dse.sh` | Mirrors question assets into local-only paths | Does not generate book HTML; unchanged |
 | `paper2db/pipeline` and staging scripts | Questions, crops, keys, and section data | Do not generate book HTML; unchanged |
 | `scripts/audit/` | Reads notes and generates separate audit artifacts | Continues reading generated routes; unchanged |
 | `notes/_source/` | Ignored intake material | Not a source for the public document shell |
 | `notes/_source/book1-dse/build_snapshot.py` | Generates question crops, PDFs, and legacy Book 1 key data | Does not generate book HTML; unchanged and not run |
-| `notes/index.html`, `notes/qb/`, `notes/dse/` | Non-book landing pages and question applications | Outside the book layout contract; unchanged |
+| `notes/index.html`, `notes/qb/`, `notes/dse/` | Non-book landing pages and question applications | Directly authored or separately published, except the generated elective catalog |
 
 The tracked intake script produces question assets and legacy key data, not document shells.
 No tracked script generated the old book document shells.
@@ -168,18 +178,17 @@ That means 34 representative routes, each captured before and after at 1280×800
 This visual sample does not prove complete visual or interaction coverage.
 The route-level tests cover all 195 published book routes.
 
-## Work this branch leaves out
+## Scope of the original layout migration
 
-This branch changes the book layout only, so five pieces of related work stay out:
+The original layout migration left five pieces of related work out:
 
 - Audit-gap brief work. It produces audit artifacts, so it is not layout work.
 - Mock exams. They are separate content, not layout work.
 - Answer corrections. They change question data, not the page layout.
-- Question-bank harness changes. The question bank sits outside the book layout, so this branch leaves it alone.
-- Generated question crops. They are pipeline output that the layout does not read.
+- Question-bank harness changes outside the original book layout migration.
+- Generated question crops from the separate pipeline.
 
-That work lives on the separate open pull request https://github.com/yeungsinchun/paper2everything/pull/108.
-This branch does not import it and does not change that pull request.
+The original migration excluded the work in [pull request 108](https://github.com/yeungsinchun/paper2everything/pull/108).
 
 ## Existing validation exceptions
 
