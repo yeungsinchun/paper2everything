@@ -18,8 +18,56 @@
     el.dispatchEvent(new Event("notes-replay"));
   }
 
+  var motionPreference = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+  function reducedMotion() {
+    return !!(motionPreference && motionPreference.matches);
+  }
+
+  function rateScene(el) {
+    return el && el.getAttribute("data-scene");
+  }
+
+  function rateMotionOnly(el) {
+    var name = rateScene(el);
+    return name === "halfN" || name === "countbg";
+  }
+
+  function onMotionPreferenceChange(update) {
+    if (motionPreference && motionPreference.addEventListener) motionPreference.addEventListener("change", update);
+    else if (motionPreference && motionPreference.addListener) motionPreference.addListener(update);
+    update();
+  }
+
+  function setMotionButton(btn) {
+    onMotionPreferenceChange(function () {
+      btn.hidden = reducedMotion();
+      btn.style.display = btn.hidden ? "none" : "";
+    });
+  }
+
+  function automaticReplay(el) {
+    /* Only §26.1 scenes are owned by this fix. Keep user-selected static
+       states on scroll re-entry and don't generate a new dice sample. */
+    var name = rateScene(el);
+    if (reducedMotion() && (rateMotionOnly(el) || name === "dice"
+        || name === "activityN" || name === "activityA")) return;
+    replay(el);
+  }
+
   function initReplays() {
     $all("[data-replay]").forEach(function (btn) {
+      var target = document.getElementById(btn.getAttribute("data-replay"));
+      if (rateMotionOnly(target)) {
+        setMotionButton(btn);
+      } else if (rateScene(target) === "dice") {
+        /* In reduced motion, a deliberate click computes another static
+           sample immediately; it never starts a timed clip. */
+        onMotionPreferenceChange(function () {
+          btn.textContent = reducedMotion() ? "Resample" : "Replay";
+        });
+      }
       btn.addEventListener("click", function () {
         var target = document.getElementById(btn.getAttribute("data-replay"));
         if (target) replay(target);
@@ -31,7 +79,7 @@
     var autos = $all(".visual[data-autoplay]");
     if (!autos.length) return;
     if (typeof IntersectionObserver !== "function") {
-      autos.forEach(replay);
+      autos.forEach(automaticReplay);
       return;
     }
     var lastPlay = new WeakMap();
@@ -41,7 +89,7 @@
         var now = performance.now();
         if (now - (lastPlay.get(entry.target) || -1e9) < 1200) return;
         lastPlay.set(entry.target, now);
-        replay(entry.target);
+        automaticReplay(entry.target);
       });
     }, { threshold: 0.45 });
     autos.forEach(function (v) { watcher.observe(v); });
@@ -132,7 +180,9 @@
           setPauseLabel(btn, !ev.detail.playing);
         });
       }
-      setPauseLabel(btn, false);
+      if (rateMotionOnly(target)) setMotionButton(btn);
+      var state = typeof scene.snapshot === "function" ? scene.snapshot() : null;
+      setPauseLabel(btn, state && typeof state.playing === "boolean" ? !state.playing : false);
     });
   }
 
@@ -154,14 +204,18 @@
       });
     }
 
+    function sync(value) {
+      var shown = String(Math.round(value));
+      if (slider.value !== shown) slider.value = shown;
+      var label = shown + " " + opts.unit;
+      if (out.textContent !== label) out.textContent = label;
+      setPressed(shown);
+    }
+
     function apply(value) {
       var v = Number(value);
       scene.setT(v);
-      var shown = String(Math.round(v));
-      if (slider.value !== shown) slider.value = shown;
-      var label = Math.round(v) + " " + opts.unit;
-      if (out.textContent !== label) out.textContent = label;
-      setPressed(shown);
+      sync(v);
     }
 
     slider.addEventListener("input", function () { apply(slider.value); });
@@ -171,29 +225,27 @@
         apply(slider.value);
       });
     });
-    host.addEventListener("notes-scene-tick", function (ev) {
-      var shown = String(Math.round(ev.detail.t));
-      if (slider.value !== shown) slider.value = shown;
-      var label = shown + " " + opts.unit;
-      if (out.textContent !== label) out.textContent = label;
-      setPressed(shown);
-    });
-    apply(slider.value);
+    host.addEventListener("notes-scene-tick", function (ev) { sync(ev.detail.t); });
+    if (reducedMotion() && typeof scene.snapshot === "function") {
+      /* The builder chose a teaching still; don't overwrite it with the
+         HTML slider's default (0). Keep the controls and HUD in agreement. */
+      sync(scene.snapshot()[opts.timeKey]);
+    } else apply(slider.value);
   }
 
   function initHalfLife() {
-    initTimeSelect({ host: "halfn-vis", slider: "half-time", out: "half-time-out", unit: "d", attr: "data-half-set" });
+    initTimeSelect({ host: "halfn-vis", slider: "half-time", out: "half-time-out", unit: "d", attr: "data-half-set", timeKey: "tDays" });
   }
 
   function initCountbg() {
-    initTimeSelect({ host: "countbg-vis", slider: "bg-time", out: "bg-time-out", unit: "h", attr: "data-bg-set" });
+    initTimeSelect({ host: "countbg-vis", slider: "bg-time", out: "bg-time-out", unit: "h", attr: "data-bg-set", timeKey: "tH" });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    initReplays();
     initPause();
     initHalfLife();
     initCountbg();
+    initReplays();
     initPipeline();
     initThickness();
     initSmoke();
