@@ -17,7 +17,7 @@ Files:
   The root `.dockerignore` admits notes, layout sources, the compiler, the public-crops manifest and verifier, and nginx configuration.
   It excludes `_source/` and `_local/`.
   Materialize public crops (`node paper2notes/scripts/build/fetch-public-crops.mjs`) before building from the repository root: `docker build -f paper2notes/deploy/cloudrun/Dockerfile .`.
-  The image retains commit-footer injection, caches `/dse/`, `/_local/dse/`, and `/qb/crops/` image/PDF responses in `nginx.conf`, and mirrors `notes/dse/` into local asset paths.
+  The image retains commit-footer injection, stores one physical `/usr/share/nginx/html/dse/` tree (eliminating the prior 4× `_local/dse` filesystem copies that added 1.077 GB compressed), rewrites `/_local/dse/*` and `/book<N>/_local/dse/*` internally to `/dse/*` in `nginx.conf`, and caches `/dse/` and `/qb/crops/` image/PDF responses.
 - `provision.sh` - idempotent, creates everything above (run once by a human with billing access). It also creates the Cloud Run service with a placeholder image and sets the public-invoker binding, which the deployer is not allowed to do.
 - `deploy.sh` validates and fetches hash-verified public crops from `gs://p2e-derived-152505675251` via `scripts/build/fetch-public-crops.mjs`, compiles book sources with `scripts/build-books.mjs`, then injects the current commit footer through `scripts/build/inject-commit-footer.mjs`.
   It builds for `linux/amd64`, pushes the image, updates Cloud Run, and checks the existing public addresses plus representative DSE and QB crop URLs.

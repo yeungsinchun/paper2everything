@@ -39,13 +39,10 @@ RUN short=$(echo "$GIT_COMMIT" | cut -c1-6); \
         sed -i "s|</[Bb][Oo][Dd][Yy][[:space:]]*>|<footer class=\"deploy-commit-footer\" style=\"text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace\" data-commit=\"$short\">deployed commit: <code style=\"font:inherit;color:inherit;background:none;border:0;padding:0\">$short</code></footer></body>|g" "$f"; \
       fi; \
     done;
-# Published DSE crops are fetched and hash-verified from GCS into notes/dse/
-# before `docker build`, verified in the book-layout stage above, and mirrored
-# here to the gitignored _local/dse/ paths that chapter pages reference via
-# ../_local/dse/… and _local/dse/… .
-RUN mkdir -p /usr/share/nginx/html/_local/dse && cp -r /usr/share/nginx/html/dse/* /usr/share/nginx/html/_local/dse/ && \
-    for book in book2 book4 book5; do mkdir -p /usr/share/nginx/html/$book/_local/dse && cp -r /usr/share/nginx/html/dse/* /usr/share/nginx/html/$book/_local/dse/; done && \
-    chown -R nginx:nginx /usr/share/nginx/html/_local /usr/share/nginx/html/book2/_local /usr/share/nginx/html/book4/_local /usr/share/nginx/html/book5/_local
+# Published DSE crops live in one physical tree at /usr/share/nginx/html/dse/
+# (verified against public-crops.manifest.json in the book-layout stage above).
+# nginx.conf internally rewrites /_local/dse/* and /book<N>/_local/dse/* to
+# /dse/* so all chapter pages work without duplicating ~276 MB four extra times.
 USER nginx
 
 EXPOSE 8080

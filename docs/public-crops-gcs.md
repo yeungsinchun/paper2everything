@@ -95,8 +95,8 @@ Key contract invariants enforced by `fetch-public-crops.mjs --check-manifest`:
    ```
 2. `fetch-public-crops.mjs` downloads each missing unique `sha256` once with generation pinning (`?alt=media&generation=<id>`), verifies exact byte length, SHA-256, and MD5, and atomically writes all 1,756 approved website paths under `paper2notes/notes/dse/` and `paper2notes/notes/qb/crops/` (both gitignored).
 3. `paper2notes/deploy/cloudrun/Dockerfile` runs `fetch-public-crops.mjs --verify-only` in its Node build stage before compiling books and copying only `/site/notes/` into the unprivileged nginx stage (no manifest, scripts, or credentials enter the runtime image).
-4. `nginx.conf` serves `/dse/`, `/_local/dse/`, `/book*/_local/dse/`, and `/qb/crops/` image/PDF assets directly from the container with `Cache-Control: public, max-age=604800` (`expires 7d`).
-5. `paper2notes/deploy/cloudrun/deploy.sh` smoke-checks representative DSE and QB crop URLs for HTTP 200 after rollout.
+4. `nginx.conf` serves **one single physical `/usr/share/nginx/html/dse/` tree** by internally rewriting `/_local/dse/*` and `/book<N>/_local/dse/*` to `/dse/$1` (`last`), and serves `/dse/` and `/qb/crops/` image/PDF responses with `Cache-Control: public, max-age=604800` (`expires 7d`). Eliminating the prior 4× `cp -r` duplication in `Dockerfile` removes **1,076.85 MB** compressed from the Cloud Run image (reducing compressed image size from **1,502.22 MB** measured in live Artifact Registry image `20261205T005221Z-a82995` to **~425.4 MB**, a ~71.7% reduction, while preserving every existing HTML URL across Books 1–5).
+5. `paper2notes/deploy/cloudrun/deploy.sh` smoke-checks representative DSE and QB crop URLs (`/dse/...`, `/_local/dse/...`, `/book{2,4,5}/_local/dse/...`, `/qb/crops/...`) for HTTP 200 after rollout.
 
 ### Local Developer Preview
 

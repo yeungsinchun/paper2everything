@@ -399,7 +399,7 @@ test("dse-availability and quiz-store-audit pass using manifest without material
   }
 });
 
-test("deploy workflow, Dockerfile, .dockerignore, deploy.sh, and nginx.conf enforce verified GCS crop build and fast caching", () => {
+test("deploy workflow, Dockerfile, .dockerignore, deploy.sh, and nginx.conf enforce single-copy verified GCS crop delivery and route mapping", () => {
   const workflow = readFileSync(join(REPO_ROOT, ".github/workflows/deploy-notes.yml"), "utf8");
   assert.match(workflow, /paper2notes\/assets\/public-crops\.manifest\.json/);
   assert.match(workflow, /paper2notes\/scripts\/build\/fetch-public-crops\.mjs/);
@@ -407,7 +407,8 @@ test("deploy workflow, Dockerfile, .dockerignore, deploy.sh, and nginx.conf enfo
 
   const dockerfile = readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/Dockerfile"), "utf8");
   assert.match(dockerfile, /fetch-public-crops\.mjs --verify-only/);
-  assert.doesNotMatch(dockerfile, /cp -r \/usr\/share\/nginx\/html\/dse\/\*.*\|\| true/);
+  // Must NOT duplicate /usr/share/nginx/html/dse/* four extra times into _local/dse layers
+  assert.doesNotMatch(dockerfile, /cp -r \/usr\/share\/nginx\/html\/dse/);
 
   const dockerignore = readFileSync(join(REPO_ROOT, ".dockerignore"), "utf8");
   assert.match(dockerignore, /^!paper2notes\/assets\/public-crops\.manifest\.json$/m);
@@ -416,9 +417,43 @@ test("deploy workflow, Dockerfile, .dockerignore, deploy.sh, and nginx.conf enfo
   const deploySh = readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/deploy.sh"), "utf8");
   assert.match(deploySh, /fetch-public-crops\.mjs/);
   assert.match(deploySh, /\/dse\/mc\/25\/2022_q31\.png/);
+  assert.match(deploySh, /\/_local\/dse\/mc\/01\/2014_q1\.png/);
+  assert.match(deploySh, /\/book2\/_local\/dse\/mc\/05\/combined\.pdf/);
+  assert.match(deploySh, /\/book4\/_local\/dse\/mc\/20\/2012_q24\.png/);
+  assert.match(deploySh, /\/book5\/_local\/dse\/mc\/25\/2022_q31\.png/);
   assert.match(deploySh, /\/qb\/crops\/dse-mc\/2012_q1\.webp/);
 
   const nginxConf = readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/nginx.conf"), "utf8");
-  assert.match(nginxConf, /dse\|qb\/crops/);
-  assert.match(nginxConf, /Cache-Control "public, max-age=604800"/);
+  const rewriteMatch = nginxConf.match(/rewrite\s+(\S+)\s+\/dse\/\$1\s+last;/);
+  assert.ok(rewriteMatch, "nginx.conf must rewrite /_local/dse/* and /book<N>/_local/dse/* to /dse/$1");
+  const cacheMatch = nginxConf.match(/location\s+~\*\s+(\S+)\s*\{[\s\S]*?Cache-Control "public, max-age=604800"/);
+  assert.ok(cacheMatch, "nginx.conf must cache /dse/* and /qb/crops/* image/PDF assets");
+
+  // Validate route rewriting against real site URLs from Books 1-5 and /qb/
+  const rewriteRe = new RegExp(rewriteMatch[1]);
+  const cacheRe = new RegExp(cacheMatch[1], "i");
+  const manifestPaths = manifestPathSet(REPO_ROOT);
+
+  const cases = [
+    ["/_local/dse/mc/01/2014_q1.png", "/dse/mc/01/2014_q1.png"],
+    ["/_local/dse/mc/13/2012_q15.png", "/dse/mc/13/2012_q15.png"],
+    ["/book2/_local/dse/mc/05/combined.pdf", "/dse/mc/05/combined.pdf"],
+    ["/book4/_local/dse/mc/20/2012_q24.png", "/dse/mc/20/2012_q24.png"],
+    ["/book5/_local/dse/mc/25/2022_q31.png", "/dse/mc/25/2022_q31.png"],
+  ];
+  for (const [incoming, expectedCanonical] of cases) {
+    assert.ok(rewriteRe.test(incoming), `Expected nginx rewrite to match ${incoming}`);
+    const rewritten = incoming.replace(rewriteRe, "/dse/$1");
+    assert.equal(rewritten, expectedCanonical);
+    assert.ok(cacheRe.test(rewritten), `Expected cache location to match ${rewritten}`);
+    assert.ok(
+      manifestPaths.has(`paper2notes/notes${rewritten}`),
+      `Rewritten path ${rewritten} must exist in public-crops.manifest.json`,
+    );
+  }
+  assert.ok(cacheRe.test("/dse/mc/01/combined.pdf"));
+  assert.ok(cacheRe.test("/qb/crops/dse-mc/2012_q1.webp"));
+  assert.ok(cacheRe.test("/qb/crops/qb/PHY15011101.webp"));
+  assert.equal(cacheRe.test("/dse/availability.json"), false);
+  assert.equal(cacheRe.test("/qb/index.html"), false);
 });

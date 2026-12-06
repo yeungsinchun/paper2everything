@@ -82,8 +82,9 @@ gcloud run deploy "$SERVICE" --project "$PROJECT_ID" --region "$REGION" \
 
 url="$(gcloud run services describe "$SERVICE" --project "$PROJECT_ID" --region "$REGION" \
   --format='value(status.url)')"
-# Book entries, shared assets, and representative GCS-fetched public DSE/QB crops.
-for path in "/" "/book2/" "/book4/" "/book5/" "/qb/" "/css/notes.css" "/js/checks.js" "/vendor/katex/katex.min.js" "/vendor/three/three.min.js" "/dse/mc/25/2022_q31.png" "/book5/_local/dse/mc/25/2022_q31.png" "/qb/crops/dse-mc/2012_q1.webp" "/qb/crops/qb/PHY15011101.webp"; do
+# Book entries, shared assets, and representative GCS-fetched public DSE/QB crops
+# across canonical /dse/, /_local/dse/, per-book /book{2,4,5}/_local/dse/, and /qb/crops/.
+for path in "/" "/book2/" "/book4/" "/book5/" "/qb/" "/css/notes.css" "/js/checks.js" "/vendor/katex/katex.min.js" "/vendor/three/three.min.js" "/dse/mc/25/2022_q31.png" "/_local/dse/mc/01/2014_q1.png" "/book2/_local/dse/mc/05/combined.pdf" "/book4/_local/dse/mc/20/2012_q24.png" "/book5/_local/dse/mc/25/2022_q31.png" "/qb/crops/dse-mc/2012_q1.webp" "/qb/crops/qb/PHY15011101.webp"; do
   echo "deploy: verifying $url$path"
   ok=0
   for _ in 1 2 3 4 5; do
