@@ -6,8 +6,103 @@
 -->
 <!-- slot:head -->
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../css/notes.css"><link rel="stylesheet" href="../css/p2n.css">
+<style>
+.copernican-figure svg text.copernican-symbol,
+.copernican-figure svg text.copernican-distance,
+.copernican-figure svg text.copernican-angle { font-family: Georgia, serif; font-style: italic; }
+.copernican-figure svg text.copernican-distance { fill: var(--fig-distance); }
+.copernican-figure svg text.copernican-angle { fill: var(--fig-displacement); }
+.visual.svg-fig.copernican-figure svg + svg { margin-top: var(--space-3, 12px); border-top: 1px dashed var(--fig-guide); }
+</style>
 <!-- slot:content -->
-<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 2.3</p><h1>The Copernican revolution</h1><p class="lede">Models explain apparent motion and the evidence that changed astronomy.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#the-heliocentric-model"><span>A</span>The heliocentric model</a><a href="#evidence-from-telescopes"><span>B</span>Evidence from telescopes</a></nav><section class="idea" id="the-heliocentric-model"><header><h2><span class="sec-num">A</span>The heliocentric model</h2></header><div class="def" id="the-heliocentric-model-definition"><span class="tag">Key idea</span><p>Copernicus treated Earth as a moving planet around the Sun. Earth’s rotation explains daily motion; changing orbital positions explain retrograde motion.</p></div><p class="points" id="the-heliocentric-model-formula">For an inner planet, sin θmax = r/R, where r and R are its orbital radius and Earth’s radius.</p><figure class="fig" id="the-heliocentric-model-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for The heliocentric model"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">The heliocentric model</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">For an inner planet, sin θmax </text></svg></div><figcaption>For an inner planet, sin θmax = r/R, where r and R are its orbital radius and Earth’s radius.</figcaption></figure><div class="check" id="the-heliocentric-model-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>For Mercury at 0.39 AU, what is sin θmax?</p><div class="choices"><button type="button" data-choice="A">0.39</button><button type="button" data-choice="B">2.56</button></div><p class="feedback"></p><div class="explain" hidden><p>The ratio is r/R = 0.39/1 = 0.39.</p></div></div><details class="worked" id="mercury-elongation-example"><summary>Worked example <span>maximum elongation</span></summary><div class="worked-body"><h3>Mercury’s apparent limit</h3><ol class="steps"><li>Mercury’s orbital radius is 0.39 AU; Earth’s is 1.00 AU.</li><li>sin θ = 0.39/1.00, so θ = sin⁻¹(0.39) ≈ 23°.</li></ol><p class="answer">Mercury stays within about 23° of the Sun.</p></div></details></section><section class="idea" id="evidence-from-telescopes"><header><h2><span class="sec-num">B</span>Evidence from telescopes</h2></header><div class="def" id="evidence-from-telescopes-definition"><span class="tag">Key idea</span><p>Jupiter’s moons showed that not every body orbits Earth. Venus’s full phase cycle supported a Sun-centred orbit. Kepler later fitted Tycho’s precise observations with ellipses.</p></div><p class="points" id="evidence-from-telescopes-formula">Moon craters and sunspots challenged the idea that celestial objects were perfect.</p><figure class="fig" id="evidence-from-telescopes-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Evidence from telescopes"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Evidence from telescopes</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">Moon craters and sunspots chal</text></svg></div><figcaption>Moon craters and sunspots challenged the idea that celestial objects were perfect.</figcaption></figure><div class="check" id="evidence-from-telescopes-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Which observation contradicts Ptolemy’s Venus arrangement?</p><div class="choices"><button type="button" data-choice="A">Full Venus phases</button><button type="button" data-choice="B">Moon phases</button></div><p class="feedback"></p><div class="explain" hidden><p>Full Venus phases require Venus to pass around the far side of the Sun.</p></div></div></section><p class="next"><a class="prev" href="2-2.html">← Previous</a><a href="summary.html">Next →</a></p>
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 2.3</p><h1>The Copernican revolution</h1><p class="lede">Models explain apparent motion and the evidence that changed astronomy.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#the-heliocentric-model"><span>A</span>The heliocentric model</a><a href="#evidence-from-telescopes"><span>B</span>Evidence from telescopes</a></nav><section class="idea" id="the-heliocentric-model"><header><h2><span class="sec-num">A</span>The heliocentric model</h2></header><div class="def" id="the-heliocentric-model-definition"><span class="tag">Key idea</span><p>Copernicus treated Earth as a moving planet around the Sun. Earth’s rotation explains daily motion; changing orbital positions explain retrograde motion.</p></div><p class="points" id="the-heliocentric-model-formula">For an inner planet, sin θmax = r/R, where r and R are its orbital radius and Earth’s radius.</p><figure class="fig" id="the-heliocentric-model-figure">
+  <div class="visual svg-fig copernican-figure">
+    <svg viewBox="0 0 480 348" role="img" aria-label="Maximum elongation of an inner planet on a schematic circular orbit. The Earth-to-planet sight line is tangent to that orbit, making a right angle with the planet's radius r from the Sun. Earth is distance R from the Sun. The angle theta max between the Sun and planet as seen from Earth satisfies sine theta max equals r over R. Here r over R is 0.39, as for the Mercury example.">
+      <text x="240" y="24" text-anchor="middle" font-size="21" font-weight="700">Maximum elongation</text>
+      <circle cx="150" cy="170" r="105.30" fill="none" stroke="var(--fig-guide)" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M150.00 170.00H420 M150.00 170.00L191.07 73.04" fill="none" stroke="var(--fig-distance)" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <path d="M420.00 170.00L191.07 73.04" stroke="var(--fig-ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M187.17 82.25L196.38 86.15L200.28 76.94" fill="none" stroke="var(--fig-ink)" stroke-width="2"/>
+      <path d="M375 170A45 45 0 0 1 378.56 152.45" fill="none" stroke="var(--fig-displacement)" stroke-width="3.5" stroke-linecap="round"/>
+      <g fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5">
+        <circle cx="191.07" cy="73.04" r="7"/>
+        <circle cx="420" cy="170" r="9"/>
+      </g>
+      <circle cx="150" cy="170" r="13" fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <text x="191.07" y="50" text-anchor="middle" font-size="19" font-weight="700">Mercury</text>
+      <text x="150" y="199" text-anchor="middle" font-size="19" font-weight="700">Sun</text>
+      <text x="420" y="199" text-anchor="middle" font-size="19" font-weight="700">Earth</text>
+      <text x="141" y="123" font-size="23" class="copernican-distance">r</text>
+      <text x="288" y="194" text-anchor="middle" font-size="23" class="copernican-distance">R</text>
+      <text x="320" y="158" text-anchor="middle" font-size="23" class="copernican-angle">θ<tspan font-size="14" baseline-shift="sub">max</tspan></text>
+      <text x="151" y="295" text-anchor="middle" font-size="18">Inner orbit</text>
+      <text x="240" y="325" text-anchor="middle" font-size="24" class="copernican-symbol">sin θ<tspan font-size="15" baseline-shift="sub">max</tspan> = r/R</text>
+    </svg>
+  </div>
+  <figcaption>At maximum elongation, the sight line is tangent.</figcaption>
+</figure><div class="check" id="the-heliocentric-model-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>For Mercury at 0.39 AU, what is sin θmax?</p><div class="choices"><button type="button" data-choice="A">0.39</button><button type="button" data-choice="B">2.56</button></div><p class="feedback"></p><div class="explain" hidden><p>The ratio is r/R = 0.39/1 = 0.39.</p></div></div><details class="worked" id="mercury-elongation-example"><summary>Worked example <span>maximum elongation</span></summary><div class="worked-body"><h3>Mercury’s apparent limit</h3><ol class="steps"><li>Mercury’s orbital radius is 0.39 AU; Earth’s is 1.00 AU.</li><li>sin θ = 0.39/1.00, so θ = sin⁻¹(0.39) ≈ 23°.</li></ol><p class="answer">Mercury stays within about 23° of the Sun.</p></div></details></section><section class="idea" id="evidence-from-telescopes"><header><h2><span class="sec-num">B</span>Evidence from telescopes</h2></header><div class="def" id="evidence-from-telescopes-definition"><span class="tag">Key idea</span><p>Jupiter’s moons showed that not every body orbits Earth. Venus’s full phase cycle supported a Sun-centred orbit. Kepler later fitted Tycho’s precise observations with ellipses.</p></div><p class="points" id="evidence-from-telescopes-formula">Moon craters and sunspots challenged the idea that celestial objects were perfect.</p><figure class="fig" id="evidence-from-telescopes-figure">
+  <div class="visual svg-fig copernican-figure">
+    <svg viewBox="0 0 480 154" role="img" aria-label="Schematic projected view of four moons on different orbits around Jupiter, rather than around Earth.">
+      <text x="240" y="25" text-anchor="middle" font-size="21" font-weight="700">Moons orbit Jupiter</text>
+      <g stroke="var(--fig-guide)" stroke-width="1.5" fill="none" stroke-dasharray="4 5">
+        <ellipse cx="240" cy="85" rx="45" ry="12"/>
+        <ellipse cx="240" cy="85" rx="70" ry="19"/>
+        <ellipse cx="240" cy="85" rx="95" ry="26"/>
+        <ellipse cx="240" cy="85" rx="120" ry="33"/>
+      </g>
+      <circle cx="240" cy="85" r="22" fill="var(--teal-50)" stroke="var(--fig-ink)" stroke-width="2.5"/>
+      <g fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5">
+        <circle cx="285" cy="85" r="6"/><circle cx="170" cy="85" r="6"/>
+        <circle cx="335" cy="85" r="6"/><circle cx="120" cy="85" r="6"/>
+      </g>
+      <text x="240" y="140" text-anchor="middle" font-size="19" font-weight="700">Jupiter</text>
+    </svg>
+    <svg viewBox="0 0 480 350" role="img" aria-label="Venus on a Sun-centred orbit, at a near-side position and a far-side position shown slightly away from direct conjunction. Sunlit hemispheres face the Sun. From Earth the near side appears as a crescent, the far side nearly full. Apparent phase discs have equal drawn diameter to compare illumination, not apparent size. This far-side phase counters the old arrangement that kept Venus on the near side of the Sun.">
+      <text x="240" y="24" text-anchor="middle" font-size="21" font-weight="700">Venus phases</text>
+      <text x="24" y="46" font-size="17">Not to scale</text>
+      <circle cx="190" cy="126" r="76" fill="none" stroke="var(--fig-guide)" stroke-width="2" stroke-dasharray="5 5"/>
+      <g stroke="var(--fig-guide)" stroke-width="2.5" fill="none">
+        <path d="M420.00 126.00L252.26 82.41 M420.00 126.00L127.74 169.59"/>
+      </g>
+      <g stroke="var(--fig-energy)" stroke-width="2" stroke-dasharray="4 4" fill="none">
+        <path d="M190.00 126.00L252.26 82.41 M190.00 126.00L127.74 169.59"/>
+      </g>
+      <circle cx="190" cy="126" r="13" fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <circle cx="420" cy="126" r="9" fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <g transform="translate(252.26 82.41) rotate(145.00)">
+        <circle r="10" fill="var(--fig-ink)"/>
+        <path d="M0 -10A10 10 0 0 1 0 10Z" fill="var(--fig-energy)"/>
+        <circle r="10" fill="none" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(127.74 169.59) rotate(-35.00)">
+        <circle r="10" fill="var(--fig-ink)"/>
+        <path d="M0 -10A10 10 0 0 1 0 10Z" fill="var(--fig-energy)"/>
+        <circle r="10" fill="none" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      </g>
+      <path d="M285 59L261 77 M101 184L120 175" fill="none" stroke="var(--fig-guide)" stroke-width="1.5"/>
+      <text x="289" y="55" font-size="19" font-weight="700">Near side</text>
+      <text x="26" y="185" font-size="19" font-weight="700">Far side</text>
+      <text x="190" y="154" text-anchor="middle" font-size="19" font-weight="700">Sun</text>
+      <text x="420" y="154" text-anchor="middle" font-size="19" font-weight="700">Earth</text>
+      <path d="M24 213H456" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <text x="240" y="238" text-anchor="middle" font-size="20" font-weight="700">As seen from Earth</text>
+      <g>
+        <circle cx="120" cy="276" r="26" fill="var(--fig-ink)"/>
+        <path d="M120 250 A26 26 0 0 1 120 302 A23.26 26 0 0 1 120 250Z" fill="var(--fig-energy)"/>
+        <circle cx="120" cy="276" r="26" fill="none" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      </g>
+      <g transform="rotate(180 360 276)">
+        <circle cx="360" cy="276" r="26" fill="var(--fig-ink)"/>
+        <path d="M360 250 A26 26 0 0 1 360 302 A16.86 26 0 0 0 360 250Z" fill="var(--fig-energy)"/>
+        <circle cx="360" cy="276" r="26" fill="none" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      </g>
+      <text x="120" y="323" text-anchor="middle" font-size="19" font-weight="700">Far: nearly full</text>
+      <text x="360" y="323" text-anchor="middle" font-size="19" font-weight="700">Near: crescent</text>
+      <text x="240" y="345" text-anchor="middle" font-size="17">Phase only, not apparent size</text>
+    </svg>
+  </div>
+  <figcaption>Jupiter’s moons orbit Jupiter; Venus shows nearly full phases.</figcaption>
+</figure><div class="check" id="evidence-from-telescopes-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Which observation contradicts Ptolemy’s Venus arrangement?</p><div class="choices"><button type="button" data-choice="A">Full Venus phases</button><button type="button" data-choice="B">Moon phases</button></div><p class="feedback"></p><div class="explain" hidden><p>Full Venus phases require Venus to pass around the far side of the Sun.</p></div></div></section><p class="next"><a class="prev" href="2-2.html">← Previous</a><a href="summary.html">Next →</a></p>
 <!-- slot:scripts -->
 <script src="../../js/checks.js"></script>
 <!-- slot:trailing -->
