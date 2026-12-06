@@ -5067,7 +5067,7 @@
         "_local/dse/mc/24/combined.pdf"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "c6390a54bc6ea23f7d86e1f7da0888cd76b7264eecfebb11785861acdcf7a956",
+      "normalizedContentSha256": "bb2ecfd12bf618398bdc441b91fe80315c50846a6cfb8fb1bfef1023dc21398a",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../css/p2n-shell.css",
@@ -7435,7 +7435,7 @@
         "ch03-nanotechnology/index.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "b228f00a173dea810f59d64ce31941a02eade37bd0df2f2d80bbed4a246200d0",
+      "normalizedContentSha256": "bb1881c06dddefd9a678d3a8b9b97242b3ffc25444e9191986c45ae354f327f0",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../css/p2n-shell.css",
@@ -8316,7 +8316,7 @@
         "ch04-different-sources-of-energy/index.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "372d7d4d13dd63ea5c37f9011f27fda24a51a35b7d31232ec209f6707702d578",
+      "normalizedContentSha256": "27eabc3be1b77e6f4d5d860358ee5ed31bd96bcffbcbb05237521cca8e688fc9",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../css/p2n-shell.css",
@@ -8941,7 +8941,7 @@
         "ch03-ionizing-medical-imaging/index.html"
       ],
       "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "c70d8b17d39eb5f9ecfd4ff17b78f315d755cdba733674b047e44559e489c85b",
+      "normalizedContentSha256": "3efaa3f6df53f26bff9ce516424960a85a60652c0a56e8a3c7cebf61a1159d1c",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../css/p2n-shell.css",
