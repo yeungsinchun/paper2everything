@@ -8593,16 +8593,18 @@
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js",
-        "../js/stage.js"
+        "../js/stage.js",
+        "js/medical-trace.js"
       ],
       "scriptsSha256": "312889c81470a85be386b8c86e82af1d1929e355b1bc13f2367e1030c855e9cf",
-      "normalizedContentSha256": "3fc3afa64188b81c500ae6743dfb0a67d7bfc9adf01fbb71ae2a05e354270dc5",
-      "normalizedScriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
+      "normalizedContentSha256": "1d3e8aa11a1329ccd0770d5a6907b63615bd9d18c77192882df2d10641833a62",
+      "normalizedScriptsSha256": "bd65207d11b38e8847db68df89ae6e259be695d338a4338cca7d8915e4c980c8",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
         "../css/p2n.css",
-        "../../vendor/katex/katex.min.css"
+        "../../vendor/katex/katex.min.css",
+        "css/medical-trace.css"
       ]
     },
     "book9/ch02-non-ionizing-medical-imaging/2-3.html": {
