@@ -3485,12 +3485,14 @@
     },
     "book3/ch07-lenses/19-3.html": {
       "type": "section",
-      "contentSha256": "cab8eb11ba2140255c19fa7b55ff349668feccbe838ca5d3e910af40eeb73111",
+      "contentSha256": "4bea8d1c6c67f096972702bfba49cde3e1c73a13f3aa89491b49f2849fc44a3a",
       "ids": [
         "model",
         "graphical-methods-for-lenses-diagram",
         "lens-rays-title",
         "lens-rays-desc",
+        "lens-light-arrow",
+        "lens-object-arrow",
         "graphical-methods-for-lenses-definition",
         "graphical-methods-for-lenses-formula",
         "apply",
@@ -3537,9 +3539,9 @@
         "../js/quiz-data.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "f8504dd121d6de98f28ef318bf705dc9e6738bc91c2eb913dbb4e3274ebfc471",
-      "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
+      "scriptsSha256": "67a02cff20ac4dfc7f9b70061674d7ea0711542948de57c07dffa4570c50bdd8",
+      "normalizedContentSha256": "92c7a2218b7c824fe65a871e76d1b5937f8d2678c6ff48123a28c1a7ffc7d62b",
+      "normalizedScriptsSha256": "0b6d825574b1a2c6824a581b161569878c76089a138af1dddbd30966963425fe",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
