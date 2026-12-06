@@ -917,6 +917,19 @@ def publish_catalog(
     print(f"Updated tracked catalog {CATALOG_ITEMS}: {len(by_id)} items")
 
 
+def staging_mode(out_dir: Path, crop_dir: Path) -> bool:
+    """Reject a half-staging invocation; report whether this run publishes the catalog."""
+    staged_items = out_dir.resolve() == STAGING_ITEMS.resolve()
+    staged_crops = crop_dir.resolve().is_relative_to(STAGING_ROOT.resolve())
+    if staged_items != staged_crops:
+        raise SystemExit(
+            "Publish the tracked QB catalog only together with its crops: pass "
+            "--out qb-web-ui-staging/qb/items and --crop-dir qb-web-ui-staging/qb/crops, "
+            "or neither."
+        )
+    return staged_items
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--qb-root", default=None)
@@ -926,18 +939,20 @@ def main() -> None:
     parser.add_argument("--only-bank", default=None)
     args = parser.parse_args()
 
-    qb_root = find_qb_root(args.qb_root)
-    if qb_root is None:
-        raise SystemExit("No qb/ found. Pass --qb-root /path/to/qb or set $P2DB_QB_ROOT  (tried: $P2DB_QB_ROOT, " + ", ".join(str(c) for c in CANDIDATE_QB_ROOTS) + ")")
-    pdf_root = Path(args.pdf_root)
-    if not pdf_root.is_absolute():
-        pdf_root = ROOT / pdf_root
     out_dir = Path(args.out)
     if not out_dir.is_absolute():
         out_dir = ROOT / out_dir
     crop_dir = Path(args.crop_dir)
     if not crop_dir.is_absolute():
         crop_dir = ROOT / crop_dir
+    staging_run = staging_mode(out_dir, crop_dir)
+
+    qb_root = find_qb_root(args.qb_root)
+    if qb_root is None:
+        raise SystemExit("No qb/ found. Pass --qb-root /path/to/qb or set $P2DB_QB_ROOT  (tried: $P2DB_QB_ROOT, " + ", ".join(str(c) for c in CANDIDATE_QB_ROOTS) + ")")
+    pdf_root = Path(args.pdf_root)
+    if not pdf_root.is_absolute():
+        pdf_root = ROOT / pdf_root
 
     out_dir.mkdir(parents=True, exist_ok=True)
     crop_dir.mkdir(parents=True, exist_ok=True)
@@ -1191,17 +1206,16 @@ def main() -> None:
     }
     index_path.write_text(json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n")
     print(f"\nWrote {index_path}  total={len(all_index)}")
-    if out_dir.resolve() == STAGING_ITEMS.resolve():
+    if staging_run:
         publish_catalog(
             bank_files,
             index_payload,
             unstaged_crops=unstaged_crops,
             unstaged_ocr=unstaged_ocr,
         )
-    if crop_dir.resolve().is_relative_to(STAGING_ROOT):
         record_crop_hashes(
             [path for path in crop_files if path.is_file()],
-            removed=[path for path in deleted_crops if path.is_relative_to(STAGING_ROOT)],
+            removed=deleted_crops,
         )
 
     in_scope_index = [e for e in all_index if e["bank"] in in_scope_banks]

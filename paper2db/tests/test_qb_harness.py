@@ -471,6 +471,96 @@ class QbCatalogPublishTests(unittest.TestCase):
             self.assertFalse(answer.exists())
 
 
+class StagingModeTests(unittest.TestCase):
+    def staging_paths(self, root: Path) -> tuple[Path, Path]:
+        return root / "qb-web-ui-staging" / "qb" / "items", root / "qb-web-ui-staging" / "qb" / "crops"
+
+    def test_both_staging_paths_accept_the_run(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            items, crops = self.staging_paths(root)
+            with (
+                mock.patch.object(qb_items, "STAGING_ROOT", root / "qb-web-ui-staging"),
+                mock.patch.object(qb_items, "STAGING_ITEMS", items),
+            ):
+                self.assertTrue(qb_items.staging_mode(items, crops))
+
+    def test_half_staging_paths_are_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            items, crops = self.staging_paths(root)
+            local_items = root / "qb-pdf" / "items"
+            local_crops = root / "qb-pdf" / "crops"
+            with (
+                mock.patch.object(qb_items, "STAGING_ROOT", root / "qb-web-ui-staging"),
+                mock.patch.object(qb_items, "STAGING_ITEMS", items),
+            ):
+                with self.assertRaises(SystemExit):
+                    qb_items.staging_mode(items, local_crops)
+                with self.assertRaises(SystemExit):
+                    qb_items.staging_mode(local_items, crops)
+                self.assertFalse(qb_items.staging_mode(local_items, local_crops))
+
+    def test_main_rejects_half_staging_options_before_writing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            items, _ = self.staging_paths(root)
+            local_crops = root / "qb-pdf" / "crops"
+            with (
+                mock.patch.object(qb_items, "STAGING_ROOT", root / "qb-web-ui-staging"),
+                mock.patch.object(qb_items, "STAGING_ITEMS", items),
+                mock.patch.object(
+                    sys,
+                    "argv",
+                    ["qb_items.py", "--out", str(items), "--crop-dir", str(local_crops)],
+                ),
+            ):
+                with self.assertRaises(SystemExit):
+                    qb_items.main()
+            self.assertFalse(items.exists())
+            self.assertFalse(local_crops.exists())
+
+    def test_main_publishes_catalog_when_both_staging_paths_match(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            staging = root / "qb-web-ui-staging"
+            items, crops = self.staging_paths(root)
+            catalog = root / "metadata" / "qb-catalog"
+            catalog_items = catalog / "qb" / "items"
+            catalog_items.mkdir(parents=True)
+            (catalog_items / "index.json").write_text(
+                json.dumps({"generated_at": "old", "total": 0, "tool_versions": {}, "items": []}),
+                encoding="utf-8",
+            )
+            (catalog / "crop-sha256.json").write_text("{}", encoding="utf-8")
+            with (
+                mock.patch.object(qb_items, "STAGING_ROOT", staging),
+                mock.patch.object(qb_items, "STAGING_ITEMS", items),
+                mock.patch.object(qb_items, "CATALOG_ITEMS", catalog_items),
+                mock.patch.object(pointers, "CATALOG", catalog),
+                mock.patch.object(pointers, "STAGING_ROOT", staging),
+                mock.patch.object(qb_items, "find_qb_root", return_value=root / "qb"),
+                mock.patch.object(
+                    sys,
+                    "argv",
+                    [
+                        "qb_items.py",
+                        "--pdf-root",
+                        str(root / "qb-pdf"),
+                        "--out",
+                        str(items),
+                        "--crop-dir",
+                        str(crops),
+                    ],
+                ),
+            ):
+                qb_items.main()
+            published = load(catalog_items / "index.json")
+            self.assertTrue((items / "index.json").is_file())
+            self.assertTrue(crops.is_dir())
+        self.assertEqual(published["total"], 0)
+
+
 class AnswerPointerTests(unittest.TestCase):
     """Every resolved pointer names a real item and a real answer artifact."""
 
