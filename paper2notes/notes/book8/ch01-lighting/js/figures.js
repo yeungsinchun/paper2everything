@@ -111,10 +111,10 @@
     return "rgba(" + c(r) + "," + c(g) + "," + c(b) + "," + (alpha == null ? 1 : alpha) + ")";
   }
 
-  /* CIE photopic sensitivity, Gaussian fit, normalised to 1 at 555 nm. */
+  /* CIE photopic sensitivity, Gaussian approximation with its peak at 555 nm. */
   function eyeV(nm) {
-    var u = nm / 1000 - 0.559;
-    return Math.exp(-285.4 * u * u) / Math.exp(-285.4 * 0.004 * 0.004);
+    var u = (nm - 555) / 1000;
+    return Math.exp(-285.4 * u * u);
   }
 
   function colourName(nm) {
@@ -161,7 +161,7 @@
           ctx.fillRect(x, f.y(eyeV(nm)), f.x(nm + 2) - x + 0.5, f.B - f.y(eyeV(nm)));
         }
         var pts = [];
-        for (nm = 400; nm <= 700; nm += 2) pts.push([f.x(nm), f.y(eyeV(nm))]);
+        for (nm = 400; nm <= 700; nm += 1) pts.push([f.x(nm), f.y(eyeV(nm))]);
         k.poly(pts, { color: S.C.ink, width: 2.5 });
         axes(S, f, "wavelength / nm", "eye sensitivity");
         [400, 500, 600, 700].forEach(function (v) {
@@ -173,8 +173,11 @@
         var my = f.y(eyeV(lam));
         k.line(mx, f.B, mx, my, { color: S.C.ink, width: 2, dash: [5, 4] });
         k.circle(mx, my, 6, { fill: spectrumColour(lam), stroke: S.C.ink, width: 2 });
-        var lab = "sensitivity " + eyeV(lam).toFixed(2);
-        k.label(lab, mx, my - 20, {});
+        var lab = "sensitivity ≈ " + eyeV(lam).toFixed(2);
+        // On a narrow graph the marker can approach the y-axis title.
+        // Keep its numeric readout in the opposite top corner instead.
+        if (S.w < 520) k.label(lab, S.w - 8, f.T - 14, { align: "right" });
+        else k.label(lab, mx, my - 20, {});
       }
     };
   });
