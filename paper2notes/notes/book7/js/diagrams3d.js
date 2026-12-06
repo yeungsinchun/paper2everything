@@ -659,7 +659,6 @@
     if (!gfx) return null;
     var S = gfx.scene;
     var aC = col("--fig-alpha", "#C0392B");
-    var guide = col("--fig-guide", "#B9B2A1");
     var hudSrc = host.querySelector('[data-hud="source"]');
     var hudT = host.querySelector('[data-hud="target"]');
     var hudBack = host.querySelector('[data-hud="back"]');
@@ -715,7 +714,9 @@
         if (n % 6 === 0) pts.push([x, y]);
         if (Math.abs(x) > 6.6 || Math.abs(y) > 3.6) break;
       }
-      var trail = polyline(pts, 0.035, guide, 0.2, 0.9);
+      // A trajectory is the data, not a guide rule. An opaque alpha-colour
+      // stroke retains a solid core at phone size; the moving dot is wider.
+      var trail = polyline(pts, 0.082, aC, 0.2);
       trail.visible = false;
       S.add(trail);
       var dot = disc(0.14, aC, 2);
