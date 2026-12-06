@@ -6,6 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>17.3 Mirror image</title>
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css"><link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+#mirror-image-diagram[data-mirror-step="1"] [data-mirror-image],
+#mirror-image-diagram[data-mirror-step="1"] [data-mirror-measure],
+#mirror-image-diagram[data-mirror-step="2"] [data-mirror-measure] { visibility: hidden; }
+@media print {
+  #mirror-image-diagram [data-mirror-controls],
+  #mirror-image-diagram [data-mirror-status] { display: none !important; }
+  #mirror-image-diagram [data-mirror-image],
+  #mirror-image-diagram [data-mirror-measure] { visibility: visible !important; }
+}
+</style>
 </head>
 <body>
 <header class="p2n-top" data-book="book3">
@@ -15,12 +26,103 @@
 <main class="p2n-page-frame p2n-page-frame--section">
 <p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 5.3</p><h1>Mirror image</h1><p class="lede">A plane mirror forms a virtual, upright image the same size as the object, at equal perpendicular distance behind the mirror.</p>
 <nav aria-label="Ideas on this page"><ul class="idea-jump"><li><a href="#model"><b>A</b>Model and key relation</a></li><li><a href="#apply"><b>B</b>Apply the idea</a></li></ul></nav>
-<section class="idea" id="model"><header><h2><span class="sec-num">A</span>Core model: Mirror image</h2></header><figure class="fig" id="mirror-image-diagram"><svg class="visual" viewBox="0 0 640 230" role="img" aria-labelledby="reflection-ray-title reflection-ray-desc"><title id="reflection-ray-title">Reflection from a plane mirror</title><desc id="reflection-ray-desc">Incident and reflected rays make equal angles with the normal at the point of incidence.</desc><rect width="640" height="230" fill="white"/><line x1="320" y1="45" x2="320" y2="205" stroke="var(--muted)" stroke-dasharray="6 5"/><line x1="75" y1="190" x2="565" y2="190" stroke="var(--ink)" stroke-width="5"/><line x1="190" y1="65" x2="320" y2="190" stroke="var(--accent)" stroke-width="4"/><line x1="320" y1="190" x2="450" y2="65" stroke="var(--mark)" stroke-width="4"/><text x="250" y="92" font-size="17" fill="var(--ink)">incident ray</text><text x="380" y="92" font-size="17" fill="var(--ink)">reflected ray</text><text x="330" y="58" font-size="16" fill="var(--muted)">normal</text><text x="460" y="215" font-size="16" fill="var(--muted)">mirror</text><text x="300" y="170" font-size="17" fill="var(--ink)">i = r</text></svg><figcaption>A plane mirror forms a virtual, upright image the same size as the object, at equal perpendicular distance behind the mirror.</figcaption></figure><div class="def" id="mirror-image-definition"><span class="tag">Key idea</span><p>A plane mirror forms a virtual, upright image the same size as the object, at equal perpendicular distance behind the mirror.</p></div><div class="eq" id="mirror-image-formula"><p>Object distance = image distance</p><p>A plane-mirror image is virtual, upright, same size and laterally inverted.</p></div></section>
+<section class="idea" id="model"><header><h2><span class="sec-num">A</span>Core model: Mirror image</h2></header><figure class="fig" id="mirror-image-diagram" data-mirror-step="3">
+  <div class="visual svg-fig">
+    <svg viewBox="0 0 480 340" role="img" aria-labelledby="reflection-ray-title reflection-ray-desc">
+      <title id="reflection-ray-title">How a plane mirror forms a virtual image</title>
+      <desc id="reflection-ray-desc">Two rays from the top of an upright object reflect from a vertical plane mirror towards the eye. Their dashed backward extensions meet at the top of an upright virtual image the same height and the same perpendicular distance behind the mirror.</desc>
+      <defs>
+        <marker id="mirror-light-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="var(--fig-energy,#C89A10)"/></marker>
+        <marker id="mirror-object-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="var(--fig-ink,#17212B)"/></marker>
+      </defs>
+      <g fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="2">
+        <path d="M240 48l9 -9 M240 83l9 -9 M240 211l9 -9 M240 246l9 -9 M240 281l9 -9"/>
+      </g>
+      <path data-mirror-plane d="M240 39V282" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="3" stroke-linecap="round"/>
+      <path data-mirror-eye d="M14 81Q31 54 68 58 M14 81Q31 111 68 104 M68 58V104" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path data-mirror-object d="M80 270V172" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="4" stroke-linecap="round" marker-end="url(#mirror-object-arrow)"/>
+      <g fill="none" stroke="var(--fig-energy,#C89A10)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#mirror-light-arrow)">
+        <path data-mirror-ray="incident-1" d="M80 172L160 144.53L240 117.06"/>
+        <path data-mirror-ray="reflected-1" d="M240 117.06L154 87.53L68 58"/>
+        <path data-mirror-ray="incident-2" d="M80 172L160 155.61L240 139.23"/>
+        <path data-mirror-ray="reflected-2" d="M240 139.23L154 121.61L68 104"/>
+      </g>
+      <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="18" font-weight="700">
+        <text x="40" y="32" text-anchor="middle">Eye</text>
+        <text x="240" y="27" text-anchor="middle">Plane mirror</text>
+        <text x="80" y="292" text-anchor="middle">Object</text>
+      </g>
+      <g data-mirror-image>
+        <g fill="none" stroke="var(--ink-2,#4A5562)" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round">
+          <path data-mirror-extension="1" d="M240 117.06L400 172"/>
+          <path data-mirror-extension="2" d="M240 139.23L400 172"/>
+          <path d="M304 95H414"/>
+        </g>
+        <path data-mirror-virtual d="M400 270V172" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="4" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#mirror-object-arrow)"/>
+        <circle data-mirror-image-tip cx="400" cy="172" r="1.5" fill="var(--fig-ink,#17212B)"/>
+        <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="18" font-weight="700">
+          <text x="359" y="82" text-anchor="middle">Backward extensions</text>
+          <text x="400" y="292" text-anchor="middle">Virtual image</text>
+        </g>
+      </g>
+      <g data-mirror-measure>
+        <g fill="none" stroke="var(--teal-700,#0F5C54)" stroke-width="2" stroke-linecap="round">
+          <path data-mirror-distance="object" d="M80 305V317 M80 311H240 M240 305V317"/>
+          <path data-mirror-distance="image" d="M240 311H400 M400 305V317"/>
+          <path data-mirror-height="object" d="M60 172H68 M64 172V270 M60 270H68"/>
+          <path data-mirror-height="image" d="M412 172H420 M416 172V270 M412 270H420"/>
+        </g>
+        <g fill="var(--teal-700,#0F5C54)" font-family="Georgia, serif" font-size="18" font-weight="700" font-style="italic">
+          <text x="160" y="334" text-anchor="middle" data-mirror-distance-label="object">d</text>
+          <text x="320" y="334" text-anchor="middle" data-mirror-distance-label="image">d</text>
+          <text x="54" y="225" text-anchor="end" data-mirror-height-label="object">h</text>
+          <text x="426" y="225" data-mirror-height-label="image">h</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Backward extensions locate the upright virtual image.</figcaption>
+  <div data-mirror-controls hidden>
+    <div class="row" role="group" aria-label="Construct a plane-mirror image">
+      <button type="button" data-mirror-case="1" aria-pressed="false" aria-label="Show the reflected light rays">1 Rays</button>
+      <button type="button" data-mirror-case="2" aria-pressed="false" aria-label="Locate the virtual image with backward extensions">2 Image</button>
+      <button type="button" data-mirror-case="3" aria-pressed="true" aria-label="Compare object and image distances and sizes">3 Compare</button>
+    </div>
+  </div>
+  <p class="caption" data-mirror-status role="status">The image is upright, with equal height and equal perpendicular distance.</p>
+</figure><div class="def" id="mirror-image-definition"><span class="tag">Key idea</span><p>A plane mirror forms a virtual, upright image the same size as the object, at equal perpendicular distance behind the mirror.</p></div><div class="eq" id="mirror-image-formula"><p>Object distance = image distance</p><p>A plane-mirror image is virtual, upright, same size and laterally inverted.</p></div></section>
 <section class="idea" id="apply"><header><h2><span class="sec-num">B</span>Apply it carefully</h2></header><details class="worked" id="mirror-image-example"><summary>Worked example</summary><div class="worked-body"><h3>An object is 0.80 m in front of a plane mirror.</h3><p>Its virtual image is 0.80 m behind the mirror and is upright and the same size.</p></div></details><div class="tip" id="mirror-image-tip"><span class="tag">Common mix-up</span><p>State the condition that applies here, then distinguish the ray, wave pattern and particle motion.</p></div><div class="check" id="mirror-image-check" data-check="mc" data-answer="B"><h3>Quick check</h3><p>An object is 0.8 m in front of a plane mirror. Where is its image?</p><div class="choices"><button type="button" data-choice="A">0.4 m behind the mirror</button><button type="button" data-choice="B">0.8 m behind the mirror</button><button type="button" data-choice="C">0.8 m in front of the mirror</button><button type="button" data-choice="D">1.6 m behind the mirror</button></div><p class="feedback"></p><div class="explain" hidden><p><b>B</b>. A plane mirror places the virtual image the same perpendicular distance behind it.</p></div></div></div></section>
 <section class="section-dse lo-quiz" id="dse-mc" aria-labelledby="dse-mc-heading" data-quiz="mc" data-quiz-pdf="../../_local/dse/mc/17/combined.pdf" data-quiz-section-pdf="../../_local/dse/mc/17/17.3.pdf"><header><span class="sec-num">MC</span><h2 id="dse-mc-heading">Past-paper MC</h2></header><div class="quiz-slides"><article class="quiz-slide" id="dse-mc-2018-20"><h3>HKDSE 2018/20 MC</h3><figure class="dse-paper"><figcaption>2018/20 · MC</figcaption><a href="../../_local/dse/mc/17/2018_q20.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/17/2018_q20.png" alt="HKDSE 2018 question 20, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2025-13" hidden><h3>HKDSE 2025/13 MC</h3><figure class="dse-paper"><figcaption>2025/13 · MC</figcaption><a href="../../_local/dse/mc/17/2025_q13.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/17/2025_q13.png" alt="HKDSE 2025 question 13, MC" loading="lazy"></a></figure></article></div><div class="quiz-nav"><button type="button" data-quiz-prev>Prev</button><p class="quiz-status" aria-live="polite"></p><button type="button" data-quiz-next>Next</button></div></section>
 <p class="pager"><a href="index.html">← Chapter map</a> · <a href="../index.html">Book 3 contents</a></p><p class="next"><a href="17-2.html">← Previous</a> · <a href="17-4.html">Next: 5.4 →</a></p>
 </main>
 <script src="../../vendor/katex/katex.min.js"></script><script src="../../vendor/katex/auto-render.min.js"></script><script src="../../js/math.js"></script><script src="../js/quiz-data.js"></script><script src="../../js/checks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var figure = document.getElementById("mirror-image-diagram");
+  if (!figure) return;
+  var controls = figure.querySelector("[data-mirror-controls]");
+  var buttons = Array.from(controls.querySelectorAll("[data-mirror-case]"));
+  var status = figure.querySelector("[data-mirror-status]");
+  var messages = {
+    "1": "Real rays reflect towards the eye; no light travels behind the mirror.",
+    "2": "Trace the reflected rays backwards. They meet at the virtual image.",
+    "3": "The image is upright, with equal height and equal perpendicular distance."
+  };
+  function select(step) {
+    figure.dataset.mirrorStep = step;
+    status.textContent = messages[step];
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.mirrorCase === step));
+    });
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () { select(button.dataset.mirrorCase); });
+  });
+  select("3");
+  controls.hidden = false;
+})();
+</script>
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="5a7f86">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">5a7f86</code> <span class="deploy-commit-subject">wip(book3): scaffold, intake transcripts, Chapter 13 pages and DSE crops</span></footer>
 <script src="../../js/path-picker.js" data-manifest="../../js/path-manifest.json" data-current="book3/ch05-reflection-of-light/17-3.html" defer></script>
 </body>
