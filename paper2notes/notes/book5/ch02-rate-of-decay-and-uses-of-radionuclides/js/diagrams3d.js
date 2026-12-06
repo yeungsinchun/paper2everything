@@ -328,8 +328,8 @@
       var live = [32, 16, 8][step];
       var activity = [4000, 2000, 1000][step];
       layout(live);
-      var anchor = new THREE.Vector3(0, 1.1, 0);
-      placeHud(hudA, canvas, gfx.camera, anchor);
+      /* Keep the activity readout off the nuclei in every phase. */
+      placeHud(hudA, canvas, gfx.camera, new THREE.Vector3(0, 2.9, 0));
       placeHud(hudN, canvas, gfx.camera, new THREE.Vector3(0, -0.9, 1.4));
       if (hudA) hudA.textContent = "A = " + activity + " Bq";
       if (hudN) hudN.textContent = live + " undecayed (of 32 shown)";
@@ -375,7 +375,8 @@
       var x = -5.2 + tDays * (10.2 / 24);
       var y = -2.4 + a * (4.8 / 1000);
       marker.position.set(x, y, 0.2);
-      placeHud(hudA, canvas, gfx.camera, marker.position.clone().add(new THREE.Vector3(0.2, 0.35, 0)));
+      /* A fixed readout leaves the marker and decay curve visible. */
+      placeHud(hudA, canvas, gfx.camera, new THREE.Vector3(0, 3.05, 0));
       if (hudA) hudA.textContent = "A = " + a.toFixed(0) + " Bq";
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
@@ -455,7 +456,9 @@
       setText(outRec, "recorded = " + rec.toFixed(0) + " min⁻¹");
       setText(outBg, "background = " + BG.toFixed(0) + " min⁻¹");
       setText(outCorr, "corrected = " + corr.toFixed(0) + " min⁻¹");
-      placeHud(hudRec, canvas, gfx.camera, new THREE.Vector3(x + 0.35, y + 0.32, 0));
+      /* The recorded and target values coincide at one half-life. Read the
+         former above the graph so it can never obscure the target label. */
+      placeHud(hudRec, canvas, gfx.camera, new THREE.Vector3(3.6, 3.05, 0));
       placeHud(hudBg, canvas, gfx.camera, new THREE.Vector3(X0 + 0.6, bgY + 0.34, 0));
       placeHud(hudTarget, canvas, gfx.camera, new THREE.Vector3(-1.0, targetY + 0.28, 0));
       placeHud(hudTh, canvas, gfx.camera, new THREE.Vector3(xOf(HALF), -2.78, 0));
