@@ -20,7 +20,7 @@
 
   var THREE = global.THREE;
   var api = {};
-  var reduced = !!(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var motionPreference = global.matchMedia ? global.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   /* ---------- tokens ---------- */
 
@@ -239,7 +239,10 @@
   function run(host, gfx, sc) {
     var t = 0;
     var playing = false;
-    var visible = false;
+    var frameId = 0;
+    var reduced = !!(motionPreference && motionPreference.matches);
+    var observable = typeof IntersectionObserver === "function";
+    var visible = !observable;
     var last = 0;
     var started = false;
     var finite = !!sc.duration;
@@ -262,7 +265,8 @@
     }
 
     function frame(now) {
-      if (!playing) return;
+      frameId = 0;
+      if (!playing || reduced || document.hidden || !visible) { pause(); return; }
       var dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (finite && t + dt >= sc.duration) {
@@ -276,26 +280,36 @@
       sc.step(dt);
       t += dt;
       render();
-      global.requestAnimationFrame(frame);
+      frameId = global.requestAnimationFrame(frame);
     }
 
     function play() {
-      if (reduced) { settle(); return; }
-      if (playing) return;
+      if (playing || reduced || document.hidden || !visible) return;
       if (finite && t >= sc.duration) { render(); return; }
       playing = true;
       last = performance.now();
-      global.requestAnimationFrame(frame);
+      frameId = global.requestAnimationFrame(frame);
     }
 
-    function pause() { playing = false; }
+    function pause() {
+      playing = false;
+      if (frameId) global.cancelAnimationFrame(frameId);
+      frameId = 0;
+    }
 
     function replay() {
+      if (reduced) return;
       pause();
+      started = true;
       sc.reset();
       t = 0;
-      if (reduced) { settle(); return; }
       render();
+      play();
+    }
+
+    function enter() {
+      if (!visible || document.hidden || reduced) return;
+      if (!started) { replay(); return; }
       play();
     }
 
@@ -303,25 +317,38 @@
     settle();
 
     var replayBtn = host.querySelector("[data-replay]");
-    if (replayBtn) replayBtn.addEventListener("click", replay);
+    if (replayBtn) {
+      replayBtn.hidden = reduced;
+      replayBtn.addEventListener("click", replay);
+    }
+    function preferenceChanged(event) {
+      reduced = event.matches;
+      pause();
+      started = false;
+      if (replayBtn) replayBtn.hidden = reduced;
+      // Redraw the complete teaching state even when the clip is offscreen.
+      // When motion returns, only an on-screen scene in a visible tab restarts.
+      if (reduced) settle();
+      else enter();
+    }
+    if (motionPreference) {
+      if (motionPreference.addEventListener) motionPreference.addEventListener("change", preferenceChanged);
+      else if (motionPreference.addListener) motionPreference.addListener(preferenceChanged);
+    }
 
-    host.addEventListener("notes-render", function () { if (!playing) render(); });
+    host.addEventListener("notes-render", function () {
+      // A still must describe the current controls, not particles left over from
+      // the previous material or voltage. Do not launch a clock to update it.
+      if (reduced) settle();
+      else if (!playing) render();
+    });
 
-    if (typeof IntersectionObserver === "function") {
+    if (observable) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           visible = e.isIntersecting;
-          if (visible) {
-            if (!started) {
-              started = true;
-              if (finite) { replay(); return; }
-              sc.reset();
-              t = 0;
-            }
-            play();
-          } else {
-            pause();
-          }
+          if (visible) enter();
+          else pause();
         });
       }, { threshold: 0.35 });
       io.observe(host);
@@ -332,7 +359,7 @@
 
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) pause();
-      else if (visible) play();
+      else enter();
     });
     global.addEventListener("beforeprint", function () { pause(); settle(); });
     global.addEventListener("resize", function () { gfx.resize(); render(); });
