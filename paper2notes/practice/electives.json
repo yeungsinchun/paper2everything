@@ -3675,11 +3675,15 @@
         }
       },
       "notices": {
-        "answer": "This scan omits the table values in part (b) and the answer to part (c). The source supplement restores available text and data. Three equation objects remain unavailable."
+        "answer": "This scan omits the table values in part (b) and the answer to part (c). The source supplement restores available text and data. Three missing equations appear as […]."
       },
       "supplement": {
         "path": "practice/electives/crops/PHY18023106-supplement.webp",
-        "caption": "Source supplement: part (c) and table values for part (b)"
+        "caption": "Source supplement: part (c) and table values for part (b)",
+        "source": "QB_E302/E3_ch02_LQ_e.docx",
+        "reviewedImageSha256": "6d1cca535018ebfecba0a21716f82fa50ac867802ab2822ba84da749ffc3b67e",
+        "sha256": "10c302ffdf2b0cc172f16049f6884cb18d208d189a9afb3fe4decdba144c6f3b",
+        "publicationNote": "Remove the internal source footer and intake explanation from the reviewed supplement. Replace three equation-object identifiers with missing-content markers; preserve the remaining source text and table values."
       }
     },
     "PHY18031106": {

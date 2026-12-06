@@ -32,22 +32,22 @@ test('every elective lesson renders practice for exactly its reviewed sources an
       assert.deepEqual(actual.map(m => m[1]), selection[kind], `${selection.route}: ${kind} selection`);
       assert.equal(new Set(selection[kind]).size, selection[kind].length, selection.route);
       const heading = new RegExp(`id="${kind}-quiz-heading">${headings[kind]}</h2>`, 'g');
-      if (selection[kind].length) {
+      const dseCount = catalog.atomic.filter(it => it.type === kind && it.routes.includes(selection.route)).length;
+      if (selection[kind].length + dseCount) {
         assert.equal((html.match(heading) || []).length, 1, `${selection.route}: ${kind} heading`);
         const deck = html.match(new RegExp(`<section\\b[^>]*data-quiz="${kind}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
         assert.ok(deck, `${selection.route}: ${kind} deck missing`);
         const intro = deck.match(/<\/header>\s*<p>([^<]+)<\/p>/)[1];
         const count = selection[kind].length;
         const label = kind === 'mc' ? 'multiple-choice' : 'long-question';
-        assert.ok(intro.startsWith(`${count} ${label} item${count === 1 ? '' : 's'} from the question bank.`), selection.route);
-        const dseCount = catalog.atomic.filter(it => it.type === kind && it.routes.includes(selection.route)).length;
+        assert.equal(intro.match(new RegExp(`(\\d+) ${label} items? from the question bank\\.`))?.[1], count ? String(count) : undefined, selection.route);
         assert.equal(intro.match(/(\d+) from HKDSE Physics Paper 2, Section B\./)?.[1], dseCount ? String(dseCount) : undefined, selection.route);
       } else {
         assert.ok(selection.note.length > 0, `${selection.route}: missing explanation of source gap`);
         assert.equal(html.match(heading), null, `${selection.route}: empty ${kind} practice surface`);
         assert.ok(!html.includes(`id="${kind}-quiz"`), `${selection.route}: empty ${kind} practice surface`);
         assert.ok(!html.includes(`data-quiz="${kind}"`), `${selection.route}: empty interactive ${kind} deck`);
-        const gap = html.match(/<p\b[^>]*\bdata-practice-gap\b[^>]*>([\s\S]*?)<\/p>/);
+        const gap = [...html.matchAll(/<p\b[^>]*\bdata-practice-gap\b[^>]*>([\s\S]*?)<\/p>/g)].find(m => m[1].startsWith(`<span class="tag">${headings[kind]}</span>`));
         assert.ok(gap, `${selection.route}: source-gap statement missing`);
         assert.equal(gap[1].replace(/<[^>]+>/g, ''), `${headings[kind]}${selection.note}`, `${selection.route}: source-gap statement`);
       }
@@ -71,6 +71,7 @@ test('every elective lesson renders practice for exactly its reviewed sources an
           assert.ok(match[0].includes(notice.replaceAll('"', '&quot;')), `${id}: missing source notice`);
         }
         if (reviewed.supplement) assert.ok(match[0].includes(`src="../../${reviewed.supplement.path}"`), id);
+        for (const source of reviewed.sources) assert.ok(!html.includes(source.file), `${id}: internal source path exposed`);
         used.add(id);
       }
     }
@@ -112,11 +113,12 @@ test('the elective question bank exposes the same QB questions and matching less
     assert.equal(item.type, manifest.items[item.id].type, item.id);
     assert.deepEqual(item.notices, manifest.items[item.id].notices, item.id);
     assert.equal(item.supplement?.path, manifest.items[item.id].supplement?.path, item.id);
+    for (const source of manifest.items[item.id].sources) assert.ok(!JSON.stringify(item).includes(source.file), `${item.id}: internal source path exposed in catalog`);
   }
   assert.deepEqual(catalog.qbTopics, manifest.qbTopics);
   const restored = catalog.qb.find(it => it.id === 'PHY18023106');
   assert.deepEqual(Object.keys(restored.supplement), ['path']);
-  assert.ok(readFileSync(join(notesDir, restored.supplement.path)).length > 0);
+  assert.equal(digest(readFileSync(join(notesDir, restored.supplement.path))), manifest.items[restored.id].supplement.sha256);
 });
 
 test('review edits regenerate both catalog links and lesson decks in every elective book', () => {
@@ -132,9 +134,14 @@ test('review edits regenerate both catalog links and lesson decks in every elect
     const changed = [];
     for (const book of [6, 7, 8, 9]) {
       const [first, second] = edited.pages.filter(p => p.route.startsWith(`book${book}/`));
-      [first.mc[0], second.mc[1]] = [second.mc[1], first.mc[0]];
-      [first.lq, second.lq] = [second.lq, first.lq];
-      first.note = first.lq.length ? '' : 'No reviewed long question in this selection.';
+      if (book === 7) {
+        second.mc.push(...first.mc.splice(0));
+        second.lq.push(...first.lq.splice(0));
+      } else {
+        [first.mc[0], second.mc[1]] = [second.mc[1], first.mc[0]];
+        [first.lq, second.lq] = [second.lq, first.lq];
+      }
+      first.note = first.lq.length || book === 7 ? '' : 'No reviewed long question in this selection.';
       second.note = '';
       changed.push(first, second);
     }
@@ -152,8 +159,15 @@ test('review edits regenerate both catalog links and lesson decks in every elect
       for (const kind of ['mc', 'lq']) {
         const ids = [...html.matchAll(new RegExp(`<article\\b[^>]*id="qb-${kind}-(PHY[0-9]+)"`, 'g'))].map(m => m[1]);
         assert.deepEqual(ids, selection[kind], selection.route);
+        const dse = published.atomic.filter(it => it.type === kind && it.routes.includes(selection.route));
+        const deck = html.match(new RegExp(`<section\\b[^>]*id="${kind}-quiz"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
+        assert.equal(Boolean(deck), Boolean(selection[kind].length + dse.length), selection.route);
+        if (deck) {
+          assert.deepEqual([...deck.matchAll(/<article\b[^>]*id="atomic-world-([^"]+)"/g)].map(m => m[1]), dse.map(it => it.id), selection.route);
+          const firstId = selection[kind][0] ? `qb-${kind}-${selection[kind][0]}` : `atomic-world-${dse[0].id}`;
+          assert.equal(deck.match(/<article class="quiz-slide is-current" id="([^"]+)"/)?.[1], firstId, selection.route);
+        }
       }
-      assert.equal(html.includes('id="lq-quiz"'), Boolean(selection.lq.length), selection.route);
     }
     assert.match(readFileSync(join(output, changed[0].route), 'utf8'), /<p class="tip" data-practice-gap><span class="tag">Long questions<\/span>No reviewed long question in this selection\.<\/p>/);
     assert.equal(readFileSync(join(output, changed[1].route), 'utf8').includes('data-practice-gap'), false);
@@ -198,6 +212,7 @@ test('the Atomic World catalog contains every reviewed Paper 2 question and only
         }
         for (const crop of row.crops) assert.ok(actual[i][0].includes(`src="../../${crop.path}"`), row.id);
         assert.equal(actual[i][0].match(/<p data-practice-notice>([^<]+)<\/p>/)?.[1], row.note, row.id);
+        assert.equal(actual[i][0].includes('<p data-practice-scheme-gap>No marking scheme is available here for this paper.</p>'), !catalog.schemes[row.year], row.id);
         assigned.add(row.id);
       }
     }

@@ -23,96 +23,86 @@ for (const selection of manifest.pages) {
   const lqCount = selection.lq.length + atomic.filter(it => it.type === 'lq').length;
   try {
     await page.open(base + selection.route);
-    await page.wait('#mc-quiz[data-quiz-ready="true"]');
+    await page.wait('.elective-practice[data-quiz-ready="true"]');
     const state = await page.eval(async () => {
+      const visible = element => Boolean(element?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && element.getClientRects().length);
       await Promise.all([...document.querySelectorAll('.elective-practice img')].map(img => { img.loading = 'eager'; return img.decode(); }));
-      return {
-        width: innerWidth, height: innerHeight,
-        overflow: document.documentElement.scrollWidth > innerWidth + 1,
-        gap: document.querySelector('[data-practice-gap]')?.textContent || '',
-        decks: [...document.querySelectorAll('.elective-practice')].map(deck => ({
-          id: deck.id, title: deck.querySelector('h2').textContent,
-          slides: [...deck.querySelectorAll('.quiz-slide')].map(slide => ({ id: slide.id, hidden: slide.hidden })),
-          status: deck.querySelector('.quiz-status')?.textContent || '',
-          choices: deck.querySelectorAll('[data-quiz-choice]').length,
-          visible: [...deck.querySelectorAll('.quiz-slide')].filter(s => getComputedStyle(s).display !== 'none').length,
-          note: deck.querySelector(':scope > p').textContent,
-        }))
-      };
-    });
-    const [mc, lq] = state.decks;
-    assert(!state.overflow, 'horizontal overflow');
-    assert(mc?.title === 'Multiple Choice', 'MC practice heading');
-    assert(mc.slides.length === mcCount && mc.visible === 1, 'MC counts or visibility');
-    if (lqCount) {
-      assert(lq?.title === 'Long questions', 'LQ practice heading');
-      assert(lq.slides.length === lqCount && lq.choices === 0, 'LQ counts or unexpected MC answer buttons');
-      assert(lq.visible === 1, 'LQ visibility');
-      assert(!state.gap, 'unexpected source-gap statement beside an LQ deck');
-    } else {
-      assert(state.decks.length === 1, 'dead LQ practice surface');
-      assert(state.gap.includes(selection.note), 'missing source-gap explanation');
-    }
-    const damaged = new Set(['PHY16011121', 'PHY16021122']);
-    async function checkQb(id, wrong) {
-      const key = manifest.items[id].key;
-      const choice = wrong && key === 'A' ? 'B' : wrong ? 'A' : key;
-      if (!damaged.has(id)) await page.click(`#mc-quiz .is-current [data-quiz-choice="${choice}"]`);
-      const state = await page.eval(() => {
-        const slide = document.querySelector('#mc-quiz .is-current');
-        const controls = [...slide.querySelectorAll('[data-quiz-choice]')];
-        return { id: slide.id, result: slide.dataset.quizResult, feedback: slide.querySelector('.quiz-pct')?.textContent,
-          disabled: controls.length === 4 && controls.every(b => b.disabled), controls: controls.length,
-          notice: slide.querySelector('[data-practice-notice]')?.textContent };
+      const decks = [...document.querySelectorAll('.elective-practice')].map(deck => {
+        const count = deck.querySelectorAll('.quiz-slide').length;
+        const current = () => deck.querySelector('.quiz-slide.is-current');
+        const previous = deck.querySelector('[data-quiz-prev]');
+        const next = deck.querySelector('[data-quiz-next]');
+        previous.click();
+        const wrapped = current().id;
+        next.click();
+        const slides = [];
+        for (let i = 0; i < count; i++) {
+          const slide = current();
+          const notice = slide.querySelector('[data-practice-notice]');
+          const schemeGap = slide.querySelector('[data-practice-scheme-gap]');
+          const controls = [...slide.querySelectorAll('[data-quiz-choice]')];
+          const key = slide.dataset.quizAnswer;
+          const choice = i % 2 === 0 && key ? (key === 'A' ? 'B' : 'A') : key || 'A';
+          controls.find(b => b.dataset.quizChoice === choice)?.click();
+          const feedback = slide.querySelector('.quiz-pct');
+          const details = slide.querySelector('details.worked');
+          const answerNotice = details?.querySelector('[data-practice-answer-notice]');
+          if (details) details.querySelector('summary').click();
+          const answerOpened = details ? details.open && [...details.querySelectorAll('img')].every(img => visible(img) && img.naturalWidth > 0) : false;
+          const answerWarning = answerNotice ? { text: answerNotice.textContent, visible: visible(answerNotice) } : null;
+          if (details) details.querySelector('summary').click();
+          slides.push({ id: slide.id, source: slide.dataset.practiceSource || 'qb', status: deck.querySelector('.quiz-status').textContent,
+            visible: [...deck.querySelectorAll('.quiz-slide')].filter(visible).length,
+            notice: notice ? { text: notice.textContent, visible: visible(notice) } : null,
+            schemeGap: schemeGap ? { text: schemeGap.textContent, visible: visible(schemeGap) } : null,
+            answerWarning, answerOpened, answerClosed: !details?.open, hasAnswer: Boolean(details),
+            controls: controls.length, choice, result: slide.dataset.quizResult ?? null,
+            disabled: controls.length === 4 && controls.every(b => b.disabled),
+            feedback: feedback?.textContent || '', feedbackVisible: visible(feedback) });
+          next.click();
+        }
+        return { kind: deck.dataset.quiz, title: deck.querySelector('h2').textContent, slides, wrapped,
+          returned: current().id, saved: current().dataset.quizResult ?? null };
       });
-      assert(state.id === `qb-mc-${id}`, 'question navigation');
-      if (damaged.has(id)) {
-        assert(!state.result && state.controls === 0 && state.notice.includes('Do not attempt this item.'), 'incomplete question cannot be graded');
-      } else {
-        assert(state.result === (wrong ? 'wrong' : 'right') && state.disabled && state.feedback === (wrong ? `Not quite. It is ${key}.` : 'Right.'), 'QB grading');
+      return { width: innerWidth, height: innerHeight, overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        gaps: [...document.querySelectorAll('[data-practice-gap]')].map(p => ({ text: p.textContent, visible: visible(p) })), decks };
+    });
+    assert(!state.overflow, 'horizontal overflow');
+    const headings = { mc: 'Multiple Choice', lq: 'Long questions' };
+    assert(state.decks.length === Number(mcCount > 0) + Number(lqCount > 0), 'practice deck count');
+    for (const kind of ['mc', 'lq']) {
+      const expected = [
+        ...selection[kind].map(id => ({ ...manifest.items[id], id: `qb-${kind}-${id}`, source: 'qb' })),
+        ...atomic.filter(it => it.type === kind).map(it => ({ ...it, id: `atomic-world-${it.id}`, source: 'hkdse',
+          key: kind === 'mc' ? catalog.schemes[it.year]?.mcKeys[it.number - 1] : undefined,
+          scheme: catalog.schemes[it.year] })),
+      ];
+      const deck = state.decks.find(d => d.kind === kind);
+      const gap = state.gaps.find(g => g.text.startsWith(headings[kind]));
+      if (!expected.length) {
+        assert(!deck && gap?.visible && gap.text === headings[kind] + selection.note, `${kind}: missing visible source gap`);
+        continue;
       }
-      return state.result ?? null;
-    }
-    const firstResult = await checkQb(selection.mc[0], true);
-    await page.click('#mc-quiz [data-quiz-next]');
-    assert(await page.eval(() => document.querySelector('#mc-quiz .quiz-status').textContent) === `2 of ${mcCount}`, 'next slide');
-    await checkQb(selection.mc[1], false);
-    await page.click('#mc-quiz [data-quiz-prev]');
-    assert(await page.eval(() => document.querySelector('#mc-quiz .is-current').dataset.quizResult ?? null) === firstResult, 'answer state survives navigation');
-    await page.click('#mc-quiz [data-quiz-prev]');
-    assert(await page.eval(() => document.querySelector('#mc-quiz .quiz-status').textContent) === `${mcCount} of ${mcCount}`, 'previous slide wraps');
-    const firstDse = atomic.find(it => it.type === 'mc');
-    if (firstDse) {
-      for (let i = 0; i <= selection.mc.length; i++) await page.click('#mc-quiz [data-quiz-next]');
-      assert(await page.eval(() => document.querySelector('#mc-quiz .is-current').dataset.practiceSource) === 'hkdse', 'past-paper source label');
-      const key = catalog.schemes[firstDse.year]?.mcKeys[firstDse.number - 1];
-      await page.click(`#mc-quiz .is-current [data-quiz-choice="${key || 'A'}"]`);
-      assert(await page.eval(() => document.querySelector('#mc-quiz .is-current .quiz-pct').textContent) === (key ? 'Right.' : 'Answer key not available for this paper.'), 'official-key handling');
-      const unkeyed = atomic.filter(it => it.type === 'mc').at(-1);
-      if (!catalog.schemes[unkeyed.year]) {
-        const feedback = await page.eval(() => {
-          const deck = document.querySelector('#mc-quiz');
-          for (let i = 0; i < deck.querySelectorAll('.quiz-slide').length; i++) {
-            if (/atomic-world-(2026|Sample)-/.test(deck.querySelector('.is-current').id)) break;
-            deck.querySelector('[data-quiz-next]').click();
-          }
-          deck.querySelector('.is-current [data-quiz-choice]').click();
-          return deck.querySelector('.is-current .quiz-pct').textContent;
-        });
-        assert(feedback === 'Answer key not available for this paper.', 'unverified answer must not be graded');
-      }
-    }
-    if (selection.lq.length) {
-      await page.click('#lq-quiz details summary');
-      assert(await page.eval(() => document.querySelector('#lq-quiz details').open), 'answer disclosure opens');
-      await page.click('#lq-quiz details summary');
-      assert(!(await page.eval(() => document.querySelector('#lq-quiz details').open)), 'answer disclosure closes');
-      await page.click('#lq-quiz [data-quiz-next]');
-      assert(await page.eval(() => document.querySelector('#lq-quiz .quiz-status').textContent) === `${lqCount > 1 ? 2 : 1} of ${lqCount}`, 'LQ navigation');
-      const dse = atomic.find(it => it.type === 'lq');
-      if (dse && catalog.schemes[dse.year]) {
-        await page.click('#lq-quiz .is-current details summary');
-        assert(await page.eval(() => document.querySelector('#lq-quiz .is-current details[open] img')?.naturalWidth > 0), 'Atomic World marking scheme opens');
+      assert(!gap && deck?.title === headings[kind] && deck.slides.length === expected.length, `${kind}: deck heading or count`);
+      assert(deck.wrapped === expected.at(-1).id && deck.returned === expected[0].id && deck.saved === deck.slides[0].result, `${kind}: wrap and answer state`);
+      for (const [i, item] of expected.entries()) {
+        const slide = deck.slides[i];
+        assert(slide.id === item.id && slide.source === item.source && slide.status === `${i + 1} of ${expected.length}` && slide.visible === 1, `${item.id}: navigation`);
+        const notice = item.notices?.stem || item.note;
+        if (notice) assert(slide.notice?.visible && slide.notice.text === notice, `${item.id}: hidden question notice`);
+        const missingScheme = item.source === 'hkdse' && !item.scheme;
+        assert(Boolean(slide.schemeGap) === missingScheme, `${item.id}: scheme gap`);
+        if (missingScheme) assert(slide.schemeGap.visible && slide.schemeGap.text.includes('No marking scheme'), `${item.id}: hidden scheme gap`);
+        if (kind === 'mc' && !item.incomplete) {
+          const result = item.key ? (slide.choice === item.key ? 'right' : 'wrong') : null;
+          const feedback = result === 'right' ? 'Right.' : result === 'wrong' ? `Not quite. It is ${item.key}.` : 'Answer key not available for this paper.';
+          assert(slide.controls === 4 && slide.result === result && slide.disabled === Boolean(item.key) && slide.feedbackVisible && slide.feedback === feedback, `${item.id}: grading`);
+        } else {
+          assert(slide.controls === 0 && !slide.result, `${item.id}: unexpected MC grading`);
+        }
+        const hasAnswer = kind === 'lq' && (item.source === 'qb' || Boolean(item.scheme));
+        assert(slide.hasAnswer === hasAnswer && (!hasAnswer || (slide.answerOpened && slide.answerClosed)), `${item.id}: answer disclosure`);
+        if (item.notices?.answer) assert(slide.answerWarning?.visible && slide.answerWarning.text === item.notices.answer, `${item.id}: hidden answer notice`);
       }
     }
     await page.eval(() => {
@@ -120,7 +110,7 @@ for (const selection of manifest.pages) {
       window.open = () => ({ document: { images: [], open() {}, write(html) { window.__practiceExport.html = html; }, close() {} }, focus() {}, print() { window.__practiceExport.prints++; } });
     });
     assert(await page.eval(() => document.querySelectorAll('.elective-practice [data-quiz-export]').length) === 1, 'one question-sheet export per lesson');
-    await page.click('#mc-quiz [data-quiz-export]');
+    await page.click('.elective-practice [data-quiz-export]');
     const exported = await page.eval(() => {
       const sheet = new DOMParser().parseFromString(window.__practiceExport.html, 'text/html');
       return { prints: window.__practiceExport.prints, papers: sheet.querySelectorAll('.paper').length, captions: [...sheet.querySelectorAll('.paper h2')].map(h => h.textContent),
@@ -128,12 +118,16 @@ for (const selection of manifest.pages) {
     });
     const parts = atomic.reduce((count, it) => count + it.crops.length, 0);
     assert(exported.prints === 1 && exported.papers === selection.mc.length + selection.lq.length + parts, 'PDF export must include every question page');
-    assert(exported.captions.some(title => title.includes('Question bank')), 'PDF export must identify question-bank questions');
+    assert(exported.captions.filter(title => title.includes('Question bank')).length === selection.mc.length + selection.lq.length, 'PDF export must identify question-bank questions');
     assert(exported.captions.filter(title => title.includes('HKDSE Physics')).length === parts, 'PDF export must identify past-paper questions');
     for (const item of atomic.filter(it => it.note)) {
       assert(exported.notices.some(n => n.src.endsWith(`/${item.crops[0].path}`) && n.text === item.note), `PDF export missing notice for ${item.id}`);
     }
-    results.push({ route: selection.route, mc: mc.slides.length, lq: lq?.slides.length ?? 0, width: state.width, height: state.height });
+    for (const id of [...selection.mc, ...selection.lq]) {
+      const item = manifest.items[id];
+      if (item.notices?.stem) assert(exported.notices.some(n => n.src.endsWith(`/${item.images.stem.published}`) && n.text === item.notices.stem), `PDF export missing notice for ${id}`);
+    }
+    results.push({ route: selection.route, mc: mcCount, lq: lqCount, width: state.width, height: state.height });
     console.log('PASS', selection.route, JSON.stringify(results[results.length - 1]));
   } catch (error) { failures.push({ route: selection.route, error: String(error) }); console.log('FAIL', selection.route, String(error)); }
 }
@@ -170,12 +164,14 @@ try {
       field.value = value;
       field.dispatchEvent(new Event('change'));
     };
+    const visible = el => Boolean(el?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && el.getClientRects().length);
     const cards = [...document.querySelectorAll('#dse-grid .qb-card')];
     const dseAll = cards.length;
     const dseNotes = cards.map(card => ({
       id: card.querySelector('input[data-id]').dataset.id.slice(4),
       routes: [...card.querySelectorAll('.qb-card-note a[href^="../book7/"]')].map(a => a.getAttribute('href').slice(3)),
       text: card.querySelector('.qb-card-note')?.textContent || '',
+      visible: visible(card.querySelector('.qb-card-note')),
     }));
     select('dse-type', 'mc');
     const dseMC = document.querySelectorAll('#dse-grid .qb-card').length;
@@ -190,6 +186,15 @@ try {
       const link = document.querySelector(`#dse-grid .qb-card-note a[href$="${year}-scheme.webp"]`);
       return Boolean(link && (await fetch(link.href)).ok);
     })).then(results => results.every(Boolean));
+    const qbNotes = [];
+    for (const option of document.querySelectorAll('#qb-topic option')) {
+      if (!/^book[6-9]\//.test(option.value)) continue;
+      select('qb-topic', option.value);
+      for (const card of document.querySelectorAll('#qb-grid .qb-card')) {
+        const note = card.querySelector('.qb-card-note');
+        qbNotes.push({ id: card.querySelector('input[data-id]').dataset.id.slice(3), text: note?.textContent || '', visible: visible(note) });
+      }
+    }
     select('qb-topic', 'book7/ch01-photoelectric-effect');
     const qbAll = document.querySelectorAll('#qb-grid .qb-card').length;
     select('qb-type', 'lq');
@@ -197,14 +202,19 @@ try {
     const lesson = document.querySelector('#qb-grid .qb-card-note a[href$="1-1.html"]');
     const lessonWorks = lesson && (await fetch(lesson.href)).ok;
     document.querySelector('#qb-grid input[data-id]').click();
-    return { dseAll, dseMC, dseLQ, qbAll, qbLQ, fullSize, schemeWorks, lessonWorks, dseNotes,
+    return { dseAll, dseMC, dseLQ, qbAll, qbLQ, fullSize, schemeWorks, lessonWorks, dseNotes, qbNotes,
       counts: document.querySelector('#sel-split').textContent, overflow: document.documentElement.scrollWidth > innerWidth + 1 };
   });
   assert(bank.dseAll === 144 && bank.dseMC === 128 && bank.dseLQ === 16, 'Atomic World filters do not expose the approved questions');
   for (const item of catalog.atomic) {
     const card = bank.dseNotes.find(n => n.id === item.id);
     assert(card && JSON.stringify(card.routes) === JSON.stringify(item.routes), `QB lesson links differ for ${item.id}`);
-    if (item.note) assert(card.text.includes(item.note), `QB card missing notice for ${item.id}`);
+    if (item.note) assert(card.visible && card.text.includes(item.note), `QB card missing visible notice for ${item.id}`);
+    if (!catalog.schemes[item.year]) assert(card.visible && card.text.includes('No marking scheme available here.'), `QB card missing visible scheme gap for ${item.id}`);
+  }
+  for (const item of catalog.qb.filter(it => it.notices)) {
+    const cards = bank.qbNotes.filter(n => n.id === item.id);
+    assert(cards.length && cards.every(card => card.visible && Object.values(item.notices).every(note => card.text.includes(note))), `QB card missing visible notice for ${item.id}`);
   }
   const photo = catalog.qb.filter(it => it.routes.some(r => r.startsWith('book7/ch01-photoelectric-effect/')));
   assert(bank.qbAll === photo.length && bank.qbLQ === photo.filter(it => it.type === 'lq').length, 'elective question-bank filters');

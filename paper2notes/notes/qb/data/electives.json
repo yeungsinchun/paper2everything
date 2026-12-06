@@ -744,7 +744,7 @@
       "stem": "practice/electives/crops/PHY18023106.webp",
       "answer": "practice/electives/crops/PHY18023106.ans.webp",
       "notices": {
-        "answer": "This scan omits the table values in part (b) and the answer to part (c). The source supplement restores available text and data. Three equation objects remain unavailable."
+        "answer": "This scan omits the table values in part (b) and the answer to part (c). The source supplement restores available text and data. Three missing equations appear as […]."
       },
       "supplement": {
         "path": "practice/electives/crops/PHY18023106-supplement.webp"

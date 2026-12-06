@@ -72,7 +72,7 @@ function atomicSlide(item, root, current) {
           <summary>Show marking scheme</summary>
           <div class="worked-body">${atomicScan(item.scheme.crop, `${item.year} Section B marking scheme`, root)}</div>
         </details>` : '';
-  const gap = item.scheme ? '' : '<p>No marking scheme is available here for this paper.</p>';
+  const gap = item.scheme ? '' : '<p data-practice-scheme-gap>No marking scheme is available here for this paper.</p>';
   const notice = item.note ? `<p data-practice-notice>${escape(item.note)}</p>\n        ` : '';
   return `      <article ${slideState(current)} id="${escape(id)}" data-practice-source="hkdse"${key ? ` data-quiz-answer="${escape(key)}"` : ''}>
         ${notice}${stems.join('\n        ')}${answer}${gap ? `\n        ${gap}` : ''}
@@ -88,19 +88,17 @@ function qbScan(path, caption, root, openLabel, lazy) {
   return `<figure class="dse-paper"><figcaption>${escape(caption)}</figcaption><a href="${href}" target="_blank" rel="noopener"${openLabel ? ` aria-label="${escape(openLabel)}"` : ''}><img src="${href}" alt="${escape(caption)}"${lazy ? ' loading="lazy"' : ''}></a></figure>`;
 }
 
-function qbSlide(item, root, index, topic) {
-  const { id, type, marks, key, images, notices, incomplete, supplement, sources } = item;
+function qbSlide(item, root, index) {
+  const { id, type, marks, key, images, notices, incomplete, supplement } = item;
   const number = index + 1, slideId = `qb-${type}-${id}`;
   const caption = `Question bank · ${type.toUpperCase()} ${number} · ${marks} marks`;
   const notice = notices?.stem ? `\n        <p data-practice-notice>${escape(notices.stem)}</p>` : '';
   const answer = type === 'lq' ? `
         <details class="worked" id="${escape(slideId)}-answer">
           <summary>Show answer</summary>
-          <div class="worked-body">${qbScan(images.answer.published, `Marking scheme for long question ${number}`, root, 'Open marking scheme at full size', true)}</div>${notices?.answer ? `\n          <p>${escape(notices.answer)}</p>` : ''}${supplement ? `\n          ${qbScan(supplement.path, supplement.caption, root, '', true)}` : ''}
+          <div class="worked-body">${qbScan(images.answer.published, `Marking scheme for long question ${number}`, root, 'Open marking scheme at full size', true)}</div>${notices?.answer ? `\n          <p data-practice-answer-notice>${escape(notices.answer)}</p>` : ''}${supplement ? `\n          ${qbScan(supplement.path, supplement.caption, root, '', true)}` : ''}
         </details>` : '';
-  const provenance = sources.map(source => `${source.file}, page ${source.pages.join(', ')}`).join('; ');
-  return `      <!-- Source: ${escape(id)}; ${escape(provenance)}. Mapping: ${escape(topic)}. -->
-      <article ${slideState(index === 0)} id="${escape(slideId)}"${incomplete ? ' data-practice-incomplete' : ''}${type === 'mc' ? ` data-quiz-answer="${escape(key)}"` : ''}>${notice}
+  return `      <article ${slideState(index === 0)} id="${escape(slideId)}"${incomplete ? ' data-practice-incomplete' : ''}${type === 'mc' ? ` data-quiz-answer="${escape(key)}"` : ''}>${notice}
         ${qbScan(images.stem.published, caption, root, `Open question ${number} at full size`, false)}${answer}
       </article>`;
 }
@@ -118,7 +116,7 @@ function deck(kind, topic, selection, root, exportSheet) {
     kind === 'lq' && selection.note ? selection.note : '',
   ].filter(Boolean);
   if (!atomic.length && !(kind === 'lq' && selection.note)) intro.push('These are not DSE past-paper questions.');
-  const slides = [...qb.map((item, i) => qbSlide(item, root, i, topic)), ...atomic.map((item, i) => atomicSlide(item, root, !qb.length && i === 0))];
+  const slides = [...qb.map((item, i) => qbSlide(item, root, i)), ...atomic.map((item, i) => atomicSlide(item, root, !qb.length && i === 0))];
   return `<section class="section-dse lo-quiz elective-practice" id="${kind}-quiz" aria-labelledby="${kind}-quiz-heading" data-quiz="${kind}" data-quiz-topic="${escape(topic)}"${exportSheet ? ' data-quiz-scan-export' : ''}>
     <header><span class="sec-num">${kind.toUpperCase()}</span><h2 id="${kind}-quiz-heading">${heading}</h2></header>
     <p>${escape(intro.join(' '))}</p>

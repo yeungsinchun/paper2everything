@@ -105,6 +105,8 @@ I changed no source corpus files and added no extraction or classification pipel
 The QB slides and cards mark the missing diagram for `PHY16011121` and unreadable option C for `PHY16021122`.
 Those two slides do not accept answers.
 The `PHY18023106` answer shows the reviewed source supplement and notes three missing equations.
+The published supplement removes internal intake text and replaces equation identifiers with missing-content markers.
+The review manifest retains the source reference and both image hashes.
 Three other QB schemes mark malformed symbols.
 Two stems mark blank Chinese terms; the English is intact.
 
