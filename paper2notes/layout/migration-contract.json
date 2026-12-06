@@ -8470,7 +8470,7 @@
         "js/scenes.js"
       ],
       "scriptsSha256": "e5a49862f27e147495ba9f8823f6098cdb5ee8aed20ec8f12e60f2347dd6e344",
-      "normalizedContentSha256": "a1b1e9ec6732530d9ea4d6196a9d530361199280daeb2196abb1516f50fc670e",
+      "normalizedContentSha256": "e5ff0b3b7ac73d7c7e28a55e4352b3d7cb04de14e5c7e23c78947880e28ad870",
       "normalizedScriptsSha256": "31875d8364f0f161483d3eb783aac368465c2acaace3bc53c4de575b0820ea28",
       "stylesheets": [
         "../../css/p2n-shell.css",
