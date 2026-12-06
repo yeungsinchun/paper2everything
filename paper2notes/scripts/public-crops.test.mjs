@@ -217,6 +217,14 @@ test("manifest validator rejects forbidden paths, broken arithmetic, and unsorte
     const res = validateManifest({ repoRoot: tmp, manifestPath });
     assert.equal(res.ok, false);
     assert.ok(res.errors.some((e) => /invalid or forbidden path/i.test(e)));
+
+    const { manifest: mFmt, manifestPath: fmtPath } = makeSampleManifest(join(tmp, "bad-cat-fmt"), [e1]);
+    mFmt.summary.by_category["dse-mc-crop"].formats = { png: 2, webp: 1 };
+    writeFileSync(fmtPath, JSON.stringify(mFmt, null, 2) + "\n");
+    const fmtRes = validateManifest({ repoRoot: tmp, manifestPath: fmtPath });
+    assert.equal(fmtRes.ok, false);
+    assert.ok(fmtRes.errors.some((e) => /by_category\.dse-mc-crop\.formats\.png/.test(e)));
+    assert.ok(fmtRes.errors.some((e) => /by_category\.dse-mc-crop\.formats declares webp/.test(e)));
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

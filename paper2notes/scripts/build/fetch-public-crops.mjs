@@ -297,6 +297,23 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
       if (rec.paths !== stat.paths || rec.unique_objects !== stat.hashes.size || rec.bytes !== stat.bytes) {
         errors.push(`summary.${field}.${key} does not match assets[] totals`);
       }
+      if (field === "by_category") {
+        const declaredFormats = rec.formats;
+        if (!declaredFormats || typeof declaredFormats !== "object" || Array.isArray(declaredFormats)) {
+          errors.push(`summary.by_category.${key}.formats missing or invalid`);
+        } else {
+          for (const [fmt, count] of Object.entries(stat.formats)) {
+            if (declaredFormats[fmt] !== count) {
+              errors.push(`summary.by_category.${key}.formats.${fmt} (${declaredFormats[fmt]}) !== ${count}`);
+            }
+          }
+          for (const fmt of Object.keys(declaredFormats)) {
+            if (!Object.hasOwn(stat.formats, fmt)) {
+              errors.push(`summary.by_category.${key}.formats declares ${fmt} but category has none`);
+            }
+          }
+        }
+      }
     }
     for (const key of Object.keys(declared)) {
       if (!group[key]) errors.push(`summary.${field} declares ${key} but assets[] has none`);
