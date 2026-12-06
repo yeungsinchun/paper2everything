@@ -9,6 +9,7 @@ and every answer pointer resolves to a real item and a cataloged answer file.
 """
 from __future__ import annotations
 
+import copy
 import json
 import re
 import sys
@@ -127,7 +128,6 @@ def qb_record(
     status: str = "present",
     key: str | None = None,
 ) -> dict:
-    answer_warnings = {"from-pdf": ["from_pdf_key"], "missing": ["key_missing"]}.get(status, [])
     return {
         "id": code,
         "stem": {"ocr": ocr},
@@ -148,10 +148,17 @@ def qb_record(
             "worked": "",
             "marking": [],
             "source": None,
-            "warnings": answer_warnings,
         },
-        "warnings": list(warnings) + answer_warnings,
+        "warnings": list(warnings),
     }
+
+
+def catalog_record(item_id: str) -> dict:
+    for bank_file in sorted((STAGING / "qb" / "items").glob("QB_*.json")):
+        for item in load(bank_file)["items"]:
+            if item["id"] == item_id:
+                return copy.deepcopy(item)
+    raise AssertionError(f"{item_id} not in the tracked catalog")
 
 
 def qb_index_row(code: str, *, has_crop: bool, status: str = "present") -> dict:
@@ -322,11 +329,11 @@ class QbCatalogPublishTests(unittest.TestCase):
 
     def test_publish_keeps_pdf_only_answer_when_its_source_is_absent(self) -> None:
         catalogued = [
-            qb_record("PHY1110101", status="from-pdf", key="C"),
-            qb_record("PHY1210101", status="from-pdf", key="A"),
+            qb_record("PHY1110101", status="from-pdf", key="C", warnings=("from_pdf_key",)),
+            qb_record("PHY1210101", status="from-pdf", key="A", warnings=("from_pdf_key",)),
         ]
         fresh = [
-            qb_record("PHY1110101", status="missing"),
+            qb_record("PHY1110101", status="missing", warnings=("key_missing",)),
             qb_record("PHY1210101", status="present", key="B"),
         ]
         with tempfile.TemporaryDirectory() as tmp:
@@ -353,6 +360,67 @@ class QbCatalogPublishTests(unittest.TestCase):
         rows_by_id = {row["id"]: row for row in rows}
         self.assertEqual(rows_by_id["PHY1110101"]["status"], "from-pdf")
         self.assertEqual(rows_by_id["PHY1210101"]["status"], "present")
+
+    def test_publish_keeps_only_crop_warnings_for_unstaged_crops(self) -> None:
+        catalogued = qb_record(
+            "PHY1110101",
+            stems=("crops/PHY1110101.png",),
+            pages=(2,),
+            bbox=[1.0, 2.0, 3.0, 4.0],
+            warnings=("crop_multi_page", "equation_heavy", "key_missing"),
+        )
+        fresh = qb_record("PHY1110101")
+        with tempfile.TemporaryDirectory() as tmp:
+            items, _ = publish_to_catalog(
+                Path(tmp),
+                [catalogued],
+                [qb_index_row("PHY1110101", has_crop=True)],
+                [fresh],
+                [qb_index_row("PHY1110101", has_crop=False)],
+                unstaged_crops={"PHY1110101"},
+                unstaged_ocr={"PHY1110101"},
+            )
+        self.assertEqual(items[0]["warnings"], ["crop_multi_page"])
+
+    def test_publish_uses_the_real_catalog_record_shape(self) -> None:
+        index = load(STAGING / "qb" / "items" / "index.json")
+        missing_id = next(row["id"] for row in index["items"] if row["status"] == "missing")
+        catalogued = catalog_record(missing_id)
+        self.assertNotIn("warnings", catalogued["answer"])
+        catalogued["images"] = {"stem": [f"crops/{missing_id}.png"], "answer": []}
+        catalogued["sources"][0]["pages"] = [3]
+        catalogued["sources"][0]["bbox_pt"] = [1.0, 2.0, 3.0, 4.0]
+        catalogued["warnings"] = ["crop_multi_page", "key_missing"]
+        fresh = copy.deepcopy(catalogued)
+        fresh["answer"] = {
+            "status": "present",
+            "key": "C",
+            "worked": "",
+            "marking": [],
+            "source": "QB_101/1_ch01_MC_e.docx",
+        }
+        fresh["images"] = {"stem": [], "answer": []}
+        fresh["sources"][0]["pages"] = []
+        fresh["sources"][0]["bbox_pt"] = None
+        fresh["warnings"] = []
+        with tempfile.TemporaryDirectory() as tmp:
+            items, rows = publish_to_catalog(
+                Path(tmp),
+                [catalogued],
+                [qb_index_row(missing_id, has_crop=True, status="missing")],
+                [fresh],
+                [qb_index_row(missing_id, has_crop=False)],
+                unstaged_crops={missing_id},
+                unstaged_ocr={missing_id},
+            )
+        item = items[0]
+        self.assertEqual(item["answer"], fresh["answer"])
+        self.assertEqual(item["warnings"], ["crop_multi_page"])
+        self.assertEqual(item["sources"][0]["pages"], [3])
+        self.assertEqual(item["sources"][0]["bbox_pt"], [1.0, 2.0, 3.0, 4.0])
+        self.assertEqual(item["images"]["stem"], [f"crops/{missing_id}.png"])
+        self.assertEqual(rows[0]["has_crop"], True)
+        self.assertEqual(rows[0]["status"], "present")
 
     def test_staged_run_without_a_crop_records_the_missing_crop(self) -> None:
         catalogued = qb_record(

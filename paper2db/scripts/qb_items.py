@@ -798,6 +798,15 @@ def ocr_slice(full_ocr: str, code: str, next_code: str | None) -> str:
     return full_ocr[start:end].strip()
 
 
+ANSWER_WARNINGS = {"from-pdf": ["from_pdf_key"], "missing": ["key_missing"]}
+CROP_WARNINGS = ("crop_multi_page", "anchor not found")
+CROP_WARNING_PREFIXES = ("open failed:", "render failed:")
+
+
+def is_crop_warning(warning: str) -> bool:
+    return warning in CROP_WARNINGS or warning.startswith(CROP_WARNING_PREFIXES)
+
+
 def resolve_answer(variants_sorted: list[dict], pdf_only_keys: dict[str, tuple[str, str]], code: str) -> dict:
     """Answer precedence: keyed DOCX variant (by priority) > PDF-only text layer > missing."""
     for v in variants_sorted:
@@ -812,8 +821,8 @@ def resolve_answer(variants_sorted: list[dict], pdf_only_keys: dict[str, tuple[s
             }
     if code in pdf_only_keys:
         key, source = pdf_only_keys[code]
-        return {"status": "from-pdf", "key": key, "worked": "", "marking": [], "source": source, "warnings": ["from_pdf_key"]}
-    return {"status": "missing", "key": None, "worked": "", "marking": [], "source": None, "warnings": ["key_missing"]}
+        return {"status": "from-pdf", "key": key, "worked": "", "marking": [], "source": source, "warnings": list(ANSWER_WARNINGS["from-pdf"])}
+    return {"status": "missing", "key": None, "worked": "", "marking": [], "source": None, "warnings": list(ANSWER_WARNINGS["missing"])}
 
 
 def clear_staged_crops(
@@ -858,9 +867,8 @@ def publish_catalog(
                         if old_source and not source["pages"] and old_source["pages"]:
                             source["pages"] = old_source["pages"]
                             source["bbox_pt"] = old_source["bbox_pt"]
-                    answer_warnings = set(old["answer"]["warnings"])
                     for warning in old["warnings"]:
-                        if warning not in item["warnings"] and warning not in answer_warnings:
+                        if is_crop_warning(warning) and warning not in item["warnings"]:
                             item["warnings"].append(warning)
                 if (
                     item["id"] in unstaged_ocr
@@ -869,12 +877,11 @@ def publish_catalog(
                 ):
                     item["stem"]["ocr"] = old["stem"]["ocr"]
                 if item["answer"]["status"] == "missing" and old["answer"]["status"] == "from-pdf":
-                    stale_warnings = item["answer"]["warnings"]
+                    for warning in ANSWER_WARNINGS["missing"]:
+                        if warning in item["warnings"]:
+                            item["warnings"].remove(warning)
                     item["answer"] = old["answer"]
-                    item["warnings"] = [
-                        warning for warning in item["warnings"] if warning not in stale_warnings
-                    ]
-                    for warning in old["warnings"]:
+                    for warning in ANSWER_WARNINGS["from-pdf"]:
                         if warning not in item["warnings"]:
                             item["warnings"].append(warning)
                     restored_answers.add(item["id"])
