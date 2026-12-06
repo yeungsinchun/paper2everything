@@ -6,6 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2.1 Apparent motion in the sky</title>
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../css/notes.css"><link rel="stylesheet" href="../css/p2n.css">
+<style>
+[data-sky-scene] .sky-controls {
+  display: flex;
+  justify-content: flex-end;
+  min-height: var(--hit, 44px);
+}
+[data-sky-scene] .sky-controls[hidden],
+[data-sky-scene] .stage-replay[hidden] { display: none; }
+[data-sky-scene] .stage-replay { position: static; margin: 0; }
+[data-sky-scene] svg text.f-vel { fill: var(--fig-velocity); }
+[data-sky-scene] svg text.f-purple { fill: var(--fig-displacement); }
+</style>
 </head>
 <body>
 <header class="p2n-top" data-book="book6">
@@ -13,9 +25,180 @@
 <nav class="p2n-top-nav p2n-path-nav" aria-label="Site navigation"><ol class="p2n-breadcrumb" aria-label="Breadcrumb"><li><a href="../../index.html">All books</a></li><li class="p2n-crumb-collapsed"><details class="p2n-nav-menu p2n-crumb-menu"><summary aria-label="Show hidden pages and every book">…</summary><div class="p2n-nav-popup"><a href="../../book6/index.html">Book 6</a><a href="index.html">Ch.2</a><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li class="p2n-crumb-middle"><details class="p2n-nav-menu p2n-book-menu"><summary>Book 6</summary><div class="p2n-nav-popup"><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li class="p2n-crumb-middle"><a href="index.html">Ch.2</a></li><li><strong aria-current="page">2.1</strong></li></ol></nav>
 </header>
 <main class="p2n-page-frame p2n-page-frame--section">
-<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 2.1</p><h1>Apparent motion in the sky</h1><p class="lede">Models explain apparent motion and the evidence that changed astronomy.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#daily-motion"><span>A</span>Daily motion</a><a href="#yearly-motion-and-the-ecliptic"><span>B</span>Yearly motion and the ecliptic</a><a href="#retrograde-motion"><span>C</span>Retrograde motion</a></nav><section class="idea" id="daily-motion"><header><h2><span class="sec-num">A</span>Daily motion</h2></header><div class="def" id="daily-motion-definition"><span class="tag">Key idea</span><p>The sky appears to turn westward once a day because Earth rotates eastward in about 24 hours. Star trails record this apparent motion.</p></div><p class="points" id="daily-motion-formula">The celestial sphere is a useful direction model, not a physical shell.</p><figure class="fig" id="daily-motion-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Daily motion"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Daily motion</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">The celestial sphere is a usef</text></svg></div><figcaption>The celestial sphere is a useful direction model, not a physical shell.</figcaption></figure><div class="check" id="daily-motion-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>What causes the daily sweep of stars?</p><div class="choices"><button type="button" data-choice="A">Earth rotation</button><button type="button" data-choice="B">Star motion</button></div><p class="feedback"></p><div class="explain" hidden><p>Earth’s rotation causes the daily apparent sweep.</p></div></div></section><section class="idea" id="yearly-motion-and-the-ecliptic"><header><h2><span class="sec-num">B</span>Yearly motion and the ecliptic</h2></header><div class="def" id="yearly-motion-and-the-ecliptic-definition"><span class="tag">Key idea</span><p>Earth’s orbit makes the Sun appear to move eastward against the stars. Its apparent yearly path is the ecliptic.</p></div><p class="points" id="yearly-motion-and-the-ecliptic-formula">The constellation near the Sun is in the daytime sky; the opposite constellation is visible near midnight.</p><figure class="fig" id="yearly-motion-and-the-ecliptic-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Yearly motion and the ecliptic"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Yearly motion and the ecliptic</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">The constellation near the Sun</text></svg></div><figcaption>The constellation near the Sun is in the daytime sky; the opposite constellation is visible near midnight.</figcaption></figure><div class="check" id="yearly-motion-and-the-ecliptic-check" data-check="mc" data-answer="B"><h3>Quick check</h3><p>When the Sun is in front of Sagittarius, is Sagittarius a midnight constellation?</p><div class="choices"><button type="button" data-choice="A">Yes</button><button type="button" data-choice="B">No</button></div><p class="feedback"></p><div class="explain" hidden><p>No. Sagittarius is near the Sun in the daytime sky.</p></div></div></section><section class="idea" id="retrograde-motion"><header><h2><span class="sec-num">C</span>Retrograde motion</h2></header><div class="def" id="retrograde-motion-definition"><span class="tag">Key idea</span><p>A planet can appear to move westward against the stars for a short time, then resume eastward motion. This is a viewing effect as planets move in their orbits.</p></div><p class="points" id="retrograde-motion-formula">Mercury and Venus remain near the Sun in the sky and appear as morning or evening objects.</p><figure class="fig" id="retrograde-motion-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Retrograde motion"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Retrograde motion</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">Mercury and Venus remain near </text></svg></div><figcaption>Mercury and Venus remain near the Sun in the sky and appear as morning or evening objects.</figcaption></figure><div class="check" id="retrograde-motion-check" data-check="mc" data-answer="B"><h3>Quick check</h3><p>Can Venus appear opposite the Sun at midnight?</p><div class="choices"><button type="button" data-choice="A">Yes</button><button type="button" data-choice="B">No</button></div><p class="feedback"></p><div class="explain" hidden><p>No. Its orbit inside Earth’s orbit limits its apparent separation from the Sun.</p></div></div></section><p class="next"><a class="prev" href="index.html">← Previous</a><a href="2-2.html">Next →</a></p>
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 2.1</p><h1>Apparent motion in the sky</h1><p class="lede">Models explain apparent motion and the evidence that changed astronomy.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#daily-motion"><span>A</span>Daily motion</a><a href="#yearly-motion-and-the-ecliptic"><span>B</span>Yearly motion and the ecliptic</a><a href="#retrograde-motion"><span>C</span>Retrograde motion</a></nav><section class="idea" id="daily-motion"><header><h2><span class="sec-num">A</span>Daily motion</h2></header><div class="def" id="daily-motion-definition"><span class="tag">Key idea</span><p>The sky appears to turn westward once a day because Earth rotates eastward in about 24 hours. Star trails record this apparent motion.</p></div><p class="points" id="daily-motion-formula">The celestial sphere is a useful direction model, not a physical shell.</p><figure class="fig" id="daily-motion-figure">
+  <div class="visual svg-fig stage" data-sky-scene data-sky-duration="1400">
+    <svg viewBox="0 0 480 232" role="img" aria-label="Earth rotates eastwards, while stars appear to sweep westward; these are separate viewpoints.">
+      <text x="120" y="27" text-anchor="middle" font-size="20" font-weight="700">Earth in space</text>
+      <text x="360" y="27" text-anchor="middle" font-size="20" font-weight="700">Sky from Earth</text>
+      <path d="M240 44V208" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <circle cx="120" cy="104" r="48" fill="var(--teal-50)" stroke="var(--fig-ink)" stroke-width="2.5"/>
+      <path d="M78 104H162M120 56V152" stroke="var(--fig-guide)" stroke-width="1.5" fill="none"/>
+      <text x="120" y="109" text-anchor="middle" font-size="20" font-weight="700">Earth</text>
+      <path d="M120 172 A68 68 0 0 0 188 104" stroke="var(--fig-velocity)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M188 94L181 108 195 108Z" fill="var(--fig-velocity)"/>
+      <text x="120" y="197" text-anchor="middle" class="f-vel" font-size="19" font-weight="700">Eastward</text>
+      <text x="120" y="221" text-anchor="middle" font-size="18">One turn ≈ 24 h</text>
+      <g fill="var(--fig-ink)">
+        <circle cx="285" cy="89" r="3.5"/><circle cx="322" cy="102" r="5"/><circle cx="358" cy="80" r="3.5"/>
+        <circle cx="401" cy="97" r="4.5"/><circle cx="435" cy="75" r="3.5"/>
+      </g>
+      <path d="M444 136H275" stroke="var(--fig-velocity)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M265 136L279 129 279 143Z" fill="var(--fig-velocity)"/>
+      <text x="360" y="175" text-anchor="middle" class="f-vel" font-size="19" font-weight="700">Westward</text>
+      <text x="360" y="199" text-anchor="middle" font-size="18">Apparent sweep</text>
+      <g data-sky-marker visibility="hidden" aria-hidden="true">
+        <circle r="6" fill="var(--fig-velocity)" stroke="var(--fig-bg)" stroke-width="1.5">
+          <animateMotion begin="indefinite" dur="1.4s" fill="freeze" path="M120 172 A68 68 0 0 0 188 104"/>
+        </circle>
+        <circle r="6" fill="var(--fig-ink)" stroke="var(--fig-bg)" stroke-width="1.5">
+          <animateMotion begin="indefinite" dur="1.4s" fill="freeze" path="M444 136H275"/>
+        </circle>
+      </g>
+    </svg>
+    <div class="sky-controls" hidden><button type="button" class="stage-replay" data-sky-replay aria-label="Replay daily motion" hidden>Replay</button></div>
+  </div>
+  <figcaption>Earth turns east; the sky appears to sweep west.</figcaption>
+</figure><div class="check" id="daily-motion-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>What causes the daily sweep of stars?</p><div class="choices"><button type="button" data-choice="A">Earth rotation</button><button type="button" data-choice="B">Star motion</button></div><p class="feedback"></p><div class="explain" hidden><p>Earth’s rotation causes the daily apparent sweep.</p></div></div></section><section class="idea" id="yearly-motion-and-the-ecliptic"><header><h2><span class="sec-num">B</span>Yearly motion and the ecliptic</h2></header><div class="def" id="yearly-motion-and-the-ecliptic-definition"><span class="tag">Key idea</span><p>Earth’s orbit makes the Sun appear to move eastward against the stars. Its apparent yearly path is the ecliptic.</p></div><p class="points" id="yearly-motion-and-the-ecliptic-formula">The constellation near the Sun is in the daytime sky; the opposite constellation is visible near midnight.</p><figure class="fig" id="yearly-motion-and-the-ecliptic-figure">
+  <div class="visual svg-fig stage" data-sky-scene data-sky-duration="1800">
+    <svg viewBox="0 0 480 300" role="img" aria-label="Earth orbits the Sun. At one instant the Sunward sight line points to a daytime constellation, and the opposite line points to a midnight constellation. Against the stars the Sun appears to move eastward along the ecliptic over the year.">
+      <text x="240" y="25" text-anchor="middle" font-size="20" font-weight="700">Two sky directions</text>
+      <circle cx="250" cy="104" r="58" stroke="var(--fig-guide)" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+      <path d="M179 104H48 M205 104H432" stroke="var(--fig-ink)" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+      <path d="M38 104L52 97 52 111Z M442 104L428 97 428 111Z" fill="var(--fig-ink)"/>
+      <g fill="var(--fig-ink)">
+        <circle cx="38" cy="130" r="3.5"/><circle cx="54" cy="143" r="3.5"/><circle cx="75" cy="129" r="3.5"/>
+        <circle cx="406" cy="130" r="3.5"/><circle cx="426" cy="143" r="3.5"/><circle cx="444" cy="129" r="3.5"/>
+      </g>
+      <circle cx="192" cy="104" r="13" fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <circle cx="250" cy="104" r="18" fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <text x="192" y="141" text-anchor="middle" font-size="18" font-weight="700">Earth</text>
+      <text x="250" y="143" text-anchor="middle" font-size="18" font-weight="700">Sun</text>
+      <text x="63" y="82" text-anchor="middle" font-size="18" font-weight="700">Midnight</text>
+      <text x="410" y="82" text-anchor="middle" font-size="18" font-weight="700">Daytime</text>
+      <path d="M250 46 A58 58 0 0 0 209 63" stroke="var(--fig-velocity)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M203 71L204 57 214 65Z" fill="var(--fig-velocity)"/>
+      <text x="290" y="58" font-size="18" class="f-vel">Orbit</text>
+      <path d="M24 179H456" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <text x="240" y="209" text-anchor="middle" font-size="20" font-weight="700">Sun’s yearly path</text>
+      <g fill="var(--fig-guide)">
+        <circle cx="88" cy="238" r="4"/><circle cx="146" cy="229" r="4"/><circle cx="204" cy="241" r="3.5"/>
+        <circle cx="262" cy="230" r="4"/><circle cx="320" cy="240" r="3.5"/><circle cx="378" cy="228" r="4"/>
+      </g>
+      <path d="M83 258H393" stroke="var(--fig-displacement)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M404 258L389 251 389 265Z" fill="var(--fig-displacement)"/>
+      <circle cx="83" cy="258" r="9" fill="none" stroke="var(--fig-energy)" stroke-width="2.5"/>
+      <g data-sky-marker visibility="hidden" aria-hidden="true">
+        <circle r="9" fill="var(--fig-energy)" stroke="var(--fig-bg)" stroke-width="1.5">
+          <animateMotion begin="indefinite" dur="1.8s" fill="freeze" path="M83 258H393"/>
+        </circle>
+      </g>
+      <text x="240" y="290" text-anchor="middle" class="f-purple" font-size="19" font-weight="700">Eastward along the ecliptic</text>
+    </svg>
+    <div class="sky-controls" hidden><button type="button" class="stage-replay" data-sky-replay aria-label="Replay yearly motion" hidden>Replay</button></div>
+  </div>
+  <figcaption>Look away from the Sun for the midnight constellation.</figcaption>
+</figure><div class="check" id="yearly-motion-and-the-ecliptic-check" data-check="mc" data-answer="B"><h3>Quick check</h3><p>When the Sun is in front of Sagittarius, is Sagittarius a midnight constellation?</p><div class="choices"><button type="button" data-choice="A">Yes</button><button type="button" data-choice="B">No</button></div><p class="feedback"></p><div class="explain" hidden><p>No. Sagittarius is near the Sun in the daytime sky.</p></div></div></section><section class="idea" id="retrograde-motion"><header><h2><span class="sec-num">C</span>Retrograde motion</h2></header><div class="def" id="retrograde-motion-definition"><span class="tag">Key idea</span><p>A planet can appear to move westward against the stars for a short time, then resume eastward motion. This is a viewing effect as planets move in their orbits.</p></div><p class="points" id="retrograde-motion-formula">Mercury and Venus remain near the Sun in the sky and appear as morning or evening objects.</p><figure class="fig" id="retrograde-motion-figure">
+  <div class="visual svg-fig stage" data-sky-scene data-sky-duration="2400">
+    <svg viewBox="0 0 480 408" role="img" aria-label="A schematic planet track against the stars goes east, briefly west, then east again. This is apparent motion, not a reversed orbit. Venus orbits inside Earth and always lies in the Sunward part of the sky, never the opposite midnight direction.">
+      <text x="240" y="25" text-anchor="middle" font-size="20" font-weight="700">Apparent path against stars</text>
+      <g fill="var(--fig-guide)">
+        <circle cx="58" cy="70" r="3"/><circle cx="137" cy="40" r="3.5"/><circle cx="305" cy="53" r="3"/>
+        <circle cx="415" cy="80" r="4"/><circle cx="88" cy="156" r="3"/><circle cx="392" cy="205" r="3"/>
+      </g>
+      <g fill="none" stroke="var(--fig-displacement)" stroke-width="3.5" stroke-linecap="round">
+        <path d="M36 112 C110 112 145 73 226 73"/>
+        <path d="M226 73 C280 73 260 133 170 133"/>
+        <path d="M170 133 C135 186 245 177 440 150"/>
+      </g>
+      <g fill="var(--fig-displacement)">
+        <path d="M226 73L212 66 212 80Z"/>
+        <path d="M170 133L184 126 184 140Z"/>
+        <path d="M449 149L435 143 437 157Z"/>
+      </g>
+      <text x="99" y="91" text-anchor="middle" class="f-purple" font-size="18" font-weight="700">East</text>
+      <text x="303" y="112" text-anchor="middle" class="f-purple" font-size="18" font-weight="700">West</text>
+      <text x="329" y="199" text-anchor="middle" class="f-purple" font-size="18" font-weight="700">East</text>
+      <circle cx="36" cy="112" r="6" fill="var(--fig-ink)"/>
+      <g data-sky-marker visibility="hidden" aria-hidden="true">
+        <circle r="6.5" fill="var(--fig-ink)" stroke="var(--fig-bg)" stroke-width="1.5">
+          <animateMotion begin="indefinite" dur="2.4s" fill="freeze" path="M36 112 C110 112 145 73 226 73 C280 73 260 133 170 133 C135 186 245 177 440 150"/>
+        </circle>
+      </g>
+      <path d="M24 220H456" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <text x="240" y="246" text-anchor="middle" font-size="20" font-weight="700">Venus stays near the Sun</text>
+      <circle cx="156" cy="328" r="58" stroke="var(--fig-ink)" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+      <path d="M380 328L171 272 M380 328L171 384" stroke="var(--fig-guide)" stroke-width="2.5" fill="none"/>
+      <circle cx="156" cy="328" r="16" fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <circle cx="171" cy="272" r="7" fill="var(--fig-ink)"/>
+      <circle cx="380" cy="328" r="12" fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <text x="153" y="357" text-anchor="middle" font-size="18" font-weight="700">Sun</text>
+      <text x="210" y="278" font-size="18" font-weight="700">Venus</text>
+      <text x="156" y="401" text-anchor="middle" font-size="18">Inner orbit</text>
+      <text x="380" y="357" text-anchor="middle" font-size="18" font-weight="700">Earth</text>
+      <path d="M394 328H448" stroke="var(--fig-ink)" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>
+      <path d="M458 328L445 321 445 335Z" fill="var(--fig-ink)"/>
+      <text x="421" y="311" text-anchor="middle" font-size="17" font-weight="700">Midnight</text>
+    </svg>
+    <div class="sky-controls" hidden><button type="button" class="stage-replay" data-sky-replay aria-label="Replay the apparent retrograde track" hidden>Replay</button></div>
+  </div>
+  <figcaption>Apparent motion briefly reverses; Venus stays near the Sun.</figcaption>
+</figure><div class="check" id="retrograde-motion-check" data-check="mc" data-answer="B"><h3>Quick check</h3><p>Can Venus appear opposite the Sun at midnight?</p><div class="choices"><button type="button" data-choice="A">Yes</button><button type="button" data-choice="B">No</button></div><p class="feedback"></p><div class="explain" hidden><p>No. Its orbit inside Earth’s orbit limits its apparent separation from the Sun.</p></div></div></section><p class="next"><a class="prev" href="index.html">← Previous</a><a href="2-2.html">Next →</a></p>
 </main>
 <script src="../../js/checks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var media = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-sky-scene]"), function (host) {
+    var moves = Array.prototype.slice.call(host.querySelectorAll("animateMotion"));
+    var markers = Array.prototype.slice.call(host.querySelectorAll("[data-sky-marker]"));
+    var controls = host.querySelector(".sky-controls");
+    var replay = host.querySelector("[data-sky-replay]");
+    var timer;
+    function supported() {
+      return moves.length > 0 && moves.every(function (move) { return typeof move.beginElement === "function"; });
+    }
+    function reduced() { return !!(media && media.matches); }
+    function ready(on) {
+      controls.hidden = !on;
+      replay.hidden = !on;
+    }
+    function still() {
+      window.clearTimeout(timer);
+      markers.forEach(function (marker) { marker.setAttribute("visibility", "hidden"); });
+      ready(false);
+    }
+    function play() {
+      if (reduced() || !supported()) return;
+      window.clearTimeout(timer);
+      controls.hidden = false; // Reserve the control row before motion starts.
+      replay.hidden = true;
+      markers.forEach(function (marker) { marker.setAttribute("visibility", "visible"); });
+      moves.forEach(function (move) { move.beginElement(); });
+      timer = window.setTimeout(function () {
+        if (!reduced()) ready(true);
+      }, Number(host.getAttribute("data-sky-duration")));
+    }
+    replay.addEventListener("click", play);
+    function preferenceChanged() {
+      if (reduced() || !supported()) still();
+      else ready(true);
+    }
+    if (media && media.addEventListener) media.addEventListener("change", preferenceChanged);
+    else if (media && media.addListener) media.addListener(preferenceChanged);
+    if (!reduced() && supported()) controls.hidden = false;
+    if (typeof IntersectionObserver === "function") {
+      var observer = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.intersectionRatio >= 0.45; })) {
+          observer.disconnect();
+          play();
+        }
+      }, { threshold: 0.45 });
+      observer.observe(host);
+    } else play();
+  });
+})();
+</script>
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="b29c9d">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">b29c9d</code></footer>
 <script src="../../js/path-picker.js" data-manifest="../../js/path-manifest.json" data-current="book6/ch02-modelling-the-universe/2-1.html" defer></script>
 </body>
