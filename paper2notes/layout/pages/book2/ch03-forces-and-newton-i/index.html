@@ -7,6 +7,7 @@
 <!-- slot:head -->
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
   <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
   <link rel="stylesheet" href="css/notes.css">
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
 <!-- slot:content -->
@@ -29,10 +30,19 @@
     <section class="idea" id="vector-forces">
       <header><h2><span class="sec-num">A</span>Adding and splitting forces</h2></header>
       <figure class="fig" id="vector-forces--fig-1">
-        <div class="visual play stage" id="add-vis" data-scene="force-add">
-          <canvas class="scene-canvas" width="960" height="420" aria-label="Forces 1 N and 3 N left, 5 N and 2 N right, sum to 3 N right"></canvas>
-          <span class="hud-label" data-hud="net">\( F_{\text{net}} = 3\ \text{N} \)</span>
-          <span class="hud-label" data-hud="resolve">\( F_x = F\cos\theta \)</span>
+        <div class="visual stage physics-figure" id="add-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="The four horizontal forces acting on the block have equal scale arrows. Five newtons and two newtons right, one newton and three newtons left. The resulting force is three newtons right." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="add-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="add-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="add-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <rect class="object" x="205" y="48" width="70" height="130" rx="6"/>
+            <path class="force" d="M205 78 L180 78" marker-end="url(#add-vis-force)" /><text class="force-text" x="180" y="63">1 N</text>
+            <path class="force" d="M205 144 L130 144" marker-end="url(#add-vis-force)" /><text class="force-text" x="130" y="128">3 N</text>
+            <path class="force" d="M275 78 L400 78" marker-end="url(#add-vis-force)" /><text class="force-text" x="400" y="63">5 N</text>
+            <path class="force" d="M275 144 L325 144" marker-end="url(#add-vis-force)" /><text class="force-text" x="325" y="129">2 N</text>
+            <path class="guide" d="M60 197 H420"/>
+            <g data-fade data-start=".4"><path class="force" d="M205 224 L280 224" marker-end="url(#add-vis-force)" /><text class="force-text" x="340" y="229">Net: 3 N right</text></g>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 3.1</b> Net force \( = +5+2-1-3 = +3\ \text{N} \) to the right.</figcaption>
         <details class="fig-more"><summary>More</summary><p>Four horizontal forces: \( 5\ \text{N} \) and \( 2\ \text{N} \) right, \( 1\ \text{N} \) and \( 3\ \text{N} \) left → \( F_{\text{net}} = +5+2-1-3 = +3\ \text{N} \) (3 N right). Resolve any \( F \) into \( F_x=F\cos\theta,\ F_y=F\sin\theta \) for sum by components.</p></details>
@@ -54,10 +64,28 @@
     <section class="idea" id="newton1-friction">
       <header><h2><span class="sec-num">B</span>Inertia and friction</h2></header>
       <figure class="fig" id="newton1-friction--fig-1">
-        <div class="visual play stage" id="inertia-vis" data-scene="inertia">
-          <canvas class="scene-canvas" width="960" height="420" aria-label="Block on rough surface, friction opposes motion, inertia keeps moving without push"></canvas>
-          <span class="hud-label" data-hud="friction">\( f \) opposes motion</span>
-          <span class="hud-label" data-hud="inertia">inertia \( \propto m \)</span>
+        <div class="visual stage physics-figure" id="inertia-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Compare two blocks starting with the same speed. With no horizontal force the top block travels at constant speed. Friction slows the bottom block to rest." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="inertia-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="inertia-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="inertia-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <text x="125" y="27">Smooth surface</text><text x="125" y="146">Rough surface</text>
+            <path class="guide" d="M36 105 H444 M36 224 H444"/>
+            <g data-move="250,0" transform="translate(250 0)">
+              <rect class="object" x="48" y="64" width="66" height="40" rx="6"/>
+              <path class="velocity" d="M120 82 L178 82" marker-end="url(#inertia-vis-velocity)" />
+            </g>
+            <g data-move="125,0" data-ease-x="out" transform="translate(125 0)">
+              <rect class="object" x="48" y="183" width="66" height="40" rx="6"/>
+              <!-- Mask keeps kinetic friction visible until this block settles; static frame has no applied horizontal force. -->
+              <mask id="inertia-vis-friction-mask" maskUnits="userSpaceOnUse" x="20" y="150" width="80" height="40" style="mask-type:luminance">
+                <rect x="20" y="150" width="80" height="40" fill="white"/>
+                <rect x="20" y="150" width="80" height="40" fill="black" opacity="1" data-fade data-start=".999" data-end="1"/>
+              </mask>
+              <g mask="url(#inertia-vis-friction-mask)"><path class="force" d="M81 171 H33" marker-end="url(#inertia-vis-force)"/></g>
+            </g>
+            <text class="velocity-text" x="390" y="44">Constant v</text><text class="force-text" x="128" y="247">Friction while sliding</text><text x="350" y="183">Comes to rest</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 3.2</b> No net push → velocity stays the same.</figcaption>
         <details class="fig-more"><summary>More</summary><p>Without a net push, a block keeps its velocity (Newton I). Friction opposes the motion or its tendency, growing to \( f_s \le \mu_s N \) then sliding with \( f_k = \mu_k N \). “Thinking distance + braking distance” is inertia + \( ma \) to stop.</p></details>
@@ -81,10 +109,20 @@
     <section class="idea" id="resolution">
       <header><h2><span class="sec-num">C</span>Resolving into components</h2></header>
       <figure class="fig" id="resolution--fig-1">
-        <div class="visual play stage" id="resolve-vis" data-scene="resolve">
-          <canvas class="scene-canvas" width="960" height="420" aria-label="Force resolved into x y components"></canvas>
-          <span class="hud-label" data-hud="Fx">\( F_x = F\cos\theta \)</span>
-          <span class="hud-label" data-hud="Fy">\( F_y = F\sin\theta \)</span>
+        <div class="visual stage physics-figure" id="resolve-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="A diagonal force at angle theta is resolved into horizontal and vertical components. The component vectors together form the right triangle." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="resolve-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="resolve-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="resolve-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <path class="guide" d="M95 200 H415 M95 200 V40"/>
+            <path class="force" d="M95 200 L318 65" marker-end="url(#resolve-vis-force)" />
+            <path class="guide" stroke-dasharray="5 4" d="M318 65 V200 M318 65 H95"/>
+            <g data-fade data-start=".25"><path class="force" d="M95 200 L318 200" marker-end="url(#resolve-vis-force)" /><text class="force-text" x="205" y="229">Fₓ = F cos θ</text></g>
+            <g data-fade data-start=".55"><path class="force" d="M95 200 L95 65" marker-end="url(#resolve-vis-force)" /><text class="force-text" x="95" y="49">Fᵧ</text></g>
+            <path class="guide" d="M142 200 A47 47 0 0 0 135 176"/>
+            <text x="158" y="192">θ</text><text class="force-text" x="235" y="115">F</text>
+            <text class="force-text" x="353" y="35">Fᵧ = F sin θ</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 3.3</b> \( F_x=F\cos\theta,\ F_y=F\sin\theta \).</figcaption>
         <details class="fig-more"><summary>More</summary><p>Any force splits cleanly into perpendicular components: adjacent side \( = F\cos\theta \), opposite \( =F\sin\theta \). Add components separately to get the net.</p></details>
@@ -107,10 +145,22 @@
     <section class="idea" id="friction-detail">
       <header><h2><span class="sec-num">D</span>Static vs kinetic friction</h2></header>
       <figure class="fig" id="friction-detail--fig-1">
-        <div class="visual play stage" id="friction2-vis" data-scene="friction">
-          <canvas class="scene-canvas" width="960" height="320" aria-label="Static holds, kinetic slides, friction vs applied force"></canvas>
-          <span class="hud-label" data-hud="static">static \( f_s \le \mu_s N \)</span>
-          <span class="hud-label" data-hud="kinetic">kinetic \( f_k = \mu_k N \)</span>
+        <div class="visual stage physics-figure" id="friction2-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Friction matches applied force until static friction reaches its maximum. After sliding begins, the kinetic-friction force is usually lower and roughly constant." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="friction2-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="friction2-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="friction2-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+            
+            <path class="guide" d="M60 36 V211 H440"/>
+            <text x="74" y="22">Friction</text><text x="401" y="247">Applied force</text>
+            <path class="force" data-reveal d="M60 211 L254 57"/>
+            <circle cx="254" cy="57" r="6" class="force-fill"/>
+            <path class="guide" stroke-dasharray="5 4" d="M60 57 H254 V211 M60 103 H430"/>
+            <path class="force" data-reveal data-start=".45" d="M254 103 H432"/>
+            <circle cx="254" cy="103" r="5" fill="var(--fig-bg)" stroke="var(--fig-force)" stroke-width="2"/>
+            <text class="force-text" x="148" y="122">Static</text><text class="force-text" x="355" y="92">Kinetic</text>
+            <text x="254" y="34">Maximum static</text>
+            <text x="254" y="229">Slip begins</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
         </div>
         <figcaption><b>Fig 3.4</b> Static friction holds up to \( \mu_s N \), then slips.</figcaption>
         <details class="fig-more"><summary>More</summary><p>Pull gently: static friction matches you and holds. Pass \( \mu_s N \): it slips and kinetic \( \mu_k N \) (usually smaller) takes over. The block on a slope will slide only if component \( mg\sin\theta > f_s \) max.</p></details>
@@ -138,6 +188,5 @@
   <script src="../../vendor/katex/auto-render.min.js"></script>
   <script src="../../js/math.js"></script>
   <script src="../../js/checks.js"></script>
-  <script src="../../vendor/three/three.min.js"></script>
-  <script src="../js/diagrams3d.js"></script>
+  <script src="../js/figure-motion.js"></script>
 <!-- slot:trailing -->
