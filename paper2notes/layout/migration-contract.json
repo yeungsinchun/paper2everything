@@ -6660,7 +6660,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "45aada206ac004b1e3dfc2e4cfbabb39684d6adadd6b58514dd499bbe806c1ba",
-      "normalizedContentSha256": "d4718f77df814938d0f9abc21c2ddf9b89b51c625e71de1a96b34c3a9b50faa5",
+      "normalizedContentSha256": "dbb069651ace33f5b9de6c9ca8e222ac689bb9f34b913b25d100991339fc7308",
       "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
       "stylesheets": [
         "../../css/p2n-shell.css",
