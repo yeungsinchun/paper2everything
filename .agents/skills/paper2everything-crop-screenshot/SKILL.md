@@ -1,6 +1,6 @@
 ---
 name: paper2everything-crop-screenshot
-description: Require PNG screenshots for every crop PR in paper2everything. Invoke before launching any PR that adds, removes, or changes crop images (question, figure, table, or answer crops, DSE or QB), qb crops, dse crops, or pipeline crop output (paper2notes/notes/qb/crops, paper2notes/notes/dse, paper2db/tests/sections, qb-web-ui-staging) — enforces representative PNG screenshots (before/after grid or sample) at readable resolution uploaded as GitHub attachments so they render inline.
+description: Require PNG screenshots for every crop PR in paper2everything. Invoke before launching any PR that adds, removes, or changes crop images (question, figure, table, or answer crops, DSE or QB), qb crops, dse crops, or pipeline crop output (paper2notes/assets/public-crops.manifest.json, paper2notes/notes/qb/crops, paper2notes/notes/dse, paper2db/tests/sections, qb-web-ui-staging) — enforces representative PNG screenshots (before/after grid or sample) at readable resolution uploaded as GitHub attachments so they render inline.
 ---
 
 # paper2everything crop screenshot
@@ -21,8 +21,9 @@ Captain waived `https://github.com/yeungsinchun/paper2everything/pull/59` (DSE M
 
 Load and follow this skill **before** launching any PR that adds, removes, or changes crop images — if you edited, generated, or moved one of these, you must invoke this skill before `gh-axi pr create`:
 
-- `paper2notes/notes/qb/crops/**` (`qb/crops/dse-mc/**`, `qb/crops/dse-lq/**`, `qb/crops/qb/**` — WebP/PNG question, figure, table, or answer crops shipped to the `/qb` UI).
-- `paper2notes/notes/dse/**` (committed DSE snapshot; publication rules belong to `docs/ARCHITECTURE.md` §2).
+- `paper2notes/assets/public-crops.manifest.json` (the SHA-256 manifest that declares every published crop path fetched from GCS; contract in `docs/public-crops-gcs.md`).
+- `paper2notes/notes/qb/crops/**` (`qb/crops/dse-mc/**`, `qb/crops/dse-lq/**`, `qb/crops/qb/**` — WebP/PNG question, figure, table, or answer crops shipped to the `/qb` UI; gitignored, materialized from GCS at build time).
+- `paper2notes/notes/dse/**` (GCS-backed DSE snapshot, gitignored except `availability.json`; publication rules belong to `docs/ARCHITECTURE.md` §2).
 - `paper2db` pipeline crop outputs: `paper2db/tests/sections/{mc,lq}/**` (per-section `YYYY_qN.png` / `YYYY-qN.png` and `combined.pdf`), `paper2db/tests/reconstructed/**`, `paper2db/intermediate/**`, `paper2db/output/**` and `paper2db/classified/**` (legacy), `paper2db/qb-web-ui-staging/**`, `paper2db/qb-pdf/**` crops.
 - `paper2db/qb/**` source DOCX that drive crops via `scripts/convert-qb-to-pdf.sh` + `qb_items`/`qb_convert`.
 
@@ -231,7 +232,7 @@ To prove this skill would have caught missing screenshots, run a dry-run on a st
 ```bash
 # simulate a crop PR without screenshots — list changed crops vs main
 # for qb crops
- git diff --name-only origin/main | grep -E "paper2notes/notes/qb/crops/|paper2notes/notes/dse/|paper2db/tests/sections/"
+ git diff --name-only origin/main | grep -E "paper2notes/assets/public-crops.manifest.json|paper2notes/notes/qb/crops/|paper2notes/notes/dse/|paper2db/tests/sections/"
 # if any output exists and PR body has no "## Screenshots — crops" section and no checklist → skill would block
 
 # positive dry-run — generate a grid and upload

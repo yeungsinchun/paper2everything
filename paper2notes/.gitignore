@@ -17,6 +17,10 @@ ch4.pdf
 ch5.pdf
 notes/_local/
 notes/**/_local/
+# Public DSE and QB crops materialized from GCS (see assets/public-crops.manifest.json)
+notes/qb/crops/
+notes/dse/mc/
+notes/dse/lq/
 
 # Python / tooling
 .venv/

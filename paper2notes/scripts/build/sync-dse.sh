@@ -4,6 +4,8 @@
 #   paper2db/classified  (legacy branch layout with output/ and classified/ at top)
 #   paper2db/tests/sections (current main layout: tests/sections/{mc,lq} and tests/reconstructed)
 #   paper2db/output, paper2db/metadata
+#   paper2notes/notes/dse (used when no paper2db source exists; populate it with
+#   `node paper2notes/scripts/build/fetch-public-crops.mjs`, see docs/public-crops-gcs.md)
 # Generated crops stay gitignored; run ./paper2db/pipeline first to rebuild.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
@@ -103,6 +105,15 @@ fi
 if [ -d "$P2DB/output" ]; then
   # output may contain per-year PNGs, not sections — skip
   echo "  note: paper2db/output present"
+fi
+
+# 2.5) Materialized GCS public snapshot under paper2notes/notes/dse/{mc,lq}
+#      (populated by `node paper2notes/scripts/build/fetch-public-crops.mjs`).
+if [ "$found" -eq 0 ] && { [ -d "$ROOT/notes/dse/mc" ] || [ -d "$ROOT/notes/dse/lq" ]; }; then
+  echo "  source: paper2notes/notes/dse (materialized from GCS manifest)"
+  if [ -d "$ROOT/notes/dse/mc" ]; then sync_sections "$ROOT/notes/dse/mc" "$LOCAL/mc"; fi
+  if [ -d "$ROOT/notes/dse/lq" ]; then sync_sections "$ROOT/notes/dse/lq" "$LOCAL/lq"; fi
+  found=1
 fi
 
 # 3) Legacy snapshot in paper2notes (gitignored, present only on some disks)

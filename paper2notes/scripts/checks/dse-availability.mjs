@@ -22,6 +22,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { manifestDsePublishedMap } from "../build/fetch-public-crops.mjs";
 
 /* The only states a published section may be in. */
 export const STATES = ["real-crop", "placeholder", "none-in-source"];
@@ -166,19 +167,39 @@ export function checkSnapshot({ repoRoot, availability }) {
     const book1Sections = new Set(Array.isArray(manifest.book1Sections) ? manifest.book1Sections.map(String) : []);
     const snapshotDir = join(repoRoot, SNAPSHOT_REL);
 
-    /* What the snapshot holds, read from disk. */
-    const published = new Map();
+    /* What the snapshot holds: prefer the tracked GCS public-crops manifest
+       (assets are fetched at build time rather than committed), while also
+       checking any materialized files on disk under notes/dse/{mc,lq}/. */
+    const manifestPublished = manifestDsePublishedMap(repoRoot);
+    const diskPublished = new Map();
     for (const kind of ["mc", "lq"]) {
       const kindDir = join(snapshotDir, kind);
       if (!existsSync(kindDir)) continue;
       for (const section of readdirSync(kindDir).sort()) {
         const secDir = join(kindDir, section);
         if (!statSync(secDir).isDirectory()) continue;
-        published.set(
+        diskPublished.set(
           `${kind}/${section}`,
           readdirSync(secDir).sort().filter((name) => statSync(join(secDir, name)).isFile()),
         );
       }
+    }
+    const published = new Map();
+    if (manifestPublished) {
+      for (const [k, v] of manifestPublished.entries()) published.set(k, [...v]);
+      for (const [k, diskFiles] of diskPublished.entries()) {
+        const declared = new Set(published.get(k) || []);
+        for (const name of diskFiles) {
+          if (!declared.has(name)) {
+            problems.push({
+              kind: "dse-disk-file-not-in-manifest",
+              detail: `notes/dse/${k}/${name} exists on disk but is not declared in assets/public-crops.manifest.json`,
+            });
+          }
+        }
+      }
+    } else {
+      for (const [k, v] of diskPublished.entries()) published.set(k, [...v]);
     }
 
     /* Every section, from the record and from disk, checked once each. */
@@ -572,6 +593,7 @@ function main() {
   const snapshot = checkSnapshot({ repoRoot, availability });
   const source = loadSource(repoRoot);
 
+  const manifestPublished = manifestDsePublishedMap(repoRoot);
   const rows = pages(join(repoRoot, "notes")).map((file) => {
     const page = relative(repoRoot, file);
     const html = readFileSync(file, "utf8");
@@ -579,7 +601,13 @@ function main() {
     const panels = checkAbsencePanels(html, { page, availability });
     row.problems.push(...panels.problems);
     row.informational.push(...panels.informational);
-    const missing = cropRefs(html).filter((ref) => !existsSync(join(repoRoot, SNAPSHOT_REL, ref.kind, ref.section, ref.file)));
+    const missing = cropRefs(html).filter((ref) => {
+      if (manifestPublished) {
+        const list = manifestPublished.get(`${ref.kind}/${ref.section}`);
+        if (list && list.includes(ref.file)) return false;
+      }
+      return !existsSync(join(repoRoot, SNAPSHOT_REL, ref.kind, ref.section, ref.file));
+    });
     if (missing.length) {
       const names = [...new Set(missing.map((ref) => `${ref.kind}/${ref.section}/${ref.file}`))];
       row.informational.push({
