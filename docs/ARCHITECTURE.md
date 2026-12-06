@@ -194,7 +194,7 @@ Run `paper2db/scripts/check_lq_crop_orientation.py` before publishing LQ crops; 
 The record covers each published section and question kind (`mc` or `lq`), plus any declared source absences.
 Each entry states whether it holds real crops, placeholders, or no source questions, with a reason.
 Book 1 codes 01–04 group questions by textbook chapter, so `book1Sections` exempts those groups from global category comparisons while still checking question identity and paper range.
-`paper2notes/scripts/checks/dse-availability.mjs` reads that record alongside tracked paper2db inputs.
+`paper2notes/scripts/checks/dse-availability.mjs` reads that record, the tracked public-crops manifest (`docs/public-crops-gcs.md`), and tracked paper2db inputs.
 Both `ci-check.mjs` and `quiz-audit.mjs` check the snapshot, page references, and absence statements.
 A `data-lq-none` statement requires a `none-in-source` entry whose reason names source evidence.
 The guard also rejects a placeholder slide when its record says `none-in-source`.
@@ -209,14 +209,15 @@ Local preview (`sync-dse.sh`, developer machine): `paper2notes/scripts/build/syn
 
 1. Resolves paper2db as `paper2notes/../paper2db`.
 2. For each source that exists, in order `tests/sections/{mc,lq}`, then legacy
-   `classified/{mc,lq}`, then (only if neither exists)
-   `paper2notes/dse-classified/`, finds every PNG, derives a section number from
+   `classified/{mc,lq}`, finds every PNG, derives a section number from
    the nearest folder named `^[0-9]{1,2}_`, and copies it flat into
    `notes/_local/dse/{mc,lq}/<NN>/`. PDFs, JSON and CSV follow the same rule.
-3. If no PNG was found, writes six 1×1 placeholder PNGs for Book 5 through
+3. Only when neither paper2db source exists, falls back to the materialized
+   `notes/dse/{mc,lq}/` tree, then to `paper2notes/dse-classified/`.
+4. If no PNG was found, writes six 1×1 placeholder PNGs for Book 5 through
    inline Python that uses CWD-relative paths.
-4. Creates 0-byte `combined.pdf` files for sections 20–27 where none exist.
-5. Mirrors the whole `notes/_local/dse/` into each of `notes/book2/`,
+5. Creates 0-byte `combined.pdf` files for sections 20–27 where none exist.
+6. Mirrors the whole `notes/_local/dse/` into each of `notes/book2/`,
    `notes/book4/` and `notes/book5/` `_local/dse/` with `rsync -a` (no
    `--delete`).
 
@@ -301,7 +302,8 @@ Changes to generated folder names can therefore break local sync without failing
 **A5. Several competing sources of truth feed one sync.** `sync-dse.sh` reads
 `tests/sections/`, then legacy `classified/` (which, when present, overwrites
 fresh crops, because `cp -n ... || cp ...` falls through to a plain `cp` when
-the target exists; verified on macOS `/bin/cp`), then a local
+the target exists; verified on macOS `/bin/cp`), then — only when neither
+paper2db source exists — the GCS-materialized `notes/dse/` tree, then a local
 `paper2notes/dse-classified/` snapshot. Root-level JSON/CSV use
 `cp -n ... || true`, so an updated `answer_keys.json` never replaces an old one.
 `rsync -a` without `--delete` never prunes crops that paper2db dropped.

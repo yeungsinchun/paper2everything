@@ -4,6 +4,8 @@
 #   paper2db/classified  (legacy branch layout with output/ and classified/ at top)
 #   paper2db/tests/sections (current main layout: tests/sections/{mc,lq} and tests/reconstructed)
 #   paper2db/output, paper2db/metadata
+#   paper2notes/notes/dse (used when no paper2db source exists; populate it with
+#   `node paper2notes/scripts/build/fetch-public-crops.mjs`, see docs/public-crops-gcs.md)
 # Generated crops stay gitignored; run ./paper2db/pipeline first to rebuild.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"

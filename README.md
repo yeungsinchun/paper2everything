@@ -21,12 +21,13 @@ The [vision](VISION.md) defines product policy, including what students need to 
 ```
 paper2everything/
 ├── AGENTS.md, CONTRIBUTING.md   agent map and contribution rules
-├── docs/                        ARCHITECTURE.md, lavish-notes-boards.md
+├── docs/                        ARCHITECTURE.md, public-crops-gcs.md, lavish-notes-boards.md
 ├── paper2notes/
 │   ├── layout/                  arrangement, components/, books.json, pages/ (source for every book page)
-│   ├── notes/                   the site: landing, book1–book9/ (generated), qb/, dse/ snapshot
+│   ├── notes/                   the site: landing, book1–book9/ (generated), qb/, dse/ (crops fetched from GCS)
 │   │   └── _source/<book-ch>/   intake (ocr.md, outline.md, problems.md, images/, INDEX.md)
-│   ├── scripts/                 build-books.mjs, build-books.test.mjs, checks/, build/ (sync-dse.sh, inject-commit-footer.mjs), audit/
+│   ├── assets/                  public-crops.manifest.json (SHA-256 manifest for the GCS-backed crops)
+│   ├── scripts/                 build-books.mjs, build-books.test.mjs, checks/, build/ (sync-dse.sh, fetch-public-crops.mjs, inject-commit-footer.mjs), audit/
 │   ├── anchors/                 ids.lock.json, moves.json (anchor-id rules; see anchors/README.md)
 │   └── deploy/cloudrun/         Dockerfile, nginx.conf, deploy.sh, provision.sh
 ├── paper2db/
