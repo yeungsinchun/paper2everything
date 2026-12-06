@@ -2941,12 +2941,14 @@
     },
     "book3/ch05-reflection-of-light/17-3.html": {
       "type": "section",
-      "contentSha256": "657c17ada66a1869784fcca275a4bd304b6aaf4def94e717575dadf4a8a0a35b",
+      "contentSha256": "92fa6b1c7c8b1320901f3ac5f66f529eab7704b5a90ecd386dd9a895e8ec97cd",
       "ids": [
         "model",
         "mirror-image-diagram",
         "reflection-ray-title",
         "reflection-ray-desc",
+        "mirror-light-arrow",
+        "mirror-object-arrow",
         "mirror-image-definition",
         "mirror-image-formula",
         "apply",
@@ -2975,9 +2977,9 @@
         "../js/quiz-data.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "206eb251178e8decca034c5030840dd2d99ab4f34745a57aeaa568f19378830d",
-      "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
+      "scriptsSha256": "1fc5ba768521702a6cce8883111e0a15e7621dc8ce9ace23aff90aaae61069b2",
+      "normalizedContentSha256": "f37ab6b1c5fc81130f2d75de345a0addaaf1a4da6924bda09272fac56bc20975",
+      "normalizedScriptsSha256": "422ea4d76b5898e0ed1dddaaa7ba954bd5ca318a063f3f60910686833a96f9e7",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
