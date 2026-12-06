@@ -620,7 +620,6 @@ figure.fig figcaption b {
   cursor: pointer;
 }
 
-.stage .stage-replay::before { content: "↻ "; color: var(--accent); }
 .stage .stage-replay:hover { border-color: var(--accent); background: var(--accent-soft); }
 .stage .stage-replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stage canvas.scene-canvas.tall { height: 400px; }
