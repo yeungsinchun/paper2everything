@@ -836,6 +836,7 @@ def publish_catalog(
     unstaged_ocr: set[str],
 ) -> None:
     """Write generated bank records into the tracked catalog, keeping unstaged facts."""
+    restored_answers: set[str] = set()
     for bank_file in bank_files:
         payload = json.loads(bank_file.read_text(encoding="utf-8"))
         catalog_path = CATALOG_ITEMS / bank_file.name
@@ -848,18 +849,35 @@ def publish_catalog(
                 old = previous.get(item["id"])
                 if old is None:
                     continue
-                if (
-                    item["id"] in unstaged_crops
-                    and not item["images"]["stem"]
-                    and old["images"]["stem"]
-                ):
-                    item["images"] = old["images"]
+                if item["id"] in unstaged_crops:
+                    if not item["images"]["stem"] and old["images"]["stem"]:
+                        item["images"] = old["images"]
+                    old_sources = {source["file"]: source for source in old["sources"]}
+                    for source in item["sources"]:
+                        old_source = old_sources.get(source["file"])
+                        if old_source and not source["pages"] and old_source["pages"]:
+                            source["pages"] = old_source["pages"]
+                            source["bbox_pt"] = old_source["bbox_pt"]
+                    answer_warnings = set(old["answer"]["warnings"])
+                    for warning in old["warnings"]:
+                        if warning not in item["warnings"] and warning not in answer_warnings:
+                            item["warnings"].append(warning)
                 if (
                     item["id"] in unstaged_ocr
                     and not item["stem"]["ocr"]
                     and old["stem"]["ocr"]
                 ):
                     item["stem"]["ocr"] = old["stem"]["ocr"]
+                if item["answer"]["status"] == "missing" and old["answer"]["status"] == "from-pdf":
+                    stale_warnings = item["answer"]["warnings"]
+                    item["answer"] = old["answer"]
+                    item["warnings"] = [
+                        warning for warning in item["warnings"] if warning not in stale_warnings
+                    ]
+                    for warning in old["warnings"]:
+                        if warning not in item["warnings"]:
+                            item["warnings"].append(warning)
+                    restored_answers.add(item["id"])
         catalog_path.write_text(
             json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
@@ -870,13 +888,11 @@ def publish_catalog(
     }
     for entry in index_payload["items"]:
         old = by_id.get(entry["id"])
-        if (
-            old
-            and entry["id"] in unstaged_crops
-            and not entry["has_crop"]
-            and old["has_crop"]
-        ):
-            entry = {**entry, "has_crop": True}
+        if old:
+            if entry["id"] in unstaged_crops and not entry["has_crop"] and old["has_crop"]:
+                entry = {**entry, "has_crop": True}
+            if entry["id"] in restored_answers:
+                entry = {**entry, "status": old["status"]}
         by_id[entry["id"]] = entry
     index_path.write_text(
         json.dumps(

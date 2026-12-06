@@ -116,6 +116,94 @@ class QbStagingTests(unittest.TestCase):
                     self.assertIn(path.removesuffix(".ans.png") + ".png", inventory)
 
 
+def qb_record(
+    code: str,
+    *,
+    stems: tuple[str, ...] = (),
+    ocr: str = "",
+    pages: tuple[int, ...] = (),
+    bbox: list[float] | None = None,
+    warnings: tuple[str, ...] = (),
+    status: str = "present",
+    key: str | None = None,
+) -> dict:
+    answer_warnings = {"from-pdf": ["from_pdf_key"], "missing": ["key_missing"]}.get(status, [])
+    return {
+        "id": code,
+        "stem": {"ocr": ocr},
+        "images": {"stem": list(stems), "answer": []},
+        "sources": [
+            {
+                "file": f"{code}/1_ch01_LQ_e.docx",
+                "sha256": "0" * 64,
+                "pdf": f"qb-pdf/{code}/1_ch01_LQ_e.pdf",
+                "pages": list(pages),
+                "bbox_pt": bbox,
+                "origin": "libreoffice",
+            }
+        ],
+        "answer": {
+            "status": status,
+            "key": key,
+            "worked": "",
+            "marking": [],
+            "source": None,
+            "warnings": answer_warnings,
+        },
+        "warnings": list(warnings) + answer_warnings,
+    }
+
+
+def qb_index_row(code: str, *, has_crop: bool, status: str = "present") -> dict:
+    return {"id": code, "has_crop": has_crop, "status": status}
+
+
+def publish_to_catalog(
+    tmp: Path,
+    catalogued: list[dict],
+    catalogued_rows: list[dict],
+    fresh: list[dict],
+    fresh_rows: list[dict],
+    *,
+    unstaged_crops: set[str],
+    unstaged_ocr: set[str],
+) -> tuple[list[dict], list[dict]]:
+    catalog = tmp / "items"
+    catalog.mkdir()
+    (catalog / "QB_101.json").write_text(
+        json.dumps({"bank": "QB_101", "items": catalogued}), encoding="utf-8"
+    )
+    (catalog / "index.json").write_text(
+        json.dumps(
+            {
+                "generated_at": "old",
+                "total": len(catalogued_rows),
+                "tool_versions": {},
+                "items": catalogued_rows,
+            }
+        ),
+        encoding="utf-8",
+    )
+    fresh_bank = tmp / "QB_101.json"
+    fresh_bank.write_text(
+        json.dumps({"bank": "QB_101", "items": fresh}), encoding="utf-8"
+    )
+    payload = {
+        "generated_at": "new",
+        "total": len(fresh_rows),
+        "tool_versions": {},
+        "items": fresh_rows,
+    }
+    with mock.patch.object(qb_items, "CATALOG_ITEMS", catalog):
+        qb_items.publish_catalog(
+            [fresh_bank],
+            payload,
+            unstaged_crops=unstaged_crops,
+            unstaged_ocr=unstaged_ocr,
+        )
+    return load(catalog / "QB_101.json")["items"], load(catalog / "index.json")["items"]
+
+
 class QbCatalogPublishTests(unittest.TestCase):
     def test_partial_bank_publish_keeps_other_catalog_records(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -152,96 +240,146 @@ class QbCatalogPublishTests(unittest.TestCase):
         self.assertEqual([entry["id"] for entry in index["items"]], ["PHY1110101", "PHY1210101"])
         self.assertEqual(index["generated_at"], "new")
 
-    def test_publish_keeps_catalogued_crops_and_ocr_when_none_were_staged(self) -> None:
-        catalogued = {
-            "id": "PHY1110101",
-            "stem": {"ocr": "catalogued ocr text"},
-            "images": {"stem": ["crops/PHY1110101.png"], "answer": ["crops/PHY1110101.ans.png"]},
-        }
-        fresh = {"id": "PHY1110101", "stem": {"ocr": ""}, "images": {"stem": [], "answer": []}}
+    def test_publish_keeps_catalogued_crop_provenance_and_ocr_without_pdf(self) -> None:
+        catalogued = qb_record(
+            "PHY1110101",
+            stems=("crops/PHY1110101.png",),
+            ocr="catalogued ocr text",
+            pages=(2,),
+            bbox=[1.0, 2.0, 3.0, 4.0],
+            warnings=("crop_multi_page",),
+        )
+        fresh = qb_record("PHY1110101", warnings=("equation_heavy",))
         with tempfile.TemporaryDirectory() as tmp:
-            catalog = Path(tmp) / "items"
-            catalog.mkdir()
-            (catalog / "QB_101.json").write_text(
-                json.dumps({"bank": "QB_101", "items": [catalogued]}), encoding="utf-8"
+            items, rows = publish_to_catalog(
+                Path(tmp),
+                [catalogued],
+                [qb_index_row("PHY1110101", has_crop=True)],
+                [fresh],
+                [qb_index_row("PHY1110101", has_crop=False)],
+                unstaged_crops={"PHY1110101"},
+                unstaged_ocr={"PHY1110101"},
             )
-            (catalog / "index.json").write_text(
-                json.dumps(
-                    {
-                        "generated_at": "old",
-                        "total": 1,
-                        "tool_versions": {},
-                        "items": [{"id": "PHY1110101", "has_crop": True}],
-                    }
-                ),
-                encoding="utf-8",
+        self.assertEqual(items[0]["images"], catalogued["images"])
+        self.assertEqual(items[0]["stem"]["ocr"], "catalogued ocr text")
+        self.assertEqual(items[0]["sources"][0]["pages"], [2])
+        self.assertEqual(items[0]["sources"][0]["bbox_pt"], [1.0, 2.0, 3.0, 4.0])
+        self.assertEqual(items[0]["warnings"], ["equation_heavy", "crop_multi_page"])
+        self.assertEqual(rows[0]["has_crop"], True)
+
+    def test_publish_restores_only_items_whose_inputs_were_absent(self) -> None:
+        catalogued = [
+            qb_record(
+                "PHY1110101",
+                stems=("crops/PHY1110101.png",),
+                pages=(2,),
+                bbox=[1.0, 2.0, 3.0, 4.0],
+                warnings=("crop_multi_page",),
+            ),
+            qb_record(
+                "PHY1210101",
+                stems=("crops/PHY1210101.png",),
+                pages=(4,),
+                bbox=[5.0, 6.0, 7.0, 8.0],
+                warnings=("crop_multi_page",),
+            ),
+        ]
+        fresh = [
+            qb_record("PHY1110101"),
+            qb_record(
+                "PHY1210101",
+                stems=("crops/PHY1210101.png",),
+                pages=(9,),
+                bbox=[1.0, 1.0, 2.0, 2.0],
+            ),
+        ]
+        fresh_rows = [
+            qb_index_row("PHY1110101", has_crop=False),
+            qb_index_row("PHY1210101", has_crop=True),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            items, rows = publish_to_catalog(
+                Path(tmp),
+                catalogued,
+                [
+                    qb_index_row("PHY1110101", has_crop=True),
+                    qb_index_row("PHY1210101", has_crop=True),
+                ],
+                fresh,
+                fresh_rows,
+                unstaged_crops={"PHY1110101"},
+                unstaged_ocr={"PHY1110101"},
             )
-            bank = Path(tmp) / "QB_101.json"
-            bank.write_text(
-                json.dumps({"bank": "QB_101", "items": [fresh]}), encoding="utf-8"
+        by_id = {item["id"]: item for item in items}
+        self.assertEqual(by_id["PHY1110101"]["sources"][0]["pages"], [2])
+        self.assertEqual(by_id["PHY1110101"]["warnings"], ["crop_multi_page"])
+        self.assertEqual(by_id["PHY1210101"]["sources"][0]["pages"], [9])
+        self.assertEqual(by_id["PHY1210101"]["sources"][0]["bbox_pt"], [1.0, 1.0, 2.0, 2.0])
+        self.assertEqual(by_id["PHY1210101"]["warnings"], [])
+        rows_by_id = {row["id"]: row for row in rows}
+        self.assertEqual(rows_by_id["PHY1110101"]["has_crop"], True)
+        self.assertEqual(rows_by_id["PHY1210101"]["has_crop"], True)
+
+    def test_publish_keeps_pdf_only_answer_when_its_source_is_absent(self) -> None:
+        catalogued = [
+            qb_record("PHY1110101", status="from-pdf", key="C"),
+            qb_record("PHY1210101", status="from-pdf", key="A"),
+        ]
+        fresh = [
+            qb_record("PHY1110101", status="missing"),
+            qb_record("PHY1210101", status="present", key="B"),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            items, rows = publish_to_catalog(
+                Path(tmp),
+                catalogued,
+                [
+                    qb_index_row("PHY1110101", has_crop=False, status="from-pdf"),
+                    qb_index_row("PHY1210101", has_crop=False, status="from-pdf"),
+                ],
+                fresh,
+                [
+                    qb_index_row("PHY1110101", has_crop=False, status="missing"),
+                    qb_index_row("PHY1210101", has_crop=False),
+                ],
+                unstaged_crops=set(),
+                unstaged_ocr=set(),
             )
-            payload = {
-                "generated_at": "new",
-                "total": 1,
-                "tool_versions": {},
-                "items": [{"id": "PHY1110101", "has_crop": False}],
-            }
-            with mock.patch.object(qb_items, "CATALOG_ITEMS", catalog):
-                qb_items.publish_catalog(
-                    [bank],
-                    payload,
-                    unstaged_crops={"PHY1110101"},
-                    unstaged_ocr={"PHY1110101"},
-                )
-            written = load(catalog / "QB_101.json")
-            index = load(catalog / "index.json")
-        self.assertEqual(written["items"][0]["images"], catalogued["images"])
-        self.assertEqual(written["items"][0]["stem"]["ocr"], "catalogued ocr text")
-        self.assertEqual(index["items"][0]["has_crop"], True)
+        by_id = {item["id"]: item for item in items}
+        self.assertEqual(by_id["PHY1110101"]["answer"], catalogued[0]["answer"])
+        self.assertEqual(by_id["PHY1110101"]["warnings"], ["from_pdf_key"])
+        self.assertEqual(by_id["PHY1210101"]["answer"]["status"], "present")
+        self.assertEqual(by_id["PHY1210101"]["answer"]["key"], "B")
+        rows_by_id = {row["id"]: row for row in rows}
+        self.assertEqual(rows_by_id["PHY1110101"]["status"], "from-pdf")
+        self.assertEqual(rows_by_id["PHY1210101"]["status"], "present")
 
     def test_staged_run_without_a_crop_records_the_missing_crop(self) -> None:
-        catalogued = {
-            "id": "PHY1110101",
-            "stem": {"ocr": "catalogued ocr text"},
-            "images": {"stem": ["crops/PHY1110101.png"], "answer": []},
-        }
-        fresh = {"id": "PHY1110101", "stem": {"ocr": "fresh ocr"}, "images": {"stem": [], "answer": []}}
+        catalogued = qb_record(
+            "PHY1110101",
+            stems=("crops/PHY1110101.png",),
+            ocr="catalogued ocr text",
+            pages=(2,),
+            bbox=[1.0, 2.0, 3.0, 4.0],
+            warnings=("crop_multi_page",),
+        )
+        fresh = qb_record("PHY1110101", ocr="fresh ocr", warnings=("anchor not found",))
         with tempfile.TemporaryDirectory() as tmp:
-            catalog = Path(tmp) / "items"
-            catalog.mkdir()
-            (catalog / "QB_101.json").write_text(
-                json.dumps({"bank": "QB_101", "items": [catalogued]}), encoding="utf-8"
+            items, rows = publish_to_catalog(
+                Path(tmp),
+                [catalogued],
+                [qb_index_row("PHY1110101", has_crop=True)],
+                [fresh],
+                [qb_index_row("PHY1110101", has_crop=False)],
+                unstaged_crops=set(),
+                unstaged_ocr=set(),
             )
-            (catalog / "index.json").write_text(
-                json.dumps(
-                    {
-                        "generated_at": "old",
-                        "total": 1,
-                        "tool_versions": {},
-                        "items": [{"id": "PHY1110101", "has_crop": True}],
-                    }
-                ),
-                encoding="utf-8",
-            )
-            bank = Path(tmp) / "QB_101.json"
-            bank.write_text(
-                json.dumps({"bank": "QB_101", "items": [fresh]}), encoding="utf-8"
-            )
-            payload = {
-                "generated_at": "new",
-                "total": 1,
-                "tool_versions": {},
-                "items": [{"id": "PHY1110101", "has_crop": False}],
-            }
-            with mock.patch.object(qb_items, "CATALOG_ITEMS", catalog):
-                qb_items.publish_catalog(
-                    [bank], payload, unstaged_crops=set(), unstaged_ocr=set()
-                )
-            written = load(catalog / "QB_101.json")
-            index = load(catalog / "index.json")
-        self.assertEqual(written["items"][0]["images"]["stem"], [])
-        self.assertEqual(written["items"][0]["stem"]["ocr"], "fresh ocr")
-        self.assertEqual(index["items"][0]["has_crop"], False)
+        self.assertEqual(items[0]["images"]["stem"], [])
+        self.assertEqual(items[0]["stem"]["ocr"], "fresh ocr")
+        self.assertEqual(items[0]["sources"][0]["pages"], [])
+        self.assertEqual(items[0]["sources"][0]["bbox_pt"], None)
+        self.assertEqual(items[0]["warnings"], ["anchor not found"])
+        self.assertEqual(rows[0]["has_crop"], False)
 
     def test_clear_staged_crops_keeps_crops_when_the_source_pdf_is_absent(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
