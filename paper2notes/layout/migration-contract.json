@@ -5161,7 +5161,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "cd87e347a8bd51f9c2b81ab193a5b611713c9832ab6ae461f496ef93b7d38ed1",
+      "normalizedContentSha256": "eec336b5770eae013547e1c30edd70e54c35ba011c23f4430669427cb544eeaa",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",

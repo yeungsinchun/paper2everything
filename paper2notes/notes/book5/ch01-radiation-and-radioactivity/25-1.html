@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="../css/book.css">
   <link rel="stylesheet" href="css/notes.css">
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+#kinds-vis svg { max-width: 560px; margin-inline: auto; }
+</style>
 </head>
 <body>
 <header class="p2n-top" data-book="book5">
@@ -365,14 +368,41 @@
         <h2><span class="sec-num">F</span>Spontaneous vs switched</h2>
       </header>
       <figure class="fig" id="nuclear-vs-x-fig-1">
-        <div class="visual play stage" id="kinds-vis" data-scene="kinds">
-          <canvas class="scene-canvas" width="960" height="420" aria-label="Alpha helium nucleus, beta electron, gamma EM wave, X-ray tube"></canvas>
-          <span class="hud-label" data-hud="alpha">α  He nucleus</span>
-          <span class="hud-label" data-hud="beta">β  fast electron</span>
-          <span class="hud-label" data-hud="gamma">γ  high-f EM</span>
-          <span class="hud-label" data-hud="xray">X-ray: switched</span>
+        <div class="visual svg-fig" id="kinds-vis">
+          <svg viewBox="0 0 480 307" role="img" aria-label="Nuclear radiation is spontaneous. Alpha particles are helium nuclei, beta particles are fast electrons, and gamma rays are electromagnetic waves. X-rays are also electromagnetic waves but come from a switched source. The wave symbols are schematic.">
+            <g fill="var(--fig-ink)" text-anchor="middle" font-family="var(--font-body)" font-weight="700">
+              <text x="240" y="26" font-size="22">Nuclear radiation</text>
+              <text x="240" y="51" font-size="18">Spontaneous</text>
+              <text x="85" y="177" font-size="19">He nucleus</text>
+              <text x="240" y="177" font-size="19">Fast electron</text>
+              <text x="395" y="177" font-size="19">EM wave</text>
+              <text x="240" y="227" font-size="21">X-rays · switched source</text>
+              <text x="240" y="296" font-size="19">EM wave</text>
+            </g>
+            <g stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5" fill="none">
+              <path d="M162 67V181 M318 67V181 M24 196H456"/>
+            </g>
+            <g stroke="var(--fig-ink)" stroke-width="1.5">
+              <circle cx="74" cy="91" r="12" fill="var(--fig-proton)"/>
+              <circle cx="96" cy="91" r="12" fill="var(--fig-neutron)"/>
+              <circle cx="74" cy="113" r="12" fill="var(--fig-neutron)"/>
+              <circle cx="96" cy="113" r="12" fill="var(--fig-proton)"/>
+              <circle cx="240" cy="102" r="14" fill="var(--fig-beta)"/>
+            </g>
+            <path d="M233 102H247" stroke="var(--fig-bg)" stroke-width="2.5" stroke-linecap="round"/>
+            <g stroke="var(--fig-gamma)" stroke-width="3.5" fill="none" stroke-linecap="round">
+              <path d="M349 102Q360.5 82 372 102T395 102T418 102T441 102"/>
+              <path d="M194 263Q205.5 243 217 263T240 263T263 263T286 263"/>
+            </g>
+            <g text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="25">
+              <text x="85" y="150" fill="var(--fig-alpha)">α</text>
+              <text x="240" y="150" fill="var(--fig-beta)">β</text>
+              <text x="395" y="150" fill="var(--fig-gamma)">γ</text>
+            </g>
+          </svg>
         </div>
-        <figcaption>The three kinds of nuclear radiation leave the nucleus at random moments in random directions. An X-ray tube emits only while its power supply is on.</figcaption>
+        <figcaption>Nuclear radiation is spontaneous; X-rays come from a switched source.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>The three kinds of nuclear radiation leave the nucleus at random moments in random directions. An X-ray tube emits only while its power supply is on.</p></details>
       </figure>
       <table class="notes" id="nuclear-vs-x-notes-1">
         <thead><tr><th></th><th>Nuclear radiation (α, β, γ)</th><th>X-rays</th></tr></thead>
