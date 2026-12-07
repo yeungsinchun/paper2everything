@@ -2928,9 +2928,7 @@
       "performance": "This question required candidates to interpret a motion graph. Candidates' performance was satisfactory. In (a), about a quarter provided a complete description of the motion. Performance in (b) was satisfactory, although some did not specify the position with reference to point *O*. Part (c) was well answered.",
       "image": "crops/dse-lq/2025-q3.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer"
-      ],
+      "warnings": [],
       "marks": null
     },
     {
@@ -2953,9 +2951,7 @@
       "performance": "This question tested candidates' understanding of circular motion. The overall performance was fair. About two thirds determined the angular speed correctly in (a). Part (b) was poorly answered, with some incorrectly naming the force as 'centripetal force'. Just under half gave a full explanation in (c), while a few omitted that the angular speed of *Q* remained constant.",
       "image": "crops/dse-lq/2025-q4.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer"
-      ],
+      "warnings": [],
       "marks": null
     },
     {
@@ -2976,9 +2972,7 @@
       "performance": "This question assessed candidates' understanding of experimental design and force analysis during a collision. The performance was poor. While most recognised the action-reaction pair between *A* and *B*, many failed to draw the force-time graphs correctly.",
       "image": "crops/dse-lq/2025-q5.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer"
-      ],
+      "warnings": [],
       "marks": null
     },
     {
@@ -2999,9 +2993,7 @@
       "performance": "This question tested candidates' knowledge of geometrical optics, focusing on the properties of lenses and practical adjustments. Candidates performed well. Part (a) was well answered, though a few incorrectly described the image as erect. About two thirds answered (b)(i) and (ii) correctly. Over 70% found the focal length using the lens formula, despite errors in the ray diagrams. Part (c) was poorly answered, revealing their limited understandings of the relationship between image and object d",
       "image": "crops/dse-lq/2025-q6.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer"
-      ],
+      "warnings": [],
       "marks": null
     },
     {
@@ -3022,9 +3014,7 @@
       "performance": "This question examined candidates' understanding of circuit behaviour and interpretation of experimental data. The overall performance was good. Most answered (a) correctly. In (b), a high percentage calculated the total resistance accurately, though some only noted the difference (0.3 Ω) without explaining its cause.",
       "image": "crops/dse-lq/2025-q7.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer"
-      ],
+      "warnings": [],
       "marks": null
     },
     {
@@ -3045,9 +3035,7 @@
       "performance": "This question tested candidates' understanding of electromagnetic induction via rotating coils in a magnetic field. The overall performance was satisfactory. About a third drew a waveform with correct shape, period and phase in (a). Part (b) was well answered, although some wrongly applied *B* = μ₀*I* / (2π*r*) to determine the magnetic flux.",
       "image": "crops/dse-lq/2025-q8.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer"
-      ],
+      "warnings": [],
       "marks": null
     },
     {
@@ -3068,9 +3056,7 @@
       "performance": "This question assessed candidates' application of the ideal gas law. The overall performance was good. Some candidates confused the number of moles with the number of molecules when applying the equation.",
       "image": "crops/dse-lq/2025-q9.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer"
-      ],
+      "warnings": [],
       "marks": null
     },
     {
@@ -3095,9 +3081,7 @@
       "performance": "This question tested candidates' understanding of stationary wave and its application to musical instruments. Candidates performed poorly. In (a)(i), about a third labelled some antinodes and nodes, only a third labelled all correctly. Part (a)(ii) was well answered, although a small number seemingly did not understand the concept of 'phase'. Only about a third answered (a)(iii) correctly. In (a)(iv), many failed to determine the wavelength of the next stationary wave pattern. Nearly half drew t",
       "image": "crops/dse-lq/2025-q10.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer"
-      ],
+      "warnings": [],
       "marks": null
     },
     {
@@ -3118,9 +3102,7 @@
       "performance": "This question tested candidates' understanding of the efficiency of energy conversion and the power loss in long-distance transmission of electricity. Candidates' performance was satisfactory. Part (a) was well answered, with a very high proportion obtaining the correct answer in (a)(i), and about two thirds completing the calculations in (a)(ii) and (iii). A small number made errors with prefixes of the units. Part (b)(i) was well answered. In (b)(ii), just under half determined the power loss ",
       "image": "crops/dse-lq/2025-q11.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer"
-      ],
+      "warnings": [],
       "marks": null
     },
     {
@@ -3143,9 +3125,7 @@
       "performance": "This question required candidates to apply the principles of radioactive decay and their understandings of the motion of ions in a magnetic field. The overall performance was satisfactory. In (a)(i), about two thirds wrote a correct equation, although some mistakenly argued that a neutron is emitted during the decay. Around 80% found the decay constant in (a)(ii). Performance in (a)(iii) was also satisfactory, though some confused the count rate of the ancient wood sample with that of the fresh ",
       "image": "crops/dse-lq/2025-q12.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer"
-      ],
+      "warnings": [],
       "marks": null
     },
     {
