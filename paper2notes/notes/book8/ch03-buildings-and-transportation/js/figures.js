@@ -68,7 +68,8 @@
   function bar(S, x, y, wBar, frac, colour, name) {
     var k = S.k;
     k.rect(x, y, wBar, 14, { fill: S.C.lineSoft, radius: 7 });
-    if (frac > 0.005) k.rect(x, y, Math.max(14, wBar * Math.min(frac, 1)), 14, { fill: colour, radius: 7 });
+    var fillWidth = wBar * Math.max(0, Math.min(frac, 1));
+    if (fillWidth > 0) k.rect(x, y, fillWidth, 14, { fill: colour, radius: 7 });
     k.text(name, x, y - 10, { size: 12, align: "left", color: S.C.ink2 });
   }
 
@@ -128,9 +129,10 @@
         k.label(t >= T2 && t < T3 ? "motor as generator" : "motor", mx + (narrow ? 0 : 14), my - L * 0.48, {});
         var bxs = narrow ? w * 0.62 : w * 0.62;
         var bw = w * 0.34;
+        // All bars use the same scale: fractions of the initial battery energy.
         bar(S, bxs, h * 0.2, bw, battery, C.chemical, "battery (chemical)");
-        bar(S, bxs, h * 0.38, bw, ke * 0.5 / 0.8 * 1.25, C.kinetic, "kinetic energy");
-        bar(S, bxs, h * 0.56, bw, heat * 1.6, C.heat, "heat");
+        bar(S, bxs, h * 0.38, bw, 0.5 * ke, C.kinetic, "kinetic energy");
+        bar(S, bxs, h * 0.56, bw, heat, C.heat, "heat");
       }
     };
   });
