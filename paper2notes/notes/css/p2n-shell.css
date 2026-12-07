@@ -213,7 +213,8 @@ a{text-decoration:none}
 
 /* Shared overflow behavior for notes tables and displayed equations. */
 .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}
-@media(max-width:560px){.p2n-page-frame table.notes{display:block;width:max-content;max-width:100%;overflow-x:auto;overflow-y:hidden}}
+/* The scroll container must also contain KaTeX’s absolutely positioned hidden MathML. */
+@media(max-width:560px){.p2n-page-frame table.notes{position:relative;display:block;width:max-content;max-width:100%;overflow-x:auto;overflow-y:hidden}}
 @media print{
   .p2n-top,.p2n-foot,.page-tools,.p2n-page-tools,.section-dse,.quiz-slides,.quiz-nav,.stage-replay,.deploy-commit-footer{display:none}
   main.p2n-page-frame{max-width:none;margin:0;padding:0}
