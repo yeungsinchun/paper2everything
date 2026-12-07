@@ -6,6 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>15.3 Interference</title>
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css"><link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+#interference-diagram [data-interference-panel] > .visual { max-width: 640px; margin-inline: auto; }
+#interference-diagram[data-interference-active] [data-interference-panel]:not([data-interference-selected]) { display: none; }
+#interference-diagram [data-interference-panel] + [data-interference-panel] { margin-top: var(--space-4); }
+#interference-diagram[data-interference-active] [data-interference-panel] { margin-top: 0; }
+@media (max-width: 350px) {
+  #interference-diagram [data-interference-controls] .row-label { flex: 1 1 100%; }
+}
+@media print {
+  #interference-diagram { break-inside: auto; }
+  #interference-diagram [data-interference-controls] { display: none !important; }
+  #interference-diagram [data-interference-panel] { display: block !important; margin-top: var(--space-4) !important; break-inside: avoid; }
+}
+</style>
 </head>
 <body>
 <header class="p2n-top" data-book="book3">
@@ -15,13 +29,229 @@
 <main class="p2n-page-frame p2n-page-frame--section">
 <p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 3.3</p><h1>Interference</h1><p class="lede">Coherent sources have the same frequency and a constant phase difference. Path difference determines constructive or destructive interference.</p>
 <nav aria-label="Ideas on this page"><ul class="idea-jump"><li><a href="#model"><b>A</b>Model and key relation</a></li><li><a href="#apply"><b>B</b>Apply the idea</a></li></ul></nav>
-<section class="idea" id="model"><header><h2><span class="sec-num">A</span>Core model: Interference</h2></header><figure class="fig" id="interference-diagram"><svg class="visual" viewBox="0 0 640 230" role="img" aria-labelledby="interference-title interference-desc"><title id="interference-title">Constructive and destructive interference</title><desc id="interference-desc">In-phase waves add to a larger displacement; opposite displacements partially or fully cancel.</desc><rect width="640" height="230" fill="white"/><line x1="45" y1="115" x2="595" y2="115" stroke="var(--muted)" stroke-dasharray="5 5"/><path d="M50 115 C90 35 130 35 170 115 S250 195 290 115" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M340 115 C380 35 420 35 460 115 S540 195 580 115" fill="none" stroke="var(--mark)" stroke-width="4"/><text x="170" y="215" text-anchor="middle" font-size="16" fill="var(--ink)">in phase: reinforce</text><text x="460" y="215" text-anchor="middle" font-size="16" fill="var(--ink)">opposite phase: cancel</text></svg><figcaption>Coherent sources have the same frequency and a constant phase difference. Path difference determines constructive or destructive interference.</figcaption></figure><div class="def" id="interference-definition"><span class="tag">Key idea</span><p>Coherent sources have the same frequency and a constant phase difference. Path difference determines constructive or destructive interference.</p></div><div class="eq" id="interference-formula"><p>Constructive: path difference = mλ · Destructive: (m + ½)λ</p><p>m is an integer; stable interference requires coherent sources.</p></div></section>
+<section class="idea" id="model"><header><h2><span class="sec-num">A</span>Core model: Interference</h2></header><figure class="fig" id="interference-diagram">
+  <p class="caption">Equal-amplitude coherent sources, initially in phase.</p>
+  <div data-interference-controls hidden>
+    <div class="row" role="group" aria-label="Path difference for two initially in-phase waves">
+      <span class="row-label">Path difference</span>
+      <button type="button" data-interference-case="zero" aria-pressed="true" aria-label="Zero path difference">0</button>
+      <button type="button" data-interference-case="quarter" aria-pressed="false" aria-label="One quarter wavelength path difference">λ/4</button>
+      <button type="button" data-interference-case="half" aria-pressed="false" aria-label="One half wavelength path difference">λ/2</button>
+      <button type="button" data-interference-case="whole" aria-pressed="false" aria-label="One full wavelength path difference">λ</button>
+    </div>
+  </div>
+  <div data-interference-panel="zero" data-interference-path-fraction="0" data-interference-phase="0">
+    <p class="caption"><b>ΔL = 0 · phase lag 0°</b></p>
+    <div class="visual svg-fig">
+      <svg viewBox="0 0 480 390" role="img" aria-labelledby="interference-title interference-desc">
+        <title id="interference-title">Constructive interference: two waves and their sum</title>
+        <desc id="interference-desc">Two initially in-phase, equal-amplitude waves arrive in phase. At every instant their displacements add to a resultant of twice the amplitude. The three graphs use the same time interval and vertical displacement scale. At t = T/4: A + A = 2A.</desc>
+        <g fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"><path d="M108 40V354 M281 40V354 M454 40V354"/></g>
+        <path d="M108 58H454 M108 110H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 84H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 54V114 M103 58H108 M103 110H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path d="M108 154H454 M108 206H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 180H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 150V210 M103 154H108 M103 206H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path d="M108 238H454 M108 342H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 290H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 234V346 M103 238H108 M103 342H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path data-interference-reference d="M151.25 35V350" fill="none" stroke="var(--teal-700,#0F5C54)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path data-interference-wave="one" d="M108 84L113.406 78.928L118.813 74.05L124.219 69.555L129.625 65.615L135.031 62.382L140.438 59.979L145.844 58.5L151.25 58L156.656 58.5L162.063 59.979L167.469 62.382L172.875 65.615L178.281 69.555L183.688 74.05L189.094 78.928L194.5 84L199.906 89.072L205.313 93.95L210.719 98.445L216.125 102.385L221.531 105.618L226.938 108.021L232.344 109.5L237.75 110L243.156 109.5L248.563 108.021L253.969 105.618L259.375 102.385L264.781 98.445L270.188 93.95L275.594 89.072L281 84L286.406 78.928L291.813 74.05L297.219 69.555L302.625 65.615L308.031 62.382L313.438 59.979L318.844 58.5L324.25 58L329.656 58.5L335.063 59.979L340.469 62.382L345.875 65.615L351.281 69.555L356.688 74.05L362.094 78.928L367.5 84L372.906 89.072L378.313 93.95L383.719 98.445L389.125 102.385L394.531 105.618L399.938 108.021L405.344 109.5L410.75 110L416.156 109.5L421.563 108.021L426.969 105.618L432.375 102.385L437.781 98.445L443.188 93.95L448.594 89.072L454 84" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path data-interference-wave="two" d="M108 180L113.406 174.928L118.813 170.05L124.219 165.555L129.625 161.615L135.031 158.382L140.438 155.979L145.844 154.5L151.25 154L156.656 154.5L162.063 155.979L167.469 158.382L172.875 161.615L178.281 165.555L183.688 170.05L189.094 174.928L194.5 180L199.906 185.072L205.313 189.95L210.719 194.445L216.125 198.385L221.531 201.618L226.938 204.021L232.344 205.5L237.75 206L243.156 205.5L248.563 204.021L253.969 201.618L259.375 198.385L264.781 194.445L270.188 189.95L275.594 185.072L281 180L286.406 174.928L291.813 170.05L297.219 165.555L302.625 161.615L308.031 158.382L313.438 155.979L318.844 154.5L324.25 154L329.656 154.5L335.063 155.979L340.469 158.382L345.875 161.615L351.281 165.555L356.688 170.05L362.094 174.928L367.5 180L372.906 185.072L378.313 189.95L383.719 194.445L389.125 198.385L394.531 201.618L399.938 204.021L405.344 205.5L410.75 206L416.156 205.5L421.563 204.021L426.969 201.618L432.375 198.385L437.781 194.445L443.188 189.95L448.594 185.072L454 180" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path data-interference-wave="sum" d="M108 290L113.406 279.855L118.813 270.1L124.219 261.11L129.625 253.23L135.031 246.764L140.438 241.958L145.844 238.999L151.25 238L156.656 238.999L162.063 241.958L167.469 246.764L172.875 253.23L178.281 261.11L183.688 270.1L189.094 279.855L194.5 290L199.906 300.145L205.313 309.9L210.719 318.89L216.125 326.77L221.531 333.236L226.938 338.042L232.344 341.001L237.75 342L243.156 341.001L248.563 338.042L253.969 333.236L259.375 326.77L264.781 318.89L270.188 309.9L275.594 300.145L281 290L286.406 279.855L291.813 270.1L297.219 261.11L302.625 253.23L308.031 246.764L313.438 241.958L318.844 238.999L324.25 238L329.656 238.999L335.063 241.958L340.469 246.764L345.875 253.23L351.281 261.11L356.688 270.1L362.094 279.855L367.5 290L372.906 300.145L378.313 309.9L383.719 318.89L389.125 326.77L394.531 333.236L399.938 338.042L405.344 341.001L410.75 342L416.156 341.001L421.563 338.042L426.969 333.236L432.375 326.77L437.781 318.89L443.188 309.9L448.594 300.145L454 290" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle data-interference-marker="one" cx="151.25" cy="58" r="4" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <circle data-interference-marker="two" cx="151.25" cy="154" r="4" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <circle data-interference-marker="sum" cx="151.25" cy="238" r="4.5" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="18" font-weight="600">
+        <text x="12" y="89" font-weight="700">Wave 1</text>
+        <text x="99" y="63" text-anchor="end" font-size="16">+A</text>
+        <text x="99" y="115" text-anchor="end" font-size="16">−A</text>
+        <text x="12" y="185" font-weight="700">Wave 2</text>
+        <text x="99" y="159" text-anchor="end" font-size="16">+A</text>
+        <text x="99" y="211" text-anchor="end" font-size="16">−A</text>
+        <text x="12" y="295" font-weight="700">Sum</text>
+        <text x="99" y="243" text-anchor="end" font-size="16">+2A</text>
+        <text x="99" y="347" text-anchor="end" font-size="16">−2A</text>
+          <text x="151.25" y="26" text-anchor="middle" font-weight="700" fill="var(--teal-700,#0F5C54)">t = T/4</text>
+          <text x="12" y="378" font-weight="700">Time</text>
+          <text x="108" y="378" text-anchor="middle">0</text>
+          <text x="281" y="378" text-anchor="middle">T</text>
+          <text x="454" y="378" text-anchor="middle">2T</text>
+        </g>
+        <path d="M108 350V356 M281 350V356 M454 350V356" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="row"><span class="readout">Constructive</span><span>Amplitude 2A.</span></div>
+    <p class="caption" data-interference-instant>At t = T/4: A + A = 2A.</p>
+  </div>
+  <div data-interference-panel="quarter" data-interference-path-fraction="0.25" data-interference-phase="90">
+    <p class="caption"><b>ΔL = λ/4 · phase lag 90°</b></p>
+    <div class="visual svg-fig">
+      <svg viewBox="0 0 480 390" role="img" aria-labelledby="interference-quarter-title interference-quarter-desc">
+        <title id="interference-quarter-title">Partial interference interference: two waves and their sum</title>
+        <desc id="interference-quarter-desc">The second wave lags by a quarter-cycle. The resultant is the algebraic sum at each instant; its amplitude is square root of two times the individual amplitude. The three graphs use the same time interval and vertical displacement scale. At t = T/4: A + 0 = A.</desc>
+        <g fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"><path d="M108 40V354 M281 40V354 M454 40V354"/></g>
+        <path d="M108 58H454 M108 110H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 84H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 54V114 M103 58H108 M103 110H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path d="M108 154H454 M108 206H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 180H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 150V210 M103 154H108 M103 206H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path d="M108 238H454 M108 342H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 290H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 234V346 M103 238H108 M103 342H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path data-interference-reference d="M151.25 35V350" fill="none" stroke="var(--teal-700,#0F5C54)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path data-interference-wave="one" d="M108 84L113.406 78.928L118.813 74.05L124.219 69.555L129.625 65.615L135.031 62.382L140.438 59.979L145.844 58.5L151.25 58L156.656 58.5L162.063 59.979L167.469 62.382L172.875 65.615L178.281 69.555L183.688 74.05L189.094 78.928L194.5 84L199.906 89.072L205.313 93.95L210.719 98.445L216.125 102.385L221.531 105.618L226.938 108.021L232.344 109.5L237.75 110L243.156 109.5L248.563 108.021L253.969 105.618L259.375 102.385L264.781 98.445L270.188 93.95L275.594 89.072L281 84L286.406 78.928L291.813 74.05L297.219 69.555L302.625 65.615L308.031 62.382L313.438 59.979L318.844 58.5L324.25 58L329.656 58.5L335.063 59.979L340.469 62.382L345.875 65.615L351.281 69.555L356.688 74.05L362.094 78.928L367.5 84L372.906 89.072L378.313 93.95L383.719 98.445L389.125 102.385L394.531 105.618L399.938 108.021L405.344 109.5L410.75 110L416.156 109.5L421.563 108.021L426.969 105.618L432.375 102.385L437.781 98.445L443.188 93.95L448.594 89.072L454 84" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path data-interference-wave="two" d="M108 206L113.406 205.5L118.813 204.021L124.219 201.618L129.625 198.385L135.031 194.445L140.438 189.95L145.844 185.072L151.25 180L156.656 174.928L162.063 170.05L167.469 165.555L172.875 161.615L178.281 158.382L183.688 155.979L189.094 154.5L194.5 154L199.906 154.5L205.313 155.979L210.719 158.382L216.125 161.615L221.531 165.555L226.938 170.05L232.344 174.928L237.75 180L243.156 185.072L248.563 189.95L253.969 194.445L259.375 198.385L264.781 201.618L270.188 204.021L275.594 205.5L281 206L286.406 205.5L291.813 204.021L297.219 201.618L302.625 198.385L308.031 194.445L313.438 189.95L318.844 185.072L324.25 180L329.656 174.928L335.063 170.05L340.469 165.555L345.875 161.615L351.281 158.382L356.688 155.979L362.094 154.5L367.5 154L372.906 154.5L378.313 155.979L383.719 158.382L389.125 161.615L394.531 165.555L399.938 170.05L405.344 174.928L410.75 180L416.156 185.072L421.563 189.95L426.969 194.445L432.375 198.385L437.781 201.618L443.188 204.021L448.594 205.5L454 206" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path data-interference-wave="sum" d="M108 316L113.406 310.428L118.813 304.071L124.219 297.173L129.625 290L135.031 282.827L140.438 275.929L145.844 269.572L151.25 264L156.656 259.427L162.063 256.029L167.469 253.937L172.875 253.23L178.281 253.937L183.688 256.029L189.094 259.427L194.5 264L199.906 269.572L205.313 275.929L210.719 282.827L216.125 290L221.531 297.173L226.938 304.071L232.344 310.428L237.75 316L243.156 320.573L248.563 323.971L253.969 326.063L259.375 326.77L264.781 326.063L270.188 323.971L275.594 320.573L281 316L286.406 310.428L291.813 304.071L297.219 297.173L302.625 290L308.031 282.827L313.438 275.929L318.844 269.572L324.25 264L329.656 259.427L335.063 256.029L340.469 253.937L345.875 253.23L351.281 253.937L356.688 256.029L362.094 259.427L367.5 264L372.906 269.572L378.313 275.929L383.719 282.827L389.125 290L394.531 297.173L399.938 304.071L405.344 310.428L410.75 316L416.156 320.573L421.563 323.971L426.969 326.063L432.375 326.77L437.781 326.063L443.188 323.971L448.594 320.573L454 316" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle data-interference-marker="one" cx="151.25" cy="58" r="4" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <circle data-interference-marker="two" cx="151.25" cy="180" r="4" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <circle data-interference-marker="sum" cx="151.25" cy="264" r="4.5" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="18" font-weight="600">
+        <text x="12" y="89" font-weight="700">Wave 1</text>
+        <text x="99" y="63" text-anchor="end" font-size="16">+A</text>
+        <text x="99" y="115" text-anchor="end" font-size="16">−A</text>
+        <text x="12" y="185" font-weight="700">Wave 2</text>
+        <text x="99" y="159" text-anchor="end" font-size="16">+A</text>
+        <text x="99" y="211" text-anchor="end" font-size="16">−A</text>
+        <text x="12" y="295" font-weight="700">Sum</text>
+        <text x="99" y="243" text-anchor="end" font-size="16">+2A</text>
+        <text x="99" y="347" text-anchor="end" font-size="16">−2A</text>
+          <text x="151.25" y="26" text-anchor="middle" font-weight="700" fill="var(--teal-700,#0F5C54)">t = T/4</text>
+          <text x="12" y="378" font-weight="700">Time</text>
+          <text x="108" y="378" text-anchor="middle">0</text>
+          <text x="281" y="378" text-anchor="middle">T</text>
+          <text x="454" y="378" text-anchor="middle">2T</text>
+        </g>
+        <path d="M108 350V356 M281 350V356 M454 350V356" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="row"><span class="readout">Partial interference</span><span>Amplitude √2 A.</span></div>
+    <p class="caption" data-interference-instant>At t = T/4: A + 0 = A.</p>
+  </div>
+  <div data-interference-panel="half" data-interference-path-fraction="0.5" data-interference-phase="180">
+    <p class="caption"><b>ΔL = λ/2 · phase lag 180°</b></p>
+    <div class="visual svg-fig">
+      <svg viewBox="0 0 480 390" role="img" aria-labelledby="interference-half-title interference-half-desc">
+        <title id="interference-half-title">Destructive interference: two waves and their sum</title>
+        <desc id="interference-half-desc">The second wave lags by half a cycle, so the equal-amplitude waves are opposite at every instant and cancel completely. The three graphs use the same time interval and vertical displacement scale. At t = T/4: A + (−A) = 0.</desc>
+        <g fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"><path d="M108 40V354 M281 40V354 M454 40V354"/></g>
+        <path d="M108 58H454 M108 110H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 84H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 54V114 M103 58H108 M103 110H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path d="M108 154H454 M108 206H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 180H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 150V210 M103 154H108 M103 206H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path d="M108 238H454 M108 342H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 290H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 234V346 M103 238H108 M103 342H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path data-interference-reference d="M151.25 35V350" fill="none" stroke="var(--teal-700,#0F5C54)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path data-interference-wave="one" d="M108 84L113.406 78.928L118.813 74.05L124.219 69.555L129.625 65.615L135.031 62.382L140.438 59.979L145.844 58.5L151.25 58L156.656 58.5L162.063 59.979L167.469 62.382L172.875 65.615L178.281 69.555L183.688 74.05L189.094 78.928L194.5 84L199.906 89.072L205.313 93.95L210.719 98.445L216.125 102.385L221.531 105.618L226.938 108.021L232.344 109.5L237.75 110L243.156 109.5L248.563 108.021L253.969 105.618L259.375 102.385L264.781 98.445L270.188 93.95L275.594 89.072L281 84L286.406 78.928L291.813 74.05L297.219 69.555L302.625 65.615L308.031 62.382L313.438 59.979L318.844 58.5L324.25 58L329.656 58.5L335.063 59.979L340.469 62.382L345.875 65.615L351.281 69.555L356.688 74.05L362.094 78.928L367.5 84L372.906 89.072L378.313 93.95L383.719 98.445L389.125 102.385L394.531 105.618L399.938 108.021L405.344 109.5L410.75 110L416.156 109.5L421.563 108.021L426.969 105.618L432.375 102.385L437.781 98.445L443.188 93.95L448.594 89.072L454 84" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path data-interference-wave="two" d="M108 180L113.406 185.072L118.813 189.95L124.219 194.445L129.625 198.385L135.031 201.618L140.438 204.021L145.844 205.5L151.25 206L156.656 205.5L162.063 204.021L167.469 201.618L172.875 198.385L178.281 194.445L183.688 189.95L189.094 185.072L194.5 180L199.906 174.928L205.313 170.05L210.719 165.555L216.125 161.615L221.531 158.382L226.938 155.979L232.344 154.5L237.75 154L243.156 154.5L248.563 155.979L253.969 158.382L259.375 161.615L264.781 165.555L270.188 170.05L275.594 174.928L281 180L286.406 185.072L291.813 189.95L297.219 194.445L302.625 198.385L308.031 201.618L313.438 204.021L318.844 205.5L324.25 206L329.656 205.5L335.063 204.021L340.469 201.618L345.875 198.385L351.281 194.445L356.688 189.95L362.094 185.072L367.5 180L372.906 174.928L378.313 170.05L383.719 165.555L389.125 161.615L394.531 158.382L399.938 155.979L405.344 154.5L410.75 154L416.156 154.5L421.563 155.979L426.969 158.382L432.375 161.615L437.781 165.555L443.188 170.05L448.594 174.928L454 180" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path data-interference-wave="sum" d="M108 290L113.406 290L118.813 290L124.219 290L129.625 290L135.031 290L140.438 290L145.844 290L151.25 290L156.656 290L162.063 290L167.469 290L172.875 290L178.281 290L183.688 290L189.094 290L194.5 290L199.906 290L205.313 290L210.719 290L216.125 290L221.531 290L226.938 290L232.344 290L237.75 290L243.156 290L248.563 290L253.969 290L259.375 290L264.781 290L270.188 290L275.594 290L281 290L286.406 290L291.813 290L297.219 290L302.625 290L308.031 290L313.438 290L318.844 290L324.25 290L329.656 290L335.063 290L340.469 290L345.875 290L351.281 290L356.688 290L362.094 290L367.5 290L372.906 290L378.313 290L383.719 290L389.125 290L394.531 290L399.938 290L405.344 290L410.75 290L416.156 290L421.563 290L426.969 290L432.375 290L437.781 290L443.188 290L448.594 290L454 290" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle data-interference-marker="one" cx="151.25" cy="58" r="4" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <circle data-interference-marker="two" cx="151.25" cy="206" r="4" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <circle data-interference-marker="sum" cx="151.25" cy="290" r="4.5" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="18" font-weight="600">
+        <text x="12" y="89" font-weight="700">Wave 1</text>
+        <text x="99" y="63" text-anchor="end" font-size="16">+A</text>
+        <text x="99" y="115" text-anchor="end" font-size="16">−A</text>
+        <text x="12" y="185" font-weight="700">Wave 2</text>
+        <text x="99" y="159" text-anchor="end" font-size="16">+A</text>
+        <text x="99" y="211" text-anchor="end" font-size="16">−A</text>
+        <text x="12" y="295" font-weight="700">Sum</text>
+        <text x="99" y="243" text-anchor="end" font-size="16">+2A</text>
+        <text x="99" y="347" text-anchor="end" font-size="16">−2A</text>
+          <text x="151.25" y="26" text-anchor="middle" font-weight="700" fill="var(--teal-700,#0F5C54)">t = T/4</text>
+          <text x="12" y="378" font-weight="700">Time</text>
+          <text x="108" y="378" text-anchor="middle">0</text>
+          <text x="281" y="378" text-anchor="middle">T</text>
+          <text x="454" y="378" text-anchor="middle">2T</text>
+        </g>
+        <path d="M108 350V356 M281 350V356 M454 350V356" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="row"><span class="readout">Destructive</span><span>Amplitude 0.</span></div>
+    <p class="caption" data-interference-instant>At t = T/4: A + (−A) = 0.</p>
+  </div>
+  <div data-interference-panel="whole" data-interference-path-fraction="1" data-interference-phase="360">
+    <p class="caption"><b>ΔL = λ · phase lag 360°</b></p>
+    <div class="visual svg-fig">
+      <svg viewBox="0 0 480 390" role="img" aria-labelledby="interference-whole-title interference-whole-desc">
+        <title id="interference-whole-title">Constructive interference: two waves and their sum</title>
+        <desc id="interference-whole-desc">The second wave lags by one full cycle, equivalent to zero phase difference. The equal-amplitude waves add constructively. The three graphs use the same time interval and vertical displacement scale. At t = T/4: A + A = 2A.</desc>
+        <g fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"><path d="M108 40V354 M281 40V354 M454 40V354"/></g>
+        <path d="M108 58H454 M108 110H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 84H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 54V114 M103 58H108 M103 110H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path d="M108 154H454 M108 206H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 180H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 150V210 M103 154H108 M103 206H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path d="M108 238H454 M108 342H454" fill="none" stroke="var(--line,#E6E0D2)" stroke-width="1"/>
+        <path d="M108 290H454" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path d="M108 234V346 M103 238H108 M103 342H108" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+        <path data-interference-reference d="M151.25 35V350" fill="none" stroke="var(--teal-700,#0F5C54)" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <path data-interference-wave="one" d="M108 84L113.406 78.928L118.813 74.05L124.219 69.555L129.625 65.615L135.031 62.382L140.438 59.979L145.844 58.5L151.25 58L156.656 58.5L162.063 59.979L167.469 62.382L172.875 65.615L178.281 69.555L183.688 74.05L189.094 78.928L194.5 84L199.906 89.072L205.313 93.95L210.719 98.445L216.125 102.385L221.531 105.618L226.938 108.021L232.344 109.5L237.75 110L243.156 109.5L248.563 108.021L253.969 105.618L259.375 102.385L264.781 98.445L270.188 93.95L275.594 89.072L281 84L286.406 78.928L291.813 74.05L297.219 69.555L302.625 65.615L308.031 62.382L313.438 59.979L318.844 58.5L324.25 58L329.656 58.5L335.063 59.979L340.469 62.382L345.875 65.615L351.281 69.555L356.688 74.05L362.094 78.928L367.5 84L372.906 89.072L378.313 93.95L383.719 98.445L389.125 102.385L394.531 105.618L399.938 108.021L405.344 109.5L410.75 110L416.156 109.5L421.563 108.021L426.969 105.618L432.375 102.385L437.781 98.445L443.188 93.95L448.594 89.072L454 84" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path data-interference-wave="two" d="M108 180L113.406 174.928L118.813 170.05L124.219 165.555L129.625 161.615L135.031 158.382L140.438 155.979L145.844 154.5L151.25 154L156.656 154.5L162.063 155.979L167.469 158.382L172.875 161.615L178.281 165.555L183.688 170.05L189.094 174.928L194.5 180L199.906 185.072L205.313 189.95L210.719 194.445L216.125 198.385L221.531 201.618L226.938 204.021L232.344 205.5L237.75 206L243.156 205.5L248.563 204.021L253.969 201.618L259.375 198.385L264.781 194.445L270.188 189.95L275.594 185.072L281 180L286.406 174.928L291.813 170.05L297.219 165.555L302.625 161.615L308.031 158.382L313.438 155.979L318.844 154.5L324.25 154L329.656 154.5L335.063 155.979L340.469 158.382L345.875 161.615L351.281 165.555L356.688 170.05L362.094 174.928L367.5 180L372.906 185.072L378.313 189.95L383.719 194.445L389.125 198.385L394.531 201.618L399.938 204.021L405.344 205.5L410.75 206L416.156 205.5L421.563 204.021L426.969 201.618L432.375 198.385L437.781 194.445L443.188 189.95L448.594 185.072L454 180" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path data-interference-wave="sum" d="M108 290L113.406 279.855L118.813 270.1L124.219 261.11L129.625 253.23L135.031 246.764L140.438 241.958L145.844 238.999L151.25 238L156.656 238.999L162.063 241.958L167.469 246.764L172.875 253.23L178.281 261.11L183.688 270.1L189.094 279.855L194.5 290L199.906 300.145L205.313 309.9L210.719 318.89L216.125 326.77L221.531 333.236L226.938 338.042L232.344 341.001L237.75 342L243.156 341.001L248.563 338.042L253.969 333.236L259.375 326.77L264.781 318.89L270.188 309.9L275.594 300.145L281 290L286.406 279.855L291.813 270.1L297.219 261.11L302.625 253.23L308.031 246.764L313.438 241.958L318.844 238.999L324.25 238L329.656 238.999L335.063 241.958L340.469 246.764L345.875 253.23L351.281 261.11L356.688 270.1L362.094 279.855L367.5 290L372.906 300.145L378.313 309.9L383.719 318.89L389.125 326.77L394.531 333.236L399.938 338.042L405.344 341.001L410.75 342L416.156 341.001L421.563 338.042L426.969 333.236L432.375 326.77L437.781 318.89L443.188 309.9L448.594 300.145L454 290" fill="none" stroke="var(--fig-displacement,#7A4FC2)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle data-interference-marker="one" cx="151.25" cy="58" r="4" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <circle data-interference-marker="two" cx="151.25" cy="154" r="4" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <circle data-interference-marker="sum" cx="151.25" cy="238" r="4.5" fill="var(--fig-displacement,#7A4FC2)" stroke="white" stroke-width="1.5"/>
+        <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="18" font-weight="600">
+        <text x="12" y="89" font-weight="700">Wave 1</text>
+        <text x="99" y="63" text-anchor="end" font-size="16">+A</text>
+        <text x="99" y="115" text-anchor="end" font-size="16">−A</text>
+        <text x="12" y="185" font-weight="700">Wave 2</text>
+        <text x="99" y="159" text-anchor="end" font-size="16">+A</text>
+        <text x="99" y="211" text-anchor="end" font-size="16">−A</text>
+        <text x="12" y="295" font-weight="700">Sum</text>
+        <text x="99" y="243" text-anchor="end" font-size="16">+2A</text>
+        <text x="99" y="347" text-anchor="end" font-size="16">−2A</text>
+          <text x="151.25" y="26" text-anchor="middle" font-weight="700" fill="var(--teal-700,#0F5C54)">t = T/4</text>
+          <text x="12" y="378" font-weight="700">Time</text>
+          <text x="108" y="378" text-anchor="middle">0</text>
+          <text x="281" y="378" text-anchor="middle">T</text>
+          <text x="454" y="378" text-anchor="middle">2T</text>
+        </g>
+        <path d="M108 350V356 M281 350V356 M454 350V356" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="row"><span class="readout">Constructive</span><span>Amplitude 2A.</span></div>
+    <p class="caption" data-interference-instant>At t = T/4: A + A = 2A.</p>
+  </div>
+  <figcaption>Add both displacements at the marked common instant.</figcaption>
+</figure><div class="def" id="interference-definition"><span class="tag">Key idea</span><p>Coherent sources have the same frequency and a constant phase difference. Path difference determines constructive or destructive interference.</p></div><div class="eq" id="interference-formula"><p>Constructive: path difference = mλ · Destructive: (m + ½)λ</p><p>m is an integer; stable interference requires coherent sources.</p></div></section>
 <section class="idea" id="apply"><header><h2><span class="sec-num">B</span>Apply it carefully</h2></header><details class="worked" id="interference-example"><summary>Worked example</summary><div class="worked-body"><h3>Two coherent waves have λ = 0.30 m and path difference 0.60 m.</h3><p>The difference is 2λ, an integer number of wavelengths, so the waves arrive in phase and interfere constructively.</p></div></details><div class="tip" id="interference-tip"><span class="tag">Common mix-up</span><p>State the condition that applies here, then distinguish the ray, wave pattern and particle motion.</p></div><div class="check" id="interference-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Two coherent waves arrive with path difference one wavelength. What interference occurs?</p><div class="choices"><button type="button" data-choice="A">Constructive</button><button type="button" data-choice="B">Destructive</button><button type="button" data-choice="C">No interference</button><button type="button" data-choice="D">A stationary wave must form</button></div><p class="feedback"></p><div class="explain" hidden><p><b>A</b>. An integer-wavelength path difference gives waves in phase.</p></div></div></div></section>
 <section class="section-dse lo-quiz" id="dse-mc" aria-labelledby="dse-mc-heading" data-quiz="mc" data-quiz-pdf="../../_local/dse/mc/15/combined.pdf" data-quiz-section-pdf="../../_local/dse/mc/15/15.3.pdf"><header><span class="sec-num">MC</span><h2 id="dse-mc-heading">Past-paper MC</h2></header><div class="quiz-slides"><article class="quiz-slide" id="dse-mc-2022-19"><h3>HKDSE 2022/19 MC</h3><figure class="dse-paper"><figcaption>2022/19 · MC</figcaption><a href="../../_local/dse/mc/15/2022_q19.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/15/2022_q19.png" alt="HKDSE 2022 question 19, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2025-16" hidden><h3>HKDSE 2025/16 MC</h3><figure class="dse-paper"><figcaption>2025/16 · MC</figcaption><a href="../../_local/dse/mc/15/2025_q16.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/15/2025_q16.png" alt="HKDSE 2025 question 16, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2019-16" hidden><h3>HKDSE 2019/16 MC</h3><figure class="dse-paper"><figcaption>2019/16 · MC</figcaption><a href="../../_local/dse/mc/15/2019_q16.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/15/2019_q16.png" alt="HKDSE 2019 question 16, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2021-14" hidden><h3>HKDSE 2021/14 MC</h3><figure class="dse-paper"><figcaption>2021/14 · MC</figcaption><a href="../../_local/dse/mc/15/2021_q14.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/15/2021_q14.png" alt="HKDSE 2021 question 14, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2016-21" hidden><h3>HKDSE 2016/21 MC</h3><figure class="dse-paper"><figcaption>2016/21 · MC</figcaption><a href="../../_local/dse/mc/15/2016_q21.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/15/2016_q21.png" alt="HKDSE 2016 question 21, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2019-21" hidden><h3>HKDSE 2019/21 MC</h3><figure class="dse-paper"><figcaption>2019/21 · MC</figcaption><a href="../../_local/dse/mc/15/2019_q21.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/15/2019_q21.png" alt="HKDSE 2019 question 21, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2023-19" hidden><h3>HKDSE 2023/19 MC</h3><figure class="dse-paper"><figcaption>2023/19 · MC</figcaption><a href="../../_local/dse/mc/15/2023_q19.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/15/2023_q19.png" alt="HKDSE 2023 question 19, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2014-18" hidden><h3>HKDSE 2014/18 MC</h3><figure class="dse-paper"><figcaption>2014/18 · MC</figcaption><a href="../../_local/dse/mc/15/2014_q18.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/15/2014_q18.png" alt="HKDSE 2014 question 18, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2024-17" hidden><h3>HKDSE 2024/17 MC</h3><figure class="dse-paper"><figcaption>2024/17 · MC</figcaption><a href="../../_local/dse/mc/15/2024_q17.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/15/2024_q17.png" alt="HKDSE 2024 question 17, MC" loading="lazy"></a></figure></article></div><div class="quiz-nav"><button type="button" data-quiz-prev>Prev</button><p class="quiz-status" aria-live="polite"></p><button type="button" data-quiz-next>Next</button></div></section>
 <section class="section-dse lo-quiz" id="dse-lq" aria-labelledby="dse-lq-heading" data-quiz="lq" data-quiz-pdf="../../_local/dse/lq/15/combined.pdf" data-quiz-section-pdf="../../_local/dse/lq/15/15.3.pdf"><header><span class="sec-num">LQ</span><h2 id="dse-lq-heading">Past-paper LQ</h2></header><div class="quiz-slides"><article class="quiz-slide" id="dse-lq-2013-7"><h3>HKDSE 2013/7 LQ</h3><figure class="dse-paper"><figcaption>2013/7 · LQ</figcaption><a href="../../_local/dse/lq/15/2013-q7.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/15/2013-q7.png" alt="HKDSE 2013 question 7, LQ" loading="lazy"></a></figure><details class="lq-answer"><summary>Show marking scheme</summary><a href="../../_local/dse/lq/15/2013-q7-ans.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/15/2013-q7-ans.png" alt="Marking scheme for HKDSE 2013 question 7" loading="lazy"></a></details></article><article class="quiz-slide" id="dse-lq-2012-6" hidden><h3>HKDSE 2012/6 LQ</h3><figure class="dse-paper"><figcaption>2012/6 · LQ</figcaption><a href="../../_local/dse/lq/14/2012-q6.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/14/2012-q6.png" alt="HKDSE 2012 question 6, LQ" loading="lazy"></a></figure><details class="lq-answer"><summary>Show marking scheme</summary><a href="../../_local/dse/lq/14/2012-q6-ans.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/14/2012-q6-ans.png" alt="Marking scheme for HKDSE 2012 question 6" loading="lazy"></a></details></article><article class="quiz-slide" id="dse-lq-2026-5" hidden><h3>HKDSE 2026/5 LQ</h3><figure class="dse-paper"><figcaption>2026/5 · LQ</figcaption><a href="../../_local/dse/lq/15/2026-q5.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/15/2026-q5.png" alt="HKDSE 2026 question 5, LQ" loading="lazy"></a></figure></article></div><div class="quiz-nav"><button type="button" data-quiz-prev>Prev</button><p class="quiz-status" aria-live="polite"></p><button type="button" data-quiz-next>Next</button></div></section>
 <p class="pager"><a href="index.html">← Chapter map</a> · <a href="../index.html">Book 3 contents</a></p><p class="next"><a href="15-2.html">← Previous</a> · <a href="summary.html">Chapter summary →</a></p>
 </main>
 <script src="../../vendor/katex/katex.min.js"></script><script src="../../vendor/katex/auto-render.min.js"></script><script src="../../js/math.js"></script><script src="../js/quiz-data.js"></script><script src="../../js/checks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var figure = document.getElementById("interference-diagram");
+  if (!figure) return;
+  var controls = figure.querySelector("[data-interference-controls]");
+  var buttons = Array.from(controls.querySelectorAll("[data-interference-case]"));
+  var panels = Array.from(figure.querySelectorAll("[data-interference-panel]"));
+  function select(state) {
+    figure.dataset.interferenceActive = state;
+    panels.forEach(function (panel) {
+      panel.toggleAttribute("data-interference-selected", panel.dataset.interferencePanel === state);
+    });
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.interferenceCase === state));
+    });
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () { select(button.dataset.interferenceCase); });
+  });
+  select("zero");
+  controls.hidden = false;
+})();
+</script>
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="5a7f86">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">5a7f86</code> <span class="deploy-commit-subject">wip(book3): scaffold, intake transcripts, Chapter 13 pages and DSE crops</span></footer>
 <script src="../../js/path-picker.js" data-manifest="../../js/path-manifest.json" data-current="book3/ch03-interference-and-stationary-waves/15-3.html" defer></script>
 </body>
