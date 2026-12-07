@@ -2037,7 +2037,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "06ca075a2696d296ad238da97a2e47039ee326274a962aa2cb56a8f284361d1a",
-      "normalizedContentSha256": "833f1a1ea6fd077df60dba632d1334ef391aae91149ec997f2475a126a0ad5b9",
+      "normalizedContentSha256": "8053f5d9d73c3395c1856186689f0bc56d9634caf6fe46c529f64b6fe057353f",
       "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
