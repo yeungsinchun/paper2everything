@@ -53,21 +53,21 @@
       ],
       "crop": "crops/2014-q7.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2014-q7-ans.png",
+      "answer_exists": true,
       "candidate_performance": "Candidates performed well in parts (a)(i) and (ii) involving the calculations of diffraction grating. Many did not have a clear concept of percentage error in x or θ and therefore failed to score marks in (a)(iii). It seems that most candidates did not understand what part (b) asked for and gave answers like using a grating with more lines per mm.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: diffraction",
       "page_from": 10,
       "page_to": 11,
       "png": "output/lq/2014/q7.png",
-      "answer_png": "output/lq/2014/ans/q7.png"
+      "answer_png": "tests/reconstructed/lq/2014/ans/q7.png"
     },
     {
       "id": "2018-q7",

@@ -149,21 +149,21 @@
       ],
       "crop": "crops/2015-q8.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2015-q8-ans.png",
+      "answer_exists": true,
       "candidate_performance": "This question was well answered. In (a), a significant number of candidates misunderstood the phrase 'per km' and therefore wrongly divided the resistance by 1000 m. Some confused surface area with cross-sectional area and thus failed to find the correct answer. In (a)(iii), many candidates did not realise that electric shock is essentially due to the large amount of current passing through the body but not merely because of high voltage. Few were able to mention that negligible current would pass through the bird's body. Quite a number of them wrongly thought that the cable was covered with insulating material. Answers like 'The potential difference across the bird is zero' or 'There is no current passing through the bird's body' were common. Part (b) was well answered. A few candidates forgot to multiply the resistance per km (0.05 Ω km⁻¹) by 10 km in (b)(ii). In (b)(iii), the terms stated by some candidates were not precise, for example, 'cable' was used instead of 'wire', 'sliced iron' was used instead of 'laminated core' etc.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: resistance",
       "page_from": 12,
       "page_to": 13,
       "png": "output/lq/2015/q8.png",
-      "answer_png": "output/lq/2015/ans/q8.png"
+      "answer_png": "tests/reconstructed/lq/2015/ans/q8.png"
     },
     {
       "id": "2016-q7",

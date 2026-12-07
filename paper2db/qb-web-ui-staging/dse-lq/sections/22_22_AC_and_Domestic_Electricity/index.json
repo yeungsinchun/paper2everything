@@ -87,21 +87,21 @@
       ],
       "crop": "crops/2014-q8.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2014-q8-ans.png",
+      "answer_exists": true,
       "candidate_performance": "Part (a) was well answered. In (b), some weaker candidates failed to identify the resistance network involved in mode X. In (c), many candidates were able to identify overall resistance least for parallel connections but did not state that the power dissipation is inversely proportional to the resistance under the same voltage. In (d)(i), quite a number of them failed to identify the mode that corresponds to the largest operating current. In (d)(ii), most candidates knew that the switch S should be installed in the live wire, however, not many were able to point out the hazards of not doing so. Part (d)(iii) was well answered.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: mains, fuse, a.c.",
       "page_from": 12,
       "page_to": 13,
       "png": "output/lq/2014/q8.png",
-      "answer_png": "output/lq/2014/ans/q8.png"
+      "answer_png": "tests/reconstructed/lq/2014/ans/q8.png"
     },
     {
       "id": "2018-q8",

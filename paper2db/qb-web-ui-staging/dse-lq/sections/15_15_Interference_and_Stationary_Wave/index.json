@@ -53,21 +53,21 @@
       ],
       "crop": "crops/2015-q7.png",
       "crop_exists": true,
-      "answer_crop": null,
-      "answer_exists": false,
+      "answer_crop": "crops/2015-q7-ans.png",
+      "answer_exists": true,
       "candidate_performance": "Part (a) was well answered. Some candidates made mistakes in converting units when calculating the fringe separation. In (b), few candidates realized that interference did occur but was unobservable as the sources were incoherent. Many thought that an interference pattern with smaller fringe separation formed would occur as the source separation was greater. Some confused phase and coherence, and stated 'the interference was unobservable because they were out of phase'. Quite a number of them sketched straight lines instead of curves for the antinodal lines in (c). In (d)(i), more than half of the candidates incorrectly read the value of y even though correct antinodal lines were drawn as they might have overlooked the scale (10 mm per division) given. Part (d)(ii) was poorly answered as most candidates did not know the geometrical constraints in estimating the fringe separation.",
       "has_candidate_performance": true,
       "missing_flags": {
         "crop": false,
-        "answer": true,
+        "answer": false,
         "candidate_performance": false
       },
-      "has_missing": true,
+      "has_missing": false,
       "reason": "keywords: interference",
       "page_from": 10,
       "page_to": 11,
       "png": "output/lq/2015/q7.png",
-      "answer_png": "output/lq/2015/ans/q7.png"
+      "answer_png": "tests/reconstructed/lq/2015/ans/q7.png"
     },
     {
       "id": "2025-q10",
