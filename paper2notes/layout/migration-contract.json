@@ -3257,12 +3257,19 @@
     },
     "book3/ch06-refraction-of-light/18-4.html": {
       "type": "section",
-      "contentSha256": "3d85a8b10521da74a44dd3a0e726334f727e32bc917efe9f7db2378e6fadec5b",
+      "contentSha256": "8a419b32d8b3ac4037e2ab7f22b21ba34c156fc4458c8310e357bd55fd2993e9",
       "ids": [
         "model",
         "more-phenomena-and-applications-diagram",
         "refraction-ray-title",
         "refraction-ray-desc",
+        "app-depth-arrow",
+        "app-mirage-title",
+        "app-mirage-desc",
+        "app-mirage-arrow",
+        "app-fibre-title",
+        "app-fibre-desc",
+        "app-fibre-arrow",
         "more-phenomena-and-applications-definition",
         "more-phenomena-and-applications-formula",
         "apply",
@@ -3297,9 +3304,9 @@
         "../../js/math.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "25ef36fb3548e6946c76e564dcff7adde844a054155be286ba48190e7cfc1827",
-      "normalizedContentSha256": "59f5e99e4167681097af28a6daee3d6429bf47f5038ab76b177eb4f70ab3f674",
-      "normalizedScriptsSha256": "244827398f30241829b29c39764ad014c425ca16dfbb51e7316390f72a29492e",
+      "scriptsSha256": "9581f89fda434a24aae8aa11569d9167e3143d3148da06561a7f43bffc699793",
+      "normalizedContentSha256": "9e9114c1276bbd50c9ea4d07e527adb97c64e856545f1ccad1255e6cbe741daf",
+      "normalizedScriptsSha256": "6b326e87ab9af6a372f0f69478de002c71ea01d0f6c1c7723611375986a85122",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",

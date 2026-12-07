@@ -6,6 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>18.4 More phenomena and applications</title>
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css"><link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+@media print {
+  #more-phenomena-and-applications-diagram [data-app-controls],
+  #more-phenomena-and-applications-diagram [data-app-caption] { display: none !important; }
+  #more-phenomena-and-applications-diagram [data-app-panel] { display: block !important; break-inside: avoid; }
+  #more-phenomena-and-applications-diagram [data-app-detail] { display: block !important; }
+}
+</style>
 </head>
 <body>
 <header class="p2n-top" data-book="book3">
@@ -15,12 +23,139 @@
 <main class="p2n-page-frame p2n-page-frame--section">
 <p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 6.4</p><h1>More phenomena and applications</h1><p class="lede">Refraction explains apparent depth and mirages; total internal reflection guides light in optical fibres.</p>
 <nav aria-label="Ideas on this page"><ul class="idea-jump"><li><a href="#model"><b>A</b>Model and key relation</a></li><li><a href="#apply"><b>B</b>Apply the idea</a></li></ul></nav>
-<section class="idea" id="model"><header><h2><span class="sec-num">A</span>Core model: More phenomena and applications</h2></header><figure class="fig" id="more-phenomena-and-applications-diagram"><svg class="visual" viewBox="0 0 640 230" role="img" aria-labelledby="refraction-ray-title refraction-ray-desc"><title id="refraction-ray-title">Refraction at a boundary</title><desc id="refraction-ray-desc">A ray enters a slower, higher-index medium and bends towards the normal.</desc><rect width="640" height="230" fill="white"/><line x1="55" y1="115" x2="585" y2="115" stroke="var(--muted)" stroke-width="2"/><line x1="320" y1="35" x2="320" y2="205" stroke="var(--muted)" stroke-dasharray="6 5"/><line x1="170" y1="45" x2="320" y2="115" stroke="var(--accent)" stroke-width="4"/><line x1="320" y1="115" x2="410" y2="195" stroke="var(--mark)" stroke-width="4"/><text x="210" y="75" font-size="16" fill="var(--ink)">incident ray</text><text x="360" y="180" font-size="16" fill="var(--ink)">refracted ray</text><text x="330" y="55" font-size="15" fill="var(--muted)">normal</text><text x="430" y="80" font-size="16" fill="var(--ink)">boundary</text><text x="330" y="140" font-size="15" fill="var(--muted)">slower medium</text></svg><figcaption>Refraction explains apparent depth and mirages; total internal reflection guides light in optical fibres.</figcaption></figure><div class="def" id="more-phenomena-and-applications-definition"><span class="tag">Key idea</span><p>Refraction explains apparent depth and mirages; total internal reflection guides light in optical fibres.</p></div><div class="eq" id="more-phenomena-and-applications-formula"><p>Total internal reflection: n₁ &gt; n₂ and i &gt; C</p><p>Optical fibres guide light by repeated total internal reflection.</p></div></section>
+<section class="idea" id="model"><header><h2><span class="sec-num">A</span>Core model: More phenomena and applications</h2></header><figure class="fig" id="more-phenomena-and-applications-diagram" data-app-state="fibre">
+  <div data-app-controls hidden>
+    <div class="row" role="group" aria-label="Choose an application">
+      <button type="button" data-app-case="depth" aria-pressed="false">Apparent depth</button>
+      <button type="button" data-app-case="mirage" aria-pressed="false">Mirage</button>
+      <button type="button" data-app-case="fibre" aria-pressed="true" aria-label="Optical fibre">Fibre</button>
+    </div>
+  </div>
+  <div data-app-panel="depth" role="group" aria-label="Apparent depth">
+    <div class="visual svg-fig">
+      <svg viewBox="0 0 480 320" role="img" aria-labelledby="refraction-ray-title refraction-ray-desc">
+        <title id="refraction-ray-title">Apparent depth in water</title>
+        <desc id="refraction-ray-desc">Two rays from the same underwater object refract away from the normals into air. Their dashed backward extensions meet at a virtual position closer to the surface than the real object.</desc>
+        <defs><marker id="app-depth-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="var(--fig-energy,#C89A10)"/></marker></defs>
+        <path d="M22 150H458" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M210 106V194 M270 106V194" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="5 5"/>
+        <path data-depth-extension="left" d="M210 150L240 238.03" stroke="var(--fig-ink,#17212B)" opacity=".55" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="5 5"/>
+        <path data-depth-extension="right" d="M270 150L240 238.03" stroke="var(--fig-ink,#17212B)" opacity=".55" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="5 5"/>
+        <g stroke="var(--fig-energy,#C89A10)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#app-depth-arrow)">
+          <path data-depth-ray="in-left" d="M240 270L225 210L210 150"/>
+          <path data-depth-ray="out-left" d="M210 150L194.66 105L179.33 60"/>
+          <path data-depth-ray="in-right" d="M240 270L255 210L270 150"/>
+          <path data-depth-ray="out-right" d="M270 150L285.34 105L300.67 60"/>
+        </g>
+        <circle data-depth-virtual cx="240" cy="238.03" r="6" fill="white" stroke="var(--fig-ink,#17212B)" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <circle data-depth-object cx="240" cy="270" r="6" fill="var(--fig-ink,#17212B)"/>
+        <path d="M246 238.03H271" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/>
+        <path d="M246 270H271" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+          <text x="24" y="30">Air · n = 1.00</text>
+          <text x="24" y="174">Water · n = 1.33</text>
+          <text x="456" y="30" text-anchor="end">Apparent depth</text>
+          <text x="286" y="243.03">apparent position</text>
+          <text x="286" y="275">real object</text>
+        </g>
+        <text x="70" y="222" fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="14" font-weight="700">back projection</text>
+        <path d="M161 226L217 224.03" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="caption" data-app-detail>Near-normal rays appear to come from a shallower point.</p>
+  </div>
+  <div data-app-panel="mirage" role="group" aria-label="Mirage">
+    <div class="visual svg-fig">
+      <svg viewBox="0 0 480 320" role="img" aria-labelledby="app-mirage-title app-mirage-desc">
+        <title id="app-mirage-title">Inferior mirage above a hot road</title>
+        <desc id="app-mirage-desc">The air near the hot road has lower refractive index than the cooler air above. A ray from the sky bends upward towards an eye. The backwards straight extension appears to come from the road, making a mirage; no reflection at the road is required.</desc>
+        <defs><marker id="app-mirage-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="var(--fig-energy,#C89A10)"/></marker></defs>
+        <path d="M22 120H458 M22 190H458" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="5 5"/>
+        <path d="M22 294H458" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="2.5" stroke-linecap="round"/>
+        <path data-mirage-extension d="M432 104L305.33 294" stroke="var(--fig-ink,#17212B)" opacity=".55" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="5 5"/>
+        <path data-mirage-ray d="M40 65C110 155 165 231 235 231C305 231 372 194 432 104" stroke="var(--fig-energy,#C89A10)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#app-mirage-arrow)"/>
+        <ellipse cx="432" cy="104" rx="9" ry="7" fill="white" stroke="var(--fig-ink,#17212B)" stroke-width="1.5"/>
+        <circle cx="432" cy="104" r="3" fill="var(--fig-ink,#17212B)"/>
+        <circle cx="305.33" cy="294" r="6" fill="white" stroke="var(--fig-ink,#17212B)" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+          <text x="24" y="29">Cooler air · higher n</text>
+          <text x="456" y="29" text-anchor="end" font-size="14">Schematic</text>
+          <text x="40" y="55">Sky light</text>
+          <text x="444" y="83" text-anchor="end">eye</text>
+          <text x="24" y="266">Hot air · lower n</text>
+          <text x="24" y="314">hot road</text>
+          <text x="316" y="286">apparent sky</text>
+        </g>
+      </svg>
+    </div>
+    <p class="caption" data-app-detail>Bent sky rays seem to reflect from the road.</p>
+  </div>
+  <div data-app-panel="fibre" role="group" aria-label="Optical fibre">
+    <div class="visual svg-fig">
+      <svg viewBox="0 0 480 320" role="img" aria-labelledby="app-fibre-title app-fibre-desc">
+        <title id="app-fibre-title">Optical fibre guides light by total internal reflection</title>
+        <desc id="app-fibre-desc">A ray stays in the core of refractive index 1.50, which is surrounded by lower-index cladding of 1.40. Every incidence angle at a core-cladding boundary is about 72 degrees, greater than the critical angle of about 69 degrees, so the ray is totally internally reflected each time.</desc>
+        <defs><marker id="app-fibre-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="var(--fig-energy,#C89A10)"/></marker></defs>
+        <path d="M22 88H458 M22 216H458" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path data-fibre-boundary d="M22 128H458 M22 176H458" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M240 106V205" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="5 5"/>
+        <g stroke="var(--fig-energy,#C89A10)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#app-fibre-arrow)">
+          <path data-fibre-ray="0" d="M24 152L60 140L96 128"/>
+          <path data-fibre-ray="1" d="M96 128L168 152L240 176"/>
+          <path data-fibre-ray="2" d="M240 176L312 152L384 128"/>
+          <path data-fibre-ray="3" d="M384 128L420 140L456 152"/>
+        </g>
+        <path d="M240 148A28 28 0 0 0 213.44 167.15" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="1.5" stroke-linecap="round"/>
+        <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+          <text x="24" y="54">Cladding · n = 1.40</text>
+          <text x="456" y="54" text-anchor="end">C ≈ 69°</text>
+          <text x="34" y="169">Core · n = 1.50</text>
+          <text x="250" y="106" font-size="14">normal</text>
+          <text x="217" y="146" font-family="Georgia, serif" font-style="italic">i</text>
+          <text x="254" y="201">i ≈ 72° &gt; C</text>
+          <text x="24" y="246">Cladding · lower n</text>
+        </g>
+      </svg>
+    </div>
+    <p class="caption" data-app-detail>Repeated total internal reflection guides light inside the higher-index core.</p>
+  </div>
+  <figcaption data-app-caption>Three applications of refraction and total internal reflection.</figcaption>
+</figure><div class="def" id="more-phenomena-and-applications-definition"><span class="tag">Key idea</span><p>Refraction explains apparent depth and mirages; total internal reflection guides light in optical fibres.</p></div><div class="eq" id="more-phenomena-and-applications-formula"><p>Total internal reflection: n₁ &gt; n₂ and i &gt; C</p><p>Optical fibres guide light by repeated total internal reflection.</p></div></section>
 <section class="idea" id="apply"><header><h2><span class="sec-num">B</span>Apply it carefully</h2></header><details class="worked" id="more-phenomena-and-applications-example"><summary>Worked example</summary><div class="worked-body"><h3>State the conditions for light to be guided by total internal reflection.</h3><p>Light must travel from higher to lower refractive index and strike the boundary above the critical angle.</p></div></details><div class="tip" id="more-phenomena-and-applications-tip"><span class="tag">Common mix-up</span><p>State the condition that applies here, then distinguish the ray, wave pattern and particle motion.</p></div><div class="check" id="more-phenomena-and-applications-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Which statement is consistent with More phenomena and applications?</p><div class="choices"><button type="button" data-choice="A">Refraction explains apparent depth and mirages; total internal reflection guides light in optical fibres.</button><button type="button" data-choice="B">A wave always transfers the medium from source to observer.</button><button type="button" data-choice="C">The relevant effect occurs even when its physical conditions are absent.</button><button type="button" data-choice="D">A sketch must be to scale to explain the physics.</button></div><p class="feedback"></p><div class="explain" hidden><p><b>A</b>. Refraction explains apparent depth and mirages; total internal reflection guides light in optical fibres.</p></div></div></section>
 <section class="section-dse lo-quiz" id="dse-lq" aria-labelledby="dse-lq-heading" data-quiz="lq" data-quiz-pdf="../../_local/dse/lq/18/combined.pdf" data-quiz-section-pdf="../../_local/dse/lq/18/18.4.pdf"><header><span class="sec-num">LQ</span><h2 id="dse-lq-heading">Past-paper LQ</h2></header><div class="quiz-slides"><article class="quiz-slide" id="dse-lq-2015-6"><h3>HKDSE 2015/6 LQ</h3><figure class="dse-paper"><figcaption>2015/6 · LQ</figcaption><a href="../../_local/dse/lq/19/2015-q6.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/19/2015-q6.png" alt="HKDSE 2015 question 6, LQ" loading="lazy"></a></figure><details class="lq-answer"><summary>Show marking scheme</summary><a href="../../_local/dse/lq/19/2015-q6-ans.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/19/2015-q6-ans.png" alt="Marking scheme for HKDSE 2015 question 6" loading="lazy"></a></details></article><article class="quiz-slide" id="dse-lq-2020-7" hidden><h3>HKDSE 2020/7 LQ</h3><figure class="dse-paper"><figcaption>2020/7 · LQ</figcaption><a href="../../_local/dse/lq/18/2020-q7.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/18/2020-q7.png" alt="HKDSE 2020 question 7, LQ" loading="lazy"></a></figure><details class="lq-answer"><summary>Show marking scheme</summary><a href="../../_local/dse/lq/18/2020-q7-ans.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/18/2020-q7-ans.png" alt="Marking scheme for HKDSE 2020 question 7" loading="lazy"></a></details></article><article class="quiz-slide" id="dse-lq-2023-6" hidden><h3>HKDSE 2023/6 LQ</h3><figure class="dse-paper"><figcaption>2023/6 · LQ</figcaption><a href="../../_local/dse/lq/18/2023-q6.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/18/2023-q6.png" alt="HKDSE 2023 question 6, LQ" loading="lazy"></a></figure></article></div><div class="quiz-nav"><button type="button" data-quiz-prev>Prev</button><p class="quiz-status" aria-live="polite"></p><button type="button" data-quiz-next>Next</button></div></section>
 <p class="pager"><a href="index.html">← Chapter map</a> · <a href="../index.html">Book 3 contents</a></p><p class="next"><a href="18-3.html">← Previous</a> · <a href="summary.html">Chapter summary →</a></p>
 </main>
 <script src="../../vendor/katex/katex.min.js"></script><script src="../../vendor/katex/auto-render.min.js"></script><script src="../../js/math.js"></script><script src="../../js/checks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var figure = document.getElementById("more-phenomena-and-applications-diagram");
+  if (!figure) return;
+  var controls = figure.querySelector("[data-app-controls]");
+  var buttons = Array.from(controls.querySelectorAll("[data-app-case]"));
+  var panels = Array.from(figure.querySelectorAll("[data-app-panel]"));
+  var caption = figure.querySelector("[data-app-caption]");
+  // Show one concept at a time. Without JavaScript, all three static diagrams remain visible.
+  function select(key) {
+    panels.forEach(function (panel) {
+      var active = panel.dataset.appPanel === key;
+      panel.hidden = !active;
+      var detail = panel.querySelector("[data-app-detail]");
+      if (active) caption.textContent = detail.textContent;
+      detail.hidden = true;
+    });
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.appCase === key));
+    });
+    figure.dataset.appState = key;
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () { select(button.dataset.appCase); });
+  });
+  select("fibre");
+  controls.hidden = false;
+})();
+</script>
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="5a7f86">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">5a7f86</code> <span class="deploy-commit-subject">wip(book3): scaffold, intake transcripts, Chapter 13 pages and DSE crops</span></footer>
 <script src="../../js/path-picker.js" data-manifest="../../js/path-manifest.json" data-current="book3/ch06-refraction-of-light/18-4.html" defer></script>
 </body>
