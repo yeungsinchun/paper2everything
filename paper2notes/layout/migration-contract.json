@@ -8729,7 +8729,7 @@
         "../js/stage.js"
       ],
       "scriptsSha256": "312889c81470a85be386b8c86e82af1d1929e355b1bc13f2367e1030c855e9cf",
-      "normalizedContentSha256": "2840cf46790527a7fd6bcf108f0de08fbf9b9c518a044fbc85e4b13ced5fc526",
+      "normalizedContentSha256": "4a8fddffb119507b04a4df422b44f1ffb27624b8862a76d263fff97b3b0b4240",
       "normalizedScriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
       "stylesheets": [
         "../../css/p2n-shell.css",
