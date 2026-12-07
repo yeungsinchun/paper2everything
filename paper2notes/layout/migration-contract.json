@@ -8756,16 +8756,18 @@
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js",
-        "../js/stage.js"
+        "../js/stage.js",
+        "js/ct-motion.js"
       ],
       "scriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
-      "normalizedContentSha256": "414de555fca7b0b14e59c134ffea44fa56dedbcb5cc5e009daf8e2fc0518a104",
-      "normalizedScriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
+      "normalizedContentSha256": "5f7d94139cc5a57566fb50ec5e3f4cd9e8c1a5ad5dc4a37e5cdb7c8afa63fec1",
+      "normalizedScriptsSha256": "b08e5e8b3c09c1f4e1d185db039f93da0bae75df875456dc5ea1397429734035",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
         "../css/p2n.css",
-        "../../vendor/katex/katex.min.css"
+        "../../vendor/katex/katex.min.css",
+        "css/ct-motion.css"
       ]
     },
     "book9/ch03-ionizing-medical-imaging/3-3.html": {
