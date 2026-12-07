@@ -325,3 +325,99 @@ a{text-decoration:none}
   .p2n-picker-result-text small{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){.p2n-picker{animation:none}}
+
+/* Native lesson navigation and page tools. Keep the readable chapter hierarchy
+   and the design-system hit target without changing deck or top-bar controls. */
+.p2n-page-frame .idea-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+.p2n-page-frame .idea-jump > li {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+.p2n-page-frame .idea-jump > li > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  min-width: var(--hit);
+  min-height: var(--hit);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--ink-2);
+  font: 700 var(--text-sm)/1.3 var(--font-body);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.p2n-page-frame .idea-jump > li > a > b {
+  flex: none;
+  color: var(--brand-strong);
+  font: 700 var(--text-sm)/1 var(--font-mono);
+}
+.p2n-page-frame .idea-jump > li > a:hover {
+  border-color: var(--teal-300);
+  background: var(--teal-50);
+  color: var(--brand-strong);
+}
+.p2n-page-frame :is(.idea-nav, .idea-chips) > a,
+.p2n-page-frame :is(.page-tools, .p2n-page-tools) .quiz-export {
+  min-width: var(--hit);
+  min-height: var(--hit);
+}
+.p2n-page-frame :is(.page-tools, .p2n-page-tools) .quiz-export {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.25;
+}
+.p2n-page-frame .idea-jump > li > a:focus-visible,
+.p2n-page-frame :is(.page-tools, .p2n-page-tools) .quiz-export:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+/* Keep keyboard focus visible inside the scrolling chip strips. */
+.p2n-page-frame :is(.idea-nav, .idea-chips) > a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -4px;
+}
+
+/* Sticky idea strips sit beneath the shared 44px header controls (8px
+   top/bottom padding and a 2px border). Native fragment links must clear
+   both strips when a book keeps its idea navigation sticky. */
+.p2n-page-frame {
+  --notes-topbar-height: calc(var(--hit) + var(--space-2) + var(--space-2) + var(--border-w));
+}
+.p2n-page-frame :is(.idea-nav, .idea-chips) {
+  top: var(--notes-topbar-height);
+}
+.p2n-page-frame:has(:is(.idea-jump, .idea-nav, .idea-chips)) section[id] {
+  scroll-margin-top: calc(var(--notes-topbar-height) + var(--space-3));
+}
+/* Book 7 keeps its nav sticky at every width; Books 1 and 8 on desktop. */
+.p2n-top[data-book="book7"] ~ .p2n-page-frame:has(.idea-nav) section[id] {
+  scroll-margin-top: calc(var(--notes-topbar-height) + var(--notes-topbar-height) + var(--space-2));
+}
+@media (min-width: 621px) {
+  .p2n-top:is([data-book="book1"], [data-book="book8"]) ~ .p2n-page-frame:has(:is(.idea-nav, .idea-chips)) section[id] {
+    scroll-margin-top: calc(var(--notes-topbar-height) + var(--notes-topbar-height) + var(--space-2));
+  }
+}
+
+@media (max-width: 620px) {
+  .p2n-page-frame h1 { font-size: var(--text-2xl); }
+  /* Keep the existing export floated beside the kicker, never beside the
+     enlarged title. Reserve one spacing unit between button and heading. */
+  .p2n-page-frame > .page-tools { margin-bottom: var(--space-2); }
+  .p2n-page-frame > .page-tools ~ h1 { clear: both; }
+}
+@media print {
+  .p2n-page-frame .idea-jump { display: none; }
+}
