@@ -6,8 +6,203 @@
 -->
 <!-- slot:head -->
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../css/notes.css"><link rel="stylesheet" href="../css/p2n.css">
+<style>
+[data-ancient-demo] .ancient-model-controls { display: flex; justify-content: flex-end; min-height: var(--hit, 44px); }
+[data-ancient-demo] .ancient-model-controls[hidden],
+[data-ancient-demo] .stage-replay[hidden] { display: none; }
+[data-ancient-demo] .stage-replay { position: static; margin: 0; }
+</style>
 <!-- slot:content -->
-<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 2.2</p><h1>Astronomy of the ancient Greeks</h1><p class="lede">Models explain apparent motion and the evidence that changed astronomy.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#geocentric-spheres"><span>A</span>Geocentric spheres</a><a href="#epicycles-and-deferents"><span>B</span>Epicycles and deferents</a></nav><section class="idea" id="geocentric-spheres"><header><h2><span class="sec-num">A</span>Geocentric spheres</h2></header><div class="def" id="geocentric-spheres-definition"><span class="tag">Key idea</span><p>Early Greek models placed Earth at the centre. Eudoxus represented celestial motion with nested rotating spheres.</p></div><p class="points" id="geocentric-spheres-formula">The geocentric model made Earth central; it was a model, not direct evidence that Earth was stationary.</p><figure class="fig" id="geocentric-spheres-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Geocentric spheres"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Geocentric spheres</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">The geocentric model made Eart</text></svg></div><figcaption>The geocentric model made Earth central; it was a model, not direct evidence that Earth was stationary.</figcaption></figure><div class="check" id="geocentric-spheres-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>In a geocentric model, what is central?</p><div class="choices"><button type="button" data-choice="A">Earth</button><button type="button" data-choice="B">Sun</button></div><p class="feedback"></p><div class="explain" hidden><p>Earth is central by definition.</p></div></div></section><section class="idea" id="epicycles-and-deferents"><header><h2><span class="sec-num">B</span>Epicycles and deferents</h2></header><div class="def" id="epicycles-and-deferents-definition"><span class="tag">Key idea</span><p>Ptolemy placed a planet on a small circle called an epicycle, whose centre moved on a larger deferent around Earth. Their combined motion reproduced loops.</p></div><p class="points" id="epicycles-and-deferents-formula">The model also accounted for changes in apparent brightness. Mercury and Venus stayed near the Sun’s direction.</p><figure class="fig" id="epicycles-and-deferents-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Epicycles and deferents"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Epicycles and deferents</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">The model also accounted for c</text></svg></div><figcaption>The model also accounted for changes in apparent brightness. Mercury and Venus stayed near the Sun’s direction.</figcaption></figure><div class="check" id="epicycles-and-deferents-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>What is the smaller circle called?</p><div class="choices"><button type="button" data-choice="A">Epicycle</button><button type="button" data-choice="B">Deferent</button></div><p class="feedback"></p><div class="explain" hidden><p>The planet moves on the epicycle; its centre follows the deferent.</p></div></div></section><p class="next"><a class="prev" href="2-1.html">← Previous</a><a href="2-3.html">Next →</a></p>
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 2.2</p><h1>Astronomy of the ancient Greeks</h1><p class="lede">Models explain apparent motion and the evidence that changed astronomy.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#geocentric-spheres"><span>A</span>Geocentric spheres</a><a href="#epicycles-and-deferents"><span>B</span>Epicycles and deferents</a></nav><section class="idea" id="geocentric-spheres"><header><h2><span class="sec-num">A</span>Geocentric spheres</h2></header><div class="def" id="geocentric-spheres-definition"><span class="tag">Key idea</span><p>Early Greek models placed Earth at the centre. Eudoxus represented celestial motion with nested rotating spheres.</p></div><p class="points" id="geocentric-spheres-formula">The geocentric model made Earth central; it was a model, not direct evidence that Earth was stationary.</p><figure class="fig" id="geocentric-spheres-figure">
+  <div class="visual svg-fig stage ancient-model-figure" data-ancient-demo="spheres">
+    <svg viewBox="0 0 480 334" role="img" aria-label="Schematic cross-section of the historical model of concentric rotating celestial spheres. The circles share the stationary centre, Earth; arrows illustrate the different spheres' rotations, not the literal planets' paths or particular historical rates.">
+      <text x="240" y="24" text-anchor="middle" font-size="21" font-weight="700">Nested rotating spheres</text>
+      <g stroke="var(--fig-ink)" stroke-width="2.5" fill="none">
+        <circle cx="240" cy="162" r="58" data-model-sphere/>
+        <circle cx="240" cy="162" r="91" data-model-sphere/>
+        <circle cx="240" cy="162" r="124" data-model-sphere/>
+      </g>
+      <g data-sphere-arrow data-start="-38" data-radius="58" transform="rotate(0 240 162)">
+        <path d="M229.928 219.119 A58 58 0 0 1 192.489 195.267" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M192.489 195.267 L202.321 200.591 L194.129 206.327 Z" fill="var(--accent)"/>
+      </g>
+      <g data-sphere-arrow data-start="65" data-radius="91" transform="rotate(0 240 162)">
+        <path d="M258.92 251.011 A91 91 0 0 0 318.808 207.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M318.808 207.5 L318.138 218.66 L309.478 213.66 Z" fill="var(--accent)"/>
+      </g>
+      <g data-sphere-arrow data-start="-52" data-radius="124" transform="rotate(0 240 162)">
+        <path d="M120.804 127.821 A124 124 0 0 1 178 54.613" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M178 54.613 L171.84 63.943 L166.84 55.283 Z" fill="var(--accent)"/>
+      </g>
+      <circle cx="240" cy="162" r="30" fill="var(--teal-50)" stroke="var(--fig-ink)" stroke-width="2.5" data-model-earth/>
+      <text x="240" y="168" text-anchor="middle" font-size="19" font-weight="700">Earth</text>
+      <path d="M42 312H80" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M80 312L70 307V317Z" fill="var(--accent)"/>
+      <text x="93" y="318" font-size="19" font-weight="700">Sphere rotation</text>
+      <text x="438" y="318" text-anchor="end" font-size="18">Cross-section</text>
+    </svg>
+    <div class="ancient-model-controls" hidden><button type="button" class="stage-replay" data-model-replay aria-label="Replay the sphere rotations" hidden>Replay</button></div>
+  </div>
+  <figcaption>Nested spheres rotate around a shared centre: Earth.</figcaption>
+</figure><div class="check" id="geocentric-spheres-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>In a geocentric model, what is central?</p><div class="choices"><button type="button" data-choice="A">Earth</button><button type="button" data-choice="B">Sun</button></div><p class="feedback"></p><div class="explain" hidden><p>Earth is central by definition.</p></div></div></section><section class="idea" id="epicycles-and-deferents"><header><h2><span class="sec-num">B</span>Epicycles and deferents</h2></header><div class="def" id="epicycles-and-deferents-definition"><span class="tag">Key idea</span><p>Ptolemy placed a planet on a small circle called an epicycle, whose centre moved on a larger deferent around Earth. Their combined motion reproduced loops.</p></div><p class="points" id="epicycles-and-deferents-formula">The model also accounted for changes in apparent brightness. Mercury and Venus stayed near the Sun’s direction.</p><figure class="fig" id="epicycles-and-deferents-figure">
+  <div class="visual svg-fig stage ancient-model-figure" data-ancient-demo="epicycle">
+    <svg viewBox="0 0 480 422" role="img" aria-label="Illustrative geocentric epicycle model, not actual orbits or historical scale. The deferent is the large circle centred on Earth; the epicycle is the dashed smaller circle whose centre follows the deferent. The planet moves around the small circle, producing a loop in its traced path and reversing its apparent direction as viewed from Earth.">
+      <text x="240" y="24" text-anchor="middle" font-size="21" font-weight="700">Planet on an epicycle</text>
+      <circle cx="180" cy="190" r="104" stroke="var(--fig-ink)" stroke-width="2.5" fill="none" data-deferent/>
+      <path d="M261 330.296 L266.976 326.585 L272.697 322.5 L278.133 318.063 L283.26 313.298 L288.053 308.229 L292.489 302.885 L296.551 297.293 L300.219 291.485 L303.48 285.491 L306.322 279.346 L308.736 273.082 L310.714 266.734 L312.254 260.336 L313.355 253.924 L314.02 247.531 L314.252 241.192 L314.06 234.941 L313.455 228.811 L312.45 222.833 L311.061 217.038 L309.305 211.456 L307.204 206.113 L304.781 201.036 L302.059 196.248 L299.067 191.771 L295.831 187.622 L292.382 183.82 L288.751 180.379 L284.97 177.308 L281.071 174.618 L277.088 172.314 L273.055 170.399 L269.005 168.874 L264.971 167.735 L260.987 166.976 L257.085 166.591 L253.298 166.568 L249.655 166.893 L246.185 167.55 L242.918 168.52 L239.878 169.784 L237.089 171.317 L234.575 173.096 L232.354 175.093 L230.445 177.28 L228.861 179.628 L227.617 182.106 L226.721 184.682 L226.181 187.325 L226 190 L226.181 192.675 L226.721 195.318 L227.617 197.894 L228.861 200.372 L230.445 202.72 L232.354 204.907 L234.575 206.904 L237.089 208.683 L239.878 210.216 L242.918 211.48 L246.185 212.45 L249.655 213.107 L253.298 213.432 L257.085 213.409 L260.987 213.024 L264.971 212.265 L269.005 211.126 L273.055 209.601 L277.088 207.686 L281.071 205.382 L284.97 202.692 L288.751 199.621 L292.382 196.18 L295.831 192.378 L299.067 188.229 L302.059 183.752 L304.781 178.964 L307.204 173.887 L309.305 168.544 L311.061 162.962 L312.45 157.167 L313.455 151.189 L314.06 145.059 L314.252 138.808 L314.02 132.469 L313.355 126.076 L312.254 119.664 L310.714 113.266 L308.736 106.918 L306.322 100.654 L303.48 94.509 L300.219 88.515 L296.551 82.707 L292.489 77.115 L288.053 71.771 L283.26 66.702 L278.133 61.937 L272.697 57.5 L266.976 53.415 L261 49.704" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" data-epicycle-trace/>
+      <path d="M313.455 228.811 L319.865 239.054 L309.952 240.375 Z" fill="var(--accent)" data-path-arrow="0.18"/>
+      <path d="M230.445 202.72 L219.774 197.051 L227.7 190.953 Z" fill="var(--accent)" data-path-arrow="0.55"/>
+      <path d="M314.252 138.808 L319.285 149.793 L309.285 149.823 Z" fill="var(--accent)" data-path-arrow="0.84"/>
+      <circle cx="232" cy="99.933" r="58" stroke="var(--fig-ink)" stroke-width="2.5" stroke-dasharray="7 6" fill="none" data-epicycle/>
+      <path d="M232 99.933L261 49.704" stroke="var(--fig-guide)" stroke-width="1.5" fill="none" data-epicycle-radius/>
+      <circle cx="232" cy="99.933" r="4" fill="var(--fig-bg)" stroke="var(--fig-ink)" stroke-width="2" data-epicycle-centre/>
+      <circle cx="261" cy="49.704" r="7" fill="var(--accent)" stroke="var(--fig-ink)" stroke-width="1.5" data-epicycle-planet/>
+      <circle cx="180" cy="190" r="28" fill="var(--teal-50)" stroke="var(--fig-ink)" stroke-width="2.5"/>
+      <text x="180" y="196" text-anchor="middle" font-size="19" font-weight="700">Earth</text>
+      <g data-loop-label>
+        <path d="M345 205H322L279 201" stroke="var(--fig-guide)" stroke-width="1.5" fill="none"/>
+        <text x="351" y="193" font-size="20" font-weight="700">Retrograde</text>
+        <text x="351" y="221" font-size="20" font-weight="700">loop</text>
+      </g>
+      <g font-size="19" font-weight="700">
+        <path d="M30 360H70" stroke="var(--fig-ink)" stroke-width="2.5" fill="none"/>
+        <text x="83" y="366">Deferent</text>
+        <path d="M260 360H300" stroke="var(--fig-ink)" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+        <text x="313" y="366">Epicycle</text>
+        <path d="M30 396H70" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+        <text x="83" y="402">Planet path</text>
+        <circle cx="280" cy="396" r="7" fill="var(--accent)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+        <text x="313" y="402">Planet</text>
+      </g>
+    </svg>
+    <div class="ancient-model-controls" hidden><button type="button" class="stage-replay" data-model-replay aria-label="Replay the epicycle and planet path" hidden>Replay</button></div>
+  </div>
+  <figcaption>The epicycle's centre follows the deferent, producing a loop.</figcaption>
+</figure><div class="check" id="epicycles-and-deferents-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>What is the smaller circle called?</p><div class="choices"><button type="button" data-choice="A">Epicycle</button><button type="button" data-choice="B">Deferent</button></div><p class="feedback"></p><div class="explain" hidden><p>The planet moves on the epicycle; its centre follows the deferent.</p></div></div></section><p class="next"><a class="prev" href="2-1.html">← Previous</a><a href="2-3.html">Next →</a></p>
 <!-- slot:scripts -->
 <script src="../../js/checks.js"></script>
+<script>
+(function () {
+  "use strict";
+  function setup(host, paint) {
+    var controls = host.querySelector(".ancient-model-controls");
+    var replay = host.querySelector("[data-model-replay]");
+    var media = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    var observable = typeof IntersectionObserver === "function";
+    var supported = typeof window.requestAnimationFrame === "function" && typeof window.cancelAnimationFrame === "function";
+    var visible = !observable, started = false, active = false;
+    var frame = 0, last = null, elapsed = 0, duration = 1400;
+    function reduced() { return !!(media && media.matches); }
+    function pause() {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      last = null;
+    }
+    function ready(on) { controls.hidden = !on; replay.hidden = !on; }
+    function settle() {
+      pause();
+      started = true;
+      active = false;
+      elapsed = duration;
+      paint(1);
+      ready(supported && !reduced());
+    }
+    function tick(now) {
+      frame = 0;
+      if (reduced()) { settle(); return; }
+      if (!active || !visible || document.hidden) { pause(); return; }
+      if (last !== null) elapsed += Math.min(now - last, 100);
+      last = now;
+      if (elapsed >= duration) settle();
+      else {
+        paint(elapsed / duration);
+        frame = window.requestAnimationFrame(tick);
+      }
+    }
+    function resume() {
+      if (!frame && active && visible && !document.hidden && !reduced()) frame = window.requestAnimationFrame(tick);
+    }
+    function play() {
+      if (!supported || reduced()) { settle(); return; }
+      pause();
+      started = true;
+      active = true;
+      elapsed = 0;
+      paint(0);
+      controls.hidden = false;
+      replay.hidden = true;
+      resume();
+    }
+    function enter() {
+      if (!visible || document.hidden || reduced() || !supported) return;
+      if (!started) play();
+      else resume();
+    }
+    replay.addEventListener("click", play);
+    if (media && media.addEventListener) media.addEventListener("change", settle);
+    else if (media && media.addListener) media.addListener(settle);
+    if (!supported || reduced() || !observable) settle();
+    else controls.hidden = false;
+    if (observable) {
+      var observer = new IntersectionObserver(function (entries) {
+        visible = entries.some(function (entry) { return entry.isIntersecting && entry.intersectionRatio >= 0.35; });
+        if (visible) enter();
+        else pause();
+      }, { threshold: 0.35 });
+      observer.observe(host);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) pause();
+      else enter();
+    });
+    window.addEventListener("beforeprint", settle);
+  }
+
+  var spheres = document.querySelector('[data-ancient-demo="spheres"]');
+  if (spheres) {
+    var rotations = Array.from(spheres.querySelectorAll("[data-sphere-arrow]"));
+    setup(spheres, function (t) {
+      rotations.forEach(function (g) {
+        g.setAttribute("transform", "rotate(" + (Number(g.dataset.start) * (1 - t)).toFixed(3) + " 240 162)");
+      });
+    });
+  }
+
+  var model = document.querySelector('[data-ancient-demo="epicycle"]');
+  if (!model) return;
+  var small = model.querySelector("[data-epicycle]");
+  var centre = model.querySelector("[data-epicycle-centre]");
+  var planet = model.querySelector("[data-epicycle-planet]");
+  var radius = model.querySelector("[data-epicycle-radius]");
+  var trace = model.querySelector("[data-epicycle-trace]");
+  var arrows = Array.from(model.querySelectorAll("[data-path-arrow]"));
+  var label = model.querySelector("[data-loop-label]");
+  // A schematic example of two superposed circular motions, not a scaled orbit.
+  function position(t) {
+    var a = -Math.PI / 3 + (2 * Math.PI / 3) * t;
+    var b = a + 2 * Math.PI * t;
+    var c = [180 + 104 * Math.cos(a), 190 - 104 * Math.sin(a)];
+    return { c: c, p: [c[0] + 58 * Math.cos(b), c[1] - 58 * Math.sin(b)] };
+  }
+  function pair(p) { return p.map(function (v) { return Number(v.toFixed(3)); }).join(" "); }
+  function place(circle, p) {
+    circle.setAttribute("cx", p[0].toFixed(3));
+    circle.setAttribute("cy", p[1].toFixed(3));
+  }
+  var points = Array.from({length: 101}, function (_, i) { return pair(position(i / 100).p); });
+  setup(model, function (t) {
+    var now = position(t);
+    place(small, now.c);
+    place(centre, now.c);
+    place(planet, now.p);
+    radius.setAttribute("d", "M" + pair(now.c) + " L" + pair(now.p));
+    var d = "M" + points.slice(0, Math.floor(t * 100) + 1).join(" L");
+    trace.setAttribute("d", d + (t < 1 ? " L" + pair(now.p) : ""));
+    arrows.forEach(function (arrow) {
+      arrow.setAttribute("visibility", t >= Number(arrow.dataset.pathArrow) ? "visible" : "hidden");
+    });
+    label.setAttribute("visibility", t >= 0.75 ? "visible" : "hidden");
+  });
+})();
+</script>
 <!-- slot:trailing -->
