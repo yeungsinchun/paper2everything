@@ -11,6 +11,7 @@ optimization turns into 36 PNG + 36 WebP images.
 """
 from __future__ import annotations
 
+import hashlib
 import importlib.machinery
 import importlib.util
 import json
@@ -57,6 +58,24 @@ class SapStageSupportTests(unittest.TestCase):
             (ROOT / "scripts" / "overrides_sap.json").read_text(encoding="utf-8")
         )
         self.assertEqual(sorted(int(k) for k in overrides), list(range(1, 37)))
+
+    def test_catalogued_sap_repairs_are_private(self) -> None:
+        catalog = ROOT / "metadata" / "qb-catalog"
+        index = json.loads((catalog / "dse-mc/index.json").read_text(encoding="utf-8"))
+        inventory = json.loads((catalog / "crop-sha256.json").read_text(encoding="utf-8"))
+        manifest = json.loads((ROOT.parent / "paper2notes/assets/public-crops.manifest.json").read_text(encoding="utf-8"))
+        approved_hashes = {asset["sha256"] for asset in manifest["assets"]}
+        records = {row["question"]: row for row in index if row["year"] == "sap"}
+        self.assertEqual(set(records), set(range(1, 37)))
+        for number in range(1, 34):
+            with self.subTest(question=number):
+                image = records[number]["image"]
+                for fmt in ("png", "webp"):
+                    self.assertTrue(image[f"{fmt}Exists"])
+                    self.assertNotIn(inventory[f"dse-mc/{image[fmt]}"], approved_hashes)
+        public_sap = {asset["source_identity"]["question"] for asset in manifest["assets"]
+                      if asset["source_identity"].get("year") == "sap"}
+        self.assertEqual(public_sap, {34, 35, 36})
 
 
 class SapOverrideIntegrityTests(unittest.TestCase):
@@ -125,16 +144,43 @@ class SapStagingBehaviorTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr[-2000:])
             self.assertEqual(len(list((recon / "sap").glob("q*.png"))), 36)
 
-            staging.mkdir(parents=True, exist_ok=True)
+            import pointers
+            from extract_answer_keys import load_derived_keys
+
+            catalog = Path(tmp) / "catalog"
+            index = catalog / "dse-mc" / "index.json"
+            index.parent.mkdir(parents=True)
+            index.write_text("[]", encoding="utf-8")
+            inventory = catalog / "crop-sha256.json"
+            inventory.write_text("{}", encoding="utf-8")
+            keys = Path(tmp) / "keys.json"
+            keys.write_text(json.dumps({"sap": load_derived_keys()["sap"]}), encoding="utf-8")
+            output = staging / "dse-mc"
             with (
                 mock.patch.object(stage, "RECON_MC", recon),
-                mock.patch.object(stage, "STAGING", staging),
+                mock.patch.object(stage, "STAGING", output),
+                mock.patch.object(stage, "CATALOG_INDEX", index),
+                mock.patch.object(stage, "ANSWER_KEYS", keys),
+                mock.patch.object(pointers, "CATALOG", catalog),
+                mock.patch.object(pointers, "STAGING_ROOT", staging),
+                mock.patch.object(sys, "argv", ["stage_dse_mc.py"]),
             ):
-                count, _orig, _png, _webp = stage.optimize_images()
-            self.assertEqual(count, 36, "sap should stage exactly 36 crops")
-            crops = staging / "crops" / "sap"
-            self.assertEqual(len(list(crops.glob("q*.png"))), 36)
-            self.assertEqual(len(list(crops.glob("q*.webp"))), 36)
+                stage.main()
+            crops = output / "crops" / "sap"
+            expected = {f"q{i:02d}.{fmt}" for i in range(1, 37) for fmt in ("png", "webp")}
+            self.assertEqual({p.name for p in crops.iterdir()}, expected)
+            hashes = json.loads(inventory.read_text(encoding="utf-8"))
+            self.assertEqual(hashes, {
+                f"dse-mc/crops/sap/{name}": hashlib.sha256((crops / name).read_bytes()).hexdigest()
+                for name in expected
+            })
+            records = [r for r in json.loads(index.read_text(encoding="utf-8")) if r["year"] == "sap"]
+            self.assertEqual({r["question"] for r in records}, set(range(1, 37)))
+            for record in records:
+                self.assertEqual(record["sourcePdf"], "paper/mc/sapp1a.pdf")
+                self.assertTrue(record["image"]["pngExists"])
+                self.assertTrue(record["image"]["webpExists"])
+                self.assertNotIn("missing_crop", record["warnings"])
 
 
 if __name__ == "__main__":

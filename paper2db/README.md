@@ -121,7 +121,7 @@ Git no longer tracks the duplicate crop tree `qb-web-ui-staging/`. The metadata 
 
 Run the relevant pipeline stages before generating local staging crops:
 
-- MC: run `python3 scripts/stage_dse_mc.py` to update the local staging tree and tracked `dse-mc/index.json`.
+- MC: run `python3 scripts/stage_dse_mc.py` to update the local staging tree and tracked `dse-mc/index.json`. The catalog includes `sap`, using `scripts/overrides_sap.json` with `paper/mc/sapp1a.pdf`.
 - LQ: run `python3 scripts/stage_lq_qb_web_ui.py` to update the local staging tree and tracked `dse-lq/` indexes and manifest.
 - QB: run `python3 scripts/qb_items.py --out qb-web-ui-staging/qb/items --crop-dir qb-web-ui-staging/qb/crops` after QB PDF conversion and OCR. Pass both exact staging paths or neither. The default pipeline destinations do not update the catalog.
 
@@ -134,6 +134,8 @@ python3 scripts/fetch_staging_crops.py dse-mc/crops/2012/q01.png 'dse-lq/crops/2
 ```
 
 The fetcher accepts staging-relative paths and quoted glob patterns. It verifies downloaded bytes against `crop-sha256.json` and writes only within the local staging directory. It refuses to replace a modified local crop. It never updates the catalog or uploads anything. See the [storage and retention inventory](../docs/public-crops-gcs.md#excluded-inventory-and-retention-recommendation). The staging inventory is not a website publication allowlist. Regenerate crops locally if their new hashes do not yet exist in the bucket.
+
+The private catalog contains all 573 classified Paper 1 MC identities. SAP questions 1–33 have two private crop formats; questions 34–36 have existing approved website crops but no private staging pair. All 3,847 publisher items have private question and answer crops. The new private assets do not change the website allowlist. The website manifest's storage summary describes its migration snapshot, not the current private catalog.
 
 The Book 1 snapshot builder (`../paper2notes/notes/_source/book1-dse/build_snapshot.py`) and Book 2 database builder (`scripts/build_book2_db.py`) read the tracked catalog. Fetch or regenerate their required local staging crops before running them. Both builders reject missing crops or bytes that differ from the current catalog. Book 1 prefers the cataloged section copy of an LQ crop. It substitutes the central copy only when the section copy is absent locally and both fingerprints match. Book 2 writes its database, summary and audit under gitignored `qb-web-ui-staging/book2-db/`.
 
