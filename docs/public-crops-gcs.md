@@ -42,6 +42,15 @@ The verifier matches each elective publisher path to its question and role.
 [In-book practice](../paper2notes/layout/README.md#in-book-practice) uses publisher images only from the Book 5 banks in `assets[]`.
 A publisher entry in the public index does not authorize publication of its images.
 
+### Live Bucket Census (2026-12-11 UTC)
+
+`storage_coverage` keeps 11,089 objects as the historical migration snapshot. A later census of the same bucket counts 11,207 unique objects. The approved website build is unchanged at 1,748 unique objects, and 9,459 objects are private-only.
+
+- **Private catalog repairs (+74 objects, 1,858,287 bytes):** the 72 `dse-mc/crops/sap/*` question images for the sample paper plus `qb/crops/PHY15013104.png` and its answer crop. `paper2db/metadata/qb-catalog/crop-sha256.json` records all 74 fingerprints.
+- **Private Paper 2 marking-scheme image parts (+44 objects, 17,161,490 bytes):** image parts for 42 marking-scheme sets, added after the migration snapshot. The 14 verified E02 schemes remain excluded. This census counts the stored parts only; it does not record scheme provenance.
+
+Each added object was created create-only and verified by full generation-pinned readback of its bytes, SHA-256, size and MD5. These additions change no retention policy and no public manifest or allowlist entry.
+
 ### Complete QB banks in storage (excluding the separate reviewed WebP subset)
 
 The table covers complete banks only. The site publishes complete banks for Book 5 and only the separately approved `elective_publisher[]` selection for Books 6–9. The other banks' staging PNGs remain private.
