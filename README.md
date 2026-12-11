@@ -123,7 +123,7 @@ DSE banks cover 27 syllabus sections (MC and LQ). The question bank holds 46 ban
 | `paper2db/metadata/` inputs (see [authoritative inventory](paper2db/README.md#layout)) | `paper2db/output/`, `paper2db/classified/` (legacy), `.lavish/` boards |
 | `paper2db/scripts/overrides_*.json`, `answer_key_overrides.json` | `paper2db/qb/`, `paper2db/qb-pdf/` |
 | `paper2db/tests/reconstructed/lq/*/starts.json`, `paper2db/tests/reconstructed/lq/*/ans_starts.json` | `paper2notes/notes/**/_local/` |
-| `paper2db/metadata/qb-catalog/` (metadata and crop fingerprints only) | `paper2db/qb-web-ui-staging/`, `.audit/` harness output |
+| `paper2db/metadata/qb-catalog/` ([catalog update and crop fetch commands](paper2db/README.md#local-crop-staging)) | `paper2db/qb-web-ui-staging/`, `.audit/` harness output |
 | `paper2notes/assets/public-crops.manifest.json` (see [crops delivery contract](docs/public-crops-gcs.md)) | `paper2notes/notes/dse/{mc,lq}/<section>/` and `paper2notes/notes/qb/crops/**` crops fetched by `fetch-public-crops.mjs` (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) |
 | `paper2notes/scripts/checks/leak/` (`fingerprints.v1.json.gz` + `baseline.json`) | |
 

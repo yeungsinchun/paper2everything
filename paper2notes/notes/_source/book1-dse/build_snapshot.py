@@ -5,8 +5,8 @@ Inputs:
   paper2db/metadata/qb-catalog/dse-{mc,lq}/index.json (tracked metadata)
   paper2db/qb-web-ui-staging/dse-mc/crops/<year>/qNN.png (local MC crops)
   paper2db/qb-web-ui-staging/dse-lq/sections/NN_*/YYYY-qN.png (local LQ crops)
-  Generate the local crops with paper2db/scripts/stage_dse_mc.py and
-  paper2db/scripts/stage_lq_qb_web_ui.py after the pipeline.
+  Fetch or regenerate local crops as described in paper2db/README.md
+  (Local crop staging).
   paper2notes/notes/_source/book1-dse/decks.json  (which item sits on which page, and the
                                                   syllabus outcomes it tests)
 
