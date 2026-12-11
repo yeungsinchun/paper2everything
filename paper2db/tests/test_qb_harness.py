@@ -216,7 +216,8 @@ class QbCatalogPublishTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             catalog = Path(tmp) / "items"
             catalog.mkdir()
-            (catalog / "QB_101.json").write_text('{"bank": "QB_101"}', encoding="utf-8")
+            old_bank = {"bank": "QB_101", "count": 1, "items": [qb_record("PHY1110101")]}
+            (catalog / "QB_101.json").write_text(json.dumps(old_bank), encoding="utf-8")
             (catalog / "index.json").write_text(
                 json.dumps(
                     {
@@ -229,7 +230,8 @@ class QbCatalogPublishTests(unittest.TestCase):
                 encoding="utf-8",
             )
             bank = Path(tmp) / "QB_102.json"
-            bank.write_text('{"bank": "QB_102"}', encoding="utf-8")
+            new_bank = {"bank": "QB_102", "count": 1, "items": [qb_record("PHY1210101")]}
+            bank.write_text(json.dumps(new_bank), encoding="utf-8")
             payload = {
                 "generated_at": "new",
                 "total": 1,
@@ -241,11 +243,40 @@ class QbCatalogPublishTests(unittest.TestCase):
                     [bank], payload, unstaged_crops=set(), unstaged_ocr=set()
                 )
             index = load(catalog / "index.json")
-            self.assertEqual(load(catalog / "QB_101.json"), {"bank": "QB_101"})
-            self.assertEqual(load(catalog / "QB_102.json"), {"bank": "QB_102"})
+            self.assertEqual(load(catalog / "QB_101.json"), old_bank)
+            self.assertEqual(load(catalog / "QB_102.json"), new_bank)
         self.assertEqual(index["total"], 2)
         self.assertEqual([entry["id"] for entry in index["items"]], ["PHY1110101", "PHY1210101"])
         self.assertEqual(index["generated_at"], "new")
+
+    def test_partial_regeneration_preserves_missing_items_in_the_same_bank(self) -> None:
+        # A missing or failed DOCX may leave only one item available for a bank.
+        # The retained bank record and the retained index must describe the same IDs.
+        original = load(STAGING / "qb" / "items" / "QB_101.json")
+        prior_items = original["items"][:2]
+        by_id = {
+            row["id"]: row for row in load(STAGING / "qb" / "items" / "index.json")["items"]
+        }
+        prior_rows = [by_id[item["id"]] for item in prior_items]
+        fresh = copy.deepcopy(prior_items[0])
+        fresh["stem"]["ocr"] = "newly regenerated OCR"
+        fresh["answer"]["status"] = "present"
+        fresh_row = {**prior_rows[0], "status": "present"}
+        with tempfile.TemporaryDirectory() as tmp:
+            items, rows = publish_to_catalog(
+                Path(tmp), prior_items, prior_rows, [fresh], [fresh_row],
+                unstaged_crops=set(), unstaged_ocr=set(),
+            )
+            published_bank = load(Path(tmp) / "items" / "QB_101.json")
+            published_index = load(Path(tmp) / "items" / "index.json")
+        self.assertEqual({item["id"]: item for item in items}, {
+            fresh["id"]: fresh, prior_items[1]["id"]: prior_items[1],
+        })
+        self.assertEqual({row["id"]: row for row in rows}, {
+            fresh_row["id"]: fresh_row, prior_rows[1]["id"]: prior_rows[1],
+        })
+        self.assertEqual(published_bank["count"], 2)
+        self.assertEqual(published_index["total"], 2)
 
     def test_publish_keeps_catalogued_crop_provenance_and_ocr_without_pdf(self) -> None:
         catalogued = qb_record(
@@ -470,6 +501,11 @@ class QbCatalogPublishTests(unittest.TestCase):
             self.assertFalse(stem.exists())
             self.assertFalse(answer.exists())
 
+            # A fresh copy has no local crops yet, but still has their fingerprints.
+            removed.clear()
+            qb_items.clear_staged_crops("PHY1110101", crop_dir, source, removed)
+            self.assertEqual(removed, [stem, answer])
+
 
 class StagingModeTests(unittest.TestCase):
     def staging_paths(self, root: Path) -> tuple[Path, Path]:
@@ -515,7 +551,7 @@ class StagingModeTests(unittest.TestCase):
                     ["qb_items.py", "--out", str(items), "--crop-dir", str(local_crops)],
                 ),
             ):
-                with self.assertRaises(SystemExit):
+                with self.assertRaisesRegex(SystemExit, "Publish the tracked QB catalog only together"):
                     qb_items.main()
             self.assertFalse(items.exists())
             self.assertFalse(local_crops.exists())
@@ -559,6 +595,7 @@ class StagingModeTests(unittest.TestCase):
             self.assertTrue((items / "index.json").is_file())
             self.assertTrue(crops.is_dir())
         self.assertEqual(published["total"], 0)
+        self.assertNotEqual(published["generated_at"], "old")
 
 
 class AnswerPointerTests(unittest.TestCase):
@@ -618,6 +655,10 @@ class ShippedPageTests(unittest.TestCase):
                 self.assertTrue((NOTES / target).exists(), f"{target} 404s from notes/qb/index.html")
 
     def test_every_shipped_crop_reference_exists(self) -> None:
+        # The website manifest records approved build-time downloads. Newly
+        # tracked published crops may still be on disk outside that manifest.
+        manifest = REPO / "paper2notes" / "assets" / "public-crops.manifest.json"
+        published = {asset["path"] for asset in load(manifest)["assets"]} if manifest.is_file() else set()
         for name in SHIPPED_DATA:
             path = NOTES / "data" / name
             with self.subTest(data=name):
@@ -625,8 +666,9 @@ class ShippedPageTests(unittest.TestCase):
                 if name in CROPPED_DATA:
                     self.assertTrue(refs, f"{name} references no crops")
                 for ref in refs:
-                    if not (NOTES / ref).is_file():
-                        self.fail(f"{name} references {ref}, which is not on disk")
+                    crop = NOTES / ref
+                    if not crop.is_file() and crop.relative_to(REPO).as_posix() not in published:
+                        self.fail(f"{name} references {ref}, absent from disk and the approved website manifest")
 
     def test_shipped_qb_index_matches_the_staged_index(self) -> None:
         shipped = load(NOTES / "data" / "qb_full_index.json")

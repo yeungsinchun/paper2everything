@@ -832,8 +832,8 @@ def clear_staged_crops(
     if crop_source is None:
         return
     for stale in (crop_dir / f"{code}.png", crop_dir / f"{code}.ans.png"):
-        if stale.exists():
-            removed.append(stale)
+        # The catalog may still list this path even in a fresh local copy.
+        removed.append(stale)
         stale.unlink(missing_ok=True)
 
 
@@ -845,6 +845,18 @@ def publish_catalog(
     unstaged_ocr: set[str],
 ) -> None:
     """Write generated bank records into the tracked catalog, keeping unstaged facts."""
+    index_path = CATALOG_ITEMS / "index.json"
+    by_id = {
+        entry["id"]: entry
+        for entry in json.loads(index_path.read_text(encoding="utf-8"))["items"]
+    }
+    # A partial source tree cannot establish that a catalogued item was removed.
+    # Refuse implicit bank moves rather than leaving the same ID in two banks.
+    for entry in index_payload["items"]:
+        old = by_id.get(entry["id"])
+        if old and old.get("bank") != entry.get("bank"):
+            raise ValueError(f"Catalogued item {entry['id']} changed banks; review the source census")
+
     restored_answers: set[str] = set()
     for bank_file in bank_files:
         payload = json.loads(bank_file.read_text(encoding="utf-8"))
@@ -885,14 +897,14 @@ def publish_catalog(
                         if warning not in item["warnings"]:
                             item["warnings"].append(warning)
                     restored_answers.add(item["id"])
+            regenerated_ids = {item["id"] for item in payload["items"]}
+            payload["items"].extend(
+                item for item_id, item in previous.items() if item_id not in regenerated_ids
+            )
+        payload["count"] = len(payload["items"])
         catalog_path.write_text(
             json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
-    index_path = CATALOG_ITEMS / "index.json"
-    by_id = {
-        entry["id"]: entry
-        for entry in json.loads(index_path.read_text(encoding="utf-8"))["items"]
-    }
     for entry in index_payload["items"]:
         old = by_id.get(entry["id"])
         if old:
