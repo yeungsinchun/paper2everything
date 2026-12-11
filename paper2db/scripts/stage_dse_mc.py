@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Stage DSE MC crops (2012-2026 + pp) to qb-web-ui-staging/dse-mc for /qb UI.
+"""Stage DSE MC crops (2012-2026 + pp + sap) to qb-web-ui-staging/dse-mc for /qb UI.
 
 Reads:
-  tests/reconstructed/mc/<year>/q*.png        (pipeline output, MC items 2012-2026 + pp)
+  tests/reconstructed/mc/<year>/q*.png        (pipeline output, MC items 2012-2026 + pp + sap)
   metadata/mc/llm_classifications.json        (573 MC classifications)
   tests/sections/mc/answer_keys.json          (MC keys + percentages, with manual overrides)
   scripts/classify_mc_llm.py SECTIONS         (27-section map)
@@ -50,9 +50,18 @@ ALT_ANSWER_KEYS = ROOT / "classified" / "mc" / "answer_keys.json"
 # the last word on an answer and the freshness check reads them directly.
 ANSWER_OVERRIDES = ROOT / "scripts" / "answer_key_overrides.json"
 
-# 2012-2026 plus the practice paper "pp". "sap" (sample paper) is not staged: its question
-# labels are not detectable by mc-anchors (see README).
-YEARS = [str(y) for y in range(2012, 2027)] + ["pp"]
+# 2012-2026 plus the practice paper "pp" and the sample paper "sap". The sap
+# question labels are not detectable by mc-anchors OCR, so its anchors come from
+# the tracked scripts/overrides_sap.json (all 36 questions).
+YEARS = [str(y) for y in range(2012, 2027)] + ["pp", "sap"]
+
+
+def source_pdf(year: str) -> str:
+    """Source Paper 1A PDF path for a staged year label."""
+    special = {"pp": "paper/mc/ppp1a.pdf", "sap": "paper/mc/sapp1a.pdf"}
+    return special.get(year, f"paper/mc/{year}p1a.pdf")
+
+
 # SECTIONS map from classify_mc_llm.py
 sys.path.insert(0, str(ROOT / "scripts"))
 from pointers import load_crop_inventory, record_crop_hashes  # noqa: E402
@@ -327,7 +336,7 @@ def build_metadata(count, total_orig, total_png, total_webp, written, answer_key
                 "uncertain": bool(entry.get("uncertain")),
                 "source": "metadata/mc/llm_classifications.json",
             },
-            "sourcePdf": f"paper/mc/{year}p1a.pdf" if year != "pp" else "paper/mc/ppp1a.pdf",
+            "sourcePdf": source_pdf(year),
             "warnings": []
         }
         # warnings
@@ -372,7 +381,7 @@ def build_metadata(count, total_orig, total_png, total_webp, written, answer_key
         "pipeline": {
             "stages": ["mc-anchors", "mc-split", "keys"],
             "source": "paper/mc/*p1a.pdf + paper/ans/*ans.pdf",
-            "classifications": "metadata/mc/llm_classifications.json (573 MC total; sap not staged)",
+            "classifications": "metadata/mc/llm_classifications.json (573 MC total; sap staged via overrides_sap.json)",
         },
         "warningsSummary": {
             "missingAnswer": missing_answer,
@@ -405,12 +414,12 @@ def build_metadata(count, total_orig, total_png, total_webp, written, answer_key
     print(f"Wrote stats and manifest")
 
     # README
-    readme = f"""# DSE MC Staged Crops (2012-2026 + pp)
+    readme = f"""# DSE MC Staged Crops (2012-2026 + pp + sap)
 
 Generated from `paper2db` pipeline stages `mc-anchors` + `mc-split` + `keys`.
 
-- **Years:** {', '.join(YEARS)} + pp — {len(items)} MC items (36 for 2012-2013 and pp, 33 otherwise)
-- **Full MC corpus:** 573 items (2012-2026+pp+sap) in `metadata/mc/llm_classifications.json`; staged slice excludes `sap` (mc-anchors cannot locate its question labels)
+- **Years:** {', '.join(YEARS)} — {len(items)} MC items (36 for 2012-2013, pp and sap, 33 otherwise)
+- **Full MC corpus:** 573 items (2012-2026+pp+sap) in `metadata/mc/llm_classifications.json`; the sap slice uses the tracked `scripts/overrides_sap.json` anchors
 - **Images:** `crops/<year>/qNN.png` (optimized palette PNG, 256 colors, ~45% of original) + `qNN.webp` (WebP q85, ~20%)
   - Original pipeline PNG total: {total_orig/1024/1024:.1f} MB
   - Optimized palette PNG: {total_png/1024/1024:.1f} MB
