@@ -192,6 +192,37 @@ class TestCatalogCropBuilders(unittest.TestCase):
                     {"dse-mc-2020-1": {"option": "B"}},
                 )
 
+    def test_book1_deck_reference_diagnostics(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            staging = root / "staging"
+            catalog = root / "catalog"
+            dse = root / "dse"
+            checks = root / "checks.js"
+            checks.write_text("  var PAPER_LOS = {};\n  var QUIZ_KEYS = {};\n")
+            write_json(root / "public-crops.manifest.json", {"assets": [manifest_mc_asset(2020, 1, 1)]})
+            write_json(catalog / "dse-mc" / "index.json", [mc_item(1), mc_item(1, year=2027, question=1)])
+            write_json(catalog / "dse-lq" / "index.json", {"items": []})
+            write_crops(staging, catalog, ("dse-mc/crops/2020/q01.png",))
+            with (
+                mock.patch.object(book1, "HERE", root),
+                mock.patch.object(book1, "STAGING", staging),
+                mock.patch.object(book1, "CATALOG", catalog),
+                mock.patch.object(book1, "PUBLIC_MANIFEST", root / "public-crops.manifest.json"),
+                mock.patch.object(book1, "DSE", dse),
+                mock.patch.object(book1, "CHECKS", checks),
+                mock.patch.object(pointers, "CATALOG", catalog),
+            ):
+                write_json(root / "decks.json", {"pages": {"1.1": {"mc": [{"id": "2027-1", "los": ["example"]}]}}})
+                with self.assertRaisesRegex(SystemExit, "not approved in .*2027-1"):
+                    book1.main()
+                self.assertFalse(dse.exists())
+
+                write_json(root / "decks.json", {"pages": {"1.1": {"mc": [{"id": "2028-1", "los": ["example"]}]}}})
+                with self.assertRaisesRegex(SystemExit, "missing from the catalog: 2028-1"):
+                    book1.main()
+                self.assertFalse(dse.exists())
+
     def test_book2_verifies_all_consumed_question_and_answer_crops(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
