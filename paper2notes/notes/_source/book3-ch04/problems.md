@@ -1,6 +1,6 @@
 # Problem shortlist: Book 3 Ch.4 / syllabus 16
 
-Ordered to match the notes pages. Sources are tracked: DSE crops come from `paper2db/qb-web-ui-staging/dse-{mc,lq}/` (classification in `paper2db/metadata/{mc,lq}/llm_classifications.json`) and are published for the decks under `paper2notes/notes/dse/{mc,lq}/<section>/`. Question-bank items for this chapter are in `paper2db/qb-web-ui-staging/qb/items/` (QB_3B06 (light) and QB_3B07 (sound)); they are reached through `/qb`, not the in-page decks.
+Ordered to match the notes pages. DSE crops are generated locally from `paper2db/qb-web-ui-staging/dse-{mc,lq}/` (classification in `paper2db/metadata/{mc,lq}/llm_classifications.json`) and are published for the decks under `paper2notes/notes/dse/{mc,lq}/<section>/`. Question-bank items for this chapter are in `paper2db/metadata/qb-catalog/qb/items/` (QB_3B06 (light) and QB_3B07 (sound)); they are reached through `/qb`, not the in-page decks.
 
 **Role:** every listed DSE item is a deck slide on the named page. A few are filed under a neighbouring syllabus section by the classifier; they are placed on the page that teaches them, and the crop stays in its classified section folder.
 

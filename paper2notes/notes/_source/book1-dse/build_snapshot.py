@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Build the published Book 1 DSE snapshot from tracked paper2db staging data.
+"""Build the published Book 1 DSE snapshot from paper2db catalog and local crops.
 
-Inputs (all tracked):
-  paper2db/qb-web-ui-staging/dse-mc/index.json + crops/<year>/qNN.png   (MC crops, keys)
-  paper2db/qb-web-ui-staging/dse-lq/index.json + sections/NN_*/YYYY-qN.png (LQ pages)
+Inputs:
+  paper2db/metadata/qb-catalog/dse-{mc,lq}/index.json (tracked metadata)
+  paper2db/qb-web-ui-staging/dse-mc/crops/<year>/qNN.png (local MC crops)
+  paper2db/qb-web-ui-staging/dse-lq/sections/NN_*/YYYY-qN.png (local LQ crops)
+  Fetch or regenerate local crops as described in paper2db/README.md
+  (Local crop staging).
   paper2notes/notes/_source/book1-dse/decks.json  (which item sits on which page, and the
                                                   syllabus outcomes it tests)
 
@@ -31,6 +34,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 STAGING = REPO / "paper2db" / "qb-web-ui-staging"
+CATALOG = REPO / "paper2db" / "metadata" / "qb-catalog"
 NOTES = REPO / "paper2notes" / "notes"
 DSE = NOTES / "dse"
 CHECKS = NOTES / "book1" / "js" / "checks.js"
@@ -38,6 +42,9 @@ SECTIONS = {1: "Temperature and Heat Transfer", 2: "Heat Capacity", 3: "Change o
 LQ_WIDTH = 1400
 A4 = pymupdf.paper_rect("a4")
 MARGIN = 40
+
+sys.path.insert(0, str(REPO / "paper2db" / "scripts"))
+from pointers import PointerError, load_crop_inventory, require_verified_crop
 
 
 def year_key(year):
@@ -54,20 +61,24 @@ def lq_name(year, q):
 
 def load():
     decks = json.loads((HERE / "decks.json").read_text())
-    mc = {f"{it['year']}-{it['question']}": it for it in json.loads((STAGING / "dse-mc" / "index.json").read_text())}
-    lq_rows = json.loads((STAGING / "dse-lq" / "index.json").read_text())
+    mc = {f"{it['year']}-{it['question']}": it for it in json.loads((CATALOG / "dse-mc" / "index.json").read_text())}
+    lq_rows = json.loads((CATALOG / "dse-lq" / "index.json").read_text())
     lq_rows = lq_rows["items"] if isinstance(lq_rows, dict) else lq_rows
     lq = {it["id"].replace("-q", "-"): it for it in lq_rows}
     return decks, mc, lq
 
 
-def lq_source(item):
+def lq_source(item, inventory):
     sec = item["primary_section"]
-    folder = next((STAGING / "dse-lq" / "sections").glob(f"{sec:02d}_*"))
-    path = folder / f"{item['year']}-q{item['question']}.png"
-    if not path.exists():
-        path = STAGING / "dse-lq" / "crops" / f"{item['year']}-q{item['question']}.png"
-    return path
+    name = f"{item['year']}-q{item['question']}.png"
+    section = f"dse-lq/sections/{sec:02d}_{item['primary_folder']}/{name}"
+    central = f"dse-lq/crops/{name}"
+    if section not in inventory:
+        return STAGING / central
+    preferred = STAGING / section
+    if not preferred.exists() and inventory.get(central) == inventory[section] and (STAGING / central).is_file():
+        return STAGING / central
+    return preferred
 
 
 def compress_lq(src, dst):
@@ -118,8 +129,26 @@ def pdf_from_images(title, entries, out):
     doc.save(out, garbage=4, deflate=True, no_new_id=True)  # no random /ID: reruns are byte-identical
 
 
+def require_local_crops(mc, lq):
+    """Fail before removing published files if a required crop is missing or unverified."""
+    sections = set(SECTIONS)
+    paths = [STAGING / "dse-mc" / it["image"]["png"] for it in mc.values()
+             if sections.intersection(it["sections"]) and not it["answer"].get("deleted")]
+    inventory = load_crop_inventory()
+    lq_sources = {it["id"]: lq_source(it, inventory) for it in lq.values()
+                  if sections.intersection(it["all_sections"])}
+    paths.extend(lq_sources.values())
+    try:
+        for path in paths:
+            require_verified_crop(path, STAGING, inventory)
+    except PointerError as exc:
+        sys.exit(str(exc))
+    return lq_sources
+
+
 def main():
     decks, mc, lq = load()
+    lq_sources = require_local_crops(mc, lq)
     keys = {}
     los = {}
     for sec in range(1, 5):
@@ -148,7 +177,7 @@ def main():
         for it in lq_items:
             dst = DSE / "lq" / f"{it['primary_section']:02d}" / lq_name(it["year"], it["question"])
             if not dst.exists():
-                compress_lq(lq_source(it), dst)
+                compress_lq(lq_sources[it["id"]], dst)
             entries.append((f"{str(it['year']).upper()} Q{it['question']}", Image.open(dst)))
         if entries:
             pdf_from_images(f"Book 1 section {sec} {SECTIONS[sec]}: DSE long questions", entries, DSE / "lq" / f"{sec:02d}" / "combined.pdf")

@@ -1,3 +1,3 @@
 # Legacy no-mistakes override for paper2db.
-# Answer-pointer CI is defined in ../.github/workflows/ci-pointers.yml.
+# See README.md (Answer pointers) for the local resolver check.
 no_ci: true

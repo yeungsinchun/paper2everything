@@ -1,6 +1,6 @@
 # Problem shortlist: Book 6 Ch.3 / elective E1 (c)
 
-Ordered to textbook flow. Item ids only; stems stay in `paper2db/qb-web-ui-staging/qb/items/QB_E102.json`.
+Ordered to textbook flow. Item ids only; stems stay in `paper2db/metadata/qb-catalog/qb/items/QB_E102.json`.
 
 **Home set:** textbook Ch.3 (Examples 3.1-3.8, Checkpoints 1-7, Exercises) and QB_E102.
 

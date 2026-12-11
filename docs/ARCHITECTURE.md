@@ -25,8 +25,8 @@ and writes the tracked `paper2notes/scripts/checks/leak/fingerprints.v1.json.gz`
 `paper2notes/scripts/checks/leak-check.mjs` consumes. The two edges run in opposite
 directions, so paper2notes and paper2db are mutually dependent. The local crop
 sync still relies on an undeclared filesystem layout.
-CI checks published crop classifications and availability through the guard described in §2.
-The leak edge has a drift check (`python3 paper2db/scripts/leak_fingerprints.py --check`).
+Notes checks read the tracked QB/DSE catalog for MC answer keys. The leak fingerprint generator reads the same catalog for protected text. Neither check needs local staging crops. See [local crop staging](../paper2db/README.md#local-crop-staging) for the catalog update and fetch commands.
+The publication guard checks crop classifications and availability as described in §2.
 
 ## Components
 
@@ -38,11 +38,11 @@ The leak edge has a drift check (`python3 paper2db/scripts/leak_fingerprints.py 
 | `paper2notes/notes/` | Static HTML/CSS/JS (vendored three.js, KaTeX) | preview generated files directly in a browser | the student site (landing `/`, Books 1–9, `/qb/`) |
 | `paper2notes/notes/dse/` | Static file tree (PNG + PDF) + tracked `availability.json` | GCS-backed via `paper2notes/assets/public-crops.manifest.json` (`fetch-public-crops.mjs`) | Single physical `notes/dse/{mc,lq}/<NN>/` tree fetched at build time; `nginx.conf` rewrites `/_local/dse/*` and `/book<N>/_local/dse/*` to `/dse/*` |
 | `paper2notes/scripts/checks/quiz-audit.mjs` | Node | run by hand | pass/fail for quiz keys, DSE availability and crop paths, plus answer-store agreement |
-| `paper2notes/scripts/checks/quiz-store-audit.mjs` | Node | imported by `quiz-audit.mjs`; runnable on its own | pass/fail for published DSE crops and MC keys backed by `paper2db/qb-web-ui-staging/dse-mc/index.json` |
+| `paper2notes/scripts/checks/quiz-store-audit.mjs` | Node | imported by `quiz-audit.mjs`; runnable on its own | pass/fail for published DSE crops and MC keys backed by `paper2db/metadata/qb-catalog/dse-mc/index.json` |
 | `paper2notes/scripts/build/sync-dse.sh` | Bash (+ inline Python for placeholders) | run by hand from the repo root | `paper2notes/notes/_local/dse/` and `paper2notes/notes/book{2,4,5}/_local/dse/` (local dev) |
 | `paper2notes/scripts/checks/ci-check.mjs` | Node | run by hand | pass/fail; check inventory in the script header, DSE publication contract in §2, anchor rules in `paper2notes/anchors/README.md` |
 | `paper2notes/scripts/checks/leak-check.mjs` | Node | imported by `ci-check.mjs`; runnable on its own | L1–L4 protected-text findings, minus `scripts/checks/leak/baseline.json` allowances; level definitions in the script header |
-| `paper2db/scripts/leak_fingerprints.py` | Python 3 | run by hand with `--check` | writes the tracked `paper2notes/scripts/checks/leak/fingerprints.v1.json.gz` (salted 8-grams + numsets) from `qb-web-ui-staging/` and `paper2notes/notes/qb/data/` |
+| `paper2db/scripts/leak_fingerprints.py` | Python 3 | run by hand with `--check` | writes the tracked `paper2notes/scripts/checks/leak/fingerprints.v1.json.gz` (salted 8-grams + numsets) from `metadata/qb-catalog/` and `paper2notes/notes/qb/data/` |
 | `paper2notes/deploy/cloudrun/` | Docker, nginx, gcloud | `deploy.sh` (inject `deploy-commit-footer` + build/push/roll out), `provision.sh` (one-time GCP setup), `Dockerfile` `ARG GIT_COMMIT` fallback | Cloud Run service `paper2notes` in `asia-east2` (every deployed HTML carries muted `deployed commit: <6-char>` footer; see `paper2notes/deploy/cloudrun/README.md`) |
 | `paper2mock/` | [Reserved project directory](#4-paper2mock) | — | — |
 
@@ -70,6 +70,10 @@ flowchart LR
     QB["qb/ QB DOCX<br/><b>gitignored</b>"]
     QBPDF["qb-pdf/<br/><b>gitignored</b>"]
     QBSH(["scripts/convert-qb-to-pdf.sh"])
+    STAGE(["DSE and QB staging scripts"])
+    CATALOG["metadata/qb-catalog/<br/><b>tracked</b> indexes, bank records and crop fingerprints"]
+    STAGING["qb-web-ui-staging/<br/><b>gitignored</b> local crops and metadata"]
+    FETCH(["scripts/fetch_staging_crops.py"])
     GEN(["scripts/leak_fingerprints.py<br/>salted 8-grams + numsets"])
   end
 
@@ -87,6 +91,7 @@ flowchart LR
     LEAK["scripts/checks/leak/fingerprints.v1.json.gz · baseline.json<br/><b>tracked</b>"]
     LCK(["scripts/checks/leak-check.mjs"])
     CICHECK(["scripts/checks/ci-check.mjs"])
+    QUIZ(["scripts/checks/quiz-store-audit.mjs"])
   end
 
   subgraph DEPLOY["Cloud Run (paper2notes-site)"]
@@ -104,6 +109,13 @@ flowchart LR
   PIPE --> SECT
   PIPE --> DBLAV
   QB --> QBSH --> QBPDF
+  RECON --> STAGE
+  SECT --> STAGE
+  QBPDF --> STAGE
+  STAGE --> CATALOG
+  STAGE --> STAGING
+  CATALOG --> FETCH
+  PRIVATE["Private derived GCS bucket"] --> FETCH --> STAGING
 
   SECT --> SYNC
   SECT -. "curated snapshot" .-> PUB
@@ -119,6 +131,8 @@ flowchart LR
   SRC -. "book authoring" .-> LAYOUT
   LAYOUT --> BUILD --> HTML
 
+  CATALOG --> GEN
+  CATALOG --> QUIZ
   HTML -. "notes/qb/data mirrors" .-> GEN
   GEN -- "writes" --> LEAK --> LCK
   HTML --> CICHECK
@@ -152,6 +166,7 @@ The notes and audit scripts check the leak edge and published DSE availability; 
 | `paper2db/intermediate/`, `tests/reconstructed/**` (rest), `tests/sections/`, `.lavish/` | gitignored | Pipeline output. `tests/sections/` is the product paper2notes consumes. |
 | `paper2db/classified/`, `paper2db/output/` | gitignored | Pre-move legacy layout. `sync-dse.sh` still reads it. |
 | `paper2db/qb/`, `paper2db/qb-pdf/` | gitignored | The documented "canonical" QB DOCX source is not in git. |
+| `paper2db/metadata/qb-catalog/`, `paper2db/qb-web-ui-staging/` | catalog tracked; local staging gitignored | See the [catalog and local crop staging contract](../paper2db/README.md#local-crop-staging). |
 | `paper2notes/layout/**` | tracked | Editable book arrangement, shared components, identities, and page slots. The compiler does not generate these files. |
 | `paper2notes/notes/**` (HTML, CSS, JS, vendored libs) | tracked | The site. Book HTML is generated from `layout/`; other pages remain directly authored. |
 | `paper2notes/assets/public-crops.manifest.json` | tracked | Deterministic SHA-256 manifest for the 1,756 published DSE/QB crop and compiled topic PDF paths fetched from `gs://p2e-derived-152505675251` during builds (see `docs/public-crops-gcs.md`). |

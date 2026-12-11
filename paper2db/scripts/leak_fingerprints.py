@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate salted leak fingerprints for the protected question/answer corpus.
 
-Reads canonical committed QB/DSE staging records and publication identities,
+Reads canonical committed QB/DSE catalog records and publication identities,
 and writes ``paper2notes/scripts/checks/leak/fingerprints.v1.json.gz``. The file holds only
 salted hashes, so it can be checked in and read by ``leak-check.mjs`` without
 carrying the protected text itself.
@@ -34,7 +34,7 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-STAGING = REPO / "paper2db" / "qb-web-ui-staging"
+CATALOG = REPO / "paper2db" / "metadata" / "qb-catalog"
 DATA_DIR = REPO / "paper2notes" / "notes" / "qb" / "data"
 OUT = REPO / "paper2notes" / "scripts" / "checks" / "leak" / "fingerprints.v1.json.gz"
 
@@ -127,10 +127,10 @@ def load_items():
     """Protected records and textless identities, with canonical text first."""
     items = {}
     paths = [
-        *sorted((STAGING / "qb" / "items").glob("QB_*.json")),
-        STAGING / "qb" / "items" / "index.json",
-        STAGING / "dse-mc" / "index.json",
-        STAGING / "dse-lq" / "index.json",
+        *sorted((CATALOG / "qb" / "items").glob("QB_*.json")),
+        CATALOG / "qb" / "items" / "index.json",
+        CATALOG / "dse-mc" / "index.json",
+        CATALOG / "dse-lq" / "index.json",
         *sorted(DATA_DIR.glob("*.json")),
     ]
     for path in paths:

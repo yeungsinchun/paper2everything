@@ -413,23 +413,14 @@ test("dse-availability and quiz-store-audit pass using manifest without material
   assert.ok(dseMap && dseMap.size > 0);
   assert.ok(manifestPathSet(REPO_ROOT).has("paper2notes/notes/dse/mc/25/2022_q31.png"));
 
-  // Extract tracked dse-mc/index.json from git (handles sparse checkouts without hydrating staging)
-  const tmp = mkdtempSync(join(tmpdir(), "p2e-store-audit-"));
-  try {
-    const storeJson = execFileSync("git", ["-C", REPO_ROOT, "show", "HEAD:paper2db/qb-web-ui-staging/dse-mc/index.json"]);
-    const storePath = join(tmp, "dse-mc-index.json");
-    writeFileSync(storePath, storeJson);
-    const audit = auditAgainstStore({
-      notesDir: join(PAPER2NOTES_ROOT, "notes"),
-      storePath,
-      root: REPO_ROOT,
-    });
-    const imageProblems = audit.problems.filter((p) => p.kind.startsWith("dse-slide-"));
-    assert.deepEqual(imageProblems, []);
-    assert.ok(audit.slides > 0);
-  } finally {
-    rmSync(tmp, { recursive: true, force: true });
-  }
+  const audit = auditAgainstStore({
+    notesDir: join(PAPER2NOTES_ROOT, "notes"),
+    root: REPO_ROOT,
+  });
+  const imageProblems = audit.problems.filter((p) => p.kind.startsWith("dse-slide-"));
+  assert.deepEqual(imageProblems, []);
+  assert.ok(audit.slides > 0);
+  assert.ok(audit.keys > 0);
 });
 
 function rewriteManifestFile(manifestPath, mutate) {
