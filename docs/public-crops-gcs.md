@@ -24,6 +24,15 @@ Storage coverage in `p2e-derived-152505675251` (11,089 verified unique objects) 
 - **Approved public website build (`assets[]`):** ONLY currently published DSE Paper I MC/LQ crops, currently linked compiled topic PDFs, and currently published `/qb/` crops (`QB_501–503` + DSE MC/LQ). Every entry carries topic classification (`topics[]`) and stable source identity (`source_identity`).
 - **Private storage only (NOT baked into the public website):** 9,341 additional unique objects remain in the single private bucket and are never inferred as approved for website publication: 8,752 unpublished publisher QB bank / staging objects, plus the 589 stored Paper 2 E01–E04 question and context parts whose website wiring is owned by `fm/p2e-elective-exam-practice-i1-clean`.
 
+### Live Bucket Census (2026-12-11 UTC)
+
+The 11,089 objects above stay as the historical migration snapshot. A later census of the same bucket counts 11,207 unique objects. The approved website build is unchanged at 1,748 unique objects, and 9,459 objects are private-only.
+
+- **Private catalog repairs (+74 objects, 1,858,287 bytes):** the 72 `dse-mc/crops/sap/*` question images for the sample paper plus `qb/crops/PHY15013104.png` and its answer crop. `paper2db/metadata/qb-catalog/crop-sha256.json` records all 74 fingerprints.
+- **Private Paper 2 marking-scheme image parts (+44 objects, 17,161,490 bytes):** image parts for 42 marking-scheme sets, added after the migration snapshot. The 14 verified E02 schemes remain excluded. This census counts the stored parts only; it does not record scheme provenance.
+
+Each added object was created create-only and verified by full generation-pinned readback of its bytes, SHA-256, size and MD5. These additions change no retention policy and no public manifest or allowlist entry.
+
 ### Approved Website Build Inventory by Category
 
 Every one of the 1,756 materialized paths (1,748 unique SHA-256 objects; 8 cross-section LQ PNGs share identical content hashes and are downloaded once) maps to a read-back verified object already stored in `p2e-derived-152505675251`:
