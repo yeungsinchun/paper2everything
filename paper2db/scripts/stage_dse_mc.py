@@ -51,8 +51,8 @@ ALT_ANSWER_KEYS = ROOT / "classified" / "mc" / "answer_keys.json"
 ANSWER_OVERRIDES = ROOT / "scripts" / "answer_key_overrides.json"
 
 # 2012-2026 plus the practice paper "pp" and the sample paper "sap". The sap
-# question labels are not detectable by mc-anchors OCR, so its anchors come from
-# the tracked scripts/overrides_sap.json (all 36 questions).
+# anchors come from the tracked scripts/overrides_sap.json (all 36 questions).
+# This is the private catalog, not the website publication allowlist.
 YEARS = [str(y) for y in range(2012, 2027)] + ["pp", "sap"]
 
 
@@ -230,7 +230,7 @@ def optimize_images():
             continue
         dst_dir = staged_crops / year
         dst_dir.mkdir(parents=True, exist_ok=True)
-        # question counts: 36 for 2012-2013, 33 for 2014-2024
+        # Question counts: 36 for 2012-2013, pp and sap; 33 for 2014-2026.
         pngs = sorted(src_dir.glob("q*.png"))
         for src in pngs:
             # parse q number
@@ -437,16 +437,17 @@ Generated from `paper2db` pipeline stages `mc-anchors` + `mc-split` + `keys`.
 - JSON metadata: 4 files (`index.json`, `sections.json`, `stats.json`, `manifest.json`)
 - Total items: {len(items)}
 
-## Usage for /qb UI
+## Usage for private catalog consumers
 
-- Load `index.json` — each item's `image.webp` (preferred) or `image.png` is the cropped question image (real crop, not placeholder)
+- Do not infer website approval from this catalog or the local crops. The website has a separate approved manifest.
+- Load `index.json` — each item's `image.webp` (preferred) or `image.png` names the cropped question image, when available.
 - Filter by `sections` (topic) using `sections.json` titles; `stats.json` gives item counts per topic for UI badges
 - Show `answer.option` + `answer.percentage` where present; surface `warnings` (missing_answer, missing_percentage, uncertain_classification, missing_crop) visibly for verification
 
 ## Reproduce
 
 ```bash
-./pipeline --only mc-anchors,mc-split --years 2012 2013 ... 2026 pp --yes --force
+./pipeline --only mc-anchors,mc-split --years 2012 2013 ... 2026 pp sap --yes --force
 ./pipeline --only keys --force --yes
 python3 scripts/stage_dse_mc.py
 ```
