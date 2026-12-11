@@ -1,15 +1,15 @@
 {
-  "_comment": "DSE MC papers the answer store has no answer for, so their slides cannot be graded. checks.js shows 'Answer key not available for this paper.' when one of these is picked. Remove an entry once paper2db/metadata/qb-catalog/dse-mc/index.json carries its answer, then quiz-audit.mjs and quiz-store-audit.mjs will pass on it again.",
-  "_sources": "Keys come from paper2db/paper/ans/<year>ans.pdf only. The repo has no answer PDF for the sample paper, the practice paper or 2026, so no key for those papers is supported by a marking scheme. A QUIZ_KEYS entry for one of these is a defect: quiz-store-audit.mjs fails on it.",
+  "_comment": "DSE MC slides whose published deck has no quizKeys entry, so their slides cannot be graded and checks.js shows 'Answer key not available for this paper.' when one of these is picked. The private answer store may hold a derived answer for the paper; the deck stays ungraded until it gets a published key. Remove an entry once its deck carries a quizKeys entry.",
+  "_sources": "Keys come from paper2db/paper/ans/<year>ans.pdf. The repo has no answer PDF for the sample paper, the practice paper or 2026, so the private store holds derived answers for them instead (paper2db/metadata/derived_keys.json: 3/3 unanimous key-maker runs, no marking scheme). Those derived options are private and are not published as quizKeys, so each entry below stays until its deck gets an authorized key.",
   "papers": {
-    "dse-mc-2026-32": "index.json marks answer.missing = true; no paper/ans/2026ans.pdf in the repo",
-    "dse-mc-2026-33": "index.json marks answer.missing = true; no paper/ans/2026ans.pdf in the repo",
-    "dse-mc-pp-34": "index.json marks answer.missing = true; no answer PDF for the practice paper",
-    "dse-mc-pp-35": "index.json marks answer.missing = true; no answer PDF for the practice paper",
-    "dse-mc-pp-36": "index.json marks answer.missing = true; no answer PDF for the practice paper",
-    "dse-mc-sap-34": "not present in index.json at all; no answer PDF for the sample paper",
-    "dse-mc-sap-35": "not present in index.json at all; no answer PDF for the sample paper",
-    "dse-mc-sap-36": "not present in index.json at all; no answer PDF for the sample paper",
+    "dse-mc-2026-32": "index.json carries a derived option (3/3 unanimous key-maker, no answer PDF); the published deck has no quizKeys entry",
+    "dse-mc-2026-33": "index.json carries a derived option (3/3 unanimous key-maker, no answer PDF); the published deck has no quizKeys entry",
+    "dse-mc-pp-34": "index.json carries a derived option (3/3 unanimous key-maker, no answer PDF); the published deck has no quizKeys entry",
+    "dse-mc-pp-35": "index.json carries a derived option (3/3 unanimous key-maker, no answer PDF); the published deck has no quizKeys entry",
+    "dse-mc-pp-36": "index.json carries a derived option (3/3 unanimous key-maker, no answer PDF); the published deck has no quizKeys entry",
+    "dse-mc-sap-34": "index.json carries a derived option (3/3 unanimous key-maker, no answer PDF); the published deck has no quizKeys entry",
+    "dse-mc-sap-35": "index.json carries a derived option (3/3 unanimous key-maker, no answer PDF); the published deck has no quizKeys entry",
+    "dse-mc-sap-36": "index.json carries a derived option (3/3 unanimous key-maker, no answer PDF); the published deck has no quizKeys entry",
     "dse-mc-2026-17": "index.json marks answer.missing = true; no paper/ans/2026ans.pdf in the repo",
     "dse-mc-pp-17": "index.json marks answer.missing = true; no answer PDF for the practice paper"
   }
