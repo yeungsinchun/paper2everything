@@ -11,14 +11,18 @@ Inputs:
   paper2notes/notes/_source/book1-dse/decks.json  (which item sits on which page, and the
                                                   syllabus outcomes it tests)
 
+Exits with the offending ids when a decks.json MC reference is missing from the
+catalog or is not approved in the public manifest, before any crop check.
+
 Outputs:
   paper2notes/notes/dse/mc/0N/<year>_q<N>.png, combined.pdf, N.k.pdf    (sections 1-4)
   paper2notes/notes/dse/lq/0N/<year>-q<N>.png, combined.pdf, N.k.pdf
   the QUIZ_KEYS and PAPER_LOS lines of paper2notes/notes/book1/js/checks.js
 
-combined.pdf holds every item classified to the section (the whole-chapter bank);
-N.k.pdf holds the items shown on page N.k. LQ pages are scaled to 1400 px wide and
-palette-compressed so the snapshot stays small; they remain readable at A4.
+combined.pdf holds every manifest-approved item classified to the section (the
+whole-chapter bank); N.k.pdf holds the items shown on page N.k. LQ pages are
+scaled to 1400 px wide and palette-compressed so the snapshot stays small; they
+remain readable at A4.
 
 Run from anywhere:  python3 -I paper2notes/notes/_source/book1-dse/build_snapshot.py
 Needs Pillow and PyMuPDF (both in paper2db/requirements.txt).

@@ -14,7 +14,7 @@
         has no long question must match that record
         (see scripts/checks/dse-availability.mjs)
      6. Store-backed keys: every published crop must resolve, and each DSE MC key
-        must agree with the paper2db marking-scheme answer store
+        must agree with the paper2db answer store
         (see scripts/checks/quiz-store-audit.mjs)
 
    Run: node paper2notes/scripts/checks/quiz-audit.mjs [--json] [--root <dir>]
