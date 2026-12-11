@@ -100,7 +100,9 @@ def load_classifications():
 def load_answer_keys():
     path = ANSWER_KEYS if ANSWER_KEYS.is_file() else ALT_ANSWER_KEYS
     if not path.is_file():
-        return {}
+        raise SystemExit(
+            "Missing tests/sections/mc/answer_keys.json; run ./pipeline --only keys first."
+        )
     raw = json.loads(path.read_text(encoding="utf-8"))
     # raw: {year: {q: {Correct Option, Correct percentage}}}
     out = {}
@@ -120,20 +122,40 @@ def load_answer_overrides():
         for q_str, payload in qs.items()
     }
 
-def expected_answers():
-    """(year, question) -> answer payload a fresh keys run would publish."""
+def answer_record(key):
+    key = key or {}
+    return {
+        "option": key.get("Correct Option"),
+        "percentage": key.get("Correct percentage"),
+        "deleted": bool(key.get("deleted")),
+        "missing": not bool(key.get("Correct Option")),
+    }
+
+
+def expected_answers(previous):
+    """Answer keys merged with overrides and checked against catalogued facts."""
     merged = load_answer_keys()
     merged.update(load_answer_overrides())
+    incomplete = []
+    for item in previous:
+        old = item["answer"]
+        new = answer_record(merged.get((str(item["year"]), int(item["question"]))))
+        if new["deleted"]:
+            continue
+        fields = []
+        if (old["option"] or old["deleted"]) and new["option"] not in ("A", "B", "C", "D"):
+            fields.append("option or deletion")
+        if old["percentage"] is not None and new["percentage"] is None:
+            fields.append("percentage")
+        if fields:
+            incomplete.append(f"{item['id']}: missing {', '.join(fields)}")
+    if incomplete:
+        raise SystemExit("Incomplete MC answer keys; regenerate the full keys file before staging.\n"
+                         + "\n".join(incomplete))
     return merged
 
-def require_answer_keys() -> None:
-    if not (ANSWER_KEYS.is_file() or ALT_ANSWER_KEYS.is_file()):
-        raise SystemExit(
-            "Missing tests/sections/mc/answer_keys.json; run ./pipeline --only keys first."
-        )
 
-
-def verify_staged_answers_current(index_path=None):
+def verify_staged_answers_current(index_path, expected):
     """Report staged MC answers that a fresh keys run would not produce.
 
     Staging used to drift from the keys (dse-mc-2018-1 lost its `deleted` flag)
@@ -141,23 +163,14 @@ def verify_staged_answers_current(index_path=None):
     content, not timestamps: mtimes say nothing about content and are equal on a
     fresh clone, so they cannot catch a stale stage.
     """
-    if index_path is None:
-        index_path = STAGING / "index.json"
     if not index_path.is_file():
         print(f"verify: no staged index at {index_path}")
         return False
-    expected = expected_answers()
     drift = []
     staged = json.loads(index_path.read_text(encoding="utf-8"))
     for item in staged:
         key = (str(item["year"]), int(item["question"]))
-        want = expected.get(key)
-        want_answer = {
-            "option": want.get("Correct Option") if want else None,
-            "percentage": want.get("Correct percentage") if want else None,
-            "deleted": bool(want.get("deleted")) if want else False,
-            "missing": not bool(want and want.get("Correct Option")),
-        }
+        want_answer = answer_record(expected.get(key))
         if item["answer"] != want_answer:
             drift.append((item["id"], item["answer"], want_answer))
     for item_id, got, want_answer in drift:
@@ -170,11 +183,9 @@ def verify_staged_answers_current(index_path=None):
         )
     return not drift
 
-def write_catalog(items, written):
+def write_catalog(items, written, previous):
     """Write tracked MC records using the crop inventory, not local availability."""
-    previous = {}
-    if CATALOG_INDEX.is_file():
-        previous = {it["id"]: it for it in json.loads(CATALOG_INDEX.read_text(encoding="utf-8"))}
+    previous = {it["id"]: it for it in previous}
     inventory = load_crop_inventory()
     regenerated = set(written)
     catalog = []
@@ -190,7 +201,6 @@ def write_catalog(items, written):
         if not (image["pngExists"] and image["webpExists"]):
             warnings.append("missing_crop")
         catalog.append({**item, "image": image, "warnings": warnings})
-    CATALOG_INDEX.parent.mkdir(parents=True, exist_ok=True)
     CATALOG_INDEX.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {CATALOG_INDEX} with {len(catalog)} items")
 
@@ -247,9 +257,8 @@ def optimize_images():
     print(f"  combined staged: {(total_png+total_webp)/1024/1024:.1f} MB")
     return count, total_orig, total_png, total_webp, written
 
-def build_metadata(count, total_orig, total_png, total_webp, written):
+def build_metadata(count, total_orig, total_png, total_webp, written, answer_keys, previous):
     classifications = load_classifications()
-    answer_keys = load_answer_keys()
     # filter to YEARS
     filtered = [e for e in classifications if str(e["Year"]) in YEARS]
     # sort by year then question
@@ -268,13 +277,11 @@ def build_metadata(count, total_orig, total_png, total_webp, written):
             section_counts[sec] += 1
         if entry.get("uncertain"):
             uncertain += 1
-        key = answer_keys.get((year, q))
-        if not key or not key.get("Correct Option"):
+        answer = answer_record(answer_keys.get((year, q)))
+        if answer["missing"]:
             missing_answer += 1
-        if not key or key.get("Correct percentage") is None:
-            # check if deleted -> also missing
-            if not key or not key.get("deleted"):
-                missing_pct += 1
+        if answer["percentage"] is None and not answer["deleted"]:
+            missing_pct += 1
         # build item
         sections = entry.get("sections", [])
         section_infos = []
@@ -315,12 +322,7 @@ def build_metadata(count, total_orig, total_png, total_webp, written):
                 "width": width,
                 "height": height,
             },
-            "answer": {
-                "option": key.get("Correct Option") if key else None,
-                "percentage": key.get("Correct percentage") if key else None,
-                "deleted": bool(key.get("deleted")) if key else False,
-                "missing": not bool(key and key.get("Correct Option")),
-            },
+            "answer": answer,
             "classification": {
                 "uncertain": bool(entry.get("uncertain")),
                 "source": "metadata/mc/llm_classifications.json",
@@ -331,9 +333,9 @@ def build_metadata(count, total_orig, total_png, total_webp, written):
         # warnings
         if not png_exists or not webp_exists:
             item["warnings"].append("missing_crop")
-        if not key or not key.get("Correct Option"):
+        if answer["missing"]:
             item["warnings"].append("missing_answer")
-        if not key or key.get("Correct percentage") is None and not (key and key.get("deleted")):
+        if answer["percentage"] is None and not answer["deleted"]:
             item["warnings"].append("missing_percentage")
         if entry.get("uncertain"):
             item["warnings"].append("uncertain_classification")
@@ -342,7 +344,7 @@ def build_metadata(count, total_orig, total_png, total_webp, written):
     # Write index.json
     (STAGING / "index.json").write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {STAGING/'index.json'} with {len(items)} items")
-    write_catalog(items, written)
+    write_catalog(items, written, previous)
 
     # sections.json
     sections_list = []
@@ -453,16 +455,19 @@ def main():
         help="check the tracked catalog answers against a fresh keys run; exit 1 on drift",
     )
     args = parser.parse_args()
-    require_answer_keys()
+    if not CATALOG_INDEX.is_file():
+        raise SystemExit(f"Missing tracked MC catalog: {CATALOG_INDEX}")
+    previous = json.loads(CATALOG_INDEX.read_text(encoding="utf-8"))
+    answer_keys = expected_answers(previous)
     if args.verify_only:
-        raise SystemExit(0 if verify_staged_answers_current(CATALOG_INDEX) else 1)
+        raise SystemExit(0 if verify_staged_answers_current(CATALOG_INDEX, answer_keys) else 1)
     STAGING.mkdir(parents=True, exist_ok=True)
     count, total_orig, total_png, total_webp, written = optimize_images()
     changed = record_crop_hashes(written)
     print(f"Recorded {changed} new crop fingerprints in the tracked catalog")
-    build_metadata(count, total_orig, total_png, total_webp, written)
+    build_metadata(count, total_orig, total_png, total_webp, written, answer_keys, previous)
     print(f"Done staging to {STAGING}")
-    if not verify_staged_answers_current():
+    if not verify_staged_answers_current(STAGING / "index.json", answer_keys):
         raise SystemExit(1)
 
 if __name__ == "__main__":
