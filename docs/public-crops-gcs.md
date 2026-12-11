@@ -50,7 +50,7 @@ Every one of the 1,756 materialized paths (1,748 unique SHA-256 objects; 8 cross
 
 ### Complete QB Book Inventory (Storage Coverage vs Website Publication)
 
-All **46 QB banks** (7,692 PNG files: 3,846 question + 3,846 answer crops, 266.27 MB) are already verified in `p2e-derived-152505675251`, while **only Book 5 (`QB_501`, `QB_502`, `QB_503` — 490 WebP/PNG files)** is currently published to `/qb/`. The other 43 banks (7,202 PNG files) stay private in storage and are NOT published to the website without explicit authorization:
+All **46 QB banks** (7,694 PNG files: 3,847 question + 3,847 answer crops, 266.51 MB) are already verified in `p2e-derived-152505675251`, while **only Book 5 (`QB_501`, `QB_502`, `QB_503` — 490 WebP/PNG files)** is currently published to `/qb/`. The other 43 banks (7,202 PNG files) stay private in storage and are NOT published to the website without explicit authorization:
 
 | Book | Banks | Stored files (Q + Ans) | Stored size | Published in website build? |
 |---|---:|---:|---:|---|
@@ -59,12 +59,12 @@ All **46 QB banks** (7,692 PNG files: 3,846 question + 3,846 answer crops, 266.2
 | Book 3A (`QB_3A01–3A03`) | 3 | 610 (305 + 305) | 25.07 MB | No (storage only) |
 | Book 3B (`QB_3B04–3B07`) | 4 | 800 (400 + 400) | 28.11 MB | No (storage only) |
 | Book 4 (`QB_401–408`) | 8 | 1,524 (762 + 762) | 52.66 MB | No (storage only) |
-| **Book 5 (`QB_501–503`)** | **3** | **490 (245 + 245)** | **14.70 MB** (14.85 MB WebP/PNG published) | **Yes (`QB_501`, `QB_502`, `QB_503`)** |
+| **Book 5 (`QB_501–503`)** | **3** | **492 (246 + 246)** | **14.94 MB** (14.85 MB WebP/PNG published) | **Yes (`QB_501`, `QB_502`, `QB_503`; 490 of 492 files published)** |
 | Book E1 (`QB_E101–E103`) | 3 | 414 (207 + 207) | 12.28 MB | No (storage only) |
 | Book E2 (`QB_E201–E203`) | 3 | 498 (249 + 249) | 16.29 MB | No (storage only) |
 | Book E3 (`QB_E301–E304`) | 4 | 414 (207 + 207) | 13.77 MB | No (storage only) |
 | Book E4 (`QB_E401–E403`) | 3 | 376 (188 + 188) | 12.19 MB | No (storage only) |
-| **Total** | **46** | **7,692 (3,846 + 3,846)** | **266.27 MB** | **3 of 46 banks published (490 files)** |
+| **Total** | **46** | **7,694 (3,847 + 3,847)** | **266.51 MB** | **3 of 46 banks published (490 files)** |
 
 ### Format and Duplicate Preservation
 
@@ -79,7 +79,7 @@ No excluded asset is placed in `assets[]`, baked into the Cloud Run image, or de
 |---|---|---:|---|---|
 | Publisher QB originals | `paper2db/qb/`, `paper2db/qb-pdf/` (gitignored) | 0 tracked, 0 in GCS | None | Already absent from Git and GCS; keep local-only. |
 | Private DSE source exam PDFs | `paper2db/paper/{mc,lq,ans}/*.pdf` | 63 files (63 unique) | `p2e-originals-152505675251` | Preserved in place; never bake into public image. Retain in private originals bucket unless explicitly approved for disposal. |
-| Unpublished QB / DSE staging | `paper2db/qb-web-ui-staging/**` | 9,424 binary paths (9,029 unique: 277 shared with public build, 8,752 storage-only) | `p2e-derived-152505675251` | Preserved in the private derived bucket. A read-only comparison verified object names, byte lengths and MD5 for the removed Git crops. See [local crop staging](../paper2db/README.md#local-crop-staging) for catalog retention and fetching. Do not add private staging crops to the website manifest. No objects are deleted. |
+| Unpublished QB / DSE staging | `paper2db/qb-web-ui-staging/**` | 9,498 binary paths (9,103 unique: 277 shared with public build, 8,826 storage-only) | `p2e-derived-152505675251` | Preserved in the private derived bucket. A read-only comparison verified object names, byte lengths and MD5 for the removed Git crops. See [local crop staging](../paper2db/README.md#local-crop-staging) for catalog retention and fetching. Do not add private staging crops to the website manifest. No objects are deleted. |
 
 ## Paper 2 Electives (E01–E04 / PR #177) Delivery Contract
 
