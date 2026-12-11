@@ -22,8 +22,8 @@
   "totalItems": 573,
   "files": {
     "images": {
-      "png": 570,
-      "webp": 570
+      "png": 573,
+      "webp": 573
     },
     "metadata": [
       "index.json",
@@ -34,11 +34,11 @@
     "pdfExcluded": true
   },
   "imageStats": {
-    "count": 570,
-    "originalMB": 54.89,
-    "optimizedPngMB": 24.52,
-    "webpMB": 13.74,
-    "combinedMB": 38.27
+    "count": 573,
+    "originalMB": 54.99,
+    "optimizedPngMB": 24.56,
+    "webpMB": 13.79,
+    "combinedMB": 38.36
   },
   "counts": {
     "perYear": {

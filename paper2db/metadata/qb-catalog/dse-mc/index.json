@@ -2993,10 +2993,10 @@
     "image": {
       "png": "crops/sap/q34.png",
       "webp": "crops/sap/q34.webp",
-      "pngExists": false,
-      "webpExists": false,
-      "width": null,
-      "height": null
+      "pngExists": true,
+      "webpExists": true,
+      "width": 983,
+      "height": 242
     },
     "answer": {
       "option": "B",
@@ -3010,8 +3010,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
-      "missing_percentage",
-      "missing_crop"
+      "missing_percentage"
     ]
   },
   {
@@ -3037,10 +3036,10 @@
     "image": {
       "png": "crops/sap/q35.png",
       "webp": "crops/sap/q35.webp",
-      "pngExists": false,
-      "webpExists": false,
-      "width": null,
-      "height": null
+      "pngExists": true,
+      "webpExists": true,
+      "width": 983,
+      "height": 260
     },
     "answer": {
       "option": "D",
@@ -3054,8 +3053,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
-      "missing_percentage",
-      "missing_crop"
+      "missing_percentage"
     ]
   },
   {
@@ -3081,10 +3079,10 @@
     "image": {
       "png": "crops/sap/q36.png",
       "webp": "crops/sap/q36.webp",
-      "pngExists": false,
-      "webpExists": false,
-      "width": null,
-      "height": null
+      "pngExists": true,
+      "webpExists": true,
+      "width": 983,
+      "height": 400
     },
     "answer": {
       "option": "C",
@@ -3098,8 +3096,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
-      "missing_percentage",
-      "missing_crop"
+      "missing_percentage"
     ]
   },
   {

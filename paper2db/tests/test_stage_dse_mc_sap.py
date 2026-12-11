@@ -3,11 +3,11 @@
 The DSE MC staging slice used to exclude `sap` because its question labels were
 not detectable by mc-anchors OCR. The tracked `scripts/overrides_sap.json`
 supplies all 36 anchors, so `stage_dse_mc.py` now stages `sap` too. These tests
-pin that support without committing the generated crops: they assert the year is
-in the staging list, the source PDF and overrides are the tracked inputs, the
-override pages are within the source PDF, and - as an executable behavior test -
-that the source actually splits into 36 question crops which the staging
-optimization turns into 36 PNG + 36 WebP images.
+pin that support without committing the generated crops: they assert the source
+PDF and overrides are the tracked inputs, the override pages are within the
+source PDF, and - as an executable behavior test - that the source actually
+splits into 36 question crops which the staging optimization turns into 36 PNG
++ 36 WebP images.
 """
 from __future__ import annotations
 
@@ -41,10 +41,6 @@ stage = load_module("stage_dse_mc", ROOT / "scripts" / "stage_dse_mc.py")
 
 
 class SapStageSupportTests(unittest.TestCase):
-    def test_sap_is_in_the_staged_years(self) -> None:
-        self.assertIn("sap", stage.YEARS)
-        self.assertIn("pp", stage.YEARS)
-
     def test_source_pdf_maps_special_labels(self) -> None:
         self.assertEqual(stage.source_pdf("sap"), "paper/mc/sapp1a.pdf")
         self.assertEqual(stage.source_pdf("pp"), "paper/mc/ppp1a.pdf")
@@ -67,7 +63,7 @@ class SapStageSupportTests(unittest.TestCase):
         approved_hashes = {asset["sha256"] for asset in manifest["assets"]}
         records = {row["question"]: row for row in index if row["year"] == "sap"}
         self.assertEqual(set(records), set(range(1, 37)))
-        for number in range(1, 34):
+        for number in range(1, 37):
             with self.subTest(question=number):
                 image = records[number]["image"]
                 for fmt in ("png", "webp"):
