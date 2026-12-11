@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Stage DSE MC crops (2012-2026 + pp) to qb-web-ui-staging/dse-mc for /qb UI.
+"""Stage DSE MC crops (2012-2026 + pp + sap) to qb-web-ui-staging/dse-mc for /qb UI.
 
 Reads:
-  tests/reconstructed/mc/<year>/q*.png        (pipeline output, MC items 2012-2026 + pp)
+  tests/reconstructed/mc/<year>/q*.png        (pipeline output, MC items 2012-2026 + pp + sap)
   metadata/mc/llm_classifications.json        (573 MC classifications)
   tests/sections/mc/answer_keys.json          (MC keys + percentages, with manual overrides)
   scripts/classify_mc_llm.py SECTIONS         (27-section map)
@@ -50,9 +50,22 @@ ALT_ANSWER_KEYS = ROOT / "classified" / "mc" / "answer_keys.json"
 # the last word on an answer and the freshness check reads them directly.
 ANSWER_OVERRIDES = ROOT / "scripts" / "answer_key_overrides.json"
 
-# 2012-2026 plus the practice paper "pp". "sap" (sample paper) is not staged: its question
-# labels are not detectable by mc-anchors (see README).
-YEARS = [str(y) for y in range(2012, 2027)] + ["pp"]
+# 2012-2026 plus the practice paper "pp" and the sample paper "sap". The sap
+# anchors come from the tracked scripts/overrides_sap.json (all 36 questions).
+# This is the private catalog, not the website publication allowlist.
+YEARS = [str(y) for y in range(2012, 2027)] + ["pp", "sap"]
+
+# Papers with no official marking scheme. Their catalog answer stays unavailable
+# so the private derived options can never be published as graded keys.
+NO_OFFICIAL_KEY_YEARS = {"sap"}
+
+
+def source_pdf(year: str) -> str:
+    """Source Paper 1A PDF path for a staged year label."""
+    special = {"pp": "paper/mc/ppp1a.pdf", "sap": "paper/mc/sapp1a.pdf"}
+    return special.get(year, f"paper/mc/{year}p1a.pdf")
+
+
 # SECTIONS map from classify_mc_llm.py
 sys.path.insert(0, str(ROOT / "scripts"))
 from pointers import load_crop_inventory, record_crop_hashes  # noqa: E402
@@ -122,8 +135,16 @@ def load_answer_overrides():
         for q_str, payload in qs.items()
     }
 
-def answer_record(key):
+def answer_record(key, year):
     key = key or {}
+    if str(year) in NO_OFFICIAL_KEY_YEARS:
+        # No marking scheme exists for this paper, so the store records no option.
+        return {
+            "option": None,
+            "percentage": None,
+            "deleted": bool(key.get("deleted")),
+            "missing": True,
+        }
     return {
         "option": key.get("Correct Option"),
         "percentage": key.get("Correct percentage"),
@@ -138,8 +159,11 @@ def expected_answers(previous):
     merged.update(load_answer_overrides())
     incomplete = []
     for item in previous:
+        year = str(item["year"])
+        if year in NO_OFFICIAL_KEY_YEARS:
+            continue
         old = item["answer"]
-        new = answer_record(merged.get((str(item["year"]), int(item["question"]))))
+        new = answer_record(merged.get((year, int(item["question"]))), year)
         if new["deleted"]:
             continue
         fields = []
@@ -170,7 +194,7 @@ def verify_staged_answers_current(index_path, expected):
     staged = json.loads(index_path.read_text(encoding="utf-8"))
     for item in staged:
         key = (str(item["year"]), int(item["question"]))
-        want_answer = answer_record(expected.get(key))
+        want_answer = answer_record(expected.get(key), key[0])
         if item["answer"] != want_answer:
             drift.append((item["id"], item["answer"], want_answer))
     for item_id, got, want_answer in drift:
@@ -221,7 +245,7 @@ def optimize_images():
             continue
         dst_dir = staged_crops / year
         dst_dir.mkdir(parents=True, exist_ok=True)
-        # question counts: 36 for 2012-2013, 33 for 2014-2024
+        # Question counts: 36 for 2012-2013, pp and sap; 33 for 2014-2026.
         pngs = sorted(src_dir.glob("q*.png"))
         for src in pngs:
             # parse q number
@@ -277,7 +301,7 @@ def build_metadata(count, total_orig, total_png, total_webp, written, answer_key
             section_counts[sec] += 1
         if entry.get("uncertain"):
             uncertain += 1
-        answer = answer_record(answer_keys.get((year, q)))
+        answer = answer_record(answer_keys.get((year, q)), year)
         if answer["missing"]:
             missing_answer += 1
         if answer["percentage"] is None and not answer["deleted"]:
@@ -327,7 +351,7 @@ def build_metadata(count, total_orig, total_png, total_webp, written, answer_key
                 "uncertain": bool(entry.get("uncertain")),
                 "source": "metadata/mc/llm_classifications.json",
             },
-            "sourcePdf": f"paper/mc/{year}p1a.pdf" if year != "pp" else "paper/mc/ppp1a.pdf",
+            "sourcePdf": source_pdf(year),
             "warnings": []
         }
         # warnings
@@ -372,7 +396,7 @@ def build_metadata(count, total_orig, total_png, total_webp, written, answer_key
         "pipeline": {
             "stages": ["mc-anchors", "mc-split", "keys"],
             "source": "paper/mc/*p1a.pdf + paper/ans/*ans.pdf",
-            "classifications": "metadata/mc/llm_classifications.json (573 MC total; sap not staged)",
+            "classifications": "metadata/mc/llm_classifications.json (573 MC total; sap staged via overrides_sap.json)",
         },
         "warningsSummary": {
             "missingAnswer": missing_answer,
@@ -405,12 +429,12 @@ def build_metadata(count, total_orig, total_png, total_webp, written, answer_key
     print(f"Wrote stats and manifest")
 
     # README
-    readme = f"""# DSE MC Staged Crops (2012-2026 + pp)
+    readme = f"""# DSE MC Staged Crops (2012-2026 + pp + sap)
 
 Generated from `paper2db` pipeline stages `mc-anchors` + `mc-split` + `keys`.
 
-- **Years:** {', '.join(YEARS)} + pp — {len(items)} MC items (36 for 2012-2013 and pp, 33 otherwise)
-- **Full MC corpus:** 573 items (2012-2026+pp+sap) in `metadata/mc/llm_classifications.json`; staged slice excludes `sap` (mc-anchors cannot locate its question labels)
+- **Years:** {', '.join(YEARS)} — {len(items)} MC items (36 for 2012-2013, pp and sap, 33 otherwise)
+- **Full MC corpus:** 573 items (2012-2026+pp+sap) in `metadata/mc/llm_classifications.json`; the sap slice uses the tracked `scripts/overrides_sap.json` anchors
 - **Images:** `crops/<year>/qNN.png` (optimized palette PNG, 256 colors, ~45% of original) + `qNN.webp` (WebP q85, ~20%)
   - Original pipeline PNG total: {total_orig/1024/1024:.1f} MB
   - Optimized palette PNG: {total_png/1024/1024:.1f} MB
@@ -428,16 +452,17 @@ Generated from `paper2db` pipeline stages `mc-anchors` + `mc-split` + `keys`.
 - JSON metadata: 4 files (`index.json`, `sections.json`, `stats.json`, `manifest.json`)
 - Total items: {len(items)}
 
-## Usage for /qb UI
+## Usage for private catalog consumers
 
-- Load `index.json` — each item's `image.webp` (preferred) or `image.png` is the cropped question image (real crop, not placeholder)
+- Do not infer website approval from this catalog or the local crops. The website has a separate approved manifest.
+- Load `index.json` — each item's `image.webp` (preferred) or `image.png` names the cropped question image, when available.
 - Filter by `sections` (topic) using `sections.json` titles; `stats.json` gives item counts per topic for UI badges
 - Show `answer.option` + `answer.percentage` where present; surface `warnings` (missing_answer, missing_percentage, uncertain_classification, missing_crop) visibly for verification
 
 ## Reproduce
 
 ```bash
-./pipeline --only mc-anchors,mc-split --years 2012 2013 ... 2026 pp --yes --force
+./pipeline --only mc-anchors,mc-split --years 2012 2013 ... 2026 pp sap --yes --force
 ./pipeline --only keys --force --yes
 python3 scripts/stage_dse_mc.py
 ```

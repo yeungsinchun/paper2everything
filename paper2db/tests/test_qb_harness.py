@@ -45,10 +45,6 @@ SHIPPED_DATA = (
 )
 # Shipped files that must reference at least one crop.
 CROPPED_DATA = ("dse_mc.json", "dse_lq.json", "qb_book5.json", "qb_503.json")
-# The SAP MC paper is classified and shipped with no crops: `paper/mc/sapp1a.pdf`
-# has never been split, so it has no staging entries. Shipped records outside
-# staging must stay exactly this year.
-STAGED_DSE_YEARS_EXCEPTED = {"sap"}
 
 
 def load(path: Path):
@@ -118,6 +114,19 @@ class QbStagingTests(unittest.TestCase):
             if path.startswith("qb/crops/") and path.endswith(".ans.png"):
                 with self.subTest(item=path):
                     self.assertIn(path.removesuffix(".ans.png") + ".png", inventory)
+
+    def test_recovered_qb_pair_is_private(self) -> None:
+        item = catalog_record("PHY15013104")
+        inventory = pointers.load_crop_inventory()
+        self.assertEqual(len(item["images"]["stem"]), 1)
+        self.assertEqual(len(item["images"]["answer"]), 1)
+        self.assertTrue(item["sources"][0]["pages"])
+        self.assertNotIn("anchor not found", item["warnings"])
+        approved = load(REPO / "paper2notes/assets/public-crops.manifest.json")["assets"]
+        approved_hashes = {asset["sha256"] for asset in approved}
+        for path in item["images"]["stem"] + item["images"]["answer"]:
+            self.assertNotIn(inventory[f"qb/{path}"], approved_hashes)
+        self.assertIn(item["id"], pointers.resolve_store("qb"))
 
 
 def qb_record(
@@ -713,11 +722,16 @@ class ShippedPageTests(unittest.TestCase):
         shipped = load(NOTES / "data" / "qb_full_index.json")
         staged = load(STAGING / "qb" / "items" / "index.json")
         self.assertEqual(shipped["total"], staged["total"])
-        fields = ("id", "bank", "book", "chapter", "type", "level", "part", "marks", "status", "has_crop")
+        fields = ("id", "bank", "book", "chapter", "type", "level", "part", "marks", "status")
         self.assertEqual(
             [{key: row[key] for key in fields} for row in shipped["items"]],
             [{key: row[key] for key in fields} for row in staged["items"]],
         )
+        # Private repairs do not change the shipped index's availability flags.
+        for published, private in zip(shipped["items"], staged["items"]):
+            with self.subTest(item=published["id"]):
+                if published["has_crop"]:
+                    self.assertTrue(private["has_crop"])
 
     def test_shipped_book5_items_match_the_staged_banks(self) -> None:
         shipped = load(NOTES / "data" / "qb_book5.json")["items"]
@@ -737,7 +751,7 @@ class ShippedPageTests(unittest.TestCase):
     def test_shipped_dse_records_match_the_staged_indexes(self) -> None:
         # The shipped page stores the raw id ("2012-1"); the harness item space
         # prefixes it with the paper ("dse-mc-2012-1"), as pointers.load_items does.
-        staged = {item["id"] for item in pointers.load_items("dse")}
+        staged = {item["id"]: item for item in pointers.load_items("dse")}
         pairs = (
             ("dse-mc-", load(NOTES / "data" / "dse_mc.json")["items"]),
             ("dse-lq-", load(NOTES / "data" / "dse_lq.json")["items"]),
@@ -746,17 +760,16 @@ class ShippedPageTests(unittest.TestCase):
             ids = {f"{prefix}{item['id']}" for item in shipped}
             staged_paper = {item_id for item_id in staged if item_id.startswith(prefix)}
             with self.subTest(records=len(shipped)):
-                unstaged = ids - staged
-                self.assertTrue(
-                    all(item_id.rsplit("-", 2)[1] in STAGED_DSE_YEARS_EXCEPTED for item_id in unstaged),
-                    f"shipped DSE records with no staging entry: {sorted(unstaged)}",
-                )
-                shipped_with_crop = {f"{prefix}{item['id']}" for item in shipped if item["hasCrop"]}
-                self.assertEqual(
-                    shipped_with_crop,
-                    staged_paper,
-                    "staged DSE records missing from the shipped page",
-                )
+                self.assertEqual(ids, staged_paper)
+                for item in shipped:
+                    if not item["hasCrop"]:
+                        continue
+                    private = staged[f"{prefix}{item['id']}"]
+                    with self.subTest(item=private["id"]):
+                        if prefix == "dse-mc-":
+                            self.assertTrue(private["image"]["pngExists"] or private["image"]["webpExists"])
+                        else:
+                            self.assertTrue(private["crop_exists"])
 
     def test_shipped_records_without_crops_have_no_image(self) -> None:
         for name in ("dse_mc.json", "dse_lq.json"):

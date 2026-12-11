@@ -1550,6 +1550,1590 @@
     ]
   },
   {
+    "id": "dse-mc-sap-1",
+    "year": "sap",
+    "question": 1,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      1
+    ],
+    "sectionDetails": [
+      {
+        "num": 1,
+        "book": "01_Heat_and_Gases",
+        "section": "01_Temperature_and_Heat_Transfer",
+        "title": "Temperature and Heat Transfer"
+      }
+    ],
+    "reason": "Tile feels colder than carpet; rate of heat transfer from foot.",
+    "statementPreview": "A V VA hy a A  Cynthia places a piece of carpet on a tiled floor. After a while, she stands in bare feet with one foot on the tiled floor and the other on the carpet as shown above",
+    "image": {
+      "png": "crops/sap/q01.png",
+      "webp": "crops/sap/q01.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1023,
+      "height": 443
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-2",
+    "year": "sap",
+    "question": 2,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      3
+    ],
+    "sectionDetails": [
+      {
+        "num": 3,
+        "book": "01_Heat_and_Gases",
+        "section": "03_Change_of_State",
+        "title": "Change of State"
+      }
+    ],
+    "reason": "Heating curves of P and Q; melting point / SHC / latent heat of fusion.",
+    "statementPreview": "temperature P Q P room temperature 0 time The graph shows the variation in temperature of equal masses of two substances P and Q when they are separately heated by identical heater",
+    "image": {
+      "png": "crops/sap/q02.png",
+      "webp": "crops/sap/q02.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1023,
+      "height": 444
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-3",
+    "year": "sap",
+    "question": 3,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      4
+    ],
+    "sectionDetails": [
+      {
+        "num": 4,
+        "book": "01_Heat_and_Gases",
+        "section": "04_Gas_Law_and_Kinetic_Theory",
+        "title": "Gas Law and Kinetic Theory"
+      }
+    ],
+    "reason": "Gas leaks from fixed volume; mass fraction from P-T path (gas law).",
+    "statementPreview": "*3, ae ; | T oT absolute temperature As the gas in a vessel of fixed volume is heated, it gradually leaks out. The gas in the vessel changes from state X to state Y along the path ",
+    "image": {
+      "png": "crops/sap/q03.png",
+      "webp": "crops/sap/q03.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1023,
+      "height": 434
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-4",
+    "year": "sap",
+    "question": 4,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      4
+    ],
+    "sectionDetails": [
+      {
+        "num": 4,
+        "book": "01_Heat_and_Gases",
+        "section": "04_Gas_Law_and_Kinetic_Theory",
+        "title": "Gas Law and Kinetic Theory"
+      }
+    ],
+    "reason": "Ideal H₂ and O₂ same P and T; which quantity must be the same.",
+    "statementPreview": "Two vessels contain hydrogen gas and oxygen gas respectively. Both gases have the same pressure and temperature and are assumed to be ideal. Which of the following physical quantit",
+    "image": {
+      "png": "crops/sap/q04.png",
+      "webp": "crops/sap/q04.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 214
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-5",
+    "year": "sap",
+    "question": 5,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      6
+    ],
+    "sectionDetails": [
+      {
+        "num": 6,
+        "book": "02_Force_and_Motion",
+        "section": "06_Force",
+        "title": "Force"
+      }
+    ],
+    "reason": "Fish hung by angled strings; total weight from tension (resolve forces).",
+    "statementPreview": "[7 es 70° y 70° &\\ LLTTEHTTTI TTT TTT TUTTI TTT TUTTE A fish is hung on a light string as shown above. The tension in the string is 10 N. Find the total weight of the fish and the ",
+    "image": {
+      "png": "crops/sap/q05.png",
+      "webp": "crops/sap/q05.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 420
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-6",
+    "year": "sap",
+    "question": 6,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      6
+    ],
+    "sectionDetails": [
+      {
+        "num": 6,
+        "book": "02_Force_and_Motion",
+        "section": "06_Force",
+        "title": "Force"
+      }
+    ],
+    "reason": "Block pulled on rough plane; frictional force from F=ma.",
+    "statementPreview": "— 5N ZA  A 1 kg block is pulled by a horizontal force of 5 N and moves with an acceleration of 2 ms? on a rough horizontal plane. Find the frictional force acting on the block.",
+    "image": {
+      "png": "crops/sap/q06.png",
+      "webp": "crops/sap/q06.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 306
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-7",
+    "year": "sap",
+    "question": 7,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      5
+    ],
+    "sectionDetails": [
+      {
+        "num": 5,
+        "book": "02_Force_and_Motion",
+        "section": "05_Motion",
+        "title": "Motion"
+      }
+    ],
+    "reason": "Car speed-time graph under braking; distance from area under graph.",
+    "statementPreview": "Patrick is driving along a straight horizontal road. At time t = 0, he observes that an accident has happened. He then applies the brakes to stop his car with uniform deceleration.",
+    "image": {
+      "png": "crops/sap/q07.png",
+      "webp": "crops/sap/q07.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 466
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-8",
+    "year": "sap",
+    "question": 8,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      6
+    ],
+    "sectionDetails": [
+      {
+        "num": 6,
+        "book": "02_Force_and_Motion",
+        "section": "06_Force",
+        "title": "Force"
+      }
+    ],
+    "reason": "Block at rest on rough incline; correct free-body diagram of forces.",
+    "statementPreview": "A block remains at rest on a rough inclined plane. Which diagram shows all the forces acting on the block ? Note : W = gravitational force acting on the block, R = normal reaction ",
+    "image": {
+      "png": "crops/sap/q08.png",
+      "webp": "crops/sap/q08.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 610
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-9",
+    "year": "sap",
+    "question": 9,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      6
+    ],
+    "sectionDetails": [
+      {
+        "num": 6,
+        "book": "02_Force_and_Motion",
+        "section": "06_Force",
+        "title": "Force"
+      }
+    ],
+    "reason": "Person on balance in lift; readings for uniform and accelerated motion.",
+    "statementPreview": "Kelvin is standing on a balance inside a lift. The table shows the readings of the balance in three situations.  Motion of the lift Reading of the balance moving upwards withaunifo",
+    "image": {
+      "png": "crops/sap/q09.png",
+      "webp": "crops/sap/q09.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 375
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-10",
+    "year": "sap",
+    "question": 10,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      7
+    ],
+    "sectionDetails": [
+      {
+        "num": 7,
+        "book": "02_Force_and_Motion",
+        "section": "07_More_about_Forces",
+        "title": "More about Forces"
+      }
+    ],
+    "reason": "Uniform plank on two balances; new readings after shifting support (moments).",
+    "statementPreview": "Ltt ll ll Z YY We We Im 0.25 m Figure (a) Figure (b) Figure (a) shows a uniform plank supported by two spring balances P and Q. The readings of the two balances are both 150 N. P i",
+    "image": {
+      "png": "crops/sap/q10.png",
+      "webp": "crops/sap/q10.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 450
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-11",
+    "year": "sap",
+    "question": 11,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      6
+    ],
+    "sectionDetails": [
+      {
+        "num": 6,
+        "book": "02_Force_and_Motion",
+        "section": "06_Force",
+        "title": "Force"
+      }
+    ],
+    "reason": "Which force pairs are action-reaction (Newton 3).",
+    "statementPreview": "Which of the following pairs of forces is/are example(s) of action and reaction ? (1) The centripetal force keeping a satellite in orbit round the earth and the weight of the satel",
+    "image": {
+      "png": "crops/sap/q11.png",
+      "webp": "crops/sap/q11.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 306
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-12",
+    "year": "sap",
+    "question": 12,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      5
+    ],
+    "sectionDetails": [
+      {
+        "num": 5,
+        "book": "02_Force_and_Motion",
+        "section": "05_Motion",
+        "title": "Motion"
+      }
+    ],
+    "reason": "Two free-fall objects released 1 s apart; maximum vertical separation.",
+    "statementPreview": "Two small identical objects P and Q are released from rest from the top of a building 80 m above the ground. Q is released | s after P. Neglecting air resistance, what is the maxim",
+    "image": {
+      "png": "crops/sap/q12.png",
+      "webp": "crops/sap/q12.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 213
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-13",
+    "year": "sap",
+    "question": 13,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      9
+    ],
+    "sectionDetails": [
+      {
+        "num": 9,
+        "book": "02_Force_and_Motion",
+        "section": "09_Momentum",
+        "title": "Momentum"
+      }
+    ],
+    "reason": "Head-on inelastic car collision; common velocity from momentum conservation.",
+    "statementPreview": "Acar P of mass 1000 kg moves with a speed of 20 ms and makes a head-on collision with a car Q of mass 1500 kg, which was moving with a speed of 10 ms! in the opposite direction bef",
+    "image": {
+      "png": "crops/sap/q13.png",
+      "webp": "crops/sap/q13.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 240
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-14",
+    "year": "sap",
+    "question": 14,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      11
+    ],
+    "sectionDetails": [
+      {
+        "num": 11,
+        "book": "02_Force_and_Motion",
+        "section": "11_Uniform_Circular_Motion",
+        "title": "Uniform Circular Motion"
+      }
+    ],
+    "reason": "Pendulum released from horizontal; tension at bottom (centripetal).",
+    "statementPreview": "+e pendulum in ‘ 2 horizontal position A simple pendulum is held at rest in a horizontal position. It is then released with the string taut. Which statement about the tension in th",
+    "image": {
+      "png": "crops/sap/q14.png",
+      "webp": "crops/sap/q14.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 398
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-15",
+    "year": "sap",
+    "question": 15,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      17
+    ],
+    "sectionDetails": [
+      {
+        "num": 17,
+        "book": "03B_Ray_Optics",
+        "section": "17_Reflection_of_Light",
+        "title": "Reflection of Light"
+      }
+    ],
+    "reason": "Clock image in plane mirror; actual time displayed.",
+    "statementPreview": "REROOCO POC POOOOOOOPIOP IIOP] ko ea bs be ie bed I] Keg ks bs ie bed el bey oq Key bs be ko bs kot ea  j is se  plane mirror ko ke  | by  Se arerererererevee7e7eTe7e,aTereaeVeVare",
+    "image": {
+      "png": "crops/sap/q15.png",
+      "webp": "crops/sap/q15.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 959,
+      "height": 397
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-16",
+    "year": "sap",
+    "question": 16,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      19
+    ],
+    "sectionDetails": [
+      {
+        "num": 19,
+        "book": "03B_Ray_Optics",
+        "section": "19_Lenses",
+        "title": "Lenses"
+      }
+    ],
+    "reason": "Magnifying glass ray diagram for virtual magnified image.",
+    "statementPreview": "———- ™ a ° ; | Cecilia uses a magnifying glass to read some small print. Which diagram shows how the image of print is formed ?",
+    "image": {
+      "png": "crops/sap/q16.png",
+      "webp": "crops/sap/q16.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 959,
+      "height": 798
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-17",
+    "year": "sap",
+    "question": 17,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      13
+    ],
+    "sectionDetails": [
+      {
+        "num": 13,
+        "book": "03A_Wave_Motion",
+        "section": "13_Wave_Motion",
+        "title": "Wave Motion"
+      }
+    ],
+    "reason": "Travelling transverse wave; wavelength and frequency from shift in 0.05 s.",
+    "statementPreview": "M7. 2.0 em The solid curve in the diagram shows a transverse wave at a certain instant. After 0.05 s, the wave has travelled a distance of 2.0 cm and is indicated by the dashed cur",
+    "image": {
+      "png": "crops/sap/q17.png",
+      "webp": "crops/sap/q17.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1019,
+      "height": 535
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-18",
+    "year": "sap",
+    "question": 18,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      13
+    ],
+    "sectionDetails": [
+      {
+        "num": 13,
+        "book": "03A_Wave_Motion",
+        "section": "13_Wave_Motion",
+        "title": "Wave Motion"
+      }
+    ],
+    "reason": "Travelling wave on string; particle P/Q/R motion and phase.",
+    "statementPreview": "direction of propagation P = Cf R  The figure shows the shape of a transverse wave travelling along a string at a certain instant. Which statement about the motion of the particles",
+    "image": {
+      "png": "crops/sap/q18.png",
+      "webp": "crops/sap/q18.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1019,
+      "height": 329
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-19",
+    "year": "sap",
+    "question": 19,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      15
+    ],
+    "sectionDetails": [
+      {
+        "num": 15,
+        "book": "03A_Wave_Motion",
+        "section": "15_Interference_and_Stationary_Wave",
+        "title": "Interference and Stationary Wave"
+      }
+    ],
+    "reason": "Stationary wave on string; amplitude and wavelength of each travelling wave.",
+    "statementPreview": "Y op [2m 45cm Z String XY is fixed at both ends. The distance between X and Y is 45 cm. Two identical sinusoidal waves travel along XY in opposite directions and form a stationary ",
+    "image": {
+      "png": "crops/sap/q19.png",
+      "webp": "crops/sap/q19.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1019,
+      "height": 466
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-20",
+    "year": "sap",
+    "question": 20,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      15
+    ],
+    "sectionDetails": [
+      {
+        "num": 15,
+        "book": "03A_Wave_Motion",
+        "section": "15_Interference_and_Stationary_Wave",
+        "title": "Interference and Stationary Wave"
+      }
+    ],
+    "reason": "Young's double slit; which changes increase fringe separation.",
+    "statementPreview": "A Young’s double-slit experiment was performed using a monochromatic light source. Which change would result in a greater fringe separation on the screen ? (1) Using monochromatic ",
+    "image": {
+      "png": "crops/sap/q20.png",
+      "webp": "crops/sap/q20.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1021,
+      "height": 285
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-21",
+    "year": "sap",
+    "question": 21,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      19
+    ],
+    "sectionDetails": [
+      {
+        "num": 19,
+        "book": "03B_Ray_Optics",
+        "section": "19_Lenses",
+        "title": "Lenses"
+      }
+    ],
+    "reason": "Object at focus of concave lens; magnification of image.",
+    "statementPreview": "An object is placed at the focus of a concave lens of focal length 10 cm. What is the magnification of the image formed ?",
+    "image": {
+      "png": "crops/sap/q21.png",
+      "webp": "crops/sap/q21.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1021,
+      "height": 190
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-22",
+    "year": "sap",
+    "question": 22,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      16
+    ],
+    "sectionDetails": [
+      {
+        "num": 16,
+        "book": "03A_Wave_Motion",
+        "section": "16_Light_and_Sound",
+        "title": "Light and Sound"
+      }
+    ],
+    "reason": "Nature of sound waves; longitudinal, not EM, needs medium.",
+    "statementPreview": "Which of the following statements about sound waves is/are correct ? (1) Sound waves are longitudinal waves. (2) Sound waves are electromagnetic waves. (3) Sound waves cannot trave",
+    "image": {
+      "png": "crops/sap/q22.png",
+      "webp": "crops/sap/q22.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1021,
+      "height": 260
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-23",
+    "year": "sap",
+    "question": 23,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      14
+    ],
+    "sectionDetails": [
+      {
+        "num": 14,
+        "book": "03A_Wave_Motion",
+        "section": "14_Reflection_Refraction_and_Diffraction",
+        "title": "Reflection, Refraction and Diffraction"
+      }
+    ],
+    "reason": "Diffraction grating; grating density and colour for largest first-order angle.",
+    "statementPreview": "first-order . maximum grating 0 central incident maximum light first-order maximum When monochromatic light is passed through a diffraction grating, a pattern of maxima and minima ",
+    "image": {
+      "png": "crops/sap/q23.png",
+      "webp": "crops/sap/q23.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1021,
+      "height": 491
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-24",
+    "year": "sap",
+    "question": 24,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      20
+    ],
+    "sectionDetails": [
+      {
+        "num": 20,
+        "book": "04_Electricity_and_Magnetism",
+        "section": "20_Electrostatics",
+        "title": "Electrostatics"
+      }
+    ],
+    "reason": "Charged/uncharged hanging spheres; when they attract.",
+    "statementPreview": "Two conducting spheres are hanging freely in air by insulating threads. In which of the following will the two spheres attract each other ? Note : ‘N’ denotes that the sphere is un",
+    "image": {
+      "png": "crops/sap/q24.png",
+      "webp": "crops/sap/q24.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 377
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-25",
+    "year": "sap",
+    "question": 25,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      22
+    ],
+    "sectionDetails": [
+      {
+        "num": 22,
+        "book": "04_Electricity_and_Magnetism",
+        "section": "22_AC_and_Domestic_Electricity",
+        "title": "AC and Domestic Electricity"
+      }
+    ],
+    "reason": "Domestic appliances energy use; cost from kWh tariff.",
+    "statementPreview": "The table shows three electrical appliances which Clara used in a certain month : 220 V, 1200 W 250 hours 220 V,_250 W 220 V,_150 W Calculate the cost of electricity used. Note : 1",
+    "image": {
+      "png": "crops/sap/q25.png",
+      "webp": "crops/sap/q25.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 356
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-26",
+    "year": "sap",
+    "question": 26,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      22
+    ],
+    "sectionDetails": [
+      {
+        "num": 22,
+        "book": "04_Electricity_and_Magnetism",
+        "section": "22_AC_and_Domestic_Electricity",
+        "title": "AC and Domestic Electricity"
+      }
+    ],
+    "reason": "Kettle with oversized 15 A fuse; hazard of wrong fuse rating.",
+    "statementPreview": "Ifa 15 A fuse is installed in the plug of an electric kettle of rating ‘220 V, 900 W’, state what happens when the kettle is plugged in and switched on.",
+    "image": {
+      "png": "crops/sap/q26.png",
+      "webp": "crops/sap/q26.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 195
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-27",
+    "year": "sap",
+    "question": 27,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      21
+    ],
+    "sectionDetails": [
+      {
+        "num": 21,
+        "book": "04_Electricity_and_Magnetism",
+        "section": "21_Circuit_and_Power",
+        "title": "Circuit and Power"
+      }
+    ],
+    "reason": "Identical bulbs network; ammeter readings from Kirchhoff current.",
+    "statementPreview": "A3 r|F—©®) Ad OO-® In the above circuit, the bulbs are identical. The reading of ammeter A, is | A. Find the readings of ammeters A) and A3. Reading of Az Reading of A;",
+    "image": {
+      "png": "crops/sap/q27.png",
+      "webp": "crops/sap/q27.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1022,
+      "height": 405
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-28",
+    "year": "sap",
+    "question": 28,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      23
+    ],
+    "sectionDetails": [
+      {
+        "num": 23,
+        "book": "04_Electricity_and_Magnetism",
+        "section": "23_Electromagnetism",
+        "title": "Electromagnetism"
+      }
+    ],
+    "reason": "Simple d.c. motor; changes that increase turning effect of coil.",
+    "statementPreview": "magnet ) A> 7 ~wil wae ve — hheos SS = Sty theostat A < sy \\ battery box The figure shows a simple motor. Which of these changes would increase the turning effect of the coil? qd) ",
+    "image": {
+      "png": "crops/sap/q28.png",
+      "webp": "crops/sap/q28.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1008,
+      "height": 699
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-29",
+    "year": "sap",
+    "question": 29,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      23
+    ],
+    "sectionDetails": [
+      {
+        "num": 23,
+        "book": "04_Electricity_and_Magnetism",
+        "section": "23_Electromagnetism",
+        "title": "Electromagnetism"
+      }
+    ],
+    "reason": "Magnetic field pattern around flat circular current-carrying coil.",
+    "statementPreview": "MO) Which diagram shows the magnetic field pattern around a flat circular current-carrying coil, in the plane shown ?",
+    "image": {
+      "png": "crops/sap/q29.png",
+      "webp": "crops/sap/q29.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1008,
+      "height": 670
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-30",
+    "year": "sap",
+    "question": 30,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      21
+    ],
+    "sectionDetails": [
+      {
+        "num": 21,
+        "book": "04_Electricity_and_Magnetism",
+        "section": "21_Circuit_and_Power",
+        "title": "Circuit and Power"
+      }
+    ],
+    "reason": "Ohmmeter-style circuit setup; polarity and voltmeter placement mistakes.",
+    "statementPreview": "se + switch battery box ~ \\es voltmeter — —y +e “ = theostat ammeter 2 A student wants to measure the resistance ot a resistor R and sets up the circuit shown. The student made whi",
+    "image": {
+      "png": "crops/sap/q30.png",
+      "webp": "crops/sap/q30.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1021,
+      "height": 573
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-31",
+    "year": "sap",
+    "question": 31,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      24
+    ],
+    "sectionDetails": [
+      {
+        "num": 24,
+        "book": "04_Electricity_and_Magnetism",
+        "section": "24_Electromagnetic_Induction",
+        "title": "Electromagnetic Induction"
+      }
+    ],
+    "reason": "Rods on rails in B field; induced current and magnetic forces.",
+    "statementPreview": "3h. R Q \" x 5 i x JY x x G x x uniform y g a magnetic x xg x x G x x field y g—> YI Y x x y x x y x x Y Y x x 7) x x Z, x x Ss P The figure shows conducting rods PQ and RS placed o",
+    "image": {
+      "png": "crops/sap/q31.png",
+      "webp": "crops/sap/q31.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1021,
+      "height": 437
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-32",
+    "year": "sap",
+    "question": 32,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      20
+    ],
+    "sectionDetails": [
+      {
+        "num": 20,
+        "book": "04_Electricity_and_Magnetism",
+        "section": "20_Electrostatics",
+        "title": "Electrostatics"
+      }
+    ],
+    "reason": "Isolated point charge; electric field strength at X and Y from 1/r².",
+    "statementPreview": "| fe | | mes FQ 360 40 The figure shows the location of an isolated charge of size +Q. The size (in an arbitrary unit) of the electric field strength is marked at certain points. W",
+    "image": {
+      "png": "crops/sap/q32.png",
+      "webp": "crops/sap/q32.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 1021,
+      "height": 436
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-33",
+    "year": "sap",
+    "question": 33,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      22
+    ],
+    "sectionDetails": [
+      {
+        "num": 22,
+        "book": "04_Electricity_and_Magnetism",
+        "section": "22_AC_and_Domestic_Electricity",
+        "title": "AC and Domestic Electricity"
+      }
+    ],
+    "reason": "High-voltage a.c. power transmission; transformers, current, I²R loss.",
+    "statementPreview": "*33, Power is transmitted over long distances at high alternating voltages. Which statements are correct ? (1) Alternating voltages can be stepped up or down efficiently by transfo",
+    "image": {
+      "png": "crops/sap/q33.png",
+      "webp": "crops/sap/q33.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 983,
+      "height": 262
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-34",
+    "year": "sap",
+    "question": 34,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      27
+    ],
+    "sectionDetails": [
+      {
+        "num": 27,
+        "book": "05_Radioactivity_and_Nuclear_Energy",
+        "section": "27_Nuclear_Energy",
+        "title": "Nuclear Energy"
+      }
+    ],
+    "reason": "Identify which nuclear equation is fusion.",
+    "statementPreview": "Which of these is a nuclear fusion reaction ?  235 144 90",
+    "image": {
+      "png": "crops/sap/q34.png",
+      "webp": "crops/sap/q34.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 983,
+      "height": 242
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-35",
+    "year": "sap",
+    "question": 35,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      26
+    ],
+    "sectionDetails": [
+      {
+        "num": 26,
+        "book": "05_Radioactivity_and_Nuclear_Energy",
+        "section": "26_Rate_of_Decay_and_Uses_of_Radionuclides",
+        "title": "Rate of Decay and Uses of Radionuclides"
+      }
+    ],
+    "reason": "What activity of a radioactive source depends on (half-life, N).",
+    "statementPreview": "On which of the following does the activity of a radioactive source depend ? (1) the nature of the nuclear radiation emitted by the source (2) the half-life of the source (3) the n",
+    "image": {
+      "png": "crops/sap/q35.png",
+      "webp": "crops/sap/q35.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 983,
+      "height": 260
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
+    "id": "dse-mc-sap-36",
+    "year": "sap",
+    "question": 36,
+    "paper": "1A",
+    "type": "mc",
+    "marks": 1,
+    "sections": [
+      25
+    ],
+    "sectionDetails": [
+      {
+        "num": 25,
+        "book": "05_Radioactivity_and_Nuclear_Energy",
+        "section": "25_Radiation_and_Radioactivity",
+        "title": "Radiation and Radioactivity"
+      }
+    ],
+    "reason": "Absorber vs count rate; identify α/β/γ from GM tube data.",
+    "statementPreview": "Different absorbers are placed in turn between a radioactive source and a Geiger-Muller tube. Thre: readings are taken for each absorber. The following data are obtained: Count rat",
+    "image": {
+      "png": "crops/sap/q36.png",
+      "webp": "crops/sap/q36.webp",
+      "pngExists": true,
+      "webpExists": true,
+      "width": 983,
+      "height": 400
+    },
+    "answer": {
+      "option": null,
+      "percentage": null,
+      "deleted": false,
+      "missing": true
+    },
+    "classification": {
+      "uncertain": false,
+      "source": "metadata/mc/llm_classifications.json"
+    },
+    "sourcePdf": "paper/mc/sapp1a.pdf",
+    "warnings": [
+      "missing_answer",
+      "missing_percentage"
+    ]
+  },
+  {
     "id": "dse-mc-2012-1",
     "year": 2012,
     "question": 1,

@@ -33737,7 +33737,7 @@
       "part": "core",
       "marks": 11,
       "status": "present",
-      "has_crop": false
+      "has_crop": true
     },
     {
       "id": "PHY15013105",

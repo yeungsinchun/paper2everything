@@ -3,6 +3,7 @@
 
 Inputs:
   paper2db/metadata/qb-catalog/dse-{mc,lq}/index.json (tracked metadata)
+  paper2notes/assets/public-crops.manifest.json (MC identities this builder may publish)
   paper2db/qb-web-ui-staging/dse-mc/crops/<year>/qNN.png (local MC crops)
   paper2db/qb-web-ui-staging/dse-lq/sections/NN_*/YYYY-qN.png (local LQ crops)
   Fetch or regenerate local crops as described in paper2db/README.md
@@ -10,14 +11,18 @@ Inputs:
   paper2notes/notes/_source/book1-dse/decks.json  (which item sits on which page, and the
                                                   syllabus outcomes it tests)
 
+Exits with the offending ids when a decks.json MC reference is missing from the
+catalog or is not approved in the public manifest, before any crop check.
+
 Outputs:
   paper2notes/notes/dse/mc/0N/<year>_q<N>.png, combined.pdf, N.k.pdf    (sections 1-4)
   paper2notes/notes/dse/lq/0N/<year>-q<N>.png, combined.pdf, N.k.pdf
   the QUIZ_KEYS and PAPER_LOS lines of paper2notes/notes/book1/js/checks.js
 
-combined.pdf holds every item classified to the section (the whole-chapter bank);
-N.k.pdf holds the items shown on page N.k. LQ pages are scaled to 1400 px wide and
-palette-compressed so the snapshot stays small; they remain readable at A4.
+combined.pdf holds every manifest-approved item classified to the section (the
+whole-chapter bank); N.k.pdf holds the items shown on page N.k. LQ pages are
+scaled to 1400 px wide and palette-compressed so the snapshot stays small; they
+remain readable at A4.
 
 Run from anywhere:  python3 -I paper2notes/notes/_source/book1-dse/build_snapshot.py
 Needs Pillow and PyMuPDF (both in paper2db/requirements.txt).
@@ -35,6 +40,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
 STAGING = REPO / "paper2db" / "qb-web-ui-staging"
 CATALOG = REPO / "paper2db" / "metadata" / "qb-catalog"
+PUBLIC_MANIFEST = REPO / "paper2notes" / "assets" / "public-crops.manifest.json"
 NOTES = REPO / "paper2notes" / "notes"
 DSE = NOTES / "dse"
 CHECKS = NOTES / "book1" / "js" / "checks.js"
@@ -59,9 +65,35 @@ def lq_name(year, q):
     return f"{year}-q{q}.png"
 
 
+def public_mc_identities():
+    """(year, question) pairs the website manifest approves for Book 1's MC crops."""
+    manifest = json.loads(PUBLIC_MANIFEST.read_text())
+    return {
+        (str(asset["source_identity"]["year"]), int(asset["source_identity"]["question"]))
+        for asset in manifest["assets"]
+        if asset.get("category") == "dse-mc-crop"
+        and asset["source_identity"].get("role") == "question"
+    }
+
+
 def load():
     decks = json.loads((HERE / "decks.json").read_text())
-    mc = {f"{it['year']}-{it['question']}": it for it in json.loads((CATALOG / "dse-mc" / "index.json").read_text())}
+    approved = public_mc_identities()
+    catalog_mc = {
+        f"{it['year']}-{it['question']}": it
+        for it in json.loads((CATALOG / "dse-mc" / "index.json").read_text())
+    }
+    mc = {
+        pid: it for pid, it in catalog_mc.items()
+        if (str(it["year"]), int(it["question"])) in approved
+    }
+    referenced = [ref["id"] for deck in decks["pages"].values() for ref in deck.get("mc", [])]
+    unknown = sorted({pid for pid in referenced if pid not in catalog_mc})
+    if unknown:
+        sys.exit(f"decks.json MC references missing from the catalog: {', '.join(unknown)}")
+    unapproved = sorted({pid for pid in referenced if pid not in mc})
+    if unapproved:
+        sys.exit(f"decks.json MC references not approved in {PUBLIC_MANIFEST}: {', '.join(unapproved)}")
     lq_rows = json.loads((CATALOG / "dse-lq" / "index.json").read_text())
     lq_rows = lq_rows["items"] if isinstance(lq_rows, dict) else lq_rows
     lq = {it["id"].replace("-q", "-"): it for it in lq_rows}

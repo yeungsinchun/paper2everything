@@ -1,5 +1,5 @@
 {
-  "totalItems": 537,
+  "totalItems": 573,
   "years": [
     "2012",
     "2013",
@@ -16,10 +16,12 @@
     "2024",
     "2025",
     "2026",
-    "pp"
+    "pp",
+    "sap"
   ],
   "yearCounts": {
     "pp": 36,
+    "sap": 36,
     "2012": 36,
     "2013": 36,
     "2014": 33,
@@ -37,43 +39,43 @@
     "2026": 33
   },
   "sectionCounts": {
-    "1": 13,
+    "1": 14,
     "2": 12,
-    "4": 19,
-    "5": 27,
-    "6": 33,
+    "4": 21,
+    "5": 29,
+    "6": 38,
     "8": 17,
-    "7": 21,
-    "9": 20,
-    "11": 8,
-    "16": 25,
-    "13": 26,
-    "14": 26,
-    "15": 27,
+    "7": 22,
+    "9": 21,
+    "11": 9,
+    "16": 26,
+    "13": 28,
+    "14": 27,
+    "15": 29,
     "18": 13,
-    "19": 21,
-    "20": 29,
-    "21": 43,
-    "22": 24,
-    "23": 27,
-    "24": 25,
-    "25": 17,
-    "27": 12,
-    "3": 15,
+    "19": 23,
+    "20": 31,
+    "21": 45,
+    "22": 27,
+    "23": 29,
+    "24": 26,
+    "25": 18,
+    "27": 13,
+    "3": 16,
+    "17": 5,
+    "26": 17,
     "10": 11,
-    "12": 14,
-    "26": 16,
-    "17": 4
+    "12": 14
   },
-  "missingAnswer": 5,
-  "missingPercentage": 69,
+  "missingAnswer": 41,
+  "missingPercentage": 105,
   "uncertain": 0,
   "imageStats": {
-    "count": 537,
-    "originalMB": 53.14,
-    "optimizedPngMB": 23.82,
-    "webpMB": 12.99,
-    "combinedMB": 36.82
+    "count": 573,
+    "originalMB": 54.99,
+    "optimizedPngMB": 24.56,
+    "webpMB": 13.79,
+    "combinedMB": 38.36
   },
   "pipeline": {
     "stages": [
@@ -82,11 +84,11 @@
       "keys"
     ],
     "source": "paper/mc/*p1a.pdf + paper/ans/*ans.pdf",
-    "classifications": "metadata/mc/llm_classifications.json (573 MC total; sap not staged)"
+    "classifications": "metadata/mc/llm_classifications.json (573 MC total; sap staged via overrides_sap.json)"
   },
   "warningsSummary": {
-    "missingAnswer": 5,
-    "missingPercentage": 69,
+    "missingAnswer": 41,
+    "missingPercentage": 105,
     "uncertain": 0
   }
 }
