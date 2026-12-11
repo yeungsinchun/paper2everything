@@ -931,15 +931,16 @@ def publish_catalog(
 
 def staging_mode(out_dir: Path, crop_dir: Path) -> bool:
     """Reject a half-staging invocation; report whether this run publishes the catalog."""
-    staged_items = out_dir.resolve() == STAGING_ITEMS.resolve()
-    staged_crops = crop_dir.resolve().is_relative_to(STAGING_ROOT.resolve())
-    if staged_items != staged_crops:
+    root = STAGING_ROOT.resolve()
+    out_dir, crop_dir = out_dir.resolve(), crop_dir.resolve()
+    staging_run = out_dir == STAGING_ITEMS and crop_dir == STAGING_ITEMS.parent / "crops"
+    if not staging_run and (out_dir.is_relative_to(root) or crop_dir.is_relative_to(root)):
         raise SystemExit(
             "Publish the tracked QB catalog only together with its crops: pass "
             "--out qb-web-ui-staging/qb/items and --crop-dir qb-web-ui-staging/qb/crops, "
             "or neither."
         )
-    return staged_items
+    return staging_run
 
 
 def main() -> None:
@@ -951,12 +952,8 @@ def main() -> None:
     parser.add_argument("--only-bank", default=None)
     args = parser.parse_args()
 
-    out_dir = Path(args.out)
-    if not out_dir.is_absolute():
-        out_dir = ROOT / out_dir
-    crop_dir = Path(args.crop_dir)
-    if not crop_dir.is_absolute():
-        crop_dir = ROOT / crop_dir
+    out_dir = (ROOT / args.out).resolve()
+    crop_dir = (ROOT / args.crop_dir).resolve()
     staging_run = staging_mode(out_dir, crop_dir)
 
     qb_root = find_qb_root(args.qb_root)

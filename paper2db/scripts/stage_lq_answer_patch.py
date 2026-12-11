@@ -28,7 +28,7 @@ STAGING = ROOT / "qb-web-ui-staging" / "dse-lq"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from preprocess_lq_answers import upright_answer_crop  # noqa: E402
-from stage_lq_qb_web_ui import publish_catalog  # noqa: E402
+from stage_lq_qb_web_ui import copy_to_sections, load_catalog, publish_catalog  # noqa: E402
 from pointers import record_crop_hashes  # noqa: E402
 
 
@@ -46,10 +46,7 @@ def main() -> None:
     args = parser.parse_args()
 
     manifest_path = STAGING / "manifest.json"
-    if not manifest_path.is_file():
-        sys.exit(f"Missing local staging manifest {manifest_path}; run scripts/stage_lq_qb_web_ui.py first.")
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    sections_by_num = {s["section"]: s for s in manifest["sections"]}
+    manifest = load_catalog()
     patched = 0
     patched_ids: set[str] = set()
     written: list[Path] = []
@@ -60,13 +57,10 @@ def main() -> None:
         if not src.is_file():
             continue
         name = f"{item['year']}-q{item['question']}-ans.png"
-        save_optimized(src, STAGING / "crops" / name, name)
-        written.append(STAGING / "crops" / name)
-        for num in item["all_sections"]:
-            folder = sections_by_num.get(num, {}).get("staging_dir")
-            if folder and (STAGING / folder).is_dir():
-                save_optimized(src, STAGING / folder / name, name)
-                written.append(STAGING / folder / name)
+        dest = STAGING / "crops" / name
+        save_optimized(src, dest, name)
+        written.append(dest)
+        written.extend(copy_to_sections(STAGING, dest, item["all_sections"]))
         item["answer_crop"] = f"crops/{name}"
         item["answer_exists"] = True
         item["missing_flags"]["answer"] = False
@@ -80,10 +74,10 @@ def main() -> None:
     counts["answers_exist"] = sum(1 for i in items if i["answer_exists"])
     counts["answers_missing"] = len(items) - counts["answers_exist"]
     manifest["missing"]["answers"] = sorted(i["id"] for i in items if not i["answer_exists"])
-    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if patched_ids:
+        manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         publish_catalog(manifest, patched_ids)
-    record_crop_hashes(written)
+        record_crop_hashes(written)
     print(f"patched {patched} items; answers_exist={counts['answers_exist']} missing={counts['answers_missing']}")
 
 

@@ -64,13 +64,13 @@ All **46 QB banks** (7,692 PNG files: 3,846 question + 3,846 answer crops, 266.2
 
 ## Excluded Inventory and Retention Recommendation
 
-No excluded asset is placed in `assets[]`, baked into the Cloud Run image, or deleted from Git or GCS:
+No excluded asset is placed in `assets[]`, baked into the Cloud Run image, or deleted from GCS:
 
 | Excluded group | Location | Count | GCS bucket | Status & retention recommendation |
 |---|---|---:|---|---|
 | Publisher QB originals | `paper2db/qb/`, `paper2db/qb-pdf/` (gitignored) | 0 tracked, 0 in GCS | None | Already absent from Git and GCS; keep local-only. |
 | Private DSE source exam PDFs | `paper2db/paper/{mc,lq,ans}/*.pdf` | 63 files (63 unique) | `p2e-originals-152505675251` | Preserved in place; never bake into public image. Retain in private originals bucket unless explicitly approved for disposal. |
-| Unpublished QB / DSE staging | `paper2db/qb-web-ui-staging/**` | 9,424 binary paths (9,029 unique: 277 shared with public build, 8,752 storage-only) | `p2e-derived-152505675251` | Preserved in the single private derived bucket and in Git for catalog producers and `quiz-store-audit.mjs`; never baked into the public Cloud Run image. No objects are deleted. |
+| Unpublished QB / DSE staging | `paper2db/qb-web-ui-staging/**` | 9,424 binary paths (9,029 unique: 277 shared with public build, 8,752 storage-only) | `p2e-derived-152505675251` | Preserved in the private derived bucket. Git retains the metadata and crop fingerprints in `paper2db/metadata/qb-catalog/`, not the staging binaries. Fetch needed crops with `paper2db/scripts/fetch_staging_crops.py`. Never bake staging crops into the public Cloud Run image. No objects are deleted. |
 
 ## Paper 2 Electives (E01–E04 / PR #177) Delivery Contract
 

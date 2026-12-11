@@ -250,6 +250,17 @@ def load_crop_inventory() -> dict[str, str]:
     return inventory
 
 
+def require_verified_crop(path: Path, staging_root: Path, inventory: dict[str, str]) -> None:
+    rel = path.relative_to(staging_root).as_posix()
+    expected = inventory.get(rel)
+    if expected is None:
+        raise PointerError(f"No catalog fingerprint for {rel}")
+    if not path.is_file():
+        raise PointerError(f"Missing local staging crop: {path}; fetch or regenerate it first")
+    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise PointerError(f"Local crop differs from catalog; preserve and review {path}")
+
+
 def record_crop_hashes(paths: list[Path], removed: list[Path] = ()) -> int:
     """Record SHA-256 for staging crop files, keeping every other catalog entry."""
     inventory = load_crop_inventory()

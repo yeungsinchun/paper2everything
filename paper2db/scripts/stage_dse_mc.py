@@ -55,7 +55,7 @@ ANSWER_OVERRIDES = ROOT / "scripts" / "answer_key_overrides.json"
 YEARS = [str(y) for y in range(2012, 2027)] + ["pp"]
 # SECTIONS map from classify_mc_llm.py
 sys.path.insert(0, str(ROOT / "scripts"))
-from pointers import record_crop_hashes  # noqa: E402
+from pointers import load_crop_inventory, record_crop_hashes  # noqa: E402
 
 try:
     from classify_mc_llm import SECTIONS
@@ -170,21 +170,26 @@ def verify_staged_answers_current(index_path=None):
         )
     return not drift
 
-def write_catalog(items):
-    """Write the tracked MC catalog index, keeping records this run did not restage."""
+def write_catalog(items, written):
+    """Write tracked MC records using the crop inventory, not local availability."""
     previous = {}
     if CATALOG_INDEX.is_file():
         previous = {it["id"]: it for it in json.loads(CATALOG_INDEX.read_text(encoding="utf-8"))}
+    inventory = load_crop_inventory()
+    regenerated = set(written)
     catalog = []
     for item in items:
         old = previous.get(item["id"])
-        if old and not item["image"]["pngExists"] and old["image"].get("pngExists"):
-            item = {
-                **item,
-                "image": old["image"],
-                "warnings": [w for w in item["warnings"] if w != "missing_crop"],
-            }
-        catalog.append(item)
+        image = dict(item["image"])
+        for fmt in ("png", "webp"):
+            image[f"{fmt}Exists"] = f"dse-mc/{image[fmt]}" in inventory
+        if STAGING / image["png"] not in regenerated:
+            dimensions = old["image"] if old and image["pngExists"] else {}
+            image.update(width=dimensions.get("width"), height=dimensions.get("height"))
+        warnings = [w for w in item["warnings"] if w != "missing_crop"]
+        if not (image["pngExists"] and image["webpExists"]):
+            warnings.append("missing_crop")
+        catalog.append({**item, "image": image, "warnings": warnings})
     CATALOG_INDEX.parent.mkdir(parents=True, exist_ok=True)
     CATALOG_INDEX.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {CATALOG_INDEX} with {len(catalog)} items")
@@ -237,12 +242,12 @@ def optimize_images():
             im_p.close()
     print(f"Optimized {count} images:")
     print(f"  original PNG total: {total_orig/1024/1024:.1f} MB")
-    print(f"  optimized palette PNG total: {total_png/1024/1024:.1f} MB ({total_png/total_orig:.0%} of original)")
-    print(f"  WebP total: {total_webp/1024/1024:.1f} MB ({total_webp/total_orig:.0%} of original)")
+    print(f"  optimized palette PNG total: {total_png/1024/1024:.1f} MB ({total_png/total_orig if total_orig else 0:.0%} of original)")
+    print(f"  WebP total: {total_webp/1024/1024:.1f} MB ({total_webp/total_orig if total_orig else 0:.0%} of original)")
     print(f"  combined staged: {(total_png+total_webp)/1024/1024:.1f} MB")
     return count, total_orig, total_png, total_webp, written
 
-def build_metadata(count, total_orig, total_png, total_webp):
+def build_metadata(count, total_orig, total_png, total_webp, written):
     classifications = load_classifications()
     answer_keys = load_answer_keys()
     # filter to YEARS
@@ -337,7 +342,7 @@ def build_metadata(count, total_orig, total_png, total_webp):
     # Write index.json
     (STAGING / "index.json").write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {STAGING/'index.json'} with {len(items)} items")
-    write_catalog(items)
+    write_catalog(items, written)
 
     # sections.json
     sections_list = []
@@ -455,7 +460,7 @@ def main():
     count, total_orig, total_png, total_webp, written = optimize_images()
     changed = record_crop_hashes(written)
     print(f"Recorded {changed} new crop fingerprints in the tracked catalog")
-    build_metadata(count, total_orig, total_png, total_webp)
+    build_metadata(count, total_orig, total_png, total_webp, written)
     print(f"Done staging to {STAGING}")
     if not verify_staged_answers_current():
         raise SystemExit(1)

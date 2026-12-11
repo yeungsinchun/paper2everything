@@ -43,6 +43,9 @@ LQ_WIDTH = 1400
 A4 = pymupdf.paper_rect("a4")
 MARGIN = 40
 
+sys.path.insert(0, str(REPO / "paper2db" / "scripts"))
+from pointers import PointerError, load_crop_inventory, require_verified_crop
+
 
 def year_key(year):
     return (0, year) if year.isdigit() else (1, year)
@@ -123,15 +126,17 @@ def pdf_from_images(title, entries, out):
 
 
 def require_local_crops(mc, lq):
-    """Fail before removing published files if the local staging tree is incomplete."""
+    """Fail before removing published files if a required crop is missing or unverified."""
     sections = set(SECTIONS)
     paths = [STAGING / "dse-mc" / it["image"]["png"] for it in mc.values()
              if sections.intersection(it["sections"]) and not it["answer"].get("deleted")]
     paths += [lq_source(it) for it in lq.values() if sections.intersection(it["all_sections"])]
-    missing = [str(path) for path in paths if not path.is_file()]
-    if missing:
-        sys.exit("Missing local staging crops; run the pipeline and DSE staging scripts first.\n"
-                 + "\n".join(missing))
+    inventory = load_crop_inventory()
+    try:
+        for path in paths:
+            require_verified_crop(path, STAGING, inventory)
+    except PointerError as exc:
+        sys.exit(str(exc))
 
 
 def main():

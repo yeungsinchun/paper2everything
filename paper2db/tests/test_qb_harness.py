@@ -10,11 +10,14 @@ and every answer pointer resolves to a real item and a cataloged answer file.
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import re
 import sys
 import tempfile
 import unittest
+import zipfile
+from xml.sax.saxutils import escape
 from collections import Counter
 from pathlib import Path
 from unittest import mock
@@ -535,28 +538,37 @@ class StagingModeTests(unittest.TestCase):
                     qb_items.staging_mode(items, local_crops)
                 with self.assertRaises(SystemExit):
                     qb_items.staging_mode(local_items, crops)
+                with self.assertRaises(SystemExit):
+                    qb_items.staging_mode(items, crops.with_name("preview"))
                 self.assertFalse(qb_items.staging_mode(local_items, local_crops))
 
-    def test_main_rejects_half_staging_options_before_writing(self) -> None:
+    def test_main_rejects_noncanonical_staging_options_before_writing(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
-            items, _ = self.staging_paths(root)
+            items, crops = self.staging_paths(root)
+            local_items = root / "qb-pdf" / "items"
             local_crops = root / "qb-pdf" / "crops"
             with (
                 mock.patch.object(qb_items, "STAGING_ROOT", root / "qb-web-ui-staging"),
                 mock.patch.object(qb_items, "STAGING_ITEMS", items),
-                mock.patch.object(
-                    sys,
-                    "argv",
-                    ["qb_items.py", "--out", str(items), "--crop-dir", str(local_crops)],
-                ),
             ):
-                with self.assertRaisesRegex(SystemExit, "Publish the tracked QB catalog only together"):
-                    qb_items.main()
-            self.assertFalse(items.exists())
-            self.assertFalse(local_crops.exists())
+                for out, crop_dir in (
+                    (items, local_crops), (local_items, crops),
+                    (items, crops.with_name("preview")),
+                    (items.with_name("preview-items"), crops),
+                    (items.with_name("preview-items"), crops.with_name("preview")),
+                ):
+                    with self.subTest(out=out, crop_dir=crop_dir), mock.patch.object(
+                        sys, "argv", ["qb_items.py", "--out", str(out), "--crop-dir", str(crop_dir)]
+                    ):
+                        with self.assertRaisesRegex(SystemExit, "Publish the tracked QB catalog only together"):
+                            qb_items.main()
+                    self.assertFalse(out.exists())
+                    self.assertFalse(crop_dir.exists())
 
-    def test_main_publishes_catalog_when_both_staging_paths_match(self) -> None:
+    def test_main_publishes_catalog_and_actual_crop_hashes_when_both_paths_match(self) -> None:
+        import pymupdf
+
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp).resolve()
             staging = root / "qb-web-ui-staging"
@@ -569,20 +581,42 @@ class StagingModeTests(unittest.TestCase):
                 encoding="utf-8",
             )
             (catalog / "crop-sha256.json").write_text("{}", encoding="utf-8")
+            qb_root = root / "qb"
+            pdf_root = root / "qb-pdf"
+            code = "PHY1110101"
+            bank = "QB_101"
+            source = qb_root / bank / "1_ch01_MC_e.docx"
+            source.parent.mkdir(parents=True)
+            question = f"<code={code}><lvl=easy><part=core><type=mc><mark=1><bk=1><ch=01><content>"
+            with zipfile.ZipFile(source, "w") as docx:
+                text = escape(question + "A sample question. -- ans -- B -- ans end -- <end>")
+                docx.writestr("word/document.xml", f'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:r><w:t>{text}</w:t></w:r></w:p></w:document>')
+            pdf = pdf_root / bank / "1_ch01_MC_e.pdf"
+            pdf.parent.mkdir(parents=True)
+            with pymupdf.open() as doc:
+                page = doc.new_page(width=320, height=240)
+                page.insert_text((20, 25), f"<code={code}>")
+                page.insert_text((20, 45), "A sample question.")
+                page.insert_text((20, 90), "-- ans --")
+                page.insert_text((20, 110), "B")
+                doc.save(pdf)
             with (
                 mock.patch.object(qb_items, "STAGING_ROOT", staging),
                 mock.patch.object(qb_items, "STAGING_ITEMS", items),
                 mock.patch.object(qb_items, "CATALOG_ITEMS", catalog_items),
                 mock.patch.object(pointers, "CATALOG", catalog),
                 mock.patch.object(pointers, "STAGING_ROOT", staging),
-                mock.patch.object(qb_items, "find_qb_root", return_value=root / "qb"),
+                mock.patch.object(qb_items, "tool_versions", return_value={}),
+                mock.patch.object(qb_items, "load_source_manifest_info", return_value=None),
                 mock.patch.object(
                     sys,
                     "argv",
                     [
                         "qb_items.py",
+                        "--qb-root",
+                        str(qb_root),
                         "--pdf-root",
-                        str(root / "qb-pdf"),
+                        str(pdf_root),
                         "--out",
                         str(items),
                         "--crop-dir",
@@ -592,10 +626,15 @@ class StagingModeTests(unittest.TestCase):
             ):
                 qb_items.main()
             published = load(catalog_items / "index.json")
-            self.assertTrue((items / "index.json").is_file())
-            self.assertTrue(crops.is_dir())
-        self.assertEqual(published["total"], 0)
-        self.assertNotEqual(published["generated_at"], "old")
+            self.assertEqual(published["total"], 1)
+            self.assertEqual(published["items"][0]["id"], code)
+            self.assertTrue(published["items"][0]["has_crop"])
+            self.assertEqual(load(items / "index.json"), published)
+            record = load(catalog_items / f"{bank}.json")["items"][0]
+            self.assertEqual(record["images"], {"stem": [f"crops/{code}.png"], "answer": [f"crops/{code}.ans.png"]})
+            expected = {f"qb/crops/{name}": hashlib.sha256((crops / name).read_bytes()).hexdigest()
+                        for name in (f"{code}.png", f"{code}.ans.png")}
+            self.assertEqual(load(catalog / "crop-sha256.json"), expected)
 
 
 class AnswerPointerTests(unittest.TestCase):

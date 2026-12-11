@@ -1,6 +1,7 @@
 """The committed dse-mc staging must match a fresh keys run."""
 from __future__ import annotations
 
+import hashlib
 import importlib.machinery
 import importlib.util
 import json
@@ -89,42 +90,75 @@ class TestStagedAnswersFreshness(unittest.TestCase):
             ):
                 self.assertFalse(stage.verify_staged_answers_current())
 
-    def test_catalog_write_keeps_restaged_answers_and_untouched_image_facts(self) -> None:
-        restaged = {
-            "id": "dse-mc-2018-1",
-            "image": {
-                "png": "crops/2018/q01.png",
-                "webp": "crops/2018/q01.webp",
-                "pngExists": False,
-                "webpExists": False,
-                "width": None,
-                "height": None,
-            },
-            "warnings": ["missing_crop"],
-            "answer": {"option": "B", "percentage": 40, "deleted": False, "missing": False},
-        }
-        catalogued = {
-            **restaged,
-            "image": {
-                "png": "crops/2018/q01.png",
-                "webp": "crops/2018/q01.webp",
-                "pngExists": True,
-                "webpExists": True,
-                "width": 1049,
-                "height": 687,
-            },
-            "warnings": [],
-            "answer": {"option": "A", "percentage": 55, "deleted": False, "missing": False},
-        }
+    def test_keys_only_and_partial_crop_refresh_preserve_catalogued_images(self) -> None:
+        from PIL import Image
+        import pointers
+
         with tempfile.TemporaryDirectory() as tmp:
-            index = Path(tmp) / "index.json"
-            index.write_text(json.dumps([catalogued]), encoding="utf-8")
-            with mock.patch.object(stage, "CATALOG_INDEX", index):
-                stage.write_catalog([restaged])
-            written = json.loads(index.read_text(encoding="utf-8"))
-        self.assertEqual(written[0]["answer"], restaged["answer"])
-        self.assertEqual(written[0]["image"], catalogued["image"])
-        self.assertEqual(written[0]["warnings"], [])
+            root = Path(tmp).resolve()
+            staging_root = root / "qb-web-ui-staging"
+            staging = staging_root / "dse-mc"
+            catalog = root / "qb-catalog"
+            index = catalog / "index.json"
+            catalog.mkdir()
+            recon = root / "recon"
+            classifications = root / "classifications.json"
+            keys = root / "keys.json"
+            prior = []
+            inventory = {}
+            for q in range(1, 5):
+                image = {"width": 1049, "height": 687}
+                for fmt in ("png", "webp"):
+                    rel = f"crops/2018/q{q:02d}.{fmt}"
+                    image[fmt] = rel
+                    image[f"{fmt}Exists"] = True
+                    inventory[f"dse-mc/{rel}"] = "a" * 64
+                prior.append({"id": f"dse-mc-2018-{q}", "image": image,
+                              "answer": {"option": "A"}, "warnings": []})
+            index.write_text(json.dumps(prior))
+            inventory_path = catalog / "crop-sha256.json"
+            inventory_path.write_text(json.dumps(inventory))
+            classifications.write_text(json.dumps([
+                {"Year": 2018, "Question": q, "sections": [5]} for q in range(1, 5)
+            ]))
+            keys.write_text(json.dumps({"2018": {
+                str(q): {"Correct Option": "B", "Correct percentage": 40} for q in range(1, 5)
+            }}))
+            with (
+                mock.patch.object(stage, "STAGING", staging),
+                mock.patch.object(stage, "CATALOG_INDEX", index),
+                mock.patch.object(stage, "RECON_MC", recon),
+                mock.patch.object(stage, "METADATA_MC", classifications),
+                mock.patch.object(stage, "ANSWER_KEYS", keys),
+                mock.patch.object(stage, "ANSWER_OVERRIDES", root / "no-overrides.json"),
+                mock.patch.object(stage, "YEARS", ["2018"]),
+                mock.patch.object(pointers, "CATALOG", catalog),
+                mock.patch.object(pointers, "STAGING_ROOT", staging_root),
+                mock.patch.object(sys, "argv", ["stage_dse_mc.py"]),
+            ):
+                stage.main()
+                refreshed = json.loads(index.read_text())
+                self.assertEqual([it["image"] for it in refreshed], [it["image"] for it in prior])
+                self.assertTrue(all(it["answer"]["option"] == "B" for it in refreshed))
+                self.assertTrue(all("missing_crop" not in it["warnings"] for it in refreshed))
+                self.assertEqual(json.loads(inventory_path.read_text()), inventory)
+
+                local = staging / "crops" / "2018"
+                local.mkdir(parents=True)
+                Image.new("RGB", (20, 10)).save(local / "q02.png")
+                Image.new("RGB", (20, 10)).save(local / "q03.webp")
+                (recon / "2018").mkdir(parents=True)
+                Image.new("RGB", (60, 30)).save(recon / "2018" / "q4.png")
+                stage.main()
+                refreshed = json.loads(index.read_text())
+                self.assertEqual([it["image"] for it in refreshed[:3]], [it["image"] for it in prior[:3]])
+                self.assertTrue(all("missing_crop" not in it["warnings"] for it in refreshed))
+                self.assertEqual((refreshed[3]["image"]["width"], refreshed[3]["image"]["height"]), (60, 30))
+                saved_hashes = json.loads(inventory_path.read_text())
+                for fmt in ("png", "webp"):
+                    rel = f"dse-mc/crops/2018/q04.{fmt}"
+                    inventory[rel] = hashlib.sha256((staging_root / rel).read_bytes()).hexdigest()
+                self.assertEqual(saved_hashes, inventory)
 
     def test_missing_answer_keys_fail_closed(self) -> None:
         staged = [

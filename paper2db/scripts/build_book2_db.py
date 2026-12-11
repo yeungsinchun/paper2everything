@@ -28,6 +28,8 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from pointers import PointerError, load_crop_inventory, require_verified_crop
+
 ROOT = Path(__file__).resolve().parents[1]
 STAGING = ROOT / "qb-web-ui-staging"
 CATALOG = ROOT / "metadata" / "qb-catalog"
@@ -81,10 +83,12 @@ def bottom_ink(path: Path) -> bool:
     return bool((rows < 120).mean() > 0.0015)
 
 
-def crop_info(rel: str | None):
+def crop_info(rel: str | None, inventory: dict[str, str]):
     if not rel:
         return None
-    size = png_size(STAGING / rel)
+    path = STAGING / rel
+    require_verified_crop(path, STAGING, inventory)
+    size = png_size(path)
     return {"path": rel, "exists": size is not None, "width": size[0] if size else None,
             "height": size[1] if size else None}
 
@@ -93,7 +97,7 @@ def scoped(sections):
     return [s for s in sections if s in SECTIONS]
 
 
-def dse_mc_records():
+def dse_mc_records(inventory):
     for it in json.loads((CATALOG / "dse-mc" / "index.json").read_text()):
         secs = scoped(it["sections"])
         if not secs:
@@ -103,7 +107,7 @@ def dse_mc_records():
             "id": it["id"], "source": "dse", "kind": "mc", "subtype": "mc",
             "year": str(it["year"]), "question": it["question"], "marks": it.get("marks", 1),
             "section": secs[0], "sections": secs, "chapter": None,
-            "crop": crop_info(f"dse-mc/{it['image']['png']}"),
+            "crop": crop_info(f"dse-mc/{it['image']['png']}" if it["image"]["pngExists"] else None, inventory),
             "answer_crop": None,
             "key": ans.get("option"), "key_percentage": ans.get("percentage"),
             "key_deleted": bool(ans.get("deleted")),
@@ -112,7 +116,7 @@ def dse_mc_records():
         }
 
 
-def dse_lq_records():
+def dse_lq_records(inventory):
     """DSE LQ rows. Sections come from the tracked classification decisions
     (metadata/lq/llm_classifications.json, sections[0] = primary), not from the
     staged manifest, whose section assignment drifted from those decisions."""
@@ -130,8 +134,8 @@ def dse_lq_records():
             "id": f"dse-lq-{it['id']}", "source": "dse", "kind": "lq", "subtype": "lq",
             "year": it["year"], "question": it["question"], "marks": None,
             "section": primary, "sections": secs, "chapter": None,
-            "crop": crop_info(f"dse-lq/{it['crop']}"),
-            "answer_crop": crop_info(f"dse-lq/{it['answer_crop']}") if it.get("answer_exists") else None,
+            "crop": crop_info(f"dse-lq/{it['crop']}" if it["crop_exists"] else None, inventory),
+            "answer_crop": crop_info(f"dse-lq/{it['answer_crop']}" if it.get("answer_exists") else None, inventory),
             "key": None, "key_percentage": None, "key_deleted": False,
             "reason": it.get("reason", ""), "preview": "",
             "warnings": [k for k, v in it.get("missing_flags", {}).items() if v],
@@ -139,7 +143,7 @@ def dse_lq_records():
         }
 
 
-def qb_records():
+def qb_records(inventory):
     for bank in QB_BANKS:
         data = json.loads((CATALOG / "qb" / "items" / f"{bank}.json").read_text())
         for it in data["items"]:
@@ -151,8 +155,8 @@ def qb_records():
                 "subtype": it["type"], "year": None, "question": it["seq"], "marks": it.get("marks"),
                 "section": CHAPTER_SECTION.get(chapter), "sections": [CHAPTER_SECTION[chapter]] if chapter in CHAPTER_SECTION else [],
                 "chapter": chapter, "bank": it["bank"], "level": it.get("level"), "part": it.get("part"),
-                "crop": crop_info(f"qb/{stem[0]}") if stem else None,
-                "answer_crop": crop_info(f"qb/{it['images']['answer'][0]}") if it["images"].get("answer") else None,
+                "crop": crop_info(f"qb/{stem[0]}" if stem else None, inventory),
+                "answer_crop": crop_info(f"qb/{it['images']['answer'][0]}" if it["images"].get("answer") else None, inventory),
                 "key": ans.get("key"), "key_percentage": None, "key_deleted": False,
                 "answer_status": ans.get("status"),
                 "reason": "", "preview": (it["stem"].get("text") or "")[:160],
@@ -201,7 +205,11 @@ def audit(records):
 
 
 def main():
-    records = [*dse_mc_records(), *dse_lq_records(), *qb_records()]
+    inventory = load_crop_inventory()
+    try:
+        records = [*dse_mc_records(inventory), *dse_lq_records(inventory), *qb_records(inventory)]
+    except PointerError as exc:
+        sys.exit(str(exc))
     records.sort(key=lambda r: (r["source"], r["kind"], r["section"] or 0, str(r["year"] or ""), r["question"], r["id"]))
 
     counts = defaultdict(lambda: defaultdict(int))

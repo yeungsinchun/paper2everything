@@ -152,14 +152,28 @@ def with_catalogued_facts(item: dict, previous: dict) -> dict:
     return merged
 
 
+def load_catalog() -> dict:
+    return json.loads((CATALOG_LQ / "manifest.json").read_text(encoding="utf-8"))
+
+
+def copy_to_sections(staging: Path, source: Path, sections: list[int]) -> list[Path]:
+    written = []
+    for num in sections:
+        folder = SECTION_BY_NUM[num][1]
+        dest = staging / "sections" / f"{num:02d}_{folder}" / source.name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, dest)
+        written.append(dest)
+    return written
+
+
 def publish_catalog(manifest: dict, item_ids: set[str] | None = None) -> None:
     """Merge staged item records into the tracked dse-lq catalog.
 
     Only the records this run restaged are replaced, so a partial run keeps the
     catalog entries and crop fingerprints it never touched.
     """
-    catalog_path = CATALOG_LQ / "manifest.json"
-    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    catalog = load_catalog()
     by_id = {item["id"]: item for item in catalog["items"]}
     for item in manifest["items"]:
         if item_ids is not None and item["id"] not in item_ids:
@@ -291,6 +305,8 @@ def stage():
                 crop_exists = False
         else:
             missing_crop_list.append(qid)
+        if crop_exists:
+            written.extend(copy_to_sections(STAGING, dest_crop, all_secs))
 
         # answer crop
         ans_candidates = [
@@ -311,6 +327,8 @@ def stage():
                 ans_exists_flag = False
         else:
             missing_ans_list.append(qid)
+        if ans_exists_flag:
+            written.extend(copy_to_sections(STAGING, dest_ans, all_secs))
 
         # candidate performance
         note = (perf.get(year) or {}).get(str(q))
@@ -386,37 +404,6 @@ def stage():
             "count": count,
             "staging_dir": f"sections/{n:02d}_{folder}" if count>0 else None,
         })
-    # Keep only sections with count>0 for staging dir creation, but include all in manifest for completeness
-    # Also copy per-section crops to staging/sections for parity (optional)
-    for r in rows:
-        year = str(r["Year"])
-        q = int(r["Question"])
-        primary = int(r["Primary"])
-        all_secs = [int(x) for x in r["AllSections"].split(";") if x.strip().isdigit()]
-        # copy to every section listed (not only primary)
-        for sec in all_secs:
-            book, folder, name = SECTION_BY_NUM.get(sec, ("unknown","unknown","unknown"))
-            sec_dir = STAGING / "sections" / f"{sec:02d}_{folder}"
-            sec_dir.mkdir(parents=True, exist_ok=True)
-            src = STAGING / "crops" / f"{year}-q{q}.png"
-            if src.is_file():
-                dest = sec_dir / f"{year}-q{q}.png"
-                if not dest.is_file():
-                    try:
-                        shutil.copy2(src, dest)
-                        written.append(dest)
-                    except:
-                        pass
-            src_ans = STAGING / "crops" / f"{year}-q{q}-ans.png"
-            if src_ans.is_file():
-                dest_ans = sec_dir / f"{year}-q{q}-ans.png"
-                if not dest_ans.is_file():
-                    try:
-                        shutil.copy2(src_ans, dest_ans)
-                        written.append(dest_ans)
-                    except:
-                        pass
-
     # Write per-section index.json
     for sec_info in sections:
         n = sec_info["section"]
@@ -424,6 +411,7 @@ def stage():
             continue
         book, folder, name = SECTION_BY_NUM[n]
         sec_dir = STAGING / "sections" / f"{n:02d}_{folder}"
+        sec_dir.mkdir(parents=True, exist_ok=True)
         sec_items = [it for it in items if n in it["all_sections"]]
         sec_index = {
             "section": n,
