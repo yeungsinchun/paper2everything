@@ -423,6 +423,31 @@ test("dse-availability and quiz-store-audit pass using manifest without material
   assert.ok(audit.keys > 0);
 });
 
+test("a derived SAP quiz key cannot pass the public quiz audit", () => {
+  const tmp = mkdtempSync(join(tmpdir(), "sap-derived-key-"));
+  try {
+    const notesDir = join(tmp, "notes");
+    const book = join(notesDir, "book5");
+    mkdirSync(book, { recursive: true });
+    writeFileSync(
+      join(book, "sap.html"),
+      '<article class="quiz-slide" hidden id="dse-mc-sap-35"><img src="dse/mc/26/sap_q35.png"></article>\n' +
+        '<script src="quiz-data.js"></script>\n',
+    );
+    writeFileSync(
+      join(book, "quiz-data.js"),
+      'window.P2N_QUIZ = {\n  quizKeys: {"dse-mc-sap-35":{"option":"D"}},\n};\n',
+    );
+    const audit = auditAgainstStore({ notesDir, root: REPO_ROOT });
+    const keyProblems = audit.problems.filter((p) => p.kind.startsWith("dse-mc-key-"));
+    assert.deepEqual(keyProblems.map((p) => p.kind), ["dse-mc-key-unsupported"]);
+    assert.match(keyProblems[0].detail, /dse-mc-sap-35/);
+    assert.equal(audit.keys, 1);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
 function rewriteManifestFile(manifestPath, mutate) {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   mutate(manifest);

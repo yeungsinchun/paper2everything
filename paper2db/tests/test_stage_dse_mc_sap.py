@@ -177,6 +177,11 @@ class SapStagingBehaviorTests(unittest.TestCase):
                 self.assertTrue(record["image"]["pngExists"])
                 self.assertTrue(record["image"]["webpExists"])
                 self.assertNotIn("missing_crop", record["warnings"])
+                self.assertEqual(
+                    record["answer"],
+                    {"option": None, "percentage": None, "deleted": False, "missing": True},
+                )
+                self.assertIn("missing_answer", record["warnings"])
 
 
 if __name__ == "__main__":

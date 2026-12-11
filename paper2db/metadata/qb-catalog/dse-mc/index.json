@@ -1578,10 +1578,10 @@
       "height": 443
     },
     "answer": {
-      "option": "D",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -1589,6 +1589,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -1621,10 +1622,10 @@
       "height": 444
     },
     "answer": {
-      "option": "A",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -1632,6 +1633,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -1664,10 +1666,10 @@
       "height": 434
     },
     "answer": {
-      "option": "C",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -1675,6 +1677,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -1707,10 +1710,10 @@
       "height": 214
     },
     "answer": {
-      "option": "D",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -1718,6 +1721,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -1750,10 +1754,10 @@
       "height": 420
     },
     "answer": {
-      "option": "A",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -1761,6 +1765,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -1793,10 +1798,10 @@
       "height": 306
     },
     "answer": {
-      "option": "C",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -1804,6 +1809,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -1836,10 +1842,10 @@
       "height": 466
     },
     "answer": {
-      "option": "B",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -1847,6 +1853,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -1923,10 +1930,10 @@
       "height": 375
     },
     "answer": {
-      "option": "B",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -1934,6 +1941,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -1966,10 +1974,10 @@
       "height": 450
     },
     "answer": {
-      "option": "C",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -1977,6 +1985,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2009,10 +2018,10 @@
       "height": 306
     },
     "answer": {
-      "option": "B",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2020,6 +2029,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2052,10 +2062,10 @@
       "height": 213
     },
     "answer": {
-      "option": "C",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2063,6 +2073,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2095,10 +2106,10 @@
       "height": 240
     },
     "answer": {
-      "option": "A",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2106,6 +2117,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2138,10 +2150,10 @@
       "height": 398
     },
     "answer": {
-      "option": "A",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2149,6 +2161,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2225,10 +2238,10 @@
       "height": 798
     },
     "answer": {
-      "option": "A",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2236,6 +2249,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2268,10 +2282,10 @@
       "height": 535
     },
     "answer": {
-      "option": "C",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2279,6 +2293,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2311,10 +2326,10 @@
       "height": 329
     },
     "answer": {
-      "option": "C",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2322,6 +2337,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2354,10 +2370,10 @@
       "height": 466
     },
     "answer": {
-      "option": "A",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2365,6 +2381,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2397,10 +2414,10 @@
       "height": 285
     },
     "answer": {
-      "option": "A",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2408,6 +2425,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2440,10 +2458,10 @@
       "height": 190
     },
     "answer": {
-      "option": "A",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2451,6 +2469,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2483,10 +2502,10 @@
       "height": 260
     },
     "answer": {
-      "option": "D",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2494,6 +2513,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2526,10 +2546,10 @@
       "height": 491
     },
     "answer": {
-      "option": "D",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2537,6 +2557,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2569,10 +2590,10 @@
       "height": 377
     },
     "answer": {
-      "option": "D",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2580,6 +2601,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2612,10 +2634,10 @@
       "height": 356
     },
     "answer": {
-      "option": "C",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2623,6 +2645,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2655,10 +2678,10 @@
       "height": 195
     },
     "answer": {
-      "option": "D",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2666,6 +2689,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2698,10 +2722,10 @@
       "height": 405
     },
     "answer": {
-      "option": "B",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2709,6 +2733,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2741,10 +2766,10 @@
       "height": 699
     },
     "answer": {
-      "option": "A",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2752,6 +2777,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2784,10 +2810,10 @@
       "height": 670
     },
     "answer": {
-      "option": "A",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2795,6 +2821,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2827,10 +2854,10 @@
       "height": 573
     },
     "answer": {
-      "option": "D",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2838,6 +2865,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2870,10 +2898,10 @@
       "height": 437
     },
     "answer": {
-      "option": "D",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2881,6 +2909,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2913,10 +2942,10 @@
       "height": 436
     },
     "answer": {
-      "option": "B",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2924,6 +2953,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2956,10 +2986,10 @@
       "height": 262
     },
     "answer": {
-      "option": "D",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -2967,6 +2997,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -2999,10 +3030,10 @@
       "height": 242
     },
     "answer": {
-      "option": "B",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -3010,6 +3041,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -3042,10 +3074,10 @@
       "height": 260
     },
     "answer": {
-      "option": "D",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -3053,6 +3085,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },
@@ -3085,10 +3118,10 @@
       "height": 400
     },
     "answer": {
-      "option": "C",
+      "option": null,
       "percentage": null,
       "deleted": false,
-      "missing": false
+      "missing": true
     },
     "classification": {
       "uncertain": false,
@@ -3096,6 +3129,7 @@
     },
     "sourcePdf": "paper/mc/sapp1a.pdf",
     "warnings": [
+      "missing_answer",
       "missing_percentage"
     ]
   },

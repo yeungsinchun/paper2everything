@@ -67,7 +67,7 @@
     "10": 11,
     "12": 14
   },
-  "missingAnswer": 7,
+  "missingAnswer": 41,
   "missingPercentage": 105,
   "uncertain": 0,
   "imageStats": {
@@ -87,7 +87,7 @@
     "classifications": "metadata/mc/llm_classifications.json (573 MC total; sap staged via overrides_sap.json)"
   },
   "warningsSummary": {
-    "missingAnswer": 7,
+    "missingAnswer": 41,
     "missingPercentage": 105,
     "uncertain": 0
   }

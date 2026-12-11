@@ -75,11 +75,21 @@ def public_mc_identities():
 def load():
     decks = json.loads((HERE / "decks.json").read_text())
     approved = public_mc_identities()
-    mc = {
+    catalog_mc = {
         f"{it['year']}-{it['question']}": it
         for it in json.loads((CATALOG / "dse-mc" / "index.json").read_text())
+    }
+    mc = {
+        pid: it for pid, it in catalog_mc.items()
         if (str(it["year"]), int(it["question"])) in approved
     }
+    referenced = [ref["id"] for deck in decks["pages"].values() for ref in deck.get("mc", [])]
+    unknown = sorted({pid for pid in referenced if pid not in catalog_mc})
+    if unknown:
+        sys.exit(f"decks.json MC references missing from the catalog: {', '.join(unknown)}")
+    unapproved = sorted({pid for pid in referenced if pid not in mc})
+    if unapproved:
+        sys.exit(f"decks.json MC references not approved in {PUBLIC_MANIFEST}: {', '.join(unapproved)}")
     lq_rows = json.loads((CATALOG / "dse-lq" / "index.json").read_text())
     lq_rows = lq_rows["items"] if isinstance(lq_rows, dict) else lq_rows
     lq = {it["id"].replace("-q", "-"): it for it in lq_rows}

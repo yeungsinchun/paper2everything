@@ -55,6 +55,10 @@ ANSWER_OVERRIDES = ROOT / "scripts" / "answer_key_overrides.json"
 # This is the private catalog, not the website publication allowlist.
 YEARS = [str(y) for y in range(2012, 2027)] + ["pp", "sap"]
 
+# Papers with no official marking scheme. Their catalog answer stays unavailable
+# so the private derived options can never be published as graded keys.
+NO_OFFICIAL_KEY_YEARS = {"sap"}
+
 
 def source_pdf(year: str) -> str:
     """Source Paper 1A PDF path for a staged year label."""
@@ -131,8 +135,16 @@ def load_answer_overrides():
         for q_str, payload in qs.items()
     }
 
-def answer_record(key):
+def answer_record(key, year):
     key = key or {}
+    if str(year) in NO_OFFICIAL_KEY_YEARS:
+        # No marking scheme exists for this paper, so the store records no option.
+        return {
+            "option": None,
+            "percentage": None,
+            "deleted": bool(key.get("deleted")),
+            "missing": True,
+        }
     return {
         "option": key.get("Correct Option"),
         "percentage": key.get("Correct percentage"),
@@ -147,8 +159,11 @@ def expected_answers(previous):
     merged.update(load_answer_overrides())
     incomplete = []
     for item in previous:
+        year = str(item["year"])
+        if year in NO_OFFICIAL_KEY_YEARS:
+            continue
         old = item["answer"]
-        new = answer_record(merged.get((str(item["year"]), int(item["question"]))))
+        new = answer_record(merged.get((year, int(item["question"]))), year)
         if new["deleted"]:
             continue
         fields = []
@@ -179,7 +194,7 @@ def verify_staged_answers_current(index_path, expected):
     staged = json.loads(index_path.read_text(encoding="utf-8"))
     for item in staged:
         key = (str(item["year"]), int(item["question"]))
-        want_answer = answer_record(expected.get(key))
+        want_answer = answer_record(expected.get(key), key[0])
         if item["answer"] != want_answer:
             drift.append((item["id"], item["answer"], want_answer))
     for item_id, got, want_answer in drift:
@@ -286,7 +301,7 @@ def build_metadata(count, total_orig, total_png, total_webp, written, answer_key
             section_counts[sec] += 1
         if entry.get("uncertain"):
             uncertain += 1
-        answer = answer_record(answer_keys.get((year, q)))
+        answer = answer_record(answer_keys.get((year, q)), year)
         if answer["missing"]:
             missing_answer += 1
         if answer["percentage"] is None and not answer["deleted"]:
