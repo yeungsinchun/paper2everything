@@ -68,13 +68,17 @@ def load():
     return decks, mc, lq
 
 
-def lq_source(item):
+def lq_source(item, inventory):
     sec = item["primary_section"]
     name = f"{item['year']}-q{item['question']}.png"
-    folder = next((STAGING / "dse-lq" / "sections").glob(f"{sec:02d}_*"), None)
-    if folder is not None and (folder / name).is_file():
-        return folder / name
-    return STAGING / "dse-lq" / "crops" / name
+    section = f"dse-lq/sections/{sec:02d}_{item['primary_folder']}/{name}"
+    central = f"dse-lq/crops/{name}"
+    if section not in inventory:
+        return STAGING / central
+    preferred = STAGING / section
+    if not preferred.exists() and inventory.get(central) == inventory[section] and (STAGING / central).is_file():
+        return STAGING / central
+    return preferred
 
 
 def compress_lq(src, dst):
@@ -130,18 +134,21 @@ def require_local_crops(mc, lq):
     sections = set(SECTIONS)
     paths = [STAGING / "dse-mc" / it["image"]["png"] for it in mc.values()
              if sections.intersection(it["sections"]) and not it["answer"].get("deleted")]
-    paths += [lq_source(it) for it in lq.values() if sections.intersection(it["all_sections"])]
     inventory = load_crop_inventory()
+    lq_sources = {it["id"]: lq_source(it, inventory) for it in lq.values()
+                  if sections.intersection(it["all_sections"])}
+    paths.extend(lq_sources.values())
     try:
         for path in paths:
             require_verified_crop(path, STAGING, inventory)
     except PointerError as exc:
         sys.exit(str(exc))
+    return lq_sources
 
 
 def main():
     decks, mc, lq = load()
-    require_local_crops(mc, lq)
+    lq_sources = require_local_crops(mc, lq)
     keys = {}
     los = {}
     for sec in range(1, 5):
@@ -170,7 +177,7 @@ def main():
         for it in lq_items:
             dst = DSE / "lq" / f"{it['primary_section']:02d}" / lq_name(it["year"], it["question"])
             if not dst.exists():
-                compress_lq(lq_source(it), dst)
+                compress_lq(lq_sources[it["id"]], dst)
             entries.append((f"{str(it['year']).upper()} Q{it['question']}", Image.open(dst)))
         if entries:
             pdf_from_images(f"Book 1 section {sec} {SECTIONS[sec]}: DSE long questions", entries, DSE / "lq" / f"{sec:02d}" / "combined.pdf")

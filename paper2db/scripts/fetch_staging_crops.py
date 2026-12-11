@@ -90,10 +90,7 @@ def write_new(path: Path, data: bytes) -> None:
             temp_path.unlink(missing_ok=True)
 
 
-def fetch_crops(
-    inventory: dict[str, str], patterns: list[str], root: Path,
-    *, source_dir: Path | None = None,
-) -> tuple[int, int]:
+def fetch_crops(inventory: dict[str, str], patterns: list[str], root: Path) -> tuple[int, int]:
     selected = select_crops(inventory, patterns)
     missing: dict[str, list[str]] = defaultdict(list)
     # Check every selected destination before fetching. Never discard locally
@@ -107,14 +104,13 @@ def fetch_crops(
             missing[sha].append(name)
     if not missing:
         return len(selected), 0
-    token = None if source_dir is not None else subprocess.check_output(
+    token = subprocess.check_output(
         ["gcloud", "auth", "print-access-token"], text=True,
     ).strip()
 
     def fetch_one(entry: tuple[str, list[str]]) -> int:
         sha, names = entry
-        data = ((source_dir / KEY_PREFIX / sha).read_bytes() if source_dir is not None
-                else cloud_bytes(sha, token))
+        data = cloud_bytes(sha, token)
         if digest(data) != sha:
             raise ValueError(f"SHA-256 mismatch for {KEY_PREFIX}{sha}; no file written")
         for name in names:
@@ -129,12 +125,9 @@ def fetch_crops(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("patterns", nargs="+", help="staging-relative paths or quoted glob patterns")
-    parser.add_argument("--source-dir", type=Path, help="offline mirror containing v1/sha256/<hash>")
     args = parser.parse_args()
     try:
-        selected, fetched = fetch_crops(
-            load_crop_inventory(), args.patterns, STAGING_ROOT, source_dir=args.source_dir,
-        )
+        selected, fetched = fetch_crops(load_crop_inventory(), args.patterns, STAGING_ROOT)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"{exc}\n")
     print(f"Verified {selected} staging paths ({fetched} materialized).")

@@ -57,6 +57,7 @@ def mc_item(section):
 
 def lq_item(section):
     return {"id": "2020-q1", "year": "2020", "question": 1, "primary_section": section,
+            "primary_folder": {1: "01_Temperature_and_Heat_Transfer", 5: "05_Motion"}[section],
             "all_sections": [section], "crop": "crops/2020-q1.png", "crop_exists": True,
             "answer_crop": "crops/2020-q1-ans.png", "answer_exists": True}
 
@@ -70,13 +71,16 @@ class TestCatalogCropBuilders(unittest.TestCase):
             dse = root / "dse"
             checks = root / "checks.js"
             checks.write_text("  var PAPER_LOS = {};\n  var QUIZ_KEYS = {};\n")
-            write_json(root / "decks.json", {"pages": {}})
+            write_json(root / "decks.json", {"pages": {"1.1": {"lq": [{"id": "2020-1", "los": ["example"]}]}}})
             write_json(catalog / "dse-mc" / "index.json", [mc_item(1)])
             write_json(catalog / "dse-lq" / "index.json", {"items": [lq_item(1)]})
             mc = "dse-mc/crops/2020/q01.png"
             central = "dse-lq/crops/2020-q1.png"
             section = "dse-lq/sections/01_01_Temperature_and_Heat_Transfer/2020-q1.png"
-            data, _ = write_crops(staging, catalog, (mc, central, section))
+            data, inventory = write_crops(staging, catalog, (mc, central, section))
+            inventory_path = catalog / "crop-sha256.json"
+            lq_dir = dse / "lq" / "01"
+            outputs = [lq_dir / name for name in ("2020-q1.png", "combined.pdf", "1.1.pdf")]
             previous = dse / "mc" / "01" / "previous.png"
             previous.parent.mkdir(parents=True)
             previous.write_bytes(data)
@@ -98,10 +102,34 @@ class TestCatalogCropBuilders(unittest.TestCase):
                         self.assertEqual(previous.read_bytes(), data)
                         (staging / rel).write_bytes(data)
                 book1.main()
-            self.assertFalse(previous.exists())
-            self.assertEqual((dse / "mc" / "01" / "2020_q1.png").read_bytes(), data)
-            self.assertTrue((dse / "lq" / "01" / "2020-q1.png").is_file())
-            self.assertTrue((dse / "lq" / "01" / "combined.pdf").is_file())
+                identical_copy_outputs = [path.read_bytes() for path in outputs]
+                self.assertFalse(previous.exists())
+                self.assertEqual((dse / "mc" / "01" / "2020_q1.png").read_bytes(), data)
+
+                distinct = png("black")
+                inventory[section] = hashlib.sha256(distinct).hexdigest()
+                write_json(inventory_path, inventory)
+                with self.assertRaisesRegex(SystemExit, "Missing local staging crop: .*2020-q1.png"):
+                    book1.main()
+                self.assertEqual([path.read_bytes() for path in outputs], identical_copy_outputs)
+
+                (staging / section).write_bytes(distinct)
+                book1.main()
+                section_outputs = [path.read_bytes() for path in outputs]
+                for old, new in zip(identical_copy_outputs, section_outputs):
+                    self.assertNotEqual(old, new)
+                with Image.open(outputs[0]) as image:
+                    self.assertEqual(image.convert("RGB").getpixel((0, 0)), (0, 0, 0))
+
+                (staging / central).unlink()
+                book1.main()
+                self.assertEqual([path.read_bytes() for path in outputs], section_outputs)
+
+                (staging / central).write_bytes(data)
+                del inventory[section]
+                write_json(inventory_path, inventory)
+                book1.main()
+                self.assertEqual([path.read_bytes() for path in outputs], identical_copy_outputs)
 
     def test_book2_verifies_all_consumed_question_and_answer_crops(self):
         with tempfile.TemporaryDirectory() as tmp:
