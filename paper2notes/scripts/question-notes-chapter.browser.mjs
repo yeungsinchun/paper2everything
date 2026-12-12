@@ -26,11 +26,16 @@ export async function run() {
   const indexBefore = deck.querySelector('.quiz-status').textContent;
   deck.querySelector('[data-quiz-next]').click();
   check(deck.querySelector('.quiz-status').textContent !== indexBefore, 'Next question still works');
-  location.hash = '#fission-def-1';
-  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const anchored = document.getElementById('fission-def-1');
-  const headerBottom = document.querySelector('header.p2n-top').getBoundingClientRect().bottom;
-  check(anchored.getBoundingClientRect().top >= headerBottom, 'Deep link lands the anchored notes below the sticky header');
+  for (const id of ['fission-def-1', 'chain-def-1']) {
+    location.hash = `#${id}`;
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    const top = document.getElementById(id).getBoundingClientRect().top;
+    const headerBottom = document.querySelector('header.p2n-top').getBoundingClientRect().bottom;
+    check(top >= headerBottom && top < innerHeight, `Deep link shows ${id} below the sticky header`);
+  }
+  for (const id of ['fission', 'fusion-def-1', 'chain-check-1', slide.id]) {
+    check(getComputedStyle(document.getElementById(id)).scrollMarginTop === '0px', `${id} keeps its original scroll margin`);
+  }
   check(document.documentElement.scrollWidth <= innerWidth, 'Chapter has no horizontal overflow');
   return { passed: passed.length, checks: passed };
 }

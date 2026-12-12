@@ -6,8 +6,6 @@
   --tone-soft: var(--book5-soft);
 }
 
-/* A deep link must land its anchored block below the sticky top bar.
-   This offset is Book 5 only. Another book needs its own rule before a reference targets it. */
-.p2n-page-frame [id] {
-  scroll-margin-top: 120px;
+.p2n-page-frame :is(#fission-def-1, #chain-def-1) {
+  scroll-margin-top: calc(var(--notes-topbar-height) + var(--space-3));
 }
