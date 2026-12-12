@@ -22,7 +22,7 @@
     var AU = 2.3;
     var x0 = -6.0;
     var C_AU_PER_MIN = 60 * 2.998e8 / 1.496e11;
-    var MIN_PER_S = 5.2;
+    var MIN_PER_S = 7.5;
     var planets = [
       { key: "mercury", name: "Mercury", au: 0.387, r: 0.09, hex: C.ink3 },
       { key: "venus", name: "Venus", au: 0.723, r: 0.13, hex: C.sun400 },
@@ -46,7 +46,7 @@
       duration: duration,
       settle: duration,
       update: function (t) {
-        var minutes = Math.min(t * MIN_PER_S, 47);
+        var minutes = Math.min(t * MIN_PER_S, planets[4].minutes);
         var x = x0 + minutes * C_AU_PER_MIN * AU;
         front.position.x = x - x0;
         glow.set([[x0, -1.1], [x, -1.1], [x, 1.1], [x0, 1.1]]);
@@ -55,14 +55,14 @@
         state.minutes = minutes;
         state.reached = reached ? reached.name : null;
         S.text("clock", "t = " + minutes.toFixed(1) + " min");
-        S.place("clock", x, 1.25);
+        S.place("clock", 0, 1.25);
         S.place("sun", x0, -0.85);
         S.place("earth", planets[2].x, -0.62);
         S.place("jupiter", planets[4].x, -0.75);
         if (reached) {
           S.show("reached", true);
           S.text("reached", reached.name + " reached: " + (reached.minutes < 20 ? reached.minutes.toFixed(1) : reached.minutes.toFixed(0)) + " min");
-          S.place("reached", reached.x, 0.62);
+          S.place("reached", 0, -1.25);
         } else {
           S.show("reached", false);
         }

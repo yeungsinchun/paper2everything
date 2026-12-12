@@ -8,6 +8,10 @@
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../css/notes.css"><link rel="stylesheet" href="../css/p2n.css">
 
 <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+#light-time-vis:not(.is-fallback) > .stage-fallback { display: none; }
+#light-time-vis > .stage-fallback svg { display: block; width: 100%; height: auto; }
+</style>
 <!-- slot:content -->
 <p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
 <p class="kicker">Section 1.1</p>
@@ -111,6 +115,23 @@
 <span class="hud-label" data-hud="earth">Earth</span>
 <span class="hud-label" data-hud="jupiter">Jupiter</span>
 <span class="hud-label" data-hud="reached">Mercury reached</span>
+<div class="stage-fallback">
+<svg viewBox="0 0 480 180" role="img" aria-label="Solar system distance axis to scale. The same light pulse reaches Earth after 8.3 minutes and Jupiter after 43 minutes. The other dots are Mercury, Venus and Mars.">
+  <path d="M30 88H445" stroke="var(--fig-guide)" stroke-width="1.5" fill="none"/>
+  <path d="M30 88H444" stroke="var(--fig-energy)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M436 83L444 88 436 93" stroke="var(--fig-energy)" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <g fill="var(--fig-ink)"><circle cx="61" cy="88" r="3.5"/><circle cx="88" cy="88" r="4.5"/><circle cx="151" cy="88" r="4.5"/></g>
+  <circle cx="30" cy="88" r="12" fill="var(--fig-energy)"/>
+  <circle cx="110" cy="88" r="6" fill="var(--fig-field)"/>
+  <circle cx="445" cy="88" r="10" fill="var(--fig-ink)"/>
+  <g fill="var(--fig-ink)" font-size="17" text-anchor="middle">
+    <text x="30" y="119">Sun</text>
+    <text x="110" y="119">Earth</text><text x="110" y="141">8.3 min</text>
+    <text x="445" y="119">Jupiter</text><text x="445" y="141">43 min</text>
+    <text x="240" y="46">Light travels at a constant speed</text>
+  </g>
+</svg>
+</div>
 <button type="button" class="stage-replay" data-replay="light-time-vis">Replay</button>
 </div>
 <figcaption><b>Fig. 1.2</b> Light-travel time is a measure of distance.</figcaption>
