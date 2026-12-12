@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { execFileSync } from "node:child_process";
 import {
+  cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -141,6 +142,32 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   assert.ok(unclassified);
   assert.equal(unclassified.topic, "atomic-unclassified");
   assert.equal(unclassified.placement, "unclassified");
+});
+
+test("paper2notes and Docker roots validate the same approved crops as the repository root", async () => {
+  const tmp = mkdtempSync(join(tmpdir(), "p2e-crop-roots-"));
+  try {
+    const site = join(tmp, "site");
+    cpSync(resolveManifestPath(REPO_ROOT), join(site, "assets/public-crops.manifest.json"));
+    cpSync(join(REPO_ROOT, "paper2db/metadata/p2"), join(site, "paper2db/metadata/p2"), { recursive: true });
+    const expected = manifestPathSet(REPO_ROOT);
+    assert.equal(expected.size, 2345);
+    const notesDir = join(tmp, "empty-notes");
+    for (const repoRoot of [PAPER2NOTES_ROOT, site]) {
+      const check = runFetcherCli(["--repo-root", repoRoot, "--check-manifest"]);
+      assert.equal(check.status, 0, check.output);
+      assert.deepEqual(manifestPathSet(repoRoot), expected);
+      const result = verifyMaterialized({ repoRoot, notesDir });
+      assert.equal(result.total, expected.size);
+      assert.equal(result.errors.filter(error => error.startsWith("dse/p2/")).length, 589);
+      await assert.rejects(fetchPublicCrops({ repoRoot, notesDir, sourceDir: join(tmp, "empty-source"), cacheDir: null, quiet: true }),
+        /Source object missing/);
+    }
+    rmSync(join(site, "paper2db/metadata/p2/index.json"));
+    assert.equal(validateManifest({ repoRoot: site }).ok, false);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test("manifest validator rejects forbidden paths, broken arithmetic, and unsorted assets", () => {

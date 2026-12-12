@@ -39,7 +39,7 @@ import {
   unlinkSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { paper2Delivery } from './paper2-delivery.mjs';
 export { paper2Delivery };
@@ -65,6 +65,12 @@ export function resolveManifestPath(repoRoot = DEFAULT_REPO_ROOT, override = nul
   const standalone = join(repoRoot, "assets", "public-crops.manifest.json");
   if (existsSync(standalone)) return standalone;
   return mono;
+}
+
+export function resolvePaper2MetadataDir(repoRoot) {
+  const root = resolve(repoRoot);
+  const base = basename(root) === "paper2notes" && !existsSync(join(root, "paper2db")) ? dirname(root) : root;
+  return join(base, "paper2db", "metadata", "p2");
 }
 
 export function loadManifest(manifestPath = resolveManifestPath()) {
@@ -353,7 +359,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   // Verify planned_electives storage fields, per-elective totals, and (when the
   // Paper 2 metadata index is present) synchronization with paper2db/metadata/p2/index.json.
   const pe = manifest.planned_electives;
-  const metadataDir = join(repoRoot, 'paper2db', 'metadata', 'p2');
+  const metadataDir = resolvePaper2MetadataDir(repoRoot);
   const p2IndexPath = join(metadataDir, 'index.json');
   let electiveAssets = [];
   if (existsSync(p2IndexPath) || pe?.status === 'approved-question-context-only') {

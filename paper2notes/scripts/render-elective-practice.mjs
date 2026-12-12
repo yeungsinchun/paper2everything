@@ -1,11 +1,10 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadManifest, paper2Delivery } from './build/fetch-public-crops.mjs';
+import { loadManifest, paper2Delivery, resolvePaper2MetadataDir } from './build/fetch-public-crops.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
-const metadata = join(project, existsSync(join(project, 'paper2db')) ? '.' : '..', 'paper2db/metadata/p2');
 const warnings = {
   '2023-B-MC-2.1': 'The bottom edge of option D is clipped in this scan.',
   '2015-B-LQ-structured': 'INCOMPLETE QUESTION: The n = 1 energy level is missing from the diagram in part (d)(iii). Do not attempt that part from this scan.',
@@ -54,7 +53,7 @@ export function verifyPublisherImages(items, notes = join(project, 'notes')) {
   if (expected.size) throw new Error(`Missing elective image: ${expected.keys().next().value}`);
 }
 
-export function loadElectivePractice(dir, navigation, metadataDir = metadata) {
+export function loadElectivePractice(dir, navigation, metadataDir = resolvePaper2MetadataDir(project)) {
   const manifest = JSON.parse(readFileSync(join(dir, 'electives.json'), 'utf8'));
   const schemes = JSON.parse(readFileSync(join(dir, 'verified-mc-keys.json'), 'utf8'));
   const delivery = loadManifest(join(project, 'assets/public-crops.manifest.json')).manifest;
