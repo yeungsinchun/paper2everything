@@ -73,6 +73,29 @@ test('records retain source identity and reach secondary topics without duplicat
   }
 });
 
+test('reviewed long questions appear in their correct books and topics, not Book 2 Motion', () => {
+  const { sections, stats } = data('dse_sections');
+  const motion = recordsForBook(records, 'book2');
+  for (const [id, book, number] of [['2024-q9', 'book4', 20], ['pp-q4', 'book3', 13]]) {
+    const section = sections.find(s => s.number === number);
+    const inBook = recordsForBook(records, book);
+    const record = inBook.find(r => r.source === 'dse' && r.item.id === id);
+    assert.ok(record, `${id} belongs in ${book}`);
+    assert.deepEqual(record.item.sections, [number]);
+    assert.deepEqual(record.item.sectionNames, [section.name]);
+    assert.equal(record.item.book, section.book);
+    assert.ok(filterRecords(inBook, { topic: String(number), query: section.name }).includes(record));
+    assert.ok(!motion.includes(record));
+    assert.ok(!filterRecords(records, { topic: '5' }).includes(record));
+  }
+  for (const number of [5, 13, 20]) {
+    const matches = filterRecords(records, { topic: String(number) });
+    const counts = stats.find(s => s.number === number);
+    assert.equal(counts.lqCount, matches.filter(r => r.item.type === 'lq').length);
+    assert.equal(counts.total, matches.length);
+  }
+});
+
 test('every practice image belongs to the right public question, never an answer or staging crop', () => {
   const { assets } = loadManifest().manifest;
   const banks = data('qb_deployed').deployed.banks;
