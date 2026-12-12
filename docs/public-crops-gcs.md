@@ -39,6 +39,9 @@ Every one of the 1,756 materialized paths (1,748 unique SHA-256 objects; 8 cross
 | `qb-publisher-crop` | 490 | 490 | 489 WebP, 1 PNG (`PHY15013103.ans.png`) | 14.85 MB | `/qb/` (`notes/qb/data/qb_book5.json`, Book 5 `QB_501–503` only) |
 | **Total** | **1,756** | **1,748** | **46 PDF, 403 PNG, 1,307 WebP** | **409.87 MB** (381.04 MB unique) | All current published pages & `/qb/` |
 
+[In-book practice](../paper2notes/layout/README.md#in-book-practice) also uses question images from this inventory.
+A publisher entry in the public index does not authorize publication of its images.
+
 ### Complete QB Book Inventory (Storage Coverage vs Website Publication)
 
 All **46 QB banks** (7,692 PNG files: 3,846 question + 3,846 answer crops, 266.27 MB) are already verified in `p2e-derived-152505675251`, while **only Book 5 (`QB_501`, `QB_502`, `QB_503` — 490 WebP/PNG files)** is currently published to `/qb/`. The other 43 banks (7,202 PNG files) stay private in storage and are NOT published to the website without explicit authorization:
