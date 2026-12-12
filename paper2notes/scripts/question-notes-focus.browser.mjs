@@ -23,6 +23,7 @@ function escapeAndCheckFocus() {
 
 for (const page of ['qb/', 'book5/ch03-nuclear-energy/27-1.html']) {
   command('open', `${origin}/paper2notes/notes/${page}`);
+  command('resize', '390', '844');
   evaluate(`
     const wait = async predicate => {
       for (let i = 0; i < 200; i++) {
@@ -35,9 +36,9 @@ for (const page of ['qb/', 'book5/ch03-nuclear-energy/27-1.html']) {
     if (${JSON.stringify(page)} === 'qb/') {
       await wait(() => document.querySelector('#dse-grid .question-notes-toggle'));
       const search = document.getElementById('dse-search');
-      search.value = '2018 31';
+      search.value = '2018';
       search.dispatchEvent(new Event('input', { bubbles: true }));
-      window.focusTestHost = document.querySelector('#dse-grid .qb-card');
+      window.focusTestHost = document.querySelector('#dse-grid input[data-id="dse:2018-31"]').closest('.qb-card');
     } else {
       await wait(() => document.querySelector('#dse-mc-2018-31 .question-notes-toggle'));
       const slide = document.getElementById('dse-mc-2018-31');
@@ -47,10 +48,27 @@ for (const page of ['qb/', 'book5/ch03-nuclear-energy/27-1.html']) {
       window.focusTestHost = slide;
     }
     await wait(() => window.focusTestHost?.querySelector('.question-notes-toggle')?.dataset.notesPlacement === 'mapped');
-    window.focusTestHost.querySelector('.question-notes-toggle').click();
-    if (document.activeElement !== window.focusTestHost.querySelector('.question-notes-close')) {
-      throw new Error('Opening notes did not focus Close notes');
+    await wait(() => document.querySelector('link[data-question-notes-style]')?.sheet);
+    const host = window.focusTestHost;
+    const toggle = host.querySelector('.question-notes-toggle');
+    toggle.focus();
+    toggle.scrollIntoView({ block: 'end', behavior: 'instant' });
+    if (Math.abs(toggle.getBoundingClientRect().bottom - innerHeight) > 1) {
+      throw new Error('Explain is not at the bottom of the mobile viewport');
     }
+    toggle.click();
+    const dismiss = host.querySelector('.question-notes-close');
+    function checkVisibleFocus() {
+      const rect = dismiss.getBoundingClientRect();
+      if (document.activeElement !== dismiss || rect.top < 0 || rect.bottom > innerHeight ||
+          rect.left < 0 || rect.right > innerWidth ||
+          document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) !== dismiss) {
+        throw new Error('Opening notes did not visibly focus Close notes');
+      }
+    }
+    checkVisibleFocus();
+    await wait(() => host.querySelector('.question-notes').dataset.state === 'available');
+    checkVisibleFocus();
   `);
   command('press', 'Shift+Tab');
   evaluate(`
@@ -60,7 +78,8 @@ for (const page of ['qb/', 'book5/ch03-nuclear-energy/27-1.html']) {
     }
   `);
   escapeAndCheckFocus();
-  console.log(`${page}: Escape closes notes from Hide notes after Shift+Tab`);
+  console.log(`${page}: mobile Close notes stays visible and Shift+Tab then Escape restores focus`);
+  command('resize', '1280', '800');
   for (const activation of ['Enter', 'Space', 'click', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) {
     evaluate(`
       const host = window.focusTestHost;

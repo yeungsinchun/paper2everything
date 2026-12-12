@@ -322,7 +322,7 @@ export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
     status.setAttribute('role', 'status');
     const content = element('div', 'question-notes-content');
     panel.replaceChildren(head, status, content);
-    dismiss.focus({ preventScroll: true });
+    dismiss.focus();
     try {
       const data = await loadIndex();
       if (current !== revision || !container.isConnected) return;
