@@ -3,13 +3,13 @@ export async function run() {
   const passed = [];
   const check = (condition, name) => { if (!condition) throw new Error(name); passed.push(name); };
   const slide = document.getElementById('dse-mc-2018-31');
+  for (let i = 0; i < 200 && slide.querySelector('.question-notes-toggle')?.dataset.notesPlacement !== 'mapped'; i++) await new Promise(r => setTimeout(r, 25));
+  const button = slide.querySelector('.question-notes-toggle');
+  check(button?.dataset.notesPlacement === 'mapped' && !button.disabled, 'Mapped chapter slide can open notes');
   const deck = slide.closest('[data-quiz]');
   for (let i = 0; i < 30 && slide.hidden; i++) deck.querySelector('[data-quiz-next]').click();
   check(!slide.hidden, 'Existing deck navigation selects the real DSE question');
   check(document.querySelectorAll('.quiz-slide').length === document.querySelectorAll('.quiz-slide .question-notes-toggle').length, 'Every chapter DSE slide has a button');
-  const button = slide.querySelector('.question-notes-toggle');
-  for (let i = 0; i < 200 && button.dataset.notesPlacement !== 'mapped'; i++) await new Promise(r => setTimeout(r, 25));
-  check(button.dataset.notesPlacement === 'mapped' && !button.disabled, 'Mapped chapter slide can open notes');
   button.click();
   const panel = slide.querySelector('.question-notes');
   for (let i = 0; i < 200 && panel.dataset.state === 'loading'; i++) await new Promise(r => setTimeout(r, 25));

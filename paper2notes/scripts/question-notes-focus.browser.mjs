@@ -10,6 +10,17 @@ function evaluate(body) {
   assert.ok(result.includes('FOCUS_CHECK_PASSED'), result);
 }
 
+function escapeAndCheckFocus() {
+  command('press', 'Escape');
+  evaluate(`
+    const host = window.focusTestHost;
+    const toggle = host.querySelector('.question-notes-toggle');
+    if (!host.querySelector('.question-notes').hidden || document.activeElement !== toggle || toggle.getAttribute('aria-expanded') !== 'false') {
+      throw new Error('Escape did not close notes and restore toggle focus');
+    }
+  `);
+}
+
 for (const page of ['qb/', 'book5/ch03-nuclear-energy/27-1.html']) {
   command('open', `${origin}/paper2notes/notes/${page}`);
   evaluate(`
@@ -22,7 +33,7 @@ for (const page of ['qb/', 'book5/ch03-nuclear-energy/27-1.html']) {
     };
     window.focusTestWait = wait;
     if (${JSON.stringify(page)} === 'qb/') {
-      await wait(() => document.querySelectorAll('#dse-topic option').length > 1);
+      await wait(() => document.querySelector('#dse-grid .question-notes-toggle'));
       const search = document.getElementById('dse-search');
       search.value = '2018 31';
       search.dispatchEvent(new Event('input', { bubbles: true }));
@@ -36,7 +47,20 @@ for (const page of ['qb/', 'book5/ch03-nuclear-energy/27-1.html']) {
       window.focusTestHost = slide;
     }
     await wait(() => window.focusTestHost?.querySelector('.question-notes-toggle')?.dataset.notesPlacement === 'mapped');
+    window.focusTestHost.querySelector('.question-notes-toggle').click();
+    if (document.activeElement !== window.focusTestHost.querySelector('.question-notes-close')) {
+      throw new Error('Opening notes did not focus Close notes');
+    }
   `);
+  command('press', 'Shift+Tab');
+  evaluate(`
+    const toggle = window.focusTestHost.querySelector('.question-notes-toggle');
+    if (document.activeElement !== toggle || toggle.getAttribute('aria-expanded') !== 'true') {
+      throw new Error('Shift+Tab did not focus Hide notes');
+    }
+  `);
+  escapeAndCheckFocus();
+  console.log(`${page}: Escape closes notes from Hide notes after Shift+Tab`);
   for (const activation of ['Enter', 'Space', 'click', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) {
     evaluate(`
       const host = window.focusTestHost;
@@ -57,14 +81,7 @@ for (const page of ['qb/', 'book5/ch03-nuclear-energy/27-1.html']) {
       }
       if (host.querySelectorAll('.question-notes-passage').length !== 1) throw new Error('Expected one active passage');
     `);
-    command('press', 'Escape');
-    evaluate(`
-      const host = window.focusTestHost;
-      const toggle = host.querySelector('.question-notes-toggle');
-      if (!host.querySelector('.question-notes').hidden || document.activeElement !== toggle || toggle.getAttribute('aria-expanded') !== 'false') {
-        throw new Error('Escape did not close notes and restore toggle focus');
-      }
-    `);
+    escapeAndCheckFocus();
     console.log(`${page}: ${activation} preserves focus through Escape`);
   }
 }

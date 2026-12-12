@@ -348,7 +348,7 @@ export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
       status.textContent = loadFailureCopy(error);
     }
   });
-  panel.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { event.preventDefault(); close(); }
+  control.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); close(); }
   });
 }

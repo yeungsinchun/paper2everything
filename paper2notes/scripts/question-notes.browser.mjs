@@ -31,6 +31,7 @@ export async function run() {
     check(rejected, 'Browser rejects invalid anchor');
   }
   try {
+    await until(() => document.querySelector('#qb-grid .question-notes-toggle') && document.querySelector('#dse-grid .question-notes-toggle'));
     const pageButtons = [...document.querySelectorAll('.qb-card .question-notes-toggle')];
     check(document.querySelectorAll('.qb-card').length === pageButtons.length, 'Every rendered QB and DSE card has one explanation button');
     await Promise.all(pageButtons.map(placed));
@@ -61,6 +62,7 @@ export async function run() {
     }
     panel.querySelector('.question-notes-close').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     check(panel.hidden && document.activeElement === button && button.getAttribute('aria-expanded') === 'false', 'Escape closes and returns focus');
+    check(button.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })), 'Closed notes leave Escape unhandled');
     button.click(); await settled(panel); panel.querySelector('.question-notes-close').click();
     check(panel.hidden && document.activeElement === button, 'Close returns focus');
 
