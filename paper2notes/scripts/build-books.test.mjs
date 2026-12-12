@@ -19,6 +19,7 @@ const contract = JSON.parse(readFileSync(join(layoutDir, 'migration-contract.jso
 const hash = s => createHash('sha256').update(s).digest('hex');
 const ids = s => [...s.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
 const links = s => [...s.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(m => m[1]);
+const electiveQuizzes = /<section class="section-dse lo-quiz elective-practice"[\s\S]*?<\/section>/g;
 const displayedSection = html => {
   const kicker = html.match(/<p class="kicker">([\s\S]*?)<\/p>/)[1].replace(/<[^>]+>/g, ' ');
   return /Section\s+(\d+\.\d+)/.exec(kicker)[1];
@@ -85,7 +86,7 @@ test('migration preserves notes, local idea links, questions, interactions, anch
     assert.deepEqual(links(p.content + p.scripts), c.links, p.route);
     const rendered = renderPage(p, layout);
     const lesson = /^book[6-9]\//.test(p.route) && p.type === 'section'
-      ? rendered.replace(/<section class="section-dse lo-quiz elective-practice"[\s\S]*?<\/section>/g, '') : rendered;
+      ? rendered.replace(electiveQuizzes, '') : rendered;
     assert.deepEqual(ids(lesson), c.ids, p.route);
     const base = new URL(p.route, 'https://notes.test/');
     const stylesheets = [...rendered.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)"/g)].map(m => new URL(m[1], base).href);
@@ -394,7 +395,11 @@ test('rendered lessons open worked examples and preserve other disclosures and n
       for (const node of walkDetails(expected)) {
         if (node.classes.includes('worked')) node.openCount = 1;
       }
-      assert.deepEqual(parseDetails(main), expected, page.route);
+      const lesson = main.replace(electiveQuizzes, quiz => {
+        for (const answer of parseDetails(quiz)) assert.equal(answer.openCount, 0, `${page.route}#${answer.id}`);
+        return '';
+      });
+      assert.deepEqual(parseDetails(lesson), expected, page.route);
       for (const menu of parseDetails(html.match(/<header\b[\s\S]*?<\/header>/)[0])) {
         assert.equal(menu.openCount, 0, page.route);
       }

@@ -1,7 +1,7 @@
 /* Book 1 sheet: loaded after ../../css/notes.css (the shared sheet for every book).
    Carries Book 1's own rules that the shared sheet does not hold yet: its
    spectrum, track and imaging figures, the one-screen recap, the idea chips,
-   the collapsed worked examples and its slider controls. Remove a rule here
+   the collapsible worked examples and its slider controls. Remove a rule here
    once the shared sheet carries it for every book. */
 
 #spectrum-vis { padding: 0.6rem 0.4rem 0.2rem; }
