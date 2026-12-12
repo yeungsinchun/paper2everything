@@ -150,6 +150,19 @@ test('bank filters follow all 14 elective chapters and navigation title edits', 
   assert.equal(changed.catalog.qbTopics[first.id], 'Book 6 · Ch.1 Changed chapter');
 });
 
+test('navigation controls bank link labels and both practice titles without changing lesson routes', () => {
+  const { route } = reviewed.pages[0];
+  const page = pages.find(p => p.route === route);
+  const renamed = navigation.map(n => n.route === route ? { ...n, label: '1.7', title: 'Distance & scale' } : n);
+  const electivePractice = loadElectivePractice(practice, renamed);
+  assert.equal(electivePractice.catalog.lessonLabels[route], 'Book 6 · §1.7');
+  for (const source of ['qb', 'dse']) {
+    assert.deepEqual(electivePractice.catalog[source].map(q => q.routes), catalog[source].map(q => q.routes));
+  }
+  const html = renderPage(page, { ...layout, electivePractice });
+  assert.deepEqual([...html.matchAll(/data-quiz-topic="([^"]+)"/g)].map(m => m[1]), ['Distance &amp; scale', 'Distance &amp; scale']);
+});
+
 test('a reviewed topic edit updates both surfaces without a second placement list', () => {
   const dir = mkdtempSync(join(tmpdir(), 'elective-routes-'));
   try {

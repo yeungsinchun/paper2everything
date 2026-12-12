@@ -67,22 +67,27 @@ export function loadElectivePractice(dir, navigation, metadataDir = metadata) {
     return year !== String(2012 + i) || !record || Object.keys(record).length !== 1 ||
       typeof record.mcKeys !== 'string' || !/^[A-D]{8}$/.test(record.mcKeys);
   })) throw new Error('Only reviewed Section B MC keys for 2012–2025 may be published');
-  const qbTopics = Object.fromEntries(navigation
-    .filter(node => node.kind === 'chapter' && /^book[6-9]$/.test(node.parent))
-    .map(({ id, parent, label, title }) => [id, `Book ${parent.slice(4)} · ${label} ${title}`]));
+  const chapters = navigation.filter(node => node.kind === 'chapter' && /^book[6-9]$/.test(node.parent));
+  const qbTopics = Object.fromEntries(chapters.map(({ id, parent, label, title }) =>
+    [id, `Book ${parent.slice(4)} · ${label} ${title}`]));
+  const lessonLabels = {};
   const byRoute = new Map();
   const routesById = new Map(Object.keys(manifest.items).map(id => [id, []]));
   for (const selection of manifest.pages) {
     const { route, note } = selection;
-    if (!qbTopics[route.slice(0, route.lastIndexOf('/'))]) throw new Error(`${route}: missing QB topic label`);
+    const lesson = navigation.find(node => node.kind === 'section' && node.route === route);
+    const chapter = chapters.find(node => node.id === lesson?.parent);
+    if (!chapter) throw new Error(`${route}: no elective lesson in navigation`);
     if (byRoute.has(route)) throw new Error(`${route}: duplicate elective practice selection`);
-    const record = { note, qb: { mc: [], lq: [] }, dse: { mc: [], lq: [] } };
+    const book = chapter.parent.slice(4);
+    lessonLabels[route] = `Book ${book} · §${lesson.label}`;
+    const record = { title: lesson.title, note, qb: { mc: [], lq: [] }, dse: { mc: [], lq: [] } };
     byRoute.set(route, record);
     for (const kind of kinds) {
       if (new Set(selection[kind]).size !== selection[kind].length) throw new Error(`${route}: duplicate ${kind} question`);
       for (const id of selection[kind]) {
         const item = manifest.items[id];
-        if (!item || item.type !== kind || !item.bank.startsWith(`QB_E${Number(route[4]) - 5}`)) {
+        if (!item || item.type !== kind || !item.bank.startsWith(`QB_E${Number(book) - 5}`)) {
           throw new Error(`${route}: invalid ${kind} question ${id}`);
         }
         record.qb[kind].push({ id, ...item });
@@ -122,7 +127,7 @@ export function loadElectivePractice(dir, navigation, metadataDir = metadata) {
       }
     }
   }
-  const catalog = { schema: 'paper2notes.elective-catalog.v2', qbTopics, qb, filters, dse };
+  const catalog = { schema: 'paper2notes.elective-catalog.v2', qbTopics, lessonLabels, qb, filters, dse };
   return { byRoute, catalog };
 }
 
@@ -170,7 +175,7 @@ function qbSlide(item, root, index) {
       </article>`;
 }
 
-function deck(kind, topic, selection, root) {
+function deck(kind, selection, root) {
   const qb = selection.qb[kind], dse = selection.dse[kind];
   const heading = headings[kind];
   const label = kind === 'mc' ? 'multiple-choice' : 'long-question';
@@ -180,7 +185,7 @@ function deck(kind, topic, selection, root) {
   ].filter(Boolean);
   if (!dse.length && !(kind === 'lq' && selection.note)) intro.push('These are not DSE past-paper questions.');
   const slides = [...qb.map((item, i) => qbSlide(item, root, i)), ...dse.map((item, i) => paperSlide(item, root, !qb.length && i === 0))];
-  return `<section class="section-dse lo-quiz elective-practice" id="${kind}-quiz" aria-labelledby="${kind}-quiz-heading" data-quiz="${kind}" data-quiz-topic="${escape(topic)}"${kind === 'mc' ? ' data-quiz-scan-export' : ''}>
+  return `<section class="section-dse lo-quiz elective-practice" id="${kind}-quiz" aria-labelledby="${kind}-quiz-heading" data-quiz="${kind}" data-quiz-topic="${escape(selection.title)}"${kind === 'mc' ? ' data-quiz-scan-export' : ''}>
     <header><span class="sec-num">${kind.toUpperCase()}</span><h2 id="${kind}-quiz-heading">${heading}</h2></header>
     <p>${escape(intro.join(' '))}</p>
     <div class="quiz-slides">
@@ -201,7 +206,6 @@ export function renderElectivePractice(content, page, root, byRoute) {
   const parts = content.split(slot);
   if (!elective && !selection && parts.length === 1) return content;
   if (!elective || !selection || parts.length !== 2) throw new Error(`${page.route}: expected one reviewed elective practice selection and slot`);
-  const topic = page.title.replace(/^\d+\.\d+\s+/, '').replace(/ · Book \d+$/, '');
-  const rendered = kinds.map(kind => deck(kind, topic, selection, root));
+  const rendered = kinds.map(kind => deck(kind, selection, root));
   return parts.join(rendered.join('\n\n  '));
 }

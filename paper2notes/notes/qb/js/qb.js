@@ -10,10 +10,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const noteAsset = path => `../${path}`;
 const chapterOf = route => route.slice(0, route.lastIndexOf('/'));
-const linkedLessons = routes => routes.map(route => {
-  const section = route.split('/').at(-1).replace('.html', '').replace('-', '.');
-  return `<a href="${esc(noteAsset(route))}">Book ${esc(route[4])} · §${esc(section)}</a>`;
-}).join(' · ');
+const linkedLessons = routes => routes.map(route =>
+  `<a href="${esc(noteAsset(route))}">${esc(STORES.elective.lessonLabels[route])}</a>`).join(' · ');
 const query = new URLSearchParams(location.search);
 
 function init() {

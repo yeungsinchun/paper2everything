@@ -159,6 +159,7 @@ try {
       field.dispatchEvent(new Event('change'));
     };
     const visible = el => Boolean(el?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && el.getClientRects().length);
+    const lessonLink = link => [link.getAttribute('href').slice(3), link.textContent];
     const cards = [], images = new Set();
     let dseMC = 0, dseLQ = 0;
     for (const code of ['E01','E02','E03','E04']) {
@@ -181,7 +182,7 @@ try {
     const dseAll = cards.length;
     const dseNotes = cards.map(card => ({
       id: card.querySelector('input[data-id]').dataset.id.slice(4),
-      routes: [...card.querySelectorAll('.qb-card-note a[href^="../book"]')].map(a => a.getAttribute('href').slice(3)),
+      lessons: [...card.querySelectorAll('.qb-card-note a[href^="../book"]')].map(lessonLink),
       schemes: [...card.querySelectorAll('.qb-card-note a:not([href^="../book"])')].map(a => a.getAttribute('href').slice(3)),
       answer: card.querySelector('.qb-tag--ok')?.textContent,
       text: card.querySelector('.qb-card-note')?.textContent || '',
@@ -211,7 +212,7 @@ try {
           const links = [...card.querySelectorAll('.qb-card-note a[href^="../book"]')];
           for (const link of links) lessonLinks.add(link.href);
           if (!qbSelected) { pick.click(); qbSelected = true; }
-          return { id: pick.dataset.id.slice(3), routes: links.map(link => link.getAttribute('href').slice(3)), text: note?.textContent || '', visible: visible(note) };
+          return { id: pick.dataset.id.slice(3), lessons: links.map(lessonLink), text: note?.textContent || '', visible: visible(note) };
         });
       }
       qbTopics.push({ topic: option.value, filters });
@@ -221,9 +222,13 @@ try {
       counts: document.querySelector('#sel-split').textContent, overflow: document.documentElement.scrollWidth > innerWidth + 1 };
   });
   assert(bank.dseAll === 576 && bank.dseMC === 512 && bank.dseLQ === 64, 'Paper 2 filter counts');
+  const checkLessons = (card, item) => {
+    const expected = item.routes.map(route => [route, catalog.lessonLabels[route]]);
+    assert(card && JSON.stringify(card.lessons) === JSON.stringify(expected), `QB lesson links differ for ${item.id}`);
+  };
   for (const item of catalog.dse) {
     const card = bank.dseNotes.find(n => n.id === item.id);
-    assert(card && JSON.stringify(card.routes) === JSON.stringify(item.routes), `QB lesson links differ for ${item.id}`);
+    checkLessons(card, item);
     if (item.note) assert(card.visible && card.text.includes(item.note), `QB card missing visible notice for ${item.id}`);
     assert(card.answer === item.key, `Unexpected bank key for ${item.id}`);
     if (!item.key) assert(card.visible && card.text.includes('No marking scheme available here.'), `QB card missing visible scheme gap for ${item.id}`);
@@ -239,7 +244,7 @@ try {
       assert(JSON.stringify(cards.map(c => c.id).sort()) === JSON.stringify(expected.map(it => it.id).sort()), `${topic}: ${kind} question-bank filter`);
       for (const item of expected) {
         const card = cards.find(c => c.id === item.id);
-        assert(JSON.stringify(card.routes) === JSON.stringify(item.routes), `QB lesson links differ for ${item.id}`);
+        checkLessons(card, item);
         if (item.notices) assert(card.visible && Object.values(item.notices).every(note => card.text.includes(note)), `QB card missing visible notice for ${item.id}`);
       }
     }
