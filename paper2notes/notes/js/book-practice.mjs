@@ -1,7 +1,7 @@
-import { BOOK_PRACTICE, CATEGORIES, SOURCE_NAMES, practiceRecords, recordsForBook, filterRecords, questionImages, answerImages, assetURL } from './book-practice-data.mjs';
+import { BOOK_PRACTICE, CATEGORIES, SOURCE_NAMES, paperName, practiceRecords, recordsForBook, filterRecords, interleaveSources } from './book-practice-data.mjs';
 
 const root = document.querySelector('[data-practice-book]');
-const storeURL = new URL('../qb/', import.meta.url);
+const notesURL = new URL('../', import.meta.url);
 const byId = id => root.querySelector(`#practice-${id}`);
 const element = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -10,83 +10,61 @@ const element = (tag, className, text) => {
   return node;
 };
 const pageSize = 20;
-let records = [], type = '', shown = pageSize;
+let records = [], matching = [], type = '';
 
-async function load(name) {
-  const response = await fetch(new URL(`data/${name}.json`, storeURL));
-  if (!response.ok) throw new Error(`${name}: ${response.status}`);
+async function load(path) {
+  const response = await fetch(new URL(path, notesURL));
+  if (!response.ok) throw new Error(`${path}: ${response.status}`);
   return response.json();
 }
-function imageNodes(paths, label) {
-  const box = element('div', 'practice-images');
-  for (const path of paths) {
-    const url = assetURL(path, storeURL);
-    if (!url) continue;
-    const image = element('img');
-    image.src = url; image.alt = label; image.loading = 'lazy';
-    image.addEventListener('error', () => image.replaceWith(element('p', 'practice-unavailable', 'This image is unavailable.')));
-    box.append(image);
-  }
-  return box;
-}
-function answerNode(record) {
-  const { item, source } = record;
+function marking(answer) {
+  if (answer?.deleted) return element('p', 'practice-meta', 'This question was deleted from marking.');
+  if (!/^[A-D]$/.test(answer?.correctOption)) return element('p', 'practice-unavailable', 'No approved key available.');
   const box = element('details', 'practice-answer');
-  box.append(element('summary', '', 'Answer and notes'));
-  const content = element('div', 'practice-answer-body');
-  const answer = item.answer;
-  if (source === 'dse') {
-    if (answer?.deleted) content.append(element('p', '', 'This question was deleted from marking.'));
-    else if (answer?.correctOption) {
-      content.append(element('p', '', `Answer: ${answer.correctOption}`));
-      if (answer.percentage != null) content.append(element('p', '', `Correct responses: ${answer.percentage}%`));
-    } else content.append(element('p', 'practice-unavailable', 'An answer is not published with this record.'));
-    if (item.performance) content.append(element('p', 'practice-text', item.performance));
-  } else {
-    const images = answerImages(record);
-    if (images.length) content.append(imageNodes(images, `${item.id} answer`));
-    if (answer?.key) content.append(element('p', '', `Answer: ${answer.key}`));
-    if (answer?.worked) content.append(element('p', 'practice-text', answer.worked));
-    if (!images.length && !answer?.key && !answer?.worked) content.append(element('p', 'practice-unavailable', 'An answer is not published with this record.'));
-  }
-  box.append(content);
+  box.append(element('summary', '', 'Check option'), element('p', '', `Correct option: ${answer.correctOption}`));
+  if (Number.isFinite(answer.percentage)) box.append(element('p', '', `Correct responses: ${answer.percentage}%`));
   return box;
 }
-function card(record) {
-  const { item, source } = record;
+function card({ item, source, title, image }) {
   const article = element('article', 'practice-card');
-  article.dataset.questionId = item.id;
   article.dataset.source = source;
   const head = element('div', 'practice-card-head');
-  const title = source === 'dse' ? `${item.year.toUpperCase()} · Q${item.question}` : item.id;
   head.append(element('h3', '', title), element('span', 'practice-source', SOURCE_NAMES[source]));
-  const topics = source === 'dse' ? item.sectionNames : [`Publisher chapter ${Number(item.chapter)}`, item.level];
+  const topics = source === 'dse' ? item.sectionNames : [item.level];
   const marks = item.marks ? `${item.marks} ${item.marks === 1 ? 'mark' : 'marks'}` : '';
   article.append(head, element('p', 'practice-meta', [CATEGORIES[item.type], marks, ...topics].filter(Boolean).join(' · ')));
-  const images = questionImages(record);
-  if (images.length) article.append(imageNodes(images, `${title} question`));
-  else {
-    article.append(element('p', 'practice-unavailable', record.full ? 'Question image not published.' : 'Full question not published.'));
-    const text = item.stem?.text || item.statementPreview;
-    if (text) article.append(element('p', 'practice-text', text));
+  const unavailable = () => element('p', 'practice-unavailable', 'Question image unavailable.');
+  if (!image) {
+    article.append(unavailable());
+    return article;
   }
-  if (record.full) article.append(answerNode(record));
+  const body = element('div', 'practice-images');
+  const img = element('img');
+  img.src = new URL(image, notesURL).href;
+  img.alt = `${title} · ${CATEGORIES[item.type]}`;
+  img.loading = 'lazy';
+  img.addEventListener('error', () => body.replaceWith(unavailable()));
+  body.append(img);
+  if (source === 'dse' && item.type === 'mc') body.append(marking(item.answer));
+  article.append(body);
   return article;
 }
-function criteria() {
-  return { source: byId('source').value, type, topic: byId('topic').value, year: byId('year').value, query: byId('search').value };
-}
-function updateCount(matching) {
-  const images = matching.filter(record => questionImages(record).length).length;
-  byId('count').textContent = `Showing ${Math.min(shown, matching.length)} of ${matching.length} · ${images} with images`;
-  byId('more').hidden = shown >= matching.length;
-}
-function render() {
-  const available = filterRecords(records, { ...criteria(), type: '' });
-  const matching = type ? filterRecords(available, { type }) : available;
-  updateCount(matching);
+function showMore() {
   const list = byId('results');
-  list.replaceChildren(...matching.slice(0, shown).map(card));
+  const shown = list.children.length;
+  list.append(...matching.slice(shown, shown + pageSize).map(card));
+  const images = matching.filter(record => record.image).length;
+  byId('count').textContent = `Showing ${list.children.length} of ${matching.length} · ${images} with images`;
+  byId('more').hidden = list.children.length >= matching.length;
+}
+function update() {
+  const available = filterRecords(records, {
+    source: byId('source').value, topic: byId('topic').value, year: byId('year').value, query: byId('search').value,
+  });
+  matching = interleaveSources(type ? available.filter(record => record.item.type === type) : available);
+  const list = byId('results');
+  list.replaceChildren();
+  showMore();
   if (!matching.length) list.append(element('p', 'practice-empty', 'No questions match these filters. Try another category or reset the filters.'));
   for (const button of byId('categories').querySelectorAll('button')) {
     const category = button.dataset.type;
@@ -95,7 +73,6 @@ function render() {
     button.setAttribute('aria-pressed', String(category === type));
   }
 }
-function update() { shown = pageSize; render(); }
 function options(select, items) {
   for (const [value, label] of items) {
     const option = element('option', '', label); option.value = value; select.append(option);
@@ -106,7 +83,7 @@ function setupFilters(sections) {
   options(byId('topic'), sections.sections.filter(section => mapping.sections.includes(section.number))
     .map(section => [String(section.number), section.name]));
   const years = [...new Set(records.filter(record => record.source === 'dse').map(record => record.item.year))].sort();
-  options(byId('year'), years.map(year => [year, year === 'pp' ? 'Practice paper' : year === 'sap' ? 'Sample paper' : year]));
+  options(byId('year'), years.map(year => [year, paperName(year)]));
   for (const [value, label] of [['', 'All categories'], ...Object.entries(CATEGORIES)]) {
     if (value && !records.some(record => record.item.type === value)) continue;
     const button = element('button', 'practice-category');
@@ -138,12 +115,7 @@ function setupFilters(sections) {
     update();
   });
   byId('search').addEventListener('input', update);
-  byId('more').addEventListener('click', () => {
-    const matches = filterRecords(records, criteria());
-    byId('results').append(...matches.slice(shown, shown + pageSize).map(card));
-    shown += pageSize;
-    updateCount(matches);
-  });
+  byId('more').addEventListener('click', showMore);
   sourceFields();
 }
 async function init() {
@@ -151,19 +123,19 @@ async function init() {
   try {
     const book = root.dataset.practiceBook;
     const hasTopics = BOOK_PRACTICE[book].sections.length > 0;
-    const [index, full, mc, lq, sections, deployed] = await Promise.all([
-      load('qb_full_index'), book === 'book5' ? load('qb_book5') : { items: [] },
-      hasTopics ? load('dse_mc') : { items: [] }, hasTopics ? load('dse_lq') : { items: [] },
-      hasTopics ? load('dse_sections') : { sections: [] }, load('qb_deployed'),
+    const [index, images, mc, lq, sections] = await Promise.all([
+      load('qb/data/qb_full_index.json'), load('js/practice-images.json'),
+      hasTopics ? load('qb/data/dse_mc.json') : { items: [] }, hasTopics ? load('qb/data/dse_lq.json') : { items: [] },
+      hasTopics ? load('qb/data/dse_sections.json') : { sections: [] },
     ]);
-    records = recordsForBook(practiceRecords({ index, full, mc, lq, deployed }), book);
+    records = recordsForBook(practiceRecords({ index, images, mc, lq }), book);
     setupFilters(sections);
     const dseCount = records.filter(record => record.source === 'dse').length;
-    const topicCount = records.length - dseCount;
-    const publisher = `${topicCount} publisher questions${full.items.length ? '' : ' (index only)'}`;
-    byId('status').textContent = dseCount ? `${dseCount} DSE past-paper questions · ${publisher}` : publisher;
+    const indexOnly = !records.some(record => record.source === 'qb' && record.image);
+    const publisher = `${records.length - dseCount} publisher questions${indexOnly ? ' (index only)' : ''}`;
+    byId('status').textContent = dseCount ? `${dseCount} DSE questions · ${publisher}` : publisher;
     byId('filters').hidden = false;
-    render();
+    update();
   } catch (error) {
     byId('status').textContent = 'Questions could not load. Reload this page to try again. The chapter notes remain available above.';
     console.error('Book practice:', error);

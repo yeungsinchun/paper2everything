@@ -4,7 +4,8 @@
 
 The compiler uses Node.js built-ins only.
 It reads `book.html`, `components/*.html`, `practice.html`, `books.json`, and `pages/book*/**/*.html`.
-It writes the same routes under `../notes/`, plus the `notes/js/path-manifest.json` picker inventory.
+It also reads the public crop manifest and the list of deployed publisher banks.
+It writes the same routes under `../notes/`, plus `notes/js/path-manifest.json` and `notes/js/practice-images.json`.
 It does not write `book.html`, component files, or page sources.
 The output contains complete HTML and works without JavaScript for navigation and notes.
 The compiler never inserts or hides navigation at browser runtime.
@@ -116,6 +117,7 @@ The arrangement and component files own shared markup outside the main page.
 | --- | --- | --- |
 | `notes/book*/**/*.html` | Static student pages, previously authored with copied shells | Generated output for every published book route |
 | `notes/js/path-manifest.json` | Generated path-picker inventory (one node per book, chapter, section, and summary) | Compiler derives it from real routes; the picker reads it at runtime |
+| `notes/js/practice-images.json` | Generated list of public question images | The compiler matches images by source and question, not staging flags |
 | `scripts/build-books.mjs` | New authoritative compiler | Reads the arrangement, shared components, and explicit page slots |
 | `scripts/checks/ci-check.mjs` | Links, shared assets, anchors, protected text, publication checks | Adds output freshness and layout regression tests |
 | `deploy/cloudrun/deploy.sh` | Footer injection, Docker build, Cloud Run publication | Compiles book sources before footer injection |
@@ -173,9 +175,9 @@ The path navigation, lesson decks and existing `/qb/` selection controls stay in
 
 The book list marks the current book beside the categories and results.
 The categories name Multiple choice, Short questions, Long questions and Reading questions.
-Source labels distinguish DSE past papers from publisher practice.
-Choosing a DSE topic or year limits results to DSE.
-Search matches each word literally, ignoring case. It does not correct typos.
+DSE cards identify the year, practice paper or sample paper.
+Choosing a DSE topic or paper limits results to DSE.
+Search matches words literally in category, source, chapter, paper and topic labels. It ignores case and does not correct typos.
 
 `notes/js/book-practice-data.mjs` maps the two sources independently:
 
@@ -191,14 +193,17 @@ Search matches each word literally, ignoring case. It does not correct typos.
 DSE questions appear once per relevant book, including books matching a secondary topic.
 Publisher labels E1–E4 do not identify DSE sections.
 
-The view reads the browser data in `notes/qb/data/`.
-Only `qb_book5.json` supplies full publisher questions and answers.
-Other books show publisher IDs and available details from `qb_full_index.json`, marked as index only.
-The view never derives image paths from staging flags.
-It uses published question images, DSE multiple-choice keys and available performance notes.
+The overview uses `qb_full_index.json` for publisher metadata, not the full questions or solutions.
+The compiler selects question images from `assets/public-crops.manifest.json` for `notes/js/practice-images.json`.
+Only deployed publisher banks qualify. DSE cards use the public question bank or lesson images, including Book 5 sample papers.
+Cards without images show an unavailable message. The overview does not display item IDs, previews, worked answers or commentary.
+The DSE multiple-choice catalog follows the answer store for official papers through 2025.
+For papers without official keys, it includes only matching options that existing public lesson decks already use.
+The overview shows key metadata only for DSE multiple-choice questions with images.
 The nginx configuration serves `.mjs` files as JavaScript.
 
 Run `node --test paper2notes/scripts/book-practice.test.mjs paper2notes/scripts/build-books.test.mjs paper2notes/scripts/chapter-presentation.test.mjs`.
+Run `node --test --test-name-pattern='nginx serves both practice modules' paper2notes/scripts/public-crops.test.mjs` for module delivery.
 The tests check source identity, book mappings, published paths, filters and lesson preservation.
 
 ## Work the original layout migration left out

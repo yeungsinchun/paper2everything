@@ -14,32 +14,28 @@ export const BOOK_PRACTICE = Object.freeze({
 export const CATEGORIES = Object.freeze({
   mc: 'Multiple choice', sq: 'Short questions', lq: 'Long questions', rq: 'Reading questions',
 });
-export const SOURCE_NAMES = Object.freeze({ dse: 'DSE past paper', qb: 'Publisher practice' });
-
-// Keep the full record untouched. Never invent a stem or image from index flags.
-export function practiceRecords({ index, full, mc, lq, deployed }) {
-  const published = new Set(deployed.deployed.banks);
-  const fullById = new Map(full.items.map(item => [item.id, item]));
+export const SOURCE_NAMES = Object.freeze({ dse: 'DSE', qb: 'Publisher practice' });
+export function paperName(year) {
+  return year === 'pp' ? 'Practice paper' : year === 'sap' ? 'Sample paper' : year;
+}
+export function practiceRecords({ index, mc, lq, images }) {
   return [
     ...index.items.map(item => ({
-      source: 'qb', key: `qb:${item.id}`, item: fullById.get(item.id) ?? item,
-      full: fullById.has(item.id), published: published.has(item.bank),
+      source: 'qb', item, image: images.qb[item.id], title: `Publisher chapter ${Number(item.chapter)}`,
     })),
     ...[...mc.items, ...lq.items].map(item => ({
-      source: 'dse', key: `dse:${item.id}`, item, full: true, published: !!item.hasCrop,
+      source: 'dse', item, image: images.dse[item.id], title: `${paperName(item.year)} · Q${item.question}`,
     })),
   ];
 }
 export function recordsForBook(records, book) {
   const mapping = BOOK_PRACTICE[book];
   if (!mapping) throw new Error(`Unknown practice book: ${book}`);
-  const matching = records.filter(({ source, item }) => source === 'qb'
+  return records.filter(({ source, item }) => source === 'qb'
     ? mapping.labels.includes(item.book)
-    : (item.sections ?? []).some(section => mapping.sections.includes(section)));
-  return interleaveSources(matching);
+    : item.sections.some(section => mapping.sections.includes(section)));
 }
-// Interleave after filtering too: the two catalogs order their categories differently.
-function interleaveSources(records) {
+export function interleaveSources(records) {
   const dse = records.filter(record => record.source === 'dse');
   const publisher = records.filter(record => record.source === 'qb');
   if (!dse.length || !publisher.length) return records;
@@ -50,31 +46,15 @@ function interleaveSources(records) {
   }
   return result;
 }
-export function filterRecords(records, { source = '', type = '', topic = '', year = '', query = '' } = {}) {
+export function filterRecords(records, { source, topic, year, query = '' }) {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const matching = records.filter(record => {
+  return records.filter(record => {
     const { item } = record;
     if (source && record.source !== source) return false;
-    if (type && item.type !== type) return false;
     if (topic && (record.source !== 'dse' || !item.sections.includes(Number(topic)))) return false;
     if (year && (record.source !== 'dse' || item.year !== year)) return false;
     if (!terms.length) return true;
-    const text = [item.id, item.year, item.question, CATEGORIES[item.type], ...(item.sectionNames ?? []),
-      item.stem?.text, item.statementPreview].filter(value => value != null).join(' ').toLowerCase();
-    return terms.every(term => text.includes(term)); // Exact text only; fuzzy search is deferred.
+    const text = [record.title, SOURCE_NAMES[record.source], CATEGORIES[item.type], ...(item.sectionNames ?? [])].join(' ').toLowerCase();
+    return terms.every(term => text.includes(term));
   });
-  return interleaveSources(matching);
-}
-export function questionImages(record) {
-  const { source, item, full, published } = record;
-  if (!published) return [];
-  return source === 'dse' ? (item.image ? [item.image] : []) : (full ? item.images?.stem ?? [] : []);
-}
-export function answerImages(record) {
-  return record.source === 'qb' && record.full && record.published ? record.item.images?.answer ?? [] : [];
-}
-// Resolve existing published paths relative to their original store, not a book.
-export function assetURL(path, storeURL) {
-  if (typeof path !== 'string' || !/^crops\/[\w./-]+\.(?:webp|png|jpg)$/.test(path) || path.split('/').includes('..')) return null;
-  return new URL(path, storeURL).href;
 }

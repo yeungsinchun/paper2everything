@@ -35,7 +35,6 @@
 .practice-meta{font-size:var(--text-sm);color:var(--text-muted)}
 .practice-images img{display:block;width:100%;height:auto;margin:12px 0;background:#fff}
 .practice-unavailable,.practice-empty{padding:12px;background:var(--sun-100);border-radius:var(--radius-sm);font-size:var(--text-sm)}
-.practice-text{white-space:pre-wrap}
 .practice-answer{border-top:1px solid var(--line);margin-top:12px;padding:12px 0}
 .practice-answer summary{cursor:pointer;font-weight:800;min-height:44px;padding:10px 0;color:var(--teal-700)}
 #practice-more{margin:20px 0}

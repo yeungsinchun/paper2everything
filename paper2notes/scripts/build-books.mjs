@@ -243,6 +243,19 @@ export function footerFrom(html) {
   if (!footer) return defaultFooter;
   return { commit: footer.match(/data-commit="([^"]*)"/)?.[1] ?? 'local', subject: footer.match(/<span class="deploy-commit-subject">([^<]*)<\/span>/)?.[1] ?? '' };
 }
+export function practiceImages(assets, banks) {
+  const images = { qb: {}, dse: {} };
+  for (const { notes_path: path, source_identity: item } of assets) {
+    if (item.role !== 'question' || !/^(?:qb\/crops\/(?:qb|dse-mc|dse-lq)|dse\/(?:mc|lq)\/\d+)\/[\w-]+\.(?:png|webp)$/.test(path)) continue;
+    if (item.bank === 'qb' && banks.includes(item.qb_bank)) {
+      images.qb[item.item_id] = path;
+    } else if (item.bank === 'dse-mc' || item.bank === 'dse-lq') {
+      const id = `${item.year}-${item.bank === 'dse-lq' ? 'q' : ''}${item.question}`;
+      if (path.startsWith('qb/') || !images.dse[id]) images.dse[id] = path;
+    }
+  }
+  return images;
+}
 export function checkBooks({ output = notesDir, source = layoutDir, write = false } = {}) {
   const pages = loadPages(source), layout = loadLayout(source), errors = [];
   const expected = new Set(pages.map(p => p.route));
@@ -256,12 +269,18 @@ export function checkBooks({ output = notesDir, source = layoutDir, write = fals
       else errors.push(`${page.route}: stale generated page; run node paper2notes/scripts/build-books.mjs`);
     }
   }
-  const manifest = buildNavigationManifest(pages, layout.books);
-  const manifestDest = join(output, 'js', 'path-manifest.json');
-  const manifestJson = `${JSON.stringify(manifest)}\n`;
-  if (!existsSync(manifestDest) || readFileSync(manifestDest, 'utf8') !== manifestJson) {
-    if (write) { mkdirSync(dirname(manifestDest), { recursive: true }); writeFileSync(manifestDest, manifestJson); }
-    else errors.push('js/path-manifest.json: stale navigation manifest; run node paper2notes/scripts/build-books.mjs');
+  const { assets } = JSON.parse(readFileSync(join(project, 'assets/public-crops.manifest.json'), 'utf8'));
+  const { deployed } = JSON.parse(readFileSync(join(notesDir, 'qb/data/qb_deployed.json'), 'utf8'));
+  for (const [name, data] of [
+    ['path-manifest.json', buildNavigationManifest(pages, layout.books)],
+    ['practice-images.json', practiceImages(assets, deployed.banks)],
+  ]) {
+    const dest = join(output, 'js', name);
+    const json = `${JSON.stringify(data)}\n`;
+    if (!existsSync(dest) || readFileSync(dest, 'utf8') !== json) {
+      if (write) { mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, json); }
+      else errors.push(`js/${name}: stale manifest; run node paper2notes/scripts/build-books.mjs`);
+    }
   }
   return { count: pages.length, errors };
 }
