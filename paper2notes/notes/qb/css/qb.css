@@ -40,6 +40,10 @@
 .qb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--space-4)}
 @media (max-width:640px){.qb-grid{grid-template-columns:1fr}}
 .qb-card{display:flex;flex-direction:column;background:var(--card);border:var(--border-w) solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--edge);overflow:hidden}
+@media screen{
+  .qb-card:not(:has(> .question-notes-control))::after{content:""}
+  .qb-card::after,.qb-card > .question-notes-control{min-height:calc(var(--hit) + var(--space-4))}
+}
 .qb-card-head{display:flex;align-items:center;gap:var(--space-2);padding:12px 16px 8px}
 .qb-card-id{font:700 var(--text-md)/1.2 var(--font-display)}
 .qb-card-chips{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
