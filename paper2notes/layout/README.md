@@ -15,9 +15,13 @@ The metadata names its title and page type.
 The remaining comments delimit four raw HTML slots:
 
 - `head`: book accents, optional chapter styles, KaTeX styles, and page-specific styles.
-- `content`: the unchanged contents of the main page, including lesson-local subsections and idea links.
+- `content`: the main page content, including lesson-local subsections and idea links.
 - `scripts`: scripts after the main page, in their original order.
 - `trailing`: existing comments after the document.
+
+In `content`, the compiler adds `open` to `<details>` elements with the `worked` class unless they already have it.
+Worked examples start expanded. Students can use the summary to collapse and reopen each example without JavaScript.
+Other `<details>` elements, including nested figure notes and marking schemes, keep their own initial state.
 
 ## Editable components
 
@@ -49,7 +53,7 @@ The compiler resolves component placeholders before value placeholders.
 It walks `{{component:name}}` from left to right, then into each component.
 A missing name, a cycle, or a placeholder that is not a lowercase component name is an error.
 It then replaces `{{name}}` values in the composed page.
-It does not scan lesson text, so braces in a lesson stay literal.
+It does not look for placeholders in lesson text, so braces in a lesson stay literal.
 
 | Placeholder | Resolved value | Edit location |
 | --- | --- | --- |
@@ -154,7 +158,8 @@ They also check that every page with an export button loads the shared `js/check
 They rebuild Book 6 and Book 9 lesson pages with their own design sheets and check every stylesheet resolves.
 They enumerate actual routes rather than relying on this table.
 They verify source/output parity and one component edit reaching every route.
-They compare lesson bytes, script bytes, anchor IDs, and lesson links against the migration contract.
+They check lesson bytes, script bytes, and links in the source against the migration contract.
+They check anchor IDs in the generated pages against that same contract.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
 Book 2 keeps its existing complete chapter structure.
 Lesson-local subsections remain inside the `content` slot; they are not separate routes.

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { project, layoutDir, notesDir, loadPages, loadLayout, renderPage, publishedRoutes, checkBooks, footerFrom, normalizeSlot, generatedNotice, componentNames, sourceMarker } from './build-books.mjs';
+import { project, layoutDir, notesDir, loadPages, loadLayout, renderPage, publishedRoutes, checkBooks, footerFrom, normalizeSlot, generatedNotice, componentNames, sourceMarker, expandWorkedExamples } from './build-books.mjs';
 
 function withLayoutCopy(run) {
   const source = mkdtempSync(join(tmpdir(), 'book-layout-source-'));
@@ -340,4 +340,99 @@ test('the compiler rejects broken component arrangement before writing pages', (
     writeFileSync(book, readFileSync(book, 'utf8').replace('<!DOCTYPE html>\n', ''));
     assert.throws(() => loadLayout(source), /must start with <!DOCTYPE html>/);
   });
+});
+
+function parseDetails(html) {
+  const roots = [];
+  const stack = [];
+  const tagRe = /<\/?details\b[^>]*>/gi;
+  for (const match of html.matchAll(tagRe)) {
+    const tag = match[0];
+    if (tag.startsWith('</')) {
+      if (!stack.length) throw new Error('unbalanced details close');
+      const { innerStart, ...node } = stack.pop();
+      const inner = html.slice(innerStart, match.index);
+      node.summary = inner.match(/<summary\b[^>]*>([\s\S]*?)<\/summary>/i)?.[1] ?? '';
+      if (node.classes.includes('worked')) node.inner = inner;
+      if (stack.length) stack.at(-1).nested.push(node);
+      else roots.push(node);
+      continue;
+    }
+    const attrs = tag.slice(tag.indexOf('details') + 'details'.length, -1);
+    const classMatch = /\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(attrs);
+    const idMatch = /\bid\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(attrs);
+    stack.push({
+      classes: classMatch ? (classMatch[1] ?? classMatch[2]).split(/\s+/).filter(Boolean) : [],
+      id: idMatch ? (idMatch[1] ?? idMatch[2]) : '',
+      innerStart: match.index + tag.length,
+      nested: [],
+      openCount: attrs.match(/(?:^|\s)open(?=\s|=|$)/gi)?.length ?? 0,
+    });
+  }
+  if (stack.length) throw new Error('unbalanced details open');
+  return roots;
+}
+function walkDetails(nodes, out = []) {
+  for (const node of nodes) {
+    out.push(node);
+    walkDetails(node.nested, out);
+  }
+  return out;
+}
+
+test('rendered lessons open worked examples and preserve other disclosures and nested controls', () => {
+  const output = mkdtempSync(join(tmpdir(), 'worked-examples-open-'));
+  try {
+    assert.deepEqual(checkBooks({ output, write: true }).errors, []);
+    assert.deepEqual(checkBooks({ output }).errors, []);
+    for (const page of pages) {
+      const html = readFileSync(join(output, page.route), 'utf8');
+      const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+      const expected = parseDetails(normalizeSlot(page.content));
+      for (const node of walkDetails(expected)) {
+        if (node.classes.includes('worked')) node.openCount = 1;
+      }
+      assert.deepEqual(parseDetails(main), expected, page.route);
+      for (const menu of parseDetails(html.match(/<header\b[\s\S]*?<\/header>/)[0])) {
+        assert.equal(menu.openCount, 0, page.route);
+      }
+    }
+  } finally { rmSync(output, { recursive: true, force: true }); }
+});
+
+test('regeneration opens reordered worked examples once and preserves independent disclosures', () => {
+  const output = mkdtempSync(join(tmpdir(), 'worked-examples-rebuild-'));
+  try {
+    withLayoutCopy(source => {
+      const route = 'book3/ch04-light-and-sound/16-1.html';
+      const file = join(source, 'pages', route);
+      const dest = join(output, route);
+      const fixture = [
+        '<details id="attr-order" class="worked extra"><summary>Worked example <span>Attribute order</span></summary><div class="worked-body"><p>Open me.</p><details class="fig-more" id="nested-more"><summary>More</summary><p>Still closed.</p></details></div></details>',
+        '<details class="worked" open id="already-open"><summary>Worked example <span>Already open</span></summary><div class="worked-body"><p>Once.</p></div></details>',
+        '<details class="fig-more" id="keep-closed"><summary>More</summary><p>Not a worked example.</p></details>',
+        '<details class="lq-answer" id="scheme"><summary>Show marking scheme</summary><p>Closed.</p></details>',
+      ].join('');
+      const input = readFileSync(file, 'utf8').replace('<!-- slot:scripts -->', `${fixture}\n<!-- slot:scripts -->`);
+      writeFileSync(file, input);
+      assert.deepEqual(checkBooks({ source, output, write: true }).errors, []);
+      assert.deepEqual(checkBooks({ source, output }).errors, []);
+      const html = readFileSync(dest, 'utf8');
+      const byId = new Map(parseDetails(html).map(node => [node.id, node]));
+      const example = byId.get('attr-order');
+      assert.equal(example.openCount, 1);
+      assert.equal(example.summary, 'Worked example <span>Attribute order</span>');
+      assert.equal(example.nested[0].id, 'nested-more');
+      assert.equal(example.nested[0].openCount, 0);
+      assert.equal(byId.get('already-open').openCount, 1);
+      assert.equal(byId.get('keep-closed').openCount, 0);
+      assert.equal(byId.get('scheme').openCount, 0);
+      assert.equal(expandWorkedExamples(html), html);
+      writeFileSync(dest, html.replace(/<details\b[^>]*\bid="attr-order"[^>]*>/, '<details id="attr-order" class="worked extra">'));
+      assert.ok(checkBooks({ source, output }).errors.some(error => error.startsWith(route)));
+      assert.deepEqual(checkBooks({ source, output, write: true }).errors, []);
+      assert.equal(readFileSync(dest, 'utf8'), html);
+      assert.equal(readFileSync(file, 'utf8'), input);
+    });
+  } finally { rmSync(output, { recursive: true, force: true }); }
 });
