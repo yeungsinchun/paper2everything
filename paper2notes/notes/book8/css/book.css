@@ -316,6 +316,8 @@ p { margin: 0.45rem 0; }
 
 .quiz-slide > h3,
 .quiz-slide > p { display: none; }
+.quiz-slide > p[data-practice-notice],
+.quiz-slide > p[data-practice-scheme-gap] { display: block; }
 
 .quiz-slide .dse-paper { display: block; margin: 0; padding: 0; border: 0; background: none; }
 

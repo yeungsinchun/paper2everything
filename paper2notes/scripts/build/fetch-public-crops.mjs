@@ -41,6 +41,8 @@ import {
 } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { paper2Delivery } from './paper2-delivery.mjs';
+export { paper2Delivery };
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_REPO_ROOT = resolve(__dirname, "../../..");
@@ -142,9 +144,10 @@ function writeFileAtomic(dest, buffer) {
 export function manifestPathSet(repoRoot = DEFAULT_REPO_ROOT) {
   const manifestPath = resolveManifestPath(repoRoot);
   if (!existsSync(manifestPath)) return null;
-  const { manifest } = loadManifest(manifestPath);
+  const { delivery, errors } = validateManifest({ repoRoot, manifestPath });
+  if (errors.length) throw new Error(errors.join('; '));
   const set = new Set();
-  for (const a of manifest.assets || []) {
+  for (const a of delivery) {
     set.add(a.path);
   }
   return set;
@@ -335,7 +338,9 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
     for (const name of readdirSync(qbDataDir).sort()) {
       if (!name.endsWith(".json")) continue;
       const text = readFileSync(join(qbDataDir, name), "utf8");
-      const refs = new Set([...text.matchAll(/crops\/[A-Za-z0-9_./-]+\.(?:webp|png)/g)].map((m) => m[0]));
+      // The reviewed elective QB subset uses its own scanned WebP paths, not staging paths.
+      const catalogText = name === 'electives.json' ? text.replaceAll('practice/electives/crops/', '') : text;
+      const refs = new Set([...catalogText.matchAll(/crops\/[A-Za-z0-9_./-]+\.(?:webp|png)/g)].map((m) => m[0]));
       for (const ref of refs) {
         const expected = `paper2notes/notes/qb/${ref}`;
         if (!seenPaths.has(expected)) {
@@ -348,7 +353,24 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   // Verify planned_electives storage fields, per-elective totals, and (when the
   // Paper 2 metadata index is present) synchronization with paper2db/metadata/p2/index.json.
   const pe = manifest.planned_electives;
-  const p2IndexPath = join(repoRoot, "paper2db", "metadata", "p2", "index.json");
+  const metadataDir = join(repoRoot, 'paper2db', 'metadata', 'p2');
+  const p2IndexPath = join(metadataDir, 'index.json');
+  let electiveAssets = [];
+  if (existsSync(p2IndexPath) || pe?.status === 'approved-question-context-only') {
+    try {
+      electiveAssets = paper2Delivery(manifest, metadataDir).assets;
+      const published = new Set(electiveAssets.map(a => a.notes_path));
+      if (assets.some(a => a.notes_path?.startsWith('dse/p2/'))) errors.push('Paper 2 paths must come only from verified parts');
+      const catalogPath = join(qbDataDir, 'electives.json');
+      if (existsSync(catalogPath)) {
+        const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
+        const paths = new Set(catalog.dse.flatMap(q => q.crops.map(c => c.path)));
+        if (paths.size !== published.size || [...paths].some(p => !published.has(p))) {
+          errors.push('Paper 2 catalog does not cover exactly the approved question and context parts');
+        }
+      }
+    } catch (err) { errors.push(err.message); }
+  }
   let plannedStoredObjects = 0;
   let plannedStoredBytes = 0;
   if (pe) {
@@ -450,22 +472,23 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   // published website objects, storage-only staging objects, and stored Paper 2 parts.
   const coverage = manifest.storage_coverage;
   if (coverage) {
-    const publicUnique = uniqueSizes.size;
+    const publicUnique = uniqueSizes.size + electiveAssets.length;
+    const storageOnly = plannedStoredObjects - electiveAssets.length;
     const stagingOnly = manifest.excluded_inventory?.unpublished_qb_staging?.staging_only_unique_hashes;
     if (coverage.public_website_build_unique_objects !== publicUnique) {
       errors.push(`storage_coverage.public_website_build_unique_objects (${coverage.public_website_build_unique_objects}) !== ${publicUnique}`);
     }
     if (Number.isInteger(stagingOnly)) {
       const accounted =
-        (coverage.public_website_build_unique_objects || 0) + stagingOnly + plannedStoredObjects;
+        (coverage.public_website_build_unique_objects || 0) + stagingOnly + storageOnly;
       if (coverage.derived_bucket_total_objects !== accounted) {
         errors.push(
-          `storage_coverage.derived_bucket_total_objects (${coverage.derived_bucket_total_objects}) !== public (${coverage.public_website_build_unique_objects}) + staging-only (${stagingOnly}) + planned stored (${plannedStoredObjects}) = ${accounted}`,
+          `storage_coverage.derived_bucket_total_objects (${coverage.derived_bucket_total_objects}) !== public (${coverage.public_website_build_unique_objects}) + staging-only (${stagingOnly}) + unpublished electives (${storageOnly}) = ${accounted}`,
         );
       }
-      if (coverage.non_published_storage_only_unique_objects !== stagingOnly + plannedStoredObjects) {
+      if (coverage.non_published_storage_only_unique_objects !== stagingOnly + storageOnly) {
         errors.push(
-          `storage_coverage.non_published_storage_only_unique_objects (${coverage.non_published_storage_only_unique_objects}) !== staging-only (${stagingOnly}) + planned stored (${plannedStoredObjects})`,
+          `storage_coverage.non_published_storage_only_unique_objects (${coverage.non_published_storage_only_unique_objects}) !== staging-only (${stagingOnly}) + unpublished electives (${storageOnly})`,
         );
       }
     }
@@ -517,7 +540,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
     }
   }
 
-  return { ok: errors.length === 0, errors, manifest };
+  return { ok: errors.length === 0, errors, manifest, delivery: [...assets, ...electiveAssets] };
 }
 
 export function verifyMaterialized({
@@ -525,13 +548,14 @@ export function verifyMaterialized({
   manifestPath = null,
   notesDir = null,
 } = {}) {
-  const { manifest } = loadManifest(resolveManifestPath(repoRoot, manifestPath));
+  const validation = validateManifest({ repoRoot, manifestPath, notesDir });
+  if (!validation.ok) return { ok: false, total: 0, verified: 0, errors: validation.errors };
   const targetNotesDir = notesDir
     ? resolve(notesDir)
     : existsSync(join(repoRoot, "paper2notes", "notes"))
       ? join(repoRoot, "paper2notes", "notes")
       : join(repoRoot, "notes");
-  const selected = Array.isArray(manifest.assets) ? manifest.assets : null;
+  const selected = validation.delivery;
   if (!selected || selected.length === 0) {
     return {
       ok: false,
@@ -542,6 +566,18 @@ export function verifyMaterialized({
   }
   const errors = [];
   let verified = 0;
+
+  // A previous local build may have left private or obsolete files beside the
+  // approved PNGs. The runtime image copies this directory in full.
+  const paper2 = new Set(selected.filter(a => a.notes_path.startsWith('dse/p2/')).map(a => a.notes_path));
+  function checkPaper2Directory(dir) {
+    for (const entry of readdirSync(join(targetNotesDir, dir), { withFileTypes: true })) {
+      const path = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) checkPaper2Directory(path);
+      else if (!entry.isFile() || !paper2.has(path)) errors.push(`Unapproved Paper 2 asset: ${path}`);
+    }
+  }
+  if (existsSync(join(targetNotesDir, 'dse/p2'))) checkPaper2Directory('dse/p2');
 
   for (const asset of selected) {
     const dest = safeDestinationPath(targetNotesDir, asset.notes_path);
@@ -695,7 +731,7 @@ export async function fetchPublicCrops({
       ? join(repoRoot, "paper2notes", "notes")
       : join(repoRoot, "notes");
 
-  const selected = manifest.assets;
+  const selected = validation.delivery;
 
   // Group selected entries by sha256 so each unique object is downloaded once.
   const groups = new Map();
@@ -893,11 +929,9 @@ async function main() {
       process.exit(1);
     }
     if (!opts.quiet) {
-      const s = res.manifest.summary;
-      console.log(
-        `public-crops manifest OK: ${s.total_paths} paths, ${s.unique_objects} unique objects, ` +
-          `${(s.unique_object_bytes / 1_000_000).toFixed(2)} MB unique (${Object.keys(s.by_category).length} categories).`,
-      );
+      const unique = new Map(res.delivery.map(a => [a.sha256, a.size]));
+      const bytes = [...unique.values()].reduce((a, b) => a + b, 0);
+      console.log(`public-crops manifest OK: ${res.delivery.length} paths, ${unique.size} unique objects, ${(bytes / 1_000_000).toFixed(2)} MB unique.`);
     }
     if (!opts.verifyOnly) return;
   }

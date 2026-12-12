@@ -146,10 +146,10 @@
     }
   },
   "storage_coverage": {
-    "note": "Distinguishes private storage coverage in p2e-derived-152505675251 from approved public website build delivery (assets[]). Only assets[] enters the Cloud Run container; unpublished QB banks are never inferred as approved for website publication.",
+    "note": "Website delivery combines assets[] with the verified Paper 2 question and context parts. Storage alone never authorizes publication.",
     "derived_bucket_total_objects": 11089,
-    "public_website_build_unique_objects": 1748,
-    "non_published_storage_only_unique_objects": 9341,
+    "public_website_build_unique_objects": 2337,
+    "non_published_storage_only_unique_objects": 8752,
     "shared_hashes_between_public_build_and_staging": 277,
     "qb_books": {
       "total_banks_in_storage": 46,
@@ -363,7 +363,7 @@
     }
   },
   "planned_electives": {
-    "status": "stored-verified-in-gcs-pending-ui-wiring",
+    "status": "approved-question-context-only",
     "source_metadata": "paper2db/metadata/p2/index.json",
     "source_schema": "paper2db.p2-classification-index.v1",
     "source_pr": "https://github.com/yeungsinchun/paper2everything/pull/177",
@@ -563,10 +563,7 @@
       "upload_bucket": "p2e-derived-152505675251",
       "key_prefix": "v1/sha256/",
       "hash_distinction": "metadata image_rgb_sha256 hashes decoded RGB pixels; GCS object key v1/sha256/<encoded_sha256> hashes raw encoded file bytes. Both identities are retained and verified on ingestion by decoding the delivered object and confirming exact width, height, and image_rgb_sha256.",
-      "consumer_branch_owner": "fm/p2e-elective-exam-practice-i1-clean (owns Book 6-9 decks, electives catalog, and /qb/ elective views; do not duplicate consumers or overwrite Atomic World grouping)",
-      "prerequisites": [
-        "Coordinate integration base and asset paths with fm/p2e-elective-exam-practice-i1-clean before enabling live website rendering"
-      ]
+      "consumers": ["Books 6–9", "Question bank"]
     },
     "items": [
       {

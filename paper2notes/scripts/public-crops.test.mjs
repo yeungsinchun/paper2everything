@@ -16,17 +16,15 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   DEFAULT_REPO_ROOT,
-  MANIFEST_SCHEMA,
   fetchPublicCrops,
   loadManifest,
   manifestDsePublishedMap,
   manifestPathSet,
-  md5Base64,
   resolveManifestPath,
-  sha256Hex,
   validateManifest,
   verifyMaterialized,
 } from "./build/fetch-public-crops.mjs";
+import { makeSampleManifest, entryForBytes } from './public-crops-fixtures.mjs';
 import { checkSnapshot } from "./checks/dse-availability.mjs";
 import { auditAgainstStore } from "./checks/quiz-store-audit.mjs";
 
@@ -35,84 +33,15 @@ const REPO_ROOT = DEFAULT_REPO_ROOT;
 const PAPER2NOTES_ROOT = resolve(__dirname, "..");
 const FETCHER_REL = join("paper2notes", "scripts", "build", "fetch-public-crops.mjs");
 
-function makeSampleManifest(tmpRoot, entries, overrides = {}) {
-  const uniqueMap = new Map();
-  const byCategory = {};
-  const byFormat = {};
-  for (const e of entries) {
-    uniqueMap.set(e.sha256, e.size);
-    byCategory[e.category] ||= { paths: 0, hashes: new Set(), bytes: 0, formats: {} };
-    byCategory[e.category].paths += 1;
-    byCategory[e.category].hashes.add(e.sha256);
-    byCategory[e.category].bytes += e.size;
-    byCategory[e.category].formats[e.format] = (byCategory[e.category].formats[e.format] || 0) + 1;
-    byFormat[e.format] ||= { paths: 0, hashes: new Set(), bytes: 0 };
-    byFormat[e.format].paths += 1;
-    byFormat[e.format].hashes.add(e.sha256);
-    byFormat[e.format].bytes += e.size;
+function copyFetcherFixture(p2n) {
+  const folder = join('scripts', 'build');
+  mkdirSync(join(p2n, folder), { recursive: true });
+  for (const file of ['fetch-public-crops.mjs', 'paper2-delivery.mjs']) {
+    writeFileSync(join(p2n, folder, file), readFileSync(join(PAPER2NOTES_ROOT, folder, file)));
   }
-
-  const manifest = {
-    schema: MANIFEST_SCHEMA,
-    generated_from_revision: "test-fixture",
-    gcs: {
-      project_id: "paper2notes-site",
-      project_number: "152505675251",
-      bucket: "p2e-derived-152505675251",
-      location: "us-central1",
-      key_prefix: "v1/sha256/",
-    },
-    summary: {
-      total_paths: entries.length,
-      unique_objects: uniqueMap.size,
-      deduplicated_paths: entries.length - uniqueMap.size,
-      total_materialized_bytes: entries.reduce((acc, e) => acc + e.size, 0),
-      unique_object_bytes: [...uniqueMap.values()].reduce((acc, s) => acc + s, 0),
-      by_category: Object.fromEntries(
-        Object.entries(byCategory).map(([k, v]) => [
-          k,
-          { paths: v.paths, unique_objects: v.hashes.size, bytes: v.bytes, formats: v.formats },
-        ]),
-      ),
-      by_format: Object.fromEntries(
-        Object.entries(byFormat).map(([k, v]) => [k, { paths: v.paths, unique_objects: v.hashes.size, bytes: v.bytes }]),
-      ),
-    },
-    categories: {
-      "dse-mc-crop": { description: "MC crop", consumer: "book-decks", included_in_site_build: true },
-      "dse-lq-crop": { description: "LQ crop", consumer: "book-decks", included_in_site_build: true },
-      "qb-publisher-crop": { description: "QB crop", consumer: "qb-ui", included_in_site_build: true },
-    },
-    assets: [...entries].sort((a, b) => a.path.localeCompare(b.path)),
-    ...overrides,
-  };
-  mkdirSync(tmpRoot, { recursive: true });
-  const manifestPath = join(tmpRoot, "public-crops.manifest.json");
-  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
-  return { manifest, manifestPath };
 }
 
-function entryForBytes(notesPath, category, buf, generation = "1794824000000001") {
-  const sha = sha256Hex(buf);
-  const md5 = md5Base64(buf);
-  const ext = notesPath.split(".").pop();
-  return {
-    path: `paper2notes/notes/${notesPath}`,
-    notes_path: notesPath,
-    category,
-    format: ext,
-    source_identity: { bank: category, role: "question" },
-    topics: ["01 Temperature and Heat Transfer"],
-    consumers: ["book-decks"],
-    size: buf.length,
-    sha256: sha,
-    md5,
-    gcs_key: `v1/sha256/${sha}`,
-    gcs_generation: generation,
-  };
-}
-
-test("tracked manifest validates cleanly, separates categories, excludes private/staging assets, and aligns with PR 177 electives", () => {
+test("tracked manifest validates cleanly, separates categories, excludes private/staging assets, and aligns with all four electives", () => {
   const res = validateManifest({ repoRoot: REPO_ROOT });
   assert.deepEqual(res.errors, []);
   assert.equal(res.ok, true);
@@ -200,7 +129,14 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   }
   assert.equal(plannedKeys.size, 589);
   assert.equal(manifest.storage_coverage.derived_bucket_total_objects, 11089);
-  assert.equal(manifest.storage_coverage.non_published_storage_only_unique_objects, 9341);
+  assert.equal(manifest.storage_coverage.non_published_storage_only_unique_objects, 8752);
+  assert.equal(res.delivery.length, 2345);
+  assert.equal(new Set(res.delivery.map(a => a.sha256)).size, 2337);
+  const p2 = res.delivery.filter(a => a.notes_path.startsWith('dse/p2/'));
+  assert.equal(p2.length, 589);
+  assert.equal(p2.filter(a => a.role === 'question').length, 584);
+  assert.equal(p2.filter(a => a.role === 'context').length, 5);
+  assert.deepEqual(new Set(p2.map(a => a.sha256)), plannedKeys);
   const unclassified = manifest.planned_electives.items.find((it) => it.source_id === "2018-B-MC-2.8");
   assert.ok(unclassified);
   assert.equal(unclassified.topic, "atomic-unclassified");
@@ -734,11 +670,7 @@ test("deploy workflow validates the public-crops manifest before rollout, and it
   const tmp = mkdtempSync(join(tmpdir(), "p2e-workflow-"));
   try {
     const p2n = join(tmp, "paper2notes");
-    mkdirSync(join(p2n, "scripts", "build"), { recursive: true });
-    writeFileSync(
-      join(p2n, "scripts", "build", "fetch-public-crops.mjs"),
-      readFileSync(join(PAPER2NOTES_ROOT, "scripts", "build", "fetch-public-crops.mjs")),
-    );
+    copyFetcherFixture(p2n);
     const entry = entryForBytes("dse/mc/01/2014_q1.png", "dse-mc-crop", Buffer.from("workflow-fixture-bytes"));
     makeSampleManifest(join(p2n, "assets"), [entry]);
     const checkCommand = steps[checkStep].run.find((l) => l.includes("--check-manifest"));
@@ -976,16 +908,12 @@ test("deploy.sh hash-verifies materialized crops before building and aborts when
     const p2n = join(tmp, "paper2notes");
     const notes = join(p2n, "notes");
     mkdirSync(join(notes, "book5"), { recursive: true });
-    mkdirSync(join(p2n, "scripts", "build"), { recursive: true });
+    copyFetcherFixture(p2n);
     mkdirSync(join(p2n, "deploy", "cloudrun"), { recursive: true });
 
     const crop = Buffer.from("deploy-fixture-dse-mc-png");
     const entry = entryForBytes("dse/mc/25/2022_q31.png", "dse-mc-crop", crop);
     makeSampleManifest(join(p2n, "assets"), [entry]);
-    writeFileSync(
-      join(p2n, "scripts", "build", "fetch-public-crops.mjs"),
-      readFileSync(join(PAPER2NOTES_ROOT, "scripts", "build", "fetch-public-crops.mjs")),
-    );
     writeFileSync(join(p2n, "scripts", "build-books.mjs"), "process.exit(0);\n");
     writeFileSync(
       join(p2n, "deploy", "cloudrun", "deploy.sh"),
@@ -1008,6 +936,9 @@ test("deploy.sh hash-verifies materialized crops before building and aborts when
     const env = {
       ...process.env,
       PATH: `${bin}:${process.env.PATH}`,
+      // A repository-local TMPDIR must not let the fixture discover the real
+      // checkout, verify its assets or inject test footers into student pages.
+      GIT_CEILING_DIRECTORIES: tmp,
       P2E_SKIP_CROP_FETCH: "1",
       GCP_PROJECT_ID: "fixture-project",
       GCP_REGION: "fixture-region",

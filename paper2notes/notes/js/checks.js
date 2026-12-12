@@ -7,9 +7,12 @@
      retryable multiple-choice check and still keep its complete working hidden.
    - [data-notes-export] button: prints the page (Save as PDF in the dialog).
    - section[data-quiz="mc|lq"] > .quiz-slides > article.quiz-slide#dse-mc-YYYY-N ; .quiz-status ;
-     [data-quiz-prev] / [data-quiz-next]. Optional deck attributes:
+     [data-quiz-prev] / [data-quiz-next]. Question-bank MC slides can supply
+     data-quiz-answer="A-D" when no past-paper key store applies. LQ decks never add answer tiles.
+     Optional deck attributes:
        data-quiz-pdf / data-quiz-section-pdf  link the whole-chapter and this-section PDFs;
-       data-quiz-scan-export                  adds "Export PDF", printing the deck's scans.
+       data-quiz-scan-export                  adds "Export PDF", printing the section's question scans;
+       data-quiz-topic                        labels practice when no learning-objective list exists.
    - Each .quiz-slide also receives a .question-notes-control (.question-notes-toggle +
      .question-notes panel) from js/question-notes.mjs; see docs/QUESTION_NOTES.md.
    After the student answers correctly, the short `.explain` line (when present) is shown so
@@ -182,23 +185,33 @@
      data-quiz-scan-export, which have no prebuilt section PDF to link. */
   function sectionPapersHtml() {
     var title = (document.title || "").trim();
+    var questionBank = !!$(".elective-practice[data-quiz]");
+    var mixed = !!$("[data-practice-source='hkdse']");
+    var sourceLabel = mixed ? "practice question" : questionBank ? "question-bank question" : "classified paper";
     var pages = [];
+    var questionCount = 0;
     $all("[data-quiz]").forEach(function (deck) {
       var kind = deck.getAttribute("data-quiz") === "lq" ? "Long question" : "Multiple choice";
       $all(".quiz-slide", deck).forEach(function (slide) {
-        var img = $("img", slide);
-        if (!img) return;
-        var cap = $("figcaption", slide);
-        var src = new URL(img.getAttribute("src"), location.href).href;
-        pages.push(
-          '<section class="paper"><h2>' + escapeHtml(kind) + " · " +
-          escapeHtml(cap ? cap.textContent.trim() : "") + "</h2>" +
-          '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(img.getAttribute("alt") || "") + '"></section>'
-        );
+        var figures = $all(":scope > figure", slide).filter(function (figure) { return !!$("img", figure); });
+        if (!figures.length) return;
+        questionCount += 1;
+        figures.forEach(function (figure, i) {
+          var img = $("img", figure);
+          var cap = $("figcaption", figure);
+          var src = new URL(img.getAttribute("src"), location.href).href;
+          var notice = i === 0 && $("[data-practice-notice]", slide);
+          pages.push(
+            '<section class="paper"><h2>' + escapeHtml(kind) + " · " +
+            escapeHtml(cap ? cap.textContent.trim() : "") + "</h2>" +
+            (notice ? "<p>" + escapeHtml(notice.textContent.trim()) + "</p>" : "") +
+            '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(img.getAttribute("alt") || "") + '"></section>'
+          );
+        });
       });
     });
     return "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">" +
-      "<title>" + escapeHtml(title) + " – classified papers</title>" +
+      "<title>" + escapeHtml(title) + (mixed ? " – question bank and past papers" : questionBank ? " – question bank" : " – classified papers") + "</title>" +
       "<style>" +
       "body{margin:0;font:14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;color:#1b2129;background:#fff}" +
       "h1{font-size:20px;margin:24px 24px 4px}" +
@@ -210,7 +223,7 @@
       "@media print{h1,.lead{margin-top:0}.paper img{max-height:calc(100vh - 70px)}}" +
       "</style></head><body>" +
       "<h1>" + escapeHtml(title) + "</h1>" +
-      '<p class="lead">' + pages.length + " classified paper" + (pages.length === 1 ? "" : "s") +
+      '<p class="lead">' + questionCount + " " + sourceLabel + (questionCount === 1 ? "" : "s") +
       " for this section. Use Save as PDF in the print dialog.</p>" +
       pages.join("") + "</body></html>";
   }
@@ -275,7 +288,7 @@
 
       slides.forEach(function (slide) {
         $all(".quiz-lo, .quiz-lq, .quiz-also", slide).forEach(function (el) { el.parentNode.removeChild(el); });
-        if (slide.id.indexOf("dse-lq-") === 0) return;
+        if (isLq || slide.hasAttribute("data-practice-incomplete")) return;
         if ($(".quiz-choices", slide)) return;
         var row = document.createElement("div");
         row.className = "quiz-choices";
@@ -399,8 +412,8 @@
           else slide.classList.remove("is-current");
         });
         var desc = loTexts[current.primary - 1] || "";
-        loNum.textContent = "LO " + current.primary;
-        loText.textContent = desc;
+        loNum.textContent = !loTexts.length && deck.hasAttribute("data-quiz-topic") ? "Practice" : "LO " + current.primary;
+        loText.textContent = desc || deck.getAttribute("data-quiz-topic") || "";
         var cap = $("figcaption", current.slide);
         paperId.textContent = cap ? cap.textContent.trim() : "";
         if (status) status.textContent = (index + 1) + " of " + playlist.length;
@@ -409,8 +422,8 @@
 
       function markChoice(letterBtn) {
         var slide = letterBtn.closest(".quiz-slide");
-        if (!slide || slide.getAttribute("data-quiz-marked")) return;
-        var key = QUIZ_KEYS[slide.id];
+        if (!slide || slide.hasAttribute("data-practice-incomplete") || slide.getAttribute("data-quiz-marked")) return;
+        var key = QUIZ_KEYS[slide.id] || { option: slide.getAttribute("data-quiz-answer") };
         if (!key || !key.option) {
           /* No key for this paper, so the pick cannot be graded. Keep the
              student's letter and say so, rather than leaving a dead tile. */
@@ -489,7 +502,8 @@
     if (!slides.length) return;
     import(questionNotesModule).then(function (notes) {
       slides.forEach(function (slide) {
-        notes.attachQuestionNotes(slide, { corpus: "dse", itemId: slide.id });
+        var qb = slide.id.match(/^qb-(?:mc|lq)-(PHY[0-9]+)$/);
+        notes.attachQuestionNotes(slide, qb ? { corpus: "qb", itemId: qb[1] } : { corpus: "dse", itemId: slide.id });
       });
     }).catch(function (error) {
       console.error("Notes explanations could not load.", error);

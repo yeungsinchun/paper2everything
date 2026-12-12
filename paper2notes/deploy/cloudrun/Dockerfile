@@ -8,8 +8,10 @@ WORKDIR /site
 COPY paper2notes/notes/ ./notes/
 COPY paper2notes/layout/ ./layout/
 COPY paper2notes/assets/public-crops.manifest.json ./assets/public-crops.manifest.json
-COPY paper2notes/scripts/build-books.mjs ./scripts/build-books.mjs
-COPY paper2notes/scripts/build/fetch-public-crops.mjs ./scripts/build/fetch-public-crops.mjs
+COPY paper2notes/scripts/build-books.mjs paper2notes/scripts/render-elective-practice.mjs ./scripts/
+COPY paper2notes/practice/electives.json paper2notes/practice/verified-mc-keys.json ./practice/
+COPY paper2db/metadata/p2/*.json ./paper2db/metadata/p2/
+COPY paper2notes/scripts/build/fetch-public-crops.mjs paper2notes/scripts/build/paper2-delivery.mjs ./scripts/build/
 RUN node scripts/build/fetch-public-crops.mjs --verify-only --repo-root /site --notes-dir /site/notes
 RUN node scripts/build-books.mjs
 
