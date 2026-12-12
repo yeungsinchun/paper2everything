@@ -3,8 +3,8 @@
 
 Local preview:
   python3 paper2notes/scripts/publish-notes-passages.py
-Docker uses --notes-root and --out to publish into the static image.
-Invalid passage targets become explicit unavailable records, never excerpts.
+Docker uses --out to keep the generated index separate from the compiled pages.
+Invalid passage targets produce rejection statuses, never excerpts.
 Malformed store structure is a publication error. No model calls occur.
 """
 from __future__ import annotations

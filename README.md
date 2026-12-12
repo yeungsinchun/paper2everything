@@ -21,7 +21,7 @@ The [vision](VISION.md) defines product policy, including what students need to 
 ```
 paper2everything/
 ├── AGENTS.md, CONTRIBUTING.md   agent map and contribution rules
-├── docs/                        ARCHITECTURE.md, public-crops-gcs.md, lavish-notes-boards.md
+├── docs/                        ARCHITECTURE.md, QUESTION_NOTES.md, public-crops-gcs.md, lavish-notes-boards.md
 ├── paper2notes/
 │   ├── layout/                  arrangement, components/, books.json, pages/ (source for every book page)
 │   ├── notes/                   the site: landing, book1–book9/ (generated), qb/, dse/ (crops fetched from GCS)
@@ -50,7 +50,7 @@ paper2everything/
 | tesseract (on `PATH`) | paper2db OCR stages | |
 | LibreOffice (headless `soffice`), `pdftoppm` | QB stages | QB DOCX to PDF only |
 | Node.js 20 | `build-books.mjs`, `ci-check.mjs`, footer injection, audit harness | |
-| `python3 -m http.server` | notes preview | run `node paper2notes/scripts/build-books.mjs` first for book pages |
+| Python 3.9+ (`python3`) | notes preview, passage publication and the anchor check in `ci-check.mjs` | standard library only |
 | Docker, gcloud | Cloud Run deploy | maintainers only |
 | LLM API key (`LLM_API_KEY`, `OPENAI_API_KEY` or `TOGETHER_API_KEY`) | classifying years missing from tracked metadata | optional; tracked metadata is replayed first, keyword classifiers are the fallback |
 
@@ -66,6 +66,10 @@ python3 -m http.server --directory paper2notes/notes 8000
 # http://localhost:8000/book2/
 # http://localhost:8000/book5/ch01-radiation-and-radioactivity/
 ```
+
+Open [the question bank](http://localhost:8000/qb/) and search Book 5 QB for `PHY15033101`.
+Choose **Explain with notes** to read the linked definition without leaving the question.
+For question images, follow the [local crop setup](docs/public-crops-gcs.md#local-developer-preview).
 
 **Rebuild the DSE banks** (source PDFs in `paper2db/paper/` are tracked; outputs are gitignored):
 
@@ -126,6 +130,7 @@ DSE banks cover 27 syllabus sections (MC and LQ). The question bank holds 46 ban
 | `paper2db/tests/reconstructed/lq/*/starts.json`, `paper2db/tests/reconstructed/lq/*/ans_starts.json` | `paper2notes/notes/**/_local/` |
 | `paper2db/metadata/qb-catalog/` ([catalog update and crop fetch commands](paper2db/README.md#local-crop-staging)) | `paper2db/qb-web-ui-staging/`, `.audit/` harness output |
 | `paper2notes/assets/public-crops.manifest.json` (see [crops delivery contract](docs/public-crops-gcs.md)) | `paper2notes/notes/dse/{mc,lq}/<section>/` and `paper2notes/notes/qb/crops/**` crops fetched by `fetch-public-crops.mjs` (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) |
+| [Reviewed notes references](docs/QUESTION_NOTES.md#one-canonical-store-and-one-producer) | `paper2notes/notes/question-notes/passages.json` |
 | `paper2notes/scripts/checks/leak/` (`fingerprints.v1.json.gz` + `baseline.json`) | |
 
 ## Checks and deploy

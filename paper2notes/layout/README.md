@@ -119,7 +119,7 @@ The arrangement and component files own shared markup outside the main page.
 | `scripts/build-books.mjs` | New authoritative compiler | Reads the arrangement, shared components, and explicit page slots |
 | `scripts/checks/ci-check.mjs` | Links, shared assets, anchors, protected text, publication checks | Adds output freshness and layout regression tests |
 | `deploy/cloudrun/deploy.sh` | Footer injection, Docker build, Cloud Run publication | Compiles book sources before footer injection |
-| `deploy/cloudrun/Dockerfile` | Static nginx image with footer fallback and DSE aliases | Compiles sources in a Node stage, then copies static output |
+| `deploy/cloudrun/Dockerfile` | Static nginx image with footer fallback and DSE aliases | Compiles pages before [publishing linked passages](../deploy/cloudrun/README.md) |
 | `.github/workflows/deploy-notes.yml` | Main-branch publication | Also triggers for layout sources and compiler changes |
 | `scripts/build/inject-commit-footer.mjs` | Deployment metadata | Keeps ownership of footer values after compilation |
 | `scripts/build/sync-dse.sh` | Mirrors question assets into local-only paths | Does not generate book HTML; unchanged |
@@ -127,7 +127,7 @@ The arrangement and component files own shared markup outside the main page.
 | `scripts/audit/` | Reads notes and generates separate audit artifacts | Continues reading generated routes; unchanged |
 | `notes/_source/` | Ignored intake material | Not a source for the public document shell |
 | `notes/_source/book1-dse/build_snapshot.py` | Generates question crops, PDFs, and legacy Book 1 key data | Does not generate book HTML; unchanged and not run |
-| `notes/index.html`, `notes/qb/`, `notes/dse/` | Non-book landing pages and question applications | Outside the book layout contract; unchanged |
+| `notes/index.html`, `notes/qb/`, `notes/dse/` | Non-book landing pages and question applications | Outside the book layout contract |
 
 The tracked intake script produces question assets and legacy key data, not document shells.
 No tracked script generated the old book document shells.

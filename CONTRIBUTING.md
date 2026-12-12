@@ -14,11 +14,8 @@ Representative PNG screenshots (before/after grid or sample where a crop changed
 
 Book pages are generated from `paper2notes/layout/`; rebuild after editing its sources (`paper2notes/layout/README.md` owns the generation contract).
 
-```bash
-node paper2notes/scripts/build-books.mjs
-python3 -m http.server --directory paper2notes/notes 8000
-# then http://localhost:8000/book2/ch01-position-and-displacement/
-```
+Follow the [preview steps](README.md#quick-start) to build the pages and enable **Explain with notes**.
+Open [Book 2, Chapter 1](http://localhost:8000/book2/ch01-position-and-displacement/) to check a chapter.
 
 See `AGENTS.md` for the `paper2notes` / `paper2db` / `paper2mock` map and `paper2notes/README.md` for the audit harness.
 

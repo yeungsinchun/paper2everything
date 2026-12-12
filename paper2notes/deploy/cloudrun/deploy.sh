@@ -45,8 +45,7 @@ sha="$(git -C "$repo_root" rev-parse HEAD 2>/dev/null | cut -c1-6 || echo local)
 if [ -z "$sha" ]; then sha="local"; fi
 subject="$(git -C "$repo_root" log -1 --format=%s 2>/dev/null || true)"
 # Inject deploy-commit footer into the notes tree before copying into the image.
-# The Dockerfile also has a fallback RUN that re-injects via build-arg, so
-# standalone `docker build -f Dockerfile .` without deploy.sh still gets a footer.
+# The Dockerfile also injects the footer for direct builds without deploy.sh.
 if [ -f "$repo_root/paper2notes/scripts/build/inject-commit-footer.mjs" ]; then
   echo "deploy: injecting commit footer $sha into $repo_root/$notes_src"
   node "$repo_root/paper2notes/scripts/build/inject-commit-footer.mjs" --commit "$sha" --subject "$subject" --root "$repo_root/$notes_src" || echo "deploy: footer inject failed (continuing)"
