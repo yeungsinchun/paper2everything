@@ -38,15 +38,14 @@ class ProducerTests(unittest.TestCase):
         return p.publish(data or store(), self.root)['items'][0]['passages'][0]
 
     def test_extract_entities_blocks_and_utf16(self):
-        self.assertEqual(p.extract(HTML, 'one'), (TEXT, 'Test & notes'))
+        self.assertEqual(p.extract(HTML, 'one'), TEXT)
         self.assertEqual(p.utf16_slice(TEXT, 0, 18), 'First 😀 sentence.')
         p.check_ranges(TEXT, store()['items'][0]['passages'][0]['highlights'])
 
     def test_browser_parity_fixture(self):
         html = '<title>T &amp; T</title><main><section id="a"><p>A&nbsp;😀 sentence.</p><span class="tag">ignore</span><p>Next sentence.</p><script>ignore</script><div hidden>ignore</div><div class="section-dse">ignore</div></section></main>'
-        text, title = p.extract(html, 'a')
+        text = p.extract(html, 'a')
         self.assertEqual(text, 'A 😀 sentence. Next sentence.')
-        self.assertEqual(title, 'T & T')
         self.assertEqual(p.text_hash(text), '35822ba7db18831af932f292a90e5392f2e14529281f0b07d3239766a5fe7840')
 
     def test_excludes_non_teaching_content(self):
@@ -54,7 +53,7 @@ class ProducerTests(unittest.TestCase):
         <div hidden>bad</div><div aria-hidden="true">bad</div><span class="tag">bad</span>
         <div class="section-dse">bad</div><button>bad</button><svg>bad</svg>
         <div data-quiz>bad</div><nav>bad</nav><template>bad</template><p>B\ufeffsentence.</p></section></main>'''
-        self.assertEqual(p.extract(html, 'a')[0], 'A sentence. B sentence.')
+        self.assertEqual(p.extract(html, 'a'), 'A sentence. B sentence.')
 
     def test_anchor_must_be_unique_visible_and_in_main(self):
         for html in ['<main><p>Missing.</p></main>', '<main><p id="a">A.</p><p id="a">B.</p></main>',
@@ -65,7 +64,7 @@ class ProducerTests(unittest.TestCase):
 
     def test_malformed_paragraph_repair_fixture(self):
         # Browser test proves the repaired DOM differs and therefore rejects this saved passage.
-        text, _ = p.extract('<main><p id="a">First.<div>Second.</div>Tail.</p></main>', 'a')
+        text = p.extract('<main><p id="a">First.<div>Second.</div>Tail.</p></main>', 'a')
         self.assertEqual(text, 'First. Second. Tail.')
 
     def test_empty_and_large_passages_rejected(self):
@@ -80,12 +79,11 @@ class ProducerTests(unittest.TestCase):
         self.assertEqual(out['schema'], 'paper2notes.question-notes.v1')
         self.assertEqual(len(out['items'][0]['passages']), 2)
         for row in out['items'][0]['passages']:
-            self.assertEqual(set(row), {'page', 'anchor', 'text_sha256', 'tier', 'status', 'text', 'title', 'highlights'})
+            self.assertEqual(set(row), {'page', 'anchor', 'text_sha256', 'tier', 'status', 'text', 'highlights'})
             self.assertEqual(row['tier'], 'verified')
             self.assertEqual(row['highlights'], data['items'][0]['passages'][0]['highlights'])
             self.assertEqual(row['status'], 'available')
             self.assertEqual(row['text'], TEXT)
-            self.assertEqual(row['title'], 'Test & notes')
 
     def test_rejection_statuses_never_publish_quotes(self):
         for changes, status in [({'page': 'book5/missing.html'}, 'missing'),

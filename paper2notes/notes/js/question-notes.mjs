@@ -147,7 +147,7 @@ async function resolvePassage(p, documents) {
     }
     url.hash = p.anchor;
     const bold = [...doc.querySelectorAll('[id]')].filter(el => el.id === p.anchor)[0]?.querySelector('b, strong');
-    return { ...p, title: doc.title || 'Notes', href: url.href, boldText: bold ? bold.textContent : '', status: 'available' };
+    return { ...p, href: url.href, boldText: bold ? bold.textContent : '', status: 'available' };
   } catch (error) {
     return { status: 'unavailable', reason: error.name === 'AbortError' ? LOAD_FAILURE : error.message };
   }
@@ -195,9 +195,13 @@ async function loadIndex() {
   return JSON.parse(await readResource(new URL('question-notes/passages.json', ROOT), 'application/json', 5000000));
 }
 
-let pendingPlacement;
+let placementBatch;
 function loadPlacementIndex() {
-  return pendingPlacement ??= loadIndex().finally(() => { pendingPlacement = null; });
+  if (!placementBatch) {
+    placementBatch = loadIndex();
+    queueMicrotask(() => { placementBatch = null; });
+  }
+  return placementBatch;
 }
 
 export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
@@ -290,19 +294,17 @@ export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
     nodes.push(renderActive(passages[index], index + 1, passages.length));
     content.replaceChildren(...nodes);
   }
-  if (canonical) {
-    loadPlacementIndex().then(data => {
-      if (!container.isConnected) return;
-      try {
-        const record = findRecord(data, corpus, canonical);
-        applyPlacement(notesPlacement(record), record);
-      } catch {
-        applyPlacement('unknown', null);
-      }
-    }).catch(() => {
-      if (container.isConnected) applyPlacement('unknown', null);
-    });
-  } else applyPlacement('unknown', null);
+  if (!canonical) {
+    applyPlacement('unmapped', null);
+    return;
+  }
+  loadPlacementIndex().then(data => {
+    if (!container.isConnected) return;
+    const record = findRecord(data, corpus, canonical);
+    applyPlacement(notesPlacement(record), record);
+  }).catch(() => {
+    if (container.isConnected) applyPlacement('unknown', null);
+  });
   button.addEventListener('click', async () => {
     if (button.disabled) return;
     if (!panel.hidden) { close(); return; }
@@ -322,7 +324,6 @@ export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
     panel.replaceChildren(head, status, content);
     dismiss.focus({ preventScroll: true });
     try {
-      if (!canonical) throw new Error('This question has no supported source identity.');
       const data = await loadIndex();
       if (current !== revision || !container.isConnected) return;
       const record = findRecord(data, corpus, canonical);

@@ -90,8 +90,7 @@ def plain_text(node):
 
 
 def extract(html, anchor):
-    nodes = list(elements(NotesParser(html).root))
-    matches = [node for node in nodes if node.attrs.get("id") == anchor]
+    matches = [node for node in elements(NotesParser(html).root) if node.attrs.get("id") == anchor]
     if len(matches) != 1:
         raise ValueError("missing or duplicate notes anchor")
     node = matches[0]
@@ -106,8 +105,7 @@ def extract(html, anchor):
     text = normalize(plain_text(node))
     if not text or len(text.encode("utf-16-le")) // 2 > 12000:
         raise ValueError("notes passage is empty or too long")
-    titles = [normalize(plain_text(n)) for n in nodes if n.tag == "title"]
-    return text, titles[0] if titles else "Notes"
+    return text
 
 
 def text_hash(text):
@@ -212,12 +210,12 @@ def publish(store, notes_root):
                 if not target.is_file():
                     result["status"] = "missing"
                 else:
-                    text, title = extract(target.read_text(encoding="utf-8"), p["anchor"])
+                    text = extract(target.read_text(encoding="utf-8"), p["anchor"])
                     if text_hash(text) != p["text_sha256"]:
                         result["status"] = "stale"
                     else:
                         check_ranges(text, p["highlights"])
-                        result.update(status="available", text=text, title=title, highlights=p["highlights"])
+                        result.update(status="available", text=text, highlights=p["highlights"])
             except (ValueError, OSError):
                 result["status"] = "unsafe"
             passages.append(result)

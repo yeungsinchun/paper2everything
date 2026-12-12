@@ -77,7 +77,6 @@ QB identifiers retain their canonical `PHY...` value.
 DSE identifiers use `dse-mc-<year>-<number>` or `dse-lq-<year>-q<number>`.
 The UI normalizes older chapter LQ identifiers without the `q`.
 Sample years `pp` and `sap` remain supported identities.
-Placeholder identifiers receive an explicit unsupported-identity state.
 
 Each passage contains these fields:
 
@@ -100,7 +99,7 @@ The hyphenated filename cannot use a normal Python import statement.
 
 Public producer functions:
 
-- `extract(html: str, anchor: str) -> tuple[str, str]`: normalized text and page title.
+- `extract(html: str, anchor: str) -> str`: normalized passage text.
 - `text_hash(text: str) -> str`: lowercase SHA-256 of UTF-8 text.
 - `utf16_slice(text: str, start: int, end: int) -> str`: strict UTF-16 slicing.
 - `check_ranges(text: str, highlights: list[dict]) -> None`: validate sentence ranges.
@@ -128,7 +127,7 @@ An anchor inside an excluded ancestor cannot supply a passage.
 The browser mirrors these rules against an inert parsed document.
 
 The browser fetches the projection and current source with cache bypass and bounded requests.
-Each group of cards shares a pending request. Filtering requests a fresh index after that request finishes.
+Cards and slides rendered together share one index request. Each later filter starts a new request, even if an earlier request is still pending.
 The browser counts and displays only verified mappings. It checks paths, anchor uniqueness, current text, hashes, and sentence ranges before rendering.
 It renders text nodes and `mark` elements, never source HTML.
 Passages are then typeset with the notes' own KaTeX auto-render settings, so `\(...\)` and `\[...\]` appear as they do on the notes page.

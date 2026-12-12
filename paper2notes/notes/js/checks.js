@@ -485,8 +485,10 @@
     initQuizDecks();
     initNotesExport();
     // Keep the shared deck controls independent from the optional explanation module.
+    var slides = $all(".quiz-slide");
+    if (!slides.length) return;
     import(questionNotesModule).then(function (notes) {
-      $all(".quiz-slide").forEach(function (slide) {
+      slides.forEach(function (slide) {
         notes.attachQuestionNotes(slide, { corpus: "dse", itemId: slide.id });
       });
     }).catch(function (error) {

@@ -177,11 +177,11 @@ export async function run() {
       check(checkbox.checked && document.querySelector('#sel-count').textContent === '1 selected', 'Question selection remains operable');
       checkbox.click();
     }
-    const search = document.getElementById('dse-search');
-    async function renderDseCard() {
-      search.value = '2018 31';
+    async function renderCard(corpus) {
+      const search = document.getElementById(`${corpus}-search`);
+      search.value = corpus === 'dse' ? '2018 31' : 'PHY15033101';
       search.dispatchEvent(new Event('input', { bubbles: true }));
-      const card = document.querySelector('#dse-grid .qb-card');
+      const card = document.querySelector(`#${corpus}-grid .qb-card`);
       await placed(card.querySelector('.question-notes-toggle'));
       return card;
     }
@@ -192,9 +192,16 @@ export async function run() {
         toggle.getAttribute('aria-expanded') === 'false' && !toggle.hasAttribute('aria-describedby') &&
         count.hidden && !count.textContent && card.querySelector('.question-notes').hidden;
     }
+    for (const options of [{ corpus: 'qb', itemId: 'sample' }, { corpus: 'dse', itemId: 'placeholder', kind: 'mc' }, { corpus: 'dse', itemId: '' }]) {
+      const card = document.createElement('article');
+      testHost.append(card);
+      notes.attachQuestionNotes(card, options);
+      card.querySelector('.question-notes-toggle').click();
+      check(disabled(card), `${options.corpus}: unsupported identity stays disabled`);
+    }
     for (const action of ['Hide', 'Close', 'Escape']) {
       serveIndex(original);
-      const card = await renderDseCard();
+      const card = await renderCard('dse');
       const toggle = card.querySelector('.question-notes-toggle');
       const region = card.querySelector('.question-notes');
       check(!toggle.disabled, `${action}: the initial mapping enables Explain`);
@@ -209,7 +216,24 @@ export async function run() {
       else if (action === 'Close') dismiss.click();
       else dismiss.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
       check(disabled(card) && document.activeElement === toggle.parentElement, `${action}: removed mapping leaves focus at the disabled control`);
-      check(disabled(await renderDseCard()), `${action}: filtering cannot restore the obsolete mapping`);
+      check(disabled(await renderCard('dse')), `${action}: filtering cannot restore the obsolete mapping`);
+    }
+    for (const corpus of ['dse', 'qb']) {
+      serveIndex(original);
+      const card = await renderCard(corpus);
+      let finishOld;
+      window.fetch = () => new Promise(resolve => { finishOld = resolve; });
+      const older = renderCard(corpus === 'dse' ? 'qb' : 'dse');
+      serveIndex({ ...original, items: [] });
+      const toggle = card.querySelector('.question-notes-toggle');
+      toggle.click();
+      await settled(card.querySelector('.question-notes'));
+      toggle.click();
+      check(disabled(card), `${corpus}: opening detects removal while another filter is pending`);
+      const newer = renderCard(corpus);
+      finishOld(new Response(JSON.stringify(original), { headers: { 'Content-Type': 'application/json' } }));
+      await older;
+      check(disabled(await newer), `${corpus}: the earlier response cannot enable a newly filtered card`);
     }
     check(location.href === currentUrl, 'Reader remains on the same question screen');
     return { passed: passed.length, checks: passed };
