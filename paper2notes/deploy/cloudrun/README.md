@@ -15,7 +15,10 @@ Files:
 - `Dockerfile` verifies all materialized public crops against `paper2notes/assets/public-crops.manifest.json` and compiles the shared book layout in a Node stage, then copies static output into nginx.
   The final image contains neither layout sources, crop fetcher/manifest, nor the compiler.
   The root `.dockerignore` admits notes, layout sources, the compiler, the public-crops manifest and verifier, and nginx configuration.
-  It excludes `_source/` and `_local/`.
+  It also admits `paper2notes/scripts/publish-notes-passages.py` and `paper2db/metadata/pointers/notes.json`.
+  It excludes `_source/`, `_local/`, and the local `paper2notes/notes/question-notes/` output.
+  A Python stage checks [reviewed references](../../../docs/QUESTION_NOTES.md) against the compiled notes and generates `question-notes/passages.json`.
+  The final image copies only that JSON from this stage. nginx serves `.mjs` as `application/javascript`.
   Materialize public crops (`node paper2notes/scripts/build/fetch-public-crops.mjs`) before building from the repository root: `docker build -f paper2notes/deploy/cloudrun/Dockerfile .`.
   The image retains commit-footer injection, stores one physical `/usr/share/nginx/html/dse/` tree (eliminating the prior 4× `_local/dse` filesystem copies that added 1.077 GB compressed), rewrites `/_local/dse/*` and `/book<N>/_local/dse/*` internally to `/dse/*` in `nginx.conf`, and caches `/dse/` and `/qb/crops/` image/PDF responses.
 - `provision.sh` - idempotent, creates everything above (run once by a human with billing access). It also creates the Cloud Run service with a placeholder image and sets the public-invoker binding, which the deployer is not allowed to do.
@@ -25,8 +28,8 @@ Files:
 
 Every deployed HTML page (all `paper2notes/notes/**/*.html` except `_source`/`_local`) ends with that muted footer (`<footer class="deploy-commit-footer" data-commit="<6-char>">deployed commit: <code>…</code> <span class="deploy-commit-subject">commit subject</span></footer>`) so a deploy in flight can be identified in the browser; `node paper2notes/scripts/checks/ci-check.mjs` fails if any deployed HTML lacks it or has a malformed `data-commit`. Local `python -m http.server --directory paper2notes/notes` previews show the last committed footer until you refresh with `node paper2notes/scripts/build/inject-commit-footer.mjs --commit $(git rev-parse HEAD | cut -c1-6)` (subject is read from git; override with `--subject`).
 
-`.github/workflows/deploy-notes.yml` runs `deploy.sh` when configured paths change on `main`, or through a manual request.
-Those paths include notes, layout sources, the compiler, the public-crops manifest and fetcher, deployment files, `.dockerignore`, and the workflow. It authenticates with Workload Identity Federation, so no cloud key is stored anywhere; the two GitHub secrets `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_DEPLOYER_SERVICE_ACCOUNT` are resource names printed by `provision.sh`.
+The [deploy workflow](../../../.github/workflows/deploy-notes.yml) runs `deploy.sh` on manual request or when a file matching `on.push.paths` changes on `main`.
+It authenticates with Workload Identity Federation, so no cloud key is stored anywhere; the two GitHub secrets `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_DEPLOYER_SERVICE_ACCOUNT` are resource names printed by `provision.sh`.
 The workflow fetches and hash-verifies the public crops itself, then runs `deploy.sh` with `P2E_SKIP_CROP_FETCH=1` so the script only re-checks them (`docs/public-crops-gcs.md` owns that contract).
 
 Access model:

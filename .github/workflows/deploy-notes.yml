@@ -1,6 +1,6 @@
 name: deploy-notes
 
-# Publishes paper2notes/notes to Cloud Run after every merge to main.
+# Publish the notes site when a listed input changes on main or someone requests a deploy.
 # This is the cutover from yeungsinchun/paper2notes: the monorepo
 # (yeungsinchun/paper2everything) now deploys to the SAME existing
 # Cloud Run service/region (asia-east2, paper2notes) so the public URL
@@ -20,6 +20,8 @@ on:
       - "paper2notes/scripts/build-books.mjs"
       - "paper2notes/scripts/build/fetch-public-crops.mjs"
       - "paper2notes/deploy/cloudrun/**"
+      - "paper2db/metadata/pointers/notes.json"
+      - "paper2notes/scripts/publish-notes-passages.py"
       - ".dockerignore"
       - ".github/workflows/deploy-notes.yml"
   workflow_dispatch:
