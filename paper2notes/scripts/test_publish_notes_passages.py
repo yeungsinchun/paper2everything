@@ -116,6 +116,16 @@ class ProducerTests(unittest.TestCase):
         self.page.write_text(HTML.replace('First', 'Changed'))
         self.assertEqual(self.result()['status'], 'stale')
 
+    def test_sentence_highlights_cannot_split_decimals_or_unspaced_punctuation(self):
+        for punctuation in '.!?':
+            first, last = 'Half-life 87' + punctuation, '74 y.'
+            left = {'start': 0, 'end': len(first), 'quote': first}
+            right = {'start': len(first), 'end': len(first + last), 'quote': last}
+            for highlight in [left, right]:
+                with self.subTest(highlight=highlight), self.assertRaises(ValueError):
+                    p.check_ranges(first + last, [highlight])
+            p.check_ranges(first + ' ' + last, [left, {**right, 'start': len(first) + 1, 'end': len(first + last) + 1}])
+
     def test_malformed_ranges(self):
         cases = [[], [{'start': 0, 'end': 8, 'quote': 'First 😀'}],
                  [{'start': 1, 'end': 18, 'quote': 'irst 😀 sentence.'}],

@@ -18,9 +18,6 @@ export async function run() {
   check(slide.dataset.quizResult === 'right' && slide.querySelector('.quiz-pct').textContent.includes('Right.'), 'Explanation preserves answer grading');
   check([...slide.querySelectorAll('[data-quiz-choice]')].every(b => b.disabled), 'Existing answer lock still applies');
   check(!window.NotesQuiz.sectionPapersHtml().includes('Notes explanation'), 'Question export excludes the notes panel');
-  const stylesheet = document.querySelector('link[data-question-notes-style]').sheet;
-  const print = [...stylesheet.cssRules].find(r => r.media?.mediaText === 'print');
-  check([...print.cssRules].some(r => r.selectorText === '.question-notes-control' && r.style.display === 'none'), 'Browser parses print exclusion for notes controls');
   panel.querySelector('.question-notes-close').click();
   check(panel.hidden && document.activeElement === button, 'Chapter Close restores focus');
   const indexBefore = deck.querySelector('.quiz-status').textContent;
@@ -38,4 +35,16 @@ export async function run() {
   }
   check(document.documentElement.scrollWidth <= innerWidth, 'Chapter has no horizontal overflow');
   return { passed: passed.length, checks: passed };
+}
+
+export function checkPrint() {
+  if (!matchMedia('print').matches) throw new Error('Enable print media before checking visibility');
+  const controls = document.querySelectorAll('.question-notes-control');
+  if (!controls.length) throw new Error('No explanation controls to check');
+  for (const control of controls) {
+    if (getComputedStyle(control).display !== 'none' || control.querySelector('.question-notes-toggle').getClientRects().length) {
+      throw new Error('Print shows an explanation control');
+    }
+  }
+  return { hiddenControls: controls.length };
 }

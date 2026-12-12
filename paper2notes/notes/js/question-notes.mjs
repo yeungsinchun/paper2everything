@@ -52,11 +52,11 @@ export function validateRanges(text, highlights) {
     if (!h || !Number.isSafeInteger(h.start) || !Number.isSafeInteger(h.end) || h.start < previous ||
         h.start < 0 || h.start >= h.end || h.end > text.length || typeof h.quote !== 'string') return false;
     const quote = text.slice(h.start, h.end);
-    const before = text.slice(0, h.start).trimEnd();
+    const before = text.slice(0, h.start);
     const after = text.slice(h.end);
     // Whole sentences only. These deliberately conservative boundaries reject ambiguous ranges.
     if (!quote || quote !== h.quote || quote !== quote.trim() ||
-        (before && !/[.!?]$/.test(before)) || !/[.!?]$/.test(quote) || (after && !after.startsWith(' '))) return false;
+        (before && !/[.!?] $/.test(before)) || !/[.!?]$/.test(quote) || (after && !after.startsWith(' '))) return false;
     previous = h.end;
     return true;
   });
@@ -127,29 +127,34 @@ export function findRecord(data, corpus, itemId) {
 }
 
 async function resolvePassage(p, documents) {
-  if (!safeReference(p)) return { status: 'unsafe', reason: 'This notes reference is unsafe or malformed.' };
+  if (!safeReference(p)) return { status: 'unsafe' };
   if (p.status !== 'available') {
     return { status: ['missing', 'stale'].includes(p.status) ? p.status : 'unsafe' };
   }
   if (!validateRanges(p.text, p.highlights) || normalizeText(p.text) !== p.text) {
-    return { status: 'unsafe', reason: 'The saved sentence highlights are invalid.' };
+    return { status: 'unsafe' };
+  }
+  const url = new URL(p.page, ROOT);
+  if (!documents.has(url.href)) {
+    documents.set(url.href, readResource(url, 'text/html', 2000000)
+      .then(html => new DOMParser().parseFromString(html, 'text/html')));
+  }
+  let doc;
+  try {
+    doc = await documents.get(url.href);
+  } catch {
+    return { status: 'unavailable' };
   }
   try {
-    const url = new URL(p.page, ROOT);
-    if (!documents.has(url.href)) {
-      documents.set(url.href, readResource(url, 'text/html', 2000000)
-        .then(html => new DOMParser().parseFromString(html, 'text/html')));
-    }
-    const doc = await documents.get(url.href);
     const current = extractPassage(doc, p.anchor);
     if (current !== p.text || await sha256(current) !== p.text_sha256) {
-      return { status: 'stale', reason: 'The notes changed after this reference was checked. No old excerpt is shown.' };
+      return { status: 'stale' };
     }
     url.hash = p.anchor;
     const bold = [...doc.querySelectorAll('[id]')].filter(el => el.id === p.anchor)[0]?.querySelector('b, strong');
     return { ...p, href: url.href, boldText: bold ? bold.textContent : '', status: 'available' };
-  } catch (error) {
-    return { status: 'unavailable', reason: error.name === 'AbortError' ? LOAD_FAILURE : error.message };
+  } catch {
+    return { status: 'unsafe' };
   }
 }
 
@@ -161,6 +166,7 @@ function element(tag, className, text) {
 }
 
 function renderActive(passage, number, total) {
+  if (passage.status === 'unavailable') return element('p', 'question-notes-warning', LOAD_FAILURE);
   if (passage.status !== 'available') {
     const copy = total > 1 ? `Passage ${number} could not be verified.` : 'This notes reference could not be verified.';
     return element('p', 'question-notes-warning', copy);

@@ -134,13 +134,13 @@ def check_ranges(text, highlights):
             raise ValueError("invalid or overlapping sentence ranges")
         try:
             quote = utf16_slice(text, start, end)
-            before = utf16_slice(text, 0, start).rstrip()
+            before = utf16_slice(text, 0, start)
             after = utf16_slice(text, end, length)
         except UnicodeDecodeError as exc:
             raise ValueError("sentence range splits a UTF-16 character") from exc
         if quote != h["quote"]:
             raise ValueError("sentence quote does not match the notes")
-        if quote != quote.strip() or (before and before[-1] not in ".!?"):
+        if quote != quote.strip() or (before and not before.endswith((". ", "! ", "? "))):
             raise ValueError("highlight does not start at a sentence boundary")
         if quote[-1] not in ".!?" or (after and not after.startswith(" ")):
             raise ValueError("highlight does not end at a sentence boundary")

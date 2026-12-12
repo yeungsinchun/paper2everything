@@ -266,8 +266,6 @@ function lintPointers(pointersDir, repoRootRel, errors, notesDir) {
   const names = readdirSync(pointersDir).filter((n) => n.endsWith(".json")).sort();
   for (const name of names) {
     const label = join(repoRootRel, name).split(sep).join("/");
-    const doc = readJson(join(pointersDir, name), errors, label);
-    if (!doc) continue;
     if (name === "notes.json") {
       // One producer owns the canonical format; never duplicate its normalizer here.
       const check = spawnSync("python3", [join(__dirname, "..", "publish-notes-passages.py"),
@@ -275,7 +273,8 @@ function lintPointers(pointersDir, repoRootRel, errors, notesDir) {
       { encoding: "utf8", timeout: 30000, maxBuffer: 1024 * 1024 });
       if (check.error || check.status !== 0) errors.push(`${label}: ${check.error?.message || check.stderr.trim() || "notes-reference validation failed"}`);
     } else {
-      errors.push(...lintPointerFile(doc, label));
+      const doc = readJson(join(pointersDir, name), errors, label);
+      if (doc) errors.push(...lintPointerFile(doc, label));
     }
   }
 }

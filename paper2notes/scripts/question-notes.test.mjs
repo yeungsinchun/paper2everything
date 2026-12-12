@@ -24,6 +24,18 @@ test('ECMAScript whitespace and UTF-16 sentence ranges', () => {
   }
 });
 
+test('sentence highlights cannot split decimals or unspaced punctuation', () => {
+  for (const punctuation of '.!?') {
+    const first = `Half-life 87${punctuation}`;
+    const last = '74 y.';
+    const firstRange = { start: 0, end: first.length, quote: first };
+    const lastRange = start => ({ start, end: start + last.length, quote: last });
+    assert.equal(validateRanges(first + last, [firstRange]), false);
+    assert.equal(validateRanges(first + last, [lastRange(first.length)]), false);
+    assert.equal(validateRanges(`${first} ${last}`, [firstRange, lastRange(first.length + 1)]), true);
+  }
+});
+
 test('public references require safe paths, anchors and hashes without private review evidence', () => {
   const reference = { page: 'book5/ch03-nuclear-energy/27-1.html', anchor: 'fission-def-1', text_sha256: 'a'.repeat(64) };
   assert.equal(safeReference(reference), true);

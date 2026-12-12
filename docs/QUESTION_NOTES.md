@@ -227,7 +227,11 @@ node paper2notes/scripts/question-notes-focus.browser.mjs http://127.0.0.1:8768
 so a stale hash or a moved anchor in any mapped record fails the unit suite.
 The QB browser test uses the real serving projection for positive cases.
 It substitutes page-local fetch responses only for negative and injection tests.
-The chapter test checks grading, navigation, focus, export behavior, and print-rule parsing.
+The chapter test checks grading, navigation, focus, and export behavior.
+To check print visibility, open an explanation on each page (`qb/` and `book5/ch03-nuclear-energy/27-1.html`).
+In Chrome DevTools, select **Rendering → Emulate CSS media type → print**.
+Run `await import('/paper2notes/scripts/question-notes-chapter.browser.mjs').then(m => m.checkPrint())` in the console on each page.
+The check requires print media and reports the number of hidden controls.
 The focus test sends browser key presses on QB cards and chapter slides.
 It checks chip activation with Enter, Space, click, and all arrow directions, followed by Escape and restored toggle focus.
 These tests are not a full-corpus correspondence audit or a screen-reader certification.

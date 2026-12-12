@@ -20,7 +20,11 @@ test('existing anchor validator consumes teaching references through the shared 
       text_sha256: createHash('sha256').update('A sentence.').digest('hex'),
       highlights: [{ start: 0, end: 11, quote: 'A sentence.' }]
     }] }] };
-    const save = () => writeFileSync(join(pointers, 'notes.json'), JSON.stringify(doc));
+    const save = (value = doc) => writeFileSync(join(pointers, 'notes.json'), JSON.stringify(value));
+    for (const value of [null, false, 0, '']) {
+      save(value);
+      assert.match(lintAnchors({ repoRoot }).errors.join('\n'), /notes\.json:.*store: invalid fields/, JSON.stringify(value));
+    }
     save();
     assert.deepEqual(lintAnchors({ repoRoot }).errors, []);
     assert.equal(existsSync(join(notesRoot, 'question-notes/passages.json')), false, 'lint never publishes data');

@@ -106,7 +106,7 @@ export async function run() {
     for (const source of ['<main><p>No anchor.</p></main>', '<main><p id="fission-def-1">Changed.</p><p id="chain-def-1">Changed.</p></main>']) {
       window.fetch = (url, options) => String(url).endsWith('/27-1.html') ? Promise.resolve(new Response(source, { headers: { 'Content-Type': 'text/html' } })) : nativeFetch(url, options);
       button.click(); await settled(panel);
-      check(!panel.querySelector('mark'), 'Current source cannot silently show missing or stale anchors');
+      check(panel.querySelector('.question-notes-warning').textContent === 'Passage 1 could not be verified.' && !panel.querySelector('mark'), 'Missing or stale anchors show a verification warning');
       button.click();
     }
     // HTMLParser and browser repair malformed paragraphs differently. Never show saved text on disagreement.
@@ -147,12 +147,27 @@ export async function run() {
       check(panel.querySelectorAll('.katex').length === 3 && panel.querySelectorAll('.katex-display').length === 2 && panel.textContent.includes('$1.20'), 'Active passage typesets chapter math and keeps prices literal');
     }
     button.click();
-    for (const response of [() => Promise.reject(new TypeError('Network unavailable')), () => Promise.resolve(new Response('<html>wrong format</html>', { headers: { 'Content-Type': 'text/html' } }))]) {
+    const retry = 'Notes could not load. Close notes and try again.';
+    for (const response of [
+      () => Promise.reject(new TypeError('Network unavailable')),
+      () => Promise.resolve(new Response('', { status: 503 })),
+      () => Promise.resolve(new Response('wrong format', { headers: { 'Content-Type': 'text/plain' } }))
+    ]) {
       window.fetch = response;
       button.click(); await settled(panel);
-      check(panel.dataset.state === 'unavailable' && !panel.querySelector('mark'), 'Unavailable service has explicit state');
+      check(panel.dataset.state === 'unavailable' && panel.innerText.includes(retry) && !panel.querySelector('mark'), 'Index failure shows retry guidance');
+      button.click();
+      window.fetch = (url, options) => String(url).endsWith('/27-1.html') ? response() : nativeFetch(url, options);
+      button.click(); await settled(panel);
+      check(panel.dataset.state === 'unavailable' && panel.innerText.includes(retry) && !panel.querySelector('mark'), 'Chapter failure shows retry guidance');
+      panel.querySelectorAll('.question-notes-chip')[1].click();
+      check(panel.innerText.includes(retry) && !panel.querySelector('mark'), 'Switching unavailable passages keeps retry guidance');
       button.click();
     }
+    window.fetch = nativeFetch;
+    button.click(); await settled(panel);
+    check(panel.dataset.state === 'available' && panel.querySelector('mark') && !panel.innerText.includes(retry), 'Reopening after recovery shows the verified passage');
+    button.click();
     let release;
     window.fetch = () => new Promise(resolve => { release = resolve; });
     button.click(); button.click();
