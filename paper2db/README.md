@@ -71,6 +71,7 @@ Generated crops, section PDFs and `.lavish/` HTML are **not committed** (see `.g
 | `schemas/dse-item.v1.json` | `paper2db.dse-item.v1` DSE past-paper item contract (`dse-items` stage) |
 | `schemas/qb-item.v2.json` | `paper2db.qb-item.v2` item contract (corpus-agnostic, with `scope` and `source_manifest`) |
 | `schemas/answer-pointer.v1.json` | `paper2db.answer-pointer.v1` store contract for answer pointers |
+| `metadata/pointers/notes.json` | Reviewed links to teaching passages, separate from answer pointers. See [Explain with notes](../docs/QUESTION_NOTES.md) for validation and publication. |
 | `metadata/pointers/{qb,dse}.json` | Tracked answer-pointer records (reviewed pointers; the cataloged answer crops are derived automatically) |
 | `metadata/qb-catalog/` | Tracked QB/DSE indexes, bank records, provenance and crop fingerprints retained from the staging snapshot |
 | `qb-web-ui-staging/` | Local staging crops and metadata, generated on demand (gitignored) |

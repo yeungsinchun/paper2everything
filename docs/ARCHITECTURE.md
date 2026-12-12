@@ -145,6 +145,7 @@ flowchart LR
 | From → To | Kind | Where |
 |---|---|---|
 | paper2notes → paper2db | **Build-time data** (filesystem read of generated crops) | `paper2notes/scripts/build/sync-dse.sh` (`P2DB="$ROOT/../paper2db"`) |
+| paper2notes → paper2db | [Reviewed notes references](QUESTION_NOTES.md) | `paper2notes/scripts/publish-notes-passages.py` reads `paper2db/metadata/pointers/notes.json` and generates `paper2notes/notes/question-notes/passages.json` for cards and slides. |
 | paper2notes → paper2db | Authoring provenance (docs only, agent-driven) | `paper2notes/notes/_source/*/problems.md` cite `paper2db/qb-pdf/` and `paper2db/classified/mc/` |
 | paper2db → paper2notes | **Build-time code** (reads published mirrors, writes tracked fingerprints) | `paper2db/scripts/leak_fingerprints.py` (`DATA_DIR = paper2notes/notes/qb/data`, `OUT = paper2notes/scripts/checks/leak/fingerprints.v1.json.gz`); consumed by `paper2notes/scripts/checks/leak-check.mjs` |
 | paper2db → paper2notes | Comment only (not code) | `paper2db/scripts/convert-qb-to-pdf.sh` header mentions the paper2notes intake contract |
@@ -278,14 +279,13 @@ See `paper2notes/layout/README.md` for the generation inventory and route covera
 
 The deploy script builds the Dockerfile with the repository root as context.
 The Dockerfile also compiles book sources in a Node stage, so direct image builds use the authoritative layout.
-The root `.dockerignore` admits static notes, layout sources, the compiler, the public-crops manifest and verifier, and nginx configuration.
-It excludes `_source/` and `**/_local/`.
+A Python stage publishes verified passages from those compiled pages. See the [build inputs](../paper2notes/deploy/cloudrun/README.md) for `.dockerignore` rules.
 The final nginx image contains static files, not the compiler, layout sources, manifest, or verifier.
 The Dockerfile retains footer injection through `ARG GIT_COMMIT` and verifies the materialized crops against the manifest before nginx serves `_local/dse/…` from the single `dse/` tree through the `nginx.conf` rewrite.
 
 The deploy script pushes to `asia-east2-docker.pkg.dev/paper2notes-site/paper2notes/site` and updates Cloud Run.
 It checks `/`, `/book2/`, `/book4/`, `/book5/`, `/qb/`, shared CSS, script, KaTeX, and three.js addresses, plus representative `/dse/`, `/_local/dse/`, `/book<N>/_local/dse/`, and `/qb/crops/` crops.
-The workflow also triggers on layout-source, compiler, crop-manifest, and crop-fetcher changes.
+The workflow also tracks layout sources, the compiler, crop manifest and fetcher, notes references and publisher.
 nginx serves static files on port 8080 with `absolute_redirect off`.
 `provision.sh` still owns the cloud resources and authentication setup.
 `paper2notes/deploy/cloudrun/README.md` and `paper2notes/scripts/build/inject-commit-footer.mjs` own deployment-footer details.
@@ -383,8 +383,7 @@ book (Books 2 and 4) or per chapter (Book 5, on the shared scene kit).
 `.github/workflows/` in paper2notes are copies that GitHub does not run.
 `paper2notes/.dockerignore` is unused (the root one applies).
 `paper2db/.no-mistakes.yaml` is nested with no root equivalent. Three
-`.gitignore` files overlap. `deploy.sh` still describes a standalone `paper2notes/` build.
-The Dockerfile's root-relative `COPY` paths require the monorepo context.
+`.gitignore` files overlap. Both `deploy.sh` and the Dockerfile require the monorepo context.
 
 **A13. No automated checks remain.** The repository has no automated check or
 test workflows. paper2db outputs can still be built by hand.

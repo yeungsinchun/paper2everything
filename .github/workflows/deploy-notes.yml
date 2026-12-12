@@ -20,6 +20,8 @@ on:
       - "paper2notes/scripts/build-books.mjs"
       - "paper2notes/scripts/build/fetch-public-crops.mjs"
       - "paper2notes/deploy/cloudrun/**"
+      - "paper2db/metadata/pointers/notes.json"
+      - "paper2notes/scripts/publish-notes-passages.py"
       - ".dockerignore"
       - ".github/workflows/deploy-notes.yml"
   workflow_dispatch:

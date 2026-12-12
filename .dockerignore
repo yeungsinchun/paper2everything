@@ -1,23 +1,25 @@
 # Build context includes static notes, layout sources, the compiler, public crop
-# manifest + verifier, and nginx config.
+# manifest + verifier, notes references + publisher, and nginx config.
 # The final image contains only static notes and nginx config.
 *
 !paper2notes/notes/
 !paper2notes/layout/
 !paper2notes/assets/public-crops.manifest.json
 !paper2notes/scripts/build-books.mjs
+!paper2notes/scripts/publish-notes-passages.py
 !paper2notes/scripts/build/fetch-public-crops.mjs
 !paper2notes/deploy/cloudrun/nginx.conf
 
 # Intake/OCR provenance and gitignored local material are never published.
 paper2notes/notes/_source/
+paper2notes/notes/question-notes/
 paper2notes/notes/**/_local/
 paper2notes/notes/_local/
 **/_local/
 **/.DS_Store
 paper2notes/active-physics/
 paper2notes/dse-classified/
-paper2db/
+!paper2db/metadata/pointers/notes.json
 paper2mock/
 .git/
 .github/

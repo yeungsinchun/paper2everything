@@ -60,6 +60,7 @@ paper2everything/
 
 ```bash
 node paper2notes/scripts/build-books.mjs
+python3 paper2notes/scripts/publish-notes-passages.py  # Enable Explain with notes
 python3 -m http.server --directory paper2notes/notes 8000
 # http://localhost:8000/                                       landing
 # http://localhost:8000/book2/
@@ -155,6 +156,7 @@ Full rules: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 |---|---|
 | [`VISION.md`](VISION.md) | Product direction and acceptance policy |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Diagram, data flows, design findings |
+| [`docs/QUESTION_NOTES.md`](docs/QUESTION_NOTES.md) | Explain with notes: reviewed references, publishing and browser checks |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution rules |
 | [`AGENTS.md`](AGENTS.md) | Agent-facing map |
 | [`paper2notes/README.md`](paper2notes/README.md) | Audit harness, sources, hosting pointer |
