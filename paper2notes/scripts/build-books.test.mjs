@@ -84,7 +84,9 @@ test('migration preserves notes, local idea links, questions, interactions, anch
     assert.equal(hash(normalizeSlot(p.scripts)), c.normalizedScriptsSha256, `${p.route}: scripts changed beyond empty-line whitespace`);
     assert.deepEqual(links(p.content + p.scripts), c.links, p.route);
     const rendered = renderPage(p, layout);
-    assert.deepEqual(ids(rendered), c.ids, p.route);
+    const lesson = /^book[6-9]\//.test(p.route) && p.type === 'section'
+      ? rendered.replace(/<section class="section-dse lo-quiz elective-practice"[\s\S]*?<\/section>/g, '') : rendered;
+    assert.deepEqual(ids(lesson), c.ids, p.route);
     const base = new URL(p.route, 'https://notes.test/');
     const stylesheets = [...rendered.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)"/g)].map(m => new URL(m[1], base).href);
     assert.deepEqual(stylesheets, c.stylesheets.map(href => new URL(href, base).href), `${p.route}: stylesheet order changed`);

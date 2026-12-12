@@ -10,6 +10,16 @@ async function until(predicate, message = 'Timed out waiting for panel') {
   throw new Error(message);
 }
 
+async function waitForNotesAsset(frame, asset, fail) {
+  if (fail) {
+    const url = new URL(asset === 'module' ? '../notes/js/question-notes.mjs' : '../notes/css/question-notes.css', import.meta.url);
+    await until(() => frame.contentWindow.performance.getEntriesByName(url.href).some(r => r.responseStatus === 503),
+      `Expected ${asset} failure`);
+  } else {
+    await until(() => frame.contentDocument.querySelector('link[data-question-notes-style]')?.sheet, 'Missing notes styles');
+  }
+}
+
 export async function checkLoading(asset, fail) {
   const frame = document.createElement('iframe');
   frame.src = new URL('../notes/qb/', import.meta.url);
@@ -40,19 +50,16 @@ export async function checkLoading(asset, fail) {
       card.querySelectorAll('.question-notes-toggle').length === count);
     check(selected(), 'Both selections must work before release');
     if (asset === 'module') check(controls(0), 'Controls appeared before the module loaded');
-    else await until(() => controls(1), 'Controls waited for math');
+    else await until(() => controls(1), `Controls waited for ${asset}`);
     check((await fetch('/release')).ok, 'Expected optional requests were not pending');
     await until(() => doc.readyState === 'complete', 'Question bank did not finish loading');
     if (asset === 'math') check(Boolean(frame.contentWindow.renderNotesMath) === !fail, 'Unexpected math load result');
+    else await waitForNotesAsset(frame, asset, fail);
     const expected = asset === 'module' && fail ? 0 : 1;
     if (expected) {
       await until(() => current.every(({ pick }) =>
         pick.closest('.qb-card').querySelector('.question-notes-toggle')?.dataset.notesPlacement === 'mapped'),
         'Current cards did not receive their mapped controls');
-    } else {
-      const url = new URL('../notes/js/question-notes.mjs', import.meta.url);
-      await until(() => frame.contentWindow.performance.getEntriesByName(url.href).some(r => r.responseStatus === 503),
-        'The browser did not receive the module failure');
     }
     check(selected() && controls(expected), 'Loading changed selections or attached the wrong number of controls');
     for (const [id] of grids) filter(id, '');
@@ -62,6 +69,50 @@ export async function checkLoading(asset, fail) {
     check(doc.getElementById('sel-count').textContent === '0 selected', 'Clearing selections failed');
   } finally {
     frame.remove();
+  }
+}
+
+export async function checkChapterLoading(asset, fail, target) {
+  const chapter = new URL('../notes/book6/ch04-starlight-messengers-from-the-stars/index.html', import.meta.url);
+  const page = new DOMParser().parseFromString(await (await fetch(chapter)).text(), 'text/html');
+  const link = page.querySelector(`main a[href*="?dse-topic="][href$="#${target}"]`);
+  const frames = [[1280, 800], [390, 844]].map(([width, height]) => {
+    const frame = document.createElement('iframe');
+    Object.assign(frame, { width, height, src: new URL(link.getAttribute('href'), chapter).href });
+    document.body.append(frame);
+    return frame;
+  });
+  function headingPosition(frame) {
+    const doc = frame.contentDocument;
+    const heading = doc.querySelector('.qb-store:target h2').getBoundingClientRect();
+    const bar = doc.getElementById('selection-summary').getBoundingClientRect();
+    if (heading.top < bar.bottom || heading.bottom > frame.contentWindow.innerHeight) {
+      throw new Error(`${frame.width}px: #${target} heading outside visible area at ${heading.top}`);
+    }
+    return heading.top + frame.contentWindow.scrollY;
+  }
+  try {
+    for (const frame of frames) {
+      await until(() => frame.contentDocument.querySelector('#qb-grid .qb-card'), 'Chapter filters waited for notes');
+      const doc = frame.contentDocument;
+      doc.documentElement.style.overflowAnchor = 'none';
+      if (doc.querySelectorAll('#dse-grid .qb-card').length !== 78) throw new Error('Expected 78 past-paper cards');
+      if (asset === 'style') await until(() => doc.querySelector('.question-notes-toggle'), 'Controls waited for styles');
+      if (doc.querySelector('link[data-question-notes-style]')?.sheet ||
+          (asset === 'module' && doc.querySelector('.question-notes-toggle'))) throw new Error(`${asset} was not delayed`);
+    }
+    const before = frames.map(headingPosition);
+    if (!(await fetch('/release')).ok) throw new Error(`${asset} request was not pending`);
+    for (const [i, frame] of frames.entries()) {
+      const doc = frame.contentDocument;
+      await waitForNotesAsset(frame, asset, fail);
+      const expected = asset === 'module' && fail ? 0 : 78;
+      if (doc.querySelectorAll('#dse-grid .question-notes-toggle').length !== expected) throw new Error('Unexpected past-paper controls');
+      await doc.fonts.ready;
+      if (Math.abs(headingPosition(frame) - before[i]) > 1) throw new Error(`${frame.width}px: #${target} moved after ${asset}`);
+    }
+  } finally {
+    frames.forEach(frame => frame.remove());
   }
 }
 

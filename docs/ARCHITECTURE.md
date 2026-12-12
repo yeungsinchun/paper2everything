@@ -13,11 +13,8 @@ the board is a local review artifact and is never committed.
 
 ## One-paragraph summary
 
-Three subprojects share one git repository. **paper2notes reads paper2db's generated DSE crops**: in local
-development via `paper2notes/scripts/build/sync-dse.sh` into gitignored `_local/`
-folders, in production via the curated snapshot at `paper2notes/notes/dse/`
-(`mc`/`lq`), which `fetch-public-crops.mjs` fetches and hash-verifies from GCS during the image build;
-see §2 for the publication contract.
+Three subprojects share one git repository. **paper2notes reads paper2db's DSE data**.
+See §2 for the published snapshot and the difference between Paper 1 and Paper 2 in local previews.
 The notes build also reads [reviewed question references](QUESTION_NOTES.md) from paper2db.
 The reverse dependency is the leak guard: `paper2db/scripts/leak_fingerprints.py`
 reads paper2notes' committed publication mirrors (`paper2notes/notes/qb/data/`)
@@ -33,9 +30,9 @@ The publication guard checks crop classifications and availability as described 
 |---|---|---|---|
 | `paper2db/` | Python 3 (PyMuPDF, Pillow, OCR, optional LLM API) | `./paper2db/pipeline` (12 stages, `--list-stages`) | MC/LQ crops per year and per syllabus section, section PDFs, answer keys, `dse-item.v1` records, audit JSON, review HTML |
 | `paper2db/scripts/convert-qb-to-pdf.sh` | Bash + LibreOffice | run by hand | `paper2db/qb-pdf/` PDFs from `paper2db/qb/` DOCX |
-| `paper2notes/layout/` | Editable book arrangement, shared components, book identities, and page slots | `node paper2notes/scripts/build-books.mjs` | all 195 published book routes under `notes/book*/` plus the `notes/js/path-manifest.json` picker inventory |
+| `paper2notes/layout/` | Editable book arrangement, shared components, book identities, and page slots | `node paper2notes/scripts/build-books.mjs` | [Generated pages, picker inventory and elective catalog](../paper2notes/layout/README.md#inventory-of-generation-and-publication-paths) |
 | `paper2notes/notes/` | Static HTML/CSS/JS (vendored three.js, KaTeX) | preview generated files directly in a browser | the student site (landing `/`, Books 1–9, `/qb/`) |
-| `paper2notes/notes/dse/` | Static file tree (PNG + PDF) + tracked `availability.json` | GCS-backed via `paper2notes/assets/public-crops.manifest.json` (`fetch-public-crops.mjs`) | Single physical `notes/dse/{mc,lq}/<NN>/` tree fetched at build time; `nginx.conf` rewrites `/_local/dse/*` and `/book<N>/_local/dse/*` to `/dse/*` |
+| `paper2notes/notes/dse/` | Static file tree (PNG + PDF) + tracked `availability.json` | GCS-backed via `paper2notes/assets/public-crops.manifest.json` (`fetch-public-crops.mjs`) | Single physical `notes/dse/` tree fetched at build time; `nginx.conf` rewrites `/_local/dse/*` and `/book<N>/_local/dse/*` to `/dse/*` |
 | `paper2notes/scripts/checks/quiz-audit.mjs` | Node | run by hand | pass/fail for quiz keys, DSE availability and crop paths, plus answer-store agreement |
 | `paper2notes/scripts/checks/quiz-store-audit.mjs` | Node | imported by `quiz-audit.mjs`; runnable on its own | pass/fail for published DSE crops and MC keys backed by `paper2db/metadata/qb-catalog/dse-mc/index.json` |
 | `paper2notes/scripts/build/sync-dse.sh` | Bash (+ inline Python for placeholders) | run by hand from the repo root | `paper2notes/notes/_local/dse/` and `paper2notes/notes/book{2,4,5}/_local/dse/` (local dev) |
@@ -71,6 +68,7 @@ flowchart LR
     QBSH(["scripts/convert-qb-to-pdf.sh"])
     STAGE(["DSE and QB staging scripts"])
     CATALOG["metadata/qb-catalog/<br/><b>tracked</b> indexes, bank records and crop fingerprints"]
+    P2["metadata/p2/ · reviewed classifications"]
     REFS["metadata/pointers/notes.json<br/><b>tracked</b> reviewed references"]
     STAGING["qb-web-ui-staging/<br/><b>gitignored</b> local crops and metadata"]
     FETCH(["scripts/fetch_staging_crops.py"])
@@ -81,7 +79,10 @@ flowchart LR
     direction TB
     LOCALSRC["active-physics/ · ch1-5.pdf · dse-classified/<br/>textbooks, syllabus<br/><b>gitignored</b>"]
     SRC["notes/_source/&lt;book-ch&gt;/<br/>ocr.md · outline.md · problems.md<br/><b>tracked</b>"]
-    PUB["notes/dse/{mc,lq}/&lt;NN&gt;/<br/>curated snapshot (see §2)<br/><b>manifest-backed, fetched from GCS</b>"]
+    PRACTICE["practice/ · selections and keys<br/>notes/practice/electives/ · publisher images"]
+    DELIVERY(["Paper 2 manifest and classification checks"])
+    BANK["notes/qb/data/electives.json"]
+    PUB["notes/dse/{mc,lq,p2}/<br/>curated snapshot (see §2)<br/><b>manifest-backed, fetched from GCS</b>"]
     SYNC(["scripts/build/sync-dse.sh<br/>local dev only"])
     LOCAL["notes/_local/dse/{mc,lq}/&lt;NN&gt;/<br/><b>gitignored</b>, local sync output"]
     BOOKLOCAL["notes/book{2,4,5}/_local/dse/<br/>3 mirrors, <b>gitignored</b>"]
@@ -131,6 +132,10 @@ flowchart LR
   LOCALSRC -. "agent OCR / intake" .-> SRC
   SECT -. "problem selection" .-> SRC
   SRC -. "book authoring" .-> LAYOUT
+  P2 --> DELIVERY --> BUILD
+  PRIVATE -- "approved Paper 2 images" --> PUB
+  DELIVERY -- "verified paths" --> PUB
+  PRACTICE --> BUILD --> BANK --> DOCKER
   LAYOUT --> BUILD --> HTML
   REFS --> PUBLISH
   HTML --> PUBLISH
@@ -151,6 +156,7 @@ flowchart LR
 | From → To | Kind | Where |
 |---|---|---|
 | paper2notes → paper2db | **Build-time data** (filesystem read of generated crops) | `paper2notes/scripts/build/sync-dse.sh` (`P2DB="$ROOT/../paper2db"`) |
+| paper2notes → paper2db | [Elective practice](elective-exam-practice.md) | The book compiler and crop fetcher read the same Paper 2 classifications. |
 | paper2notes → paper2db | [Reviewed notes references](QUESTION_NOTES.md) | The anchor check and image build use the same passage publisher. |
 | paper2notes → paper2db | Authoring provenance (docs only, agent-driven) | `paper2notes/notes/_source/*/problems.md` cite `paper2db/qb-pdf/` and `paper2db/classified/mc/` |
 | paper2db → paper2notes | **Build-time code** (reads published mirrors, writes tracked fingerprints) | `paper2db/scripts/leak_fingerprints.py` (`DATA_DIR = paper2notes/notes/qb/data`, `OUT = paper2notes/scripts/checks/leak/fingerprints.v1.json.gz`); consumed by `paper2notes/scripts/checks/leak-check.mjs` |
@@ -167,7 +173,7 @@ The notes and audit scripts check the leak edge and published DSE availability; 
 |---|---|---|
 | `paper2db/paper/**` (77 PDFs + performance notes) | tracked | Pipeline source. Plain git, no LFS; the pack is about 282 MB. |
 | `paper2db/metadata/{mc,lq}/llm_classifications.json` | tracked | Paid, nondeterministic LLM decisions. Deliberately tracked. |
-| `paper2db/metadata/p2/` | tracked | Reviewed Paper 2 E01–E04 classification metadata and index (topics, contexts, verified marking schemes, question crop hashes). `./pipeline` does not consume it; delivery to the notes site is parked (contract in `paper2db/metadata/p2/README.md`). |
+| `paper2db/metadata/p2/` | tracked | [Reviewed Paper 2 classifications](../paper2db/metadata/p2/README.md). The notes build reads these independently of `./pipeline`. |
 | `paper2db/scripts/overrides_*.json`, `answer_key_overrides.json` | tracked | Hand-tuned inputs. |
 | `paper2db/tests/reconstructed/lq/*/starts.json`, `paper2db/tests/reconstructed/lq/*/ans_starts.json` | tracked | Hand-tuned inputs stored inside a generated output tree. |
 | `paper2db/intermediate/`, `tests/reconstructed/**` (rest), `tests/sections/`, `.lavish/` | gitignored | Pipeline output. `tests/sections/` is the product paper2notes consumes. |
@@ -176,8 +182,9 @@ The notes and audit scripts check the leak edge and published DSE availability; 
 | `paper2db/metadata/qb-catalog/`, `paper2db/qb-web-ui-staging/` | catalog tracked; local staging gitignored | See the [catalog and local crop staging contract](../paper2db/README.md#local-crop-staging). |
 | `paper2notes/layout/**` | tracked | Editable book arrangement, shared components, identities, and page slots. The compiler does not generate these files. |
 | `paper2notes/notes/**` (HTML, CSS, JS, vendored libs) | tracked | The site. Book HTML is generated from `layout/`; other pages remain directly authored. |
-| `paper2notes/assets/public-crops.manifest.json` | tracked | Deterministic SHA-256 manifest for the 1,756 published DSE/QB crop and compiled topic PDF paths fetched from `gs://p2e-derived-152505675251` during builds (see `docs/public-crops-gcs.md`). |
-| `paper2notes/notes/dse/**` (`availability.json` tracked; `mc/` & `lq/` binaries gitignored) | manifest-backed | Curated DSE publication snapshot; binaries are fetched and hash-verified from GCS by `fetch-public-crops.mjs` into one physical `notes/dse/` tree and mapped to `/_local/dse/*` and `/book<N>/_local/dse/*` by `nginx.conf`. |
+| `paper2notes/assets/public-crops.manifest.json` | tracked | [Approved website images and PDFs](public-crops-gcs.md). |
+| `paper2notes/practice/`, `paper2notes/notes/practice/electives/` | tracked | [Reviewed elective inputs](elective-exam-practice.md). The compiler also writes the tracked `notes/qb/data/electives.json` catalog. |
+| `paper2notes/notes/dse/**` (`availability.json` tracked; `mc/`, `lq/` and `p2/` binaries gitignored) | manifest-backed | Curated DSE publication snapshot; binaries are fetched and hash-verified from GCS by `fetch-public-crops.mjs` into one physical `notes/dse/` tree and mapped to `/_local/dse/*` and `/book<N>/_local/dse/*` by `nginx.conf`. |
 | `paper2notes/notes/qb/crops/**` | manifest-backed (gitignored) | Published `/qb/` WebP/PNG crops fetched and hash-verified from GCS by `fetch-public-crops.mjs` before `docker build`. |
 | `paper2notes/scripts/checks/leak/fingerprints.v1.json.gz`, `scripts/checks/leak/baseline.json` | tracked | Leak-guard data: salted 8-grams and numsets generated by `paper2db/scripts/leak_fingerprints.py` (`--check` by hand), plus the hand-pinned baseline allowances read by `leak-check.mjs`. |
 | `paper2notes/notes/_source/**` (~24 MB) | tracked | OCR intake for authoring. Excluded from the image. |
@@ -205,7 +212,10 @@ second copy in `paper2db/scripts/classify_mc_sections.py`.
 
 ### 2. DSE crops: paper2db → paper2notes (published snapshot + local sync)
 
-Published snapshot (deployed): `paper2notes/notes/dse/{mc,lq}/<NN>/` is a
+Paper 2 lessons and bank cards reference `notes/dse/p2/` directly. Use the [crop fetcher](public-crops-gcs.md#local-developer-preview) even for local previews.
+Neither `sync-dse.sh` nor the Paper 1 availability record supplies those images.
+
+Paper 1 snapshot (deployed): `paper2notes/notes/dse/{mc,lq}/<NN>/` is a
 curated set of PNG crops and `combined.pdf` exports beside `availability.json`.
 Only `availability.json` and `paper2notes/assets/public-crops.manifest.json` are tracked.
 `fetch-public-crops.mjs` materializes the binaries from GCS and verifies each one against the manifest.
@@ -400,7 +410,7 @@ not show provenance. `paper2notes/README.md` now points to `../docs/ARCHITECTURE
 
 ### What is sound
 
-- The two paper2notes ↔ paper2db edges are derived from tracked inputs: the
+- The links between paper2notes and paper2db use tracked inputs: the
   production crops follow a tracked SHA-256 manifest fetched from GCS, and the leak fingerprints can be checked with
   `leak_fingerprints.py --check`.
 - DSE crops ship to production from the manifest-verified `notes/dse/` snapshot,

@@ -10,6 +10,7 @@ from threading import Event, Thread
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE = {'/notes/js/question-notes.mjs'}
+STYLE = {'/notes/css/question-notes.css'}
 MATH = {'/notes/js/math.js', '/notes/vendor/katex/katex.min.js',
         '/notes/vendor/katex/auto-render.min.js', '/notes/vendor/katex/katex.min.css'}
 
@@ -20,6 +21,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
+        self.send_header('Content-Security-Policy', "style-src 'self' 'unsafe-inline'")
         super().end_headers()
 
     def do_GET(self):
@@ -61,21 +63,25 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             browser('open', f'http://127.0.0.1:{server.server_port}/')
-            for name, assets in [('module', MODULE), ('math', MATH)]:
+            for name, assets in [('module', MODULE), ('style', STYLE), ('math', MATH)]:
+                server.assets = assets
                 for fail in (False, True):
-                    server.requested = set()
-                    server.assets = assets
                     server.fail = fail
-                    server.release.clear()
                     mode = 'failure' if fail else 'success'
-                    result = browser('eval', f'''async () => {{
-                      const tests = await import('/scripts/question-notes.browser.mjs');
-                      await tests.checkLoading('{name}', {str(fail).lower()});
-                      return 'LOADING_PASSED';
-                    }}''')
-                    if 'LOADING_PASSED' not in result:
-                        raise AssertionError(f'{name} {mode}: {result}')
-                    print(f'{name} {mode}: filtering, selection and controls passed')
+                    for target in ([None] if name == 'math' else [None, 'dse', 'qb']):
+                        server.requested = set()
+                        server.release.clear()
+                        case = f'#{target} at both widths' if target else 'filtering, selection and controls'
+                        result = browser('eval', f'''async () => {{
+                          const tests = await import('/scripts/question-notes.browser.mjs');
+                          const target = {json.dumps(target)};
+                          if (target) await tests.checkChapterLoading('{name}', {json.dumps(fail)}, target);
+                          else await tests.checkLoading('{name}', {json.dumps(fail)});
+                          return 'LOADING_PASSED';
+                        }}''')
+                        if 'LOADING_PASSED' not in result:
+                            raise AssertionError(f'{name} {mode}, {case}: {result}')
+                        print(f'{name} {mode}: {case} passed')
         finally:
             server.release.set()
             server.shutdown()
