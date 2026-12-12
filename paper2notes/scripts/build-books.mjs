@@ -27,8 +27,7 @@ const classTokens = attrs => {
   return match ? (match[1] ?? match[2]).split(/\s+/).filter(Boolean) : [];
 };
 const hasBooleanAttribute = (attrs, name) => new RegExp(`(?:^|\\s)${name}(?:\\s|=|$)`, 'i').test(attrs);
-// Worked examples start open. The summary stays, so a student can still collapse and reopen them.
-// Nested disclosures such as fig-more and marking schemes stay closed.
+// Target the example itself so nested figure notes and marking schemes keep their own initial state.
 export function expandWorkedExamples(html) {
   return html.replace(/<details\b([^>]*)>/gi, (full, attrs) => {
     if (!classTokens(attrs).includes('worked')) return full;
