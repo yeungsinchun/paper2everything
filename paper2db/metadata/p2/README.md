@@ -27,12 +27,11 @@ Paper 2 metadata lives under `paper2db/metadata/p2/`, completely separate from P
 - **Book 6–9 route alignment:** Every topic's `routes` list maps directly to verified lesson files under `paper2notes/layout/pages/book{6,7,8,9}/`. Cross-topic and unclassified groups keep `routes: []` so multi-concept items are not forced into a single lesson.
 - **Private source boundary:** No local filesystem paths, private scan locations, external mirror URLs, or invented cloud bucket URIs appear in tracked metadata.
 
-## Parked website & asset integration dependency
+## Website integration
 
-Live rendering of Paper 2 E01–E04 question images inside Books 6–9 and `/qb/` is **explicitly parked** in this branch and depends on:
-
-1. **Main-owned GCS derived-asset delivery contract:** The cloud storage migration remains held; existing `paper2notes-site` hash-addressed buckets have verified `v1/sha256` keys for existing Paper 1 / QB assets, while the proposed published-only managed folder and live derived-asset fetch contract are not yet live on `main`.
-2. **Elective UI branch coordination:** Book 6–9 lesson practice decks, elective catalog wiring, and `/qb/` elective views currently live on the separate Atomic World elective integration branch. Keeping this change scoped to `paper2db/metadata/p2/`, its validator, and its tests avoids duplicating Atomic World assets or conflicting with Books 6–9 layout pages prior to the live asset contract.
+The [classification validator](../../scripts/validate_p2_classifications.py) requires the original `asset_delivery.status` and matching `asset_delivery_status` values.
+These fields describe the classification snapshot, not website approval.
+See the [delivery contract](../../../docs/public-crops-gcs.md) for approved images and [elective practice](../../../docs/elective-exam-practice.md) for lesson placement and grading.
 
 ## Validation
 

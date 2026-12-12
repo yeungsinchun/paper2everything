@@ -2,7 +2,9 @@
 /**
  * Hash-verified GCS public crop fetcher and manifest validator.
  *
- * Reads paper2notes/assets/public-crops.manifest.json and either:
+ * Resolves approved paths from the public crop manifest and paper2db/metadata/p2/.
+ * The classification files are required even for offline checks of approved Paper 2 assets.
+ * Modes:
  *   - validates manifest determinism, schema, and consumer coverage (--check-manifest)
  *   - verifies materialized files on disk match exact size + SHA-256 (--verify-only)
  *   - fetches missing/mismatched unique objects once from GCS (or --source-dir),
@@ -14,8 +16,8 @@
  *
  * Options:
  *   --manifest <path>       Manifest JSON path (default: paper2notes/assets/public-crops.manifest.json)
- *   --repo-root <path>      Monorepo root (default: auto-detected from script location)
- *   --notes-dir <path>      Override notes directory (default: <repo-root>/paper2notes/notes)
+ *   --repo-root <path>      Monorepo root (default), paper2notes/ or Docker /site
+ *   --notes-dir <path>      Override notes directory (default: paper2notes/notes or notes under the supplied root)
  *   --check-manifest        Validate manifest structure, arithmetic, and catalog coverage
  *   --verify-only           Verify every manifest asset exists on disk with exact SHA-256 (offline)
  *   --source-dir <path>     Hydrate from a local content-addressed directory (<dir>/<gcs_key>)
@@ -145,7 +147,7 @@ function writeFileAtomic(dest, buffer) {
 }
 
 /**
- * Returns a Set of repo-relative paths declared in the manifest, or null if no manifest exists.
+ * Includes derived Paper 2 paths. An invalid manifest throws; only an absent manifest returns null.
  */
 export function manifestPathSet(repoRoot = DEFAULT_REPO_ROOT) {
   const manifestPath = resolveManifestPath(repoRoot);
@@ -356,8 +358,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
     }
   }
 
-  // Verify planned_electives storage fields, per-elective totals, and (when the
-  // Paper 2 metadata index is present) synchronization with paper2db/metadata/p2/index.json.
+  // An approved inventory must never fall back to assets[] if its classification index is missing.
   const pe = manifest.planned_electives;
   const metadataDir = resolvePaper2MetadataDir(repoRoot);
   const p2IndexPath = join(metadataDir, 'index.json');
@@ -475,7 +476,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   }
 
   // Storage coverage must account for every derived-bucket object exactly once:
-  // published website objects, storage-only staging objects, and stored Paper 2 parts.
+  // published objects (including approved Paper 2 parts), private staging and unpublished parts.
   const coverage = manifest.storage_coverage;
   if (coverage) {
     const publicUnique = uniqueSizes.size + electiveAssets.length;

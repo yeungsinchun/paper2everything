@@ -5,7 +5,7 @@
 Readers open corresponding notes without leaving the question screen.
 Both question grids support filtering and selection even if the explanation module or math files load late or fail.
 When the module loads, it adds one control to each current card and each card that later filters display.
-Chapter DSE slides use the same optional module.
+Chapter slides for past papers and publisher questions use the same optional module.
 A mapped card's closed control reads **Explain with notes ▾**. Its open control reads **Hide notes ▴**.
 The control shows the number of linked passages, for example **1 linked passage** or **2 linked passages**.
 An unmapped card keeps the control visible and disabled, with the label and title **No notes linked yet**.
@@ -51,7 +51,7 @@ One record cites two passages, because the DSE question contrasts the fission de
 
 ## Sources and inventory
 
-The [question bank](../paper2notes/notes/qb/index.html) reads questions from `dse_mc.json`, `dse_lq.json` and `qb_book5.json` under `paper2notes/notes/qb/data/`.
+The [question bank script](../paper2notes/notes/qb/js/qb.js) loads both grids, including the [elective catalog](elective-exam-practice.md).
 Each grid limits how many matches it displays. Neither the visible cards nor the search totals measure verified explanation coverage.
 Use the [reviewed references](../paper2db/metadata/pointers/notes.json) to identify linked questions.
 
@@ -64,8 +64,9 @@ The existing answer-pointer schema and its QB/DSE stores remain unchanged.
 Answer locations and suggested audit locations do not establish teaching references.
 
 Each question record contains `corpus`, `item_id`, and `passages`.
-QB identifiers retain their canonical `PHY...` value.
-DSE identifiers use `dse-mc-<year>-<number>` or `dse-lq-<year>-q<number>`.
+Publisher slides use the `PHY...` part of `qb-mc-PHY...` or `qb-lq-PHY...` to match bank cards.
+Paper 2 identifiers do not match the current notes reference format. Lesson links never substitute for verified references.
+Paper 1 identifiers use `dse-mc-<year>-<number>` or `dse-lq-<year>-q<number>`.
 The UI normalizes older chapter LQ identifiers without the `q`.
 Sample years `pp` and `sap` remain supported identities.
 
@@ -115,7 +116,7 @@ An anchor inside an excluded ancestor cannot supply a passage.
 The browser mirrors these rules against an inert parsed document.
 
 The browser fetches the projection and current source with cache bypass and bounded requests.
-Cards and slides rendered together share one index request. Each later filter starts a new request, even if an earlier request is still pending.
+Cards and slides with recognized identifiers share one index request per render. A later filter with recognized identifiers starts a new request, even if an earlier request is still pending.
 The browser counts and displays only verified mappings. It checks paths, anchor uniqueness, current text, hashes, and sentence ranges before rendering.
 It renders text nodes and `mark` elements, never source HTML.
 When available, the [shared math script](../paper2notes/notes/js/math.js) typesets passages with the same KaTeX settings as the chapter.
@@ -189,8 +190,10 @@ node --test paper2notes/scripts/question-notes.test.mjs paper2notes/scripts/ques
 ```
 
 Run `python3 paper2notes/scripts/question-notes-loading.browser.py` with `chrome-devtools-axi` on PATH.
-Its local server delays the explanation module or math files while the browser filters and selects questions in both grids.
+Its local server delays the explanation module, its stylesheet or math files while the browser filters and selects questions in both grids.
 The test checks current and refiltered cards after the server returns the files or reports a failure.
+It also checks both Book 6 Chapter 4 links at desktop and phone widths with browser scroll anchoring off.
+Each destination heading must stay visible when the module or stylesheet loads late or fails.
 
 Serve the repository root to run the other browser tests through `chrome-devtools-axi`:
 

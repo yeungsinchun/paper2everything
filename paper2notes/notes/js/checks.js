@@ -6,9 +6,10 @@
      behind an explicit Show answer toggle, whatever the check type; it can be a
      retryable multiple-choice check and still keep its complete working hidden.
    - [data-notes-export] button: prints the page (Save as PDF in the dialog).
-   - section[data-quiz="mc|lq"] > .quiz-slides > article.quiz-slide#dse-mc-YYYY-N ; .quiz-status ;
-     [data-quiz-prev] / [data-quiz-next]. Question-bank MC slides can supply
-     data-quiz-answer="A-D" when no past-paper key store applies. LQ decks never add answer tiles.
+   - section[data-quiz="mc|lq"] > .quiz-slides > article.quiz-slide ; .quiz-status ;
+     [data-quiz-prev] / [data-quiz-next]. Elective MC slides can supply a single
+     data-quiz-answer letter (A–D) when no book key applies. Missing keys leave picks ungraded.
+     LQ decks and slides marked data-practice-incomplete never add answer tiles.
      Optional deck attributes:
        data-quiz-pdf / data-quiz-section-pdf  link the whole-chapter and this-section PDFs;
        data-quiz-scan-export                  adds "Export PDF", printing the section's question scans;
@@ -18,7 +19,7 @@
    After the student answers correctly, the short `.explain` line (when present) is shown so
    every check teaches the reasoning; a wrong pick is an amber nudge and the rest of the
    options stay live until one is right.
-   Data: each book's js/quiz-data.js, loaded before this file, sets
+   Optional book data: load js/quiz-data.js before this file to set
      window.P2N_QUIZ = { paperLos: { "<paper id>": [syllabus LO stems] },
                          quizKeys: { "<paper id>": { option: "A-D", pct: <percent correct> } } }
    paperLos orders a deck by learning objective; quizKeys grades DSE MC picks. */
@@ -179,10 +180,8 @@
     });
   }
 
-  /* Every classified paper on this page (MC deck first, then LQ), one per printed
-     page, as a stand-alone document the browser's print dialog saves as a PDF.
-     Nothing is fetched beyond the scans already on the page. Used by decks marked
-     data-quiz-scan-export, which have no prebuilt section PDF to link. */
+  /* Export both decks. Only direct child figures belong to the question:
+     include shared context and continuations, never nested answers or notes. */
   function sectionPapersHtml() {
     var title = (document.title || "").trim();
     var questionBank = !!$(".elective-practice[data-quiz]");
@@ -263,10 +262,8 @@
     go();
   }
 
-  /* Section quiz: one DSE paper at a time in a single card.
-     Card: LO line (which objective this paper tests, paper id), the scan,
-     A-D tiles for MC, verdict. Prev / Next and "n of N" with dots under it.
-     Papers are ordered by their last-matching LO so the LO line changes as the student moves on. */
+  /* Group papers by their last matching learning objective. Elective decks
+     without objectives keep the reviewed order and use the lesson topic. */
   function initQuizDecks() {
     $all("[data-quiz]").forEach(function (deck) {
       if (deck.getAttribute("data-quiz-ready")) return;

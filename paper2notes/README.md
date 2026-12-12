@@ -27,7 +27,7 @@ The `head` slot retains book accents and chapter styles through existing stylesh
 The `content` slot retains chapter cards, lesson-local idea links, goals, figures, questions, and export controls.
 The `scripts` slot retains each page's scripts and their order.
 No page source contains a document shell or secondary header navigation.
-The compiler writes the generated book pages plus the `notes/js/path-manifest.json` picker inventory. It inserts the generated-file notice only into the book pages.
+See the [layout guide](layout/README.md#source-and-output) for the elective practice marker and generated outputs.
 
 Edit these sources, then run:
 
@@ -38,7 +38,7 @@ node paper2notes/scripts/checks/ci-check.mjs
 ```
 
 Run these commands from the repository root.
-Commit the source and generated HTML together.
+Commit the source, generated HTML and any updated JSON outputs together.
 `build-books.mjs --check` rejects stale outputs and published book routes without sources.
 Local previews still serve `notes/` directly without browser-side rendering or a framework dependency.
 Both `deploy.sh` and the Docker build compile the layout before deployment.
@@ -75,7 +75,7 @@ Link shared styles, scripts, and vendored libraries unless the [layout guide](la
 A book `book<N>/` adds only:
 
 - `css/book.css`: the book's identity colour, plus rules only that book needs. Books 2 and 5 set two variables. Book 5 also offsets links to passages below the header. Book 4 also keeps its figure rules and a "Book 4 look" section where it still differs from the shared sheet.
-- `js/quiz-data.js`, if the book has DSE decks: `window.P2N_QUIZ = { paperLos, quizKeys }`. The header of `notes/js/checks.js` gives the format.
+- `js/quiz-data.js` for decks that use `window.P2N_QUIZ`. The header of `notes/js/checks.js` describes this format and the alternative for elective quizzes.
 - Its own scene scripts (`js/diagrams3d.js` per book or per chapter) and optional chapter sheets (`ch<NN>-<slug>/css/notes.css`) for that chapter's figures only.
 
 A chapter page (`notes/book<N>/ch<NN>-<slug>/<page>.html`) links them in this order:
@@ -89,7 +89,7 @@ A chapter page (`notes/book<N>/ch<NN>-<slug>/<page>.html`) links them in this or
 <script src="../../vendor/katex/katex.min.js"></script>
 <script src="../../vendor/katex/auto-render.min.js"></script>
 <script src="../../js/math.js"></script>
-<script src="../js/quiz-data.js"></script>              <!-- pages with DSE decks -->
+<script src="../js/quiz-data.js"></script>              <!-- if using P2N_QUIZ -->
 <script src="../../js/checks.js"></script>
 <script src="../../vendor/three/three.min.js"></script>  <!-- pages with three.js figures -->
 <script src="../../js/scene-kit.js"></script>
@@ -98,7 +98,7 @@ A chapter page (`notes/book<N>/ch<NN>-<slug>/<page>.html`) links them in this or
 
 Follow the [design system](design-system/readme.md#visual-foundations) for book colours. Apply shared rules in the shared stylesheet rather than overriding them in one book.
 
-A DSE deck that has no prebuilt PDFs can carry `data-quiz-scan-export` to get an "Export PDF" button that prints its scans.
+For sections without prebuilt PDFs, see the `data-quiz-scan-export` contract in `notes/js/checks.js`.
 
 ## Question-bank usability audit
 

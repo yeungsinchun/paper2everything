@@ -4,7 +4,7 @@
 
 The compiler uses Node.js built-ins only.
 It reads `book.html`, `components/*.html`, `books.json`, and `pages/book*/**/*.html`.
-It writes the same routes under `../notes/`, plus the `notes/js/path-manifest.json` picker inventory.
+It writes the same routes under `../notes/`, the `notes/js/path-manifest.json` picker inventory and the elective catalog listed below.
 It does not write `book.html`, component files, or page sources.
 The output contains complete HTML and works without JavaScript for navigation and notes.
 The compiler never inserts or hides navigation at browser runtime.
@@ -15,9 +15,13 @@ The metadata names its title and page type.
 The remaining comments delimit four raw HTML slots:
 
 - `head`: book accents, optional chapter styles, KaTeX styles, and page-specific styles.
-- `content`: the unchanged contents of the main page, including lesson-local subsections and idea links.
+- `content`: the main page, including lesson-local subsections and idea links.
 - `scripts`: scripts after the main page, in their original order.
 - `trailing`: existing comments after the document.
+
+In each Book 6–9 section, put exactly one `<!-- elective-practice -->` marker in `content`.
+The compiler replaces it with both practice quizzes and adds chapter filters to the question bank links on each elective map.
+Keep the marker out of all other pages. See [elective practice](../../docs/elective-exam-practice.md) for the reviewed inputs and checks.
 
 ## Editable components
 
@@ -116,7 +120,8 @@ The arrangement and component files own shared markup outside the main page.
 | --- | --- | --- |
 | `notes/book*/**/*.html` | Static student pages, previously authored with copied shells | Generated output for every published book route |
 | `notes/js/path-manifest.json` | Generated path-picker inventory (one node per book, chapter, section, and summary) | Compiler derives it from real routes; the picker reads it at runtime |
-| `scripts/build-books.mjs` | New authoritative compiler | Reads the arrangement, shared components, and explicit page slots |
+| `notes/qb/data/electives.json` | Generated catalog for both question bank grids | `scripts/render-elective-practice.mjs` uses the same selections and navigation as the lesson quizzes |
+| `scripts/build-books.mjs` | Book compiler | Generates pages and both JSON files together. `--check` rejects stale outputs |
 | `scripts/checks/ci-check.mjs` | Links, shared assets, anchors, protected text, publication checks | Adds output freshness and layout regression tests |
 | `deploy/cloudrun/deploy.sh` | Footer injection, Docker build, Cloud Run publication | Compiles book sources before footer injection |
 | `deploy/cloudrun/Dockerfile` | Static nginx image with footer fallback and DSE aliases | Compiles pages before [publishing linked passages](../deploy/cloudrun/README.md) |
@@ -127,7 +132,7 @@ The arrangement and component files own shared markup outside the main page.
 | `scripts/audit/` | Reads notes and generates separate audit artifacts | Continues reading generated routes; unchanged |
 | `notes/_source/` | Ignored intake material | Not a source for the public document shell |
 | `notes/_source/book1-dse/build_snapshot.py` | Generates question crops, PDFs, and legacy Book 1 key data | Does not generate book HTML; unchanged and not run |
-| `notes/index.html`, `notes/qb/`, `notes/dse/` | Non-book landing pages and question applications | Outside the book layout contract |
+| `notes/index.html`, `notes/qb/index.html`, `notes/dse/` | Non-book landing pages and question applications | Outside the book layout contract |
 
 The tracked intake script produces question assets and legacy key data, not document shells.
 No tracked script generated the old book document shells.
@@ -155,6 +160,7 @@ They rebuild Book 6 and Book 9 lesson pages with their own design sheets and che
 They enumerate actual routes rather than relying on this table.
 They verify source/output parity and one component edit reaching every route.
 They compare lesson bytes, script bytes, anchor IDs, and lesson links against the migration contract.
+The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
 Book 2 keeps its existing complete chapter structure.
 Lesson-local subsections remain inside the `content` slot; they are not separate routes.
@@ -171,8 +177,8 @@ This branch changes the book layout only, so five pieces of related work stay ou
 - Audit-gap brief work. It produces audit artifacts, so it is not layout work.
 - Mock exams. They are separate content, not layout work.
 - Answer corrections. They change question data, not the page layout.
-- Question-bank harness changes. The question bank sits outside the book layout, so this branch leaves it alone.
-- Generated question crops. They are pipeline output that the layout does not read.
+- Question-bank audit harness changes. The audit harness runs separately from the book compiler.
+- Generating question images. The compiler checks the reviewed publisher images but does not create them.
 
 That work lives on the separate open pull request https://github.com/yeungsinchun/paper2everything/pull/108.
 This branch does not import it and does not change that pull request.

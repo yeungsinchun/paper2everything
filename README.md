@@ -69,7 +69,14 @@ python3 -m http.server --directory paper2notes/notes 8000
 
 Open [the question bank](http://localhost:8000/qb/) and search Book 5 QB for `PHY15033101`.
 Choose **Explain with notes** to read the linked definition without leaving the question.
-For question images, follow the [local crop setup](docs/public-crops-gcs.md#local-developer-preview).
+For past papers and Book 5 publisher images, follow the [local crop setup](docs/public-crops-gcs.md#local-developer-preview).
+
+**Practice an elective (Books 6–9).** Open a chapter and choose **Paper 2 questions** or **Question-bank sets**.
+Both links filter the question bank to that chapter.
+In a lesson, use **Prev** and **Next** under **Multiple Choice** or **Long questions**.
+Choose an option to check your answer. Without a verified key, the quiz keeps your choice without grading it.
+Use **Show answer** for publisher long questions.
+Choose **Export PDF** under **Multiple Choice** to print both sets of questions, including shared information, without answers.
 
 **Rebuild the DSE banks** (source PDFs in `paper2db/paper/` are tracked; outputs are gitignored):
 
@@ -81,7 +88,7 @@ pip install -r paper2db/requirements.txt
 
 Options (`--years`, `--from`, `--only`) are in [`paper2db/README.md`](paper2db/README.md).
 
-**Preview DSE decks locally** (production fetches and hash-verifies the `paper2notes/notes/dse/` crops from GCS and needs no sync; see the [crops delivery contract](docs/public-crops-gcs.md)). Run after the pipeline:
+**Preview Paper 1 decks locally** (production fetches and hash-verifies the `paper2notes/notes/dse/` crops from GCS and needs no sync; see the [crops delivery contract](docs/public-crops-gcs.md)). Run after the pipeline:
 
 ```bash
 ./paper2notes/scripts/build/sync-dse.sh
@@ -114,7 +121,8 @@ node paper2notes/scripts/checks/ci-check.mjs
 
 Book pages are generated from `paper2notes/layout/`; per-book page coverage is in [`paper2notes/layout/README.md`](paper2notes/layout/README.md).
 
-DSE banks cover 27 syllabus sections (MC and LQ). The question bank holds 46 banks and 3,847 items (1,881 in scope).
+The site covers Paper 1 syllabus sections and all four Paper 2 electives.
+See [elective practice](docs/elective-exam-practice.md) for the reviewed selection and [paper2db](paper2db/README.md) for the full publisher inventory.
 
 ## Data flow
 
@@ -129,7 +137,7 @@ DSE banks cover 27 syllabus sections (MC and LQ). The question bank holds 46 ban
 | `paper2db/scripts/overrides_*.json`, `answer_key_overrides.json` | `paper2db/qb/`, `paper2db/qb-pdf/` |
 | `paper2db/tests/reconstructed/lq/*/starts.json`, `paper2db/tests/reconstructed/lq/*/ans_starts.json` | `paper2notes/notes/**/_local/` |
 | `paper2db/metadata/qb-catalog/` ([catalog update and crop fetch commands](paper2db/README.md#local-crop-staging)) | `paper2db/qb-web-ui-staging/`, `.audit/` harness output |
-| `paper2notes/assets/public-crops.manifest.json` (see [crops delivery contract](docs/public-crops-gcs.md)) | `paper2notes/notes/dse/{mc,lq}/<section>/` and `paper2notes/notes/qb/crops/**` crops fetched by `fetch-public-crops.mjs` (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) |
+| `paper2notes/assets/public-crops.manifest.json` (see [crops delivery contract](docs/public-crops-gcs.md)) | `paper2notes/notes/dse/{mc,lq,p2}/` and `paper2notes/notes/qb/crops/**` crops fetched by `fetch-public-crops.mjs` (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) |
 | [Reviewed notes references](docs/QUESTION_NOTES.md#one-canonical-store-and-one-producer) | `paper2notes/notes/question-notes/passages.json` |
 | `paper2notes/scripts/checks/leak/` (`fingerprints.v1.json.gz` + `baseline.json`) | |
 
