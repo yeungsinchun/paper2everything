@@ -20,7 +20,7 @@
         "PHY16011116"
       ],
       "lq": [],
-      "note": "No long-question source exists for this section yet. Multiple-choice practice is available above."
+      "note": ""
     },
     {
       "route": "book6/ch02-modelling-the-universe/2-1.html",
@@ -5540,21 +5540,5 @@
         }
       }
     }
-  },
-  "qbTopics": {
-    "book6/ch01-a-cosmic-journey": "Book 6 · Ch.1 A cosmic journey",
-    "book6/ch02-modelling-the-universe": "Book 6 · Ch.2 Modelling the universe",
-    "book6/ch03-orbital-motions-under-gravity": "Book 6 · Ch.3 Orbital motions under gravity",
-    "book6/ch04-starlight-messengers-from-the-stars": "Book 6 · Ch.4 Starlight: messengers from the stars",
-    "book7/ch01-photoelectric-effect": "Book 7 · Ch.1 Photoelectric effect",
-    "book7/ch02-atomic-models-and-spectra": "Book 7 · Ch.2 Atomic models and spectra",
-    "book7/ch03-nanotechnology": "Book 7 · Ch.3 Nanotechnology",
-    "book8/ch01-lighting": "Book 8 · Ch.1 Lighting",
-    "book8/ch02-cooking-and-air-conditioning": "Book 8 · Ch.2 Cooking and air conditioning",
-    "book8/ch03-buildings-and-transportation": "Book 8 · Ch.3 Buildings and transportation",
-    "book8/ch04-different-sources-of-energy": "Book 8 · Ch.4 Different sources of energy",
-    "book9/ch01-vision-and-hearing": "Book 9 · Ch.1 Vision and hearing",
-    "book9/ch02-non-ionizing-medical-imaging": "Book 9 · Ch.2 Non-ionizing medical imaging",
-    "book9/ch03-ionizing-medical-imaging": "Book 9 · Ch.3 Ionizing medical imaging"
   }
 }

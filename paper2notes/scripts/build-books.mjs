@@ -186,7 +186,9 @@ export function loadLayout(root = layoutDir, practice = join(project, 'practice'
     if (!/^book[1-9]\d*$/.test(id) || !book || typeof book.label !== 'string' || typeof book.icon !== 'string' ||
         Object.keys(book).some(key => !['label', 'icon'].includes(key))) throw new Error(`Invalid book identity: ${id}`);
   }
-  return { template, books, components, arrangement, electivePractice: loadElectivePractice(practice) };
+  const pages = loadPages(root);
+  const navigation = buildNavigationManifest(pages, books);
+  return { template, books, components, arrangement, pages, navigation, electivePractice: loadElectivePractice(practice, navigation) };
 }
 export const defaultFooter = Object.freeze({ commit: 'local', subject: '' });
 export function renderPage(page, { template, books, electivePractice }, footer = defaultFooter) {
@@ -231,7 +233,8 @@ export function footerFrom(html) {
   return { commit: footer.match(/data-commit="([^"]*)"/)?.[1] ?? 'local', subject: footer.match(/<span class="deploy-commit-subject">([^<]*)<\/span>/)?.[1] ?? '' };
 }
 export function checkBooks({ output = notesDir, source = layoutDir, practice = join(project, 'practice'), write = false } = {}) {
-  const pages = loadPages(source), layout = loadLayout(source, practice), errors = [];
+  const layout = loadLayout(source, practice), errors = [];
+  const { pages, navigation } = layout;
   const expected = new Set(pages.map(p => p.route));
   for (const route of layout.electivePractice.byRoute.keys()) {
     if (!expected.has(route)) throw new Error(`${route}: no lesson for reviewed elective practice`);
@@ -246,9 +249,8 @@ export function checkBooks({ output = notesDir, source = layoutDir, practice = j
       else errors.push(`${page.route}: stale generated page; run node paper2notes/scripts/build-books.mjs`);
     }
   }
-  const manifest = buildNavigationManifest(pages, layout.books);
   const manifestDest = join(output, 'js', 'path-manifest.json');
-  const manifestJson = `${JSON.stringify(manifest)}\n`;
+  const manifestJson = `${JSON.stringify(navigation)}\n`;
   if (!existsSync(manifestDest) || readFileSync(manifestDest, 'utf8') !== manifestJson) {
     if (write) { mkdirSync(dirname(manifestDest), { recursive: true }); writeFileSync(manifestDest, manifestJson); }
     else errors.push('js/path-manifest.json: stale navigation manifest; run node paper2notes/scripts/build-books.mjs');

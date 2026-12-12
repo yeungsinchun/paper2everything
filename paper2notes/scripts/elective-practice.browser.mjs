@@ -16,6 +16,7 @@ const catalog = await page.eval(async () => {
   if (!response.ok) throw new Error('Elective catalog unavailable');
   return response.json();
 });
+const chapters = [...new Set(manifest.pages.map(p => p.route.slice(0, p.route.lastIndexOf('/'))))].sort();
 const results = [], failures = [];
 for (const selection of manifest.pages) {
   const dse = catalog.dse.filter(it => it.routes.includes(selection.route));
@@ -23,9 +24,7 @@ for (const selection of manifest.pages) {
   const lqCount = selection.lq.length + dse.filter(it => it.type === 'lq').length;
   try {
     await page.open(base + selection.route);
-    for (const [kind, count] of [['mc', mcCount], ['lq', lqCount]]) {
-      if (count) await page.wait(`#${kind}-quiz[data-quiz-ready="true"]`);
-    }
+    for (const kind of ['mc', 'lq']) await page.wait(`#${kind}-quiz[data-quiz-ready="true"]`);
     const state = await page.eval(async () => {
       const visible = element => Boolean(element?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && element.getClientRects().length);
       await Promise.all([...document.querySelectorAll('.elective-practice img')].map(img => { img.loading = 'eager'; return img.decode(); }));
@@ -66,25 +65,18 @@ for (const selection of manifest.pages) {
         return { kind: deck.dataset.quiz, title: deck.querySelector('h2').textContent, slides, wrapped,
           returned: current().id, saved: current().dataset.quizResult ?? null };
       });
-      return { width: innerWidth, height: innerHeight, overflow: document.documentElement.scrollWidth > innerWidth + 1,
-        gaps: [...document.querySelectorAll('[data-practice-gap]')].map(p => ({ text: p.textContent, visible: visible(p) })), decks };
+      return { width: innerWidth, height: innerHeight, overflow: document.documentElement.scrollWidth > innerWidth + 1, decks };
     });
     assert(!state.overflow, 'horizontal overflow');
     const headings = { mc: 'Multiple Choice', lq: 'Long questions' };
-    assert(state.decks.length === Number(mcCount > 0) + Number(lqCount > 0), 'practice deck count');
+    assert(state.decks.length === 2, 'practice deck count');
     for (const kind of ['mc', 'lq']) {
       const expected = [
         ...selection[kind].map(id => ({ ...manifest.items[id], id: `qb-${kind}-${id}`, source: 'qb' })),
-        ...dse.filter(it => it.type === kind).map(it => ({ ...it, id: `paper2-${it.id}`, source: 'hkdse',
-          key: kind === 'mc' ? catalog.schemes[it.elective]?.[it.year]?.mcKeys[it.number - 1] : undefined })),
+        ...dse.filter(it => it.type === kind).map(it => ({ ...it, id: `paper2-${it.id}`, source: 'hkdse' })),
       ];
       const deck = state.decks.find(d => d.kind === kind);
-      const gap = state.gaps.find(g => g.text.startsWith(headings[kind]));
-      if (!expected.length) {
-        assert(!deck && gap?.visible && gap.text === headings[kind] + selection.note, `${kind}: missing visible source gap`);
-        continue;
-      }
-      assert(!gap && deck?.title === headings[kind] && deck.slides.length === expected.length, `${kind}: deck heading or count`);
+      assert(expected.length > 0 && deck?.title === headings[kind] && deck.slides.length === expected.length, `${kind}: deck heading or count`);
       assert(deck.wrapped === expected.at(-1).id && deck.returned === expected[0].id && deck.saved === deck.slides[0].result, `${kind}: wrap and answer state`);
       for (const [i, item] of expected.entries()) {
         const slide = deck.slides[i];
@@ -106,30 +98,27 @@ for (const selection of manifest.pages) {
         if (item.notices?.answer) assert(slide.answerWarning?.visible && slide.answerWarning.text === item.notices.answer, `${item.id}: hidden answer notice`);
       }
     }
-    const hasPractice = mcCount + lqCount > 0;
-    assert(await page.eval(() => document.querySelectorAll('.elective-practice [data-quiz-export]').length) === Number(hasPractice), 'question-sheet export availability');
-    if (hasPractice) {
-      await page.eval(() => {
-        window.__practiceExport = { html: '', prints: 0 };
-        window.open = () => ({ document: { images: [], open() {}, write(html) { window.__practiceExport.html = html; }, close() {} }, focus() {}, print() { window.__practiceExport.prints++; } });
-      });
-      await page.click('.elective-practice [data-quiz-export]');
-      const exported = await page.eval(() => {
-        const sheet = new DOMParser().parseFromString(window.__practiceExport.html, 'text/html');
-        return { prints: window.__practiceExport.prints, papers: sheet.querySelectorAll('.paper').length, captions: [...sheet.querySelectorAll('.paper h2')].map(h => h.textContent),
-          notices: [...sheet.querySelectorAll('.paper p')].map(p => ({ src: p.parentElement.querySelector('img').getAttribute('src'), text: p.textContent })) };
-      });
-      const parts = dse.reduce((count, it) => count + it.crops.length, 0);
-      assert(exported.prints === 1 && exported.papers === selection.mc.length + selection.lq.length + parts, 'PDF export must include every question page');
-      assert(exported.captions.filter(title => title.includes('Question bank')).length === selection.mc.length + selection.lq.length, 'PDF export must identify question-bank questions');
-      assert(exported.captions.filter(title => title.includes('HKDSE Physics')).length === parts, 'PDF export must identify past-paper questions');
-      for (const item of dse.filter(it => it.note)) {
-        assert(exported.notices.some(n => n.src.endsWith(`/${item.crops[0].path}`) && n.text === item.note), `PDF export missing notice for ${item.id}`);
-      }
-      for (const id of [...selection.mc, ...selection.lq]) {
-        const item = manifest.items[id];
-        if (item.notices?.stem) assert(exported.notices.some(n => n.src.endsWith(`/${item.images.stem.published}`) && n.text === item.notices.stem), `PDF export missing notice for ${id}`);
-      }
+    assert(await page.eval(() => document.querySelectorAll('.elective-practice [data-quiz-export]').length) === 1, 'question-sheet export availability');
+    await page.eval(() => {
+      window.__practiceExport = { html: '', prints: 0 };
+      window.open = () => ({ document: { images: [], open() {}, write(html) { window.__practiceExport.html = html; }, close() {} }, focus() {}, print() { window.__practiceExport.prints++; } });
+    });
+    await page.click('#mc-quiz [data-quiz-export]');
+    const exported = await page.eval(() => {
+      const sheet = new DOMParser().parseFromString(window.__practiceExport.html, 'text/html');
+      return { prints: window.__practiceExport.prints, papers: sheet.querySelectorAll('.paper').length, captions: [...sheet.querySelectorAll('.paper h2')].map(h => h.textContent),
+        notices: [...sheet.querySelectorAll('.paper p')].map(p => ({ src: p.parentElement.querySelector('img').getAttribute('src'), text: p.textContent })) };
+    });
+    const parts = dse.reduce((count, it) => count + it.crops.length, 0);
+    assert(exported.prints === 1 && exported.papers === selection.mc.length + selection.lq.length + parts, 'PDF export must include every question page');
+    assert(exported.captions.filter(title => title.includes('Question bank')).length === selection.mc.length + selection.lq.length, 'PDF export must identify question-bank questions');
+    assert(exported.captions.filter(title => title.includes('HKDSE Physics')).length === parts, 'PDF export must identify past-paper questions');
+    for (const item of dse.filter(it => it.note)) {
+      assert(exported.notices.some(n => n.src.endsWith(`/${item.crops[0].path}`) && n.text === item.note), `PDF export missing notice for ${item.id}`);
+    }
+    for (const id of [...selection.mc, ...selection.lq]) {
+      const item = manifest.items[id];
+      if (item.notices?.stem) assert(exported.notices.some(n => n.src.endsWith(`/${item.images.stem.published}`) && n.text === item.notices.stem), `PDF export missing notice for ${id}`);
     }
     results.push({ route: selection.route, mc: mcCount, lq: lqCount, width: state.width, height: state.height });
     console.log('PASS', selection.route, JSON.stringify(results[results.length - 1]));
@@ -160,8 +149,9 @@ try {
   console.log('REFERENCE', JSON.stringify({ before, after }));
 } catch (error) { failures.push({ route: 'Book 1 reference', error: String(error) }); }
 try {
-  await page.open(base + 'qb/index.html?dse-topic=E01#dse');
+  await page.open(base + 'qb/index.html?dse-topic=E02#dse');
   await page.wait('#dse-grid .qb-card');
+  assert(await page.eval(() => document.getElementById('dse-topic').value) === 'E02', 'Paper 2 URL filter');
   const bank = await page.eval(async () => {
     const select = (id, value) => {
       const field = document.getElementById(id);
@@ -235,13 +225,12 @@ try {
     const card = bank.dseNotes.find(n => n.id === item.id);
     assert(card && JSON.stringify(card.routes) === JSON.stringify(item.routes), `QB lesson links differ for ${item.id}`);
     if (item.note) assert(card.visible && card.text.includes(item.note), `QB card missing visible notice for ${item.id}`);
-    const scheme = item.type === 'mc' && catalog.schemes[item.elective]?.[item.year];
-    assert(card.answer === (scheme ? scheme.mcKeys[item.number - 1] : undefined), `Unexpected bank key for ${item.id}`);
-    if (!scheme) assert(card.visible && card.text.includes('No marking scheme available here.'), `QB card missing visible scheme gap for ${item.id}`);
+    assert(card.answer === item.key, `Unexpected bank key for ${item.id}`);
+    if (!item.key) assert(card.visible && card.text.includes('No marking scheme available here.'), `QB card missing visible scheme gap for ${item.id}`);
   }
   const reviewedQb = Object.entries(manifest.items).map(([id, item]) => ({ id, ...item,
     routes: manifest.pages.filter(p => p[item.type].includes(id)).map(p => p.route) }));
-  assert(JSON.stringify(bank.qbTopics.map(t => t.topic).sort()) === JSON.stringify(Object.keys(manifest.qbTopics).sort()), 'elective question-bank topics');
+  assert(JSON.stringify(bank.qbTopics.map(t => t.topic).sort()) === JSON.stringify(chapters), 'elective question-bank topics');
   for (const { topic, filters } of bank.qbTopics) {
     const reviewed = reviewedQb.filter(it => it.routes.some(route => route.startsWith(`${topic}/`)));
     for (const kind of ['all', 'mc', 'lq']) {
@@ -260,7 +249,7 @@ try {
   console.log('BANK', JSON.stringify({ dseAll: bank.dseAll, dseMC: bank.dseMC, dseLQ: bank.dseLQ,
     qbTopics: bank.qbTopics.length, qbItems: reviewedQb.length, counts: bank.counts }));
 } catch (error) { failures.push({ route: 'Question bank', error: String(error) }); }
-for (const chapter of Object.keys(manifest.qbTopics)) {
+for (const chapter of chapters) {
   try {
     await page.open(base + chapter + '/index.html');
     const links = await page.eval(() => [...document.querySelectorAll('main a[href*="?dse-topic="]')].map(a => a.href));

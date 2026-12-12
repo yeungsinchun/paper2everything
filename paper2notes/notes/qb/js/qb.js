@@ -113,8 +113,7 @@ function setupDSE() {
   $("dse-search").addEventListener("input", applyDSEFilter);
   window._dseAll = all;
   const requested = query.get('dse-topic');
-  if (requested === 'atomic-all') sel.value = 'E02';
-  else if (secStats.some(s => String(s.number) === requested)) sel.value = requested;
+  if (secStats.some(s => String(s.number) === requested)) sel.value = requested;
   sel.dispatchEvent(new Event('change'));
 }
 
@@ -151,8 +150,7 @@ function renderDSE(items) {
     card.className = "qb-card";
     const id = `dse:${it.id}`;
     const paper2 = Boolean(it.elective);
-    const scheme = STORES.elective.schemes[it.elective]?.[it.year];
-    const ans = paper2 && it.type === 'mc' ? { correctOption: scheme?.mcKeys[it.number - 1] } : (it.answer || {});
+    const ans = paper2 ? { correctOption: it.key } : (it.answer || {});
     const chips = [tag(it.type.toUpperCase())];
     if (paper2) chips.push(tag(`Paper 2 · ${it.section}`));
     if (it.type==="mc") {

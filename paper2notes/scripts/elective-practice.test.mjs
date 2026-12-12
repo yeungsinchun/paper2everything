@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdtempSync, rmSync, cpSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { loadPages, loadLayout, renderPage, project, notesDir } from './build-books.mjs';
+import { loadLayout, renderPage, project, notesDir } from './build-books.mjs';
 import { loadElectivePractice, verifyPublisherImages } from './render-elective-practice.mjs';
 import { loadManifest, paper2Delivery, verifyMaterialized } from './build/fetch-public-crops.mjs';
 
@@ -14,7 +14,9 @@ const metadata = join(db, 'p2');
 const practice = join(project, 'practice');
 const reviewed = json(join(practice, 'electives.json'));
 const catalog = json(join(notesDir, 'qb/data/electives.json'));
-const pages = loadPages(), layout = loadLayout();
+const keys = json(join(practice, 'verified-mc-keys.json'));
+const layout = loadLayout();
+const { pages, navigation } = layout;
 const books = json(join(metadata, 'index.json')).electives.map(e => json(join(metadata, e.file)));
 const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex');
 
@@ -31,6 +33,7 @@ test('all reviewed QB scans, keys and warnings retain their source and only thei
     assert.deepEqual(q.routes, reviewed.pages.filter(p => p[q.type].includes(q.id)).map(p => p.route));
     assert.deepEqual(row.sources, source.sources);
     assert.equal(row.key, source.answer.key);
+    assert.ok(!Object.hasOwn(q, 'key'), q.id);
     assert.equal(row.answerSource, source.answer.source);
     assert.equal(q.marks, source.marks);
     assert.equal(q.type, source.type);
@@ -59,12 +62,11 @@ test('the build rejects altered publisher images, extra files and unapproved ans
     const extra = join(dir, 'dse/p2/E01/extra.png');
     cpSync(join(notesDir, stem), extra);
     assert.ok(verifyMaterialized({ notesDir: dir }).errors.includes('Unapproved Paper 2 asset: dse/p2/E01/extra.png'));
-    const keys = structuredClone(catalog.schemes);
     cpSync(join(practice, 'electives.json'), join(dir, 'electives.json'));
     for (const invalid of [{ ...keys, E01: keys.E02 }, { E02: { ...keys.E02, 2026: keys.E02[2025] } },
       { E02: { ...keys.E02, 2025: { ...keys.E02[2025], path: 'private.png' } } }]) {
       writeFileSync(join(dir, 'verified-mc-keys.json'), JSON.stringify(invalid));
-      assert.throws(() => loadElectivePractice(dir), /Only reviewed Section B/);
+      assert.throws(() => loadElectivePractice(dir, navigation), /Only reviewed Section B/);
     }
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -75,12 +77,11 @@ test('one shared catalog covers all four papers, orders shared context before qu
   assert.equal(new Set(catalog.dse.map(q => q.canonical_id)).size, 576);
   assert.equal(new Set(catalog.dse.flatMap(q => q.crops.map(c => c.path))).size, 589);
   assert.deepEqual(catalog.dse.filter(q => !q.routes.length).map(q => q.id), ['2018-B-MC-2.8']);
-  assert.deepEqual(Object.keys(catalog.schemes), ['E02']);
-  assert.equal(Object.keys(catalog.schemes.E02).length, 14);
-  for (const record of Object.values(catalog.schemes.E02)) {
-    assert.deepEqual(Object.keys(record), ['mcKeys']);
-    assert.match(record.mcKeys, /^[A-D]{8}$/);
-  }
+  assert.ok(!Object.hasOwn(catalog, 'schemes'));
+  const approved = new Map(Object.entries(keys.E02).flatMap(([year, { mcKeys }]) =>
+    [...mcKeys].map((key, i) => [`${year}-B-MC-2.${i + 1}`, key])));
+  assert.equal(approved.size, 112);
+  assert.deepEqual(new Map(catalog.dse.filter(q => Object.hasOwn(q, 'key')).map(q => [q.id, q.key])), approved);
   assert.doesNotMatch(JSON.stringify(catalog), /scheme\.webp|qb-web-ui-staging|\.docx|gcs_key/);
   for (const book of books) {
     const rows = catalog.dse.filter(q => q.elective === book.elective);
@@ -109,6 +110,8 @@ test('each lesson renders the complete ordered selection, scoped grading and no 
     assert.equal(ids.length, new Set(ids).size, selection.route);
     for (const type of ['mc','lq']) {
       const deck = html.match(new RegExp(`<section[^>]*data-quiz="${type}"[^>]*>[\\s\\S]*?</section>`))?.[0];
+      assert.ok(deck, `${selection.route}: missing ${type} deck`);
+      assert.equal(deck.includes('data-quiz-scan-export'), type === 'mc', selection.route);
       const items = catalog.dse.filter(q => q.type === type && q.routes.includes(selection.route));
       const articles = [...deck.matchAll(/<article [^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
       assert.deepEqual(articles.map(m => m[1]), [...selection[type].map(id => `qb-${type}-${id}`), ...items.map(q => `paper2-${q.id}`)]);
@@ -122,9 +125,8 @@ test('each lesson renders the complete ordered selection, scoped grading and no 
       for (const q of items) {
         const slide = articles.find(m => m[1] === `paper2-${q.id}`)[0];
         assert.deepEqual([...slide.matchAll(/<img src="\.\.\/\.\.\/([^"]+)"/g)].map(m => m[1]), q.crops.map(c => c.path));
-        const key = type === 'mc' ? catalog.schemes[q.elective]?.[q.year]?.mcKeys[q.number-1] : undefined;
-        assert.equal(slide.match(/data-quiz-answer="([A-D])"/)?.[1], key, q.id);
-        assert.equal(slide.includes('data-practice-scheme-gap'), !key, q.id);
+        assert.equal(slide.match(/data-quiz-answer="([A-D])"/)?.[1], q.key, q.id);
+        assert.equal(slide.includes('data-practice-scheme-gap'), !q.key, q.id);
         assert.doesNotMatch(slide, /<details/);
       }
     }
@@ -137,6 +139,17 @@ test('each lesson renders the complete ordered selection, scoped grading and no 
   }
 });
 
+test('bank filters follow all 14 elective chapters and navigation title edits', () => {
+  const chapters = navigation.filter(n => n.kind === 'chapter' && /^book[6-9]$/.test(n.parent));
+  assert.equal(chapters.length, 14);
+  assert.deepEqual(Object.keys(catalog.qbTopics), chapters.map(n => n.id));
+  for (const chapter of chapters) assert.ok(catalog.qbTopics[chapter.id].endsWith(`${chapter.label} ${chapter.title}`));
+  const first = chapters[0];
+  const renamed = navigation.map(n => n === first ? { ...n, title: 'Changed chapter' } : n);
+  const changed = loadElectivePractice(practice, renamed);
+  assert.equal(changed.catalog.qbTopics[first.id], 'Book 6 · Ch.1 Changed chapter');
+});
+
 test('a reviewed topic edit updates both surfaces without a second placement list', () => {
   const dir = mkdtempSync(join(tmpdir(), 'elective-routes-'));
   try {
@@ -146,7 +159,7 @@ test('a reviewed topic edit updates both surfaces without a second placement lis
     const from = topic.routes[0], to = book.topics.find(t => t.id === 'atomic-spectra').routes[0];
     topic.routes = [to];
     writeFileSync(file, JSON.stringify(book));
-    const changed = loadElectivePractice(practice, dir);
+    const changed = loadElectivePractice(practice, navigation, dir);
     const id = book.questions.find(q => q.topic === topic.id).id;
     assert.deepEqual(changed.catalog.dse.find(q => q.id === id).routes, [to]);
     assert.ok(!changed.byRoute.get(from).dse.mc.some(q => q.id === id));
