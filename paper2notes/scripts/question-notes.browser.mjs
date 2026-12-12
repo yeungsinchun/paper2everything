@@ -13,6 +13,11 @@ export async function run() {
     }
     throw new Error('Timed out waiting for panel');
   }
+  function cardButtons(root) {
+    const cards = [...root.querySelectorAll('.qb-card')];
+    check(cards.length > 0 && cards.every(card => card.querySelectorAll('.question-notes-toggle').length === 1), 'Each current card has exactly one explanation button');
+    return cards.map(card => card.querySelector('.question-notes-toggle'));
+  }
   async function settled(panel) { await until(() => panel.dataset.state && panel.dataset.state !== 'loading'); }
   async function placed(button) { await until(() => button.dataset.notesPlacement && button.dataset.notesPlacement !== 'loading'); }
   const root = new URL('../notes/', import.meta.url);
@@ -32,8 +37,7 @@ export async function run() {
   }
   try {
     await until(() => document.querySelector('#qb-grid .question-notes-toggle') && document.querySelector('#dse-grid .question-notes-toggle'));
-    const pageButtons = [...document.querySelectorAll('.qb-card .question-notes-toggle')];
-    check(document.querySelectorAll('.qb-card').length === pageButtons.length, 'Every rendered QB and DSE card has one explanation button');
+    const pageButtons = cardButtons(document);
     await Promise.all(pageButtons.map(placed));
     check(pageButtons.some(b => b.disabled && b.textContent === 'No notes linked yet' && b.title === 'No notes linked yet'), 'Unmapped cards stay disabled');
     check(pageButtons.some(b => !b.disabled && b.textContent === 'Explain with notes \u25BE'), 'Mapped cards can open notes');
@@ -180,7 +184,7 @@ export async function run() {
       const search = document.getElementById(searchId);
       search.value = value; search.dispatchEvent(new Event('input', { bubbles: true }));
       const grid = document.getElementById(searchId.replace('search', 'grid'));
-      const button = grid.querySelector('.question-notes-toggle');
+      const [button] = cardButtons(grid);
       const panel = grid.querySelector('.question-notes');
       await placed(button);
       if (!hasNotes) {
