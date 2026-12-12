@@ -185,10 +185,15 @@ test('every mixed category starts with both sources and keeps their original ord
 class Element extends EventTarget {
   children = [];
   dataset = {};
+  style = {};
   value = '';
   textContent = '';
   constructor(tag) { super(); this.tag = tag; }
-  append(...nodes) { this.children.push(...nodes); }
+  append(...nodes) {
+    for (const node of nodes) node.parentElement = this;
+    this.children.push(...nodes);
+  }
+  replaceWith(node) { this.parentElement.children.splice(this.parentElement.children.indexOf(this), 1, node); }
   replaceChildren(...nodes) { this.children = nodes; }
   setAttribute(name, value) { this[name] = value; }
   querySelectorAll(tag) { return this.children.filter(child => child.tag === tag); }
@@ -246,6 +251,18 @@ test('Book 2 shows the corrected DSE option and percentage', async t => {
   assert.match(force.text, /Correct option: D Correct responses: 35%/);
 });
 
+test('Book 2 identifies the catalog count when the only matching image fails', async t => {
+  const { fields, cards, category } = await openBook(t, 'book2');
+  category('mc');
+  fields.search.value = '2021 Q5';
+  fields.search.dispatchEvent(new Event('input'));
+  assert.equal(cards.children.length, 1);
+  cards.children[0].children.at(-1).querySelector('img').dispatchEvent(new Event('error'));
+  assert.match(cards.text, /Question image unavailable/);
+  assert.doesNotMatch(cards.text, /Correct option/);
+  assert.equal(fields.count.text, 'Showing 1 of 1 · Catalog images: 1');
+});
+
 test('Book 1 distinguishes deleted questions, missing percentages and unavailable images', async t => {
   const heat = await openBook(t, 'book1');
   heat.category('mc');
@@ -257,6 +274,38 @@ test('Book 1 distinguishes deleted questions, missing percentages and unavailabl
   assert.doesNotMatch(first.text, /%/);
   heat.choose(heat.fields.year, 'sap');
   assert.ok(heat.cards.children.every(card => card.text.endsWith('Question image unavailable.')));
+});
+
+test('Book 5 draws only the publisher question rows, including headers split across pages', async t => {
+  const { fields, cards, choose } = await openBook(t, 'book5');
+  choose(fields.source, 'qb');
+  while (!fields.more.hidden) fields.more.dispatchEvent(new Event('click'));
+  const create = document.createElement;
+  t.mock.method(document, 'createElement', tag => {
+    const node = create(tag);
+    if (tag === 'canvas') node.getContext = () => ({
+      drawImage(img, x, y) { node.visibleRows = [-y, node.height - y]; },
+    });
+    return node;
+  });
+  // Measured end of the header and first question row in the published WebPs.
+  for (const [id, width, height, lastTag, firstQuestion] of [
+    ['PHY15011101', 1191, 316, 57, 63], ['PHY15031101', 900, 305, 43, 47],
+    ['PHY15011131', 1191, 760, 418, 424], ['PHY15012108', 1191, 873, 403, 409],
+    ['PHY15022109', 1191, 566, 414, 419], ['PHY15024101', 1191, 744, 72, 92],
+  ]) {
+    const body = cards.children.map(card => card.children.at(-1)).find(node => node.querySelector('img')?.src.endsWith(images.qb[id]));
+    const img = body.querySelector('img');
+    assert.equal(img.style.visibility, 'hidden');
+    Object.assign(img, { naturalWidth: width, naturalHeight: height });
+    img.dispatchEvent(new Event('load'));
+    assert.equal(body.querySelector('img'), undefined);
+    const canvas = body.querySelector('canvas');
+    assert.equal(canvas.width, width);
+    const [top, bottom] = canvas.visibleRows;
+    assert.ok(top > lastTag && top <= firstQuestion, id);
+    assert.equal(bottom, height);
+  }
 });
 
 test('Book 5 opens matching question images, preserves order on pagination and omits protected fallbacks', async t => {
@@ -291,7 +340,7 @@ test('Book 5 opens matching question images, preserves order on pagination and o
   choose(fields.year, 'pp');
   assert.match(cards.text, /Practice paper · Q/);
   choose(fields.year, 'sap');
-  assert.match(fields.count.text, /3 of 3 · 3 with images/);
+  assert.match(fields.count.text, /3 of 3 · Catalog images: 3/);
   assert.deepEqual(cards.children.map(card => image(card).src.split('/dse/')[1]), ['mc/27/sap_q34.png', 'mc/26/sap_q35.png', 'mc/25/sap_q36.png']);
   for (const card of cards.children) {
     assert.match(card.text, /Sample paper · Q\d+ DSE Multiple choice/);

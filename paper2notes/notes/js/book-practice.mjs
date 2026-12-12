@@ -25,6 +25,23 @@ function marking(answer) {
   if (Number.isFinite(answer.percentage)) box.append(element('p', '', `Correct responses: ${answer.percentage}%`));
   return box;
 }
+// First safe row in each published image size. Three headers span a page
+// break, and one reading question has an extra symbol below the tags.
+const publisherTopByWidth = { 1191: 60, 900: 46 };
+const publisherTopById = { PHY15011131: 421, PHY15012108: 406, PHY15022109: 417, PHY15024101: 75 };
+function publisherQuestion(img, id) {
+  const top = publisherTopById[id] ?? publisherTopByWidth[img.naturalWidth];
+  if (!top || top >= img.naturalHeight) return null;
+  const canvas = element('canvas');
+  canvas.width = img.naturalWidth;
+  canvas.height = img.naturalHeight - top;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', img.alt);
+  const context = canvas.getContext('2d');
+  if (!context) return null;
+  context.drawImage(img, 0, -top);
+  return canvas;
+}
 function card({ item, source, title, image }) {
   const article = element('article', 'practice-card');
   article.dataset.source = source;
@@ -40,10 +57,14 @@ function card({ item, source, title, image }) {
   }
   const body = element('div', 'practice-images');
   const img = element('img');
-  img.src = new URL(image, notesURL).href;
   img.alt = `${title} · ${CATEGORIES[item.type]}`;
   img.loading = 'lazy';
+  if (source === 'qb') {
+    img.style.visibility = 'hidden';
+    img.addEventListener('load', () => img.replaceWith(publisherQuestion(img, item.id) ?? unavailable()));
+  }
   img.addEventListener('error', () => body.replaceWith(unavailable()));
+  img.src = new URL(image, notesURL).href;
   body.append(img);
   if (source === 'dse' && item.type === 'mc') body.append(marking(item.answer));
   article.append(body);
@@ -54,7 +75,7 @@ function showMore() {
   const shown = list.children.length;
   list.append(...matching.slice(shown, shown + pageSize).map(card));
   const images = matching.filter(record => record.image).length;
-  byId('count').textContent = `Showing ${list.children.length} of ${matching.length} · ${images} with images`;
+  byId('count').textContent = `Showing ${list.children.length} of ${matching.length} · Catalog images: ${images}`;
   byId('more').hidden = list.children.length >= matching.length;
 }
 function update() {
