@@ -1,0 +1,375 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { loadManifest } from './build/fetch-public-crops.mjs';
+import { loadStore, loadedKeyStores } from './checks/quiz-store-audit.mjs';
+import { BOOK_PRACTICE, CATEGORIES, SOURCE_NAMES, practiceRecords, recordsForBook, filterRecords, interleaveSources } from '../notes/js/book-practice-data.mjs';
+import { loadPages, loadLayout, renderPage, notesDir, practiceImages } from './build-books.mjs';
+
+const data = name => JSON.parse(readFileSync(new URL(`../notes/qb/data/${name}.json`, import.meta.url), 'utf8'));
+const images = JSON.parse(readFileSync(`${notesDir}/js/practice-images.json`, 'utf8'));
+const corpus = { index: data('qb_full_index'), mc: data('dse_mc'), lq: data('dse_lq'), images };
+const records = practiceRecords(corpus);
+const ids = (list, source) => list.filter(r => r.source === source).map(r => r.item.id);
+
+test('every bank maps once, including split waves/optics and all four electives', () => {
+  const banks = data('qb_banks').banks;
+  for (const bank of banks) {
+    const matches = Object.entries(BOOK_PRACTICE).filter(([, mapping]) => mapping.labels.includes(bank.book));
+    assert.equal(matches.length, 1, bank.bank);
+    const sample = corpus.index.items.find(item => item.bank === bank.bank);
+    assert.equal(sample.id.slice(3, 5), `1${matches[0][0].slice(4)}`, bank.bank);
+  }
+  for (const item of corpus.index.items) {
+    const [book] = Object.entries(BOOK_PRACTICE).find(([, mapping]) => mapping.labels.includes(item.book));
+    assert.equal(item.id.slice(3, 5), `1${book.slice(4)}`, item.id);
+  }
+  assert.deepEqual(BOOK_PRACTICE.book3.labels, ['3A', '3B']);
+  assert.deepEqual(Object.values(BOOK_PRACTICE).flatMap(book => book.sections).sort((a, b) => a - b), data('dse_sections').sections.map(section => section.number));
+  assert.equal(ids(recordsForBook(records, 'book3'), 'qb').length, 705);
+  for (const [book, count] of Object.entries({ book6: 207, book7: 249, book8: 207, book9: 188 })) {
+    const elective = recordsForBook(records, book);
+    assert.equal(elective.length, count);
+    assert.ok(elective.every(r => r.source === 'qb' && !r.image));
+  }
+  assert.throws(() => recordsForBook(records, 'book10'), /Unknown/);
+});
+
+test('public DSE keys follow official answers or options already approved in public decks', () => {
+  const store = loadStore();
+  const decks = [...loadedKeyStores().values()];
+  for (const item of corpus.mc.items) {
+    const id = `dse-mc-${item.id}`;
+    const answer = store.get(id)?.answer;
+    const official = Number(item.year) >= 2012 && Number(item.year) <= 2025;
+    const approved = official || decks.some(keys => keys[id]?.option === answer?.option);
+    const known = approved && answer && !answer.missing && !answer.deleted;
+    assert.deepEqual(item.answer, {
+      correctOption: known ? answer.option : null,
+      percentage: known ? answer.percentage : null,
+      deleted: answer?.deleted ?? false,
+    }, id);
+    assert.equal(item.warnings.includes('missing_answer'), !known && !answer?.deleted, id);
+    assert.equal(item.warnings.includes('deleted_question'), !!answer?.deleted, id);
+    assert.equal(item.warnings.includes('missing_percentage'), !answer?.deleted && item.answer.percentage == null, id);
+  }
+  assert.deepEqual(corpus.mc.items.find(item => item.id === '2021-5').answer, { correctOption: 'D', percentage: 35, deleted: false });
+  assert.equal(corpus.mc.items.find(item => item.id === '2026-1').answer.correctOption, 'A');
+});
+
+test('records retain source identity and reach secondary topics without duplication', () => {
+  assert.deepEqual(ids(records, 'qb'), corpus.index.items.map(item => item.id));
+  assert.deepEqual(ids(records, 'dse'), [...corpus.mc.items, ...corpus.lq.items].map(item => item.id));
+  const record = { source: 'dse', item: { id: 'test', sections: [12, 25], book: '02_Force_and_Motion' } };
+  assert.deepEqual(recordsForBook([record], 'book2'), [record]);
+  assert.deepEqual(recordsForBook([record], 'book5'), [record]);
+  assert.deepEqual(recordsForBook([record], 'book4'), []);
+  for (const book of Object.keys(BOOK_PRACTICE)) {
+    const found = recordsForBook(records, book);
+    for (const source of ['qb', 'dse']) {
+      const values = ids(found, source);
+      assert.equal(new Set(values).size, values.length, book);
+    }
+  }
+});
+
+test('reviewed long questions appear in their correct books and topics, not Book 2 Motion', () => {
+  const { sections, stats } = data('dse_sections');
+  const motion = recordsForBook(records, 'book2');
+  for (const [id, book, number] of [['2024-q9', 'book4', 20], ['pp-q4', 'book3', 13]]) {
+    const section = sections.find(s => s.number === number);
+    const inBook = recordsForBook(records, book);
+    const record = inBook.find(r => r.source === 'dse' && r.item.id === id);
+    assert.ok(record, `${id} belongs in ${book}`);
+    assert.deepEqual(record.item.sections, [number]);
+    assert.deepEqual(record.item.sectionNames, [section.name]);
+    assert.equal(record.item.book, section.book);
+    assert.ok(filterRecords(inBook, { topic: String(number), query: section.name }).includes(record));
+    assert.ok(!motion.includes(record));
+    assert.ok(!filterRecords(records, { topic: '5' }).includes(record));
+  }
+  for (const number of [5, 13, 20]) {
+    const matches = filterRecords(records, { topic: String(number) });
+    const counts = stats.find(s => s.number === number);
+    assert.equal(counts.lqCount, matches.filter(r => r.item.type === 'lq').length);
+    assert.equal(counts.total, matches.length);
+  }
+});
+
+test('every practice image belongs to the right public question, never an answer or staging crop', () => {
+  const { assets } = loadManifest().manifest;
+  const banks = data('qb_deployed').deployed.banks;
+  const published = new Map(assets.map(asset => [asset.notes_path, asset]));
+  assert.deepEqual(images, practiceImages(assets, banks));
+  assert.equal(Object.keys(images.qb).length, 245);
+  for (const { item, source, image } of records) {
+    if (source === 'qb' && !banks.includes(item.bank)) assert.equal(image, undefined);
+    if (source === 'dse' && item.hasCrop) assert.equal(image, `qb/${item.image}`);
+    if (!image) continue;
+    const asset = published.get(image);
+    assert.equal(asset.path, `paper2notes/notes/${image}`);
+    assert.ok(['png', 'webp'].includes(asset.format));
+    const identity = asset.source_identity;
+    assert.equal(identity.role, 'question');
+    if (source === 'qb') {
+      assert.equal(identity.item_id, item.id);
+      assert.equal(identity.qb_bank, item.bank);
+    } else {
+      assert.equal(identity.paper, item.paper);
+      assert.equal(identity.year, item.year);
+      assert.equal(identity.question, item.question);
+    }
+  }
+  assert.equal(images.qb.PHY15013104, undefined);
+  assert.equal(images.dse['sap-1'], undefined);
+  const sample = published.get(images.dse['sap-34']);
+  for (const path of ['dse/mc/27/question.jpg', 'dse/mc/27/../../private.png', 'https://example.org/image.png']) {
+    assert.deepEqual(practiceImages([{ ...sample, notes_path: path }], banks), { qb: {}, dse: {} });
+  }
+});
+
+test('source, DSE topic and year filters compose; literal search uses public labels only', () => {
+  const book = recordsForBook(records, 'book5');
+  const result = filterRecords(book, { source: 'dse', topic: '27', year: '2018' });
+  assert.ok(result.length > 0);
+  assert.ok(result.every(r => r.source === 'dse' && r.item.year === '2018' && r.item.sections.includes(27)));
+  assert.equal(filterRecords(book, { query: 'PHY15013101' }).length, 0);
+  assert.equal(filterRecords(book, { query: 'sample paper' }).length, 3);
+  assert.equal(filterRecords(book, { query: 'radiactivity' }).length, 0);
+  assert.ok(filterRecords(book, { query: 'radioactivity' }).length > 0);
+  assert.equal(filterRecords(book, { query: 'no_such_question' }).length, 0);
+  assert.equal(filterRecords(book, { source: 'qb', year: '2018' }).length, 0);
+  assert.deepEqual(filterRecords(book, {}), book);
+  assert.ok(Object.values(CATEGORIES).every(name => !/QB/.test(name)));
+});
+
+test('practice search distinguishes chapter 1 from 10 and Q1 from Q10 through Q14', () => {
+  const motion = recordsForBook(records, 'book2');
+  const chapter = filterRecords(motion, { query: 'chapter 1' });
+  assert.equal(chapter.length, 59);
+  assert.ok(chapter.every(r => r.source === 'qb' && r.item.chapter === '01'));
+  assert.equal(filterRecords(motion, { query: 'CHAPTER 10' }).length, 68);
+  assert.deepEqual(filterRecords(motion, { year: '2012', query: 'Q1' }), []);
+  for (let question = 10; question <= 14; question++) {
+    const matches = filterRecords(motion, { year: '2012', query: `q${question}` });
+    assert.ok(matches.length && matches.every(r => r.item.question === question));
+  }
+  const heat = recordsForBook(records, 'book1');
+  assert.deepEqual(ids(filterRecords(heat, { year: '2012', query: 'Q1' }), 'dse'), ['2012-1', '2012-q1']);
+});
+
+test('practice search matches whole words across labels and ignores case and separators', () => {
+  const motion = recordsForBook(records, 'book2');
+  const matches = filterRecords(motion, { query: '  DSE multiple WORK, energy  ' });
+  assert.ok(matches.length && matches.every(r => r.source === 'dse' && r.item.type === 'mc' && r.item.sections.includes(8)));
+  for (const query of ['publis', 'multipl', 'ener', '201', '???']) {
+    assert.deepEqual(filterRecords(motion, { query }), [], query);
+  }
+  assert.deepEqual(filterRecords(motion, { query: '   ' }), motion);
+});
+
+test('every mixed category starts with both sources and keeps their original order', () => {
+  for (const book of Object.keys(BOOK_PRACTICE)) {
+    const all = recordsForBook(records, book);
+    for (const type of ['', ...Object.keys(CATEGORIES)]) {
+      const selected = all.filter(r => !type || r.item.type === type);
+      const category = interleaveSources(selected);
+      if (ids(category, 'dse').length && ids(category, 'qb').length) {
+        assert.deepEqual(category.slice(0, 2).map(r => r.source), ['dse', 'qb'], `${book}: ${type}`);
+      }
+      for (const source of ['qb', 'dse']) assert.deepEqual(ids(category, source), ids(selected, source));
+    }
+  }
+});
+
+class Element extends EventTarget {
+  children = [];
+  dataset = {};
+  style = {};
+  value = '';
+  textContent = '';
+  constructor(tag) { super(); this.tag = tag; }
+  append(...nodes) {
+    for (const node of nodes) node.parentElement = this;
+    this.children.push(...nodes);
+  }
+  replaceWith(node) { this.parentElement.children.splice(this.parentElement.children.indexOf(this), 1, node); }
+  replaceChildren(...nodes) { this.children = nodes; }
+  setAttribute(name, value) { this[name] = value; }
+  querySelectorAll(tag) { return this.children.filter(child => child.tag === tag); }
+  querySelector(tag) { return this.querySelectorAll(tag)[0]; }
+  get text() { return [this.textContent, ...this.children.map(child => child.text)].filter(Boolean).join(' '); }
+}
+
+async function openBook(t, book) {
+  const fields = Object.fromEntries(['status', 'filters', 'source', 'topic', 'year', 'search', 'categories', 'results', 'count', 'more'].map(id => [id, new Element(id)]));
+  const overview = readFileSync(`${notesDir}/${book}/index.html`, 'utf8');
+  const source = overview.match(/<select id="practice-source">([\s\S]*?)<\/select>/)[1];
+  for (const [, value, textContent] of source.matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)) {
+    fields.source.append(Object.assign(new Element('option'), { value, textContent }));
+  }
+  for (const field of ['source', 'topic', 'year']) fields[field].parentElement = new Element('div');
+  const root = { dataset: { practiceBook: overview.match(/data-practice-book="([^"]+)"/)[1] }, querySelector: selector => fields[selector.slice('#practice-'.length)] };
+  globalThis.document = { querySelector: () => root, createElement: tag => new Element(tag) };
+  t.after(() => { delete globalThis.document; });
+  t.mock.method(globalThis, 'fetch', async url => ({ ok: true, json: () => JSON.parse(readFileSync(url, 'utf8')) }));
+  await import(`../notes/js/book-practice.mjs?${encodeURIComponent(t.name)}`);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(fields.status.text, BOOK_PRACTICE[book].sections.length ? /DSE questions/ : /publisher questions/);
+  const category = value => fields.categories.children.find(button => button.dataset.type === value).dispatchEvent(new Event('click'));
+  const choose = (field, value) => { field.value = value; field.dispatchEvent(new Event('change')); };
+  return { fields, category, choose, cards: fields.results };
+}
+
+for (const [book, mapping] of Object.entries(BOOK_PRACTICE)) {
+  test(`${book} offers source filters only for mixed practice`, async t => {
+    const { fields, cards, choose } = await openBook(t, book);
+    const source = fields.source;
+    const shown = () => new Set(cards.children.map(card => card.dataset.source));
+    assert.equal(Boolean(source.parentElement.hidden), !mapping.sections.length);
+    if (!mapping.sections.length) {
+      assert.deepEqual(shown(), new Set(['qb']));
+      return;
+    }
+    const choices = source.children.map(option => [option.value, option.textContent]);
+    assert.deepEqual(choices, [['', 'All sources'], ...Object.entries(SOURCE_NAMES)]);
+    for (const [value, label] of choices.slice(1)) {
+      choose(source, value);
+      assert.deepEqual(shown(), new Set([value]));
+      assert.ok(cards.children.every(card => card.text.includes(label)));
+    }
+    choose(source, '');
+    assert.deepEqual(shown(), new Set(['dse', 'qb']));
+  });
+}
+
+test('Book 2 shows the corrected DSE option and percentage', async t => {
+  const motion = await openBook(t, 'book2');
+  motion.category('mc');
+  motion.choose(motion.fields.year, '2021');
+  const force = motion.cards.children.find(card => card.text.startsWith('2021 · Q5 '));
+  assert.match(force.text, /Correct option: D Correct responses: 35%/);
+});
+
+test('Book 2 identifies the catalog count when the only matching image fails', async t => {
+  const { fields, cards, category } = await openBook(t, 'book2');
+  category('mc');
+  fields.search.value = '2021 Q5';
+  fields.search.dispatchEvent(new Event('input'));
+  assert.equal(cards.children.length, 1);
+  cards.children[0].children.at(-1).querySelector('img').dispatchEvent(new Event('error'));
+  assert.match(cards.text, /Question image unavailable/);
+  assert.doesNotMatch(cards.text, /Correct option/);
+  assert.equal(fields.count.text, 'Showing 1 of 1 · Catalog images: 1');
+});
+
+test('Book 1 distinguishes deleted questions, missing percentages and unavailable images', async t => {
+  const heat = await openBook(t, 'book1');
+  heat.category('mc');
+  heat.choose(heat.fields.year, '2018');
+  assert.match(heat.cards.children.find(card => card.text.startsWith('2018 · Q1 ')).text, /deleted from marking/);
+  heat.choose(heat.fields.year, '2026');
+  const first = heat.cards.children.find(card => card.text.startsWith('2026 · Q1 '));
+  assert.match(first.text, /Correct option: A/);
+  assert.doesNotMatch(first.text, /%/);
+  heat.choose(heat.fields.year, 'sap');
+  assert.ok(heat.cards.children.every(card => card.text.endsWith('Question image unavailable.')));
+});
+
+test('Book 5 draws only the publisher question rows, including headers split across pages', async t => {
+  const { fields, cards, choose } = await openBook(t, 'book5');
+  choose(fields.source, 'qb');
+  while (!fields.more.hidden) fields.more.dispatchEvent(new Event('click'));
+  const create = document.createElement;
+  t.mock.method(document, 'createElement', tag => {
+    const node = create(tag);
+    if (tag === 'canvas') node.getContext = () => ({
+      drawImage(img, x, y) { node.visibleRows = [-y, node.height - y]; },
+    });
+    return node;
+  });
+  // Measured end of the header and first question row in the published WebPs.
+  for (const [id, width, height, lastTag, firstQuestion] of [
+    ['PHY15011101', 1191, 316, 57, 63], ['PHY15031101', 900, 305, 43, 47],
+    ['PHY15011131', 1191, 760, 418, 424], ['PHY15012108', 1191, 873, 403, 409],
+    ['PHY15022109', 1191, 566, 414, 419], ['PHY15024101', 1191, 744, 72, 92],
+  ]) {
+    const body = cards.children.map(card => card.children.at(-1)).find(node => node.querySelector('img')?.src.endsWith(images.qb[id]));
+    const img = body.querySelector('img');
+    assert.equal(img.style.visibility, 'hidden');
+    Object.assign(img, { naturalWidth: width, naturalHeight: height });
+    img.dispatchEvent(new Event('load'));
+    assert.equal(body.querySelector('img'), undefined);
+    const canvas = body.querySelector('canvas');
+    assert.equal(canvas.width, width);
+    const [top, bottom] = canvas.visibleRows;
+    assert.ok(top > lastTag && top <= firstQuestion, id);
+    assert.equal(bottom, height);
+  }
+});
+
+test('Book 5 opens matching question images, preserves order on pagination and omits protected fallbacks', async t => {
+  const { fields, cards, category, choose } = await openBook(t, 'book5');
+  const image = card => card.children.at(-1).querySelector('img');
+  for (const [type, label] of Object.entries(CATEGORIES)) {
+    const selected = recordsForBook(records, 'book5').filter(r => r.item.type === type);
+    if (!selected.length) continue;
+    category(type);
+    if (!fields.more.hidden) fields.more.dispatchEvent(new Event('click'));
+    const expected = interleaveSources(selected).slice(0, 40);
+    assert.deepEqual(cards.children.map(card => card.dataset.source), expected.map(r => r.source));
+    assert.ok(cards.children.every(card => card.text.includes(label)));
+    assert.deepEqual(cards.children.map(card => image(card)?.src), expected.map(r => r.image && new URL(`../notes/${r.image}`, import.meta.url).href));
+    assert.ok(cards.children.some(card => image(card)));
+    assert.doesNotMatch(cards.text, /PHY\d+/);
+  }
+  choose(fields.source, 'qb');
+  category('lq');
+  const publisher = recordsForBook(records, 'book5').filter(r => r.source === 'qb' && r.item.type === 'lq');
+  const missing = cards.children[ids(publisher, 'qb').indexOf('PHY15013104')];
+  assert.match(missing.text, /Question image unavailable/);
+  const original = data('qb_book5').items.find(item => item.id === 'PHY15013104');
+  for (const protectedText of [original.id, original.stem.text, original.answer.worked]) {
+    assert.ok(protectedText && !missing.text.includes(protectedText));
+  }
+  assert.deepEqual(missing.dataset, { source: 'qb' });
+  assert.equal(image(missing), undefined);
+  assert.ok(cards.children.some(card => image(card)));
+  choose(fields.source, 'dse');
+  category('mc');
+  choose(fields.year, 'pp');
+  assert.match(cards.text, /Practice paper · Q/);
+  choose(fields.year, 'sap');
+  assert.match(fields.count.text, /3 of 3 · Catalog images: 3/);
+  assert.deepEqual(cards.children.map(card => image(card).src.split('/dse/')[1]), ['mc/27/sap_q34.png', 'mc/26/sap_q35.png', 'mc/25/sap_q36.png']);
+  for (const card of cards.children) {
+    assert.match(card.text, /Sample paper · Q\d+ DSE Multiple choice/);
+    assert.match(card.text, /No approved key available/);
+    assert.doesNotMatch(card.text, /past paper/i);
+  }
+});
+
+test('one shared practice source renders once in each overview, not inside lesson decks', () => {
+  const pages = loadPages(), layout = loadLayout();
+  for (const page of pages) {
+    const rendered = renderPage(page, layout);
+    const occurrences = (rendered.match(/id="practice"/g) ?? []).length;
+    assert.equal(occurrences, page.type === 'overview' ? 1 : 0, page.route);
+    if (page.type !== 'overview') {
+      assert.doesNotMatch(rendered, /book-practice\.(?:mjs|css)|href="#practice"/);
+      continue;
+    }
+    assert.match(rendered, /href="#practice">Practice by category/);
+    assert.doesNotMatch(rendered, /practice-(?:selection|copy|clear|pick)/);
+    const books = [...rendered.matchAll(/href="\.\.\/(book\d+)\/index.html#practice"( aria-current="page")?/g)];
+    assert.deepEqual(books.map(match => match[1]), Object.keys(layout.books));
+    assert.deepEqual(books.filter(match => match[2]).map(match => match[1]), [page.route.split('/')[0]]);
+    assert.match(rendered, /aria-label="Books for practice"/);
+    assert.match(rendered, /id="practice-source"/);
+    assert.match(rendered, /id="practice-topic"/);
+    assert.match(rendered, /id="practice-year"/);
+    assert.match(rendered, /type="module" src="\.\.\/js\/book-practice.mjs"/);
+    assert.ok(existsSync(`${notesDir}/${page.route}`));
+  }
+  assert.equal(pages.filter(page => page.type === 'overview').length, 9);
+});

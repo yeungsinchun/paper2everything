@@ -901,6 +901,11 @@ function resolveNginxRequest(locations, uri, depth = 0) {
         if (flag === "last" || flag === "break") return resolveNginxRequest(locations, target, depth + 1);
         return { location, uri: target, headers };
       }
+    } else if (name === "types") {
+      const extension = uri.split(".").at(-1);
+      for (const { directive: [mime, ...extensions] } of node.children) {
+        if (extensions.includes(extension)) headers["Content-Type"] = mime;
+      }
     } else if (name === "add_header") {
       headers[args[0]] = args[1];
     } else if (name !== "try_files" && !IGNORED_NGINX_DIRECTIVES.has(name)) {
@@ -930,6 +935,16 @@ function collectServedCropUrls(notesDir) {
   walk(notesDir);
   return urls;
 }
+
+test("nginx serves both practice modules as JavaScript", () => {
+  const locations = nginxLocations(readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/nginx.conf"), "utf8"));
+  for (const uri of ["/js/book-practice.mjs", "/js/book-practice-data.mjs"]) {
+    const resolved = resolveNginxRequest(locations, uri);
+    assert.equal(resolved.uri, uri);
+    assert.ok(existsSync(join(PAPER2NOTES_ROOT, "notes", resolved.uri)));
+    assert.equal(resolved.headers["Content-Type"], "application/javascript");
+  }
+});
 
 test("nginx.conf rewrites every published page crop URL onto the single dse tree and caches only assets", () => {
   const locations = nginxLocations(readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/nginx.conf"), "utf8"));

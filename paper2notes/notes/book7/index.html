@@ -13,6 +13,7 @@
     [data-ic="sun"] { --src: url(/book7/assets/icons/sun.svg); }
     [data-ic="microscope"] { --src: url(/book7/assets/icons/microscope.svg); }
   </style>
+<link rel="stylesheet" href="../css/book-practice.css">
 </head>
 <body>
 <header class="p2n-top" data-book="book7">
@@ -21,10 +22,32 @@
 </header>
 <main class="p2n-page p2n-book-index">
 <div class="p2n-book-head">
-      <div class="p2n-page-head"><span class="p2n-label">Book 7 · Elective</span><h1>Atomic World</h1></div>
+      <div class="p2n-page-head"><span class="p2n-label">Book 7 · Elective</span><h1>Atomic World</h1><a class="practice-link" href="#practice">Practice by category ↓</a></div>
     </div><p class="lede">Photoelectric effect, atomic structure and nanotechnology connect quantum ideas to matter at small scales.</p><div class="p2n-cards"><a class="p2n-cc" href="ch01-photoelectric-effect/index.html" style="--tone:var(--teal-600);--soft:var(--teal-50)"><span class="p2n-cc-ic"><span class="p2n-icon" style="--s:32px" data-ic="sun" aria-hidden="true"></span></span><span class="p2n-cc-t"><span class="p2n-label">Ch.1</span><b>Photoelectric Effect</b><small>Light · electrons · photons · quantized energy</small></span><span class="p2n-icon p2n-cc-go" data-ic="chevron-right" aria-hidden="true"></span></a><a class="p2n-cc" href="ch02-atomic-models-and-spectra/index.html" style="--tone:var(--teal-600);--soft:var(--teal-50)"><span class="p2n-cc-ic"><span class="p2n-icon" style="--s:32px" data-ic="atom" aria-hidden="true"></span></span><span class="p2n-cc-t"><span class="p2n-label">Ch.2</span><b>Atomic Models and Spectra</b><small>Plum pudding model · alpha particle scattering experiment · Rutherford atomic model · atomic spectra · Bohr’s model</small></span><span class="p2n-icon p2n-cc-go" data-ic="chevron-right" aria-hidden="true"></span></a><a class="p2n-cc" href="ch03-nanotechnology/index.html" style="--tone:var(--teal-600);--soft:var(--teal-50)"><span class="p2n-cc-ic"><span class="p2n-icon" style="--s:32px" data-ic="microscope" aria-hidden="true"></span></span><span class="p2n-cc-t"><span class="p2n-label">Ch.3</span><b>Nanotechnology</b><small>Matter waves · nanoscale imaging · materials · applications</small></span><span class="p2n-icon p2n-cc-go" data-ic="chevron-right" aria-hidden="true"></span></a></div>
+<section class="book-practice" id="practice" data-practice-book="book7" aria-labelledby="practice-heading">
+  <div class="practice-heading"><p class="p2n-label">Book 7 · Elective · Practice</p><h2 id="practice-heading">Practice by category</h2></div>
+  <div class="practice-layout">
+    <nav class="practice-books" aria-label="Books for practice"><a href="../book1/index.html#practice">Book 1</a><a href="../book2/index.html#practice">Book 2</a><a href="../book3/index.html#practice">Book 3</a><a href="../book4/index.html#practice">Book 4</a><a href="../book5/index.html#practice">Book 5</a><a href="../book6/index.html#practice">Book 6 · Elective</a><a href="../book7/index.html#practice" aria-current="page">Book 7 · Elective</a><a href="../book8/index.html#practice">Book 8 · Elective</a><a href="../book9/index.html#practice">Book 9 · Elective</a></nav>
+    <div class="practice-main">
+      <p id="practice-status" role="status"></p>
+      <noscript><p>Enable JavaScript to browse questions. The chapter notes and their existing practice decks remain available above.</p></noscript>
+      <div id="practice-categories" class="practice-categories" aria-label="Question categories"></div>
+      <form id="practice-filters" class="practice-filters" hidden>
+        <div><label for="practice-source">Source</label><select id="practice-source"><option value="">All sources</option></select></div>
+        <div><label for="practice-topic">DSE topic</label><select id="practice-topic"><option value="">All topics</option></select></div>
+        <div><label for="practice-year">DSE paper</label><select id="practice-year"><option value="">All papers</option></select></div>
+        <div class="practice-search"><label for="practice-search">Search categories, sources and topics</label><input id="practice-search" type="search" placeholder="Enter exact words"></div>
+        <button type="reset">Reset filters</button>
+      </form>
+      <p id="practice-count" role="status"></p>
+      <div id="practice-results" class="practice-results"></div>
+      <button type="button" id="practice-more" hidden>Show more questions</button>
+    </div>
+  </div>
+</section>
 </main>
 
+<script type="module" src="../js/book-practice.mjs"></script>
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="05f377">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">05f377</code></footer>
 <script src="../js/path-picker.js" data-manifest="../js/path-manifest.json" data-current="book7/index.html" defer></script>
 </body>

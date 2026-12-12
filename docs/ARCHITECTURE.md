@@ -34,8 +34,8 @@ The publication guard checks crop classifications and availability as described 
 |---|---|---|---|
 | `paper2db/` | Python 3 (PyMuPDF, Pillow, OCR, optional LLM API) | `./paper2db/pipeline` (12 stages, `--list-stages`) | MC/LQ crops per year and per syllabus section, section PDFs, answer keys, `dse-item.v1` records, audit JSON, review HTML |
 | `paper2db/scripts/convert-qb-to-pdf.sh` | Bash + LibreOffice | run by hand | `paper2db/qb-pdf/` PDFs from `paper2db/qb/` DOCX |
-| `paper2notes/layout/` | Editable book arrangement, shared components, book identities, and page slots | `node paper2notes/scripts/build-books.mjs` | all 195 published book routes under `notes/book*/` plus the `notes/js/path-manifest.json` picker inventory |
-| `paper2notes/notes/` | Static HTML/CSS/JS (vendored three.js, KaTeX) | preview generated files directly in a browser | the student site (landing `/`, Books 1–9, `/qb/`) |
+| `paper2notes/layout/` | Editable book arrangement, shared components, book identities, and page slots | `node paper2notes/scripts/build-books.mjs` | [Book pages and generated JSON files](../paper2notes/layout/README.md#inventory-of-generation-and-publication-paths) |
+| `paper2notes/notes/` | Static HTML/CSS/JS (vendored three.js, KaTeX) | [Serve the notes over HTTP](../README.md#quick-start) | the student site (landing `/`, Books 1–9, `/qb/`) |
 | `paper2notes/notes/dse/` | Static file tree (PNG + PDF) + tracked `availability.json` | GCS-backed via `paper2notes/assets/public-crops.manifest.json` (`fetch-public-crops.mjs`) | Single physical `notes/dse/{mc,lq}/<NN>/` tree fetched at build time; `nginx.conf` rewrites `/_local/dse/*` and `/book<N>/_local/dse/*` to `/dse/*` |
 | `paper2notes/scripts/checks/quiz-audit.mjs` | Node | run by hand | pass/fail for quiz keys, DSE availability and crop paths, plus answer-store agreement |
 | `paper2notes/scripts/checks/quiz-store-audit.mjs` | Node | imported by `quiz-audit.mjs`; runnable on its own | pass/fail for published DSE crops and MC keys backed by `paper2db/metadata/qb-catalog/dse-mc/index.json` |
@@ -85,7 +85,8 @@ flowchart LR
     SYNC(["scripts/build/sync-dse.sh<br/>local dev only"])
     LOCAL["notes/_local/dse/{mc,lq}/&lt;NN&gt;/<br/><b>gitignored</b>, local sync output"]
     BOOKLOCAL["notes/book{2,4,5}/_local/dse/<br/>3 mirrors, <b>gitignored</b>"]
-    LAYOUT["layout/book.html · components/ · books.json · pages/<br/>editable arrangement, components, and slots<br/><b>tracked source</b>"]
+    LAYOUT["layout/<br/>editable book sources<br/><b>tracked</b>"]
+    PRACTICE["Public crop manifest and list of deployed publisher banks<br/><b>tracked</b>"]
     BUILD(["scripts/build-books.mjs"])
     HTML["notes/ index.html · book1–9<br/>generated book HTML, CSS, vendored JS<br/><b>tracked</b>"]
     LEAK["scripts/checks/leak/fingerprints.v1.json.gz · baseline.json<br/><b>tracked</b>"]
@@ -129,7 +130,9 @@ flowchart LR
   LOCALSRC -. "agent OCR / intake" .-> SRC
   SECT -. "problem selection" .-> SRC
   SRC -. "book authoring" .-> LAYOUT
-  LAYOUT --> BUILD --> HTML
+  LAYOUT --> BUILD
+  PRACTICE --> BUILD
+  BUILD -- "book pages, navigation and practice image paths" --> HTML
 
   CATALOG --> GEN
   CATALOG --> QUIZ

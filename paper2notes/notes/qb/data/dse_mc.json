@@ -955,15 +955,13 @@
       "uncertain": false,
       "statementPreview": "Which of the following statements about boiling and evaporation of a liquid is/are correct ? (1) A liquid absorbs energy when it boils but does not absorb energy when it evaporates",
       "answer": {
-        "correctOption": "A",
-        "percentage": null,
+        "correctOption": "B",
+        "percentage": 54,
         "deleted": false
       },
       "image": "crops/dse-mc/2013_q1.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -1010,14 +1008,12 @@
       "statementPreview": "In which of the following situations would the r.m.s. speed of the molecules of a fixed mass of an ideal gas increase ? (1) The gas is heated under constant volume. (2) The gas exp",
       "answer": {
         "correctOption": "C",
-        "percentage": null,
+        "percentage": 53,
         "deleted": false
       },
       "image": "crops/dse-mc/2013_q3.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -1063,15 +1059,13 @@
       "uncertain": false,
       "statementPreview": "\\ ‘25 F 20N  A block of weight 20 N is suspended by a light string from the ceiling. A force F is applied such that the block is displaced to one side with the string making an ang",
       "answer": {
-        "correctOption": "C",
-        "percentage": null,
+        "correctOption": "A",
+        "percentage": 44,
         "deleted": false
       },
       "image": "crops/dse-mc/2013_q5.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -1117,15 +1111,13 @@
       "uncertain": false,
       "statementPreview": "constant speed —— 2N— —_ 12N Vp A block on a rough horizontal surface is moving to the left with constant speed under two horizontal forces 2 N and 12 N indicated as shown. If the ",
       "answer": {
-        "correctOption": "C",
-        "percentage": null,
+        "correctOption": "A",
+        "percentage": 25,
         "deleted": false
       },
       "image": "crops/dse-mc/2013_q7.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -3881,16 +3873,13 @@
       "uncertain": false,
       "statementPreview": "VW. P Q P Q Figure (a) Figure (b) IN IN 2.3N —— Im ——>+i ex weight 4.N  A uniform metre rule is supported by vertical wires P and Q and remains at rest horizontally as shown in Fig",
       "answer": {
-        "correctOption": null,
-        "percentage": null,
+        "correctOption": "A",
+        "percentage": 49,
         "deleted": false
       },
       "image": "crops/dse-mc/2016_q11.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer",
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -4197,14 +4186,12 @@
       "statementPreview": "Which of the following are applications of ultrasound ? qd) sterilizing drinking water (2) detecting cracks in railway tracks (3) breaking up kidney stones",
       "answer": {
         "correctOption": "C",
-        "percentage": null,
+        "percentage": 71,
         "deleted": false
       },
       "image": "crops/dse-mc/2016_q23.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -4645,14 +4632,12 @@
       "statementPreview": "A block of mass m stays at rest on a rough inclined plane as shown.  Which of the following diagrams correctly shows the forces acting on the block ?  (Nis the normal reaction from",
       "answer": {
         "correctOption": "C",
-        "percentage": null,
+        "percentage": 93,
         "deleted": false
       },
       "image": "crops/dse-mc/2017_q7.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -4750,16 +4735,13 @@
       "uncertain": false,
       "statementPreview": "Il. A machine is fixed at the top of a smooth inclined plane. Two methods, (I) and (II), are used to lift a block from the ground to the top of the inclined plane by the machine. (",
       "answer": {
-        "correctOption": null,
-        "percentage": null,
+        "correctOption": "B",
+        "percentage": 57,
         "deleted": false
       },
       "image": "crops/dse-mc/2017_q11.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer",
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -7983,15 +7965,13 @@
       "uncertain": false,
       "statementPreview": "*3, For an ideal gas, kinetic theory deduces that pV = 3 Nmc? . Which physical quantity below can be 3 represented by = 2  c",
       "answer": {
-        "correctOption": "A",
-        "percentage": null,
+        "correctOption": "C",
+        "percentage": 53,
         "deleted": false
       },
       "image": "crops/dse-mc/2021_q3.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -8011,15 +7991,13 @@
       "uncertain": false,
       "statementPreview": "A block of weight W is at rest on a horizontal ground as shown. round Ww The force acting on the block by the ground is R. Which of the following statements is/are correct ? (1) Ra",
       "answer": {
-        "correctOption": "C",
-        "percentage": null,
+        "correctOption": "B",
+        "percentage": 43,
         "deleted": false
       },
       "image": "crops/dse-mc/2021_q4.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -8039,8 +8017,8 @@
       "uncertain": false,
       "statementPreview": "the indicates 1] ‘Ow Which sistance ir resi wn. arr ity as ? Neglect loci ine ? t veloc cli stant he in: ith const by t fe cost Sliding 12 iy ugh sting on tl B. Stay Clociny rol ti",
       "answer": {
-        "correctOption": "B",
-        "percentage": 43,
+        "correctOption": "D",
+        "percentage": 35,
         "deleted": false
       },
       "image": "crops/dse-mc/2021_q5.webp",
@@ -8091,15 +8069,13 @@
       "uncertain": false,
       "statementPreview": "At time ¢ = 0, a small sphere is projected up along a smooth incline with a certain initial velocity. It travels a distance L and becomes momentarily at rest after a time 27. The c",
       "answer": {
-        "correctOption": "D",
-        "percentage": null,
+        "correctOption": "C",
+        "percentage": 58,
         "deleted": false
       },
       "image": "crops/dse-mc/2021_q7.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -8119,15 +8095,13 @@
       "uncertain": false,
       "statementPreview": "A stationary uranium nucleus °33U decays to give a thorium nucleus 733Th and an particle $He. 233U ——> 733Th + jHe Which of the following correctly describes the situation about th",
       "answer": {
-        "correctOption": "C",
-        "percentage": null,
+        "correctOption": "A",
+        "percentage": 44,
         "deleted": false
       },
       "image": "crops/dse-mc/2021_q8.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -8199,16 +8173,13 @@
       "uncertain": false,
       "statementPreview": "displacement o| x vA 18N\\ * time / ms The displacement-time graph of a particle on a travelling wave is as shown. Find the frequency of the wave.",
       "answer": {
-        "correctOption": null,
-        "percentage": null,
+        "correctOption": "B",
+        "percentage": 85,
         "deleted": false
       },
       "image": "crops/dse-mc/2021_q11.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer",
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -8359,14 +8330,12 @@
       "statementPreview": "“17. second-order bright fringe monochromatic light beam 40° diffraction grating second-order bright fringe When a monochromatic light beam is incident normally on a diffraction gr",
       "answer": {
         "correctOption": "D",
-        "percentage": null,
+        "percentage": 61,
         "deleted": false
       },
       "image": "crops/dse-mc/2021_q17.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -10705,14 +10674,12 @@
       "statementPreview": "Block X and Y of mass 3.0 kg and 1.0 kg respectively are connected by a light inextensible string passing over a smooth light pulley fixed to the ceiling as shown. The blocks are r",
       "answer": {
         "correctOption": "D",
-        "percentage": null,
+        "percentage": 38,
         "deleted": false
       },
       "image": "crops/dse-mc/2024_q8.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -10759,14 +10726,12 @@
       "statementPreview": "A child tries to push a 150 kg (sumo) wrestler in order to topple him backwards in a game. The simplified diagram indicates the weight W of the wrestler and the horizontal pushing ",
       "answer": {
         "correctOption": "A",
-        "percentage": null,
+        "percentage": 33,
         "deleted": false
       },
       "image": "crops/dse-mc/2024_q10.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -10786,16 +10751,13 @@
       "uncertain": false,
       "statementPreview": "ll. On a billiard table, a billiard ball of mass 0.16 kg and moving with a uniform speed of 1.20 ms“ collides elastically with the cushion. It rebounds with the same speed normal t",
       "answer": {
-        "correctOption": null,
-        "percentage": null,
+        "correctOption": "C",
+        "percentage": 55,
         "deleted": false
       },
       "image": "crops/dse-mc/2024_q11.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer",
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -10815,16 +10777,13 @@
       "uncertain": false,
       "statementPreview": "H i The figure shows a particle performing uniform circular motion. Which of the following correctly indicates the directions of its velocity and acceleration at the instant shown ",
       "answer": {
-        "correctOption": null,
-        "percentage": null,
+        "correctOption": "A",
+        "percentage": 83,
         "deleted": false
       },
       "image": "crops/dse-mc/2024_q12.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer",
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -10844,15 +10803,13 @@
       "uncertain": false,
       "statementPreview": "A satellite orbits the Earth in a circular orbit of radius r with a period of 24 hours. The period of another satellite which orbits the Earth in a circular orbit of radius 2r is",
       "answer": {
-        "correctOption": "C",
-        "percentage": null,
+        "correctOption": "D",
+        "percentage": 49,
         "deleted": false
       },
       "image": "crops/dse-mc/2024_q13.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -10976,16 +10933,13 @@
       "uncertain": false,
       "statementPreview": "A string is tied to a vibrator at one end while the other end is fixed to a wall. The figure shows the stationary wave formed at a certain frequency of the vibrator. wall x, Y vibr",
       "answer": {
-        "correctOption": null,
-        "percentage": null,
+        "correctOption": "D",
+        "percentage": 63,
         "deleted": false
       },
       "image": "crops/dse-mc/2024_q18.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer",
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -11057,16 +11011,13 @@
       "uncertain": false,
       "statementPreview": "Which description below is INCORRECT ?",
       "answer": {
-        "correctOption": null,
-        "percentage": null,
+        "correctOption": "B",
+        "percentage": 90,
         "deleted": false
       },
       "image": "crops/dse-mc/2024_q21.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer",
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -11087,14 +11038,12 @@
       "statementPreview": "Figure (a) and (b) are the CRO displays of musical note X and Y using the same time axis and intensity axis. COO Figure (a) zw] | et note X TINY SY LTT ETE tert [ATA TIA TAT vive) ",
       "answer": {
         "correctOption": "B",
-        "percentage": null,
+        "percentage": 57,
         "deleted": false
       },
       "image": "crops/dse-mc/2024_q22.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -11297,14 +11246,12 @@
       "statementPreview": "A power station generates 217 MW of power for transmission to downtown under a voltage of 132 kV via a transmission cable which has an effective resistance of 0.02 Q km™'. The powe",
       "answer": {
         "correctOption": "A",
-        "percentage": null,
+        "percentage": 58,
         "deleted": false
       },
       "image": "crops/dse-mc/2024_q30.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -11689,7 +11636,7 @@
       "statementPreview": "Two identical objects located at point X and point Y are at distances r and 2r from the Earth’s centre. The weight of the object at point X is W. What is the weight of the object a",
       "answer": {
         "correctOption": "A",
-        "percentage": 71,
+        "percentage": 77,
         "deleted": false
       },
       "image": "crops/dse-mc/2025_q12.webp",
@@ -11845,14 +11792,12 @@
       "statementPreview": "In an experiment, monochromatic light is incident normally on a double slit and a diffraction grating placed in turn at the same position. The respective interference and diffracti",
       "answer": {
         "correctOption": "D",
-        "percentage": null,
+        "percentage": 37,
         "deleted": false
       },
       "image": "crops/dse-mc/2025_q18.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -11873,14 +11818,12 @@
       "statementPreview": "ier ge cm ye | Wa 40.1. cm z| image foci  Given that the distances of the object and the image to the respective foci F and F’ of the convex lens are 11.0 cm and 40.1 cm as shown, ",
       "answer": {
         "correctOption": "C",
-        "percentage": null,
+        "percentage": 67,
         "deleted": false
       },
       "image": "crops/dse-mc/2025_q19.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -12057,14 +12000,12 @@
       "statementPreview": "In the circuit below, a voltage Vo is applied across resistors of 0.1 MQ and 1 MQ connected in series. Voltmeter V; and V2 are connected respectively across the two resistors as sh",
       "answer": {
         "correctOption": "B",
-        "percentage": null,
+        "percentage": 51,
         "deleted": false
       },
       "image": "crops/dse-mc/2025_q26.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -12084,16 +12025,13 @@
       "uncertain": false,
       "statementPreview": "The figure shows how lamps L;, Lz and Z3 are connected in the ring circuit of a house. There are som wrong connections in the circuit. Ly ly Ls Sr Sy Sx Live Neutral If switches S2",
       "answer": {
-        "correctOption": null,
-        "percentage": null,
+        "correctOption": "A",
+        "percentage": 33,
         "deleted": false
       },
       "image": "crops/dse-mc/2025_q27.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_answer",
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -12114,14 +12052,12 @@
       "statementPreview": "The figure shows a rectangular coil connected in series with a dry cell and a switch through a pair of slip rings. The magnetic field between the two magnets is uniform and is perp",
       "answer": {
         "correctOption": "A",
-        "percentage": null,
+        "percentage": 56,
         "deleted": false
       },
       "image": "crops/dse-mc/2025_q28.webp",
       "hasCrop": true,
-      "warnings": [
-        "missing_percentage"
-      ],
+      "warnings": [],
       "marks": 1
     },
     {
@@ -12271,14 +12207,13 @@
       "uncertain": false,
       "statementPreview": "Flasks X and Y are identical except that for their outer surfaces: X is black and Y is silvery. Each flask contains the same amount of water initially at 25 °C, sealed and equipped",
       "answer": {
-        "correctOption": null,
+        "correctOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q1.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12300,14 +12235,13 @@
       "uncertain": false,
       "statementPreview": "The resistance of a resistance thermometer is 100.0 Q in pure melting ice. Its resistance increases linearly with temperature by 0.385 Q °C\"!. Find the temperature when the resista",
       "answer": {
-        "correctOption": null,
+        "correctOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q2.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12329,14 +12263,13 @@
       "uncertain": false,
       "statementPreview": "J. 9°cOE _— 0°cQ —— > — |_| )_| SSeS | O 25 °C. 35°C 35°C 2 A metal sphere at 90 °C is put into a cup of water. The temperature of the water increases from 25 °C to 35 °C. Ifa seco",
       "answer": {
-        "correctOption": null,
+        "correctOption": "B",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q3.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12619,14 +12552,13 @@
       "uncertain": false,
       "statementPreview": "The figure shows a string with one end fixed on the wall and the other end tied to a vibrator with frequency f. A stationary wave is formed as shown at a certain instant. The dista",
       "answer": {
-        "correctOption": null,
+        "correctOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q13.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12648,14 +12580,13 @@
       "uncertain": false,
       "statementPreview": "14, Which of the following phenomena involve(s) the principle of superposition of waves ?  qd) Ripples in a pond overlap and create regions with different amplitudes,  (2) Stationa",
       "answer": {
-        "correctOption": null,
+        "correctOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q14.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12677,14 +12608,13 @@
       "uncertain": false,
       "statementPreview": "eit ie EET By aa Figure (1) shows the equilibrium positions of particles a to k in a medium. A longitudinal wave is travelling through the medium and the positions of the particles",
       "answer": {
-        "correctOption": null,
+        "correctOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q15.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12706,14 +12636,13 @@
       "uncertain": false,
       "statementPreview": "The image of an object formed by a convex lens is virtual and is situated at the focus F as shown. virtual image A ' F principal axis Which of the following statements is/are corre",
       "answer": {
-        "correctOption": null,
+        "correctOption": "B",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q16.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12764,14 +12693,13 @@
       "uncertain": false,
       "statementPreview": "A convex lens is used to project sharp images of an object onto a screen at different object distances u. For each value of wu, the corresponding image distance v and the linear ma",
       "answer": {
-        "correctOption": null,
+        "correctOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q18.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12793,14 +12721,13 @@
       "uncertain": false,
       "statementPreview": "A monochromatic light beam is directed to a double slit and a fringe pattern is formed. Which of the following physical phenomena is/are involved ? qd) dispersion (2) diffraction (",
       "answer": {
-        "correctOption": null,
+        "correctOption": "D",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q19.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12822,14 +12749,13 @@
       "uncertain": false,
       "statementPreview": "A beam of monochromatic light is incident normally on a diffraction grating. Second-order diffracted beams are found at 48° to the incident direction as shown in the figure. Find t",
       "answer": {
-        "correctOption": null,
+        "correctOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q20.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13228,14 +13154,13 @@
       "uncertain": false,
       "statementPreview": "Le The graphs below show how the electrical resistances R of three different circuit elements change wi temperature @ Which of the circuit elements can be used to measure temperatu",
       "answer": {
-        "correctOption": null,
+        "correctOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q1.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13257,14 +13182,13 @@
       "uncertain": false,
       "statementPreview": "2 In the figure below, a training pool B is located next to the main pool A. The training pool B has a small area and is shallower. If the pools are under the sunlight at the same ",
       "answer": {
-        "correctOption": null,
+        "correctOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q2.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13286,14 +13210,13 @@
       "uncertain": false,
       "statementPreview": "Peter adds 50 g of milk at 20°C to 350 g of tea at 80°C, what is the final temperature of the mixture ? Given: Specific heat capacity of milk = 3800 J kg! °c Specific heat capacity",
       "answer": {
-        "correctOption": null,
+        "correctOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q3.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13315,14 +13238,13 @@
       "uncertain": false,
       "statementPreview": "The sprinkler system on a rooftop is able to spray small water droplets onto the rooftop which can lov the temperature of the rooftop on hot sunny days. Which of the following expl",
       "answer": {
-        "correctOption": null,
+        "correctOption": "D",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q4.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13344,14 +13266,13 @@
       "uncertain": false,
       "statementPreview": "*5, A fixed mass of an ideal gas is contained in a cylinder fitted with a frictionless piston as shown in the fig below. If the gas is cooled under constant pressure, V4 piston (1)",
       "answer": {
-        "correctOption": null,
+        "correctOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q5.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13663,14 +13584,13 @@
       "uncertain": false,
       "statementPreview": "Which of the following phenomena demonstrates that light is an electromagnetic wave ? AL Light carries energy.",
       "answer": {
-        "correctOption": null,
+        "correctOption": "D",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q16.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13721,14 +13641,13 @@
       "uncertain": false,
       "statementPreview": "— > # wall bs > Two pulses, X and Y, are travelling along a string which is fixed at one end to the wall as shown in t figure above. Which of the following is a possible waveform o",
       "answer": {
-        "correctOption": null,
+        "correctOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q18.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13750,14 +13669,13 @@
       "uncertain": false,
       "statementPreview": "2 90 cm 4 ¢ SB fhm 4 4 $ wall 4 ¢ 4 A stationary wave is set up along a string by a vibrator, The waveform at a certain instant is shown abot If the frequency of the vibrator is 50",
       "answer": {
-        "correctOption": null,
+        "correctOption": "B",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q19.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13779,14 +13697,13 @@
       "uncertain": false,
       "statementPreview": "' medium 1 medium 2 ' medium 3 As shown above, a ray of light travels from medium 1 to medium 2, and then enters medium 3. T boundaries are parallel to each other. Arrange the spee",
       "answer": {
-        "correctOption": null,
+        "correctOption": "D",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q20.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13808,14 +13725,13 @@
       "uncertain": false,
       "statementPreview": "illuminated object lly p Jens screen . 0 lu Figure (a) Figure (b) A student uses the set-up in Figure (a) to study the relationship between the object distance w and { image distan",
       "answer": {
-        "correctOption": null,
+        "correctOption": "D",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q21.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13837,14 +13753,13 @@
       "uncertain": false,
       "statementPreview": "| light source | screen double slit In a Young’s double slit experiment, a monochromatic light source of wavelength 600 nm is used. T fringe separation is 5 mm on the screen. If th",
       "answer": {
-        "correctOption": null,
+        "correctOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q22.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13866,14 +13781,13 @@
       "uncertain": false,
       "statementPreview": "Yellow light of wavelength 590 nm is incident normally on a diffraction grating with 400 lines per m Find the difference in angular positions for the third order and the fourth ord",
       "answer": {
-        "correctOption": null,
+        "correctOption": "B",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q23.webp",
       "hasCrop": true,
       "warnings": [
-        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1

@@ -19,17 +19,10 @@ Published HTML notes live under `notes/`. Follow textbook order.
 
 ## Shared book layout
 
-`layout/book.html` is editable source. It arranges the shared page. The compiler does not generate it.
-`layout/components/` holds the editable shared components: `head`, `brand`, `navigation`, `header`, `main`, and `footer`.
-`layout/books.json` supplies book labels and icons.
-`layout/pages/book*/**/*.html` supplies each page's title, page type, and four explicit HTML slots: `head`, `content`, `scripts`, and `trailing`.
-The `head` slot retains book accents and chapter styles through existing stylesheet links.
-The `content` slot retains chapter cards, lesson-local idea links, goals, figures, questions, and export controls.
-The `scripts` slot retains each page's scripts and their order.
-No page source contains a document shell or secondary header navigation.
-The compiler writes the generated book pages plus the `notes/js/path-manifest.json` picker inventory. It inserts the generated-file notice only into the book pages.
+Follow the [layout guide](layout/README.md#source-and-output) to identify editable sources and generated files.
+For book overviews, see [in-book practice](layout/README.md#in-book-practice).
 
-Edit these sources, then run:
+After editing a source, run:
 
 ```sh
 node paper2notes/scripts/build-books.mjs
@@ -38,9 +31,9 @@ node paper2notes/scripts/checks/ci-check.mjs
 ```
 
 Run these commands from the repository root.
-Commit the source and generated HTML together.
+Commit the source and any generated HTML and JSON changes together.
 `build-books.mjs --check` rejects stale outputs and published book routes without sources.
-Local previews still serve `notes/` directly without browser-side rendering or a framework dependency.
+Serve `notes/` over HTTP for [practice and its question images](../docs/public-crops-gcs.md#local-developer-preview).
 Both `deploy.sh` and the Docker build compile the layout before deployment.
 The deploy workflow also responds to changes in layout sources and the compiler.
 Deployment still owns commit-footer values; rebuilding preserves those values.

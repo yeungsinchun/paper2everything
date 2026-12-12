@@ -3,9 +3,10 @@
 ## Source and output
 
 The compiler uses Node.js built-ins only.
-It reads `book.html`, `components/*.html`, `books.json`, and `pages/book*/**/*.html`.
-It writes the same routes under `../notes/`, plus the `notes/js/path-manifest.json` picker inventory.
-It does not write `book.html`, component files, or page sources.
+It reads `book.html`, `components/*.html`, `practice.html`, `books.json`, and `pages/book*/**/*.html`.
+It also reads `assets/public-crops.manifest.json` and `notes/qb/data/qb_deployed.json` under `paper2notes/`.
+Rebuild after changing any of these inputs. The compiler never writes to `layout/`.
+See the [inventory](#inventory-of-generation-and-publication-paths) for the generated HTML and JSON files.
 The output contains complete HTML and works without JavaScript for navigation and notes.
 The compiler never inserts or hides navigation at browser runtime.
 The compiler inserts the generated-file notice only into generated pages.
@@ -15,13 +16,13 @@ The metadata names its title and page type.
 The remaining comments delimit four raw HTML slots:
 
 - `head`: book accents, optional chapter styles, KaTeX styles, and page-specific styles.
-- `content`: the unchanged contents of the main page, including lesson-local subsections and idea links.
+- `content`: the main page, including lesson-local subsections and idea links. The compiler adds [practice](#in-book-practice) only to overviews.
 - `scripts`: scripts after the main page, in their original order.
 - `trailing`: existing comments after the document.
 
 ## Editable components
 
-Each editable file starts with `<!-- source: <name>. Edit this file. The compiler does not generate this file. -->`.
+The arrangement, shared components and `practice.html` each start with `<!-- source: <name>. Edit this file. The compiler does not generate this file. -->`.
 `book.html` arranges the document. Edit it to move a component or a page slot.
 The compiler requires exactly these six component files and rejects any other file in `components/`.
 The arrangement must start with `<!DOCTYPE html>`, and every editable file must end with a newline.
@@ -116,6 +117,7 @@ The arrangement and component files own shared markup outside the main page.
 | --- | --- | --- |
 | `notes/book*/**/*.html` | Static student pages, previously authored with copied shells | Generated output for every published book route |
 | `notes/js/path-manifest.json` | Generated path-picker inventory (one node per book, chapter, section, and summary) | Compiler derives it from real routes; the picker reads it at runtime |
+| `notes/js/practice-images.json` | Generated list of public question images | The compiler matches images by source and question, not staging flags |
 | `scripts/build-books.mjs` | New authoritative compiler | Reads the arrangement, shared components, and explicit page slots |
 | `scripts/checks/ci-check.mjs` | Links, shared assets, anchors, protected text, publication checks | Adds output freshness and layout regression tests |
 | `deploy/cloudrun/deploy.sh` | Footer injection, Docker build, Cloud Run publication | Compiles book sources before footer injection |
@@ -127,7 +129,7 @@ The arrangement and component files own shared markup outside the main page.
 | `scripts/audit/` | Reads notes and generates separate audit artifacts | Continues reading generated routes; unchanged |
 | `notes/_source/` | Ignored intake material | Not a source for the public document shell |
 | `notes/_source/book1-dse/build_snapshot.py` | Generates question crops, PDFs, and legacy Book 1 key data | Does not generate book HTML; unchanged and not run |
-| `notes/index.html`, `notes/qb/`, `notes/dse/` | Non-book landing pages and question applications | Outside the book layout contract; unchanged |
+| `notes/index.html`, `notes/qb/`, `notes/dse/` | Landing page, question bank and DSE assets | The compiler does not write these paths. [Practice](#in-book-practice) reads public data and images from `qb/` and `dse/`. |
 
 The tracked intake script produces question assets and legacy key data, not document shells.
 No tracked script generated the old book document shells.
@@ -164,18 +166,37 @@ That means 34 representative routes, each captured before and after at 1280×800
 This visual sample does not prove complete visual or interaction coverage.
 The route-level tests cover all 195 published book routes.
 
-## Work this branch leaves out
+## In-book practice
 
-This branch changes the book layout only, so five pieces of related work stay out:
+Edit `practice.html` for the shared [Practice by category](../../README.md#practice-by-category) section on all nine book overviews.
+The compiler resolves only `{{book}}`, `{{label}}` and `{{practiceBooks}}` in this file.
+`{{practiceBooks}}` links to each overview’s `#practice` section and marks the current book.
+The compiler adds a shortcut under the book title and places practice below the chapter cards.
+Only overviews load `css/book-practice.css` and `js/book-practice.mjs`.
+The path navigation, lesson decks and existing `/qb/` selection controls stay independent.
 
-- Audit-gap brief work. It produces audit artifacts, so it is not layout work.
-- Mock exams. They are separate content, not layout work.
-- Answer corrections. They change question data, not the page layout.
-- Question-bank harness changes. The question bank sits outside the book layout, so this branch leaves it alone.
-- Generated question crops. They are pipeline output that the layout does not read.
+[`book-practice-data.mjs`](../notes/js/book-practice-data.mjs) defines the category and source labels and the `BOOK_PRACTICE` mapping.
+It maps publisher labels and DSE sections independently. Publisher labels E1–E4 do not identify DSE sections.
+DSE questions appear once per relevant book, including books matching a secondary topic.
 
-That work lives on the separate open pull request https://github.com/yeungsinchun/paper2everything/pull/108.
-This branch does not import it and does not change that pull request.
+The browser reads publisher metadata from `notes/qb/data/qb_full_index.json`, not the full questions or solutions.
+For books with DSE sections it also reads `dse_mc.json`, `dse_lq.json` and `dse_sections.json` from the same directory.
+The compiler selects only question images from the [approved public assets](../../docs/public-crops-gcs.md#storage-coverage-vs-approved-public-website-build) for `notes/js/practice-images.json`.
+Only deployed publisher banks qualify. For DSE, the compiler prefers question-bank images and uses lesson images when needed.
+Overviews follow the protected-text rules even when images fail to load. They never show item IDs, previews, worked answers or commentary.
+The DSE multiple-choice catalog follows the answer store for official papers through 2025.
+For papers without official keys, it includes only matching options that existing public lesson decks already use.
+The overview shows key metadata only for DSE multiple-choice questions with images.
+The nginx configuration serves `.mjs` files as JavaScript.
+
+Run `node --test paper2notes/scripts/book-practice.test.mjs paper2notes/scripts/build-books.test.mjs paper2notes/scripts/chapter-presentation.test.mjs`.
+Run `node --test --test-name-pattern='nginx serves both practice modules' paper2notes/scripts/public-crops.test.mjs` for module delivery.
+The tests check source identity, book mappings, published paths, filters and lesson preservation.
+
+## Work the original layout migration left out
+
+The original layout migration excluded audit reports, mock exams, answer corrections, question-bank tooling and crop generation.
+See [pull request #108](https://github.com/yeungsinchun/paper2everything/pull/108) for that separate work.
 
 ## Existing validation exceptions
 
