@@ -33,7 +33,7 @@ Edit these sources, then run:
 
 ```sh
 node paper2notes/scripts/build-books.mjs
-node --test paper2notes/scripts/build-books.test.mjs
+node --test paper2notes/scripts/build-books.test.mjs paper2notes/scripts/elective-practice.test.mjs
 node paper2notes/scripts/checks/ci-check.mjs
 ```
 

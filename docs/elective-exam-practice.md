@@ -14,6 +14,6 @@ On the live Book 1 lesson `book1/ch01-temperature-and-heat-transfer/1-1.html`, `
 
 ## Rebuild and check
 
-Run `node paper2notes/scripts/build-books.mjs` after editing the sources. It generates the catalog and the 41 lesson pages together. Run `node --test paper2notes/scripts/build-books.test.mjs paper2notes/scripts/public-crops.test.mjs`.
+Run `node paper2notes/scripts/build-books.mjs` after editing the sources. It generates the catalog and the 41 lesson pages together. Run `node --test paper2notes/scripts/build-books.test.mjs paper2notes/scripts/elective-practice.test.mjs paper2notes/scripts/public-crops.test.mjs`.
 
 For browser checks, materialize the approved crops and make the Book 1 `_local/dse` paths resolve in both copies. Place the comparison copy under `.lavish/elective-practice/before/paper2notes/notes/`. Serve the repository root locally on `127.0.0.1:18641`. Run `node paper2notes/scripts/check-elective-browser.mjs`. It checks all 14 chapter links, lesson navigation, grading, disclosures, bank filters, image decoding and Book 1 at both widths. The export check inspects the question sheet before printing, not PDF pagination.

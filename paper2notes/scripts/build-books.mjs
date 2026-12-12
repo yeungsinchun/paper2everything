@@ -171,7 +171,7 @@ export function composeTemplate(arrangement, components) {
   if (!composed.startsWith(doctype)) throw new Error('Book arrangement must start with <!DOCTYPE html>');
   return `${doctype}${generatedNotice}\n${composed.slice(doctype.length)}`;
 }
-export function loadLayout(root = layoutDir, practice = join(project, 'practice')) {
+export function loadLayout(root = layoutDir) {
   const dir = join(root, 'components');
   if (!existsSync(dir)) throw new Error(`${root}: missing components directory`);
   const found = readdirSync(dir).sort();
@@ -188,7 +188,8 @@ export function loadLayout(root = layoutDir, practice = join(project, 'practice'
   }
   const pages = loadPages(root);
   const navigation = buildNavigationManifest(pages, books);
-  return { template, books, components, arrangement, pages, navigation, electivePractice: loadElectivePractice(practice, navigation) };
+  const electivePractice = loadElectivePractice(join(project, 'practice'), navigation);
+  return { template, books, components, arrangement, pages, navigation, electivePractice };
 }
 export const defaultFooter = Object.freeze({ commit: 'local', subject: '' });
 export function renderPage(page, { template, books, electivePractice }, footer = defaultFooter) {
@@ -232,13 +233,10 @@ export function footerFrom(html) {
   if (!footer) return defaultFooter;
   return { commit: footer.match(/data-commit="([^"]*)"/)?.[1] ?? 'local', subject: footer.match(/<span class="deploy-commit-subject">([^<]*)<\/span>/)?.[1] ?? '' };
 }
-export function checkBooks({ output = notesDir, source = layoutDir, practice = join(project, 'practice'), write = false } = {}) {
-  const layout = loadLayout(source, practice), errors = [];
+export function checkBooks({ output = notesDir, source = layoutDir, write = false } = {}) {
+  const layout = loadLayout(source), errors = [];
   const { pages, navigation } = layout;
   const expected = new Set(pages.map(p => p.route));
-  for (const route of layout.electivePractice.byRoute.keys()) {
-    if (!expected.has(route)) throw new Error(`${route}: no lesson for reviewed elective practice`);
-  }
   for (const route of publishedRoutes(output)) if (!expected.has(route)) errors.push(`${route}: published route has no layout source`);
   for (const page of pages) {
     const dest = join(output, page.route);
