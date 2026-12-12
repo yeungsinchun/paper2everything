@@ -147,29 +147,29 @@
         var f = api.param("f", 1);
         var v = speed();
         var lam = v / f;
-        if (last != null) shift += (t - last) * v;
+        if (last != null) shift = (shift + (t - last) * v) % lam;
         last = t;
         if (B3.reduced) shift = 0;
         var phase = function (x) { return TAU * (x - shift) / lam; };
         api.line(0, 0, 10, 0, C.guide, 1.2, [5, 5]);
         api.curve(function (x) { return A * Math.sin(phase(x)); }, 0, 10, C.disp, 2.6);
-        /* first crest at or after x = 0.5 */
-        var xc = shift + lam / 4;
-        xc = xc - Math.floor((xc - 0.5) / lam) * lam;
-        if (xc + lam <= 9.8) {
-          api.line(xc, A, xc, A + 0.55, C.guide, 1, [3, 3]);
-          api.line(xc + lam, A, xc + lam, A + 0.55, C.guide, 1, [3, 3]);
-          api.span(xc, A + 0.42, xc + lam, A + 0.42, C.dist);
-          api.hud("lam", xc + lam / 2, A + 0.62);
-        } else {
-          api.hud("lam", 0, 0, null, true);
-        }
+        // Track the first crest in the frame. At large wavelengths there
+        // may be only one crest on-screen, so keep a true-to-scale lambda
+        // ruler rather than dropping the wavelength label.
+        var xc = ((shift + lam / 4) % lam + lam) % lam;
+        if (xc < 0.15 && xc + lam <= 9.85) xc += lam;
+        var xt = (xc + lam / 2) % lam;
+        if (xt < 0.15 && xt + lam <= 9.85) xt += lam;
+        var left = (10 - lam) / 2;
+        var right = left + lam;
+        api.span(left, 1.25, right, 1.25, C.dist);
+        api.hud("lam", 5, 1.55, "λ");
+        // A ruler across the graph is independent of which crest is
+        // visible, but its length is exactly the crest spacing.
         api.span(xc, 0, xc, A, C.dist);
-        api.hud("amp", xc + 0.12, A / 2, null);
-        api.hud("crest", xc + lam, A + 0.24, null, xc + lam > 9.8);
-        var xt = xc + lam / 2;
-        if (xt > 9.8) xt -= lam;
-        api.hud("trough", xt, -A - 0.32);
+        api.hud("amp", Math.min(9.6, xc + 0.35), A / 2, "A");
+        api.hud("crest", xc, A + 0.25);
+        api.hud("trough", xt, -A - 0.35);
         api.hud("eq", 9.3, 0.2);
       }
     };
@@ -258,7 +258,7 @@
   B3.scene("longsd", function (api) {
     var C = api.C;
     var lam = 6, f = 0.18, A = 0.75;
-    api.view(-0.8, 12.6, -3.3, 1.5);
+    api.view(-0.8, 12.6, -3.3, 3.2);
     function s(x0, t) { return A * Math.sin(TAU * (f * t - x0 / lam)); }
     return {
       clip: 0,
@@ -277,25 +277,22 @@
         api.text("d", 12.45, y0 - 0.3, C.ink, "center", 12);
         api.curve(function (x) { return y0 + s(x, t); }, 0, 12, C.disp, 2.4);
         /* zeros of sin(TAU(f t - x/lam)): x = lam (f t - m / 2) */
-        var base = lam * f * t;
-        var m, xz, comp = null, rare = null;
-        for (m = -10; m <= 10; m += 1) {
-          xz = base - m * lam / 2;
-          if (xz < 0.8 || xz > 11.2) continue;
-          var slope = -Math.cos(TAU * (f * t - xz / lam));
-          if (slope < 0 && comp == null) comp = xz;
-          if (slope > 0 && rare == null) rare = xz;
+        // Wrap the phase, not elapsed time: both features remain visible
+        // indefinitely, including after the page has been open for minutes.
+        var base = ((lam * f * t) % lam + lam) % lam;
+        function centre(offset) {
+          var x = (base + offset) % lam;
+          return x < 1.5 ? x + lam : x;
         }
-        if (comp != null) {
-          api.line(comp, y0, comp, 0.6, C.field, 1.4, [4, 4]);
-          api.hud("comp", comp, 1.35);
-        }
-        if (rare != null) {
-          api.line(rare, y0, rare, 0.6, C.guide, 1.4, [4, 4]);
-          api.hud("rare", rare, 1.35);
-        }
-        api.hud("comp", comp == null ? 0 : comp, 1.35, null, comp == null);
-        api.hud("rare", rare == null ? 0 : rare, 1.35, null, rare == null);
+        var comp = centre(0), rare = centre(lam / 2);
+        api.line(comp, y0, comp, 0.6, C.field, 1.8, [4, 4]);
+        api.line(rare, y0, rare, 0.6, C.guide, 1.8, [4, 4]);
+        // Stagger the guide labels vertically when the phone viewport is
+        // narrow; both centres are the lesson, so neither may disappear.
+        api.line(comp, 1.1, comp, 1.65, C.field, 1.3);
+        api.line(rare, 1.1, rare, 2.65, C.guide, 1.3);
+        api.hud("comp", comp, 1.85, "compression");
+        api.hud("rare", rare, 2.85, "rarefaction");
       }
     };
   });

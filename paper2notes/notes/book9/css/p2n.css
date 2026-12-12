@@ -329,14 +329,6 @@ figure.fig figcaption b {
   box-shadow: var(--edge);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast), background var(--dur-fast);
 }
-.stage .stage-replay::before {
-  content: "";
-  width: 1.1em;
-  height: 1.1em;
-  background: var(--teal-600);
-  -webkit-mask: url("https://unpkg.com/lucide-static@0.468.0/icons/rotate-ccw.svg") center/contain no-repeat;
-  mask: url("https://unpkg.com/lucide-static@0.468.0/icons/rotate-ccw.svg") center/contain no-repeat;
-}
 .stage .stage-replay:hover { background: var(--teal-50); border-color: var(--teal-300); }
 .stage .stage-replay:active { transform: translateY(3px); box-shadow: none; }
 
@@ -677,7 +669,7 @@ h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
    Book 9 block: shared by every Book 9 page. No chapter carries its own CSS.
    Components already used in Book 5 Ch.2 (stage controls, sim controls,
    learn-more / worked-more, quick digest grid, stacked maths) live here at book
-   level, plus two PRD 6.8 additions: idea chips and stage canvases that keep
+   level, plus idea chips and stage canvases that keep
    their aspect ratio at every width.
    ========================================================================== */
 
@@ -746,7 +738,7 @@ h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
 .worked-more[open] > summary { margin-bottom: var(--space-3); }
 .worked-more .worked { margin: 0; }
 
-/* Quick digest at the top of every subsection page (PRD 6.8.1). */
+/* Quick digest at the top of every subsection page. */
 .quick-digest > div {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
@@ -756,7 +748,7 @@ h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
 .quick-digest p > b,
 .quick-digest p > span { display: block; }
 
-/* Idea chips: one tap to each idea; the idea in view is marked (PRD 6.8.2). */
+/* Idea chips: one tap to each idea; the idea in view is marked. */
 .idea-chips {
   display: flex;
   flex-wrap: wrap;

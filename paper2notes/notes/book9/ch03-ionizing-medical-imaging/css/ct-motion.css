@@ -1,0 +1,13 @@
+/* CT diagram: use the existing fixed-camera FigureFrame and Replay button,
+   reserving room below the SVG only when the finite motion is enabled. */
+.ct-motion[data-motion-ready] { padding-bottom: calc(var(--space-3) + 58px); }
+.ct-motion .stage-replay { min-height: 44px; }
+.ct-motion .stage-replay[hidden] { display: none; }
+.ct-motion .fig-svg text { font-size: 15px; }
+@media (max-width: 620px) {
+  .ct-motion .fig-svg text { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .ct-motion[data-motion-ready] { padding-bottom: var(--space-3); }
+  .ct-motion .stage-replay { display: none; }
+}

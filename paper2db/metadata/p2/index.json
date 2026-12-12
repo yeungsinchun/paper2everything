@@ -1,0 +1,215 @@
+{
+  "schema": "paper2db.p2-classification-index.v1",
+  "paper": 2,
+  "lang": "en",
+  "years": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "Sample"
+  ],
+  "asset_delivery": {
+    "status": "parked-pending-cloud-contract",
+    "reason": "Main cloud migration remains held with no new live asset delivery contract. Existing paper2notes-site buckets verify v1/sha256 keys, while the proposed published-only managed folder is not yet live. No binary crops or unapproved cloud URLs are committed here.",
+    "dependencies": [
+      "Live derived-asset delivery contract from the main-owned GCS migration (read-only published asset manifest and fetch/deploy wiring)",
+      "Coordination with the existing Atomic World elective integration branch for Book 6-9 lesson practice decks and /qb/ UI"
+    ]
+  },
+  "totals": {
+    "electives": 4,
+    "questions": 576,
+    "mc": 512,
+    "lq": 64,
+    "question_crop_parts": 584,
+    "context_crops": 5,
+    "scheme_crops": 14,
+    "total_verified_crops": 603,
+    "cross_topic": 47,
+    "uncertain_or_boundary": 17,
+    "unclassified": 1
+  },
+  "electives": [
+    {
+      "elective": "E01",
+      "section": "A",
+      "book": 6,
+      "book_slug": "book6",
+      "title": "Astronomy and Space Science",
+      "file": "e01_astronomy.json",
+      "counts": {
+        "questions": 144,
+        "mc": 128,
+        "lq": 16,
+        "question_crop_parts": 146,
+        "context_crops": 4,
+        "scheme_crops": 0,
+        "total_verified_crops": 150,
+        "cross_topic": 15,
+        "uncertain_or_boundary": 1,
+        "unclassified": 0
+      },
+      "marking_schemes": {
+        "status": "unverified",
+        "verified_years": [],
+        "missing_years": [
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026",
+          "Sample"
+        ]
+      }
+    },
+    {
+      "elective": "E02",
+      "section": "B",
+      "book": 7,
+      "book_slug": "book7",
+      "title": "Atomic World",
+      "file": "e02_atomic_world.json",
+      "counts": {
+        "questions": 144,
+        "mc": 128,
+        "lq": 16,
+        "question_crop_parts": 145,
+        "context_crops": 0,
+        "scheme_crops": 14,
+        "total_verified_crops": 159,
+        "cross_topic": 3,
+        "uncertain_or_boundary": 0,
+        "unclassified": 1
+      },
+      "marking_schemes": {
+        "status": "partial",
+        "verified_years": [
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "missing_years": [
+          "2026",
+          "Sample"
+        ]
+      }
+    },
+    {
+      "elective": "E03",
+      "section": "C",
+      "book": 8,
+      "book_slug": "book8",
+      "title": "Energy and Use of Energy",
+      "file": "e03_energy.json",
+      "counts": {
+        "questions": 144,
+        "mc": 128,
+        "lq": 16,
+        "question_crop_parts": 146,
+        "context_crops": 0,
+        "scheme_crops": 0,
+        "total_verified_crops": 146,
+        "cross_topic": 14,
+        "uncertain_or_boundary": 14,
+        "unclassified": 0
+      },
+      "marking_schemes": {
+        "status": "unverified",
+        "verified_years": [],
+        "missing_years": [
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026",
+          "Sample"
+        ]
+      }
+    },
+    {
+      "elective": "E04",
+      "section": "D",
+      "book": 9,
+      "book_slug": "book9",
+      "title": "Medical Physics",
+      "file": "e04_medical_physics.json",
+      "counts": {
+        "questions": 144,
+        "mc": 128,
+        "lq": 16,
+        "question_crop_parts": 147,
+        "context_crops": 1,
+        "scheme_crops": 0,
+        "total_verified_crops": 148,
+        "cross_topic": 15,
+        "uncertain_or_boundary": 2,
+        "unclassified": 0
+      },
+      "marking_schemes": {
+        "status": "unverified",
+        "verified_years": [],
+        "missing_years": [
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026",
+          "Sample"
+        ]
+      }
+    }
+  ]
+}

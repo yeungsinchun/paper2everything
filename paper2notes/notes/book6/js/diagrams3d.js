@@ -1,7 +1,7 @@
 /* Book 6 scene engine: one renderer contract for every stage in the book.
 
    A chapter's js/scenes.js registers its scenes with NotesStage.define(name, build).
-   Markup (PRD 6.5):
+   Markup:
      figure.fig > .visual.play.stage[data-scene="name"][data-autoplay]
        > canvas.scene-canvas[aria-label]  + span.hud-label[data-hud="key"]*
        + button.stage-replay (finite clips only)

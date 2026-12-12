@@ -8,6 +8,15 @@
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
   <link rel="stylesheet" href="../css/book.css">
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+@media print {
+  #series-parallel-fig-1 [data-sp-controls],
+  #networks-fig-1 [data-network-controls],
+  #networks-fig-1 [data-network-result] { display: none !important; }
+  #series-parallel-fig-1 [data-sp-panel] { display: block !important; break-inside: avoid; }
+  #networks-fig-1 [data-node-highlight] { visibility: hidden !important; }
+}
+</style>
 <!-- slot:content -->
 <p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
     <p class="kicker">Section 3.3</p>
@@ -17,13 +26,98 @@
       <header>
         <h2><span class="sec-num">A</span>How p.d. and current share</h2>
       </header>
-      <figure class="fig" id="series-parallel-fig-1">
-        <div class="visual play stage" data-scene="series-parallel" data-autoplay>
-          <canvas class="scene-canvas" width="960" height="360" aria-label="How p.d. and current share"></canvas>
-          <span class="hud-label" data-hud="a">How p.d. and</span>
-        </div>
-        <figcaption><b>Fig. 21.3</b> Series: same \(I\). Parallel: same \(V\).</figcaption>
-      </figure>
+      <figure class="fig" id="series-parallel-fig-1" data-sp-state="series">
+  <div data-sp-controls hidden>
+    <div class="row" role="group" aria-label="Compare the resistor connection">
+      <button type="button" data-sp-case="series" aria-pressed="true">Series</button>
+      <button type="button" data-sp-case="parallel" aria-pressed="false">Parallel</button>
+    </div>
+  </div>
+  <div data-sp-panel="series">
+    <div class="visual svg-fig">
+      <svg viewBox="0 0 480 310" role="img" aria-labelledby="sp-series-title sp-series-desc">
+  <title id="sp-series-title">Series circuit with 3 and 6 ohm resistors</title>
+  <desc id="sp-series-desc">An ideal 9 volt source drives a single loop through a 3 ohm then a 6 ohm resistor. Both carry 1 ampere; the drops are 3 and 6 volts, adding to 9 volts. Equivalent resistance is 9 ohms.</desc>
+  <defs><marker id="sp-series-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="var(--fig-velocity,#2A62A8)"/></marker></defs>
+  <path data-sp-wire="series-loop" d="M82 163V100H146 M216 100H270 M340 100H398V240H82V183" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-sp-source="series" d="M66 163H98 M72 183H92" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect data-resistor="R1" x="146" y="84" width="70" height="32" rx="2" fill="white" stroke="var(--fig-ink,#17212B)" stroke-width="2.5"/>
+  <rect data-resistor="R2" x="270" y="84" width="70" height="32" rx="2" fill="white" stroke="var(--fig-ink,#17212B)" stroke-width="2.5"/>
+  <path d="M99 100H133" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#sp-series-arrow)"/>
+  <path d="M227 100H257" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#sp-series-arrow)"/>
+  <path d="M302 240H263" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#sp-series-arrow)"/>
+  <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+    <text x="240" y="28" text-anchor="middle">Series</text>
+    <text x="181" y="73" text-anchor="middle" data-sp-r="R1">3 Ω</text>
+    <text x="305" y="73" text-anchor="middle" data-sp-r="R2">6 Ω</text>
+    <text x="56" y="162" text-anchor="end">+</text>
+    <text x="56" y="191" text-anchor="end">−</text>
+  </g>
+  <g fill="var(--fig-velocity,#2A62A8)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+    <text x="116" y="88" text-anchor="middle" data-sp-current="first">1 A</text>
+    <text x="242" y="88" text-anchor="middle" data-sp-current="second">1 A</text>
+    <text x="282" y="265" text-anchor="middle" data-sp-current="return">1 A</text>
+  </g>
+  <g fill="var(--teal-700,#0F5C54)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+    <text x="26" y="135" data-sp-voltage="source">9 V</text>
+    <text x="181" y="142" text-anchor="middle" data-sp-voltage="R1">3 V</text>
+    <text x="305" y="142" text-anchor="middle" data-sp-voltage="R2">6 V</text>
+  </g>
+</svg>
+    </div>
+    <div class="row">
+      <span class="readout" data-sp-equivalent>R<sub>eq</sub> = 9 Ω</span>
+      <span>Same current; p.d. splits.</span>
+    </div>
+  </div>
+  <div data-sp-panel="parallel">
+    <div class="visual svg-fig">
+      <svg viewBox="0 0 480 310" role="img" aria-labelledby="sp-parallel-title sp-parallel-desc">
+  <title id="sp-parallel-title">Parallel circuit with 3 and 6 ohm resistors</title>
+  <desc id="sp-parallel-desc">The same ideal 9 volt source is connected across two branches. Each branch has 9 volts. The 3 ohm branch carries 3 amperes and the 6 ohm branch 1.5 amperes; the total is 4.5 amperes and the equivalent resistance is 2 ohms.</desc>
+  <defs><marker id="sp-parallel-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="var(--fig-velocity,#2A62A8)"/></marker></defs>
+  <path data-sp-wire="rails" d="M230 265H95V100H200 M280 100H385V265H250" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-sp-wire="second-branch" d="M95 190H200 M280 190H385" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-sp-source="parallel" d="M230 245V285 M250 252V278" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect data-resistor="R1" x="200" y="84" width="80" height="32" rx="2" fill="white" stroke="var(--fig-ink,#17212B)" stroke-width="2.5"/>
+  <rect data-resistor="R2" x="200" y="174" width="80" height="32" rx="2" fill="white" stroke="var(--fig-ink,#17212B)" stroke-width="2.5"/>
+  <g fill="var(--fig-ink,#17212B)">
+    <circle data-sp-node="left-top" cx="95" cy="100" r="4"/>
+    <circle data-sp-node="left-bottom" cx="95" cy="190" r="4"/>
+    <circle data-sp-node="right-top" cx="385" cy="100" r="4"/>
+    <circle data-sp-node="right-bottom" cx="385" cy="190" r="4"/>
+  </g>
+  <path d="M95 249V216" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#sp-parallel-arrow)"/>
+  <path d="M122 100H183" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#sp-parallel-arrow)"/>
+  <path d="M122 190H183" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#sp-parallel-arrow)"/>
+  <path d="M385 216V249" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#sp-parallel-arrow)"/>
+  <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+    <text x="240" y="28" text-anchor="middle">Parallel</text>
+    <text x="240" y="73" text-anchor="middle" data-sp-r="R1">3 Ω</text>
+    <text x="240" y="163" text-anchor="middle" data-sp-r="R2">6 Ω</text>
+    <text x="215" y="243" text-anchor="end">+</text>
+    <text x="264" y="243">−</text>
+  </g>
+  <g fill="var(--fig-velocity,#2A62A8)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+    <text x="151" y="88" text-anchor="middle" data-sp-current="R1">3 A</text>
+    <text x="151" y="178" text-anchor="middle" data-sp-current="R2">1.5 A</text>
+    <text x="30" y="236" data-sp-current="split">4.5 A</text>
+    <text x="398" y="236" data-sp-current="join">4.5 A</text>
+  </g>
+  <g fill="var(--teal-700,#0F5C54)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+    <text x="240" y="141" text-anchor="middle" data-sp-voltage="R1">9 V</text>
+    <text x="240" y="231" text-anchor="middle" data-sp-voltage="R2">9 V</text>
+    <text x="240" y="304" text-anchor="middle" data-sp-voltage="source">9 V</text>
+  </g>
+</svg>
+    </div>
+    <div class="row">
+      <span class="readout" data-sp-equivalent>R<sub>eq</sub> = 2 Ω</span>
+      <span>Same p.d.; current splits.</span>
+    </div>
+  </div>
+  <figcaption><b>Fig. 21.3</b> Series: same \(I\). Parallel: same \(V\).</figcaption>
+</figure>
       <div class="def" id="series-parallel-def-1">
         <span class="tag">Key idea</span>
         <p>Series: same I through each, V splits: \(V = V_1+V_2\), so \(R = R_1+R_2\) (more resistors always increase). Parallel: same V across each, I splits: \(I = I_1+I_2\), so \(1/R = 1/R_1+1/R_2\) (more branches always decrease). For two equal R in parallel, equivalent = R/2.</p>
@@ -55,13 +149,59 @@
       <header>
         <h2><span class="sec-num">B</span>Equivalent and potentials</h2>
       </header>
-      <figure class="fig" id="networks-fig-1">
-        <div class="visual play stage" data-scene="network-potential" data-autoplay>
-          <canvas class="scene-canvas" width="960" height="360" aria-label="Equivalent and potentials"></canvas>
-          <span class="hud-label" data-hud="a">Equivalent a</span>
-        </div>
-        <figcaption><b>Fig. 21.3</b> Follow the current; \(V\) drops along the way.</figcaption>
-      </figure>
+      <figure class="fig" id="networks-fig-1" data-network-state="B">
+  <div class="visual svg-fig">
+    <svg viewBox="0 0 480 340" role="img" aria-labelledby="network-pot-title network-pot-desc">
+  <title id="network-pot-title">Potential steps around a series circuit</title>
+  <desc id="network-pot-desc">A 10 volt ideal source drives 2 amperes through 2 and 3 ohm resistors in series. Walking with the current, the first resistor drops 4 volts and the next 6 volts. A is 10 volts, B is 6 volts, and reference node C is 0 volts.</desc>
+  <defs><marker id="network-current-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9Z" fill="var(--fig-velocity,#2A62A8)"/></marker></defs>
+  <path data-network-wire="loop" d="M90 160V60H320V100 M320 144V196 M320 240V280H90V180" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-network-source d="M74 160H106 M80 180H100" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="3.5" stroke-linecap="round"/>
+  <rect data-resistor="R1" x="304" y="100" width="32" height="44" rx="2" fill="white" stroke="var(--fig-ink,#17212B)" stroke-width="2.5"/>
+  <rect data-resistor="R2" x="304" y="196" width="32" height="44" rx="2" fill="white" stroke="var(--fig-ink,#17212B)" stroke-width="2.5"/>
+  <path d="M165 60H208" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#network-current-arrow)"/>
+  <path d="M320 73V91" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#network-current-arrow)"/>
+  <path d="M226 280H183" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#network-current-arrow)"/>
+  <path d="M90 242V210" fill="none" stroke="var(--fig-velocity,#2A62A8)" stroke-width="4" stroke-linecap="round" marker-end="url(#network-current-arrow)"/>
+  <path d="M320 280V294 M306 294H334 M311 300H329 M316 306H324" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="var(--fig-ink,#17212B)">
+    <circle data-node="A" cx="320" cy="60" r="4"/>
+    <circle data-node="B" cx="320" cy="170" r="4"/>
+    <circle data-node="C" cx="320" cy="280" r="4"/>
+  </g>
+  <circle data-node-highlight cx="320" cy="170" r="11" stroke="var(--teal-700,#0F5C54)" stroke-width="2.5" fill="none"/>
+  <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+    <text x="240" y="26" text-anchor="middle">Potential along the loop</text>
+    <text x="56" y="159" text-anchor="end">+</text>
+    <text x="56" y="188" text-anchor="end">−</text>
+    <text x="356" y="116" data-network-r="R1">2 Ω</text>
+    <text x="356" y="212" data-network-r="R2">3 Ω</text>
+  </g>
+  <g fill="var(--teal-700,#0F5C54)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+    <text x="24" y="136" data-network-source-voltage>10 V</text>
+    <text x="117" y="174">rise +10 V</text>
+    <text x="356" y="139" data-network-drop="R1">−4 V</text>
+    <text x="356" y="235" data-network-drop="R2">−6 V</text>
+    <text x="340" y="57" data-network-potential="A">A · 10 V</text>
+    <text x="340" y="173" data-network-potential="B">B · 6 V</text>
+    <text x="340" y="282" data-network-potential="C">C · 0 V</text>
+  </g>
+  <text x="187" y="49" text-anchor="middle" fill="var(--fig-velocity,#2A62A8)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700" data-network-current>I = 2 A</text>
+</svg>
+  </div>
+  <figcaption><b>Fig. 21.3</b> \(V\) drops across resistors and rises across the source.</figcaption>
+  <div data-network-controls hidden>
+    <div class="row" role="group" aria-label="Follow the potential at each node">
+      <span class="row-label">Node</span>
+      <button type="button" data-network-case="A" aria-pressed="false" aria-label="Start at A">A</button>
+      <button type="button" data-network-case="B" aria-pressed="true" aria-label="Find the potential at B">B</button>
+      <button type="button" data-network-case="C" aria-pressed="false" aria-label="Find the potential at C">C</button>
+    </div>
+  </div>
+  <div class="row" role="status" data-network-result>
+    <span class="readout" data-network-status>A → B: 10 V − 4 V = 6 V</span>
+  </div>
+</figure>
       <div class="def" id="networks-def-1">
         <span class="tag">Key idea</span>
         <p>Assign earthed point 0 V, walk along current: drop I·R across resistor in direction of current, rise ε when crossing source −→+. Between any two nodes, V = sum of drops/rises on a path.</p>
@@ -228,7 +368,48 @@
   <script src="../../js/math.js"></script>
   <script src="../js/quiz-data.js"></script>
   <script src="../../js/checks.js"></script>
-  <script src="../../vendor/three/three.min.js"></script>
-  <script src="../js/diagrams3d.js"></script>
   <script src="../js/notes.js"></script>
+<script>
+(function () {
+  "use strict";
+  var sp = document.getElementById("series-parallel-fig-1");
+  if (sp) {
+    var cases = Array.from(sp.querySelectorAll("[data-sp-case]"));
+    var panels = Array.from(sp.querySelectorAll("[data-sp-panel]"));
+    function selectConnection(key) {
+      panels.forEach(function (panel) { panel.hidden = panel.dataset.spPanel !== key; });
+      cases.forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.spCase === key)); });
+      sp.dataset.spState = key;
+    }
+    cases.forEach(function (button) {
+      button.addEventListener("click", function () { selectConnection(button.dataset.spCase); });
+    });
+    selectConnection("series");
+    sp.querySelector("[data-sp-controls]").hidden = false;
+  }
+  var network = document.getElementById("networks-fig-1");
+  if (network) {
+    var buttons = Array.from(network.querySelectorAll("[data-network-case]"));
+    var readout = {
+      A: "A: 10 V above the 0 V reference",
+      B: "A → B: 10 V − 4 V = 6 V",
+      C: "B → C: 6 V − 6 V = 0 V"
+    };
+    function selectNode(key) {
+      var node = network.querySelector('[data-node="' + key + '"]');
+      var highlight = network.querySelector("[data-node-highlight]");
+      highlight.setAttribute("cx", node.getAttribute("cx"));
+      highlight.setAttribute("cy", node.getAttribute("cy"));
+      network.querySelector("[data-network-status]").textContent = readout[key];
+      buttons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.networkCase === key)); });
+      network.dataset.networkState = key;
+    }
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () { selectNode(button.dataset.networkCase); });
+    });
+    selectNode("B");
+    network.querySelector("[data-network-controls]").hidden = false;
+  }
+})();
+</script>
 <!-- slot:trailing -->

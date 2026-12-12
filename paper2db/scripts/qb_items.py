@@ -45,6 +45,9 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PDF = ROOT / "qb-pdf"
+STAGING_ROOT = ROOT / "qb-web-ui-staging"
+STAGING_ITEMS = STAGING_ROOT / "qb" / "items"
+CATALOG_ITEMS = ROOT / "metadata" / "qb-catalog" / "qb" / "items"
 # Corpus-agnostic (F01): only $P2DB_QB_ROOT (env) and ROOT/qb are trusted.
 # The paper2notes fallbacks were legacy pollution paths and are no longer searched.
 CANDIDATE_QB_ROOTS = [
@@ -61,6 +64,7 @@ QB_SOURCE_MANIFEST = ROOT / "qb" / "source-manifest.json"
 
 from qb_banks import get_in_scope_banks as _central_get_in_scope
 from qb_banks import load_banks as _central_load_banks
+from pointers import record_crop_hashes
 
 # Symbol font mapping (Adobe Symbol encoding, full; every U+F0xx seen in corpus)
 SYMBOL_MAP = {
@@ -794,6 +798,15 @@ def ocr_slice(full_ocr: str, code: str, next_code: str | None) -> str:
     return full_ocr[start:end].strip()
 
 
+ANSWER_WARNINGS = {"from-pdf": ["from_pdf_key"], "missing": ["key_missing"]}
+CROP_WARNINGS = ("crop_multi_page", "anchor not found")
+CROP_WARNING_PREFIXES = ("open failed:", "render failed:")
+
+
+def is_crop_warning(warning: str) -> bool:
+    return warning in CROP_WARNINGS or warning.startswith(CROP_WARNING_PREFIXES)
+
+
 def resolve_answer(variants_sorted: list[dict], pdf_only_keys: dict[str, tuple[str, str]], code: str) -> dict:
     """Answer precedence: keyed DOCX variant (by priority) > PDF-only text layer > missing."""
     for v in variants_sorted:
@@ -808,8 +821,126 @@ def resolve_answer(variants_sorted: list[dict], pdf_only_keys: dict[str, tuple[s
             }
     if code in pdf_only_keys:
         key, source = pdf_only_keys[code]
-        return {"status": "from-pdf", "key": key, "worked": "", "marking": [], "source": source, "warnings": ["from_pdf_key"]}
-    return {"status": "missing", "key": None, "worked": "", "marking": [], "source": None, "warnings": ["key_missing"]}
+        return {"status": "from-pdf", "key": key, "worked": "", "marking": [], "source": source, "warnings": list(ANSWER_WARNINGS["from-pdf"])}
+    return {"status": "missing", "key": None, "worked": "", "marking": [], "source": None, "warnings": list(ANSWER_WARNINGS["missing"])}
+
+
+def clear_staged_crops(
+    code: str, crop_dir: Path, crop_source: Path | None, removed: list[Path]
+) -> None:
+    """Drop the item's staged crops only when this run has the PDF to rebuild them."""
+    if crop_source is None:
+        return
+    for stale in (crop_dir / f"{code}.png", crop_dir / f"{code}.ans.png"):
+        # The catalog may still list this path even in a fresh local copy.
+        removed.append(stale)
+        stale.unlink(missing_ok=True)
+
+
+def publish_catalog(
+    bank_files: list[Path],
+    index_payload: dict,
+    *,
+    unstaged_crops: set[str],
+    unstaged_ocr: set[str],
+) -> None:
+    """Write generated bank records into the tracked catalog, keeping unstaged facts."""
+    index_path = CATALOG_ITEMS / "index.json"
+    by_id = {
+        entry["id"]: entry
+        for entry in json.loads(index_path.read_text(encoding="utf-8"))["items"]
+    }
+    # A partial source tree cannot establish that a catalogued item was removed.
+    # Refuse implicit bank moves rather than leaving the same ID in two banks.
+    for entry in index_payload["items"]:
+        old = by_id.get(entry["id"])
+        if old and old.get("bank") != entry.get("bank"):
+            raise ValueError(f"Catalogued item {entry['id']} changed banks; review the source census")
+
+    restored_answers: set[str] = set()
+    for bank_file in bank_files:
+        payload = json.loads(bank_file.read_text(encoding="utf-8"))
+        catalog_path = CATALOG_ITEMS / bank_file.name
+        if catalog_path.is_file():
+            previous = {
+                item["id"]: item
+                for item in json.loads(catalog_path.read_text(encoding="utf-8"))["items"]
+            }
+            for item in payload["items"]:
+                old = previous.get(item["id"])
+                if old is None:
+                    continue
+                if item["id"] in unstaged_crops:
+                    if not item["images"]["stem"] and old["images"]["stem"]:
+                        item["images"] = old["images"]
+                    old_sources = {source["file"]: source for source in old["sources"]}
+                    for source in item["sources"]:
+                        old_source = old_sources.get(source["file"])
+                        if old_source and not source["pages"] and old_source["pages"]:
+                            source["pages"] = old_source["pages"]
+                            source["bbox_pt"] = old_source["bbox_pt"]
+                    for warning in old["warnings"]:
+                        if is_crop_warning(warning) and warning not in item["warnings"]:
+                            item["warnings"].append(warning)
+                if (
+                    item["id"] in unstaged_ocr
+                    and not item["stem"]["ocr"]
+                    and old["stem"]["ocr"]
+                ):
+                    item["stem"]["ocr"] = old["stem"]["ocr"]
+                if item["answer"]["status"] == "missing" and old["answer"]["status"] == "from-pdf":
+                    for warning in ANSWER_WARNINGS["missing"]:
+                        if warning in item["warnings"]:
+                            item["warnings"].remove(warning)
+                    item["answer"] = old["answer"]
+                    for warning in ANSWER_WARNINGS["from-pdf"]:
+                        if warning not in item["warnings"]:
+                            item["warnings"].append(warning)
+                    restored_answers.add(item["id"])
+            regenerated_ids = {item["id"] for item in payload["items"]}
+            payload["items"].extend(
+                item for item_id, item in previous.items() if item_id not in regenerated_ids
+            )
+        payload["count"] = len(payload["items"])
+        catalog_path.write_text(
+            json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    for entry in index_payload["items"]:
+        old = by_id.get(entry["id"])
+        if old:
+            if entry["id"] in unstaged_crops and not entry["has_crop"] and old["has_crop"]:
+                entry = {**entry, "has_crop": True}
+            if entry["id"] in restored_answers:
+                entry = {**entry, "status": old["status"]}
+        by_id[entry["id"]] = entry
+    index_path.write_text(
+        json.dumps(
+            {
+                **index_payload,
+                "total": len(by_id),
+                "items": sorted(by_id.values(), key=lambda entry: entry["id"]),
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    print(f"Updated tracked catalog {CATALOG_ITEMS}: {len(by_id)} items")
+
+
+def staging_mode(out_dir: Path, crop_dir: Path) -> bool:
+    """Reject a half-staging invocation; report whether this run publishes the catalog."""
+    root = STAGING_ROOT.resolve()
+    out_dir, crop_dir = out_dir.resolve(), crop_dir.resolve()
+    staging_run = out_dir == STAGING_ITEMS and crop_dir == STAGING_ITEMS.parent / "crops"
+    if not staging_run and (out_dir.is_relative_to(root) or crop_dir.is_relative_to(root)):
+        raise SystemExit(
+            "Publish the tracked QB catalog only together with its crops: pass "
+            "--out qb-web-ui-staging/qb/items and --crop-dir qb-web-ui-staging/qb/crops, "
+            "or neither."
+        )
+    return staging_run
 
 
 def main() -> None:
@@ -821,21 +952,24 @@ def main() -> None:
     parser.add_argument("--only-bank", default=None)
     args = parser.parse_args()
 
+    out_dir = (ROOT / args.out).resolve()
+    crop_dir = (ROOT / args.crop_dir).resolve()
+    staging_run = staging_mode(out_dir, crop_dir)
+
     qb_root = find_qb_root(args.qb_root)
     if qb_root is None:
         raise SystemExit("No qb/ found. Pass --qb-root /path/to/qb or set $P2DB_QB_ROOT  (tried: $P2DB_QB_ROOT, " + ", ".join(str(c) for c in CANDIDATE_QB_ROOTS) + ")")
     pdf_root = Path(args.pdf_root)
     if not pdf_root.is_absolute():
         pdf_root = ROOT / pdf_root
-    out_dir = Path(args.out)
-    if not out_dir.is_absolute():
-        out_dir = ROOT / out_dir
-    crop_dir = Path(args.crop_dir)
-    if not crop_dir.is_absolute():
-        crop_dir = ROOT / crop_dir
 
     out_dir.mkdir(parents=True, exist_ok=True)
     crop_dir.mkdir(parents=True, exist_ok=True)
+    bank_files: list[Path] = []
+    crop_files: list[Path] = []
+    deleted_crops: list[Path] = []
+    unstaged_crops: set[str] = set()
+    unstaged_ocr: set[str] = set()
 
     all_docx = sorted(qb_root.rglob("*.docx"))
     real_docx = [p for p in all_docx if not p.name.startswith("~$")]
@@ -942,9 +1076,11 @@ def main() -> None:
                 pdf_candidates = [pdf_root / bank / (best["_docx"].stem + ".pdf")]
             pdf_for_crop = pdf_candidates[0]
             selected_next = next_code
+            crop_source = next((p for p in pdf_candidates if p.is_file()), None)
+            if crop_source is None:
+                unstaged_crops.add(code)
 
-            for stale in (crop_dir / f"{code}.png", crop_dir / f"{code}.ans.png"):
-                stale.unlink(missing_ok=True)
+            clear_staged_crops(code, crop_dir, crop_source, deleted_crops)
             stem_png: Path | None = None
             ans_png: Path | None = None
             crop_info: dict = {"pages": [], "bbox_pt": None, "warnings": []}
@@ -967,15 +1103,18 @@ def main() -> None:
                 pass
             if stem_png is not None:
                 crop_ok += 1
+                crop_files.extend(p for p in (stem_png, ans_png) if p is not None)
             else:
                 crop_fail += 1
             ocr_text = ""
+            ocr_source = pdf_for_crop.with_suffix(".pdf.txt")
             if stem_png is not None:
-                ocr_path = pdf_for_crop.with_suffix(".pdf.txt")
-                if ocr_path.is_file():
-                    if ocr_path not in ocr_cache:
-                        ocr_cache[ocr_path] = ocr_path.read_text(encoding="utf-8", errors="ignore")
-                    ocr_text = ocr_slice(ocr_cache[ocr_path], code, selected_next)
+                if ocr_source.is_file():
+                    if ocr_source not in ocr_cache:
+                        ocr_cache[ocr_source] = ocr_source.read_text(encoding="utf-8", errors="ignore")
+                    ocr_text = ocr_slice(ocr_cache[ocr_source], code, selected_next)
+            if stem_png is None or not ocr_source.is_file():
+                unstaged_ocr.add(code)
             for w in crop_info["warnings"]:
                 if w not in warnings:
                     warnings.append(w)
@@ -1064,6 +1203,7 @@ def main() -> None:
             "items": json_items,
         }
         bank_out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+        bank_files.append(bank_out)
         print(f"  {bank}: {len(json_items)} items -> {bank_out}")
 
     index_path = out_dir / "index.json"
@@ -1075,6 +1215,17 @@ def main() -> None:
     }
     index_path.write_text(json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n")
     print(f"\nWrote {index_path}  total={len(all_index)}")
+    if staging_run:
+        publish_catalog(
+            bank_files,
+            index_payload,
+            unstaged_crops=unstaged_crops,
+            unstaged_ocr=unstaged_ocr,
+        )
+        record_crop_hashes(
+            [path for path in crop_files if path.is_file()],
+            removed=deleted_crops,
+        )
 
     in_scope_index = [e for e in all_index if e["bank"] in in_scope_banks]
     print(f"Crops: {crop_ok} ok, {crop_fail} failed")

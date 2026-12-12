@@ -96,22 +96,32 @@
       </header>
       <figure class="fig" id="middle-ear-fig">
         <div class="visual svg-fig">
-          <svg class="fig-svg" viewBox="0 0 440 230" role="img" aria-label="A large eardrum on the left pushes a lever made of the ear bones, which presses on a small oval window on the right. The lever increases the force about 1.3 times and the oval window is about 17 times smaller in area, so the pressure rises about 22 times.">
-            <ellipse cx="60" cy="100" rx="14" ry="62" class="obj" style="fill:var(--teal-50)"/>
-            <ellipse cx="380" cy="100" rx="8" ry="16" class="obj" style="fill:var(--teal-50)"/>
-            <path d="M74,100 L190,82 L372,100" class="obj" style="stroke-width:4"/>
-            <path d="M178,92 L190,82 L202,92 Z" class="obj" style="fill:var(--line-soft)"/>
-            <path d="M190,82 L190,60" class="guide"/>
-            <text x="60" y="186" text-anchor="middle">eardrum</text>
-            <text x="60" y="206" text-anchor="middle" class="muted">area A</text>
-            <text x="380" y="140" text-anchor="middle">oval</text>
-            <text x="380" y="160" text-anchor="middle">window</text>
-            <text x="380" y="180" text-anchor="middle" class="muted">area A/17</text>
-            <text x="190" y="50" text-anchor="middle">ear bones: force × 1.3</text>
-            <text x="220" y="224" text-anchor="middle">pressure gain ≈ 1.3 × 17 ≈ 22</text>
+          <svg class="fig-svg" viewBox="0 0 480 380" role="img" aria-label="Schematic middle-ear lever: the input arm is 1.3 times the output arm, so the output force is 1.3 times the input. Separate area comparison: the eardrum has approximately 17 times the area of the oval window. The two gains give about 22 times the pressure.">
+            <text x="240" y="23" text-anchor="middle" style="font-size:19px">Lever model</text>
+            <path d="M92 103H368" fill="none" stroke="var(--fig-ink)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M248 103L228 137H268Z" fill="var(--line-soft)" stroke="var(--fig-ink)" stroke-width="2.5" stroke-linejoin="round"/>
+            <text x="248" y="158" text-anchor="middle" class="muted" style="font-size:19px">Pivot</text>
+            <path d="M92 46V101M368 102V48" stroke="var(--fig-force)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <path d="M92 103L86 91H98ZM368 44L362 56H374Z" fill="var(--fig-force)"/>
+            <text x="92" y="40" text-anchor="middle" class="sym" style="font-size:21px;fill:var(--fig-force)">F</text>
+            <text x="368" y="35" text-anchor="middle" class="sym" style="font-size:21px;fill:var(--fig-force)">1.3F</text>
+            <g stroke="var(--fig-guide)" stroke-width="1.5">
+              <path d="M92 110V174M248 164V174M368 110V174M92 170H368"/>
+              <path d="M88 166L96 174M244 166L252 174M364 166L372 174"/>
+            </g>
+            <text x="170" y="191" text-anchor="middle" class="sym" style="font-size:20px">1.3ℓ</text>
+            <text x="308" y="191" text-anchor="middle" class="sym" style="font-size:20px">ℓ</text>
+            <path d="M30 206H450" stroke="var(--line)" stroke-width="1.5"/>
+            <text x="240" y="229" text-anchor="middle" style="font-size:19px">Area ratio</text>
+            <circle cx="130" cy="277" r="36" fill="var(--teal-50)" stroke="var(--fig-ink)" stroke-width="2.5"/>
+            <circle cx="350" cy="277" r="8.73" fill="var(--teal-50)" stroke="var(--fig-ink)" stroke-width="2.5"/>
+            <text x="130" y="337" text-anchor="middle" style="font-size:19px">Eardrum</text>
+            <text x="130" y="357" text-anchor="middle" class="sym" style="font-size:20px">A</text>
+            <text x="350" y="337" text-anchor="middle" style="font-size:19px">Oval window</text>
+            <text x="350" y="357" text-anchor="middle" class="sym" style="font-size:20px">A/17</text>
           </svg>
         </div>
-        <figcaption><b>Fig. 1.8</b> Two gains multiply: the lever raises the force, the small window concentrates it.</figcaption>
+        <figcaption><b>Fig. 1.8</b> Pressure gain ≈ 1.3 × 17 ≈ 22.</figcaption>
       </figure>
       <div class="formula-sheet">
         <div class="eq" id="middle-ear-eq-gain" role="math" aria-label="Pressure on the oval window is about 22 times the pressure on the eardrum">\[ p_{\text{oval}} = \frac{1.3F}{A/17} \approx 22\,\frac{F}{A} = 22\,p_{\text{eardrum}} \]</div>

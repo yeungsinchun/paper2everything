@@ -5,7 +5,8 @@
  * solves each deck question.
  *
  * Images resolve next to the page (`../_local/dse/...`), falling back to the
- * tracked production snapshot `notes/dse/...`.
+ * GCS-backed, manifest-verified `notes/dse/...` tree that nginx serves at the
+ * same URL through its `_local/dse` rewrite.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -27,7 +28,7 @@ function resolveDseImage(repoRoot, pageDir, src) {
   return null;
 }
 
-/** Tracked marking-scheme crop for a deck slide (`dse-lq-2017-10` -> notes/qb/crops/dse-lq/2017-q10-ans.webp). */
+/** Published marking-scheme crop for a deck slide (`dse-lq-2017-10` -> notes/qb/crops/dse-lq/2017-q10-ans.webp). */
 function trackedAnswerCrop(repoRoot, slide) {
   const m = String(slide).match(/^dse-lq-(.+)$/);
   if (!m) return null;

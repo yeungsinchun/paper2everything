@@ -1,5 +1,5 @@
 {
-  "_comment": "DSE MC papers the answer store has no answer for, so their slides cannot be graded. checks.js shows 'Answer key not available for this paper.' when one of these is picked. Remove an entry once paper2db/qb-web-ui-staging/dse-mc/index.json carries its answer, then quiz-audit.mjs and quiz-store-audit.mjs will pass on it again.",
+  "_comment": "DSE MC papers the answer store has no answer for, so their slides cannot be graded. checks.js shows 'Answer key not available for this paper.' when one of these is picked. Remove an entry once paper2db/metadata/qb-catalog/dse-mc/index.json carries its answer, then quiz-audit.mjs and quiz-store-audit.mjs will pass on it again.",
   "_sources": "Keys come from paper2db/paper/ans/<year>ans.pdf only. The repo has no answer PDF for the sample paper, the practice paper or 2026, so no key for those papers is supported by a marking scheme. A QUIZ_KEYS entry for one of these is a defect: quiz-store-audit.mjs fails on it.",
   "papers": {
     "dse-mc-2026-32": "index.json marks answer.missing = true; no paper/ans/2026ans.pdf in the repo",

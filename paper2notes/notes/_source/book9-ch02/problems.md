@@ -1,6 +1,6 @@
 # Problem shortlist: book9-ch02 — Non-ionizing Medical Imaging (Medical Physics elective)
 
-Ordered to match the textbook flow. Sources: textbook checkpoints, examples and exercises (page images in the local scan) and the publisher bank `QB_E402` (staged at `paper2db/qb-web-ui-staging/qb/items/QB_E402.json`).
+Ordered to match the textbook flow. Sources: textbook checkpoints, examples and exercises (page images in the local scan) and the publisher bank `QB_E402` (cataloged at `paper2db/metadata/qb-catalog/qb/items/QB_E402.json`).
 
 **Role:** `concept-check` = in-flow check written fresh (same idea, new wording and numbers); `worked-example` = guided solution with new numbers; `skip` = not used.
 

@@ -22,7 +22,7 @@
    finite clip (it holds its last frame and gets a Replay button) or 0 for a
    loop. Wave figures are flat, so the camera never moves and nothing zooms.
 
-   Motion rules (PRD 6.5): a stage animates only while on screen; with
+   A stage animates only while on screen. With
    prefers-reduced-motion it draws one settled frame (the end of a clip, or
    the frame at `settle` seconds for a loop) and redraws only when a control
    changes. Canvas 2D needs no WebGL, so there is no blank-box failure mode. */
@@ -234,7 +234,7 @@
       el.hidden = !!hide;
       if (!hide && order.indexOf(el) < 0) order.push(el);
     };
-    /* Labels never overlap (PRD 6.3): placed in call order, a label that
+    /* Labels never overlap: placed in call order, a label that
        would cover one placed earlier in the same frame is hidden. */
     this.settleHuds = function () {
       var kept = [];

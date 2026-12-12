@@ -44,8 +44,20 @@
     if (el && el.textContent !== text) el.textContent = text;
   }
 
+  var motionPreference = global.matchMedia
+    ? global.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
   function reducedMotion() {
-    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    return !!(motionPreference && motionPreference.matches);
+  }
+
+  /* Only the rate-of-decay figures below subscribe. If motion is reduced
+     while a clip is playing, settle it immediately instead of restarting. */
+  function onReduceMotion(settle) {
+    if (!motionPreference) return;
+    function change() { if (motionPreference.matches) settle(); }
+    if (motionPreference.addEventListener) motionPreference.addEventListener("change", change);
+    else if (motionPreference.addListener) motionPreference.addListener(change);
   }
 
   function dice(host) {
@@ -102,10 +114,22 @@
           c.mesh.position.y = 0.08;
         }
       });
+      if (throwsDone === 8) playing = false;
     }
 
-    host.addEventListener("notes-replay", reset);
-    reset();
+    function settle() {
+      while (throwsDone < 8) throwOnce();
+      playing = false;
+    }
+
+    function replay() {
+      reset();
+      if (reducedMotion()) settle();
+    }
+
+    host.addEventListener("notes-replay", replay);
+    onReduceMotion(function () { if (playing) settle(); });
+    replay();
 
     function frame(now) {
       if (playing && now - t0 > 700) {
@@ -113,7 +137,7 @@
         throwOnce();
       }
       placeHud(hudLive, canvas, gfx.camera, new THREE.Vector3(0, 2.6, -3.2));
-      if (hudLive) hudLive.textContent = remaining + " undecayed";
+      setText(hudLive, remaining + " undecayed · " + throwsDone + (throwsDone === 1 ? " throw" : " throws"));
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
     }
@@ -124,10 +148,11 @@
           remaining: remaining,
           nTotal: 100,
           throwsDone: throwsDone,
+          playing: playing,
           p: 1 / 6
         };
       },
-      replay: reset,
+      replay: replay,
       orbitBy: function (dx, dy) { gfx.orbit.nudge(dx, dy); }
     };
   }
@@ -216,21 +241,25 @@
       host.dispatchEvent(new CustomEvent("notes-scene-tick", { detail: { t: tDays, playing: playing } }));
     }
     function replay() {
-      playing = true;
+      playing = !reducedMotion();
       t0 = performance.now();
-      place(0);
+      place(playing ? 0 : SPAN);
     }
     function pause() {
       playing = false;
       place(tDays);
     }
     function play() {
+      if (reducedMotion()) { pause(); return; }
       if (tDays >= SPAN) tDays = 0;
       t0 = performance.now() - (tDays / SPAN) * DURATION;
       playing = true;
       place(tDays);
     }
     host.addEventListener("notes-replay", replay);
+    onReduceMotion(function () {
+      if (playing) { playing = false; place(SPAN); }
+    });
     place(tDays);
     function frame(now) {
       if (playing) {
@@ -282,7 +311,7 @@
       gfx.scene.add(b);
       nuclei.push(b);
     }
-    var step = 0;
+    var step = reducedMotion() ? 1 : 0;
     var t0 = performance.now();
     function layout(live) {
       var i;
@@ -295,13 +324,12 @@
       }
     }
     function frame(now) {
-      var u = ((now - t0) / 2600) % 3;
-      step = Math.floor(u);
+      step = reducedMotion() ? 1 : Math.floor(((now - t0) / 2600) % 3);
       var live = [32, 16, 8][step];
       var activity = [4000, 2000, 1000][step];
       layout(live);
-      var anchor = new THREE.Vector3(0, 1.1, 0);
-      placeHud(hudA, canvas, gfx.camera, anchor);
+      /* Keep the activity readout off the nuclei in every phase. */
+      placeHud(hudA, canvas, gfx.camera, new THREE.Vector3(0, 2.9, 0));
       placeHud(hudN, canvas, gfx.camera, new THREE.Vector3(0, -0.9, 1.4));
       if (hudA) hudA.textContent = "A = " + activity + " Bq";
       if (hudN) hudN.textContent = live + " undecayed (of 32 shown)";
@@ -339,16 +367,16 @@
     curveLine(gfx.scene, pts, 0xc47a12);
     var marker = ball(0.14, 0xc47a12);
     gfx.scene.add(marker);
-    var tDays = 0;
+    var tDays = reducedMotion() ? 8 : 0;
     var t0 = performance.now();
     function frame(now) {
-      var u = ((now - t0) / 9000) % 1;
-      tDays = u * 24;
+      tDays = reducedMotion() ? 8 : (((now - t0) / 9000) % 1) * 24;
       var a = 1000 * Math.pow(0.5, tDays / 8);
       var x = -5.2 + tDays * (10.2 / 24);
       var y = -2.4 + a * (4.8 / 1000);
       marker.position.set(x, y, 0.2);
-      placeHud(hudA, canvas, gfx.camera, marker.position.clone().add(new THREE.Vector3(0.2, 0.35, 0)));
+      /* A fixed readout leaves the marker and decay curve visible. */
+      placeHud(hudA, canvas, gfx.camera, new THREE.Vector3(0, 3.05, 0));
       if (hudA) hudA.textContent = "A = " + a.toFixed(0) + " Bq";
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
@@ -428,28 +456,34 @@
       setText(outRec, "recorded = " + rec.toFixed(0) + " min⁻¹");
       setText(outBg, "background = " + BG.toFixed(0) + " min⁻¹");
       setText(outCorr, "corrected = " + corr.toFixed(0) + " min⁻¹");
-      placeHud(hudRec, canvas, gfx.camera, new THREE.Vector3(x + 0.35, y + 0.32, 0));
+      /* The recorded and target values coincide at one half-life. Read the
+         former above the graph so it can never obscure the target label. */
+      placeHud(hudRec, canvas, gfx.camera, new THREE.Vector3(3.6, 3.05, 0));
       placeHud(hudBg, canvas, gfx.camera, new THREE.Vector3(X0 + 0.6, bgY + 0.34, 0));
       placeHud(hudTarget, canvas, gfx.camera, new THREE.Vector3(-1.0, targetY + 0.28, 0));
       placeHud(hudTh, canvas, gfx.camera, new THREE.Vector3(xOf(HALF), -2.78, 0));
       host.dispatchEvent(new CustomEvent("notes-scene-tick", { detail: { t: tH, playing: playing } }));
     }
     function replay() {
-      playing = true;
+      playing = !reducedMotion();
       t0 = performance.now();
-      place(0);
+      place(playing ? 0 : HALF);
     }
     function pause() {
       playing = false;
       place(tH);
     }
     function play() {
+      if (reducedMotion()) { pause(); return; }
       if (tH >= SPAN) tH = 0;
       t0 = performance.now() - (tH / SPAN) * DURATION;
       playing = true;
       place(tH);
     }
     host.addEventListener("notes-replay", replay);
+    onReduceMotion(function () {
+      if (playing) { playing = false; place(HALF); }
+    });
     place(tH);
     function frame(now) {
       if (playing) {

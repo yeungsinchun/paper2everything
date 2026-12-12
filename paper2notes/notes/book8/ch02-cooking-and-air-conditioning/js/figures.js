@@ -62,8 +62,11 @@
           ctx.stroke();
           ctx.restore();
           for (var j = 0; j < 5; j += 1) {
-            var ph = (S.t * 1.6 * Math.sign(flow || 1) * side + j / 5) * Math.PI * 2;
-            k.circle(ex + erx * Math.cos(ph), baseY - 6 + 4 * Math.sin(ph), 2.6, { fill: C.hot });
+            // Integrate the changing field: markers slow to a stop and reverse
+            // smoothly, instead of jumping around the loop at every sign change.
+            var turns = side * (1.6 / (Math.PI * 1.1)) * Math.sin(S.t * Math.PI * 1.1);
+            var ph = (turns + j / 5) * Math.PI * 2;
+            k.circle(ex + erx * Math.cos(ph), baseY - 6 + 4 * Math.sin(ph), 2.6, { fill: k.rgba(C.hot, 0.35 + 0.65 * Math.abs(flow)) });
           }
         });
         /* glass top and coil */
@@ -138,7 +141,7 @@
           var ang = -Math.PI / 2 * Math.max(-1, Math.min(1, lag * 1.6)) + Math.sin(S.t * 7 + m.j) * 0.12;
           molecule(S, x, y, ang + Math.PI, s);
         });
-        k.label("water molecules flip as the field reverses", (x0 + x1) / 2, 16, {});
+        k.label("Water follows reversing E", (x0 + x1) / 2, 16, {});
       }
     };
   });
@@ -181,7 +184,15 @@
         var fills = [k.rgba(C.cold, 0.1), C.card, k.rgba(C.hot, 0.1)];
         for (i = 0; i < 3; i += 1) {
           k.rect(boxL[i], midY - bh / 2, bwid[i], bh, { fill: fills[i], stroke: C.ink, width: 2, radius: 12 });
-          k.text(names[i], boxL[i] + bwid[i] / 2, midY, { size: 13 });
+          var center = boxL[i] + bwid[i] / 2;
+          // Keep the original 13px type instead of squeezing it into a narrow box.
+          if (k.measure(names[i], { size: 13 }) > bwid[i] - 10) {
+            var words = names[i].split(" ");
+            k.text(words[0], center, midY - 8, { size: 13 });
+            k.text(words[1], center, midY + 8, { size: 13 });
+          } else {
+            k.text(names[i], center, midY, { size: 13 });
+          }
         }
         k.label("work W " + W.toFixed(2) + " kW", boxL[1] + bwid[1] / 2, 22, { dot: C.electric });
         k.label("QC 3.0 kW", (boxL[0] + bwid[0] + boxL[1]) / 2, midY + bh / 2 + 34, { dot: C.cold });

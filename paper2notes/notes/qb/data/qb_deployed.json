@@ -9,7 +9,7 @@
       "QB_503"
     ],
     "items": 246,
-    "note": "Only Book5 (QB_501-503) crops deployed to notes/qb/crops/qb as WebP (to keep PR size manageable). Other 43 banks' crops remain in paper2db/qb-web-ui-staging/qb/crops (7692 PNG, 254MB) and are surfaced as 'crop pending' in UI. See staging manifest."
+    "note": "Only Book5 (QB_501-503) crops are deployed to notes/qb/crops/qb as WebP. Other 43 banks are surfaced as 'crop pending' in UI. The catalog at paper2db/metadata/qb-catalog/qb/manifest.json records the former staging inventory; staging crops are now local generated files."
   },
   "staging": {
     "total_files": 7692,

@@ -12,7 +12,7 @@ Intake only. Never shown to students and never shipped (the root `.dockerignore`
   3. PDF pp.38–40 are "Summary" (Key Ideas, Keywords, Common Mistakes); PDF pp.41–46 are "Chapter Exercise".
   4. PDF p.47 opens "2.1 Medical imaging" with running header `2 Non-ionizing Medical Imaging`, so Chapter 2 starts there.
 - **OCR method:** `pdftoppm -r 200 -png` per page, then Tesseract 5.5.3 `-l eng` (default page segmentation). Prose reads well; equations, Greek letters, superscripts and figure labels are often garbled. Formulae in `outline.md` were checked against the page images, not the raw OCR.
-- **QB bank:** `QB_E401` (67 items: 40 MC, 15 SQ, 12 LQ; ids `PHY1901…`) is the publisher bank for this chapter; staged at `paper2db/qb-web-ui-staging/qb/items/QB_E401.json`. Not deployed to `/qb` (only `QB_501`–`QB_503` are deployed).
+- **QB bank:** `QB_E401` (67 items: 40 MC, 15 SQ, 12 LQ; ids `PHY1901…`) is the publisher bank for this chapter; cataloged at `paper2db/metadata/qb-catalog/qb/items/QB_E401.json`. Not deployed to `/qb` (only `QB_501`–`QB_503` are deployed).
 - **DSE classification:** none. `paper2db` classifies Paper 1 (compulsory part) only; this elective is examined in Paper 2, which the repo does not hold.
 - **Conventions:** raw OCR below is lightly cleaned (lines with no letters or digits dropped). Treat garbled maths as untrustworthy.
 

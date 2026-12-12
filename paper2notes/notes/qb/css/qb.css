@@ -63,3 +63,24 @@
   .qb-chip{flex:none}
   .qb-sel{top:60px}
 }
+
+/* Keep the existing wide link row; reuse the native book disclosure in the
+   shared compact-header range. No JavaScript or question data is required. */
+.qb-book-menu { display: none; }
+@media (max-width: 760px) {
+  .qb-book-nav { flex: 0 0 auto; max-width: none; overflow: visible; }
+  .qb-book-nav > a { display: none; }
+  .qb-book-nav > .qb-book-menu { display: block; }
+  .qb-book-menu summary {
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+    border: var(--border-w) solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: var(--edge);
+  }
+  .qb-book-menu summary .qb-book-chevron { --s: 16px; transform: rotate(90deg); }
+  .qb-book-menu[open] summary .qb-book-chevron { transform: rotate(-90deg); }
+  .qb-book-menu[open] summary { background: var(--teal-50); border-color: var(--teal-300); }
+  .qb-book-menu .p2n-nav-popup a[aria-current="page"] { font-weight: 700; color: var(--ink); }
+}

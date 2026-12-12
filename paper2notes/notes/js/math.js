@@ -4,9 +4,9 @@
 (function () {
   "use strict";
 
-  function renderMath() {
+  function renderMath(root) {
     if (!window.renderMathInElement) return;
-    window.renderMathInElement(document.body, {
+    window.renderMathInElement(root, {
       delimiters: [
         { left: "$$", right: "$$", display: true },
         { left: "\\[", right: "\\]", display: true },
@@ -37,6 +37,7 @@
     });
   }
 
-  renderMath();
+  window.renderNotesMath = renderMath;
+  renderMath(document.body);
   bindPaperImages();
 })();

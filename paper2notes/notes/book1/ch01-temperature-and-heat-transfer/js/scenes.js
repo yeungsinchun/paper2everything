@@ -10,6 +10,26 @@
   /* Pick a design box that fills the canvas: wide on a laptop, taller on a phone. */
   function frame(ctx, wide, narrow) { return ctx.frame(wide, narrow); }
 
+  /* Keep only these heat-transfer HUDs inside their own canvas in narrow layouts.
+     Coordinates remain attached to the diagram; a long pill can wrap before clamping. */
+  function readableHud(ctx, key, x, y, label) {
+    var el = ctx.hud(key);
+    if (!el) return;
+    var pad = 8;
+    el.style.width = "max-content";
+    el.style.maxWidth = "calc(100% - 16px)";
+    el.style.boxSizing = "border-box";
+    el.style.whiteSpace = "pre-line";
+    el.style.textAlign = "center";
+    if (el.textContent !== label) el.textContent = label;
+    var half = el.offsetWidth / 2;
+    ctx.place(key, ctx.clamp(x, pad + half, ctx.w - pad - half), y, label);
+  }
+
+  function readableHudV(ctx, key, x, y, label) {
+    readableHud(ctx, key, ctx.ox + x * ctx.k, ctx.oy + y * ctx.k, label);
+  }
+
   /* Point at arc length s (0..1) along a polyline [[x,y],...]. */
   function along(poly, s) {
     var lens = [];
@@ -484,9 +504,9 @@
           });
           ctx.arrow(g, hx + 30, y1 - 60, hx + 30, y0 + 50, { colour: C.hot, width: 3, dash: [8, 6] });
           ctx.arrow(g, x1 - 40, y0 + 50, x1 - 40, y1 - 50, { colour: C.cold, width: 3, dash: [8, 6] });
-          ctx.placeV("heater", hx, y1 + 36, "heater");
-          ctx.placeV("rise", hx + 30, y0 + 22, "warm water rises (less dense)");
-          ctx.placeV("sink", x1 - 40, y1 - 24, "cool water sinks (denser)");
+          readableHudV(ctx, "heater", hx, y1 + 36, "heater");
+          readableHudV(ctx, "rise", hx + 30, y0 + 22, "warm water rises (less dense)");
+          readableHudV(ctx, "sink", x1 - 40, y1 - 24, "cool water sinks (denser)");
         }
       };
     }
@@ -700,9 +720,12 @@
             }
           }
           g.globalAlpha = 1;
-          ctx.placeV("black", xb, y + 172, "dull black");
-          ctx.placeV("shiny", xs, y + 172, "shiny silver");
-          ctx.placeV("net", f.W / 2, 22, hotter ? "cans hotter than the room: net emitters, black cools faster" : "cans colder than the room: net absorbers, black warms faster");
+          readableHudV(ctx, "black", xb, y + 172, "dull black");
+          readableHudV(ctx, "shiny", xs, y + 172, "shiny silver");
+          var summary = hotter ? "cans hotter than the room: net emitters, black cools faster" :
+            "cans colder than the room: net absorbers, black warms faster";
+          if (f.wide) readableHudV(ctx, "net", f.W / 2, 22, summary);
+          else readableHud(ctx, "net", ctx.w / 2, 8, summary.replace(": ", ":\n"));
         }
       };
     }

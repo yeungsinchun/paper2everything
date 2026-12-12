@@ -1165,6 +1165,9 @@
         "speed-velocity",
         "speed-velocity--fig-1",
         "st-vt-vis",
+        "st-vt-vis-force",
+        "st-vt-vis-velocity",
+        "st-vt-vis-ink",
         "speed-velocity--def-1",
         "speed-velocity--table-1",
         "speed-velocity--check-1",
@@ -1172,6 +1175,9 @@
         "uam",
         "uam--fig-1",
         "uam-vis",
+        "uam-vis-force",
+        "uam-vis-velocity",
+        "uam-vis-ink",
         "uam--def-1",
         "uam--table-1",
         "uam--check-1",
@@ -1179,12 +1185,18 @@
         "freefall",
         "freefall--fig-1",
         "freefall-vis",
+        "freefall-vis-force",
+        "freefall-vis-velocity",
+        "freefall-vis-ink",
         "freefall--def-1",
         "freefall--check-1",
         "freefall--model-1",
         "graphs-detail",
         "graphs-detail--fig-1",
         "ticker-vis",
+        "ticker-vis-force",
+        "ticker-vis-velocity",
+        "ticker-vis-ink",
         "graphs-detail--table-1",
         "graphs-detail--check-1",
         "graphs-detail--tf-1",
@@ -1194,6 +1206,9 @@
         "freefall-meas",
         "freefall-meas--fig-1",
         "g-vis",
+        "g-vis-force",
+        "g-vis-velocity",
+        "g-vis-ink",
         "freefall-meas--check-1",
         "freefall-meas--model-1",
         "quiz",
@@ -1206,16 +1221,16 @@
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js"
+        "../js/figure-motion.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "33e97ac360c63565e28562cde885d6fc7c253dbd5e2b8abf17b199dc6ab29a1f",
-      "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
+      "normalizedContentSha256": "bc45d16290c7f6c1f166acb46077a19704a2126810289ce6944fcad4d7bad4dd",
+      "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
         "../css/book.css",
+        "../css/figure-motion.css",
         "css/notes.css",
         "../../vendor/katex/katex.min.css"
       ]
@@ -1229,24 +1244,37 @@
         "vector-forces",
         "vector-forces--fig-1",
         "add-vis",
+        "add-vis-force",
+        "add-vis-velocity",
+        "add-vis-ink",
         "vector-forces--def-1",
         "vector-forces--check-1",
         "vector-forces--explain-1",
         "newton1-friction",
         "newton1-friction--fig-1",
         "inertia-vis",
+        "inertia-vis-force",
+        "inertia-vis-velocity",
+        "inertia-vis-ink",
+        "inertia-vis-friction-mask",
         "newton1-friction--def-1",
         "newton1-friction--check-1",
         "newton1-friction--explain-1",
         "resolution",
         "resolution--fig-1",
         "resolve-vis",
+        "resolve-vis-force",
+        "resolve-vis-velocity",
+        "resolve-vis-ink",
         "resolution--def-1",
         "resolution--check-1",
         "resolution--explain-1",
         "friction-detail",
         "friction-detail--fig-1",
         "friction2-vis",
+        "friction2-vis-force",
+        "friction2-vis-velocity",
+        "friction2-vis-ink",
         "friction-detail--check-1",
         "friction-detail--tf-1",
         "friction-detail--explain-1",
@@ -1260,16 +1288,16 @@
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js"
+        "../js/figure-motion.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "e98507e0e99b945d43336790fc12056d1abc3cf406f2865caecc229c2f476b32",
-      "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
+      "normalizedContentSha256": "2d81dc1b2502b18d464a134e6bd1acb42da64b53f39e0c4cfcf0e9e8232244c2",
+      "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
         "../css/book.css",
+        "../css/figure-motion.css",
         "css/notes.css",
         "../../vendor/katex/katex.min.css"
       ]
@@ -1283,6 +1311,10 @@
         "newton2",
         "newton2--fig-1",
         "connected-vis",
+        "connected-vis-force",
+        "connected-vis-velocity",
+        "connected-vis-accel",
+        "connected-vis-ink",
         "newton2--def-1",
         "newton2--table-1",
         "newton2--check-1",
@@ -1290,6 +1322,10 @@
         "newton3",
         "newton3--fig-1",
         "action-vis",
+        "action-vis-force",
+        "action-vis-velocity",
+        "action-vis-accel",
+        "action-vis-ink",
         "newton3--def-1",
         "newton3--check-1",
         "newton3--tf-1",
@@ -1299,6 +1335,10 @@
         "experiment",
         "experiment--fig-1",
         "exp-vis",
+        "exp-vis-force",
+        "exp-vis-velocity",
+        "exp-vis-accel",
+        "exp-vis-ink",
         "experiment--check-1",
         "experiment--tf-1",
         "experiment--explain-1",
@@ -1307,6 +1347,10 @@
         "inclined",
         "inclined--fig-1",
         "incline-vis",
+        "incline-vis-force",
+        "incline-vis-velocity",
+        "incline-vis-accel",
+        "incline-vis-ink",
         "inclined--check-1",
         "inclined--explain-1",
         "quiz",
@@ -1319,16 +1363,16 @@
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js"
+        "../js/figure-motion.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "bbedc31f02cc6d175bafb01df7db839c6ec00418857102a48dac469ee801d636",
-      "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
+      "normalizedContentSha256": "75b4ee15840d2244eb3acf596020cdc7de0201266f888c77d86a724075750ce0",
+      "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
         "../css/book.css",
+        "../css/figure-motion.css",
         "css/notes.css",
         "../../vendor/katex/katex.min.css"
       ]
@@ -1342,23 +1386,27 @@
         "moment",
         "moment--fig-1",
         "seesaw-vis",
+        "seesaw-vis-force",
         "moment--def-1",
         "moment--check-1",
         "moment--explain-1",
         "equilibrium",
         "equilibrium--fig-1",
         "board-vis",
+        "board-vis-force",
         "equilibrium--def-1",
         "equilibrium--check-1",
         "equilibrium--model-1",
         "lever",
         "lever--fig-1",
         "lever-vis",
+        "lever-vis-force",
         "lever--check-1",
         "lever--explain-1",
         "cg-find",
         "cg-find--fig-1",
         "plumb-vis",
+        "plumb-vis-force",
         "cg-find--check-1",
         "cg-find--model-1",
         "quiz",
@@ -1371,17 +1419,17 @@
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js"
+        "js/motion.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "2ebfe2cc4d7b06ad799ad58f7e7ca62bb355a1998ed898d0eb08e62ca775ded1",
-      "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
+      "normalizedContentSha256": "653a38713eeded52f1faa0aadd533865058852cc9d6f939863f927d8579c855b",
+      "normalizedScriptsSha256": "8bb3274fd52b1f9b19897db563cea01b4b651fde63696a219a37ecd4b98763fb",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
         "../css/book.css",
         "css/notes.css",
+        "css/motion.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -1989,7 +2037,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "06ca075a2696d296ad238da97a2e47039ee326274a962aa2cb56a8f284361d1a",
-      "normalizedContentSha256": "833f1a1ea6fd077df60dba632d1334ef391aae91149ec997f2475a126a0ad5b9",
+      "normalizedContentSha256": "8053f5d9d73c3395c1856186689f0bc56d9634caf6fe46c529f64b6fe057353f",
       "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -2356,12 +2404,18 @@
     },
     "book3/ch03-interference-and-stationary-waves/15-3.html": {
       "type": "section",
-      "contentSha256": "9fdb703ec6cf3b1e286a6d71f8a63ef50f1a9bfb1163fd68a3d1213c34b78917",
+      "contentSha256": "cd1f958a3e9ec0de75a013049e99177c58141af0d787436b0e69e237383c807e",
       "ids": [
         "model",
         "interference-diagram",
         "interference-title",
         "interference-desc",
+        "interference-quarter-title",
+        "interference-quarter-desc",
+        "interference-half-title",
+        "interference-half-desc",
+        "interference-whole-title",
+        "interference-whole-desc",
         "interference-definition",
         "interference-formula",
         "apply",
@@ -2426,9 +2480,9 @@
         "../js/quiz-data.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "76024bdeee9cc27bef0a92651466d214c40336444ab4c5934be412702c02d87c",
-      "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
+      "scriptsSha256": "c2fa5fd79f0824ca3cff93f25ab945a8155a4d199526d411e51ccb99d01d5ed1",
+      "normalizedContentSha256": "96007305c69d15fe4b21b37fe8274df88c95598c1c26cbdc9f3721a9a617a74d",
+      "normalizedScriptsSha256": "27c54714f429f1633b1768adddd97af8387b7bec25d884ad60a23975c75b7381",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -2893,12 +2947,14 @@
     },
     "book3/ch05-reflection-of-light/17-3.html": {
       "type": "section",
-      "contentSha256": "657c17ada66a1869784fcca275a4bd304b6aaf4def94e717575dadf4a8a0a35b",
+      "contentSha256": "92fa6b1c7c8b1320901f3ac5f66f529eab7704b5a90ecd386dd9a895e8ec97cd",
       "ids": [
         "model",
         "mirror-image-diagram",
         "reflection-ray-title",
         "reflection-ray-desc",
+        "mirror-light-arrow",
+        "mirror-object-arrow",
         "mirror-image-definition",
         "mirror-image-formula",
         "apply",
@@ -2927,9 +2983,9 @@
         "../js/quiz-data.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "206eb251178e8decca034c5030840dd2d99ab4f34745a57aeaa568f19378830d",
-      "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
+      "scriptsSha256": "1fc5ba768521702a6cce8883111e0a15e7621dc8ce9ace23aff90aaae61069b2",
+      "normalizedContentSha256": "f37ab6b1c5fc81130f2d75de345a0addaaf1a4da6924bda09272fac56bc20975",
+      "normalizedScriptsSha256": "422ea4d76b5898e0ed1dddaaa7ba954bd5ca318a063f3f60910686833a96f9e7",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -3138,12 +3194,16 @@
     },
     "book3/ch06-refraction-of-light/18-3.html": {
       "type": "section",
-      "contentSha256": "2398a4ead5dd2498b5dd5f140631762a9c5a625ab76bfed360b481baf298b85d",
+      "contentSha256": "c105480421d6f0d881706e138fc6b59e403da991ab3164834641851eef1956a1",
       "ids": [
         "model",
         "total-internal-reflection-diagram",
         "refraction-ray-title",
         "refraction-ray-desc",
+        "tir-ray-arrow",
+        "tir-print-title",
+        "tir-print-desc",
+        "tir-print-arrow",
         "total-internal-reflection-definition",
         "total-internal-reflection-formula",
         "apply",
@@ -3194,9 +3254,9 @@
         "../js/quiz-data.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "0a75ff3b3cde656e5fd4896359950434309afabe751d57990ff011db94013ead",
-      "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
+      "scriptsSha256": "adb7687277d3fc1d5f1de8c4c49c520afffe51e3f7fbfdcbac79890934d90b15",
+      "normalizedContentSha256": "ec3542745bb3d72c4aa83a5ed67face04bf9834ba60cc3f97546bf83b9121125",
+      "normalizedScriptsSha256": "b8a8f9d6ff13f488faeb48ac76990e9cef9147972e94c1f8d8e405c2cd23e05b",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -3205,12 +3265,19 @@
     },
     "book3/ch06-refraction-of-light/18-4.html": {
       "type": "section",
-      "contentSha256": "3d85a8b10521da74a44dd3a0e726334f727e32bc917efe9f7db2378e6fadec5b",
+      "contentSha256": "8a419b32d8b3ac4037e2ab7f22b21ba34c156fc4458c8310e357bd55fd2993e9",
       "ids": [
         "model",
         "more-phenomena-and-applications-diagram",
         "refraction-ray-title",
         "refraction-ray-desc",
+        "app-depth-arrow",
+        "app-mirage-title",
+        "app-mirage-desc",
+        "app-mirage-arrow",
+        "app-fibre-title",
+        "app-fibre-desc",
+        "app-fibre-arrow",
         "more-phenomena-and-applications-definition",
         "more-phenomena-and-applications-formula",
         "apply",
@@ -3245,9 +3312,9 @@
         "../../js/math.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "25ef36fb3548e6946c76e564dcff7adde844a054155be286ba48190e7cfc1827",
-      "normalizedContentSha256": "59f5e99e4167681097af28a6daee3d6429bf47f5038ab76b177eb4f70ab3f674",
-      "normalizedScriptsSha256": "244827398f30241829b29c39764ad014c425ca16dfbb51e7316390f72a29492e",
+      "scriptsSha256": "9581f89fda434a24aae8aa11569d9167e3143d3148da06561a7f43bffc699793",
+      "normalizedContentSha256": "9e9114c1276bbd50c9ea4d07e527adb97c64e856545f1ccad1255e6cbe741daf",
+      "normalizedScriptsSha256": "6b326e87ab9af6a372f0f69478de002c71ea01d0f6c1c7723611375986a85122",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -3299,12 +3366,16 @@
     },
     "book3/ch07-lenses/19-1.html": {
       "type": "section",
-      "contentSha256": "6dbb4f0abd4dcff4562ce3eebdc28d7c236277b2a0e6a7f3e8c8102ce5839d25",
+      "contentSha256": "27ab76be4e0a989fcd4852dbe44a8811bebc17cfd2b823b35649a0e48d72bac5",
       "ids": [
         "model",
         "basics-of-lenses-diagram",
         "lens-rays-title",
         "lens-rays-desc",
+        "basic-converging-light",
+        "lens-basics-diverging-title",
+        "lens-basics-diverging-desc",
+        "basic-diverging-light",
         "basics-of-lenses-definition",
         "basics-of-lenses-formula",
         "apply",
@@ -3351,9 +3422,9 @@
         "../js/quiz-data.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "353dcee4a164ce8e2c12aac61560308626fe1eab59f7d83706ad06d7354857a1",
-      "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
+      "scriptsSha256": "a5dc9682f714cd22554d54931b1538d81b6c5fd2680c41e4c93cfdd1492dddac",
+      "normalizedContentSha256": "4f7549dff03e0605d3db142da4115f6b07b21e85fbcfae8d64c9cbf565ac9982",
+      "normalizedScriptsSha256": "f52dc90be795cd9144023f6c6547064c06709fc1e20e4508f169b8bcea2753ec",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -3362,12 +3433,34 @@
     },
     "book3/ch07-lenses/19-2.html": {
       "type": "section",
-      "contentSha256": "cbae50daabb22df42db987e71e89b0e3bdfa7093c3247a4dda49d07a857331ed",
+      "contentSha256": "2a93af0275e96de9b514f546d40c8a2c3baa7d15b82cb928ef638cd378d85287",
       "ids": [
         "model",
         "images-formed-by-lenses-diagram",
         "lens-rays-title",
         "lens-rays-desc",
+        "regime-far-light",
+        "regime-far-object",
+        "lens-regime-twice-title",
+        "lens-regime-twice-desc",
+        "regime-twice-light",
+        "regime-twice-object",
+        "lens-regime-near-title",
+        "lens-regime-near-desc",
+        "regime-near-light",
+        "regime-near-object",
+        "lens-regime-focal-title",
+        "lens-regime-focal-desc",
+        "regime-focal-light",
+        "regime-focal-object",
+        "lens-regime-inside-title",
+        "lens-regime-inside-desc",
+        "regime-inside-light",
+        "regime-inside-object",
+        "lens-regime-diverging-title",
+        "lens-regime-diverging-desc",
+        "regime-diverging-light",
+        "regime-diverging-object",
         "images-formed-by-lenses-definition",
         "images-formed-by-lenses-formula",
         "apply",
@@ -3426,9 +3519,9 @@
         "../js/quiz-data.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "6d71a97a2356a70dd32d98bce92102e6e90d099aa0fdd745f4839c420cf7f0cb",
-      "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
+      "scriptsSha256": "4f84fad623817527b3cca38af559523412921908e90e9ce9c95f149b6c2efec7",
+      "normalizedContentSha256": "ea4c34f7f42f0d3f10e35b373cd4550bf7c144bf84c892d67ca26e2b219c366e",
+      "normalizedScriptsSha256": "d899b6c510f91b95a8f8cd0b1a3142f8f246ee0a6f23ab854621feb16db887ca",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -3437,12 +3530,14 @@
     },
     "book3/ch07-lenses/19-3.html": {
       "type": "section",
-      "contentSha256": "cab8eb11ba2140255c19fa7b55ff349668feccbe838ca5d3e910af40eeb73111",
+      "contentSha256": "0443aa7e38c2328459c0ca1027f778f1cb31b660123c5ffed9ee64a2c7592e05",
       "ids": [
         "model",
         "graphical-methods-for-lenses-diagram",
         "lens-rays-title",
         "lens-rays-desc",
+        "lens-light-arrow",
+        "lens-object-arrow",
         "graphical-methods-for-lenses-definition",
         "graphical-methods-for-lenses-formula",
         "apply",
@@ -3489,9 +3584,9 @@
         "../js/quiz-data.js",
         "../../js/checks.js"
       ],
-      "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "f8504dd121d6de98f28ef318bf705dc9e6738bc91c2eb913dbb4e3274ebfc471",
-      "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
+      "scriptsSha256": "67a02cff20ac4dfc7f9b70061674d7ea0711542948de57c07dffa4570c50bdd8",
+      "normalizedContentSha256": "56b422a8ff922a5adf86673026e562048f1819eaa22e07053fb44e64636e8aa7",
+      "normalizedScriptsSha256": "0b6d825574b1a2c6824a581b161569878c76089a138af1dddbd30966963425fe",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -3627,11 +3722,13 @@
       "ids": [
         "charges",
         "charges-fig-1",
+        "arr-q",
         "charges-def-1",
         "charges-notes-1",
         "charges-check-1",
         "coulomb",
         "coulomb-fig-1",
+        "arr-r",
         "coulomb-def-1",
         "coulomb-notes-1",
         "coulomb-check-1",
@@ -3659,13 +3756,11 @@
         "../../js/math.js",
         "../js/quiz-data.js",
         "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js",
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "716586770dc41fd7a9b4a24a7f3c3e4d834cdacb299b93be4debd8eaea193e6f",
-      "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
+      "normalizedContentSha256": "a9ada71d5f7b30c7dbccda8e5a55f1007c1768133c2d4c0efe9de8fb06fb3761",
+      "normalizedScriptsSha256": "4fa037146bf8ea615a35073669e66ae179df0812beb4fb6e6b29e8fc3c66541d",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -3975,15 +4070,24 @@
     },
     "book4/ch03-series-parallel-and-internal-resistance/21-3.html": {
       "type": "section",
-      "contentSha256": "18dc8af774d21877160d988cea684a4ed1311c9eb15cdc045101c94989eb9fb5",
+      "contentSha256": "7c871b4450dc6a71a3665a24173c7216484ea9cf83ed862b319a9c175a827ecc",
       "ids": [
         "series-parallel",
         "series-parallel-fig-1",
+        "sp-series-title",
+        "sp-series-desc",
+        "sp-series-arrow",
+        "sp-parallel-title",
+        "sp-parallel-desc",
+        "sp-parallel-arrow",
         "series-parallel-def-1",
         "series-parallel-notes-1",
         "series-parallel-check-1",
         "networks",
         "networks-fig-1",
+        "network-pot-title",
+        "network-pot-desc",
+        "network-current-arrow",
         "networks-def-1",
         "networks-notes-1",
         "networks-check-1",
@@ -4029,13 +4133,11 @@
         "../../js/math.js",
         "../js/quiz-data.js",
         "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js",
         "../js/notes.js"
       ],
-      "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "42329eed4165e286cab89a6a25dfe043f0201fbefa002a037b0b4c96eb49173b",
-      "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
+      "scriptsSha256": "428bfb1c44e74969697033f5c0337f488decdf4d48157869f8381efebf841591",
+      "normalizedContentSha256": "341f1a7aa4f610952f420f22fee4ee62d2d090c78f87b83fd62b200fc9f4474c",
+      "normalizedScriptsSha256": "8d3ec0a8856d6ae06807b69604b44d25474e5018da89a53bab3de30d91c035db",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -4873,13 +4975,11 @@
         "../../js/math.js",
         "../js/quiz-data.js",
         "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js",
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "5eb9df29f26f6a4fc54e507338efbb12c3565feffb6c9dcedb843777d233a026",
-      "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
+      "normalizedContentSha256": "a5066fd66066aec0fc9b672e6cd22f388f3bab4fdf430117bfbb46c315b9b7cb",
+      "normalizedScriptsSha256": "b5963438189be41e049ec2ac7a8a186f6a2d4b35ddb0998c0f11c5b46634ec9b",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -5021,7 +5121,7 @@
         "_local/dse/mc/24/combined.pdf"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "c6390a54bc6ea23f7d86e1f7da0888cd76b7264eecfebb11785861acdcf7a956",
+      "normalizedContentSha256": "bb2ecfd12bf618398bdc441b91fe80315c50846a6cfb8fb1bfef1023dc21398a",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../css/p2n-shell.css",
@@ -5111,7 +5211,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "cd87e347a8bd51f9c2b81ab193a5b611713c9832ab6ae461f496ef93b7d38ed1",
+      "normalizedContentSha256": "eec336b5770eae013547e1c30edd70e54c35ba011c23f4430669427cb544eeaa",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6254,8 +6354,8 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "64620226de347a8119e234a88a57ffecae9662cca28b2355b7adab180b7b0109",
-      "normalizedContentSha256": "eda6ecc70dcba15e8bd1b9a1e55cda5fd11a91664482b95ad0870c8a35122b64",
-      "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
+      "normalizedContentSha256": "043b7a85c821d8631ad66cd07114ce5cb6a72226908e4d229ba296267e7a5d50",
+      "normalizedScriptsSha256": "f5278d8da9327c11ffd71d83b0794f19687a67f4e33c73350cb256addc3b3217",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
@@ -6285,8 +6385,8 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "64620226de347a8119e234a88a57ffecae9662cca28b2355b7adab180b7b0109",
-      "normalizedContentSha256": "25cb2fc80e3b6327b5cfc60d6e197a531b5b23aef118490372699ebce1738a21",
-      "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
+      "normalizedContentSha256": "364dd9a8430362cdceab6329f1a8b8256692f04d1096ffcfef5d8669cc8b4a2e",
+      "normalizedScriptsSha256": "d58dccacf13b1a0b9d116065bedd5e2a64d6297a417e0d1bfc20c43df5c28f14",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
@@ -6317,7 +6417,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "45aada206ac004b1e3dfc2e4cfbabb39684d6adadd6b58514dd499bbe806c1ba",
-      "normalizedContentSha256": "74aa4d4058fd1a332d4f431e66e88623df67b92c10b36dde144e8a069868b969",
+      "normalizedContentSha256": "cd09bc833bd72cf437853211b634f1dd4a2c20d86b118505a5ff93a1c8a7e631",
       "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6401,8 +6501,8 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "45aada206ac004b1e3dfc2e4cfbabb39684d6adadd6b58514dd499bbe806c1ba",
-      "normalizedContentSha256": "f93ad20aff723cd2bb88e4c4ccb72d9f892f5b513769bb1b6a7174183c45cc4c",
-      "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
+      "normalizedContentSha256": "6d3c7d0de01954037f166878276a600e4ca80fb9ee20b6545d3eace481d6d962",
+      "normalizedScriptsSha256": "02365f1c0abaa4e9dce0bcad700b1981dac55d4441b63cc479a708a0fcdc6349",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
@@ -6433,8 +6533,8 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "45aada206ac004b1e3dfc2e4cfbabb39684d6adadd6b58514dd499bbe806c1ba",
-      "normalizedContentSha256": "35db2de9664ca269366de7c3c33cabb2679d9b667c91dc26372709a64a3c666d",
-      "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
+      "normalizedContentSha256": "88148c59e57c3cef50d9fbb13784ad61a57ab31760611f749e02023aa0914f06",
+      "normalizedScriptsSha256": "f172a3d5c257a1fa5740e3bf47055a0b26e896308304d508acbbe99e634b8f29",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
@@ -6576,8 +6676,8 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "45aada206ac004b1e3dfc2e4cfbabb39684d6adadd6b58514dd499bbe806c1ba",
-      "normalizedContentSha256": "f688aff7208b350ea817c3b3ebb5a696e318bef4e2b43c04ac1bd04859edc253",
-      "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
+      "normalizedContentSha256": "4f58fcfc64667ca12c54d264f7fce4ae32eb91bcb7deee9f8b6944cafda257b9",
+      "normalizedScriptsSha256": "c6ec37d90933a9a8778ec89ed38712ae9e55ef42a9f8ee7f5a7e14ea32cb6718",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
@@ -6614,7 +6714,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "45aada206ac004b1e3dfc2e4cfbabb39684d6adadd6b58514dd499bbe806c1ba",
-      "normalizedContentSha256": "d4718f77df814938d0f9abc21c2ddf9b89b51c625e71de1a96b34c3a9b50faa5",
+      "normalizedContentSha256": "dbb069651ace33f5b9de6c9ca8e222ac689bb9f34b913b25d100991339fc7308",
       "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6646,7 +6746,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "45aada206ac004b1e3dfc2e4cfbabb39684d6adadd6b58514dd499bbe806c1ba",
-      "normalizedContentSha256": "3fe814ff7cd1ce069ec84b212f1a91f39b81ae994402a6eb723c84b99a55a528",
+      "normalizedContentSha256": "09f485813dfbb737edcf8ee17637961afaa97a3d01e9c9af31b3302ca522555e",
       "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6839,7 +6939,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "a768f2cb669023df150bc037a9bd988848c6fa76e02e53317eda7c57798c1c33",
-      "normalizedContentSha256": "cc0707869819d3ac65662352e668fb32f5d4353f870418afa19f05ef53a4fd77",
+      "normalizedContentSha256": "6ea2c34334360e2530367084165dbcbc67294d661097248b090c556ca5bd46dd",
       "normalizedScriptsSha256": "9aad3666e58ae5eb0f8d3b9461962276517b496514f6c287f4d43220853ef537",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6963,7 +7063,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "490654c47a77cc19e29e7ce22f2f68c18ca32ebe957b590b09e64bd63391e0c2",
-      "normalizedContentSha256": "ee2c288c19c2c11872cd50501425ac422d16173adc1d71b65befe38decd3a90e",
+      "normalizedContentSha256": "48cdf7c2f50de29cc64628c92729ab497543d7a6c00213aaf58947672e563cd9",
       "normalizedScriptsSha256": "d21c615617001b083edc6629bf47aad05ab90731754cddcdfd105ea10205340b",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7389,7 +7489,7 @@
         "ch03-nanotechnology/index.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "b228f00a173dea810f59d64ce31941a02eade37bd0df2f2d80bbed4a246200d0",
+      "normalizedContentSha256": "bb1881c06dddefd9a678d3a8b9b97242b3ffc25444e9191986c45ae354f327f0",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../css/p2n-shell.css",
@@ -8270,7 +8370,7 @@
         "ch04-different-sources-of-energy/index.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "372d7d4d13dd63ea5c37f9011f27fda24a51a35b7d31232ec209f6707702d578",
+      "normalizedContentSha256": "27eabc3be1b77e6f4d5d860358ee5ed31bd96bcffbcbb05237521cca8e688fc9",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../css/p2n-shell.css",
@@ -8351,7 +8451,7 @@
         "js/scenes.js"
       ],
       "scriptsSha256": "e5a49862f27e147495ba9f8823f6098cdb5ee8aed20ec8f12e60f2347dd6e344",
-      "normalizedContentSha256": "009c489bcaed3bb9007b1db2191e64db53ba279340575e2ed28f092b68d85035",
+      "normalizedContentSha256": "73f19e0f5fd36754e1a028c7fb9b8a61730677fb86724c44331bd77e15c7d14b",
       "normalizedScriptsSha256": "31875d8364f0f161483d3eb783aac368465c2acaace3bc53c4de575b0820ea28",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8424,7 +8524,7 @@
         "js/scenes.js"
       ],
       "scriptsSha256": "e5a49862f27e147495ba9f8823f6098cdb5ee8aed20ec8f12e60f2347dd6e344",
-      "normalizedContentSha256": "a1b1e9ec6732530d9ea4d6196a9d530361199280daeb2196abb1516f50fc670e",
+      "normalizedContentSha256": "e5ff0b3b7ac73d7c7e28a55e4352b3d7cb04de14e5c7e23c78947880e28ad870",
       "normalizedScriptsSha256": "31875d8364f0f161483d3eb783aac368465c2acaace3bc53c4de575b0820ea28",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8502,7 +8602,7 @@
         "../js/stage.js"
       ],
       "scriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
-      "normalizedContentSha256": "1a4ad7fccbf33cfb14dc57845c064aa3a63d2f4c70386eb476320b991198a293",
+      "normalizedContentSha256": "80b64816c9f78f3687c9d29c313b7c2c0be14a94e53d89f121425e180e993b92",
       "normalizedScriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8547,16 +8647,18 @@
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js",
-        "../js/stage.js"
+        "../js/stage.js",
+        "js/medical-trace.js"
       ],
       "scriptsSha256": "312889c81470a85be386b8c86e82af1d1929e355b1bc13f2367e1030c855e9cf",
-      "normalizedContentSha256": "3fc3afa64188b81c500ae6743dfb0a67d7bfc9adf01fbb71ae2a05e354270dc5",
-      "normalizedScriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
+      "normalizedContentSha256": "42d559a47037d5d1b8f5a889e7ad03c47984f5b9d3c547e5820c2023435e3322",
+      "normalizedScriptsSha256": "bd65207d11b38e8847db68df89ae6e259be695d338a4338cca7d8915e4c980c8",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
         "../css/p2n.css",
-        "../../vendor/katex/katex.min.css"
+        "../../vendor/katex/katex.min.css",
+        "css/medical-trace.css"
       ]
     },
     "book9/ch02-non-ionizing-medical-imaging/2-3.html": {
@@ -8585,16 +8687,18 @@
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js",
-        "../js/stage.js"
+        "../js/stage.js",
+        "js/medical-trace.js"
       ],
       "scriptsSha256": "312889c81470a85be386b8c86e82af1d1929e355b1bc13f2367e1030c855e9cf",
-      "normalizedContentSha256": "32e84a5b2ed512b962fd95664bd3dd887942d5bff8e72f6fa417e65d4bde2090",
-      "normalizedScriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
+      "normalizedContentSha256": "e19eeea0173d1872acfb2f72f1d9e08cb553f09939cc09586a8711c80434cb27",
+      "normalizedScriptsSha256": "bd65207d11b38e8847db68df89ae6e259be695d338a4338cca7d8915e4c980c8",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
         "../css/p2n.css",
-        "../../vendor/katex/katex.min.css"
+        "../../vendor/katex/katex.min.css",
+        "css/medical-trace.css"
       ]
     },
     "book9/ch02-non-ionizing-medical-imaging/index.html": {
@@ -8637,7 +8741,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "41156d6bf360a4b84c72e7b4708353522c23de63b1291c2660e47794b94cf3d2",
-      "normalizedContentSha256": "e9713150eb1197b6cbe7eab864230295674c42154abe1afe3c0b3b8d06555bc3",
+      "normalizedContentSha256": "344bb239429f3974545dbaed0ece4a1ef9aef1ae19a274df7ebe692d95fb2269",
       "normalizedScriptsSha256": "1ebe2f25d64cb5af3cef206e8d670494eee0573e60eb16ef5de38d1fc5939311",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8675,7 +8779,7 @@
         "../js/stage.js"
       ],
       "scriptsSha256": "312889c81470a85be386b8c86e82af1d1929e355b1bc13f2367e1030c855e9cf",
-      "normalizedContentSha256": "2840cf46790527a7fd6bcf108f0de08fbf9b9c518a044fbc85e4b13ced5fc526",
+      "normalizedContentSha256": "4a8fddffb119507b04a4df422b44f1ffb27624b8862a76d263fff97b3b0b4240",
       "normalizedScriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8706,16 +8810,18 @@
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js",
-        "../js/stage.js"
+        "../js/stage.js",
+        "js/ct-motion.js"
       ],
       "scriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
-      "normalizedContentSha256": "414de555fca7b0b14e59c134ffea44fa56dedbcb5cc5e009daf8e2fc0518a104",
-      "normalizedScriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
+      "normalizedContentSha256": "5f7d94139cc5a57566fb50ec5e3f4cd9e8c1a5ad5dc4a37e5cdb7c8afa63fec1",
+      "normalizedScriptsSha256": "b08e5e8b3c09c1f4e1d185db039f93da0bae75df875456dc5ea1397429734035",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../css/notes.css",
         "../css/p2n.css",
-        "../../vendor/katex/katex.min.css"
+        "../../vendor/katex/katex.min.css",
+        "css/ct-motion.css"
       ]
     },
     "book9/ch03-ionizing-medical-imaging/3-3.html": {
@@ -8872,7 +8978,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "41156d6bf360a4b84c72e7b4708353522c23de63b1291c2660e47794b94cf3d2",
-      "normalizedContentSha256": "59922441cffb4ff354d048acdfb365893aa6fdaf16881bfd921ba9832b089642",
+      "normalizedContentSha256": "07bfdbe429b27e233365e6352eda99f2321bd2238016eeee05b83fd8e0de3217",
       "normalizedScriptsSha256": "1ebe2f25d64cb5af3cef206e8d670494eee0573e60eb16ef5de38d1fc5939311",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8891,7 +8997,7 @@
         "ch03-ionizing-medical-imaging/index.html"
       ],
       "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "c70d8b17d39eb5f9ecfd4ff17b78f315d755cdba733674b047e44559e489c85b",
+      "normalizedContentSha256": "3efaa3f6df53f26bff9ce516424960a85a60652c0a56e8a3c7cebf61a1159d1c",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../css/p2n-shell.css",

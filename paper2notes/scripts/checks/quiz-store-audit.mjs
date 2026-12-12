@@ -10,14 +10,15 @@
         naturalWidth 0, so the student sees a broken image where the question
         should be.
         Chapter pages reference crops as ../_local/dse/<kind>/<section>/<file>.
-        notes/_local/ is gitignored and the Cloud Run image fills it at build
-        time (deploy/cloudrun/Dockerfile copies notes/dse/* into _local/dse),
-        so the tracked file that must exist is the notes/dse/ one. This check
-        resolves the src through that same mapping.
+        notes/_local/ is gitignored, and the Cloud Run image serves those URLs
+        from the single hash-verified notes/dse/ tree (nginx.conf rewrites
+        /_local/dse/* and /book<N>/_local/dse/* to /dse/*), so the file that
+        must exist is the notes/dse/ one. This check resolves the src through
+        that same mapping.
 
      2. dse-mc-key-not-in-store / dse-mc-key-unsupported /
         dse-mc-key-disagrees-with-store
-        A quizKeys entry that paper2db/qb-web-ui-staging/dse-mc/index.json
+        A quizKeys entry that paper2db/metadata/qb-catalog/dse-mc/index.json
         does not back: no record, answer.missing = true, answer.option null, or
         an option/percentage that differs from the store. The store is derived
         from paper2db/paper/ans/<year>ans.pdf, so the page must follow it and
@@ -36,12 +37,13 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { manifestPathSet } from "../build/fetch-public-crops.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = resolve(HERE, "..", "..", "..");
 export const NOTES_DIR = join(REPO_ROOT, "paper2notes", "notes");
 export const DSE_DIR = join(NOTES_DIR, "dse");
-export const MC_STORE = join(REPO_ROOT, "paper2db", "qb-web-ui-staging", "dse-mc", "index.json");
+export const MC_STORE = join(REPO_ROOT, "paper2db", "metadata", "qb-catalog", "dse-mc", "index.json");
 const SKIP = new Set(["_local", "vendor", "lib", "crops", "css", "data", "js", "_source"]);
 
 /* ---------- tiny HTML helpers (shared with quiz-audit.mjs) ---------- */
@@ -108,8 +110,8 @@ export function quizKeys(scriptHtml) {
 /* ---------- rule 1: the crop a slide points at must be published ---------- */
 
 /* notes/book5/_local/dse/mc/25/pp_q35.png -> notes/dse/mc/25/pp_q35.png.
-   That is the file the Docker image copies into place, so it is the one that
-   has to be committed. A src outside any _local/dse/ path is checked as-is. */
+   That is the file the image serves through the nginx rewrite, so it is the one
+   that has to exist. A src outside any _local/dse/ path is checked as-is. */
 export function trackedCrop(pageFile, src, notesDir = NOTES_DIR) {
   const abs = resolve(dirname(pageFile), src.split(/[?#]/)[0]);
   const parts = relative(notesDir, abs).split(sep).filter(Boolean);
@@ -173,6 +175,7 @@ export function auditAgainstStore({ notesDir = NOTES_DIR, storePath = MC_STORE, 
   }
   const store = loadStore(storePath);
   const storePath_ = relative(root, storePath);
+  const manifestPaths = manifestPathSet(root);
 
   /* rule 1 */
   let slides = 0;
@@ -186,11 +189,13 @@ export function auditAgainstStore({ notesDir = NOTES_DIR, storePath = MC_STORE, 
       }
       if (/^(https?:)?\/\//.test(slide.src) || slide.src.startsWith("data:")) continue;
       const tracked = trackedCrop(file, slide.src, notesDir);
-      if (!existsSync(tracked)) {
+      const trackedRel = relative(root, tracked).split(sep).join("/");
+      const inManifest = manifestPaths ? manifestPaths.has(trackedRel) : false;
+      if (!existsSync(tracked) && !inManifest) {
         problems.push({
           kind: "dse-slide-image-missing",
           where: rel,
-          detail: `slide ${slide.id} points at ${slide.src}, but ${relative(root, tracked)} is not published`,
+          detail: `slide ${slide.id} points at ${slide.src}, but ${trackedRel} is not published (missing on disk and in public-crops.manifest.json)`,
         });
       }
     }

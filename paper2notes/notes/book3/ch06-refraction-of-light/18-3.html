@@ -6,6 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>18.3 Total internal reflection</title>
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css"><link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<style>
+#total-internal-reflection-diagram [data-tir-print] { display: none; }
+@media print {
+  #total-internal-reflection-diagram [data-tir-screen-visual],
+  #total-internal-reflection-diagram [data-tir-controls],
+  #total-internal-reflection-diagram [data-tir-screen-status] { display: none !important; }
+  #total-internal-reflection-diagram [data-tir-print] { display: block !important; }
+}
+</style>
 </head>
 <body>
 <header class="p2n-top" data-book="book3">
@@ -15,13 +24,182 @@
 <main class="p2n-page-frame p2n-page-frame--section">
 <p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 6.3</p><h1>Total internal reflection</h1><p class="lede">Total internal reflection needs travel from higher to lower refractive index and incidence above the critical angle; sin C = n₂/n₁.</p>
 <nav aria-label="Ideas on this page"><ul class="idea-jump"><li><a href="#model"><b>A</b>Model and key relation</a></li><li><a href="#apply"><b>B</b>Apply the idea</a></li></ul></nav>
-<section class="idea" id="model"><header><h2><span class="sec-num">A</span>Core model: Total internal reflection</h2></header><figure class="fig" id="total-internal-reflection-diagram"><svg class="visual" viewBox="0 0 640 230" role="img" aria-labelledby="refraction-ray-title refraction-ray-desc"><title id="refraction-ray-title">Refraction at a boundary</title><desc id="refraction-ray-desc">A ray enters a slower, higher-index medium and bends towards the normal.</desc><rect width="640" height="230" fill="white"/><line x1="55" y1="115" x2="585" y2="115" stroke="var(--muted)" stroke-width="2"/><line x1="320" y1="35" x2="320" y2="205" stroke="var(--muted)" stroke-dasharray="6 5"/><line x1="170" y1="45" x2="320" y2="115" stroke="var(--accent)" stroke-width="4"/><line x1="320" y1="115" x2="410" y2="195" stroke="var(--mark)" stroke-width="4"/><text x="210" y="75" font-size="16" fill="var(--ink)">incident ray</text><text x="360" y="180" font-size="16" fill="var(--ink)">refracted ray</text><text x="330" y="55" font-size="15" fill="var(--muted)">normal</text><text x="430" y="80" font-size="16" fill="var(--ink)">boundary</text><text x="330" y="140" font-size="15" fill="var(--muted)">slower medium</text></svg><figcaption>Total internal reflection needs travel from higher to lower refractive index and incidence above the critical angle; sin C = n₂/n₁.</figcaption></figure><div class="def" id="total-internal-reflection-definition"><span class="tag">Key idea</span><p>Total internal reflection needs travel from higher to lower refractive index and incidence above the critical angle; sin C = n₂/n₁.</p></div><div class="eq" id="total-internal-reflection-formula"><p>sin C = n₂/n₁  (n₁ &gt; n₂)</p><p>C is the critical angle; total internal reflection requires incidence greater than C.</p></div></section>
+<section class="idea" id="model"><header><h2><span class="sec-num">A</span>Core model: Total internal reflection</h2></header><figure class="fig" id="total-internal-reflection-diagram" data-tir-state="above">
+  <div class="visual svg-fig" data-tir-screen-visual>
+    <svg viewBox="0 0 480 320" data-tir-visual role="img" aria-labelledby="refraction-ray-title refraction-ray-desc">
+      <title id="refraction-ray-title">Total internal reflection at a glass-air boundary</title>
+      <desc id="refraction-ray-desc">Light in glass of refractive index 1.50 strikes its boundary with air of index 1.00 at 55 degrees, above the 41.8 degree critical angle. It reflects entirely in glass; there is no refracted ray.</desc>
+      <defs>
+        <marker id="tir-ray-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+          <path d="M1 1L9 5L1 9Z" fill="var(--fig-energy,#C89A10)"/>
+        </marker>
+      </defs>
+      <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+        <text x="24" y="30">Air · n₂ = 1.00</text>
+        <text x="24" y="178">Glass · n₁ = 1.50</text>
+        <text x="456" y="30" text-anchor="end">C ≈ 41.8°</text>
+        <text x="250" y="52" font-size="14">normal</text>
+      </g>
+      <path d="M22 150H458" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M240 54V308" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <g fill="none" stroke="var(--fig-energy,#C89A10)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#tir-ray-arrow)">
+        <path data-tir-ray="incident" d="M120.4 233.7L180.2 191.9L240 150"/>
+        <path data-tir-ray="reflected" d="M240 150L299.8 191.9L359.6 233.7"/>
+      </g>
+      <g fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="1.5" stroke-linecap="round">
+        <path data-tir-arc="i" d="M240 188A38 38 0 0 1 208.9 171.8"/>
+      </g>
+      <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+        <text data-tir-label="incident" x="112.4" y="253.7" text-anchor="end">incident</text>
+        <text data-tir-label="reflected" x="367.6" y="253.7">reflected</text>
+        <text data-tir-label="i" x="216" y="200" font-family="Georgia, serif" font-style="italic">i</text>
+      </g>
+      <g data-tir-transmitted visibility="hidden">
+        <path data-tir-ray="refracted" d="M240 150L313 150L386 150" fill="none" stroke="var(--fig-energy,#C89A10)" stroke-width="4" stroke-linecap="round" marker-mid="url(#tir-ray-arrow)"/>
+        <path data-tir-arc="r" d="M240 112A38 38 0 0 1 278 150" fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="1.5" stroke-linecap="round"/>
+        <text data-tir-label="r" x="276" y="117" fill="var(--fig-ink,#17212B)" font-family="Georgia, serif" font-size="16" font-weight="700" font-style="italic">r</text>
+        <text data-tir-label="refracted" x="313" y="137" fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">refracted</text>
+      </g>
+    </svg>
+  </div>
+  <div class="visual svg-fig" data-tir-print>
+    <svg viewBox="0 0 480 320" data-tir-print-visual role="img" aria-labelledby="tir-print-title tir-print-desc">
+      <title id="tir-print-title">Total internal reflection above the critical angle</title>
+      <desc id="tir-print-desc">Light in glass of refractive index 1.50 strikes its boundary with air of index 1.00 at 55 degrees, above the 41.8 degree critical angle. It reflects entirely in glass; there is no refracted ray.</desc>
+      <defs>
+        <marker id="tir-print-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+          <path d="M1 1L9 5L1 9Z" fill="var(--fig-energy,#C89A10)"/>
+        </marker>
+      </defs>
+      <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+        <text x="24" y="30">Air · n₂ = 1.00</text>
+        <text x="24" y="178">Glass · n₁ = 1.50</text>
+        <text x="456" y="30" text-anchor="end">C ≈ 41.8°</text>
+        <text x="250" y="52" font-size="14">normal</text>
+      </g>
+      <path d="M22 150H458" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M240 54V308" fill="none" stroke="var(--fig-guide,#B9B2A1)" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <g fill="none" stroke="var(--fig-energy,#C89A10)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#tir-print-arrow)">
+        <path d="M120.4 233.7L180.2 191.9L240 150"/>
+        <path d="M240 150L299.8 191.9L359.6 233.7"/>
+      </g>
+      <g fill="none" stroke="var(--fig-ink,#17212B)" stroke-width="1.5" stroke-linecap="round">
+        <path d="M240 188A38 38 0 0 1 208.9 171.8"/>
+      </g>
+      <g fill="var(--fig-ink,#17212B)" font-family="Nunito, system-ui, sans-serif" font-size="16" font-weight="700">
+        <text x="112.4" y="253.7" text-anchor="end">incident</text>
+        <text x="367.6" y="253.7">reflected</text>
+        <text x="216" y="200" font-family="Georgia, serif" font-style="italic">i</text>
+      </g>
+      </svg>
+  </div>
+  <figcaption>Compare refraction, a grazing ray and total internal reflection.</figcaption>
+  <div data-tir-controls hidden>
+    <div class="row" role="group" aria-label="Incidence compared with the critical angle">
+      <span class="row-label">Incidence</span>
+      <button type="button" data-tir-case="below" aria-pressed="false" aria-label="Incidence below the critical angle">i &lt; C</button>
+      <button type="button" data-tir-case="critical" aria-pressed="false" aria-label="Incidence equal to the critical angle">i = C</button>
+      <button type="button" data-tir-case="above" aria-pressed="true" aria-label="Incidence above the critical angle">i &gt; C</button>
+    </div>
+  </div>
+  <div class="row" role="status" data-tir-screen-status>
+    <span class="readout" data-tir-incidence>i = 55°</span>
+    <span class="readout" data-tir-refraction>No refracted ray</span>
+    <span data-tir-outcome>Total internal reflection</span>
+  </div>
+  <div data-tir-print>
+    <p><b>Below C:</b> i = 30°, r ≈ 48.6°. Refraction and partial reflection.</p>
+    <p><b>At C ≈ 41.8°:</b> r = 90°. The refracted ray lies along the boundary.</p>
+    <p><b>Above C (shown):</b> i = 55°. Total internal reflection, with no refracted ray.</p>
+  </div>
+</figure><div class="def" id="total-internal-reflection-definition"><span class="tag">Key idea</span><p>Total internal reflection needs travel from higher to lower refractive index and incidence above the critical angle; sin C = n₂/n₁.</p></div><div class="eq" id="total-internal-reflection-formula"><p>sin C = n₂/n₁  (n₁ &gt; n₂)</p><p>C is the critical angle; total internal reflection requires incidence greater than C.</p></div></section>
 <section class="idea" id="apply"><header><h2><span class="sec-num">B</span>Apply it carefully</h2></header><details class="worked" id="total-internal-reflection-example" open><summary>Worked example</summary><div class="worked-body"><h3>For glass-to-air, take n₁ = 1.5 and n₂ = 1.0.</h3><p>sin C = 1.0/1.5, so C ≈ 41.8°. Incidence greater than this gives total internal reflection.</p></div></details><div class="tip" id="total-internal-reflection-tip"><span class="tag">Common mix-up</span><p>State the condition that applies here, then distinguish the ray, wave pattern and particle motion.</p></div><div class="check" id="total-internal-reflection-check" data-check="mc" data-answer="D"><h3>Quick check</h3><p>Light travels from glass into air. Its incidence angle exceeds the critical angle. What happens?</p><div class="choices"><button type="button" data-choice="A">It refracts along the boundary</button><button type="button" data-choice="B">It speeds up and stops</button><button type="button" data-choice="C">It is absorbed completely</button><button type="button" data-choice="D">It undergoes total internal reflection</button></div><p class="feedback"></p><div class="explain" hidden><p><b>D</b>. The higher-to-lower index condition and i &gt; C produce total internal reflection.</p></div></div></div></section>
 <section class="section-dse lo-quiz" id="dse-mc" aria-labelledby="dse-mc-heading" data-quiz="mc" data-quiz-pdf="../../_local/dse/mc/18/combined.pdf" data-quiz-section-pdf="../../_local/dse/mc/18/18.3.pdf"><header><span class="sec-num">MC</span><h2 id="dse-mc-heading">Past-paper MC</h2></header><div class="quiz-slides"><article class="quiz-slide" id="dse-mc-2021-13"><h3>HKDSE 2021/13 MC</h3><figure class="dse-paper"><figcaption>2021/13 · MC</figcaption><a href="../../_local/dse/mc/18/2021_q13.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/18/2021_q13.png" alt="HKDSE 2021 question 13, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2016-17" hidden><h3>HKDSE 2016/17 MC</h3><figure class="dse-paper"><figcaption>2016/17 · MC</figcaption><a href="../../_local/dse/mc/18/2016_q17.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/18/2016_q17.png" alt="HKDSE 2016 question 17, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2023-16" hidden><h3>HKDSE 2023/16 MC</h3><figure class="dse-paper"><figcaption>2023/16 · MC</figcaption><a href="../../_local/dse/mc/18/2023_q16.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/18/2023_q16.png" alt="HKDSE 2023 question 16, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2024-14" hidden><h3>HKDSE 2024/14 MC</h3><figure class="dse-paper"><figcaption>2024/14 · MC</figcaption><a href="../../_local/dse/mc/18/2024_q14.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/18/2024_q14.png" alt="HKDSE 2024 question 14, MC" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-mc-2025-14" hidden><h3>HKDSE 2025/14 MC</h3><figure class="dse-paper"><figcaption>2025/14 · MC</figcaption><a href="../../_local/dse/mc/18/2025_q14.png" target="_blank" rel="noopener"><img src="../../_local/dse/mc/18/2025_q14.png" alt="HKDSE 2025 question 14, MC" loading="lazy"></a></figure></article></div><div class="quiz-nav"><button type="button" data-quiz-prev>Prev</button><p class="quiz-status" aria-live="polite"></p><button type="button" data-quiz-next>Next</button></div></section>
 <section class="section-dse lo-quiz" id="dse-lq" aria-labelledby="dse-lq-heading" data-quiz="lq" data-quiz-pdf="../../_local/dse/lq/18/combined.pdf" data-quiz-section-pdf="../../_local/dse/lq/18/18.3.pdf"><header><span class="sec-num">LQ</span><h2 id="dse-lq-heading">Past-paper LQ</h2></header><div class="quiz-slides"><article class="quiz-slide" id="dse-lq-2017-7"><h3>HKDSE 2017/7 LQ</h3><figure class="dse-paper"><figcaption>2017/7 · LQ</figcaption><a href="../../_local/dse/lq/18/2017-q7.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/18/2017-q7.png" alt="HKDSE 2017 question 7, LQ" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-lq-2026-10" hidden><h3>HKDSE 2026/10 LQ</h3><figure class="dse-paper"><figcaption>2026/10 · LQ</figcaption><a href="../../_local/dse/lq/18/2026-q10.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/18/2026-q10.png" alt="HKDSE 2026 question 10, LQ" loading="lazy"></a></figure></article><article class="quiz-slide" id="dse-lq-2014-5" hidden><h3>HKDSE 2014/5 LQ</h3><figure class="dse-paper"><figcaption>2014/5 · LQ</figcaption><a href="../../_local/dse/lq/18/2014-q5.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/18/2014-q5.png" alt="HKDSE 2014 question 5, LQ" loading="lazy"></a></figure><details class="lq-answer"><summary>Show marking scheme</summary><a href="../../_local/dse/lq/18/2014-q5-ans.png" target="_blank" rel="noopener"><img src="../../_local/dse/lq/18/2014-q5-ans.png" alt="Marking scheme for HKDSE 2014 question 5" loading="lazy"></a></details></article></div><div class="quiz-nav"><button type="button" data-quiz-prev>Prev</button><p class="quiz-status" aria-live="polite"></p><button type="button" data-quiz-next>Next</button></div></section>
 <p class="pager"><a href="index.html">← Chapter map</a> · <a href="../index.html">Book 3 contents</a></p><p class="next"><a href="18-2.html">← Previous</a> · <a href="18-4.html">Next: 6.4 →</a></p>
 </main>
 <script src="../../vendor/katex/katex.min.js"></script><script src="../../vendor/katex/auto-render.min.js"></script><script src="../../js/math.js"></script><script src="../js/quiz-data.js"></script><script src="../../js/checks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var figure = document.getElementById("total-internal-reflection-diagram");
+  if (!figure) return;
+  var controls = figure.querySelector("[data-tir-controls]");
+  var buttons = Array.from(controls.querySelectorAll("[data-tir-case]"));
+  var n1 = 1.5, n2 = 1.0;
+  var critical = Math.asin(n2 / n1);
+  var cx = 240, cy = 150, L = 146, R = 38;
+  var origin = [cx, cy];
+  var radians = function (degrees) { return degrees * Math.PI / 180; };
+  var fixed = function (value) { return Number(value.toFixed(2)); };
+  var point = function (x, y) { return fixed(x) + " " + fixed(y); };
+  // A midpoint marker shows the direction of energy travel on every ray.
+  function ray(from, to) {
+    return "M" + point(from[0], from[1]) + "L" +
+      point((from[0] + to[0]) / 2, (from[1] + to[1]) / 2) +
+      "L" + point(to[0], to[1]);
+  }
+  function setRay(name, from, to) {
+    figure.querySelector('[data-tir-ray="' + name + '"]').setAttribute("d", ray(from, to));
+  }
+  function label(name, x, y) {
+    var node = figure.querySelector('[data-tir-label="' + name + '"]');
+    node.setAttribute("x", fixed(x)); node.setAttribute("y", fixed(y));
+  }
+  function angleText(value) {
+    return Number((value * 180 / Math.PI).toFixed(1)) + "°";
+  }
+  function select(state) {
+    var i = state === "below" ? radians(30) : state === "critical" ? critical : radians(55);
+    var isAbove = state === "above", isCritical = state === "critical";
+    var start = [cx - L * Math.sin(i), cy + L * Math.cos(i)];
+    var reflected = [cx + L * Math.sin(i), cy + L * Math.cos(i)];
+    setRay("incident", start, origin);
+    setRay("reflected", origin, reflected);
+    // Below C, some light still reflects. Use a finer ray, not a quantitative intensity scale.
+    figure.querySelector('[data-tir-ray="reflected"]').setAttribute("stroke-width", state === "below" ? "2.5" : "4");
+    label("incident", start[0] - 8, start[1] + 20);
+    label("reflected", reflected[0] + 8, reflected[1] + 20);
+    var iEnd = point(cx - R * Math.sin(i), cy + R * Math.cos(i));
+    figure.querySelector('[data-tir-arc="i"]').setAttribute("d", "M" + point(cx, cy + R) + "A38 38 0 0 1 " + iEnd);
+    label("i", cx - (R + 13) * Math.sin(i / 2), cy + (R + 13) * Math.cos(i / 2) + 5);
+    var transmitted = figure.querySelector("[data-tir-transmitted]");
+    transmitted.setAttribute("visibility", isAbove ? "hidden" : "visible");
+    var iLabel = "i = " + angleText(i);
+    var rLabel, outcome;
+    if (isAbove) {
+      rLabel = "No refracted ray"; outcome = "Total internal reflection";
+    } else {
+      // Snell's law: n1 sin(i) = n2 sin(r). At C, r = 90° exactly.
+      var r = isCritical ? Math.PI / 2 : Math.asin((n1 / n2) * Math.sin(i));
+      var end = [cx + L * Math.sin(r), cy - L * Math.cos(r)];
+      setRay("refracted", origin, end);
+      var rEnd = point(cx + R * Math.sin(r), cy - R * Math.cos(r));
+      figure.querySelector('[data-tir-arc="r"]').setAttribute("d", "M" + point(cx, cy - R) + "A38 38 0 0 1 " + rEnd);
+      label("r", cx + (R + 13) * Math.sin(r / 2), cy - (R + 13) * Math.cos(r / 2));
+      label("refracted", isCritical ? cx + L / 2 : end[0] + 8, isCritical ? cy - 13 : end[1] + 5);
+      rLabel = "r = " + angleText(r);
+      outcome = isCritical ? "Refracted ray along the boundary" : "Refraction and partial reflection";
+      if (isCritical) iLabel = "i = C ≈ " + angleText(critical);
+    }
+    figure.querySelector("[data-tir-incidence]").textContent = iLabel;
+    figure.querySelector("[data-tir-refraction]").textContent = rLabel;
+    figure.querySelector("[data-tir-outcome]").textContent = outcome;
+    figure.querySelector("#refraction-ray-desc").textContent =
+      "Light approaches the glass-air boundary from glass (index 1.50) towards air (index 1.00). " +
+      iLabel + "; " + rLabel + ". " + outcome + ". The critical angle is " + angleText(critical) + ".";
+    figure.dataset.tirState = state;
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.tirCase === state));
+    });
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () { select(button.dataset.tirCase); });
+  });
+  select("above");
+  controls.hidden = false;
+})();
+</script>
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="5a7f86">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">5a7f86</code> <span class="deploy-commit-subject">wip(book3): scaffold, intake transcripts, Chapter 13 pages and DSE crops</span></footer>
 <script src="../../js/path-picker.js" data-manifest="../../js/path-manifest.json" data-current="book3/ch06-refraction-of-light/18-3.html" defer></script>
 </body>

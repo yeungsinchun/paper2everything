@@ -1,7 +1,7 @@
 /* Book 8-specific visual rules retained while common styles move to notes/css/notes.css. */
 
 /* Book 8 notes: one stylesheet for the book map, every chapter page and the summaries.
-   Copied from the Book 5 sheet (the PRD section 6 reference) with the Book 5-only
+   Copied from the Book 5 sheet with the Book 5-only
    figure rules dropped; Book 8 additions are at the end, after "Book 8 components".
    Document look: flat paper, serif headings, numbered sections, captioned figures,
    definition / formula / worked-example / exam-tip blocks, explained concept checks. */
@@ -618,7 +618,6 @@ figure.fig figcaption b {
   cursor: pointer;
 }
 
-.stage .stage-replay::before { content: "↻ "; color: var(--accent); }
 .stage .stage-replay:hover { border-color: var(--accent); background: var(--accent-soft); }
 .stage .stage-replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stage canvas.scene-canvas.tall { height: 400px; }
@@ -1502,14 +1501,6 @@ figure.fig figcaption b {
   box-shadow: var(--edge);
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast), background var(--dur-fast);
 }
-.stage .stage-replay::before {
-  content: "";
-  width: 1.1em;
-  height: 1.1em;
-  background: var(--teal-600);
-  -webkit-mask: url("https://unpkg.com/lucide-static@0.468.0/icons/rotate-ccw.svg") center/contain no-repeat;
-  mask: url("https://unpkg.com/lucide-static@0.468.0/icons/rotate-ccw.svg") center/contain no-repeat;
-}
 .stage .stage-replay:hover { background: var(--teal-50); border-color: var(--teal-300); }
 .stage .stage-replay:active { transform: translateY(3px); box-shadow: none; }
 
@@ -1860,7 +1851,7 @@ h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
   --b8-hot: var(--fig-force);
 }
 
-/* Quick digest: what to remember from this page (PRD 6.8.1). */
+/* Quick digest: what to remember from this page. */
 .quick-digest > div {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
@@ -1881,7 +1872,7 @@ h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
 ol.points { margin: 0.6rem 0; padding-left: 1.4rem; }
 ol.points li { margin: 0.22rem 0; }
 
-/* Section anchors: one chip per idea; the idea in view is marked (PRD 6.8.2). */
+/* Section anchors: one chip per idea; the idea in view is marked. */
 .idea-chips {
   display: flex;
   gap: var(--space-2);
@@ -1955,7 +1946,7 @@ figure.fig > .visual.svg-fig { max-width: 560px; }
 .readouts { display: flex; flex-wrap: wrap; gap: var(--space-2); max-width: 720px; margin: var(--space-3) auto 0; }
 .readouts .readout b { margin-right: 6px; font: 600 var(--text-sm)/1.3 var(--font-body); color: var(--ink-2); }
 
-/* Worked example: the question is in view, the solution opens on demand (PRD 6.8.5). */
+/* Worked example: the question is in view, the solution opens on demand. */
 .worked > details { margin: var(--space-2) 0 0; }
 .worked > details > summary {
   display: inline-flex;
@@ -1974,7 +1965,7 @@ figure.fig > .visual.svg-fig { max-width: 560px; }
 .worked > details[open] > summary { margin-bottom: var(--space-2); }
 .worked .answer { margin-top: var(--space-2); font-weight: 700; color: var(--teal-700); }
 
-/* Summary pages: one line per definition (PRD 6.8.4). */
+/* Summary pages: one line per definition. */
 dl.defs { display: grid; grid-template-columns: minmax(9rem, max-content) minmax(0, 1fr); gap: 0; margin: var(--space-3) 0; border: var(--border-w) solid var(--line); border-radius: var(--radius-md); background: var(--card); overflow: hidden; }
 dl.defs dt, dl.defs dd { margin: 0; padding: 10px var(--space-3); border-bottom: var(--border-w) solid var(--line-soft); font-size: var(--text-sm); }
 dl.defs dt { font-weight: 800; background: var(--paper); }

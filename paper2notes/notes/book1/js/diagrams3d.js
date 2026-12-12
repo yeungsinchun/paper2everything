@@ -1,6 +1,6 @@
 /* Book 1 stage runner, shared by every chapter.
 
-   Markup (PRD 6.5):
+   Markup:
      <figure class="fig" id="...">
        <div class="visual play stage" id="x-vis" data-autoplay data-scene="name">
          <canvas class="scene-canvas" aria-label="what the figure shows"></canvas>
@@ -29,9 +29,13 @@
 
   var builders = {};
   var live = [];
+  var motionQuery = null;
   var reduceMotion = false;
+  var printing = false;
+  var canObserve = typeof IntersectionObserver === "function";
   try {
-    reduceMotion = global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    motionQuery = global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)");
+    reduceMotion = !!(motionQuery && motionQuery.matches);
   } catch (err) { reduceMotion = false; }
 
   /* Design-system figure palette (design-system tokens). One colour, one meaning. */
@@ -387,13 +391,26 @@
       ctx: ctx,
       scene: scene,
       t: 0,
+      paintedAt: 0,
       playing: false,
-      visible: false,
+      visible: !canObserve,
       last: 0,
       raf: 0,
       lastStart: -1e9
     };
     live.push(state);
+
+    var replay = host.querySelector(".stage-replay");
+    if (replay && !scene.duration) {
+      replay.parentNode.removeChild(replay);
+      replay = null;
+    }
+
+    function showReplay(show) {
+      if (replay) {
+        replay.hidden = !show;
+      }
+    }
 
     function paint(t) {
       if (mode === "2d") {
@@ -404,8 +421,8 @@
       }
       scene.draw(t);
       if (mode === "3d" && ctx.gfx) ctx.gfx.render();
+      state.paintedAt = t;
     }
-    state.paint = paint;
 
     function frame(now) {
       state.raf = 0;
@@ -418,6 +435,7 @@
         state.playing = false;
         paint(state.t);
         host.classList.add("is-done");
+        showReplay(!reduceMotion);
         return;
       }
       paint(state.t);
@@ -425,12 +443,17 @@
     }
 
     function play(fromStart) {
-      if (scene.still) { paint(state.t); return; }
-      if (reduceMotion) { paint(scene.settle != null ? scene.settle : 0); return; }
-      if (fromStart) { state.t = 0; host.classList.remove("is-done"); }
-      if (scene.duration && state.t >= scene.duration) { paint(state.t); return; }
+      if (scene.still) { state.redraw(); return; }
+      if (reduceMotion || printing) { settle(false); return; }
+      if (fromStart) {
+        state.t = 0;
+        state.lastStart = global.performance.now();
+        host.classList.remove("is-done");
+      }
+      if (scene.duration && state.t >= scene.duration) { paint(state.t); showReplay(true); return; }
       state.playing = true;
       state.last = global.performance.now();
+      showReplay(false);
       if (!state.raf) state.raf = global.requestAnimationFrame(frame);
     }
 
@@ -439,24 +462,41 @@
       if (state.raf) { global.cancelAnimationFrame(state.raf); state.raf = 0; }
     }
 
-    state.play = play;
-    state.pause = pause;
-    state.redraw = function () { paint(reduceMotion && scene.settle != null ? scene.settle : state.t); };
+    // Keep the actual teaching still on screen through resizes and control changes.
+    // Reset the playback clock separately so a later replay starts at the beginning.
+    function settle(allowReplay) {
+      pause();
+      state.t = 0;
+      state.lastStart = -1e9;
+      host.classList.remove("is-done");
+      paint(scene.settle != null ? scene.settle : (scene.duration || 0));
+      showReplay(allowReplay && !reduceMotion && !printing);
+    }
 
-    /* First paint is the settled frame, so the box is never empty before it plays. */
-    paint(scene.settle != null ? scene.settle : 0);
+    state.redraw = function () { paint(state.paintedAt); };
+    state.motionChanged = function () {
+      if (scene.still) return;
+      settle(!canObserve);
+      if (!reduceMotion && !printing && canObserve && state.visible) play(true);
+    };
+    state.beforePrint = function () {
+      if (ctx.gfx) ctx.gfx.resize();
+      settle(false);
+    };
+    state.afterPrint = function () {
+      if (ctx.gfx) ctx.gfx.resize();
+      if (!scene.still && !scene.duration && !reduceMotion && canObserve && state.visible) play(true);
+      else settle(true);
+    };
 
-    var replay = host.querySelector(".stage-replay");
+    /* First paint is the teaching still. Without viewport observation, wait for Replay
+       rather than starting any continuous or finite animation automatically. */
+    settle(!canObserve);
     if (replay) {
-      if (!scene.duration) {
-        replay.parentNode.removeChild(replay);
-      } else {
-        replay.addEventListener("click", function () {
-          pause();
-          if (reduceMotion) { paint(scene.settle != null ? scene.settle : scene.duration); return; }
-          play(true);
-        });
-      }
+      replay.addEventListener("click", function () {
+        pause();
+        play(true);
+      });
     }
 
     host.addEventListener("stage-set", function (ev) {
@@ -464,11 +504,8 @@
       if (!state.playing) state.redraw();
     });
 
-    if (typeof IntersectionObserver !== "function") {
-      state.visible = true;
-      play(true);
-      return;
-    }
+    // Track visibility even if the preference currently suppresses motion.
+    if (!canObserve) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var on = entry.isIntersecting && entry.intersectionRatio >= 0.35;
@@ -477,7 +514,6 @@
         if (on) {
           var now = global.performance.now();
           var restart = !!scene.duration && now - state.lastStart > 1200;
-          if (restart) state.lastStart = now;
           play(restart || state.t === 0);
         } else {
           pause();
@@ -502,13 +538,26 @@
     }, 80);
   });
 
-  /* Print and PDF export use the readable settled frame of every figure. */
+  /* Listen for preference changes, without reloading the lesson. */
+  if (motionQuery) {
+    var motionChanged = function (event) {
+      var next = !!event.matches;
+      if (next === reduceMotion) return;
+      reduceMotion = next;
+      live.forEach(function (s) { s.motionChanged(); });
+    };
+    if (motionQuery.addEventListener) motionQuery.addEventListener("change", motionChanged);
+    else if (motionQuery.addListener) motionQuery.addListener(motionChanged);
+  }
+
+  /* Print and PDF export use the readable teaching still of every figure. */
   global.addEventListener("beforeprint", function () {
-    live.forEach(function (s) {
-      s.pause();
-      if (s.ctx.gfx) s.ctx.gfx.resize();
-      s.paint(s.scene.settle != null ? s.scene.settle : s.t);
-    });
+    printing = true;
+    live.forEach(function (s) { s.beforePrint(); });
+  });
+  global.addEventListener("afterprint", function () {
+    printing = false;
+    live.forEach(function (s) { s.afterPrint(); });
   });
 
   /* Sliders and step buttons: <input data-stage-ctrl="x-vis" data-key="mass"> or

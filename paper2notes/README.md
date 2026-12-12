@@ -1,6 +1,6 @@
 # paper2notes
 
-Convert HKDSE Physics source material into HTML notes that prioritize interactive and non-interactive visual diagrams, keep prose minimal, and include concept checks.
+Convert HKDSE Physics source material into HTML notes with diagrams and concept checks. Follow the [vision](../VISION.md#teach-what-the-question-tests) for what the notes teach.
 
 ## Sources (local, not committed)
 
@@ -15,7 +15,7 @@ Convert HKDSE Physics source material into HTML notes that prioritize interactiv
 
 ## Notes
 
-Published HTML notes live under `notes/`. Follow textbook order; prefer visual animation over text.
+Published HTML notes live under `notes/`. Follow textbook order.
 
 ## Shared book layout
 
@@ -58,13 +58,15 @@ See `layout/README.md` for generation paths, validation coverage, and existing e
 
 ## Shared assets
 
-Every book links one copy of the shared styles, scripts and vendored libraries. A book holds only its own content and a thin book sheet. `scripts/checks/ci-check.mjs` fails a book that keeps its own copy of any of these files, or links a page to anything other than the shared copy.
-Book 6 and Book 9 are the exception: their pages keep their own `notes.css` and `p2n.css` design sheets and do not load the shared sheet. `scripts/checks/ci-check.mjs` allows those four files by exact path.
+The [design system](design-system/readme.md) governs presentation in shared layouts, components, and motion. Production serves KaTeX and three.js from `notes/vendor/`. Asset URLs in design-system examples do not set production hosting requirements.
+
+Link shared styles, scripts, and vendored libraries unless the [layout guide](layout/README.md#existing-validation-exceptions) lists an exception. That guide also records the limits of `scripts/checks/ci-check.mjs`.
 
 | Shared file (under `notes/`) | What it holds |
 |---|---|
 | `css/notes.css` | Design-system tokens, page frame, top bar and nav, sections, figures and stages, HUD labels, `.def` `.tip` `.eq` `.worked`, `table.notes`, concept checks, DSE quiz decks, chapter cards, traps, formula sheet, learning primitives (`.p2n-defs`, `.p2n-formula`, `.p2n-compare`, readouts, `.fig-frame`, `.scene-toolbar`), print and reduced-motion rules |
 | `js/checks.js` | MC, true/false and Show answer checks; DSE decks (Prev/Next, A to D grading, PDF links); Export notes as PDF |
+| `js/question-notes.mjs`, `css/question-notes.css` | [Explain with notes](../docs/QUESTION_NOTES.md) on question cards and chapter slides. Follow the [preview steps](../README.md#quick-start). |
 | `js/math.js` | KaTeX auto-render with `\(...\)`, `\[...\]` and `$$...$$` (a single `$` is not maths) |
 | `js/scene-kit.js` | `window.P2NScene` three.js helpers: `stage`, `placeHud`, `projectXY`, `wavyArrow`, `ball`, `box`, `axes`, `curveLine` |
 | `js/path-picker.js` | fzf-like path picker (scope chooser) opened from the mobile ellipsis or with Cmd+/ on macOS and Ctrl+/ on Windows; reads the generated `js/path-manifest.json` inventory |
@@ -72,7 +74,7 @@ Book 6 and Book 9 are the exception: their pages keep their own `notes.css` and 
 
 A book `book<N>/` adds only:
 
-- `css/book.css`: the book's identity colour, plus rules only that book needs. Books 2 and 5 set two variables. Book 4 also keeps its figure rules and a "Book 4 look" section where it still differs from the shared sheet.
+- `css/book.css`: the book's identity colour, plus rules only that book needs. Books 2 and 5 set two variables. Book 5 also offsets links to passages below the header. Book 4 also keeps its figure rules and a "Book 4 look" section where it still differs from the shared sheet.
 - `js/quiz-data.js`, if the book has DSE decks: `window.P2N_QUIZ = { paperLos, quizKeys }`. The header of `notes/js/checks.js` gives the format.
 - Its own scene scripts (`js/diagrams3d.js` per book or per chapter) and optional chapter sheets (`ch<NN>-<slug>/css/notes.css`) for that chapter's figures only.
 
@@ -94,17 +96,9 @@ A chapter page (`notes/book<N>/ch<NN>-<slug>/<page>.html`) links them in this or
 <script src="js/diagrams3d.js"></script>
 ```
 
-The thin book sheet for a new book `N`:
+Follow the [design system](design-system/readme.md#visual-foundations) for book colours. Apply shared rules in the shared stylesheet rather than overriding them in one book.
 
-```css
-/* Book N sheet: loaded after ../../css/notes.css. */
-:root {
-  --tone: #2A62A8;        /* or var(--bookN) once the design system defines it */
-  --tone-soft: #E6EEF8;
-}
-```
-
-`--tone` colours the kicker, section numbers and chapter-card numbers. Change a shared rule in `notes/css/notes.css`, for every book at once, rather than overriding it in one book. A DSE deck that has no prebuilt PDFs can carry `data-quiz-scan-export` to get an "Export PDF" button that prints its scans.
+A DSE deck that has no prebuilt PDFs can carry `data-quiz-scan-export` to get an "Export PDF" button that prints its scans.
 
 ## Question-bank usability audit
 

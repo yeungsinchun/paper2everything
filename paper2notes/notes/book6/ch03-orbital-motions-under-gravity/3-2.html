@@ -6,6 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3.2 Orbital motion under gravity</title>
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../css/notes.css"><link rel="stylesheet" href="../css/p2n.css">
+<style>
+.orbit-teaching-figure svg text.orbit-symbol,
+.orbit-teaching-figure svg text.orbit-distance { font-family: Georgia, serif; font-style: italic; }
+.orbit-teaching-figure svg text.orbit-distance { fill: var(--fig-distance); }
+[data-orbit-demo] .orbit-teaching-controls { display: flex; justify-content: flex-end; min-height: var(--hit, 44px); }
+[data-orbit-demo] .orbit-teaching-controls[hidden],
+[data-orbit-demo] .stage-replay[hidden] { display: none; }
+[data-orbit-demo] .stage-replay { position: static; margin: 0; }
+</style>
 </head>
 <body>
 <header class="p2n-top" data-book="book6">
@@ -13,9 +22,160 @@
 <nav class="p2n-top-nav p2n-path-nav" aria-label="Site navigation"><ol class="p2n-breadcrumb" aria-label="Breadcrumb"><li><a href="../../index.html">All books</a></li><li class="p2n-crumb-collapsed"><details class="p2n-nav-menu p2n-crumb-menu"><summary aria-label="Show hidden pages and every book">…</summary><div class="p2n-nav-popup"><a href="../../book6/index.html">Book 6</a><a href="index.html">Ch.3</a><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li class="p2n-crumb-middle"><details class="p2n-nav-menu p2n-book-menu"><summary>Book 6</summary><div class="p2n-nav-popup"><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li class="p2n-crumb-middle"><a href="index.html">Ch.3</a></li><li><strong aria-current="page">3.2</strong></li></ol></nav>
 </header>
 <main class="p2n-page-frame p2n-page-frame--section">
-<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 3.2</p><h1>Orbital motion under gravity</h1><p class="lede">Kepler’s laws connect orbital shape, speed, gravity and energy.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#gravity-supplies-centripetal-force"><span>A</span>Gravity supplies centripetal force</a><a href="#orbital-period-and-central-mass"><span>B</span>Orbital period and central mass</a></nav><section class="idea" id="gravity-supplies-centripetal-force"><header><h2><span class="sec-num">A</span>Gravity supplies centripetal force</h2></header><div class="def" id="gravity-supplies-centripetal-force-definition"><span class="tag">Key idea</span><p>For a circular orbit GMm/r² = mv²/r, giving v = √(GM/r). The orbiting body’s mass cancels.</p></div><p class="points" id="gravity-supplies-centripetal-force-formula">A larger radius means lower orbital speed and a longer period.</p><figure class="fig" id="gravity-supplies-centripetal-force-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 220" role="img" aria-label="A satellite travels tangentially while gravity points inward toward Earth"><circle cx="320" cy="110" r="40" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><ellipse cx="320" cy="110" rx="210" ry="82" fill="none" stroke="var(--rule)" stroke-width="2"/><circle cx="530" cy="110" r="9" fill="var(--mark)"/><line x1="530" y1="110" x2="320" y2="110" stroke="var(--alpha)" stroke-width="4"/><path d="M335 96l-15 14 18 8" fill="none" stroke="var(--alpha)" stroke-width="4"/><line x1="530" y1="110" x2="530" y2="40" stroke="var(--beta)" stroke-width="4"/><path d="M520 52l10-12 10 12" fill="none" stroke="var(--beta)" stroke-width="4"/><text x="320" y="116" text-anchor="middle" font-size="14">Earth</text><text x="442" y="101" font-size="14">gravity</text><text x="544" y="45" font-size="14">velocity</text></svg></div><figcaption>A larger radius means lower orbital speed and a longer period.</figcaption></figure><div class="check" id="gravity-supplies-centripetal-force-check" data-check="mc" data-answer="B"><h3>Quick check</h3><p>Does the satellite mass set its circular speed?</p><div class="choices"><button type="button" data-choice="A">Yes</button><button type="button" data-choice="B">No</button></div><p class="feedback"></p><div class="explain" hidden><p>No. It cancels from the force equation.</p></div></div><details class="worked" id="low-orbit-speed-example" open><summary>Worked example <span>low orbit speed</span></summary><div class="worked-body"><h3>Satellite 630 km above Earth</h3><ol class="steps"><li>Use r = 6.37 × 10⁶ + 0.63 × 10⁶ = 7.00 × 10⁶ m.</li><li>v = √(GM/r) = √[(3.986 × 10¹⁴)/(7.00 × 10⁶)] ≈ 7.55 × 10³ m s⁻¹.</li></ol><p class="answer">The orbital speed is about 7.55 km s⁻¹.</p></div></details></section><section class="idea" id="orbital-period-and-central-mass"><header><h2><span class="sec-num">B</span>Orbital period and central mass</h2></header><div class="def" id="orbital-period-and-central-mass-definition"><span class="tag">Key idea</span><p>Combining v = 2πr/T with gravity gives T² = 4π²r³/(GM). A moon’s orbit can reveal its planet’s mass.</p></div><p class="points" id="orbital-period-and-central-mass-formula">Rearrange to M = 4π²r³/(GT²); use metres, seconds and SI units for G.</p><figure class="fig" id="orbital-period-and-central-mass-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Orbital period and central mass"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Orbital period and central mass</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">Rearrange to M = 4π²r³/(GT²); </text></svg></div><figcaption>Rearrange to M = 4π²r³/(GT²); use metres, seconds and SI units for G.</figcaption></figure><div class="check" id="orbital-period-and-central-mass-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Which satellite has a longer period around the same planet?</p><div class="choices"><button type="button" data-choice="A">Outer</button><button type="button" data-choice="B">Inner</button></div><p class="feedback"></p><div class="explain" hidden><p>The outer satellite has the longer period.</p></div></div></section><p class="next"><a class="prev" href="3-1.html">← Previous</a><a href="3-3.html">Next →</a></p>
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 3.2</p><h1>Orbital motion under gravity</h1><p class="lede">Kepler’s laws connect orbital shape, speed, gravity and energy.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#gravity-supplies-centripetal-force"><span>A</span>Gravity supplies centripetal force</a><a href="#orbital-period-and-central-mass"><span>B</span>Orbital period and central mass</a></nav><section class="idea" id="gravity-supplies-centripetal-force"><header><h2><span class="sec-num">A</span>Gravity supplies centripetal force</h2></header><div class="def" id="gravity-supplies-centripetal-force-definition"><span class="tag">Key idea</span><p>For a circular orbit GMm/r² = mv²/r, giving v = √(GM/r). The orbiting body’s mass cancels.</p></div><p class="points" id="gravity-supplies-centripetal-force-formula">A larger radius means lower orbital speed and a longer period.</p><figure class="fig" id="gravity-supplies-centripetal-force-figure">
+  <div class="visual svg-fig stage orbit-teaching-figure" data-orbit-demo>
+    <svg viewBox="0 0 480 378" role="img" aria-label="Schematic circular orbit: gravity always points from the satellite toward Earth's centre; velocity is tangent to the circular path. The optional finite trace moves a satellite along a quarter of the circle with both directions following it. The unchanged-speed, changing-direction relationship is visible in the still.">
+      <text x="240" y="24" text-anchor="middle" font-size="21" font-weight="700">Satellite in circular orbit</text>
+      <circle cx="240" cy="170" r="112" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+      <g data-orbit-vectors transform="rotate(0 240 170)">
+        <path d="M240 170H352" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+        <path d="M352 170H288" stroke="var(--fig-force)" stroke-width="4" fill="none" stroke-linecap="round" data-orbit-force/>
+        <path d="M288 170L300 164V176Z" fill="var(--fig-force)"/>
+        <path d="M352 170V104" stroke="var(--fig-velocity)" stroke-width="4" fill="none" stroke-linecap="round" data-orbit-velocity/>
+        <path d="M352 104L346 116H358Z" fill="var(--fig-velocity)"/>
+        <circle cx="352" cy="170" r="8" fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5" data-orbit-satellite/>
+      </g>
+      <circle cx="240" cy="170" r="30" fill="var(--teal-50)" stroke="var(--fig-ink)" stroke-width="2.5"/>
+      <text x="240" y="176" text-anchor="middle" font-size="19" font-weight="700">Earth</text>
+      <text x="240" y="307" text-anchor="middle" font-size="18">Same speed, changing direction</text>
+      <g stroke-linecap="round" stroke-width="4" fill="none">
+        <path d="M40 337H82" stroke="var(--fig-force)"/>
+        <path d="M258 337H300" stroke="var(--fig-velocity)"/>
+      </g>
+      <path d="M82 337L72 332V342Z" fill="var(--fig-force)"/>
+      <path d="M300 337L290 332V342Z" fill="var(--fig-velocity)"/>
+      <g font-weight="700" font-size="19">
+        <text x="95" y="342">Gravity</text>
+        <text x="313" y="342">Velocity</text>
+      </g>
+      <g font-size="17">
+        <text x="95" y="365">toward centre</text>
+        <text x="313" y="365">tangent</text>
+      </g>
+    </svg>
+    <div class="orbit-teaching-controls" hidden><button type="button" class="stage-replay" data-orbit-replay aria-label="Replay the circular-orbit directions" hidden>Replay</button></div>
+  </div>
+  <figcaption>Gravity points inward; velocity is tangent to the orbit.</figcaption>
+</figure><div class="check" id="gravity-supplies-centripetal-force-check" data-check="mc" data-answer="B"><h3>Quick check</h3><p>Does the satellite mass set its circular speed?</p><div class="choices"><button type="button" data-choice="A">Yes</button><button type="button" data-choice="B">No</button></div><p class="feedback"></p><div class="explain" hidden><p>No. It cancels from the force equation.</p></div></div><details class="worked" id="low-orbit-speed-example" open><summary>Worked example <span>low orbit speed</span></summary><div class="worked-body"><h3>Satellite 630 km above Earth</h3><ol class="steps"><li>Use r = 6.37 × 10⁶ + 0.63 × 10⁶ = 7.00 × 10⁶ m.</li><li>v = √(GM/r) = √[(3.986 × 10¹⁴)/(7.00 × 10⁶)] ≈ 7.55 × 10³ m s⁻¹.</li></ol><p class="answer">The orbital speed is about 7.55 km s⁻¹.</p></div></details></section><section class="idea" id="orbital-period-and-central-mass"><header><h2><span class="sec-num">B</span>Orbital period and central mass</h2></header><div class="def" id="orbital-period-and-central-mass-definition"><span class="tag">Key idea</span><p>Combining v = 2πr/T with gravity gives T² = 4π²r³/(GM). A moon’s orbit can reveal its planet’s mass.</p></div><p class="points" id="orbital-period-and-central-mass-formula">Rearrange to M = 4π²r³/(GT²); use metres, seconds and SI units for G.</p><figure class="fig" id="orbital-period-and-central-mass-figure">
+  <div class="visual svg-fig orbit-teaching-figure">
+    <svg viewBox="0 0 480 310" role="img" aria-label="Two circular orbits around the same central mass M, drawn with the same central planet size. The outer orbit has a longer radius and a longer orbital period than the inner orbit.">
+      <g text-anchor="middle" font-weight="700" font-size="21">
+        <text x="120" y="26">Inner orbit</text>
+        <text x="360" y="26">Outer orbit</text>
+      </g>
+      <path d="M240 43V273" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <g stroke="var(--accent)" stroke-width="2.5" fill="none">
+        <circle cx="120" cy="145" r="55"/><circle cx="360" cy="145" r="92"/>
+      </g>
+      <g stroke="var(--fig-distance)" stroke-width="2.5" stroke-dasharray="5 4" fill="none">
+        <path d="M120 145H175"/><path d="M360 145H452"/>
+      </g>
+      <g fill="var(--teal-50)" stroke="var(--fig-ink)" stroke-width="2.5">
+        <circle cx="120" cy="145" r="20"/><circle cx="360" cy="145" r="20"/>
+      </g>
+      <g fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5">
+        <circle cx="175" cy="145" r="7"/><circle cx="452" cy="145" r="7"/>
+      </g>
+      <g text-anchor="middle" font-size="21" font-weight="700">
+        <text x="120" y="152" class="orbit-symbol">M</text>
+        <text x="360" y="152" class="orbit-symbol">M</text>
+        <text x="151" y="131" class="orbit-distance">r₁</text>
+        <text x="413" y="131" class="orbit-distance">r₂</text>
+      </g>
+      <g text-anchor="middle" font-weight="700" font-size="19">
+        <text x="120" y="266">Shorter period</text>
+        <text x="360" y="266">Longer period</text>
+      </g>
+      <text x="240" y="300" text-anchor="middle" font-size="18">Same central mass</text>
+    </svg>
+  </div>
+  <figcaption>The outer orbit takes longer around the same mass.</figcaption>
+</figure><div class="check" id="orbital-period-and-central-mass-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Which satellite has a longer period around the same planet?</p><div class="choices"><button type="button" data-choice="A">Outer</button><button type="button" data-choice="B">Inner</button></div><p class="feedback"></p><div class="explain" hidden><p>The outer satellite has the longer period.</p></div></div></section><p class="next"><a class="prev" href="3-1.html">← Previous</a><a href="3-3.html">Next →</a></p>
 </main>
 <script src="../../js/checks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var host = document.querySelector("[data-orbit-demo]");
+  if (!host) return;
+  var vectors = host.querySelector("[data-orbit-vectors]");
+  var controls = host.querySelector(".orbit-teaching-controls");
+  var replay = host.querySelector("[data-orbit-replay]");
+  var media = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var observable = typeof IntersectionObserver === "function";
+  var supported = typeof window.requestAnimationFrame === "function" && typeof window.cancelAnimationFrame === "function";
+  var visible = !observable, started = false, active = false;
+  var frame = 0, last = null, elapsed = 0, duration = 1400;
+  function reduced() { return !!(media && media.matches); }
+  function paint(progress) {
+    vectors.setAttribute("transform", "rotate(" + (90 * (1 - progress)).toFixed(3) + " 240 170)");
+  }
+  function pause() {
+    if (frame) window.cancelAnimationFrame(frame);
+    frame = 0;
+    last = null;
+  }
+  function ready(on) { controls.hidden = !on; replay.hidden = !on; }
+  function settle() {
+    pause();
+    started = true;
+    active = false;
+    elapsed = duration;
+    paint(1);
+    ready(supported && !reduced());
+  }
+  function tick(now) {
+    frame = 0;
+    if (reduced()) { settle(); return; }
+    if (!active || !visible || document.hidden) { pause(); return; }
+    if (last !== null) elapsed += Math.min(now - last, 100);
+    last = now;
+    if (elapsed >= duration) settle();
+    else {
+      paint(elapsed / duration);
+      frame = window.requestAnimationFrame(tick);
+    }
+  }
+  function resume() {
+    if (!frame && active && visible && !document.hidden && !reduced()) frame = window.requestAnimationFrame(tick);
+  }
+  function play() {
+    if (!supported || reduced()) { settle(); return; }
+    pause();
+    started = true;
+    active = true;
+    elapsed = 0;
+    paint(0);
+    controls.hidden = false;
+    replay.hidden = true;
+    resume();
+  }
+  function enter() {
+    if (!visible || document.hidden || reduced() || !supported) return;
+    if (!started) play();
+    else resume();
+  }
+  replay.addEventListener("click", play);
+  function changed() { settle(); }
+  if (media && media.addEventListener) media.addEventListener("change", changed);
+  else if (media && media.addListener) media.addListener(changed);
+  if (!supported || reduced() || !observable) settle();
+  else controls.hidden = false;
+  if (observable) {
+    var observer = new IntersectionObserver(function (entries) {
+      visible = entries.some(function (entry) { return entry.isIntersecting && entry.intersectionRatio >= 0.4; });
+      if (visible) enter();
+      else pause();
+    }, { threshold: 0.4 });
+    observer.observe(host);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) pause();
+    else enter();
+  });
+  window.addEventListener("beforeprint", settle);
+})();
+</script>
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="b29c9d">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">b29c9d</code></footer>
 <script src="../../js/path-picker.js" data-manifest="../../js/path-manifest.json" data-current="book6/ch03-orbital-motions-under-gravity/3-2.html" defer></script>
 </body>

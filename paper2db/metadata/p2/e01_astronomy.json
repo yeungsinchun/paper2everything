@@ -1,0 +1,5491 @@
+{
+  "schema": "paper2db.p2-elective-classification.v1",
+  "elective": "E01",
+  "section": "A",
+  "book": 6,
+  "book_slug": "book6",
+  "title": "Astronomy and Space Science",
+  "paper": 2,
+  "lang": "en",
+  "asset_delivery_status": "parked-pending-cloud-contract",
+  "source_review_pdf_sha256": "b143cd7b01f87340396e81d76f97691c83b3b709a7233090290bf2816627fb9e",
+  "marking_schemes": {
+    "status": "unverified",
+    "verified_years": [],
+    "missing_years": [
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026",
+      "Sample"
+    ],
+    "note": "Section A marking schemes remain unverified and are omitted."
+  },
+  "topics": [
+    {
+      "id": "e01-scales-and-bodies",
+      "code": "S",
+      "label": "Celestial bodies, scales and light travel",
+      "chapter": "book6/ch01-a-cosmic-journey",
+      "routes": [
+        "book6/ch01-a-cosmic-journey/1-1.html",
+        "book6/ch01-a-cosmic-journey/1-2.html"
+      ],
+      "mc": 11,
+      "lq": 0
+    },
+    {
+      "id": "e01-celestial-sphere",
+      "code": "K",
+      "label": "Celestial sphere and apparent sky motion",
+      "chapter": "book6/ch02-modelling-the-universe",
+      "routes": [
+        "book6/ch02-modelling-the-universe/2-1.html"
+      ],
+      "mc": 7,
+      "lq": 0
+    },
+    {
+      "id": "e01-solar-system-models",
+      "code": "M",
+      "label": "Models of the solar system and retrograde motion",
+      "chapter": "book6/ch02-modelling-the-universe",
+      "routes": [
+        "book6/ch02-modelling-the-universe/2-2.html",
+        "book6/ch02-modelling-the-universe/2-3.html"
+      ],
+      "mc": 14,
+      "lq": 0
+    },
+    {
+      "id": "e01-orbital-motion",
+      "code": "O",
+      "label": "Gravity, Kepler's laws and orbital motion",
+      "chapter": "book6/ch03-orbital-motions-under-gravity",
+      "routes": [
+        "book6/ch03-orbital-motions-under-gravity/3-1.html",
+        "book6/ch03-orbital-motions-under-gravity/3-2.html",
+        "book6/ch03-orbital-motions-under-gravity/3-4.html"
+      ],
+      "mc": 19,
+      "lq": 3
+    },
+    {
+      "id": "e01-gravitational-energy",
+      "code": "E",
+      "label": "Gravitational energy and escape speed",
+      "chapter": "book6/ch03-orbital-motions-under-gravity",
+      "routes": [
+        "book6/ch03-orbital-motions-under-gravity/3-3.html"
+      ],
+      "mc": 12,
+      "lq": 0
+    },
+    {
+      "id": "e01-angular-size-parallax",
+      "code": "P",
+      "label": "Angular size and stellar parallax",
+      "chapter": "book6/ch04-starlight-messengers-from-the-stars",
+      "routes": [
+        "book6/ch04-starlight-messengers-from-the-stars/4-1.html"
+      ],
+      "mc": 8,
+      "lq": 0
+    },
+    {
+      "id": "e01-brightness-magnitude",
+      "code": "B",
+      "label": "Brightness, magnitude and distance",
+      "chapter": "book6/ch04-starlight-messengers-from-the-stars",
+      "routes": [
+        "book6/ch04-starlight-messengers-from-the-stars/4-1.html"
+      ],
+      "mc": 13,
+      "lq": 0
+    },
+    {
+      "id": "e01-stellar-spectra",
+      "code": "R",
+      "label": "Stellar spectra, temperature and blackbody radiation",
+      "chapter": "book6/ch04-starlight-messengers-from-the-stars",
+      "routes": [
+        "book6/ch04-starlight-messengers-from-the-stars/4-2.html"
+      ],
+      "mc": 11,
+      "lq": 0
+    },
+    {
+      "id": "e01-hr-diagram",
+      "code": "H",
+      "label": "Luminosity, stellar radii and the H-R diagram",
+      "chapter": "book6/ch04-starlight-messengers-from-the-stars",
+      "routes": [
+        "book6/ch04-starlight-messengers-from-the-stars/4-2.html"
+      ],
+      "mc": 14,
+      "lq": 2
+    },
+    {
+      "id": "e01-doppler-binaries",
+      "code": "D",
+      "label": "Doppler shift and binary systems",
+      "chapter": "book6/ch04-starlight-messengers-from-the-stars",
+      "routes": [
+        "book6/ch04-starlight-messengers-from-the-stars/4-3.html"
+      ],
+      "mc": 10,
+      "lq": 0
+    },
+    {
+      "id": "e01-galaxies-dark-matter",
+      "code": "G",
+      "label": "Galaxy rotation, dark matter and expansion",
+      "chapter": "book6/ch04-starlight-messengers-from-the-stars",
+      "routes": [
+        "book6/ch04-starlight-messengers-from-the-stars/4-3.html"
+      ],
+      "mc": 5,
+      "lq": 0
+    },
+    {
+      "id": "e01-cross-topic",
+      "code": "X",
+      "label": "Cross-topic questions",
+      "chapter": null,
+      "routes": [],
+      "mc": 4,
+      "lq": 11
+    }
+  ],
+  "contexts": [
+    {
+      "id": "2012-A-context-318",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "role": "context",
+      "description": "Shared H-R / stellar spectrum information for 2012-A-MC-1.7 and 2012-A-MC-1.8",
+      "linked_questions": [
+        "2012-A-MC-1.7",
+        "2012-A-MC-1.8"
+      ],
+      "crop": {
+        "image_rgb_sha256": "74c540eceed126d58f16cc36f6a05bfad4c27a6e5a5d0e0246f89bf9df744db7",
+        "width": 962,
+        "height": 450,
+        "bounds": [
+          30.0,
+          78.0,
+          565.0,
+          328.26
+        ]
+      }
+    },
+    {
+      "id": "2014-A-context-414",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "role": "context",
+      "description": "Shared stellar spectrum figure for 2014-A-MC-1.7 and 2014-A-MC-1.8",
+      "linked_questions": [
+        "2014-A-MC-1.7",
+        "2014-A-MC-1.8"
+      ],
+      "crop": {
+        "image_rgb_sha256": "d43333286a1c522dacbe70d52f39eae1f847aee5b508ffa023a197528665c24a",
+        "width": 1175,
+        "height": 450,
+        "bounds": [
+          30.0,
+          78.0,
+          565.0,
+          282.89
+        ]
+      }
+    },
+    {
+      "id": "Sample-A-context-385",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "role": "context",
+      "description": "Shared information for Sample-A-MC-A7 and Sample-A-MC-A8",
+      "linked_questions": [
+        "Sample-A-MC-A7",
+        "Sample-A-MC-A8"
+      ],
+      "crop": {
+        "image_rgb_sha256": "48756f6261b44e26cb33e3c99c7779ecf695d55811e920a7fba84e0fa61c6cea",
+        "width": 1179,
+        "height": 98,
+        "bounds": [
+          30.0,
+          78.0,
+          565.0,
+          122.47
+        ]
+      }
+    },
+    {
+      "id": "Sample-A-context-94",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "role": "context",
+      "description": "Shared Sample Section A common constants and data",
+      "linked_questions": [
+        "Sample-A-MC-A1",
+        "Sample-A-MC-A2",
+        "Sample-A-MC-A3",
+        "Sample-A-MC-A4",
+        "Sample-A-MC-A5",
+        "Sample-A-MC-A6",
+        "Sample-A-MC-A7",
+        "Sample-A-MC-A8",
+        "Sample-A-LQ-A9"
+      ],
+      "crop": {
+        "image_rgb_sha256": "87ebe7e198ed78d5aaf1ab85c782b17e8050562938caa9f85d3f65ce28601c24",
+        "width": 1189,
+        "height": 120,
+        "bounds": [
+          30.0,
+          78.0,
+          565.0,
+          131.99
+        ]
+      }
+    }
+  ],
+  "schemes": [],
+  "questions": [
+    {
+      "id": "2012-A-MC-1.1",
+      "canonical_id": "2012-P2-A.1.1",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d51132acffd9a1ae731a5f9fee910668eabead4ea54f70a5cbc46232e56bb806",
+          "width": 1404,
+          "height": 251,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            173.64
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-A-MC-1.2",
+      "canonical_id": "2012-P2-A.1.2",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5bb7e10735629c7636ca2360708f6035dbfb57fa44aa12abfad09f5dc4c08b66",
+          "width": 1407,
+          "height": 477,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            259.38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-A-MC-1.3",
+      "canonical_id": "2012-P2-A.1.3",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1b7d0ecefaf11a88d47eec752636a270916d6e22885b2bce9d70da856778a8c4",
+          "width": 1406,
+          "height": 264,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            178.46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-A-MC-1.4",
+      "canonical_id": "2012-P2-A.1.4",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-celestial-sphere",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5ffa8674dd8c457f739695fea6bfde0fcaff21b6bb43ea8bc3105ec6d8a0ca9b",
+          "width": 1359,
+          "height": 476,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            265.39
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-A-MC-1.5",
+      "canonical_id": "2012-P2-A.1.5",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5b04fa52a88f5990f434476006635920c6aef97d4659186cec380a68e9a83a50",
+          "width": 1408,
+          "height": 235,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            167.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-A-MC-1.6",
+      "canonical_id": "2012-P2-A.1.6",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "23bcde115577f409bd1d842adc70ab4c87588b700979bd8a2cfe4a7866b68947",
+          "width": 1288,
+          "height": 531,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            298.56
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-A-MC-1.7",
+      "canonical_id": "2012-P2-A.1.7",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-stellar-spectra",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-hr-diagram"
+      ],
+      "context_ids": [
+        "2012-A-context-318"
+      ],
+      "note": "Shared H-R plot; colour and temperature are the tested concepts.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3856d7177b2e8ecd1a04ea61579864b492d5f163bf0d0051baaf0878dba17f17",
+          "width": 1171,
+          "height": 369,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            246.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-A-MC-1.8",
+      "canonical_id": "2012-P2-A.1.8",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-stellar-spectra",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-hr-diagram"
+      ],
+      "context_ids": [
+        "2012-A-context-318"
+      ],
+      "note": "Shared H-R plot; absorption lines are the tested concept.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "eb12f382826260819340c7a8876721e126d07fcfa8d3121e816be95033e45f4a",
+          "width": 1350,
+          "height": 369,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            224.23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-A-LQ-structured",
+      "canonical_id": "2012-P2-A.LQ",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-hr-diagram",
+        "e01-brightness-magnitude",
+        "e01-angular-size-parallax"
+      ],
+      "context_ids": [],
+      "note": "Stellar radius, distance uncertainty, parallax and observed brightness.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "94a3cecd78b535aa030ac81ab1a7dbcfaa2caa77a5dac49462d13c8861442f2d",
+          "width": 1185,
+          "height": 1837,
+          "bounds": [
+            30.0,
+            78.0,
+            498.32,
+            804.0
+          ]
+        },
+        {
+          "part": 2,
+          "image_rgb_sha256": "a4a0aa0f48ac338cd3edebe9211e1e97f817e6a8d59bd722f7bc11a3412358a1",
+          "width": 1183,
+          "height": 1829,
+          "bounds": [
+            30.0,
+            78.0,
+            499.58,
+            804.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-A-MC-1.1",
+      "canonical_id": "2013-P2-A.1.1",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "59929e5977de5b65a20a23c88ea967046a5d00da351de26820f286f6326bd53d",
+          "width": 1109,
+          "height": 371,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            256.98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-A-MC-1.2",
+      "canonical_id": "2013-P2-A.1.2",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c9e633c039f51d37868f9a9055693ccc72fbc5cf6a25e56fb763e5bae723f730",
+          "width": 1418,
+          "height": 404,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            230.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-A-MC-1.3",
+      "canonical_id": "2013-P2-A.1.3",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-doppler-binaries",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7a7799734e3ab6876ef3918da4830c7d19086ae7eb6562772e0eb898abeedde9",
+          "width": 1410,
+          "height": 1011,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            461.61
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-A-MC-1.4",
+      "canonical_id": "2013-P2-A.1.4",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-angular-size-parallax",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "446b42aa1ced0759e61b8657fc3d65ca41db1267d0926ed748e2c0bc6fe4f189",
+          "width": 1558,
+          "height": 749,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            335.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-A-MC-1.5",
+      "canonical_id": "2013-P2-A.1.5",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-celestial-sphere",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a6c786ec584874a740510ca40ca441bfa0e46a3cc24a08e38dd1661ba60e6b30",
+          "width": 1408,
+          "height": 898,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            419.21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-A-MC-1.6",
+      "canonical_id": "2013-P2-A.1.6",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a1b5a33d9a4362309456dfd94496d6ea5c235b61e26aa9617d9409ac67f02ad0",
+          "width": 1298,
+          "height": 237,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.68
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-A-MC-1.7",
+      "canonical_id": "2013-P2-A.1.7",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7d455cc320053db8db95277e3b3ceac798bcc6ff70fd60da466443fe0dcc6801",
+          "width": 1208,
+          "height": 830,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            445.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-A-MC-1.8",
+      "canonical_id": "2013-P2-A.1.8",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-galaxies-dark-matter",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "923b5fd43019768bc65c3a6d3e61bc826e1dd8184149d4b5349c39428e4ce907",
+          "width": 1407,
+          "height": 925,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            429.72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-A-LQ-structured",
+      "canonical_id": "2013-P2-A.LQ",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-gravitational-energy"
+      ],
+      "context_ids": [],
+      "note": "Orbital transfer, mechanical energy and period.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c25bc7b831f53e68b4e0a1a7162c1fe3f919a2681f8879b563c722b0ef2b6a6b",
+          "width": 1408,
+          "height": 1674,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            714.07
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-A-MC-1.1",
+      "canonical_id": "2014-P2-A.1.1",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-solar-system-models"
+      ],
+      "context_ids": [],
+      "note": "Solar-system geometry; distance scale is the main test.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8111cac8b7efbd58be023f291c85444decbe3637658da59d32230a537421608f",
+          "width": 1409,
+          "height": 300,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            191.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-A-MC-1.2",
+      "canonical_id": "2014-P2-A.1.2",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b84bfe8577210eb9d1b6b86fb4dcd778d726d25892637f27c8496fd9699832ee",
+          "width": 1409,
+          "height": 302,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            192.67
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-A-MC-1.3",
+      "canonical_id": "2014-P2-A.1.3",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-celestial-sphere",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ef2b5c936af2a98f7b29f1870e4bf5f628cc178c9d49970ab98704f13a3ba2a7",
+          "width": 1409,
+          "height": 982,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            450.87
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-A-MC-1.4",
+      "canonical_id": "2014-P2-A.1.4",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-doppler-binaries",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d5cd512a0cd9d83bd162903f9e8b69d617cce8e7e91b877c695b9b1f9a75e442",
+          "width": 1408,
+          "height": 295,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            190.09
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-A-MC-1.5",
+      "canonical_id": "2014-P2-A.1.5",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "85dee9f0153aa9b1fe8351831eb2e6808f1d1be041f3020d35f5d1b5acf4516d",
+          "width": 1373,
+          "height": 1405,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            625.47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-A-MC-1.6",
+      "canonical_id": "2014-P2-A.1.6",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8aef43c1204f314ae14cfcc8ef7efeafe1961c036ad53496d18e0718919cf11e",
+          "width": 1410,
+          "height": 844,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            398.24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-A-MC-1.7",
+      "canonical_id": "2014-P2-A.1.7",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-stellar-spectra",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-hr-diagram"
+      ],
+      "context_ids": [
+        "2014-A-context-414"
+      ],
+      "note": "Shared spectrum with the radius question.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "13dfadf54d4fcd05081ce915f645e1e8b34207459fb37f1d89b139cd703b9099",
+          "width": 1403,
+          "height": 269,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            180.58
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-A-MC-1.8",
+      "canonical_id": "2014-P2-A.1.8",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-stellar-spectra",
+      "placement": "boundary",
+      "related_topics": [
+        "e01-hr-diagram"
+      ],
+      "context_ids": [
+        "2014-A-context-414"
+      ],
+      "note": "Borderline placement: radius inference from a shared spectrum; kept with 1.7.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7187dc39789a4f5d6db55b5c9c0703e6d00eff05f9859e21e3b4f233f7904b44",
+          "width": 883,
+          "height": 262,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            236.74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-A-LQ-structured",
+      "canonical_id": "2014-P2-A.LQ",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-stellar-spectra",
+        "e01-brightness-magnitude"
+      ],
+      "context_ids": [],
+      "note": "Radiation balance, inverse-square intensity and spectral class.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fec8f736453d68824ec7b120e0554f218f487fbf7dea83606933f24e770d0324",
+          "width": 1408,
+          "height": 1652,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            705.71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-A-MC-1.1",
+      "canonical_id": "2015-P2-A.1.1",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c5ea8f08d94559f46373e7370681ffd746959667d52b05623aa37d0e10f03334",
+          "width": 1411,
+          "height": 627,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            315.74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-A-MC-1.2",
+      "canonical_id": "2015-P2-A.1.2",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-celestial-sphere",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "151f4648ae838b849fc4604366cbe68452983749ab7b1f651c89b4ab7610bc41",
+          "width": 1345,
+          "height": 223,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            166.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-A-MC-1.3",
+      "canonical_id": "2015-P2-A.1.3",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "bba72725c71fe6cc597e0a91446a8a07c3409baa8606576b6d501154e1893b51",
+          "width": 1413,
+          "height": 462,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            252.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-A-MC-1.4",
+      "canonical_id": "2015-P2-A.1.4",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ebd8d9b5b798da143b6e3fc7405bd860689734e84daf59a698f42c7f23c563a4",
+          "width": 1311,
+          "height": 367,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            227.77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-A-MC-1.5",
+      "canonical_id": "2015-P2-A.1.5",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "00a1c0db36d6f7f692c6360d735b4b40fae1bd5e71f7fdcc75a328fac221a0fc",
+          "width": 1412,
+          "height": 660,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            328.07
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-A-MC-1.6",
+      "canonical_id": "2015-P2-A.1.6",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-celestial-sphere",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "31b78c6dfdaa40c0a89282820b69084aa447c7f661836944b90995363828d9e3",
+          "width": 1342,
+          "height": 1004,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            478.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-A-MC-1.7",
+      "canonical_id": "2015-P2-A.1.7",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4e79a364c2a56ca2820a746f5753d6b658c20aaeb5638965c575541a429c68b1",
+          "width": 1298,
+          "height": 506,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            286.56
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-A-MC-1.8",
+      "canonical_id": "2015-P2-A.1.8",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-doppler-binaries",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2b535aec58d168d6fc06bac5d55e5d995fdc2a0c8ddb315c290d937b05c2791c",
+          "width": 1412,
+          "height": 820,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            388.69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-A-LQ-structured",
+      "canonical_id": "2015-P2-A.LQ",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-orbital-motion",
+        "e01-doppler-binaries"
+      ],
+      "context_ids": [],
+      "note": "Binary-star orbital motion, mass and spectral shifts.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "cc6b5b24f999f20dba1bbe8c095bd66e2988894092d3c2ff5d3cb745c5f484f4",
+          "width": 1410,
+          "height": 1643,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            701.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-A-MC-1.1",
+      "canonical_id": "2016-P2-A.1.1",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f4c60e3da93eb19054041ae4ade31728abfcc269ad9bc719bc2cd4c3d23e6938",
+          "width": 1409,
+          "height": 546,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            285.32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-A-MC-1.2",
+      "canonical_id": "2016-P2-A.1.2",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f7ba7821dbf84c4e9892e480cabdab8c139b81d0d2aa28de0c10ea4b48e99277",
+          "width": 1409,
+          "height": 849,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            400.37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-A-MC-1.3",
+      "canonical_id": "2016-P2-A.1.3",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3d224025a90f532489ba7fdd4386827302fb496681600352ff6f0f8f4fd45c09",
+          "width": 1261,
+          "height": 371,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            235.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-A-MC-1.4",
+      "canonical_id": "2016-P2-A.1.4",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b5ea22707545e9f04256b41886ba88ae14f92b630ff575f641a87e4558e32951",
+          "width": 1251,
+          "height": 785,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            413.71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-A-MC-1.5",
+      "canonical_id": "2016-P2-A.1.5",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "61bfdac6b5d9cdbf4ddc77dd48a3aa177cdfcf6a7829982728b56ec8d474422a",
+          "width": 1410,
+          "height": 259,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            176.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-A-MC-1.6",
+      "canonical_id": "2016-P2-A.1.6",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "bd315742ad5f470f854b19d48d00ffe96a73e28dd089c91c8ec5825c0470b85a",
+          "width": 1408,
+          "height": 363,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            215.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-A-MC-1.7",
+      "canonical_id": "2016-P2-A.1.7",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-angular-size-parallax"
+      ],
+      "context_ids": [],
+      "note": "Parallax sets distances for the brightness comparison.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9714b99ee2f544369010acd2eacaeaa936691127e90e0d83a2d62c5d1afaaea2",
+          "width": 1408,
+          "height": 435,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            243.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-A-MC-1.8",
+      "canonical_id": "2016-P2-A.1.8",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-galaxies-dark-matter",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "dc885dfbbca833aca37572e8d15876c1edd568f90ef54e14defbb2dd771dfc3b",
+          "width": 1409,
+          "height": 790,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            377.96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-A-LQ-structured",
+      "canonical_id": "2016-P2-A.LQ",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-brightness-magnitude"
+      ],
+      "context_ids": [],
+      "note": "Magnitudes appear before the H-R and Stefan law questions.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "deb5d49267578a6fea4acec618fa59518b2c61c3f84564717be165bab44927a5",
+          "width": 1408,
+          "height": 1641,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            701.53
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-A-MC-1.1",
+      "canonical_id": "2017-P2-A.1.1",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1ccf2ef2d5805d051ac4026ffcbab6a13810e02abbeeaeba24a94aee7d23b4e5",
+          "width": 1338,
+          "height": 389,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            233.54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-A-MC-1.2",
+      "canonical_id": "2017-P2-A.1.2",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3854c8fb4934568fcfd433ed5ff6ac12174bd753e1988b3cf9997d5d0825882d",
+          "width": 1334,
+          "height": 392,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            235.21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-A-MC-1.3",
+      "canonical_id": "2017-P2-A.1.3",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "19c5a7e302d136a70216b427a2f461eb9a448f414e89a3d00d9bf0f03f234aa9",
+          "width": 1334,
+          "height": 307,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            201.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-A-MC-1.4",
+      "canonical_id": "2017-P2-A.1.4",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-angular-size-parallax",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5c3c4b8dc5f6191c2cd4aecf278a3b71320dd5f94d0c692e0564e8a398707a0e",
+          "width": 1335,
+          "height": 934,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            452.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-A-MC-1.5",
+      "canonical_id": "2017-P2-A.1.5",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "96d292ae190e07a5c7135a06b56d098554b1e40afb083c5b331169fadbd673a1",
+          "width": 1355,
+          "height": 517,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            282.13
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-A-MC-1.6",
+      "canonical_id": "2017-P2-A.1.6",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-stellar-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "057f4d4cbe8dd1904394cce3b813c943f309bb58b81d2f795b8f7be65a95aae7",
+          "width": 1247,
+          "height": 823,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            431.09
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-A-MC-1.7",
+      "canonical_id": "2017-P2-A.1.7",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-stellar-spectra"
+      ],
+      "context_ids": [],
+      "note": "Spectral class and luminosity comparison.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "dfe7681f7207e830fdbb23c6139fcc1ed3ac68c42f36be2c830fb545f1957f98",
+          "width": 1334,
+          "height": 385,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            232.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-A-MC-1.8",
+      "canonical_id": "2017-P2-A.1.8",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9a5749c9105910bac9a0bf1de72f017ae7e8c3f8bb94ba14f441c67b6ec3bdb2",
+          "width": 1304,
+          "height": 1861,
+          "bounds": [
+            30.0,
+            78.0,
+            538.71,
+            804.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-A-LQ-structured",
+      "canonical_id": "2017-P2-A.LQ",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-orbital-motion",
+        "e01-doppler-binaries",
+        "e01-galaxies-dark-matter"
+      ],
+      "context_ids": [],
+      "note": "Orbital laws, Doppler shift and galaxy mass discrepancy.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8261f6e962ce30ec5dfdf5547b48a47dd81f18bd265f455c6797596f6ef947b0",
+          "width": 1409,
+          "height": 1783,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            755.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-A-MC-1.1",
+      "canonical_id": "2018-P2-A.1.1",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "19f722a7d3b8adac12ce9ab3eb6e8db199347769dc270c29e418d85743c6284c",
+          "width": 1401,
+          "height": 395,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            228.84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-A-MC-1.2",
+      "canonical_id": "2018-P2-A.1.2",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3a29e14154c74327f2cdf8a3a29b1856ab45f9a51831f8d33c10262079e10318",
+          "width": 1402,
+          "height": 338,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            206.98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-A-MC-1.3",
+      "canonical_id": "2018-P2-A.1.3",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f6873701eefd2b16889c3b569531b9119aebb4d609bd7bda2cb2499148c81e45",
+          "width": 1404,
+          "height": 395,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            228.52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-A-MC-1.4",
+      "canonical_id": "2018-P2-A.1.4",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-stellar-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "71102bc90c7414f7b49a9a0af6537c78fc632c6faade80fb9a203e41815065bb",
+          "width": 1399,
+          "height": 740,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            360.99
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-A-MC-1.5",
+      "canonical_id": "2018-P2-A.1.5",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-angular-size-parallax",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e304ac4be679d135e94fbedd1c522587b8c28a33625533c2b8eff4074abdca6c",
+          "width": 1382,
+          "height": 420,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            240.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-A-MC-1.6",
+      "canonical_id": "2018-P2-A.1.6",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "20dbd02d8a1a5d71cc505a36ae01da7c722612c5633ec9bf347aacd2cc93aba9",
+          "width": 1183,
+          "height": 517,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            311.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-A-MC-1.7",
+      "canonical_id": "2018-P2-A.1.7",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "6a52a6b3d70037c0554b78d750db841897319532d995c094274864932b2472f6",
+          "width": 1358,
+          "height": 761,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            377.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-A-MC-1.8",
+      "canonical_id": "2018-P2-A.1.8",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-galaxies-dark-matter",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-orbital-motion"
+      ],
+      "context_ids": [],
+      "note": "Kepler’s law and the galaxy rotation curve.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5de4c5d94718a0bb549b9dd5c38dd98e88c25eebd006381be490fd54d7461abe",
+          "width": 1395,
+          "height": 1415,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            620.67
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-A-LQ-structured",
+      "canonical_id": "2018-P2-A.LQ",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-angular-size-parallax",
+        "e01-hr-diagram",
+        "e01-doppler-binaries",
+        "e01-brightness-magnitude",
+        "e01-orbital-motion"
+      ],
+      "context_ids": [],
+      "note": "Parallax, stellar luminosity, stellar wobble and planet irradiation.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "61eecb8fcc837873a03f5df459969726dcad1b1e628abe0c89261878e27ea40d",
+          "width": 1323,
+          "height": 1596,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            723.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-A-MC-1.1",
+      "canonical_id": "2019-P2-A.1.1",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f9944f7f36d0422d9649acff4693637fa621ffa281d42388f87446f0d1acd92f",
+          "width": 1424,
+          "height": 268,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            178.69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-A-MC-1.2",
+      "canonical_id": "2019-P2-A.1.2",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4c83eaa2f3f7ad8aad3de6a035179aed57bef0031a716b02a8c0c99c109a98a3",
+          "width": 1542,
+          "height": 1427,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            573.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-A-MC-1.3",
+      "canonical_id": "2019-P2-A.1.3",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-angular-size-parallax",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d6505cb14df7697d2104c0ef470c48427c9329822004c393c6c5e80ca14a798c",
+          "width": 1424,
+          "height": 263,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            176.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-A-MC-1.4",
+      "canonical_id": "2019-P2-A.1.4",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "58fb3e754b7a622218526dbd4627e4bc74572d8fdf6f9e05f7d7a4590471455a",
+          "width": 1426,
+          "height": 270,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            179.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-A-MC-1.5",
+      "canonical_id": "2019-P2-A.1.5",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-doppler-binaries",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "35c056ddede47d37075a2354233b62a8e0fdd338abd59b84f487b2c489af63bc",
+          "width": 1494,
+          "height": 279,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            177.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-A-MC-1.6",
+      "canonical_id": "2019-P2-A.1.6",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-stellar-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e1e967c36b206c02dfa9d6ec5aee57bce8b15e12ec8ff7387200737b82eff83e",
+          "width": 1228,
+          "height": 235,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            180.38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-A-MC-1.7",
+      "canonical_id": "2019-P2-A.1.7",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-stellar-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "221a6f36561ecf60b563a9ac2fbe6f20620a74609f377e7c53571734526dd772",
+          "width": 1524,
+          "height": 890,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            390.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-A-MC-1.8",
+      "canonical_id": "2019-P2-A.1.8",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-galaxies-dark-matter",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "616668023b360e357fcd0512d201d59a92b8a629d1a25457ebe74bd8838c8afe",
+          "width": 1405,
+          "height": 847,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            400.52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-A-LQ-structured",
+      "canonical_id": "2019-P2-A.LQ",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-gravitational-energy"
+      ],
+      "context_ids": [],
+      "note": "Orbital rendezvous and mechanical energy.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "684924857036072b0ed31f2c0187f0514af72fc581d2c567d90f7070156f312f",
+          "width": 1409,
+          "height": 1656,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            706.79
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-A-MC-1.1",
+      "canonical_id": "2020-P2-A.1.1",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fed0b8fafd068c060b435c3133eee1934b642e34ceed5388821b8299301e3e7d",
+          "width": 1062,
+          "height": 231,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            194.37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-A-MC-1.2",
+      "canonical_id": "2020-P2-A.1.2",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c9777731795720145c657f56aed8fe9eba89d4f933a84c7d7fdb858d0863119d",
+          "width": 1430,
+          "height": 822,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            385.53
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-A-MC-1.3",
+      "canonical_id": "2020-P2-A.1.3",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "978ed7af82458353e8824b3e2b3ff0eda9d9df3f92e2661bb123f6be169c1a72",
+          "width": 1430,
+          "height": 266,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            177.52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-A-MC-1.4",
+      "canonical_id": "2020-P2-A.1.4",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1813ce4fd70e9c805a484b9718d7c74320c17349a360b1e4e8cb656c271baf46",
+          "width": 1432,
+          "height": 269,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            178.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-A-MC-1.5",
+      "canonical_id": "2020-P2-A.1.5",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-doppler-binaries",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-orbital-motion"
+      ],
+      "context_ids": [],
+      "note": "Binary orbit radius inferred from Doppler measurements.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "126b7c9aff7cf233100bc8b4e30d2f74680a83bee47c4fb8a95dbefe3eb4480d",
+          "width": 1432,
+          "height": 305,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            191.95
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-A-MC-1.6",
+      "canonical_id": "2020-P2-A.1.6",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b1ed7f264be5de0674970c77a0438bb34d876e40cae7fe6a72a94f6e73562939",
+          "width": 1423,
+          "height": 772,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            368.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-A-MC-1.7",
+      "canonical_id": "2020-P2-A.1.7",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-angular-size-parallax",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f2bea4a170538d7723b58a227875f764eda23858502efe302e02bef630a90662",
+          "width": 1425,
+          "height": 259,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-A-MC-1.8",
+      "canonical_id": "2020-P2-A.1.8",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-stellar-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5fd515e2ae677e66f4bf642faf55fa5d12cb44475c055a1156ea3d7949bb8339",
+          "width": 1439,
+          "height": 674,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            328.58
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-A-LQ-structured",
+      "canonical_id": "2020-P2-A.LQ",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-scales-and-bodies",
+        "e01-brightness-magnitude",
+        "e01-hr-diagram",
+        "e01-doppler-binaries"
+      ],
+      "context_ids": [],
+      "note": "Light travel, magnitude, H-R diagram and expanding gas.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e99809193d6e8d5aa0f9c046ad86d26bcdb514973c0d08470d60676592447e76",
+          "width": 1408,
+          "height": 1837,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            776.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-A-MC-1.1",
+      "canonical_id": "2021-P2-A.1.1",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e7540dbd1b6b925aedc94595df15efa674e37366bd8ee1f9b1bb63460db559e8",
+          "width": 1273,
+          "height": 870,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            443.63
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-A-MC-1.2",
+      "canonical_id": "2021-P2-A.1.2",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fbb301cf9e6c0fce9da9501440f41245f7989753783a33783ee93a063d7ce586",
+          "width": 1429,
+          "height": 500,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            265.19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-A-MC-1.3",
+      "canonical_id": "2021-P2-A.1.3",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8d4b4f5afb5d440d125625c972d9364c38b8d441e726a269c4cbd42d1c46e7b5",
+          "width": 1430,
+          "height": 396,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            226.15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-A-MC-1.4",
+      "canonical_id": "2021-P2-A.1.4",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "64e9e05f3d72b62f85a0697e5ee35d07be762e872a250926bab8424fa30b04bf",
+          "width": 1423,
+          "height": 297,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            189.66
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-A-MC-1.5",
+      "canonical_id": "2021-P2-A.1.5",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-angular-size-parallax"
+      ],
+      "context_ids": [],
+      "note": "Parallax enters a brightness/luminosity ratio.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "560987bf43d03575a9c0536c49de48d62ade8f1dee4b54405ecc2e34a8f28432",
+          "width": 1425,
+          "height": 478,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            257.46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-A-MC-1.6",
+      "canonical_id": "2021-P2-A.1.6",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-galaxies-dark-matter",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7668f9977428a22daf137c246271d1e45e54747bcecf8732a9ae49e63e785127",
+          "width": 1434,
+          "height": 867,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            401.46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-A-MC-1.7",
+      "canonical_id": "2021-P2-A.1.7",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-stellar-spectra",
+        "e01-doppler-binaries"
+      ],
+      "context_ids": [],
+      "note": "Spectral classification and radial velocity are both tested.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a28c665b4952374e5c4d8dfc64dad85c33b9e3cae7c4eb1992fa2ba4a2258f05",
+          "width": 981,
+          "height": 371,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            280.33
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-A-MC-1.8",
+      "canonical_id": "2021-P2-A.1.8",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-doppler-binaries",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-stellar-spectra"
+      ],
+      "context_ids": [],
+      "note": "Doppler effect on a blackbody spectrum.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "aaf129328e9aad5a9062ecc87820c228a4e71e14cf9175d1518ef64c3531340e",
+          "width": 1424,
+          "height": 932,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            428.15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-A-LQ-structured",
+      "canonical_id": "2021-P2-A.LQ",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-angular-size-parallax",
+        "e01-orbital-motion",
+        "e01-doppler-binaries",
+        "e01-gravitational-energy"
+      ],
+      "context_ids": [],
+      "note": "Angular size, Kepler’s law, radial velocity and black hole escape speed.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3a6599abb3fa5b88298378fc99b50ecaa09a4c82536fbda156d42861ae56e239",
+          "width": 1408,
+          "height": 1642,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            701.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-A-MC-1.1",
+      "canonical_id": "2022-P2-A.1.1",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8ae94440aa54a8ae18ec0f3b18acf08d2fba31c203c46b4769b1e6b81537c1bb",
+          "width": 1426,
+          "height": 621,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            310.98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-A-MC-1.2",
+      "canonical_id": "2022-P2-A.1.2",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4c5e6d233933e1f14235b8be3eced4b867d89381de6cf04e1ab5cc10b64145eb",
+          "width": 1430,
+          "height": 928,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            425.19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-A-MC-1.3",
+      "canonical_id": "2022-P2-A.1.3",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2f07e4640e54ef028d7e6db592b6a51beff0b9c39d135c82f672a40df90f15e7",
+          "width": 1425,
+          "height": 339,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            205.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-A-MC-1.4",
+      "canonical_id": "2022-P2-A.1.4",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-doppler-binaries",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-orbital-motion"
+      ],
+      "context_ids": [],
+      "note": "Elliptical binary orbital motion and radial velocity.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1735cff343afa46455863f112650643de0a12e0250b6062c5712a3d5a44fa5af",
+          "width": 1422,
+          "height": 1308,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            570.11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-A-MC-1.5",
+      "canonical_id": "2022-P2-A.1.5",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-brightness-magnitude",
+        "e01-stellar-spectra"
+      ],
+      "context_ids": [],
+      "note": "Apparent magnitude and temperature determine a radius ratio.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "20e412cc653c6eac474c40b2a200ebbadd207c2711663e1fe8d8fc4348d1a1cb",
+          "width": 1423,
+          "height": 303,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            191.92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-A-MC-1.6",
+      "canonical_id": "2022-P2-A.1.6",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-angular-size-parallax"
+      ],
+      "context_ids": [],
+      "note": "Parallax from relative brightness.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "91eba5af2afd71c9a56b6213caccb91987762cdbfa8bcfa2abdb8b528ddb841f",
+          "width": 1423,
+          "height": 268,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            178.76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-A-MC-1.7",
+      "canonical_id": "2022-P2-A.1.7",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-doppler-binaries",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "6c5eb7eacf1853c7243de0581e88a4afc45ea04dbc5fabd817a2ef224bd24da7",
+          "width": 1424,
+          "height": 277,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            182.07
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-A-MC-1.8",
+      "canonical_id": "2022-P2-A.1.8",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-hr-diagram",
+        "e01-brightness-magnitude"
+      ],
+      "context_ids": [],
+      "note": "H-R diagram reading and distance from magnitudes.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c87fe21d5ad322b3fafd28b8f001d1c3151ca260a1411d68d69ab7e8554d3461",
+          "width": 1430,
+          "height": 1224,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            535.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-A-LQ-structured",
+      "canonical_id": "2022-P2-A.LQ",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-orbital-motion",
+        "e01-gravitational-energy",
+        "e01-galaxies-dark-matter"
+      ],
+      "context_ids": [],
+      "note": "Gravity, launch energy and cosmic redshift.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "89853c3cfff6eda53dff8eff0bd9939b26812bae6d81c275615de7432167d023",
+          "width": 1408,
+          "height": 1647,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            703.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-A-MC-1.1",
+      "canonical_id": "2023-P2-A.1.1",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1cd5840a50f3c3947653af781dff8a525ab1ea6216524c01d06adb98756ea5f1",
+          "width": 916,
+          "height": 348,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            281.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-A-MC-1.2",
+      "canonical_id": "2023-P2-A.1.2",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-angular-size-parallax"
+      ],
+      "context_ids": [],
+      "note": "Parallax as evidence against a geocentric model.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0342235e4875ccb73163cde40645c8308959485e17f74ceb02211e0696f61305",
+          "width": 1381,
+          "height": 360,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            217.46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-A-MC-1.3",
+      "canonical_id": "2023-P2-A.1.3",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "02542c46e34547733b62758a4d2e05e820693bd2eeeaaf9a11b80f9f7f342c5f",
+          "width": 1419,
+          "height": 931,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            429.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-A-MC-1.4",
+      "canonical_id": "2023-P2-A.1.4",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8d11d43b5623c2717c1d996c23910968cc2e8699660ad3b59ddd289384585e35",
+          "width": 1425,
+          "height": 405,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            230.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-A-MC-1.5",
+      "canonical_id": "2023-P2-A.1.5",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e5dc32cfa50eda25f1584fae3248ce849a8404c096e53693151bd64ee5bff30d",
+          "width": 1420,
+          "height": 987,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            449.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-A-MC-1.6",
+      "canonical_id": "2023-P2-A.1.6",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1643c0ef8c20d2c165efefc3b1a1ae11a194a276500fe319a2a02fe7c647d46c",
+          "width": 1422,
+          "height": 924,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            425.64
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-A-MC-1.7",
+      "canonical_id": "2023-P2-A.1.7",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-angular-size-parallax"
+      ],
+      "context_ids": [],
+      "note": "Distance ranking is expressed as parallax.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "653507c78c09115687af67021300d867b70e3dd2cc055666eba036d2ed1c6341",
+          "width": 1171,
+          "height": 527,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            318.77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-A-MC-1.8",
+      "canonical_id": "2023-P2-A.1.8",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0b2bfc2e829c93ab8ba4965c76ef0a0398e9bb8a99a7faf317cac228243167e3",
+          "width": 1419,
+          "height": 397,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            227.68
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-A-LQ-structured",
+      "canonical_id": "2023-P2-A.LQ",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-hr-diagram",
+        "e01-brightness-magnitude",
+        "e01-doppler-binaries",
+        "e01-angular-size-parallax"
+      ],
+      "context_ids": [],
+      "note": "Stellar radius, brightness, Doppler shift and parallax.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "dec4152e7c64bb92787dc9566e8b7f557a503a2b094ac04caa6ca9c5278c90c7",
+          "width": 1409,
+          "height": 1655,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            706.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-A-MC-1.1",
+      "canonical_id": "2024-P2-A.1.1",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "810ed3dbbb75141e52a885db749920fb4128e4a15672559dc4ec662f9ac900a0",
+          "width": 779,
+          "height": 368,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            330.73
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-A-MC-1.2",
+      "canonical_id": "2024-P2-A.1.2",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e7b47ad33c978f0b71b9e8a53070afbdabe9bc5f45b7bcaee75f4e2bbdf932cf",
+          "width": 1420,
+          "height": 229,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            164.28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-A-MC-1.3",
+      "canonical_id": "2024-P2-A.1.3",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b30495a18dc167be174a05d0123e61275e7e70655d41e11b8157a3b415fa0554",
+          "width": 1568,
+          "height": 449,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            231.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-A-MC-1.4",
+      "canonical_id": "2024-P2-A.1.4",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "22033cf56a74a35ec8692ee63d46d3c0c18bba83ffb906c0f1d63b70de768b4f",
+          "width": 1425,
+          "height": 401,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            228.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-A-MC-1.5",
+      "canonical_id": "2024-P2-A.1.5",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-doppler-binaries",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-orbital-motion"
+      ],
+      "context_ids": [],
+      "note": "Binary-star masses inferred from Doppler curves.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7224de0b78694d9db0b7afec0072e9eaf438b71e0d0eac0942dc2703e605c6e4",
+          "width": 1420,
+          "height": 1014,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            460.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-A-MC-1.6",
+      "canonical_id": "2024-P2-A.1.6",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-angular-size-parallax",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "722eebfb64ceba2fa2c2c0f511fc9753fb4c313ff9efe3fc4c986e2f277fb968",
+          "width": 1422,
+          "height": 635,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            316.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-A-MC-1.7",
+      "canonical_id": "2024-P2-A.1.7",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-brightness-magnitude",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "49776fb62c305a2ac09a986ec224ef05fc4a2eaf59573fc5748b71e1eacfcd2f",
+          "width": 1429,
+          "height": 394,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            225.51
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-A-MC-1.8",
+      "canonical_id": "2024-P2-A.1.8",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0ba23ddd0bb5cf918eb672eea1f010470aa9ab3b73b5677ffd5a7e2fb3d6000c",
+          "width": 1577,
+          "height": 834,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            360.94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-A-LQ-structured",
+      "canonical_id": "2024-P2-A.LQ",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-orbital-motion",
+        "e01-stellar-spectra",
+        "e01-hr-diagram"
+      ],
+      "context_ids": [],
+      "note": "Moon orbital motion, radiation and telescope site.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fbde146b3fc6273198c5028ccc6f52afb40a2bdaf06e01f636b8d27ba257c755",
+          "width": 1409,
+          "height": 1652,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            705.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-A-MC-1.1",
+      "canonical_id": "2025-P2-A.1.1",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ddf6e78f764ccf405f0bdbcac2d42fc3aef7e4e41e17edafcaa60483f2c8cba7",
+          "width": 1557,
+          "height": 931,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            397.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-A-MC-1.2",
+      "canonical_id": "2025-P2-A.1.2",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "172dae4aaf7a9b7ea297ccc867c3c5a624a5f0b40c0ad046655d0a48fdaaf487",
+          "width": 1420,
+          "height": 876,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            408.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-A-MC-1.3",
+      "canonical_id": "2025-P2-A.1.3",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-angular-size-parallax",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "609d0bca0c87d410cd44f1ac1a4435479d0ad6ba9ab51e255a75ac30aaa8cfd4",
+          "width": 1419,
+          "height": 266,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            178.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-A-MC-1.4",
+      "canonical_id": "2025-P2-A.1.4",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-stellar-spectra",
+        "e01-brightness-magnitude"
+      ],
+      "context_ids": [],
+      "note": "Colour/temperature and observed brightness tested separately.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "208d353303e89e1def11c1e38faa5f9824b575fb18e19a91f29a25ad4519a455",
+          "width": 1418,
+          "height": 581,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            297.21
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-A-MC-1.5",
+      "canonical_id": "2025-P2-A.1.5",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "70ee4f1a10f015d7fee8a7788fbdb060db6af9e2a473c7346e93dbf587a591c7",
+          "width": 1426,
+          "height": 293,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            187.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-A-MC-1.6",
+      "canonical_id": "2025-P2-A.1.6",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-stellar-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f4f002146f50db23a83ee8e5576b6aff29720e591613e220de9610a3e4ecd390",
+          "width": 880,
+          "height": 360,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            296.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-A-MC-1.7",
+      "canonical_id": "2025-P2-A.1.7",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-brightness-magnitude"
+      ],
+      "context_ids": [],
+      "note": "Apparent magnitude versus H-R coordinates.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "20bbc52039148ed667b07d955c7d5a526d1113fe508e127f187c44c5772c05e5",
+          "width": 1178,
+          "height": 225,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            180.19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-A-MC-1.8",
+      "canonical_id": "2025-P2-A.1.8",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-doppler-binaries",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1b648bfdd4780c75833bdf60e21a985111e26741454bb4c999376371f295f0f4",
+          "width": 1426,
+          "height": 1567,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            665.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-A-LQ-structured",
+      "canonical_id": "2025-P2-A.LQ",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-gravitational-energy"
+      ],
+      "context_ids": [],
+      "note": "Orbital speed, weightlessness and launch energy.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "69b1ccf20b752dc46166e0c3a23552ef45d3387b8f496b2ff1a07b02f09c4880",
+          "width": 1448,
+          "height": 1523,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            640.71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-A-MC-1.1",
+      "canonical_id": "2026-P2-A.1.1",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "1.1",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "db8d01b95f7430c23391d8b766ba645d7e0a6d2e75d8b689ef1511167bda206b",
+          "width": 1423,
+          "height": 440,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            243.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-A-MC-1.2",
+      "canonical_id": "2026-P2-A.1.2",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "1.2",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-scales-and-bodies",
+        "e01-doppler-binaries",
+        "e01-galaxies-dark-matter"
+      ],
+      "context_ids": [],
+      "note": "Galaxy contents, spectral shifts and rotation evidence.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f96a81269f691a66d17a2f281d49e5bb00ca422d4426fee922e9e241e4c09ab0",
+          "width": 1207,
+          "height": 371,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            242.44
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-A-MC-1.3",
+      "canonical_id": "2026-P2-A.1.3",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "1.3",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "aa78cd61fecf9be5a719b409854944d8875d1606b50f746de6911cad3cba26e9",
+          "width": 1421,
+          "height": 988,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            449.98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-A-MC-1.4",
+      "canonical_id": "2026-P2-A.1.4",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "1.4",
+      "topic": "e01-gravitational-energy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7c1550c3978a684859600479c4c2ea0173460606bbde38a69df78f62152ebce9",
+          "width": 1424,
+          "height": 1055,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            474.37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-A-MC-1.5",
+      "canonical_id": "2026-P2-A.1.5",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "1.5",
+      "topic": "e01-angular-size-parallax",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "179ad0edca1838ba22bc58d0053453c422dbeab2aac137f9393703da56b2b70f",
+          "width": 1424,
+          "height": 266,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            177.94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-A-MC-1.6",
+      "canonical_id": "2026-P2-A.1.6",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "1.6",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "dcc6d40fcf878dc3e673c5e1d717ef12dd8943d35f63cbe4eb10ca4ae35aaa99",
+          "width": 1424,
+          "height": 266,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            177.94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-A-MC-1.7",
+      "canonical_id": "2026-P2-A.1.7",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "1.7",
+      "topic": "e01-stellar-spectra",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-brightness-magnitude"
+      ],
+      "context_ids": [],
+      "note": "Temperature/colour and apparent brightness distinction.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0a26c381bca8f74cdbdd90833e91a29f76f778c5025a230e00e1c1aee5be2dee",
+          "width": 1068,
+          "height": 584,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            370.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-A-MC-1.8",
+      "canonical_id": "2026-P2-A.1.8",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "1.8",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [
+        "e01-brightness-magnitude"
+      ],
+      "context_ids": [],
+      "note": "Absolute magnitude in the H-R diagram.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1ce4a2d1b3f72923e8449c560f40956b3244a03d75ebc77dc5990a7e93798331",
+          "width": 1424,
+          "height": 1020,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            461.22
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-A-LQ-structured",
+      "canonical_id": "2026-P2-A.LQ",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.1",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-angular-size-parallax",
+        "e01-orbital-motion",
+        "e01-doppler-binaries"
+      ],
+      "context_ids": [],
+      "note": "Parallax, orbital period and spectral shift.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "bf4e2cce4f5c05a9522b16999f04e5bcabc1c102dd074049c8c27463ebce6961",
+          "width": 1408,
+          "height": 1641,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            701.53
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-A-MC-A1",
+      "canonical_id": "Sample-P2-A.A1",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "A1",
+      "topic": "e01-scales-and-bodies",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [
+        "Sample-A-context-94"
+      ],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "aae26c30d2bb2dde9b5750e95e4ccc26c5632a62dcfd3ff608594d5ecd1837f9",
+          "width": 1415,
+          "height": 867,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            405.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-A-MC-A2",
+      "canonical_id": "Sample-P2-A.A2",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "A2",
+      "topic": "e01-celestial-sphere",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [
+        "Sample-A-context-94"
+      ],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3c4d7851dbf4d877fd9669a20daa854d2743be78f59ce06d16da486e43048249",
+          "width": 1419,
+          "height": 291,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            187.71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-A-MC-A3",
+      "canonical_id": "Sample-P2-A.A3",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "A3",
+      "topic": "e01-celestial-sphere",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [
+        "Sample-A-context-94"
+      ],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ce9f0e84facc535bde78caaaf1e8338e1b7bf8d7a60416d4a1e797246bedbc92",
+          "width": 1419,
+          "height": 291,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            187.71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-A-MC-A4",
+      "canonical_id": "Sample-P2-A.A4",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "A4",
+      "topic": "e01-solar-system-models",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [
+        "Sample-A-context-94"
+      ],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "34247e3f622d320b9185e6f4460c3fa214e8c6c08ce48efbfd6748a43795267a",
+          "width": 1416,
+          "height": 256,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            174.72
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-A-MC-A5",
+      "canonical_id": "Sample-P2-A.A5",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "A5",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [
+        "Sample-A-context-94"
+      ],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7305f0c6fd3309747e7287907ebd3e60b13a79aedc319238e9bb6c80c8b202e2",
+          "width": 1414,
+          "height": 325,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            200.97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-A-MC-A6",
+      "canonical_id": "Sample-P2-A.A6",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "A6",
+      "topic": "e01-orbital-motion",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [
+        "Sample-A-context-94"
+      ],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "bc57ac1d17f46c9dea33ea10f28d33f5c7ad1e0a38827a0586b2e74cb7952bf9",
+          "width": 1415,
+          "height": 291,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            188.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-A-MC-A7",
+      "canonical_id": "Sample-P2-A.A7",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "A7",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [
+        "Sample-A-context-385",
+        "Sample-A-context-94"
+      ],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fc345f3ef01035ae89e1214a6b452bf35b306aa92c50c259d5f5511451e873cb",
+          "width": 1414,
+          "height": 256,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            174.86
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-A-MC-A8",
+      "canonical_id": "Sample-P2-A.A8",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "A8",
+      "topic": "e01-hr-diagram",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [
+        "Sample-A-context-385",
+        "Sample-A-context-94"
+      ],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1f8b3cd38822d80d739bc63dc19e093e5dbc82566db1c5574cb0bc0254a13c1b",
+          "width": 1415,
+          "height": 291,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            188.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-A-LQ-A9",
+      "canonical_id": "Sample-P2-A.A9",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "A",
+      "elective": "E01",
+      "book": 6,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "A9",
+      "topic": "e01-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "e01-angular-size-parallax",
+        "e01-doppler-binaries"
+      ],
+      "context_ids": [
+        "Sample-A-context-94"
+      ],
+      "note": "Angular size, spectral shift and expansion age.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8e641a079bdf9a5a8d61974d4012807aa83ce352e9fb0c3609086bab23782625",
+          "width": 1188,
+          "height": 1751,
+          "bounds": [
+            30.0,
+            78.0,
+            522.57,
+            804.0
+          ]
+        },
+        {
+          "part": 2,
+          "image_rgb_sha256": "e842a7d8deab291105890e6747dd6f758bf76fa8a33e578b5c18e6db688481df",
+          "width": 1190,
+          "height": 1869,
+          "bounds": [
+            30.0,
+            78.0,
+            492.25,
+            804.0
+          ]
+        }
+      ]
+    }
+  ]
+}

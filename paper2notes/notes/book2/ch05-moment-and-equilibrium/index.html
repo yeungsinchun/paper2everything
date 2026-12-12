@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
   <link rel="stylesheet" href="../css/book.css">
   <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="css/motion.css">
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
 </head>
 <body>
@@ -34,12 +35,24 @@
     <section class="idea" id="moment">
       <header><h2><span class="sec-num">A</span>Moment \( M=Fd_\perp \)</h2></header>
       <figure class="fig" id="moment--fig-1">
-        <div class="visual play stage" id="seesaw-vis" data-scene="seesaw" data-autoplay>
-          <canvas class="scene-canvas" width="960" height="420" aria-label="Seesaw balanced, swap P Q keep balanced implies equal masses"></canvas>
-          <span class="hud-label" data-hud="pivot">pivot O</span><span class="hud-label" data-hud="moment">\( M = F d_\perp \)</span>
+        <div class="visual svg-fig moment-diagram" id="seesaw-vis">
+          <svg viewBox="0 0 480 250" role="img" aria-label="Two equal downward forces act at distances d and 2d from the pivot. Their turning effects are in opposite directions and the farther force has twice the moment." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="seesaw-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker></defs>
+
+            <path class="guide" d="M60 154 H420"/>
+            <path class="object" d="M60 122 H438 M220 185 L240 122 L260 185 Z"/>
+            <circle cx="240" cy="122" r="6" class="ink-fill"/>
+            <path class="force" marker-end="url(#seesaw-vis-force)" d="M150 57 V110"/>
+            <path class="force" marker-end="url(#seesaw-vis-force)" d="M420 57 V110"/>
+            <text class="force-text" x="150" y="47">F</text><text class="force-text" x="420" y="47">F</text>
+            <path class="guide" d="M150 140 V177 M240 140 V177 M420 140 V177 M150 163 H236 M244 163 H420"/>
+            <text x="195" y="157">d</text><text x="330" y="157">2d</text>
+            <text x="240" y="207">Pivot O</text>
+            <text class="force-text" x="135" y="232">Anticlockwise: Fd</text><text class="force-text" x="345" y="232">Clockwise: 2Fd</text>
+          </svg>
         </div>
         <figcaption><b>Fig 5.1</b> Farther from the pivot turns more: \( M=Fd_\perp \).</figcaption>
-        <details class="fig-more"><summary>More</summary><p>A force farther from the pivot turns more: moment \( = F \times d_\perp \) (N·m). The seesaw stays balanced after swapping P↔Q and R↔S only if \( m_P=m_Q \) and \( m_R=m_S \).</p></details>
+        <details class="fig-more"><summary>More</summary><p>An equal force at twice the perpendicular distance produces twice the turning effect. In the following seesaw question, compare the total clockwise and anticlockwise moments before and after the masses are swapped.</p></details>
       </figure>
       <div class="def" id="moment--def-1"><span class="tag">Moment / torque</span><p>\( M = F d_\perp \) clockwise vs anticlockwise. A <b>couple</b> is two equal opposite forces separated — pure rotation. Perpendicular distance matters, not the slant length.</p></div>
       <div class="check" id="moment--check-1" data-check="mc" data-answer="A">
@@ -58,12 +71,22 @@
     <section class="idea" id="equilibrium">
       <header><h2><span class="sec-num">B</span>Equilibrium and centre of gravity</h2></header>
       <figure class="fig" id="equilibrium--fig-1">
-        <div class="visual play stage" id="board-vis" data-scene="board" data-autoplay>
-          <canvas class="scene-canvas" width="960" height="420" aria-label="Square board ABCD 0.3 m pivoted at B with 25 N 50 N forces, equilibrium"></canvas>
-          <span class="hud-label" data-hud="B">pivot B</span><span class="hud-label" data-hud="CG">C.G.</span>
+        <div class="visual svg-fig moment-diagram" id="board-vis">
+          <svg viewBox="0 0 480 250" role="img" aria-label="Stationary square board. Equal upward and downward forces act along the same line through its centre. The net force and net turning effect are zero." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="board-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker></defs>
+
+            <path class="object" d="M170 65 H310 V205 H170 Z"/>
+            <circle cx="240" cy="135" r="6" class="ink-fill"/>
+            <path class="guide" d="M240 30 V220"/>
+            <path class="force" marker-end="url(#board-vis-force)" d="M240 135 V70"/>
+            <path class="force" marker-end="url(#board-vis-force)" d="M240 135 V200"/>
+            <text class="force-text" x="264" y="79">F</text><text class="force-text" x="264" y="194">F</text>
+            <text x="240" y="25">Same line</text>
+            <text x="240" y="233">No translation or rotation</text>
+          </svg>
         </div>
         <figcaption><b>Fig 5.2</b> Balance needs \( \sum F=0 \) and \( \sum M=0 \).</figcaption>
-        <details class="fig-more"><summary>More</summary><p>Square board 0.3 m, pivoted at B, forces at A and C keep balance. Balance needs two things: \( \sum \vec F=0 \) and \( \sum M=0 \) about any point. The centre of gravity is where the total weight can be considered to act — found by plumb-line crossing or balancing.</p></details>
+        <details class="fig-more"><summary>More</summary><p>The diagram isolates two equal opposite forces along a common line of action. In the square board example (0.3 m, pivoted at B), forces at A and C and the pivot reaction must be included in the equilibrium conditions. Balance needs two things: \( \sum \vec F=0 \) and \( \sum M=0 \) about any point. The centre of gravity is where the total weight can be considered to act — found by plumb-line crossing or balancing.</p></details>
       </figure>
       <div class="def" id="equilibrium--def-1"><span class="tag">Equilibrium</span><p>Rigid body: (1) \( \sum \vec F=0 \) (no translation) and (2) \( \sum M=0 \) (no rotation). For a regular shape with uniform density, C.G. is geometric centre; hanging gives two lines that cross at C.G.</p></div>
       <div class="check" id="equilibrium--check-1" data-check="sa" data-answer="cg">
@@ -79,9 +102,28 @@
     <section class="idea" id="lever">
       <header><h2><span class="sec-num">C</span>Levers and couples</h2></header>
       <figure class="fig" id="lever--fig-1">
-        <div class="visual play stage" id="lever-vis" data-scene="lever" data-autoplay>
-          <canvas class="scene-canvas" width="960" height="320" aria-label="Lever lifting load, mechanical advantage"></canvas>
-          <span class="hud-label" data-hud="load">load</span><span class="hud-label" data-hud="effort">effort</span>
+        <div class="visual stage moment-diagram" id="lever-vis">
+          <svg viewBox="0 0 480 250" role="img" aria-label="Applying a downward effort on the long arm raises the load on the short arm. The dashed line shows the original position." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="lever-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker></defs>
+
+            <path class="guide" stroke-dasharray="5 5" d="M90 140 H400"/>
+            <path class="object" d="M182 204 L205 140 L228 204 Z"/>
+            <g class="lever-moving">
+              <path class="object" d="M85 140 H405"/>
+              <rect x="95" y="101" width="46" height="36" rx="4" class="object"/>
+            </g>
+            <g class="lever-load-arrow">
+              <path class="force" marker-end="url(#lever-vis-force)" d="M118 67 V98"/>
+              <text class="force-text" x="118" y="56">Load</text>
+            </g>
+            <g class="lever-effort-arrow">
+              <path class="force" marker-end="url(#lever-vis-force)" d="M390 75 V130"/>
+              <text class="force-text" x="390" y="63">Effort</text>
+            </g>
+            <circle cx="205" cy="140" r="6" class="ink-fill"/>
+            <text x="205" y="225">Pivot</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden aria-label="Replay Applying a downward effort on the long arm raises the load on the short arm">Replay</button>
         </div>
         <figcaption><b>Fig 5.3</b> Lever balances: effort × arm = load × arm.</figcaption>
         <details class="fig-more"><summary>More</summary><p>Lever: effort × effort arm = load × load arm when balanced. A couple (two equal opposite forces) gives pure moment with zero net force.</p></details>
@@ -103,9 +145,30 @@
     <section class="idea" id="cg-find">
       <header><h2><span class="sec-num">D</span>Finding C.G. by plumb line</h2></header>
       <figure class="fig" id="cg-find--fig-1">
-        <div class="visual play stage" id="plumb-vis" data-scene="plumb" data-autoplay>
-          <canvas class="scene-canvas" width="960" height="320" aria-label="Plumb line method for C.G."></canvas>
-          <span class="hud-label" data-hud="plumb">plumb line</span><span class="hud-label" data-hud="CG">C.G. at intersection</span>
+        <div class="visual stage moment-diagram" id="plumb-vis">
+          <svg viewBox="0 0 480 250" role="img" aria-label="The irregular lamina is suspended from point A then point B. Each plumb line passes through the centre of gravity, where the two lines cross on the lamina." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="plumb-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker></defs>
+
+            <g class="plumb-first" transform="translate(122 113)">
+              <path class="object" d="M-55 -78 L52 -72 L63.6 -39.7 L72 32 L-12 77 L-62 35 Z"/>
+              <circle cy="-75" r="5" class="ink-fill"/><path class="guide plumb-a" stroke-dasharray="5 3" d="M0 -75 V92"/>
+              <path class="force" stroke-width="2.5" d="M0 0 V92"/><circle cx="0" cy="96" r="6" fill="var(--fig-force)"/>
+              <text x="12" y="-84">A</text>
+            </g>
+            <g class="plumb-second" transform="translate(358 113)">
+              <g transform="rotate(-58)">
+                <path class="object" d="M-55 -78 L52 -72 L63.6 -39.7 L72 32 L-12 77 L-62 35 Z"/>
+                <path class="guide" stroke-dasharray="5 3" d="M0 -75 V74"/>
+                <circle cy="-75" r="5" class="ink-fill"/>
+                <circle cx="0" cy="0" r="6" class="cg-mark" fill="var(--fig-energy)"/>
+                <circle cx="63.6" cy="-39.7" r="5" class="ink-fill"/>
+              </g>
+              <path class="force" d="M0 -75 V92"/><circle cy="96" r="6" fill="var(--fig-force)"/>
+              <text x="12" y="-84">B</text><text class="cg-mark" x="34" y="-9">C.G.</text>
+            </g>
+            <text x="122" y="235">First hang</text><text x="358" y="235">Second hang</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden aria-label="Replay The irregular lamina is suspended from point A then point B">Replay</button>
         </div>
         <figcaption><b>Fig 5.4</b> Two hangs cross at the C.G.</figcaption>
         <details class="fig-more"><summary>More</summary><p>Hang the lamina from two points, draw the vertical each time. Intersection = C.G. For a uniform square it is the centre.</p></details>
@@ -130,8 +193,7 @@
   <script src="../../vendor/katex/auto-render.min.js"></script>
   <script src="../../js/math.js"></script>
   <script src="../../js/checks.js"></script>
-  <script src="../../vendor/three/three.min.js"></script>
-  <script src="../js/diagrams3d.js"></script>
+  <script src="js/motion.js"></script>
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="bb3835">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">bb3835</code> <span class="deploy-commit-subject">fix(skills): clarify gh --attach as preferred, drag-drop as fallback for video and crop (#66)</span></footer>
 <script src="../../js/path-picker.js" data-manifest="../../js/path-manifest.json" data-current="book2/ch05-moment-and-equilibrium/index.html" defer></script>
 </body>

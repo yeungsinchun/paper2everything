@@ -4,7 +4,7 @@
      figure.fig > .visual.play.stage[data-scene="<name>"][data-autoplay]
        > canvas.scene-canvas[aria-label] + span.hud-label[data-hud] ... + p.stage-fallback
 
-   Engine rules (PRD 6.5):
+   Engine rules:
    - fixed orthographic camera, no orbit, no zoom; flat figure palette read from
      the design-system tokens on :root, so a scene never invents a colour;
    - a scene runs only while it is on screen; a finite clip stops on a settled
@@ -20,7 +20,7 @@
 
   var THREE = global.THREE;
   var api = {};
-  var reduced = !!(global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var motionPreference = global.matchMedia ? global.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
   /* ---------- tokens ---------- */
 
@@ -239,7 +239,10 @@
   function run(host, gfx, sc) {
     var t = 0;
     var playing = false;
-    var visible = false;
+    var frameId = 0;
+    var reduced = !!(motionPreference && motionPreference.matches);
+    var observable = typeof IntersectionObserver === "function";
+    var visible = !observable;
     var last = 0;
     var started = false;
     var finite = !!sc.duration;
@@ -262,7 +265,8 @@
     }
 
     function frame(now) {
-      if (!playing) return;
+      frameId = 0;
+      if (!playing || reduced || document.hidden || !visible) { pause(); return; }
       var dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (finite && t + dt >= sc.duration) {
@@ -276,26 +280,36 @@
       sc.step(dt);
       t += dt;
       render();
-      global.requestAnimationFrame(frame);
+      frameId = global.requestAnimationFrame(frame);
     }
 
     function play() {
-      if (reduced) { settle(); return; }
-      if (playing) return;
+      if (playing || reduced || document.hidden || !visible) return;
       if (finite && t >= sc.duration) { render(); return; }
       playing = true;
       last = performance.now();
-      global.requestAnimationFrame(frame);
+      frameId = global.requestAnimationFrame(frame);
     }
 
-    function pause() { playing = false; }
+    function pause() {
+      playing = false;
+      if (frameId) global.cancelAnimationFrame(frameId);
+      frameId = 0;
+    }
 
     function replay() {
+      if (reduced) return;
       pause();
+      started = true;
       sc.reset();
       t = 0;
-      if (reduced) { settle(); return; }
       render();
+      play();
+    }
+
+    function enter() {
+      if (!visible || document.hidden || reduced) return;
+      if (!started) { replay(); return; }
       play();
     }
 
@@ -303,25 +317,38 @@
     settle();
 
     var replayBtn = host.querySelector("[data-replay]");
-    if (replayBtn) replayBtn.addEventListener("click", replay);
+    if (replayBtn) {
+      replayBtn.hidden = reduced;
+      replayBtn.addEventListener("click", replay);
+    }
+    function preferenceChanged(event) {
+      reduced = event.matches;
+      pause();
+      started = false;
+      if (replayBtn) replayBtn.hidden = reduced;
+      // Redraw the complete teaching state even when the clip is offscreen.
+      // When motion returns, only an on-screen scene in a visible tab restarts.
+      if (reduced) settle();
+      else enter();
+    }
+    if (motionPreference) {
+      if (motionPreference.addEventListener) motionPreference.addEventListener("change", preferenceChanged);
+      else if (motionPreference.addListener) motionPreference.addListener(preferenceChanged);
+    }
 
-    host.addEventListener("notes-render", function () { if (!playing) render(); });
+    host.addEventListener("notes-render", function () {
+      // A still must describe the current controls, not particles left over from
+      // the previous material or voltage. Do not launch a clock to update it.
+      if (reduced) settle();
+      else if (!playing) render();
+    });
 
-    if (typeof IntersectionObserver === "function") {
+    if (observable) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
           visible = e.isIntersecting;
-          if (visible) {
-            if (!started) {
-              started = true;
-              if (finite) { replay(); return; }
-              sc.reset();
-              t = 0;
-            }
-            play();
-          } else {
-            pause();
-          }
+          if (visible) enter();
+          else pause();
         });
       }, { threshold: 0.35 });
       io.observe(host);
@@ -332,7 +359,7 @@
 
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) pause();
-      else if (visible) play();
+      else enter();
     });
     global.addEventListener("beforeprint", function () { pause(); settle(); });
     global.addEventListener("resize", function () { gfx.resize(); render(); });
@@ -469,7 +496,8 @@
         draw: function () {
           placeHud(hudLight, gfx, -4.9, 2.7);
           placeHud(hudMetal, gfx, 0, -2.5);
-          placeHud(hudE, gfx, 4.6, 2.7);
+          // Leave space for the fixed-size label on narrow canvases.
+          placeHud(hudE, gfx, gfx.canvas.clientWidth < 520 ? 3.8 : 4.6, 2.7);
         }
       }
     };
@@ -659,7 +687,6 @@
     if (!gfx) return null;
     var S = gfx.scene;
     var aC = col("--fig-alpha", "#C0392B");
-    var guide = col("--fig-guide", "#B9B2A1");
     var hudSrc = host.querySelector('[data-hud="source"]');
     var hudT = host.querySelector('[data-hud="target"]');
     var hudBack = host.querySelector('[data-hud="back"]');
@@ -715,38 +742,57 @@
         if (n % 6 === 0) pts.push([x, y]);
         if (Math.abs(x) > 6.6 || Math.abs(y) > 3.6) break;
       }
-      var trail = polyline(pts, 0.035, guide, 0.2, 0.9);
+      // A trajectory is the data, not a guide rule. An opaque alpha-colour
+      // stroke retains a solid core at phone size; the moving dot is wider.
+      var trail = polyline(pts, 0.082, aC, 0.2);
       trail.visible = false;
       S.add(trail);
       var dot = disc(0.14, aC, 2);
       dot.visible = false;
       S.add(dot);
-      paths.push({ pts: pts, trail: trail, dot: dot });
+      paths.push({ pts: pts, trail: trail, dot: dot, revealed: -1 });
     });
     var clock;
     var order = paths.map(function (p, i) { return i; });
+    var interval = 1.1;
+    var life = 2.4;
+    var cycle = (order.length - 1) * interval + life + 0.3;
+    function clearPath(p) {
+      p.trail.visible = false;
+      p.dot.visible = false;
+      p.revealed = -1;
+      p.trail.children.forEach(function (mesh) { mesh.visible = false; });
+    }
+    // polyline() stores segment meshes first, then joints. Reveal only the
+    // part of the trajectory that the particle has actually traversed.
+    function revealPath(p, j) {
+      p.trail.visible = true;
+      for (var i = p.revealed + 1; i <= j; i += 1) {
+        if (i > 0) p.trail.children[i - 1].visible = true;
+        p.trail.children[p.pts.length - 1 + i].visible = true;
+      }
+      p.revealed = Math.max(p.revealed, j);
+    }
     return {
       gfx: gfx,
       scene: {
-        settleT: 14,
+        settleT: cycle - 0.15,
         reset: function () {
           clock = 0;
-          paths.forEach(function (p) { p.trail.visible = false; p.dot.visible = false; });
+          paths.forEach(clearPath);
         },
         step: function (dt) {
           clock += dt;
-          var cycle = order.length * 1.1 + 1.5;
           var tc = clock % cycle;
-          if (tc < dt) paths.forEach(function (p) { p.trail.visible = false; });
+          if (tc < dt) paths.forEach(clearPath);
           order.forEach(function (idx, k) {
             var p = paths[idx];
-            var start = k * 1.1;
-            var life = 2.4;
+            var start = k * interval;
             var u = (tc - start) / life;
             if (u < 0) { p.dot.visible = false; return; }
-            p.trail.visible = true;
-            if (u > 1) { p.dot.visible = false; return; }
             var j = Math.min(p.pts.length - 1, Math.floor(u * (p.pts.length - 1)));
+            revealPath(p, j);
+            if (u > 1) { p.dot.visible = false; return; }
             p.dot.visible = true;
             p.dot.position.set(p.pts[j][0], p.pts[j][1], 2);
           });
@@ -840,8 +886,11 @@
         },
         draw: function () {
           placeHud(hudN, gfx, 0, -0.62);
-          placeHud(hudE, gfx, -4.6, 2.6);
-          placeHud(hudR, gfx, 4.4, 2.6);
+          // On phones the labels keep their font size even as the camera fits
+          // the scene to a narrower canvas. Pull both away from its edges.
+          var narrow = gfx.canvas.clientWidth < 520;
+          placeHud(hudE, gfx, narrow ? -3.2 : -4.6, 2.6);
+          placeHud(hudR, gfx, narrow ? 3.2 : 4.4, 2.6);
         }
       }
     };
@@ -871,36 +920,31 @@
       photon: host.querySelector('[data-hud="photon"]')
     };
     var clock, theta, phase;
-    var T_JUMP = 2.6;
-    var T_LAND = 3.1;
-    /* end while the photon is still in the box, so the settled frame shows it */
-    var DUR = 3.9;
+    var T_JUMP = 1.4;
+    /* A single transition between allowed orbits, then show the emitted
+       photon before the finite clip settles; no intermediate orbit. */
+    var DUR = 2.8;
     return {
       gfx: gfx,
       scene: {
         duration: DUR,
-        reset: function () { clock = 0; theta = 2.2; phase = 0; ph.visible = false; },
+        reset: function () { clock = 0; theta = -0.77; phase = 0; ph.visible = false; },
         step: function (dt) {
-          clock += dt;
-          var r;
-          if (clock < T_JUMP) {
-            r = R1 * 9;
-            theta += dt * 0.55;
-          } else if (clock < T_LAND) {
-            var u = (clock - T_JUMP) / (T_LAND - T_JUMP);
-            r = R1 * (9 - 5 * u);
-            theta += dt * (0.55 + 1.3 * u);
-          } else {
-            r = R1 * 4;
-            theta += dt * 1.85;
+          var nextClock = clock + dt;
+          var beforeJump = Math.max(0, Math.min(dt, T_JUMP - clock));
+          theta += beforeJump * 0.55;
+          if (clock < T_JUMP && nextClock >= T_JUMP) {
+            phase = theta;
+            ph.visible = true;
+            ph.rotation.z = phase;
           }
+          theta += (dt - beforeJump) * 1.85;
+          clock = nextClock;
+          var r = clock < T_JUMP ? R1 * 9 : R1 * 4;
           eDot.position.set(r * Math.cos(theta), r * Math.sin(theta), 3);
-          if (clock >= T_JUMP) {
-            if (!ph.visible) { ph.visible = true; phase = theta; }
+          if (ph.visible) {
             var d = (clock - T_JUMP) * 2.2;
-            var a = phase;
-            ph.rotation.z = a;
-            ph.position.set((R1 * 6.5 + d) * Math.cos(a), (R1 * 6.5 + d) * Math.sin(a), 2);
+            ph.position.set((R1 * 4 + d) * Math.cos(phase), (R1 * 4 + d) * Math.sin(phase), 2);
           }
         },
         draw: function () {
@@ -909,8 +953,9 @@
           placeHud(hud.n3, gfx, 0, -R1 * 9 + 0.32);
           if (hud.photon) {
             hud.photon.hidden = !ph.visible;
-            var a = ph.rotation.z;
-            placeHud(hud.photon, gfx, ph.position.x + Math.cos(a) * 0.8, ph.position.y + Math.sin(a) * 0.8 + 0.45);
+            // Anchor the label beside the outgoing photon without letting it follow
+            // the wave beyond the right edge of narrow screens.
+            placeHud(hud.photon, gfx, 3.1, 1.25);
           }
         }
       }

@@ -19,8 +19,16 @@ paper2notes/dse-classified/
 paper2notes/notes/_local/
 paper2notes/notes/**/_local/
 paper2notes/notes/_source/**/_scratch/
+# Public DSE and QB crops materialized at build/dev time from GCS
+# (tracked manifest: paper2notes/assets/public-crops.manifest.json; keep notes/dse/availability.json tracked)
+paper2notes/notes/qb/crops/
+paper2notes/notes/dse/mc/
+paper2notes/notes/dse/lq/
 paper2notes/bk2-*.png
 paper2notes/bk4-*.png
+
+# Generated question-to-notes serving projection
+paper2notes/notes/question-notes/passages.json
 
 # paper2db generated
 paper2db/.venv/
@@ -28,8 +36,7 @@ paper2db/__pycache__/
 paper2db/*.pyc
 paper2db/qb/
 paper2db/qb-pdf/
-!paper2db/qb-web-ui-staging/
-!paper2db/qb-web-ui-staging/**
+paper2db/qb-web-ui-staging/
 /new_qb/
 # Legacy pre-move trees; paper2db/.gitignore ignores these wholesale too.
 paper2db/output/

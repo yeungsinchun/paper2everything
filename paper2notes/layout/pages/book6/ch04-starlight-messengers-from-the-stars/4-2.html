@@ -6,8 +6,173 @@
 -->
 <!-- slot:head -->
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../css/notes.css"><link rel="stylesheet" href="../css/p2n.css">
+<style>
+.stellar-classification-figure svg text.stellar-symbol,
+.stellar-classification-figure svg .stellar-symbol text,
+.stellar-classification-figure svg tspan.stellar-symbol { font-family: Georgia, serif; font-style: italic; }
+.stellar-classification-figure svg .stellar-distance { fill: var(--fig-distance); }
+.stellar-classification-figure svg text.stellar-number,
+.stellar-classification-figure svg .stellar-number text { font-family: var(--font-mono, ui-monospace, monospace); }
+</style>
 <!-- slot:content -->
-<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 4.2</p><h1>Classification of stars</h1><p class="lede">Angles, spectra and motion let us infer stellar properties.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#spectra-and-temperature"><span>A</span>Spectra and temperature</a><a href="#luminosity-and-temperature"><span>B</span>Luminosity and temperature</a><a href="#the-h-r-diagram"><span>C</span>The H–R diagram</a></nav><section class="idea" id="spectra-and-temperature"><header><h2><span class="sec-num">A</span>Spectra and temperature</h2></header><div class="def" id="spectra-and-temperature-definition"><span class="tag">Key idea</span><p>A hot dense object emits a continuous spectrum. Cooler gas in a star’s outer layers absorbs selected wavelengths, revealing dark lines.</p></div><p class="points" id="spectra-and-temperature-formula">O–B–A–F–G–K–M runs from hottest blue stars to coolest red stars. The Sun is G type.</p><figure class="fig" id="spectra-and-temperature-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Spectra and temperature"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Spectra and temperature</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">O–B–A–F–G–K–M runs from hottes</text></svg></div><figcaption>O–B–A–F–G–K–M runs from hottest blue stars to coolest red stars. The Sun is G type.</figcaption></figure><div class="check" id="spectra-and-temperature-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Which is hotter, O or M?</p><div class="choices"><button type="button" data-choice="A">O</button><button type="button" data-choice="B">M</button></div><p class="feedback"></p><div class="explain" hidden><p>O stars have higher surface temperatures.</p></div></div></section><section class="idea" id="luminosity-and-temperature"><header><h2><span class="sec-num">B</span>Luminosity and temperature</h2></header><div class="def" id="luminosity-and-temperature-definition"><span class="tag">Key idea</span><p>Luminosity is total emitted power. Stefan–Boltzmann gives L = 4πR²σT⁴; both radius and temperature matter.</p></div><p class="points" id="luminosity-and-temperature-formula">Doubling radius multiplies luminosity by four. Doubling temperature multiplies it by sixteen at fixed radius.</p><figure class="fig" id="luminosity-and-temperature-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Luminosity and temperature"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Luminosity and temperature</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">Doubling radius multiplies lum</text></svg></div><figcaption>Doubling radius multiplies luminosity by four. Doubling temperature multiplies it by sixteen at fixed radius.</figcaption></figure><div class="check" id="luminosity-and-temperature-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>At fixed radius, doubling temperature changes luminosity by?</p><div class="choices"><button type="button" data-choice="A">4</button><button type="button" data-choice="B">16</button></div><p class="feedback"></p><div class="explain" hidden><p>The fourth-power law gives a factor of sixteen.</p></div></div><details class="worked" id="luminosity-ratio-example"><summary>Worked example <span>hotter star, same radius</span></summary><div class="worked-body"><h3>Apply the fourth-power law</h3><p>Compare two stars with equal radii. Star B has twice the surface temperature of star A.</p><ol class="steps"><li>Use L ∝ R²T⁴. The radii cancel.</li><li>LB/LA = (TB/TA)⁴ = 2⁴ = 16.</li></ol><p class="answer">Star B emits 16 times the power.</p></div></details></section><section class="idea" id="the-h-r-diagram"><header><h2><span class="sec-num">C</span>The H–R diagram</h2></header><div class="def" id="the-h-r-diagram-definition"><span class="tag">Key idea</span><p>The H–R diagram places luminosity against temperature, which decreases from left to right. Main-sequence stars form a band; giants and white dwarfs occupy different regions.</p></div><p class="points" id="the-h-r-diagram-formula">A cool but luminous giant must have a large radius. White dwarfs are hot but dim.</p><figure class="fig" id="the-h-r-diagram-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 270" role="img" aria-label="Hertzsprung–Russell diagram with luminosity increasing upward and temperature decreasing to the right"><path d="M88 22v210h510M88 22h510" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="28" y="35" font-size="14">high L</text><text x="28" y="230" font-size="14">low L</text><text x="110" y="258" font-size="14">hot</text><text x="564" y="258" font-size="14">cool</text><path d="M160 56L485 192" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round"/><ellipse cx="500" cy="75" rx="56" ry="25" fill="var(--mark-soft)" stroke="var(--mark)" stroke-width="3"/><circle cx="177" cy="202" r="20" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/><circle cx="305" cy="128" r="6" fill="var(--mark)"/><text x="270" y="102" font-size="14">main sequence</text><text x="466" y="43" font-size="14">giants</text><text x="135" y="235" font-size="14">white dwarfs</text><text x="315" y="154" font-size="13">Sun</text></svg></div><figcaption>A cool but luminous giant must have a large radius. White dwarfs are hot but dim.</figcaption></figure><div class="check" id="the-h-r-diagram-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Why can a cool giant be very luminous?</p><div class="choices"><button type="button" data-choice="A">Large radius</button><button type="button" data-choice="B">High temperature</button></div><p class="feedback"></p><div class="explain" hidden><p>Its large surface area can outweigh its lower temperature.</p></div></div></section><p class="next"><a class="prev" href="4-1.html">← Previous</a><a href="4-3.html">Next →</a></p>
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 4.2</p><h1>Classification of stars</h1><p class="lede">Angles, spectra and motion let us infer stellar properties.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#spectra-and-temperature"><span>A</span>Spectra and temperature</a><a href="#luminosity-and-temperature"><span>B</span>Luminosity and temperature</a><a href="#the-h-r-diagram"><span>C</span>The H–R diagram</a></nav><section class="idea" id="spectra-and-temperature"><header><h2><span class="sec-num">A</span>Spectra and temperature</h2></header><div class="def" id="spectra-and-temperature-definition"><span class="tag">Key idea</span><p>A hot dense object emits a continuous spectrum. Cooler gas in a star’s outer layers absorbs selected wavelengths, revealing dark lines.</p></div><p class="points" id="spectra-and-temperature-formula">O–B–A–F–G–K–M runs from hottest blue stars to coolest red stars. The Sun is G type.</p><figure class="fig" id="spectra-and-temperature-figure">
+  <div class="visual svg-fig stellar-classification-figure">
+    <svg viewBox="0 0 480 342" role="img" aria-label="Schematic visible spectra spanning 400 to 700 nanometres. A continuous spectrum has no missing wavelengths. A cooler absorbing gas removes some wavelengths, making dark lines. Stellar spectral classes O, B, A, F, G, K and M run from hotter blue-white to cooler red stars; the Sun is class G.">
+      <text x="40" y="25" font-size="20" font-weight="700">Continuous</text>
+      <g>
+        <rect x="40.000" y="36" width="66.697" height="30" fill="#7351b3"/>
+        <rect x="106.667" y="36" width="60.030" height="30" fill="#3268bb"/>
+        <rect x="166.667" y="36" width="33.363" height="30" fill="#249fc2"/>
+        <rect x="200.000" y="36" width="66.697" height="30" fill="#55a16b"/>
+        <rect x="266.667" y="36" width="26.697" height="30" fill="#e4c54f"/>
+        <rect x="293.333" y="36" width="40.030" height="30" fill="#e49b3d"/>
+        <rect x="333.333" y="36" width="106.697" height="30" fill="#bc4942"/>
+      </g>
+      <rect x="40" y="36" width="400" height="30" stroke="var(--fig-ink)" stroke-width="1.5" fill="none"/>
+      <text x="40" y="99" font-size="20" font-weight="700">Absorption</text>
+      <g>
+        <rect x="40.000" y="110" width="66.697" height="30" fill="#7351b3"/>
+        <rect x="106.667" y="110" width="60.030" height="30" fill="#3268bb"/>
+        <rect x="166.667" y="110" width="33.363" height="30" fill="#249fc2"/>
+        <rect x="200.000" y="110" width="66.697" height="30" fill="#55a16b"/>
+        <rect x="266.667" y="110" width="26.697" height="30" fill="#e4c54f"/>
+        <rect x="293.333" y="110" width="40.030" height="30" fill="#e49b3d"/>
+        <rect x="333.333" y="110" width="106.697" height="30" fill="#bc4942"/>
+      </g>
+      <g fill="var(--fig-ink)">
+        <rect x="83.833" y="110" width="3" height="30"/>
+        <rect x="153.167" y="110" width="3" height="30"/>
+        <rect x="379.833" y="110" width="3" height="30"/>
+      </g>
+      <rect x="40" y="110" width="400" height="30" stroke="var(--fig-ink)" stroke-width="1.5" fill="none"/>
+      <text x="40" y="166" font-size="18">400 nm</text>
+      <text x="240" y="166" text-anchor="middle" font-size="18">Wavelength →</text>
+      <text x="440" y="166" text-anchor="end" font-size="18">700 nm</text>
+      <text x="240" y="191" text-anchor="middle" font-size="17">Schematic colours and lines</text>
+      <path d="M24 207H456" fill="none" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <text x="40" y="233" font-size="18" font-weight="700">Hotter</text>
+      <path d="M110 227H370" fill="none" stroke="var(--fig-ink)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M370 227L360 222V232Z" fill="var(--fig-ink)"/>
+      <text x="440" y="233" text-anchor="end" font-size="18" font-weight="700">Cooler</text>
+      <g stroke="var(--fig-ink)" stroke-width="1.5">
+        <circle cx="55" cy="268" r="18" fill="#abc3ff"/>
+        <circle cx="116.66" cy="268" r="18" fill="#c0d2ff"/>
+        <circle cx="178.33" cy="268" r="18" fill="#e2ecff"/>
+        <circle cx="240.00" cy="268" r="18" fill="#f4f3ea"/>
+        <circle cx="301.66" cy="268" r="18" fill="#fff1cb"/>
+        <circle cx="363.33" cy="268" r="18" fill="#f6c890"/>
+        <circle cx="425.00" cy="268" r="18" fill="#e5a17c"/>
+      </g>
+      <g text-anchor="middle" font-size="20" font-weight="700">
+        <text x="55.00" y="307">O</text>
+        <text x="116.67" y="307">B</text>
+        <text x="178.33" y="307">A</text>
+        <text x="240.00" y="307">F</text>
+        <text x="301.67" y="307">G</text>
+        <text x="363.33" y="307">K</text>
+        <text x="425.00" y="307">M</text>
+      </g>
+      <text x="301.67" y="332" text-anchor="middle" font-size="18" font-weight="700">Sun</text>
+    </svg>
+  </div>
+  <figcaption>Stellar classes run from hotter blue-white to cooler red stars.</figcaption>
+</figure><div class="check" id="spectra-and-temperature-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Which is hotter, O or M?</p><div class="choices"><button type="button" data-choice="A">O</button><button type="button" data-choice="B">M</button></div><p class="feedback"></p><div class="explain" hidden><p>O stars have higher surface temperatures.</p></div></div></section><section class="idea" id="luminosity-and-temperature"><header><h2><span class="sec-num">B</span>Luminosity and temperature</h2></header><div class="def" id="luminosity-and-temperature-definition"><span class="tag">Key idea</span><p>Luminosity is total emitted power. Stefan–Boltzmann gives L = 4πR²σT⁴; both radius and temperature matter.</p></div><p class="points" id="luminosity-and-temperature-formula">Doubling radius multiplies luminosity by four. Doubling temperature multiplies it by sixteen at fixed radius.</p><figure class="fig" id="luminosity-and-temperature-figure">
+  <div class="visual svg-fig stellar-classification-figure">
+    <svg viewBox="0 0 480 338" role="img" aria-label="Relative Stefan–Boltzmann luminosities. Reference radius R, temperature T, one dot of power L. Double radius at that same temperature gives four dots of power 4L. Double temperature at that same radius gives sixteen dots of power 16L.">
+      <text x="240" y="25" text-anchor="middle" font-size="20" font-weight="700">Relative luminosity</text>
+      <g text-anchor="middle" font-size="19" font-weight="700">
+        <text x="80" y="55">Reference</text>
+        <text x="240" y="55">Radius ×2</text>
+        <text x="400" y="55">Temperature ×2</text>
+      </g>
+      <path d="M160 70V180 M320 70V180 M160 213V323 M320 213V323" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <g fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="2.5">
+        <circle cx="80" cy="116" r="19"/>
+        <circle cx="240" cy="116" r="38"/>
+        <circle cx="400" cy="116" r="19"/>
+      </g>
+      <g stroke="var(--fig-distance)" stroke-width="2" stroke-dasharray="4 3" fill="none">
+        <path d="M80 116H99 M240 116H278 M400 116H419"/>
+      </g>
+      <g fill="var(--fig-ink)">
+        <circle cx="80" cy="116" r="2.5"/><circle cx="240" cy="116" r="2.5"/><circle cx="400" cy="116" r="2.5"/>
+      </g>
+      <g text-anchor="middle" font-size="21" class="stellar-symbol">
+        <text x="80" y="174"><tspan class="stellar-distance">R</tspan>, T</text>
+        <text x="240" y="174"><tspan class="stellar-distance">2R</tspan>, T</text>
+        <text x="400" y="174"><tspan class="stellar-distance">R</tspan>, 2T</text>
+      </g>
+      <text x="240" y="206" text-anchor="middle" font-size="19">Each dot represents <tspan class="stellar-symbol">L</tspan></text>
+      <g fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1">
+        <circle cx="80" cy="258" r="6"/>
+        <circle cx="230" cy="248" r="6"/>
+        <circle cx="250" cy="248" r="6"/>
+        <circle cx="230" cy="268" r="6"/>
+        <circle cx="250" cy="268" r="6"/>
+        <circle cx="370" cy="228" r="6"/>
+        <circle cx="390" cy="228" r="6"/>
+        <circle cx="410" cy="228" r="6"/>
+        <circle cx="430" cy="228" r="6"/>
+        <circle cx="370" cy="248" r="6"/>
+        <circle cx="390" cy="248" r="6"/>
+        <circle cx="410" cy="248" r="6"/>
+        <circle cx="430" cy="248" r="6"/>
+        <circle cx="370" cy="268" r="6"/>
+        <circle cx="390" cy="268" r="6"/>
+        <circle cx="410" cy="268" r="6"/>
+        <circle cx="430" cy="268" r="6"/>
+        <circle cx="370" cy="288" r="6"/>
+        <circle cx="390" cy="288" r="6"/>
+        <circle cx="410" cy="288" r="6"/>
+        <circle cx="430" cy="288" r="6"/>
+      </g>
+      <g text-anchor="middle" font-size="24" font-weight="700" class="stellar-symbol">
+        <text x="80" y="325">L</text>
+        <text x="240" y="325">4L</text>
+        <text x="400" y="325">16L</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Doubling radius gives 4L; doubling temperature gives 16L.</figcaption>
+</figure><div class="check" id="luminosity-and-temperature-check" data-check="mc" data-answer="B"><h3>Quick check</h3><p>At fixed radius, doubling temperature changes luminosity by?</p><div class="choices"><button type="button" data-choice="A">4</button><button type="button" data-choice="B">16</button></div><p class="feedback"></p><div class="explain" hidden><p>Sixteen: L ∝ T⁴ at fixed radius. Four comes from doubling radius at fixed temperature.</p></div></div><details class="worked" id="luminosity-ratio-example"><summary>Worked example <span>hotter star, same radius</span></summary><div class="worked-body"><h3>Apply the fourth-power law</h3><p>Compare two stars with equal radii. Star B has twice the surface temperature of star A.</p><ol class="steps"><li>Use L ∝ R²T⁴. The radii cancel.</li><li>LB/LA = (TB/TA)⁴ = 2⁴ = 16.</li></ol><p class="answer">Star B emits 16 times the power.</p></div></details></section><section class="idea" id="the-h-r-diagram"><header><h2><span class="sec-num">C</span>The H–R diagram</h2></header><div class="def" id="the-h-r-diagram-definition"><span class="tag">Key idea</span><p>The H–R diagram places luminosity against temperature, which decreases from left to right. Main-sequence stars form a band; giants and white dwarfs occupy different regions.</p></div><p class="points" id="the-h-r-diagram-formula">A cool but luminous giant must have a large radius. White dwarfs are hot but dim.</p><figure class="fig" id="the-h-r-diagram-figure">
+  <div class="visual svg-fig stellar-classification-figure">
+    <svg viewBox="0 0 480 350" role="img" aria-label="Schematic Hertzsprung–Russell diagram. Luminosity in solar units on the vertical logarithmic axis increases upward, temperature in kelvin on the horizontal logarithmic axis decreases rightwards. The main sequence runs from hot luminous stars at upper left to cool dim stars lower right. The Sun lies on it near 5800 K and one solar luminosity. Giants are cool but luminous, and white dwarfs are hot but dim.">
+      <text x="92" y="24" font-weight="700" font-size="19">Luminosity (<tspan class="stellar-symbol">L</tspan>☉)</text>
+      <text x="446" y="24" text-anchor="end" font-size="17">Schematic</text>
+      <g stroke="var(--fig-guide)" stroke-width="1.5" fill="none" stroke-dasharray="4 5">
+        <path d="M92 42H446 M92 179H446 M92 288H446"/>
+        <path d="M261 42V288 M340 42V288 M446 42V288"/>
+      </g>
+      <path d="M92 37V288H454" stroke="var(--fig-ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M92 32L87 42H97Z M459 288L449 283V293Z" fill="var(--fig-ink)"/>
+      <g stroke="var(--fig-ink)" stroke-width="1.5">
+        <path d="M86 42H92 M86 179H92 M86 288H92 M92 288V294 M261 288V294 M340 288V294 M446 288V294"/>
+      </g>
+      <g text-anchor="end" font-size="18" class="stellar-number">
+        <text x="78" y="48">10⁵</text>
+        <text x="78" y="185">1</text>
+        <text x="78" y="294">10⁻⁴</text>
+      </g>
+      <g text-anchor="middle" font-size="17" class="stellar-number">
+        <text x="92" y="317">30,000</text>
+        <text x="261" y="317">10,000</text>
+        <text x="340" y="317">6,000</text>
+        <text x="446" y="317">3,000</text>
+      </g>
+      <text x="269" y="342" text-anchor="middle" font-size="19">Temperature / K (decreasing →)</text>
+      <path d="M104 50C176 67 240 106 276 140S324 168 345 179S403 221 439 275" stroke="var(--accent)" stroke-width="22" opacity="0.22" fill="none" stroke-linecap="round"/>
+      <path d="M104 50C176 67 240 106 276 140S324 168 345 179S403 221 439 275" stroke="var(--accent)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <text x="248" y="61" text-anchor="middle" font-size="19" font-weight="700">Main sequence</text>
+      <ellipse cx="391" cy="104" rx="52" ry="27" fill="var(--fig-energy)" fill-opacity=".18" stroke="var(--fig-energy)" stroke-width="2.5"/>
+      <text x="391" y="110" text-anchor="middle" font-size="19" font-weight="700">Giants</text>
+      <ellipse cx="177" cy="250" rx="72" ry="24" fill="var(--fig-guide)" fill-opacity=".12" stroke="var(--fig-guide)" stroke-width="2.5"/>
+      <text x="177" y="256" text-anchor="middle" font-size="19" font-weight="700">White dwarfs</text>
+      <circle cx="345" cy="179" r="6" fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <text x="362" y="165" font-weight="700" font-size="19">Sun</text>
+    </svg>
+  </div>
+  <figcaption>Giants have high luminosity despite low temperature.</figcaption>
+</figure><div class="check" id="the-h-r-diagram-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Why can a cool giant be very luminous?</p><div class="choices"><button type="button" data-choice="A">Large radius</button><button type="button" data-choice="B">High temperature</button></div><p class="feedback"></p><div class="explain" hidden><p>Its large surface area can outweigh its lower temperature.</p></div></div></section><p class="next"><a class="prev" href="4-1.html">← Previous</a><a href="4-3.html">Next →</a></p>
 <!-- slot:scripts -->
 <script src="../../js/checks.js"></script>
 <!-- slot:trailing -->

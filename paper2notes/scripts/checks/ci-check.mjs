@@ -12,18 +12,19 @@
 // plus the deploy-commit footer (muted `deployed commit: <6-char> <subject>` per HTML),
 // plus leak-check (notes must not reproduce protected question/answer text;
 // see scripts/checks/leak-check.mjs),
-// plus anchor ids / moves.json / answer pointers (see scripts/checks/anchor-lint.mjs),
+// plus anchor ids / moves.json / pointer stores (see scripts/checks/anchor-lint.mjs),
 // plus the DSE availability record: every published DSE section must be
 // recorded in notes/dse/availability.json with a reason, and every published
 // crop must be a question the papers really hold (see
 // scripts/checks/dse-availability.mjs).
 
 import { existsSync, readdirSync, statSync, readFileSync } from "node:fs";
-import { join, dirname, resolve, relative } from "node:path";
+import { join, dirname, resolve, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { runLeakCheck } from "./leak-check.mjs";
 import { lintAnchors } from "./anchor-lint.mjs";
 import { checkAbsencePanels, checkPage, checkSnapshot, loadAvailability, loadSource, referenceCounts, checkDocumentedReferenceCounts } from "./dse-availability.mjs";
+import { manifestPathSet, validateManifest } from "../build/fetch-public-crops.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -219,6 +220,8 @@ function isKnownLocalOnly(withoutFragment) {
 
 function checkRelativeLinks() {
   if (!existsSync(notesDir)) return;
+  const monorepoRoot = resolve(repoRoot, "..");
+  const manifestPaths = manifestPathSet(monorepoRoot);
   const htmlFiles = walkHtmlFiles(notesDir);
 
   for (const file of htmlFiles) {
@@ -234,7 +237,8 @@ function checkRelativeLinks() {
       if (isKnownLocalOnly(withoutFragment)) continue;
 
       const target = resolve(dirname(file), decodeURIComponent(withoutFragment));
-      if (!existsSync(target)) {
+      const repoRel = relative(monorepoRoot, target).split(sep).join("/");
+      if (!existsSync(target) && !(manifestPaths && manifestPaths.has(repoRel))) {
         fail(`Broken relative link in ${relative(repoRoot, file)}: "${raw}"`);
       }
     }
@@ -550,6 +554,12 @@ function checkDseAvailability() {
   }
 }
 
+function checkPublicCropsManifest() {
+  const monorepoRoot = resolve(repoRoot, "..");
+  const result = validateManifest({ repoRoot: monorepoRoot });
+  for (const e of result.errors) fail(`public-crops-manifest: ${e}`);
+}
+
 checkSiteRegionConsistency();
 checkLavishBoards();
 
@@ -566,6 +576,7 @@ checkRelativeLinks();
 checkSharedAssets();
 checkDeployFooter();
 checkLeaks();
+checkPublicCropsManifest();
 checkDseAvailability();
 errors.push(...lintAnchors({ repoRoot }).errors);
 

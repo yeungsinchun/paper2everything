@@ -111,10 +111,10 @@
     return "rgba(" + c(r) + "," + c(g) + "," + c(b) + "," + (alpha == null ? 1 : alpha) + ")";
   }
 
-  /* CIE photopic sensitivity, Gaussian fit, normalised to 1 at 555 nm. */
+  /* CIE photopic sensitivity, Gaussian approximation with its peak at 555 nm. */
   function eyeV(nm) {
-    var u = nm / 1000 - 0.559;
-    return Math.exp(-285.4 * u * u) / Math.exp(-285.4 * 0.004 * 0.004);
+    var u = (nm - 555) / 1000;
+    return Math.exp(-285.4 * u * u);
   }
 
   function colourName(nm) {
@@ -161,7 +161,7 @@
           ctx.fillRect(x, f.y(eyeV(nm)), f.x(nm + 2) - x + 0.5, f.B - f.y(eyeV(nm)));
         }
         var pts = [];
-        for (nm = 400; nm <= 700; nm += 2) pts.push([f.x(nm), f.y(eyeV(nm))]);
+        for (nm = 400; nm <= 700; nm += 1) pts.push([f.x(nm), f.y(eyeV(nm))]);
         k.poly(pts, { color: S.C.ink, width: 2.5 });
         axes(S, f, "wavelength / nm", "eye sensitivity");
         [400, 500, 600, 700].forEach(function (v) {
@@ -173,8 +173,11 @@
         var my = f.y(eyeV(lam));
         k.line(mx, f.B, mx, my, { color: S.C.ink, width: 2, dash: [5, 4] });
         k.circle(mx, my, 6, { fill: spectrumColour(lam), stroke: S.C.ink, width: 2 });
-        var lab = "sensitivity " + eyeV(lam).toFixed(2);
-        k.label(lab, mx, my - 20, {});
+        var lab = "sensitivity ≈ " + eyeV(lam).toFixed(2);
+        // On a narrow graph the marker can approach the y-axis title.
+        // Keep its numeric readout in the opposite top corner instead.
+        if (S.w < 520) k.label(lab, S.w - 8, f.T - 14, { align: "right" });
+        else k.label(lab, mx, my - 20, {});
       }
     };
   });
@@ -182,7 +185,7 @@
   /* Fig. 1.7 Energy levels: excitation, then emission of a wave carrying ΔE. */
   scene("energy-levels", function () {
     return {
-      settle: 4.6,
+      settle: 5.8,
       draw: function (S) {
         var k = S.k;
         var C = S.C;
@@ -191,44 +194,40 @@
         var P = 3.2;
         var cyc = Math.floor(S.t / P) % 2;
         var u = (S.t % P) / P;
-        var xL = w * 0.08;
-        var xR = w * 0.42;
-        var y1 = h * 0.8;
-        var y2 = h * 0.52;
-        var y3 = h * 0.22;
+        var xL = w * 0.07, xR = w * 0.42;
+        var y1 = h * 0.76, y2 = h * 0.48, y3 = h * 0.22;
         var top = cyc === 0 ? y2 : y3;
         var col = cyc === 0 ? spectrumColour(650) : spectrumColour(450);
         [[y1, "E₁"], [y2, "E₂"], [y3, "E₃"]].forEach(function (lv) {
-          k.line(xL, lv[0], xR, lv[0], { color: C.ink, width: 3 });
-          k.text(lv[1], xR + 16, lv[0], { size: 14, align: "left" });
+          k.line(xL, lv[0], xR, lv[0], { color: C.ink, width: 2.5 });
+          k.text(lv[1], xR + 7, lv[0], { size: 14, align: "left" });
         });
-        var ex = (xL + xR) / 2;
-        var ey;
-        if (u < 0.25) {
-          var a = k.smooth(u / 0.25);
-          ey = k.lerp(y1, top, a);
-          k.wave(ex - 96, y1 + 36, ex - 12, y1 + 8, { color: C.heat, amp: 4, wavelength: 10, phase: S.t * 12, taper: true });
-        } else if (u < 0.45) {
-          ey = top;
-        } else if (u < 0.62) {
-          ey = k.lerp(top, y1, k.smooth((u - 0.45) / 0.17));
+        var ex = xL + (xR - xL) * 0.34;
+        var dx = xL + (xR - xL) * 0.77;
+        // Energy is quantized: hold the electron on each allowed level. The
+        // arrows show energy transfer, not a path through intermediate energies.
+        var ey = u >= 0.24 && u < 0.48 ? top : y1;
+        if (u < 0.24) {
+          k.arrow(dx, y1 - 8, dx, top + 8, { color: C.heat, width: 2.5, head: 9 });
+          k.label("energy in", w * 0.74, 20, { dot: C.heat });
+        } else if (u < 0.48) {
+          k.label("excited state", w * 0.74, 20, { dot: C.electron });
         } else {
-          ey = y1;
+          k.arrow(dx, top + 8, dx, y1 - 8, { color: C.ink3, width: 1.5, dash: [4, 4], head: 8 });
+          k.text("ΔE", dx + 7, (top + y1) / 2, { align: "left", size: 12 });
+          k.label("energy out", w * 0.74, 20, { dot: col });
         }
-        if (u >= 0.25 && u < 0.62) k.arrow(ex + 24, top + 6, ex + 24, y1 - 6, { color: C.ink3, width: 1.5, dash: [4, 4], head: 7 });
-        if (u >= 0.25 && u < 0.62) k.label("ΔE", ex + 44, (top + y1) / 2, {});
-        k.circle(ex, ey, 8, { fill: C.electron, stroke: "#fff", width: 2 });
-        if (u >= 0.5) {
-          var prog = k.clamp((u - 0.5) / 0.45, 0, 1);
-          var x0 = ex + 30;
-          var span = w - 30 - x0;
-          var head = x0 + span * prog;
-          var lam = cyc === 0 ? 30 : 16;
-          k.wave(Math.max(x0, head - 150), y1 - 4, head, y1 - 4, { color: col, amp: 8, wavelength: lam, phase: S.t * 14, width: 3 });
-          k.label(cyc === 0 ? "small drop: red light" : "big drop: blue light", Math.min(head, w - 80), y1 - 40, { dot: col });
+        k.circle(ex, ey, 8, { fill: C.electron, stroke: C.card, width: 2 });
+        k.label("electron", xL, h - 20, { dot: C.electron, align: "left" });
+        if (u >= 0.48) {
+          var prog = k.clamp((u - 0.48) / 0.45, 0, 1);
+          var x0 = w * 0.55, x1 = w - 18;
+          // Keep a readable wave even on phones; propagate away only after the drop.
+          var head = k.lerp(x0 + 4, x1, prog);
+          k.wave(x0, y1 - 4, head, y1 - 4, { color: col, amp: 7, wavelength: cyc === 0 ? 30 : 16, phase: S.t * 14, width: 3 });
+          k.label(cyc === 0 ? "small drop" : "big drop", w * 0.75, y1 - 54, {});
+          k.label(cyc === 0 ? "red photon" : "blue photon", w * 0.75, y1 - 29, { dot: col });
         }
-        if (u < 0.3) k.label("energy in", ex - 110, y1 + 40, { dot: C.heat, align: "right" });
-        k.label("electron", ex - 16, ey - 22, { dot: C.electron, align: "right" });
       }
     };
   });
@@ -353,10 +352,10 @@
         var narrow = w < 520;
         k.label("filament", x0 + th * 0.35, yB + 20, {});
         k.label(narrow ? "Hg atom" : "mercury atom", x0 + 0.5 * (x1 - x0), yT + 0.3 * th - 22, {});
-        k.label("electrons →", x0 + 0.36 * (x1 - x0), yB + 20, { dot: C.electron });
+        k.label("electrons →", x0 + 0.65 * (x1 - x0), yB + 20, { dot: C.electron });
         k.label("UV", x0 + 0.63 * (x1 - x0) + 30, yT + 0.62 * th + 16, { dot: C.kinetic });
         k.label(narrow ? "phosphor" : "phosphor coating", x0 + 0.86 * (x1 - x0), yT - 14, { dot: C.light });
-        k.label("visible light", x0 + 0.2 * (x1 - x0), 16, {});
+        k.label("visible light", x0 + 0.2 * (x1 - x0), 16, { dot: C.light });
       }
     };
   });
@@ -384,34 +383,39 @@
         k.rect(jx, yT, xR - jx, bh, { fill: k.rgba(C.electron, 0.08), stroke: C.ink2, width: 2 });
         k.line(jx, yT - 8, jx, yB + 8, { color: C.ink, width: 2.5 });
         var half = jx - xL;
-        var speed = 0.32;
-        carriers.forEach(function (c) {
+        var period = 2.8;
+        var narrow = w < 520;
+        carriers.slice(0, narrow ? 4 : N).forEach(function (c) {
           var y = yT + c.y * bh;
+          var u = (S.t / period + c.o) % 1;
           if (fwd) {
-            var u = (S.t * speed + c.o) % 1;
-            var ex = xR - 10 - (xR - 10 - jx) * u;
-            var hx = xL + 10 + (jx - xL - 10) * u;
-            k.circle(ex, y, 5, { fill: C.electron });
-            k.circle(hx, y, 5, { fill: "#fff", stroke: C.proton, width: 2 });
-            var age = ((S.t * speed + c.o) % 1) / speed;
-            if (age < 1.1) {
-              var px = jx + (c.o - 0.5) * 70;
-              var py = y - age * (y - 6) / 1.1;
-              k.wave(px, py, px + (c.o - 0.5) * 20, py - 26, { color: C.force, amp: 3.5, wavelength: 9, phase: S.t * 16, width: 2.4, taper: true });
+            if (u < 0.55) {
+              // Electron and hole meet visibly at the junction first.
+              var approach = k.smooth(u / 0.55);
+              var ex = k.lerp(xR - 10, jx + 3, approach);
+              var hx = k.lerp(xL + 10, jx - 3, approach);
+              k.circle(ex, y, 5, { fill: C.electron });
+              k.circle(hx, y, 5, { fill: C.card, stroke: C.proton, width: 2 });
+            } else {
+              var age = (u - 0.55) / 0.45;
+              var px = jx + (c.o - 0.5) * 54 * age;
+              var py = k.lerp(y, 36, age);
+              // The photon leaves the same point where those carriers vanished.
+              k.wave(jx + (c.o - 0.5) * 54 * Math.max(0, age - 0.25),
+                k.lerp(y, 36, Math.max(0, age - 0.25)), px, py,
+                { color: C.light, amp: 3.5, wavelength: 9, phase: S.t * 16, width: 2.5, taper: true });
             }
           } else {
-            var jit = Math.sin(S.t * 3 + c.o * 10) * 3;
-            var gap = half * 0.45;
-            k.circle(jx + gap + (xR - jx - gap - 12) * c.o + jit, y, 5, { fill: C.electron });
-            k.circle(jx - gap - (jx - xL - gap - 12) * c.o - jit, y, 5, { fill: "#fff", stroke: C.proton, width: 2 });
+            var gap = half * 0.42;
+            k.circle(jx + gap + (xR - jx - gap - 12) * c.o, y, 5, { fill: C.electron });
+            k.circle(jx - gap - (jx - xL - gap - 12) * c.o, y, 5, { fill: C.card, stroke: C.proton, width: 2 });
           }
         });
-        var narrow = w < 520;
         k.label("p-type", xL + half / 2, yB + 20, {});
         k.label("n-type", jx + half / 2, yB + 20, {});
         k.label("hole", xL + 34, yT - 16, { dot: C.proton });
         k.label("electron", xR - 44, yT - 16, { dot: C.electron });
-        if (fwd) k.label(narrow ? "light" : "light at the junction", jx, 16, { dot: C.force });
+        if (fwd) k.label(narrow ? "light" : "light at the junction", jx, 16, { dot: C.light });
         else k.label("no current, no light", jx, 16, {});
         k.label(fwd ? "field p → n" : "field n → p", jx, h - 12, {});
       }

@@ -7,18 +7,15 @@ Before/after screenshots at **BOTH** laptop **1280×800** and mobile **390×844*
 
 ## Crop pull requests
 
-Any PR that adds, removes, or changes crops (question, figure, table or answer crops, DSE or QB) — including `paper2notes/notes/qb/crops/**`, `paper2notes/notes/dse/**`, or `paper2db` pipeline outputs (`tests/sections/**`, `intermediate/**`, `qb-web-ui-staging/**`) — must load `.agents/skills/paper2everything-crop-screenshot/SKILL.md` before launch.
+Any PR that adds, removes, or changes crops (question, figure, table or answer crops, DSE or QB) — including `paper2notes/assets/public-crops.manifest.json`, `paper2notes/notes/qb/crops/**`, `paper2notes/notes/dse/**`, or `paper2db` pipeline outputs (`tests/sections/**`, `intermediate/**`, `qb-web-ui-staging/**`) — must load `.agents/skills/paper2everything-crop-screenshot/SKILL.md` before launch.
 Representative PNG screenshots (before/after grid or sample where a crop changed, sample of new crops where added, at readable resolution, uploaded as GitHub file attachments so they render inline) are required in the PR body — see the skill's checklist (section 7). PRs that include a video must also follow `.agents/skills/paper2everything-pr-video/SKILL.md` for inline video via attachment upload.
 
 ## Dev preview
 
 Book pages are generated from `paper2notes/layout/`; rebuild after editing its sources (`paper2notes/layout/README.md` owns the generation contract).
 
-```bash
-node paper2notes/scripts/build-books.mjs
-python3 -m http.server --directory paper2notes/notes 8000
-# then http://localhost:8000/book2/ch01-position-and-displacement/
-```
+Follow the [preview steps](README.md#quick-start) to build the pages and enable **Explain with notes**.
+Open [Book 2, Chapter 1](http://localhost:8000/book2/ch01-position-and-displacement/) to check a chapter.
 
 See `AGENTS.md` for the `paper2notes` / `paper2db` / `paper2mock` map and `paper2notes/README.md` for the audit harness.
 

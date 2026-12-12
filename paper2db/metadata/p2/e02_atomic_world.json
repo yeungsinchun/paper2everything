@@ -1,0 +1,5510 @@
+{
+  "schema": "paper2db.p2-elective-classification.v1",
+  "elective": "E02",
+  "section": "B",
+  "book": 7,
+  "book_slug": "book7",
+  "title": "Atomic World",
+  "paper": 2,
+  "lang": "en",
+  "asset_delivery_status": "parked-pending-cloud-contract",
+  "source_review_pdf_sha256": "da69bd0fbff776705afe5c233fc16780425666ff2dd3ff33c9ad42de76e54fa1",
+  "marking_schemes": {
+    "status": "partial",
+    "verified_years": [
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "missing_years": [
+      "2026",
+      "Sample"
+    ],
+    "note": "Verified marking schemes cover 2012-2025 (14 papers); 2026 and Sample schemes are missing/unverified."
+  },
+  "topics": [
+    {
+      "id": "atomic-photoelectric",
+      "code": "PE",
+      "label": "Photoelectric effect and photons",
+      "chapter": "book7/ch01-photoelectric-effect",
+      "routes": [
+        "book7/ch01-photoelectric-effect/1-1.html",
+        "book7/ch01-photoelectric-effect/1-2.html"
+      ],
+      "mc": 22,
+      "lq": 5
+    },
+    {
+      "id": "atomic-rutherford",
+      "code": "RU",
+      "label": "Rutherford and alpha scattering",
+      "chapter": "book7/ch02-atomic-models-and-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-1.html"
+      ],
+      "mc": 16,
+      "lq": 0
+    },
+    {
+      "id": "atomic-spectra",
+      "code": "SP",
+      "label": "Atomic spectra",
+      "chapter": "book7/ch02-atomic-models-and-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-2.html"
+      ],
+      "mc": 20,
+      "lq": 0
+    },
+    {
+      "id": "atomic-bohr",
+      "code": "BO",
+      "label": "Bohr model and energy levels",
+      "chapter": "book7/ch02-atomic-models-and-spectra",
+      "routes": [
+        "book7/ch02-atomic-models-and-spectra/2-3.html"
+      ],
+      "mc": 18,
+      "lq": 8
+    },
+    {
+      "id": "atomic-matter-waves",
+      "code": "MW",
+      "label": "Matter waves",
+      "chapter": "book7/ch03-nanotechnology",
+      "routes": [
+        "book7/ch03-nanotechnology/3-1.html"
+      ],
+      "mc": 11,
+      "lq": 0
+    },
+    {
+      "id": "atomic-microscopy",
+      "code": "MI",
+      "label": "Microscopy and resolving power",
+      "chapter": "book7/ch03-nanotechnology",
+      "routes": [
+        "book7/ch03-nanotechnology/3-2.html"
+      ],
+      "mc": 22,
+      "lq": 2
+    },
+    {
+      "id": "atomic-nanomaterials",
+      "code": "NA",
+      "label": "Nanomaterials and applications",
+      "chapter": "book7/ch03-nanotechnology",
+      "routes": [
+        "book7/ch03-nanotechnology/3-3.html",
+        "book7/ch03-nanotechnology/3-4.html"
+      ],
+      "mc": 16,
+      "lq": 0
+    },
+    {
+      "id": "atomic-cross-topic",
+      "code": "X",
+      "label": "Cross-topic questions",
+      "chapter": null,
+      "routes": [],
+      "mc": 2,
+      "lq": 1
+    },
+    {
+      "id": "atomic-unclassified",
+      "code": "U",
+      "label": "Unclassified",
+      "chapter": null,
+      "routes": [],
+      "mc": 1,
+      "lq": 0
+    }
+  ],
+  "contexts": [],
+  "schemes": [
+    {
+      "id": "2012-B-scheme",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "68eae3ea30fc2d8d7427a8a54208a8b1c435bbd594e0564c42487680659066c1",
+      "crop": {
+        "image_rgb_sha256": "31efffad0fadef8800f64978691f03040f151fe82c73f229894e7ce7287ca83e",
+        "width": 919,
+        "height": 1257,
+        "bounds": [
+          30.0,
+          78.0,
+          562.25,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2013-B-scheme",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "a497ac077a7942724c227da43e1f1f81461ce2b37c6d8ba63e2e7826d80b9c8e",
+      "crop": {
+        "image_rgb_sha256": "3061a8494fb3b82fdf755b3ab6f99f4d3b60345752ef582b2309e6e053519683",
+        "width": 928,
+        "height": 1265,
+        "bounds": [
+          30.0,
+          78.0,
+          564.06,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2014-B-scheme",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "871b255530d74e55c8499c6a345e2c40102352ca165f89854e499eced9ca3d8b",
+      "crop": {
+        "image_rgb_sha256": "e600e7a74e7ebe849163a856cb0ce73dfb87d0c81a6ff9d53e6fa2cac3ce08ba",
+        "width": 928,
+        "height": 1265,
+        "bounds": [
+          30.0,
+          78.0,
+          564.06,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2015-B-scheme",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "d53c709ce4ff52e1d46850ae6b0c2cf9b1c9dc2ce7b3a47c2255fbbb59ab0414",
+      "crop": {
+        "image_rgb_sha256": "11d4892dd2ca6c923e2a338ba85fa4a772e334ae59b17a5f53ec297433048d35",
+        "width": 919,
+        "height": 1257,
+        "bounds": [
+          30.0,
+          78.0,
+          562.25,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2016-B-scheme",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "b2ef08e4977e3210785639fcb5366a99ed2a2d25edad185ec485a25abd73d1f5",
+      "crop": {
+        "image_rgb_sha256": "c6b7dba82025f3ca4b2ed84b9a1f1b6db4b09f5518c389a1528a221d19dd27c3",
+        "width": 919,
+        "height": 1257,
+        "bounds": [
+          30.0,
+          78.0,
+          562.25,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2017-B-scheme",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "bd4b6a4b384540153ea1abc13a844d2e0b94518d33e3dbe5fa11a67a050dbf3f",
+      "crop": {
+        "image_rgb_sha256": "06fb646afc83a43a838077c7d256b8b8fc0f8322b4c985c2d918fecc2f5dc999",
+        "width": 928,
+        "height": 1265,
+        "bounds": [
+          30.0,
+          78.0,
+          564.06,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2018-B-scheme",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "9b1d1c214b9b67f81734fdc084a8f6d392f37f467052d7abd03c2dab37f795fc",
+      "crop": {
+        "image_rgb_sha256": "339ed6991a8fe47ccb142e555b1de6924e96c335896db5b1c76e5479d0a09ede",
+        "width": 1033,
+        "height": 1033,
+        "bounds": [
+          30.0,
+          78.0,
+          565.0,
+          613.0
+        ]
+      }
+    },
+    {
+      "id": "2019-B-scheme",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "ce09a5529ab4d4cc10587bbad54f987381effaf85461add88a895b825bfe0fc8",
+      "crop": {
+        "image_rgb_sha256": "84506d5f7f36f09d69ffc89c0ae4dba7e3aa409e787f4bd00cacfc770d3a8324",
+        "width": 928,
+        "height": 1265,
+        "bounds": [
+          30.0,
+          78.0,
+          564.06,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2020-B-scheme",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "fadb1697edaa9d8578c1071ab3725d3a00f57f7084a6770f6d82260cb02db083",
+      "crop": {
+        "image_rgb_sha256": "93acbb2623ed5493d5c4cfbcd200e21d92e6e547fcdb8a44ec5cfa6914b649ea",
+        "width": 928,
+        "height": 1265,
+        "bounds": [
+          30.0,
+          78.0,
+          564.06,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2021-B-scheme",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "36128731d2fe3336de7cca514403259113c68cc184f6b555f64646f408aa93f1",
+      "crop": {
+        "image_rgb_sha256": "b2820ce64f6e29df449d3db45d58fc19a124e3425a2707c0f5798e246aa278ae",
+        "width": 934,
+        "height": 1297,
+        "bounds": [
+          30.0,
+          78.0,
+          554.25,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2022-B-scheme",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "29f00c00ed9187799bdf8cd7d1c5853b2c59c8b6c6a897cf3ee15f2119956927",
+      "crop": {
+        "image_rgb_sha256": "82512fcf29af42457a945720276c387b8fe072bd38cae2822fcd1cfab8805883",
+        "width": 870,
+        "height": 1185,
+        "bounds": [
+          30.0,
+          78.0,
+          564.48,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2023-B-scheme",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "ae399bc09ea4b8e664d4eff404ef4700f11bc09cffb5d34b4b9f493ad393d8e0",
+      "crop": {
+        "image_rgb_sha256": "6c82ca83dca33512dd5e07054bcd7b3a344e6886b65331c7fc2b38b818e2ee4c",
+        "width": 928,
+        "height": 1265,
+        "bounds": [
+          30.0,
+          78.0,
+          564.06,
+          806.0
+        ]
+      }
+    },
+    {
+      "id": "2024-B-scheme",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "065d56dbb87f947425bb9c5f453fc409153b20a1152fe586ff3c0e0f66df29cc",
+      "crop": {
+        "image_rgb_sha256": "86fcd02a56c4b15c3c15a84ba5286aa2dc28298f00191d9b347d520a4b44bdb7",
+        "width": 1047,
+        "height": 1219,
+        "bounds": [
+          30.0,
+          78.0,
+          565.0,
+          700.89
+        ]
+      }
+    },
+    {
+      "id": "2025-B-scheme",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "role": "answer",
+      "source_sha256": "3c9c406cd047b139ab1d2cfe589b5329b361078c8552df9da993b035b41d3566",
+      "crop": {
+        "image_rgb_sha256": "47d0abf12f6b2bd8b229e6532b35eeb5b22778d658d7675601ff2af03c8b5df4",
+        "width": 981,
+        "height": 1249,
+        "bounds": [
+          30.0,
+          78.0,
+          565.0,
+          759.16
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "2012-B-MC-2.1",
+      "canonical_id": "2012-P2-B.2.1",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ffbe8c08c15b8cd3e400c621179f8d16a4af2fbc4dbb3b922145a6903331d7cd",
+          "width": 1035,
+          "height": 319,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            242.89
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.2",
+      "canonical_id": "2012-P2-B.2.2",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "99df37be1350ed2571486258688e289022334f10710039f2960268d8fb6fa821",
+          "width": 1223,
+          "height": 351,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            231.54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.3",
+      "canonical_id": "2012-P2-B.2.3",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "493bfb67effa0055f3627b74987dd4722f9064caa5b219bad604f8362560a75b",
+          "width": 1223,
+          "height": 265,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            193.92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.4",
+      "canonical_id": "2012-P2-B.2.4",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a1f490960431dd626de3c928be11931268f6162b4e373d807865f00424a123d1",
+          "width": 1224,
+          "height": 666,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            369.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.5",
+      "canonical_id": "2012-P2-B.2.5",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ab021655bacd4239e65eaaaa270e91f0c31756ab86e4b1733b50f9dcaa6d66f2",
+          "width": 1222,
+          "height": 247,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            186.14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.6",
+      "canonical_id": "2012-P2-B.2.6",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3e5b6fac8a3409bc1f82338150fcb40de0d137a01a17c840abf60b77651b70aa",
+          "width": 774,
+          "height": 199,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            215.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.7",
+      "canonical_id": "2012-P2-B.2.7",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "437e86c3da5ebb001d0df6ab0c81da3ce1ac769944353de2be802edfe7e54867",
+          "width": 755,
+          "height": 195,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            216.18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-B-MC-2.8",
+      "canonical_id": "2012-P2-B.2.8",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d23bb611a2f449c7a3d28525c484697196d6dafa49ede854884993982a29a338",
+          "width": 1225,
+          "height": 346,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            229.11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2012-B-LQ-structured",
+      "canonical_id": "2012-P2-B.LQ",
+      "year": "2012",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2012-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "43fcdbd1eddaed6917c74900d79c9fdd03dfa49e2513d0ce5cf470aa24cd745f",
+          "width": 1225,
+          "height": 1140,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            575.88
+          ]
+        },
+        {
+          "part": 2,
+          "image_rgb_sha256": "cd080108f31942212b7e22bc83a3d86d67bf26b8e1b0f22aeb9531d753e9dff4",
+          "width": 1226,
+          "height": 399,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            252.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.1",
+      "canonical_id": "2013-P2-B.2.1",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3d1783b8ea0cc086864805d54225ffa73e44263141888abb673ef5da021b0b48",
+          "width": 1220,
+          "height": 237,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            181.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.2",
+      "canonical_id": "2013-P2-B.2.2",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fa702ccac3641d8cb04c90d6df003ba0ec81d0f38846eca60aacd1659cadeb48",
+          "width": 1221,
+          "height": 236,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            181.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.3",
+      "canonical_id": "2013-P2-B.2.3",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "10fa10fe216ae8bcd0103adeb396666d8e87c77ecd93b9b0d7f873d6686b7db8",
+          "width": 606,
+          "height": 320,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            360.51
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.4",
+      "canonical_id": "2013-P2-B.2.4",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "cf310ede412e540c43073976d8a7153edafa9c52c969949d609d1343631c1e35",
+          "width": 1222,
+          "height": 481,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            288.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.5",
+      "canonical_id": "2013-P2-B.2.5",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e1ef80768048fd9b4e17a648a314f3cfb46ea4a88125142ddcd3937b4f7b65b2",
+          "width": 1357,
+          "height": 215,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            162.76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.6",
+      "canonical_id": "2013-P2-B.2.6",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a531a9eb5040371eac983d0a1f00937de9b403acea480091d4be253c6dd5fb0e",
+          "width": 1216,
+          "height": 675,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            374.98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.7",
+      "canonical_id": "2013-P2-B.2.7",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "6479323ff91c103d18b92b48efc271ba2faaaf4a6c3e55eba93b43cbccff95a8",
+          "width": 1220,
+          "height": 257,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            190.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-B-MC-2.8",
+      "canonical_id": "2013-P2-B.2.8",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "34c431d88f740800b40acd722b991c34889f0e22906893764abc8cbcb9cea935",
+          "width": 1220,
+          "height": 227,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            177.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2013-B-LQ-structured",
+      "canonical_id": "2013-P2-B.LQ",
+      "year": "2013",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2013-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0a734b7b52a5362b2d16f2e24ff74f0dedcab52091e1efa56e1d19044554a7a4",
+          "width": 1226,
+          "height": 1785,
+          "bounds": [
+            30.0,
+            78.0,
+            530.02,
+            806.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.1",
+      "canonical_id": "2014-P2-B.2.1",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d7325706560d83959768db76991891259604fc97e3cedb2286fe8a2f30d48337",
+          "width": 1222,
+          "height": 334,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            224.23
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.2",
+      "canonical_id": "2014-P2-B.2.2",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8c39ff5ef0355796798b25b2256d66a91039853dcaf08ca639c200271fb16bf9",
+          "width": 1220,
+          "height": 335,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            224.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.3",
+      "canonical_id": "2014-P2-B.2.3",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "da523949f7dfc31c0eff678b22b25bb799d08acc755c1886f9df992a15bd0d3b",
+          "width": 1221,
+          "height": 367,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            238.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.4",
+      "canonical_id": "2014-P2-B.2.4",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d8f017be4cc212740135c25bff447a630ad6ab87e82705b9aec2ad4df21b55a7",
+          "width": 1221,
+          "height": 625,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            351.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.5",
+      "canonical_id": "2014-P2-B.2.5",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2dd4f85a5e7a08f264dc45117c5c56cdb7b47690be557856499bd3c02a4c4c69",
+          "width": 1219,
+          "height": 232,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            179.82
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.6",
+      "canonical_id": "2014-P2-B.2.6",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "83a808520ecd00036cb4c7190e4068bf8b7c60c999e19e76e7f1a8e560e4fb1e",
+          "width": 1222,
+          "height": 410,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            257.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.7",
+      "canonical_id": "2014-P2-B.2.7",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "faf5ff7f3c94a8ab2067b87fcf80cd43626e1b838976b7fd788644e4b319e79d",
+          "width": 1221,
+          "height": 347,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            230.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-B-MC-2.8",
+      "canonical_id": "2014-P2-B.2.8",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ca107806cd9fa646b879e20693d61bf1430d5209ed1acbd45f749470fa12deb1",
+          "width": 1163,
+          "height": 308,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            219.69
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2014-B-LQ-structured",
+      "canonical_id": "2014-P2-B.LQ",
+      "year": "2014",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2014-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fe3bd7037556485aa676c62247f2394aeca66d5bf33bb78d61e8aa9bd70e08f0",
+          "width": 1220,
+          "height": 926,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            484.07
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.1",
+      "canonical_id": "2015-P2-B.2.1",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4d502a21bc3988b3e7c7e72fc0dfb3c74f8d68a6281852ed5f5cbc5a593bde61",
+          "width": 1164,
+          "height": 392,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            258.17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.2",
+      "canonical_id": "2015-P2-B.2.2",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c89341212c5ec9da2e0292a8d0f543c024a01856a767982d8e9e3deec53f2262",
+          "width": 1046,
+          "height": 298,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            230.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.3",
+      "canonical_id": "2015-P2-B.2.3",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "59842141be63b52452e78905132285a87d22dbeb20eaf4b0b3c5c12047ebcdf0",
+          "width": 1224,
+          "height": 646,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            360.36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.4",
+      "canonical_id": "2015-P2-B.2.4",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "44477d312ee1dc6185e4d2fc6bde0c2b35e6d4cb12089eeed8141ed85d03e31f",
+          "width": 1222,
+          "height": 237,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            181.76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.5",
+      "canonical_id": "2015-P2-B.2.5",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "cf3c07ca813b5cb1f34695bdb5969a6b36d84124c4ec4eb880f52f242b9a03c7",
+          "width": 1220,
+          "height": 645,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            360.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.6",
+      "canonical_id": "2015-P2-B.2.6",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b21be13903cfa89e2dced04a1af6f7b40c6625a8eb986d1c9a0c70f2bfdef2c4",
+          "width": 1223,
+          "height": 277,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            199.17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.7",
+      "canonical_id": "2015-P2-B.2.7",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4af17d67b17629604479ec3fa18047cd15e9cbe36bf8f29da4e89d2a389fb6be",
+          "width": 1157,
+          "height": 310,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            221.34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-B-MC-2.8",
+      "canonical_id": "2015-P2-B.2.8",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c05a0dc2fc9bb963a1c09e663fd9209951b5815907e13023ccec6030bd703fc4",
+          "width": 1099,
+          "height": 303,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            225.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2015-B-LQ-structured",
+      "canonical_id": "2015-P2-B.LQ",
+      "year": "2015",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2015-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "6fadd4bda36e1e467d2af2374dad2f899f172bc8f86838da99f5af5d56123348",
+          "width": 1221,
+          "height": 1134,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            574.88
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.1",
+      "canonical_id": "2016-P2-B.2.1",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "50eb6d3ed362cba7311e895e0f55549722dbf47f310f66cc657461bdb9668f83",
+          "width": 1220,
+          "height": 576,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            330.59
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.2",
+      "canonical_id": "2016-P2-B.2.2",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "atomic-photoelectric",
+        "atomic-matter-waves"
+      ],
+      "context_ids": [],
+      "note": "Photoelectric effect and electron diffraction.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "17519f2e4c2e469e6edc4506473dcaebf5fd805b518a4bfd82473b334f2748db",
+          "width": 882,
+          "height": 311,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            266.65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.3",
+      "canonical_id": "2016-P2-B.2.3",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "52d073f625792831fbe396114bc24e17496a280eb3ce72b39892382acae3e2ae",
+          "width": 1219,
+          "height": 704,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            386.97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.4",
+      "canonical_id": "2016-P2-B.2.4",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d8834d13471418d1408b9adba9f7ec45366e7d5130fdb3b87bbe7bcc8ec10ce3",
+          "width": 1221,
+          "height": 222,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.5",
+      "canonical_id": "2016-P2-B.2.5",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "74b030c3dae92583e450bfa9baa9f65d41d6a0bcf7fb0f2a069ed2a7843edb47",
+          "width": 1221,
+          "height": 218,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            173.52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.6",
+      "canonical_id": "2016-P2-B.2.6",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "11112783dd3d90a201b012807c589f875df54f18ddc22ef4543d109f2597eb38",
+          "width": 1221,
+          "height": 224,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            176.15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.7",
+      "canonical_id": "2016-P2-B.2.7",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "79886c096ec28e450cb9adb07643188685f90a896197329691e413860f78e41a",
+          "width": 1220,
+          "height": 229,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            178.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-B-MC-2.8",
+      "canonical_id": "2016-P2-B.2.8",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b3acf7a05bafac622712802efea096c1da046700caff4102b38b9a01cbd588a5",
+          "width": 1031,
+          "height": 311,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            239.38
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2016-B-LQ-structured",
+      "canonical_id": "2016-P2-B.LQ",
+      "year": "2016",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2016-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c069e724820760bd07379e8fced0d45a5c6a96df05d68371534d6fbf84157164",
+          "width": 1225,
+          "height": 1662,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            803.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.1",
+      "canonical_id": "2017-P2-B.2.1",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e80dd0286ba4f69f11078218bf7d6cb92e9fefbb47681f533882ff762d2b274f",
+          "width": 937,
+          "height": 297,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            247.58
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.2",
+      "canonical_id": "2017-P2-B.2.2",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "af7f8113e6a97415b1aa4fab136cf6849fac23acc7a6e4676e8f2992a530127c",
+          "width": 1160,
+          "height": 561,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            336.74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.3",
+      "canonical_id": "2017-P2-B.2.3",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "509657ef9b515bc1beb0b6671ef3674a514395f5acdcf097aacaeab45f8afed4",
+          "width": 1158,
+          "height": 308,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            220.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.4",
+      "canonical_id": "2017-P2-B.2.4",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "03b0b1d1049d7d72c6f925278df0844c7a894ca860e8b09cf51817bb976c2c1b",
+          "width": 1157,
+          "height": 210,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            175.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.5",
+      "canonical_id": "2017-P2-B.2.5",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "39d064894e35254766ef58e8d614c6bb8e6f3d16858b3fe964074071b0051d6c",
+          "width": 1157,
+          "height": 213,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            176.49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.6",
+      "canonical_id": "2017-P2-B.2.6",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7e439513d01528eee1a928a4852b0749494950ae24de41cd495be157a2752274",
+          "width": 1156,
+          "height": 246,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            191.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.7",
+      "canonical_id": "2017-P2-B.2.7",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "52de9fea1d500621b39d19fc2f4a49b3078d496b08d7554e159875aae04000b3",
+          "width": 1157,
+          "height": 326,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            228.74
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-B-MC-2.8",
+      "canonical_id": "2017-P2-B.2.8",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ab6659958c613e6a4c166ec6fd4a73aa77141fb55d1f4a53259dddb134774c42",
+          "width": 1160,
+          "height": 1200,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            631.45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2017-B-LQ-structured",
+      "canonical_id": "2017-P2-B.LQ",
+      "year": "2017",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2017-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "72de67980e559c321dd0d03de25da9f7a513a57987cf39fed14bc89bbfa75d7e",
+          "width": 1161,
+          "height": 907,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            495.95
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.1",
+      "canonical_id": "2018-P2-B.2.1",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9fc33418660c64a432c9cfe49dd86fe6a163a8cf247826e91f159648331d1d8b",
+          "width": 1211,
+          "height": 226,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            177.84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.2",
+      "canonical_id": "2018-P2-B.2.2",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "022ab2a6cf5970c514e5603e987797aeefbdcac9ef35f84df3c778898a7715bd",
+          "width": 1165,
+          "height": 345,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            236.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.3",
+      "canonical_id": "2018-P2-B.2.3",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "aa3df67b3df05804a1ab97e3ce2fa5605d62c0caa24d70f5d63788391e5be56a",
+          "width": 1214,
+          "height": 338,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            226.95
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.4",
+      "canonical_id": "2018-P2-B.2.4",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "02696b1c63161caa7bf072a6d5478de881dc3c083696aed6f52feda24a3ce863",
+          "width": 1210,
+          "height": 330,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            223.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.5",
+      "canonical_id": "2018-P2-B.2.5",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ba1b6694d87bc91403f0532515b374be5212228a367b26d231278b54c0301264",
+          "width": 1195,
+          "height": 215,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            174.26
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.6",
+      "canonical_id": "2018-P2-B.2.6",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "465cbd63c94aac056aa04b7c180bd868aef420bb98a52488e33f1cd6ba50dc13",
+          "width": 1191,
+          "height": 408,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            261.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.7",
+      "canonical_id": "2018-P2-B.2.7",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "189dc47513e53d2a46a1d2f4756942a0c8ada64c9772221030dc50ee61d760f5",
+          "width": 1196,
+          "height": 370,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            243.51
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-B-MC-2.8",
+      "canonical_id": "2018-P2-B.2.8",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-unclassified",
+      "placement": "unclassified",
+      "related_topics": [],
+      "context_ids": [],
+      "note": "Retained as unclassified per the 2026-12-05 Atomic World restoration review; Book 7 placement remains pending explicit reconciliation.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d2267c719df39dee76b989f413bf3cb9b965a79eed3e10df9ed32b00d399c7fb",
+          "width": 749,
+          "height": 309,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            298.71
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2018-B-LQ-Q2",
+      "canonical_id": "2018-P2-B.LQ",
+      "year": "2018",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2018-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "adbd6204103c0c6a7f4f4b2fd3c0fcf67df5a5154432f325996d761a70664457",
+          "width": 1219,
+          "height": 1792,
+          "bounds": [
+            30.0,
+            78.0,
+            525.22,
+            806.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.1",
+      "canonical_id": "2019-P2-B.2.1",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f362c8a80b2b43fca26d7b570601e2e5a9ce3046f15948f71adf9568c0474fe2",
+          "width": 1155,
+          "height": 197,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            169.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.2",
+      "canonical_id": "2019-P2-B.2.2",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "11d428170ea1db68960f316e3912047ff712c73e6ba471f4a0f4a95a345852e9",
+          "width": 1236,
+          "height": 871,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            455.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.3",
+      "canonical_id": "2019-P2-B.2.3",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fe1c4c4ff677a9de55c4fd6f973c6d8a8b42552e9ddc2b1c65e1f0dc767950c8",
+          "width": 1240,
+          "height": 217,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            171.62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.4",
+      "canonical_id": "2019-P2-B.2.4",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b85cd281102e25e033ba6671e61def7e90907fbb7d44cc7983ccc52971758eb6",
+          "width": 1095,
+          "height": 302,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            225.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.5",
+      "canonical_id": "2019-P2-B.2.5",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "856d2cd01ae2afe90cd0d2989893c3f06287644ac692382892e19a25f0b46654",
+          "width": 1235,
+          "height": 651,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            360.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.6",
+      "canonical_id": "2019-P2-B.2.6",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b82829e498b4274678a1aa7bf69639e93f781af9d5997b030394069ad8d0f54b",
+          "width": 1237,
+          "height": 313,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            213.37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.7",
+      "canonical_id": "2019-P2-B.2.7",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "a8292e3564e26c8f4f9494f15244b8579040731460cb7d1e8b1c67fa8ba59595",
+          "width": 1238,
+          "height": 249,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            185.61
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-B-MC-2.8",
+      "canonical_id": "2019-P2-B.2.8",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "dc0880e9e60fdb1bed7fad8cf4761356a0ad9748c3c73808d40593e1fc000874",
+          "width": 1238,
+          "height": 335,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            222.77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2019-B-LQ-structured",
+      "canonical_id": "2019-P2-B.LQ",
+      "year": "2019",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2019-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "71976e3d6d051bd2f1e572370bacf5e608d32495ae48703085129b48accfe2c8",
+          "width": 1239,
+          "height": 1312,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            644.52
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.1",
+      "canonical_id": "2020-P2-B.2.1",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3cc68f7bc4b14bfecd9b914632b6fcaaea641e93c1987a783e164dd2c0d4592f",
+          "width": 1238,
+          "height": 364,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            235.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.2",
+      "canonical_id": "2020-P2-B.2.2",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "61a1409284701600ed94f9b5b10961898ba0ad73d650666c605c9852b67bcd38",
+          "width": 1250,
+          "height": 563,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            318.96
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.3",
+      "canonical_id": "2020-P2-B.2.3",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e9af545cf0bcf0c1a1c62adcc0ee9e9c7ec413c32c494608e0571033cd822a42",
+          "width": 1242,
+          "height": 482,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            285.62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.4",
+      "canonical_id": "2020-P2-B.2.4",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "38ca9f4e91ebcd79d0b2ee8a7b9a5b8941ccd2da05ec62c0f347599261cf0528",
+          "width": 1240,
+          "height": 338,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            223.83
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.5",
+      "canonical_id": "2020-P2-B.2.5",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1278e11dd00e19561485c59ffaa612867cbfad33193b7d460eff0b87d573071b",
+          "width": 1242,
+          "height": 258,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            189.14
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.6",
+      "canonical_id": "2020-P2-B.2.6",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "507a5884ab24e4ca071fa42dd82a63e0555af7a82c795b7a9b1c5fb04d910f49",
+          "width": 1241,
+          "height": 434,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            265.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.7",
+      "canonical_id": "2020-P2-B.2.7",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c6eebf43c02e3288cdff5bd588f7dc325e9a1673e3e641f0a361614ad867da63",
+          "width": 1155,
+          "height": 304,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            218.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-B-MC-2.8",
+      "canonical_id": "2020-P2-B.2.8",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b278aabccca809d5ad6138c32426215f7cf3acd4acc1e8c4ec4b430105e47ee7",
+          "width": 1075,
+          "height": 313,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            233.77
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2020-B-LQ-structured",
+      "canonical_id": "2020-P2-B.LQ",
+      "year": "2020",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2020-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "38199ea0ae1abd1248db4097bc6ebb7f89aa922387ea08d2bb17033899b9893d",
+          "width": 1241,
+          "height": 1322,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            647.92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.1",
+      "canonical_id": "2021-P2-B.2.1",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e88b7901cc047a3b6038e95b6462fcf374144c2633ec79eb33c3bbfdee62d1a9",
+          "width": 1236,
+          "height": 374,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            239.89
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.2",
+      "canonical_id": "2021-P2-B.2.2",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "64d290657117d2aea1dd4d9a37c1aa99cb48b21167077e2ff88a76ce291e8450",
+          "width": 1240,
+          "height": 754,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            403.31
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.3",
+      "canonical_id": "2021-P2-B.2.3",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c1866e1b7d34667940095a1b45edf927e6dd1a0d0a263792267b7a8a3eadc326",
+          "width": 1243,
+          "height": 355,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            230.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.4",
+      "canonical_id": "2021-P2-B.2.4",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "179eb75825b26d4674c950edaa205c4d9a442c0ca56a80cba12cfd497867dfab",
+          "width": 1236,
+          "height": 671,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            368.44
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.5",
+      "canonical_id": "2021-P2-B.2.5",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "52155d0e9468bcc5075d27778a0d1df96ed5e64a606e499eb2d54c8fb5c88311",
+          "width": 1239,
+          "height": 682,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            372.49
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.6",
+      "canonical_id": "2021-P2-B.2.6",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "6c9037b373bf4d35ddff8affaa70adbf32019d5f6f61b3562b1903e02ef4978b",
+          "width": 1235,
+          "height": 474,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            283.34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.7",
+      "canonical_id": "2021-P2-B.2.7",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b52c336bb4c55de2d2f8cb0b1a9f5d2415daac1d9aa7aaf78b04a278751c86a5",
+          "width": 1237,
+          "height": 367,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            236.73
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-B-MC-2.8",
+      "canonical_id": "2021-P2-B.2.8",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c221048e8c055f76201bbee205dedd2e50eb0c32d71f480983c3b9eb1bc92713",
+          "width": 988,
+          "height": 311,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            246.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2021-B-LQ-structured",
+      "canonical_id": "2021-P2-B.LQ",
+      "year": "2021",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2021-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e5451553689a20543473ff32b404a254c85ce33e704b89d6fcccc2ddfc3bcc7e",
+          "width": 1235,
+          "height": 1124,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            564.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.1",
+      "canonical_id": "2022-P2-B.2.1",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4c2392e485189cf5be9ba92dd79d17b3a4ae41fd06974dd51ebaeb39efd92822",
+          "width": 1236,
+          "height": 519,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            302.65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.2",
+      "canonical_id": "2022-P2-B.2.2",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "baefee278894316d0e46a256432a6920c70de436936af137d1b1c339ffb81480",
+          "width": 1233,
+          "height": 367,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            237.24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.3",
+      "canonical_id": "2022-P2-B.2.3",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "14405beabfc742fd80540fe5725ec130a118fe0076b5f0934a3f3339b4b511b9",
+          "width": 1234,
+          "height": 620,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            346.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.4",
+      "canonical_id": "2022-P2-B.2.4",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "34e84741075d5247a9dc3c1eb87bf25f9eb20bcb7fabffa268be067edaccf405",
+          "width": 1232,
+          "height": 335,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            223.47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.5",
+      "canonical_id": "2022-P2-B.2.5",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "afd05cd6bf3acdf09e28d3707a020688380fbeab73d96f111e4408b016242825",
+          "width": 1232,
+          "height": 294,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            205.67
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.6",
+      "canonical_id": "2022-P2-B.2.6",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "424dd949f49598ad205cd5b2200aa0974e96427a5925c37c0c00520ab594e3eb",
+          "width": 1233,
+          "height": 402,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            252.43
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.7",
+      "canonical_id": "2022-P2-B.2.7",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "70cae980aac4b098fa526c744d7a602b0f671a720aee00998c5d40e669684fc4",
+          "width": 1232,
+          "height": 724,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            392.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-B-MC-2.8",
+      "canonical_id": "2022-P2-B.2.8",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fa7da1fa6d48152065f0b0ff994ab943f036737b51f6384b159b4b55d44818c6",
+          "width": 685,
+          "height": 310,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            320.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2022-B-LQ-structured",
+      "canonical_id": "2022-P2-B.LQ",
+      "year": "2022",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2022-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8960ddbca7341a247ca6cf0216e24d4da70af6ca50d03ab31264b901ec7fd539",
+          "width": 1237,
+          "height": 1563,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            753.99
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.1",
+      "canonical_id": "2023-P2-B.2.1",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "95bab34b72631e0b575f2677e5ae23d4cb837704161e158abd40306385668011",
+          "width": 1231,
+          "height": 332,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            222.29
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.2",
+      "canonical_id": "2023-P2-B.2.2",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4a1159821c3846bbabe0bc5e3a1213fbc7b08f70882686c358fb4f0d3544116d",
+          "width": 1215,
+          "height": 319,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            218.47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.3",
+      "canonical_id": "2023-P2-B.2.3",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "dea66a07fb37dbfd5486bc9cb468e7a84587b029120c80656946fc9af6f5082f",
+          "width": 1224,
+          "height": 329,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            221.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.4",
+      "canonical_id": "2023-P2-B.2.4",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "332e7bdb40883fa0ac9a17a08ec9740f4aad8151bc0d2168e5c39ce6c3a2be7b",
+          "width": 1230,
+          "height": 363,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            235.89
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.5",
+      "canonical_id": "2023-P2-B.2.5",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b867950d91abd29f731725241a56ae14bdfe79cd0b2b67c4081458678bb22d3a",
+          "width": 1229,
+          "height": 722,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            392.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.6",
+      "canonical_id": "2023-P2-B.2.6",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ab1d77a682f3c754727cbfcc1b09b3b40bd3828319e0424f490c9c262087f670",
+          "width": 1233,
+          "height": 222,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            174.33
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.7",
+      "canonical_id": "2023-P2-B.2.7",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fe9c51f33bd9657d0af6a6bc7665090dc358e34ff9b1c72f69a08765529e5330",
+          "width": 1231,
+          "height": 255,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            188.82
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-B-MC-2.8",
+      "canonical_id": "2023-P2-B.2.8",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "74a1d2ecded006648ce4b73eb06bc896165cfe289114908d801b8c13c9f39ad8",
+          "width": 1231,
+          "height": 368,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            237.94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2023-B-LQ-structured",
+      "canonical_id": "2023-P2-B.LQ",
+      "year": "2023",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2023-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b8b791e098d3f118bf07c4b134e8fcc8cbdb1af21a1d69749b57c02b93db2192",
+          "width": 1229,
+          "height": 1601,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            774.94
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.1",
+      "canonical_id": "2024-P2-B.2.1",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0d77c323ad515eb3a225a59da7573482e37f84484eb1fdabc7a211788a3a2bfd",
+          "width": 1241,
+          "height": 608,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            340.11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.2",
+      "canonical_id": "2024-P2-B.2.2",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d8089da7cd6a852f978c88c6f0b9c09f8086282e9fd1a2ec8a11189d5f95d63d",
+          "width": 1085,
+          "height": 318,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            234.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.3",
+      "canonical_id": "2024-P2-B.2.3",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "0f3e21d05c8859ed82c63c4a6c11b7139bc099b200d9080747acf281c7e712aa",
+          "width": 1242,
+          "height": 645,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            355.84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.4",
+      "canonical_id": "2024-P2-B.2.4",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "36956560ab50745ceee0faf90910c24e4274ff6487fc1faad6def08f284785a2",
+          "width": 1230,
+          "height": 715,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            389.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.5",
+      "canonical_id": "2024-P2-B.2.5",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "d4ee5694ba4ee7ba2e8f60eeced3b1ace28e9a021f0cdbc011e8c364ae875e00",
+          "width": 1232,
+          "height": 227,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            176.58
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.6",
+      "canonical_id": "2024-P2-B.2.6",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "fcb584b63095942c567f7ec1ece07f4192b11e86aa317c2463c363089e74f52b",
+          "width": 1235,
+          "height": 440,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            268.61
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.7",
+      "canonical_id": "2024-P2-B.2.7",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4a49cee4bb5faf32a878fb9cdd96076eeaa0b9f80f39553d76d958416523594c",
+          "width": 1238,
+          "height": 515,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            300.56
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-B-MC-2.8",
+      "canonical_id": "2024-P2-B.2.8",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2b36e40ff9cb4f6eebe0503f6df74ccae8f820c3b1b0aadc9a8af9b58abae97f",
+          "width": 1239,
+          "height": 283,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            200.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2024-B-LQ-Q2",
+      "canonical_id": "2024-P2-B.LQ",
+      "year": "2024",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": true,
+      "scheme_id": "2024-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7b4d22d964d2bbb7a5cf4472e51eebca9e6be153118ec92f043a0a4bc85c6935",
+          "width": 1230,
+          "height": 824,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            436.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.1",
+      "canonical_id": "2025-P2-B.2.1",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "65ccab643b3921507fb9f07c0aff9af32f1f7f9d30ad1f6c74be1da4dca97129",
+          "width": 1231,
+          "height": 386,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            245.76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.2",
+      "canonical_id": "2025-P2-B.2.2",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "3ccc8778ded2bcf9df99cfe9a3839dd2d1254e35511785ead84553b4797fc8e0",
+          "width": 1228,
+          "height": 347,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            229.18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.3",
+      "canonical_id": "2025-P2-B.2.3",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "e5bcf335414431855881456a6acda14ee702edf7c4b53ce320b26c5838ce0dda",
+          "width": 1231,
+          "height": 236,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            180.57
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.4",
+      "canonical_id": "2025-P2-B.2.4",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-spectra",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "6a69d3d6cd55af26e8317a0cbe64ff432530acebf256420e82c687a9087a634d",
+          "width": 1229,
+          "height": 1012,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            518.54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.5",
+      "canonical_id": "2025-P2-B.2.5",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-matter-waves",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5c80ece72ce2f074e1a3ba7b5f0be92a5718d9e9747dc0da1af8f70269f91f2a",
+          "width": 1231,
+          "height": 376,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            241.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.6",
+      "canonical_id": "2025-P2-B.2.6",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "de308ffdcda2a31312e6c703f68bddc0093e30e164cf5823ba1a138be2e3c8ae",
+          "width": 1231,
+          "height": 290,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            204.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.7",
+      "canonical_id": "2025-P2-B.2.7",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "90dde0f41fefd1a8ba3be4e602c9fd8b2a98f82185ff7cf0c5bc23eb357ff25e",
+          "width": 1231,
+          "height": 338,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            224.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-B-MC-2.8",
+      "canonical_id": "2025-P2-B.2.8",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "8a6edb8b0c70ed5a9f8a1321f6c38eb982520c5bac56b37c65f695161c185922",
+          "width": 1182,
+          "height": 308,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            217.41
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2025-B-LQ-Q2",
+      "canonical_id": "2025-P2-B.LQ",
+      "year": "2025",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "atomic-bohr",
+        "atomic-photoelectric"
+      ],
+      "context_ids": [],
+      "note": "Hydrogen transitions and photoemission.",
+      "scheme_available": true,
+      "scheme_id": "2025-B-scheme",
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "ea5745803b7697adb9dc5cdbb37bc4e3e80ff9328a5e0c6b56ba40c7cdc14d8d",
+          "width": 1234,
+          "height": 1242,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            616.47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.1",
+      "canonical_id": "2026-P2-B.2.1",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "2.1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "99f9837d30c94f50961f337a74bf3f46a48f1789e9ac6c2d9365946e4308d3ff",
+          "width": 974,
+          "height": 315,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            251.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.2",
+      "canonical_id": "2026-P2-B.2.2",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "2.2",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "c9d9a1489aa473e66513c855d59249360c3c81b1bb2f34b4180c3fb23ec97f02",
+          "width": 1235,
+          "height": 383,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            243.91
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.3",
+      "canonical_id": "2026-P2-B.2.3",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "2.3",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5358294e413fe1e30260cb36f89c00b2da9ce97e7fdd8e5f917efaee9f4c237d",
+          "width": 971,
+          "height": 314,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            251.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.4",
+      "canonical_id": "2026-P2-B.2.4",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "2.4",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9c9f3d325573300077c1e7a0d55c97a18e531a073b2b23c7589cda461ccdd183",
+          "width": 1231,
+          "height": 809,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            429.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.5",
+      "canonical_id": "2026-P2-B.2.5",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "2.5",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "32c03ea23699fb658a21190a9647366e7816d0d89d93e8d3dc81209949c17337",
+          "width": 1236,
+          "height": 323,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            217.81
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.6",
+      "canonical_id": "2026-P2-B.2.6",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "2.6",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "f9f4f92eecc5e52375c7c808fbfe54d13e5180dc8f8411ce96d0e71d856e6a10",
+          "width": 1235,
+          "height": 345,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            227.45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.7",
+      "canonical_id": "2026-P2-B.2.7",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "2.7",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "5dd5a68d1f3768b12c2c514b8699a9685f112da343c87f970ca60ad1495f24a1",
+          "width": 1236,
+          "height": 377,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            241.18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-B-MC-2.8",
+      "canonical_id": "2026-P2-B.2.8",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "2.8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2a42fb1ab67efb23cced827c803fbf4dd5ed79de6734e550385d7095024117aa",
+          "width": 563,
+          "height": 308,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            370.68
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-B-LQ-Q2",
+      "canonical_id": "2026-P2-B.LQ",
+      "year": "2026",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "Q.2",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2bc11b360dd7a928ba55c9ab491a8adcdd147b584fd8e01854a7c132bd8c05d2",
+          "width": 1233,
+          "height": 1453,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            708.46
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B1",
+      "canonical_id": "Sample-P2-B.B1",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 1,
+      "label": "B1",
+      "topic": "atomic-rutherford",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "795ce64518bd712b04e631090a854f27249e5b9884fedaddd60746979119bc18",
+          "width": 1081,
+          "height": 300,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            226.47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B2",
+      "canonical_id": "Sample-P2-B.B2",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 2,
+      "label": "B2",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "330a8f25df5f8a550b1b4b1e8c76d2b10a17c09b98faf6a02610f6ca043008a6",
+          "width": 696,
+          "height": 186,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            220.97
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B3",
+      "canonical_id": "Sample-P2-B.B3",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 3,
+      "label": "B3",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "adb86415452971470cf82736900118c35f2ca230365edc52c1762aaf8084ade3",
+          "width": 1204,
+          "height": 215,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            173.54
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B4",
+      "canonical_id": "Sample-P2-B.B4",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 4,
+      "label": "B4",
+      "topic": "atomic-bohr",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "9c4ccff9455515d0af47cf68ddab25a0777745a0bf5ac2d68ec9d8b5bd5d8dec",
+          "width": 1223,
+          "height": 637,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            356.65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B5",
+      "canonical_id": "Sample-P2-B.B5",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 5,
+      "label": "B5",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "1869092ee27bdce233851dff6f723e947942625bffb512e23dc38342a8985ebf",
+          "width": 1218,
+          "height": 208,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            169.36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B6",
+      "canonical_id": "Sample-P2-B.B6",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 6,
+      "label": "B6",
+      "topic": "atomic-photoelectric",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "2954f69d97c21117cc9a6724735ad6049fe9935a92a9add10042889eb544f97c",
+          "width": 1222,
+          "height": 421,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            262.32
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B7",
+      "canonical_id": "Sample-P2-B.B7",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 7,
+      "label": "B7",
+      "topic": "atomic-cross-topic",
+      "placement": "cross-topic",
+      "related_topics": [
+        "atomic-photoelectric",
+        "atomic-matter-waves",
+        "atomic-spectra"
+      ],
+      "context_ids": [],
+      "note": "Photoelectric effect, electron diffraction and atomic spectra.",
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "b3287496024c1c6275e97023d31739b1c281a1fc78138d1cb09a002a4891b57a",
+          "width": 1068,
+          "height": 295,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            225.78
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-MC-B8",
+      "canonical_id": "Sample-P2-B.B8",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "mc",
+      "role": "question",
+      "number": 8,
+      "label": "B8",
+      "topic": "atomic-nanomaterials",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "7bc9a9d89e970de053a6d4ff489d58b988ce8dc6d23fd94ee39a45e30f9c7cf0",
+          "width": 1223,
+          "height": 218,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            173.36
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Sample-B-LQ-B9",
+      "canonical_id": "Sample-P2-B.B9",
+      "year": "Sample",
+      "paper": 2,
+      "lang": "en",
+      "section": "B",
+      "elective": "E02",
+      "book": 7,
+      "type": "lq",
+      "role": "question",
+      "number": 9,
+      "label": "B9",
+      "topic": "atomic-microscopy",
+      "placement": "single-topic",
+      "related_topics": [],
+      "context_ids": [],
+      "note": null,
+      "scheme_available": false,
+      "scheme_id": null,
+      "crops": [
+        {
+          "part": 1,
+          "image_rgb_sha256": "4d57928d3058cddbf91d67aca685061cd5b0bc4aab6d19c7e162b9345cf76f7b",
+          "width": 1230,
+          "height": 1582,
+          "bounds": [
+            30.0,
+            78.0,
+            565.0,
+            766.11
+          ]
+        }
+      ]
+    }
+  ]
+}

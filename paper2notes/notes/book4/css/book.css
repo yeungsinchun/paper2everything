@@ -281,7 +281,6 @@ figure.fig figcaption b {
   font-size: var(--text-sm);
 }
 
-.stage .stage-replay::before { content: "↻ "; color: var(--brand); }
 
 .stage .hud-label {
   position: absolute;

@@ -1,7 +1,6 @@
 /* Book 8 stage engine: flat 2D canvas scenes for every figure that moves or
    answers a control. None of the Book 8 physics needs depth, so the scenes use
-   a fixed 2D view instead of three.js (PRD 6.5: orbit only where depth carries
-   meaning).
+   a fixed 2D view instead of three.js.
 
    Markup contract (same shape as the three.js books):
      figure.fig

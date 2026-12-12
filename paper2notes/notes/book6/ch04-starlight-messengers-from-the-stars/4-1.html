@@ -6,6 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>4.1 Distance and brightness of stars</title>
 <link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../css/notes.css"><link rel="stylesheet" href="../css/p2n.css">
+<style>
+.astro-distance-figure svg text.astro-symbol { font-family: Georgia, serif; font-style: italic; }
+.astro-distance-figure svg text.astro-angle { fill: var(--fig-displacement); }
+.astro-distance-figure svg text.astro-length { fill: var(--fig-distance); }
+.astro-distance-figure svg text.astro-energy { fill: var(--fig-energy); }
+[data-parallax-scene] .parallax-controls { display: flex; justify-content: flex-end; min-height: var(--hit, 44px); }
+[data-parallax-scene] .parallax-controls[hidden],
+[data-parallax-scene] .stage-replay[hidden] { display: none; }
+[data-parallax-scene] .stage-replay { position: static; margin: 0; }
+</style>
 </head>
 <body>
 <header class="p2n-top" data-book="book6">
@@ -13,9 +23,160 @@
 <nav class="p2n-top-nav p2n-path-nav" aria-label="Site navigation"><ol class="p2n-breadcrumb" aria-label="Breadcrumb"><li><a href="../../index.html">All books</a></li><li class="p2n-crumb-collapsed"><details class="p2n-nav-menu p2n-crumb-menu"><summary aria-label="Show hidden pages and every book">…</summary><div class="p2n-nav-popup"><a href="../../book6/index.html">Book 6</a><a href="index.html">Ch.4</a><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li class="p2n-crumb-middle"><details class="p2n-nav-menu p2n-book-menu"><summary>Book 6</summary><div class="p2n-nav-popup"><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li class="p2n-crumb-middle"><a href="index.html">Ch.4</a></li><li><strong aria-current="page">4.1</strong></li></ol></nav>
 </header>
 <main class="p2n-page-frame p2n-page-frame--section">
-<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 4.1</p><h1>Distance and brightness of stars</h1><p class="lede">Angles, spectra and motion let us infer stellar properties.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#angular-size"><span>A</span>Angular size</a><a href="#parallax-and-parsecs"><span>B</span>Parallax and parsecs</a><a href="#magnitude-and-brightness"><span>C</span>Magnitude and brightness</a></nav><section class="idea" id="angular-size"><header><h2><span class="sec-num">A</span>Angular size</h2></header><div class="def" id="angular-size-definition"><span class="tag">Key idea</span><p>For a small angle in radians, θ ≈ D/d, where D is diameter and d is distance. The same star looks smaller when farther away.</p></div><p class="points" id="angular-size-formula">Convert degrees to radians before using the small-angle equation.</p><figure class="fig" id="angular-size-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Angular size"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Angular size</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">Convert degrees to radians bef</text></svg></div><figcaption>Convert degrees to radians before using the small-angle equation.</figcaption></figure><div class="check" id="angular-size-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>If distance doubles at fixed diameter, angular size?</p><div class="choices"><button type="button" data-choice="A">Halves</button><button type="button" data-choice="B">Doubles</button></div><p class="feedback"></p><div class="explain" hidden><p>It halves because θ is proportional to 1/d.</p></div></div></section><section class="idea" id="parallax-and-parsecs"><header><h2><span class="sec-num">B</span>Parallax and parsecs</h2></header><div class="def" id="parallax-and-parsecs-definition"><span class="tag">Key idea</span><p>Parallax is half a nearby star’s apparent shift between opposite sides of Earth’s orbit. Distance in parsecs is d = 1/p when p is in arcseconds.</p></div><p class="points" id="parallax-and-parsecs-formula">A star with p = 0.5 arcsec is 2 pc away; smaller parallax means greater distance.</p><figure class="fig" id="parallax-and-parsecs-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Parallax and parsecs"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Parallax and parsecs</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">A star with p = 0.5 arcsec is </text></svg></div><figcaption>A star with p = 0.5 arcsec is 2 pc away; smaller parallax means greater distance.</figcaption></figure><div class="check" id="parallax-and-parsecs-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>What distance corresponds to p = 0.25 arcsec?</p><div class="choices"><button type="button" data-choice="A">4 pc</button><button type="button" data-choice="B">0.25 pc</button></div><p class="feedback"></p><div class="explain" hidden><p>d = 1/0.25 = 4 pc.</p></div></div><details class="worked" id="proxima-distance-example" open><summary>Worked example <span>Proxima Centauri</span></summary><div class="worked-body"><h3>Parallax to distance</h3><ol class="steps"><li>For p = 0.77 arcsec, d = 1/p = 1/0.77 ≈ 1.30 pc.</li><li>Convert to light years: 1.30 × 3.26 ≈ 4.24 ly.</li></ol><p class="answer">The star is about 1.30 pc, or 4.24 ly, away.</p></div></details></section><section class="idea" id="magnitude-and-brightness"><header><h2><span class="sec-num">C</span>Magnitude and brightness</h2></header><div class="def" id="magnitude-and-brightness-definition"><span class="tag">Key idea</span><p>Smaller magnitude means brighter. Five magnitudes correspond to a brightness factor of 100. Received intensity follows I = L/(4πd²).</p></div><p class="points" id="magnitude-and-brightness-formula">Apparent magnitude is as seen from Earth; absolute magnitude compares stars at 10 pc.</p><figure class="fig" id="magnitude-and-brightness-figure"><div class="visual svg-fig"><svg viewBox="0 0 640 130" role="img" aria-label="Concept map for Magnitude and brightness"><rect x="24" y="22" width="230" height="82" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><path d="M260 63h105m0 0-12-10m12 10-12 10" stroke="var(--mark)" stroke-width="4" fill="none"/><rect x="380" y="22" width="230" height="82" rx="10" fill="var(--panel)" stroke="var(--rule)"/><text x="139" y="70" text-anchor="middle" fill="var(--ink)" font-size="18">Magnitude and brightness</text><text x="495" y="70" text-anchor="middle" fill="var(--ink)" font-size="17">Apparent magnitude is as seen </text></svg></div><figcaption>Apparent magnitude is as seen from Earth; absolute magnitude compares stars at 10 pc.</figcaption></figure><div class="check" id="magnitude-and-brightness-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>At twice the distance, intensity becomes?</p><div class="choices"><button type="button" data-choice="A">One quarter</button><button type="button" data-choice="B">One half</button></div><p class="feedback"></p><div class="explain" hidden><p>Inverse-square spreading gives one quarter.</p></div></div></section><p class="next"><a class="prev" href="index.html">← Previous</a><a href="4-2.html">Next →</a></p>
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p><p class="kicker">Section 4.1</p><h1>Distance and brightness of stars</h1><p class="lede">Angles, spectra and motion let us infer stellar properties.</p><nav class="idea-chips" aria-label="Ideas on this page"><a href="#angular-size"><span>A</span>Angular size</a><a href="#parallax-and-parsecs"><span>B</span>Parallax and parsecs</a><a href="#magnitude-and-brightness"><span>C</span>Magnitude and brightness</a></nav><section class="idea" id="angular-size"><header><h2><span class="sec-num">A</span>Angular size</h2></header><div class="def" id="angular-size-definition"><span class="tag">Key idea</span><p>For a small angle in radians, θ ≈ D/d, where D is diameter and d is distance. The same star looks smaller when farther away.</p></div><p class="points" id="angular-size-formula">Convert degrees to radians before using the small-angle equation.</p><figure class="fig" id="angular-size-figure">
+  <div class="visual svg-fig astro-distance-figure">
+    <svg viewBox="0 0 480 316" role="img" aria-label="Schematic comparison of angular diameter. A star with diameter D at distance d subtends angle theta. The identical star at twice the distance has about half the angle for small angles in radians.">
+      <text x="240" y="25" text-anchor="middle" font-size="20" font-weight="700">Same diameter, different distance</text>
+      <g stroke="var(--fig-ink)" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path d="M56 104L222 74 M56 104L222 134"/>
+        <path d="M56 238L388 208 M56 238L388 268"/>
+      </g>
+      <g stroke="var(--fig-distance)" stroke-width="1.5" stroke-dasharray="5 4" fill="none">
+        <path d="M56 104H222 M56 238H388"/>
+        <path d="M257 74V134 M423 208V268"/>
+      </g>
+      <g stroke="var(--fig-distance)" stroke-width="2.5" fill="none">
+        <path d="M250 74H264 M250 134H264 M416 208H430 M416 268H430"/>
+      </g>
+      <g fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5">
+        <circle cx="56" cy="104" r="8"/><circle cx="56" cy="238" r="8"/>
+      </g>
+      <g fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="2.5">
+        <circle cx="222" cy="104" r="30"/><circle cx="388" cy="238" r="30"/>
+      </g>
+      <g stroke="var(--fig-displacement)" stroke-width="3.5" fill="none" stroke-linecap="round">
+        <path d="M97 96.5A42 42 0 0 1 97 111.5"/>
+        <path d="M97.8 234.2A42 42 0 0 1 97.8 241.8"/>
+      </g>
+      <text x="113" y="80" text-anchor="middle" font-size="22" class="astro-symbol astro-angle">θ</text>
+      <text x="125" y="211" text-anchor="middle" font-size="22" class="astro-symbol astro-angle">≈ θ/2</text>
+      <text x="56" y="132" text-anchor="middle" font-size="17" font-weight="700">Earth</text>
+      <text x="56" y="265" text-anchor="middle" font-size="17" font-weight="700">Earth</text>
+      <text x="145" y="151" text-anchor="middle" font-size="21" class="astro-symbol astro-length">d</text>
+      <text x="223" y="288" text-anchor="middle" font-size="21" class="astro-symbol astro-length">2d</text>
+      <text x="274" y="111" font-size="21" class="astro-symbol astro-length">D</text>
+      <text x="439" y="245" font-size="21" class="astro-symbol astro-length">D</text>
+      <path d="M24 176H456" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <text x="240" y="310" text-anchor="middle" font-size="18">Angles exaggerated</text>
+    </svg>
+  </div>
+  <figcaption>Double the distance; the angular diameter is about half.</figcaption>
+</figure><div class="check" id="angular-size-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>If distance doubles at fixed diameter, angular size?</p><div class="choices"><button type="button" data-choice="A">Halves</button><button type="button" data-choice="B">Doubles</button></div><p class="feedback"></p><div class="explain" hidden><p>It halves because θ is proportional to 1/d.</p></div></div></section><section class="idea" id="parallax-and-parsecs"><header><h2><span class="sec-num">B</span>Parallax and parsecs</h2></header><div class="def" id="parallax-and-parsecs-definition"><span class="tag">Key idea</span><p>Parallax is half a nearby star’s apparent shift between opposite sides of Earth’s orbit. Distance in parsecs is d = 1/p when p is in arcseconds.</p></div><p class="points" id="parallax-and-parsecs-formula">A star with p = 0.5 arcsec is 2 pc away; smaller parallax means greater distance.</p><figure class="fig" id="parallax-and-parsecs-figure">
+  <div class="visual svg-fig stage astro-distance-figure" data-parallax-scene>
+    <svg viewBox="0 0 480 360" role="img" aria-label="Two Earth positions A and B, six months apart, see the same nearby star against different distant stars. A is at left and sees the apparent star on the right; B sees it on the left. Parallax p is the angle from the central Sun-to-star direction to one Earth sight line, half the total apparent shift 2p. Geometry exaggerated.">
+      <text x="86" y="25" text-anchor="middle" font-size="20" font-weight="700">Distant stars</text>
+      <g fill="var(--fig-guide)">
+        <circle cx="48" cy="58" r="4"/><circle cx="88" cy="58" r="5"/><circle cx="128" cy="58" r="3.5"/>
+        <circle cx="352" cy="58" r="4"/><circle cx="395" cy="58" r="5"/><circle cx="435" cy="58" r="3.5"/>
+      </g>
+      <path d="M175 49H305 M175 49V60 M305 49V60" stroke="var(--fig-displacement)" stroke-width="2.5" fill="none"/>
+      <path d="M175 49L185 44 185 54Z M305 49L295 44 295 54Z" fill="var(--fig-displacement)"/>
+      <text x="240" y="43" text-anchor="middle" font-size="20" class="astro-symbol astro-angle">2p</text>
+      <path d="M240 88V300" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <g stroke="var(--fig-guide)" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path d="M145 300L305 58 M335 300L175 58"/>
+      </g>
+      <g stroke="var(--fig-displacement)" stroke-width="2.5" fill="var(--fig-bg)">
+        <circle cx="175" cy="58" r="7"/><circle cx="305" cy="58" r="7"/>
+      </g>
+      <text x="175" y="88" text-anchor="middle" font-size="18" font-weight="700">B</text>
+      <text x="305" y="88" text-anchor="middle" font-size="18" font-weight="700">A</text>
+      <circle cx="240" cy="156" r="10" fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <text x="260" y="161" font-size="18" font-weight="700">Nearby star</text>
+      <path d="M240 196A40 40 0 0 1 218 189" stroke="var(--fig-displacement)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <text x="225" y="216" text-anchor="middle" font-size="22" class="astro-symbol astro-angle">p</text>
+      <path d="M145 300H335" stroke="var(--fig-distance)" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <text x="192" y="284" text-anchor="middle" font-size="18" class="astro-length" font-weight="700">1 AU</text>
+      <circle cx="240" cy="300" r="14" fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1.5"/>
+      <g fill="var(--fig-field)" stroke="var(--fig-ink)" stroke-width="1.5">
+        <circle cx="145" cy="300" r="10"/><circle cx="335" cy="300" r="10"/>
+      </g>
+      <text x="145" y="329" text-anchor="middle" font-size="18" font-weight="700">Earth A</text>
+      <text x="240" y="329" text-anchor="middle" font-size="18" font-weight="700">Sun</text>
+      <text x="335" y="329" text-anchor="middle" font-size="18" font-weight="700">Earth B</text>
+      <text x="240" y="354" text-anchor="middle" font-size="18">Six months apart</text>
+      <g data-parallax-marker visibility="hidden" aria-hidden="true">
+        <circle r="6" fill="var(--fig-displacement)" stroke="var(--fig-bg)" stroke-width="1.5">
+          <animateMotion begin="indefinite" dur="1.6s" fill="freeze" path="M305 58H175"/>
+        </circle>
+      </g>
+    </svg>
+    <div class="parallax-controls" hidden><button type="button" class="stage-replay" data-parallax-replay aria-label="Replay the apparent parallax shift" hidden>Replay</button></div>
+  </div>
+  <figcaption>Parallax p is half the angular shift, 2p (angles exaggerated).</figcaption>
+</figure><div class="check" id="parallax-and-parsecs-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>What distance corresponds to p = 0.25 arcsec?</p><div class="choices"><button type="button" data-choice="A">4 pc</button><button type="button" data-choice="B">0.25 pc</button></div><p class="feedback"></p><div class="explain" hidden><p>d = 1/0.25 = 4 pc.</p></div></div><details class="worked" id="proxima-distance-example" open><summary>Worked example <span>Proxima Centauri</span></summary><div class="worked-body"><h3>Parallax to distance</h3><ol class="steps"><li>For p = 0.77 arcsec, d = 1/p = 1/0.77 ≈ 1.30 pc.</li><li>Convert to light years: 1.30 × 3.26 ≈ 4.24 ly.</li></ol><p class="answer">The star is about 1.30 pc, or 4.24 ly, away.</p></div></details></section><section class="idea" id="magnitude-and-brightness"><header><h2><span class="sec-num">C</span>Magnitude and brightness</h2></header><div class="def" id="magnitude-and-brightness-definition"><span class="tag">Key idea</span><p>Smaller magnitude means brighter. Five magnitudes correspond to a brightness factor of 100. Received intensity follows I = L/(4πd²).</p></div><p class="points" id="magnitude-and-brightness-formula">Apparent magnitude is as seen from Earth; absolute magnitude compares stars at 10 pc.</p><figure class="fig" id="magnitude-and-brightness-figure">
+  <div class="visual svg-fig astro-distance-figure">
+    <svg viewBox="0 0 480 310" role="img" aria-label="Inverse-square comparison for the same luminosity. At distance d the same light crosses a square of area A; at twice distance the square's side doubles and area is 4A, so intensity is one quarter. Four identical symbols represent the same amount of light in both.">
+      <text x="240" y="25" text-anchor="middle" font-size="20" font-weight="700">Same amount of light</text>
+      <text x="122" y="55" text-anchor="middle" font-size="20" font-weight="700">Distance d</text>
+      <text x="358" y="55" text-anchor="middle" font-size="20" font-weight="700">Distance 2d</text>
+      <rect x="86" y="104" width="72" height="72" rx="2" stroke="var(--fig-ink)" stroke-width="2.5" fill="var(--fig-bg)"/>
+      <rect x="286" y="68" width="144" height="144" rx="2" stroke="var(--fig-ink)" stroke-width="2.5" fill="var(--fig-bg)"/>
+      <path d="M358 68V212 M286 140H430" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <g fill="var(--fig-energy)" stroke="var(--fig-ink)" stroke-width="1">
+        <circle cx="104" cy="122" r="6"/><circle cx="140" cy="122" r="6"/>
+        <circle cx="104" cy="158" r="6"/><circle cx="140" cy="158" r="6"/>
+        <circle cx="322" cy="104" r="6"/><circle cx="394" cy="104" r="6"/>
+        <circle cx="322" cy="176" r="6"/><circle cx="394" cy="176" r="6"/>
+      </g>
+      <path d="M240 72V212" stroke="var(--fig-guide)" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <text x="122" y="239" text-anchor="middle" font-size="20" font-weight="700">Area A</text>
+      <text x="358" y="239" text-anchor="middle" font-size="20" font-weight="700">Area 4A</text>
+      <text x="122" y="270" text-anchor="middle" font-size="22" class="astro-symbol astro-energy">I</text>
+      <text x="358" y="270" text-anchor="middle" font-size="22" class="astro-symbol astro-energy">I/4</text>
+      <text x="240" y="300" text-anchor="middle" font-size="18">Four times the area, one quarter the intensity</text>
+    </svg>
+  </div>
+  <figcaption>Double distance spreads the same light over four times the area.</figcaption>
+</figure><div class="check" id="magnitude-and-brightness-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>At twice the distance, intensity becomes?</p><div class="choices"><button type="button" data-choice="A">One quarter</button><button type="button" data-choice="B">One half</button></div><p class="feedback"></p><div class="explain" hidden><p>Inverse-square spreading gives one quarter.</p></div></div></section><p class="next"><a class="prev" href="index.html">← Previous</a><a href="4-2.html">Next →</a></p>
 </main>
 <script src="../../js/checks.js"></script>
+<script>
+(function () {
+  "use strict";
+  var host = document.querySelector("[data-parallax-scene]");
+  var marker = host.querySelector("[data-parallax-marker]");
+  var move = host.querySelector("animateMotion");
+  var controls = host.querySelector(".parallax-controls");
+  var replay = host.querySelector("[data-parallax-replay]");
+  var media = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var timer;
+  function supported() { return typeof move.beginElement === "function"; }
+  function reduced() { return !!(media && media.matches); }
+  function ready(on) { controls.hidden = !on; replay.hidden = !on; }
+  function still() {
+    window.clearTimeout(timer);
+    marker.setAttribute("visibility", "hidden");
+    ready(false);
+  }
+  function play() {
+    if (reduced() || !supported()) return;
+    window.clearTimeout(timer);
+    controls.hidden = false;
+    replay.hidden = true;
+    marker.setAttribute("visibility", "visible");
+    move.beginElement();
+    timer = window.setTimeout(function () { if (!reduced()) ready(true); }, 1600);
+  }
+  replay.addEventListener("click", play);
+  function changed() {
+    if (reduced() || !supported()) still();
+    else ready(true);
+  }
+  if (media && media.addEventListener) media.addEventListener("change", changed);
+  else if (media && media.addListener) media.addListener(changed);
+  if (!reduced() && supported()) controls.hidden = false;
+  if (typeof IntersectionObserver === "function") {
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries.some(function (entry) { return entry.intersectionRatio >= 0.45; })) {
+        observer.disconnect();
+        play();
+      }
+    }, { threshold: 0.45 });
+    observer.observe(host);
+  } else play();
+})();
+</script>
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="b29c9d">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">b29c9d</code></footer>
 <script src="../../js/path-picker.js" data-manifest="../../js/path-manifest.json" data-current="book6/ch04-starlight-messengers-from-the-stars/4-1.html" defer></script>
 </body>
