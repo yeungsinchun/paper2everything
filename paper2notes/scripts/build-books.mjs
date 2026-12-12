@@ -28,12 +28,10 @@ const classTokens = attrs => {
 };
 const hasBooleanAttribute = (attrs, name) => new RegExp(`(?:^|\\s)${name}(?:\\s|=|$)`, 'i').test(attrs);
 // Worked examples start open. The summary stays, so a student can still collapse and reopen them.
-// Legacy `worked-more` disclosures hid the same examples; they start open too.
 // Nested disclosures such as fig-more and marking schemes stay closed.
-const workedDisclosureTokens = new Set(['worked', 'worked-more']);
 export function expandWorkedExamples(html) {
   return html.replace(/<details\b([^>]*)>/gi, (full, attrs) => {
-    if (!classTokens(attrs).some(token => workedDisclosureTokens.has(token))) return full;
+    if (!classTokens(attrs).includes('worked')) return full;
     if (hasBooleanAttribute(attrs, 'open')) return full;
     return `<details${attrs} open>`;
   });
