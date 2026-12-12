@@ -120,6 +120,31 @@ test('source, DSE topic and year filters compose; literal search uses public lab
   assert.ok(Object.values(CATEGORIES).every(name => !/QB/.test(name)));
 });
 
+test('practice search distinguishes chapter 1 from 10 and Q1 from Q10 through Q14', () => {
+  const motion = recordsForBook(records, 'book2');
+  const chapter = filterRecords(motion, { query: 'chapter 1' });
+  assert.equal(chapter.length, 59);
+  assert.ok(chapter.every(r => r.source === 'qb' && r.item.chapter === '01'));
+  assert.equal(filterRecords(motion, { query: 'CHAPTER 10' }).length, 68);
+  assert.deepEqual(filterRecords(motion, { year: '2012', query: 'Q1' }), []);
+  for (let question = 10; question <= 14; question++) {
+    const matches = filterRecords(motion, { year: '2012', query: `q${question}` });
+    assert.ok(matches.length && matches.every(r => r.item.question === question));
+  }
+  const heat = recordsForBook(records, 'book1');
+  assert.deepEqual(ids(filterRecords(heat, { year: '2012', query: 'Q1' }), 'dse'), ['2012-1', '2012-q1']);
+});
+
+test('practice search matches whole words across labels and ignores case and separators', () => {
+  const motion = recordsForBook(records, 'book2');
+  const matches = filterRecords(motion, { query: '  DSE multiple WORK, energy  ' });
+  assert.ok(matches.length && matches.every(r => r.source === 'dse' && r.item.type === 'mc' && r.item.sections.includes(8)));
+  for (const query of ['publis', 'multipl', 'ener', '201', '???']) {
+    assert.deepEqual(filterRecords(motion, { query }), [], query);
+  }
+  assert.deepEqual(filterRecords(motion, { query: '   ' }), motion);
+});
+
 test('every mixed category starts with both sources and keeps their original order', () => {
   for (const book of Object.keys(BOOK_PRACTICE)) {
     const all = recordsForBook(records, book);

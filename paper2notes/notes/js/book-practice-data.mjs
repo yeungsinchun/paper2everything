@@ -46,15 +46,20 @@ export function interleaveSources(records) {
   }
   return result;
 }
+function words(text) {
+  return text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+}
 export function filterRecords(records, { source, topic, year, query = '' }) {
-  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const terms = words(query);
+  if (!terms.length && query.trim()) return [];
   return records.filter(record => {
     const { item } = record;
     if (source && record.source !== source) return false;
     if (topic && (record.source !== 'dse' || !item.sections.includes(Number(topic)))) return false;
     if (year && (record.source !== 'dse' || item.year !== year)) return false;
     if (!terms.length) return true;
-    const text = [record.title, SOURCE_NAMES[record.source], CATEGORIES[item.type], ...(item.sectionNames ?? [])].join(' ').toLowerCase();
-    return terms.every(term => text.includes(term));
+    const labels = [record.title, SOURCE_NAMES[record.source], CATEGORIES[item.type], ...(item.sectionNames ?? [])];
+    const tokens = words(labels.join(' '));
+    return terms.every(term => tokens.includes(term));
   });
 }
