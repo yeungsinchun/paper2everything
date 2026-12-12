@@ -211,7 +211,11 @@ python3 -m unittest discover -s paper2notes/scripts -p 'test_publish_notes_passa
 node --test paper2notes/scripts/question-notes.test.mjs paper2notes/scripts/question-notes-lint.test.mjs
 ```
 
-Serve the repository root to run the browser tests through `chrome-devtools-axi`:
+Run `python3 paper2notes/scripts/question-notes-loading.browser.py` with `chrome-devtools-axi` on PATH.
+Its local server delays the explanation module or math files while the browser filters and selects questions in both grids.
+The test checks current and refiltered cards after the server returns the files or reports a failure.
+
+Serve the repository root to run the other browser tests through `chrome-devtools-axi`:
 
 ```sh
 python3 paper2notes/scripts/publish-notes-passages.py

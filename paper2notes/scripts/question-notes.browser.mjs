@@ -2,17 +2,73 @@
    chrome-devtools-axi eval 'async () => (await import("/paper2notes/scripts/question-notes.browser.mjs")).run()'
    Uses real published records. Only negative tests replace fetch responses in this page.
    No test reference enters the authored store. */
+async function until(predicate, message = 'Timed out waiting for panel') {
+  for (let i = 0; i < 200; i++) {
+    if (predicate()) return;
+    await new Promise(resolve => setTimeout(resolve, 25));
+  }
+  throw new Error(message);
+}
+
+export async function checkLoading(asset, fail) {
+  const frame = document.createElement('iframe');
+  frame.src = new URL('../notes/qb/', import.meta.url);
+  document.body.append(frame);
+  const grids = [['dse', '2018 31', '2018-31'], ['qb', 'PHY15033101', 'PHY15033101']];
+  const check = (ok, message) => { if (!ok) throw new Error(`${asset}: ${message}`); };
+  try {
+    await until(() => grids.every(([id]) => frame.contentDocument.querySelector(`#${id}-grid .qb-card`)),
+      `Questions did not load while ${asset} was pending`);
+    const doc = frame.contentDocument;
+    const filter = (id, query) => {
+      const search = doc.getElementById(`${id}-search`);
+      search.value = query;
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    const current = grids.map(([id, query, item]) => {
+      const grid = doc.getElementById(`${id}-grid`);
+      const count = grid.querySelectorAll('.qb-card').length;
+      filter(id, query);
+      const pick = grid.querySelector(`input[data-id="${id}:${item}"]`);
+      check(pick && grid.querySelectorAll('.qb-card').length < count, `${id} filter failed`);
+      pick.click();
+      return { grid, count, pick };
+    });
+    const selected = () => doc.getElementById('sel-count').textContent === '2 selected' &&
+      current.every(({ pick }) => pick.isConnected && pick.checked);
+    const controls = count => [...doc.querySelectorAll('.qb-card')].every(card =>
+      card.querySelectorAll('.question-notes-toggle').length === count);
+    check(selected(), 'Both selections must work before release');
+    if (asset === 'module') check(controls(0), 'Controls appeared before the module loaded');
+    else await until(() => controls(1), 'Controls waited for math');
+    check((await fetch('/release')).ok, 'Expected optional requests were not pending');
+    await until(() => doc.readyState === 'complete', 'Question bank did not finish loading');
+    if (asset === 'math') check(Boolean(frame.contentWindow.renderNotesMath) === !fail, 'Unexpected math load result');
+    const expected = asset === 'module' && fail ? 0 : 1;
+    if (expected) {
+      await until(() => current.every(({ pick }) =>
+        pick.closest('.qb-card').querySelector('.question-notes-toggle')?.dataset.notesPlacement === 'mapped'),
+        'Current cards did not receive their mapped controls');
+    } else {
+      const url = new URL('../notes/js/question-notes.mjs', import.meta.url);
+      await until(() => frame.contentWindow.performance.getEntriesByName(url.href).some(r => r.responseStatus === 503),
+        'The browser did not receive the module failure');
+    }
+    check(selected() && controls(expected), 'Loading changed selections or attached the wrong number of controls');
+    for (const [id] of grids) filter(id, '');
+    check(current.every(({ grid, count }) => grid.querySelectorAll('.qb-card').length === count), 'Filters did not restore both grids');
+    check(controls(expected), 'Refiltered cards have the wrong number of controls');
+    doc.getElementById('clear-selection').click();
+    check(doc.getElementById('sel-count').textContent === '0 selected', 'Clearing selections failed');
+  } finally {
+    frame.remove();
+  }
+}
+
 export async function run() {
   const notes = await import('../notes/js/question-notes.mjs');
   const passed = [];
   function check(condition, message) { if (!condition) throw new Error(message); passed.push(message); }
-  async function until(predicate) {
-    for (let i = 0; i < 200; i++) {
-      if (predicate()) return;
-      await new Promise(resolve => setTimeout(resolve, 25));
-    }
-    throw new Error('Timed out waiting for panel');
-  }
   function cardButtons(root) {
     const cards = [...root.querySelectorAll('.qb-card')];
     check(cards.length > 0 && cards.every(card => card.querySelectorAll('.question-notes-toggle').length === 1), 'Each current card has exactly one explanation button');
