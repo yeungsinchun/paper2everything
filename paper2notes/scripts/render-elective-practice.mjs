@@ -160,17 +160,18 @@ function qbScan(path, caption, root, openLabel, lazy) {
   return `<figure class="dse-paper"><figcaption>${escape(caption)}</figcaption><a href="${href}" target="_blank" rel="noopener"${openLabel ? ` aria-label="${escape(openLabel)}"` : ''}><img src="${href}" alt="${escape(caption)}"${lazy ? ' loading="lazy"' : ''}></a></figure>`;
 }
 
-function qbSlide(item, root, index) {
+function qbSlide(item, root, index, guidance) {
   const { id, type, marks, key, images, notices, incomplete, supplement } = item;
   const number = index + 1, slideId = `qb-${type}-${id}`;
   const caption = `Question bank · ${type.toUpperCase()} ${number} · ${marks} marks`;
+  const hint = guidance ? `\n        <p data-practice-guidance>${escape(guidance)}</p>` : '';
   const notice = notices?.stem ? `\n        <p data-practice-notice>${escape(notices.stem)}</p>` : '';
   const answer = type === 'lq' ? `
         <details class="worked" id="${escape(slideId)}-answer">
           <summary>Show answer</summary>
           <div class="worked-body">${qbScan(images.answer.published, `Marking scheme for long question ${number}`, root, 'Open marking scheme at full size', true)}</div>${notices?.answer ? `\n          <p data-practice-answer-notice>${escape(notices.answer)}</p>` : ''}${supplement ? `\n          ${qbScan(supplement.path, supplement.caption, root, '', true)}` : ''}
         </details>` : '';
-  return `      <article ${slideState(index === 0)} id="${escape(slideId)}"${incomplete ? ' data-practice-incomplete' : ''}${type === 'mc' ? ` data-quiz-answer="${escape(key)}"` : ''}>${notice}
+  return `      <article ${slideState(index === 0)} id="${escape(slideId)}"${incomplete ? ' data-practice-incomplete' : ''}${type === 'mc' ? ` data-quiz-answer="${escape(key)}"` : ''}>${hint}${notice}
         ${qbScan(images.stem.published, caption, root, `Open question ${number} at full size`, false)}${answer}
       </article>`;
 }
@@ -178,13 +179,13 @@ function qbSlide(item, root, index) {
 function deck(kind, selection, root) {
   const qb = selection.qb[kind], dse = selection.dse[kind];
   const heading = headings[kind];
+  const guidance = kind === 'lq' && selection.note;
   const label = kind === 'mc' ? 'multiple-choice' : 'long-question';
   const intro = [qb.length ? `${qb.length} ${label} item${qb.length === 1 ? '' : 's'} from the question bank.` : '',
     dse.length ? `${dse.length} from HKDSE Physics Paper 2, Section ${dse[0].section}.` : '',
-    kind === 'lq' && qb.length && selection.note ? selection.note : '',
   ].filter(Boolean);
-  if (!dse.length && !(kind === 'lq' && selection.note)) intro.push('These are not DSE past-paper questions.');
-  const slides = [...qb.map((item, i) => qbSlide(item, root, i)), ...dse.map((item, i) => paperSlide(item, root, !qb.length && i === 0))];
+  if (!dse.length && !guidance) intro.push('These are not DSE past-paper questions.');
+  const slides = [...qb.map((item, i) => qbSlide(item, root, i, guidance)), ...dse.map((item, i) => paperSlide(item, root, !qb.length && i === 0))];
   return `<section class="section-dse lo-quiz elective-practice" id="${kind}-quiz" aria-labelledby="${kind}-quiz-heading" data-quiz="${kind}" data-quiz-topic="${escape(selection.title)}"${kind === 'mc' ? ' data-quiz-scan-export' : ''}>
     <header><span class="sec-num">${kind.toUpperCase()}</span><h2 id="${kind}-quiz-heading">${heading}</h2></header>
     <p>${escape(intro.join(' '))}</p>

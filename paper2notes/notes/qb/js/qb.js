@@ -30,6 +30,7 @@ function init() {
     setupDSE();
     setupQB();
     updateSelectionUI();
+    document.querySelector('.qb-store:target')?.scrollIntoView();
   }).catch(err => {
     $("dse-count").textContent = $("qb-count").textContent = "Couldn't load. Try again.";
     console.error(err);
@@ -43,9 +44,10 @@ function sectionLabel(n) {
 
 function tag(text, kind) { return `<span class="qb-tag${kind ? " qb-tag--"+kind : ""}">${esc(text)}</span>`; }
 
-function figure(src, alt, fullSize) {
+function figure(src, alt, fullSize, crop) {
   if (!src) return `<div class="qb-fig"><div class="qb-fig-miss">Crop coming soon</div></div>`;
-  const image = `<img data-src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+  const size = crop ? ` width="${esc(crop.width)}" height="${esc(crop.height)}"` : '';
+  const image = `<img data-src="${esc(src)}" alt="${esc(alt)}"${size} loading="lazy">`;
   return `<div class="qb-fig">${fullSize ? `<a href="${esc(src)}" target="_blank" rel="noopener" aria-label="Open ${esc(alt)} at full size">${image}</a>` : image}</div>`;
 }
 
@@ -115,6 +117,10 @@ function setupDSE() {
   sel.dispatchEvent(new Event('change'));
 }
 
+function dseLabel(it) {
+  return it.elective ? `${it.year} · ${it.label}` : `${it.year.toUpperCase()} Q${it.question}`;
+}
+
 function applyDSEFilter() {
   const topic = $("dse-topic").value;
   const type = $("dse-type").value;
@@ -125,7 +131,7 @@ function applyDSEFilter() {
   if (q) {
     const terms = q.split(/\s+/);
     items = items.filter(it => {
-      const hay = `${it.id} ${it.canonical_id || ''} ${it.elective || ''} ${it.placement || ''} ${it.year} ${it.question} ${it.type} ${it.sectionNames.join(" ")} ${it.reason||""} ${it.note||""} ${it.statementPreview||""} ${it.performance||""}`.toLowerCase();
+      const hay = `${it.id} ${it.canonical_id || ''} ${it.elective || ''} ${it.placement || ''} ${dseLabel(it)} ${it.question} ${it.type} ${it.sectionNames.join(" ")} ${it.reason||""} ${it.note||""} ${it.statementPreview||""} ${it.performance||""}`.toLowerCase();
       return terms.every(t=> hay.includes(t));
     });
   }
@@ -157,12 +163,11 @@ function renderDSE(items) {
     }
     if (it.marks) chips.push(tag(`${it.marks} m`, "sun"));
     const topic = paper2 ? it.sectionNames[0] : it.sections.length ? it.sections.map(sectionLabel).join(' + ') : 'Unsorted';
-    const label = paper2 ? `${it.year} · ${it.label}` : `${it.year.toUpperCase()} Q${it.question}`;
-    const scans = paper2 ? it.crops.map(crop => figure(noteAsset(crop.path), `${crop.sourceId} ${crop.role} part ${crop.part}`, true)).join('') : figure(it.hasCrop && it.image, `${it.id} ${it.type} question`);
+    const scans = paper2 ? it.crops.map(crop => figure(noteAsset(crop.path), `${crop.sourceId} ${crop.role} part ${crop.part}`, true, crop)).join('') : figure(it.hasCrop && it.image, `${it.id} ${it.type} question`);
     const footnote = paper2 ? [it.note && esc(it.note), linkedLessons(it.routes), !ans.correctOption && 'No marking scheme available here.'].filter(Boolean).join(' · ') : '';
     card.innerHTML = `
       <div class="qb-card-head">
-        <span class="qb-card-id">${esc(label)}</span>
+        <span class="qb-card-id">${esc(dseLabel(it))}</span>
         <span class="qb-card-chips">${chips.join('')}</span>
       </div>
       ${scans}

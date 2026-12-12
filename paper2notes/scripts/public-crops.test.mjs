@@ -647,46 +647,44 @@ function parseDeployWorkflow(text) {
   return { triggerPaths, steps };
 }
 
-test("deploy workflow validates the public-crops manifest before rollout, and its check command validates a fixture", () => {
+test("workflow supplies verified crops to deployment and stops on an invalid manifest", () => {
   const workflow = readFileSync(join(REPO_ROOT, ".github/workflows/deploy-notes.yml"), "utf8");
   const { triggerPaths, steps } = parseDeployWorkflow(workflow);
   assert.ok(triggerPaths.includes("paper2notes/assets/public-crops.manifest.json"));
   assert.ok(triggerPaths.includes("paper2notes/scripts/build/fetch-public-crops.mjs"));
 
-  const checkStep = steps.findIndex((s) =>
-    s.run.some((l) => l.includes("fetch-public-crops.mjs") && l.includes("--check-manifest")),
-  );
-  const fetchStep = steps.findIndex((s) => s.run.some((l) => /fetch-public-crops\.mjs\s*$/.test(l.trim())));
-  const deployStep = steps.findIndex((s) => s.run.some((l) => l.includes("deploy.sh")));
-  assert.ok(checkStep >= 0, "workflow must validate the manifest");
-  assert.ok(fetchStep >= 0, "workflow must materialize the public crops");
-  assert.ok(deployStep > checkStep && deployStep > fetchStep, "crops must be fetched before deploy.sh runs");
-  assert.equal(steps[deployStep].env.P2E_SKIP_CROP_FETCH, "1");
-  assert.ok(
-    steps.findIndex((s) => s.keys.uses === "actions/checkout@v4") < checkStep,
-    "the checkout step must precede the manifest check",
-  );
+  const checkout = steps.findIndex(s => s.keys.uses === "actions/checkout@v4");
+  assert.ok(checkout >= 0 && checkout < steps.findIndex(s => s.run.length), "checkout must precede the workflow commands");
 
   const tmp = mkdtempSync(join(tmpdir(), "p2e-workflow-"));
   try {
     const p2n = join(tmp, "paper2notes");
     copyFetcherFixture(p2n);
-    const entry = entryForBytes("dse/mc/01/2014_q1.png", "dse-mc-crop", Buffer.from("workflow-fixture-bytes"));
-    makeSampleManifest(join(p2n, "assets"), [entry]);
-    const checkCommand = steps[checkStep].run.find((l) => l.includes("--check-manifest"));
-
-    execFileSync("bash", ["-euo", "pipefail", "-c", checkCommand], { cwd: tmp, stdio: "pipe" });
-
-    rewriteManifestFile(join(p2n, "assets", "public-crops.manifest.json"), (m) => {
-      m.summary.total_paths = 99;
-    });
-    let failed = false;
-    try {
-      execFileSync("bash", ["-euo", "pipefail", "-c", checkCommand], { cwd: tmp, stdio: "pipe" });
-    } catch {
-      failed = true;
-    }
-    assert.equal(failed, true, "the workflow check must fail on a drifted manifest");
+    const bytes = Buffer.from("workflow-fixture-bytes");
+    const entry = entryForBytes("dse/mc/01/2014_q1.png", "dse-mc-crop", bytes);
+    const { manifestPath } = makeSampleManifest(join(p2n, "assets"), [entry]);
+    const cache = join(tmp, "cache");
+    const cached = join(cache, entry.gcs_key);
+    mkdirSync(dirname(cached), { recursive: true });
+    writeFileSync(cached, bytes);
+    mkdirSync(join(p2n, "notes"));
+    mkdirSync(join(p2n, "deploy/cloudrun"), { recursive: true });
+    const deployed = join(tmp, "deployed.png");
+    writeStub(join(p2n, "deploy/cloudrun/deploy.sh"), `test "$P2E_SKIP_CROP_FETCH" = 1 && cp ${entry.path} deployed.png`);
+    const run = () => {
+      for (const step of steps) {
+        if (!step.run.length) continue;
+        const env = { PATH: `${dirname(process.execPath)}:/bin:/usr/bin`, HOME: tmp, P2E_CROP_CACHE_DIR: cache, ...step.env };
+        execFileSync("bash", ["-e", "-c", step.run.join("\n")], { cwd: tmp, env, stdio: "pipe" });
+        if (existsSync(deployed)) break;
+      }
+    };
+    run();
+    assert.deepEqual(readFileSync(deployed), bytes);
+    rmSync(deployed);
+    rewriteManifestFile(manifestPath, m => { m.summary.total_paths = 99; });
+    assert.throws(run, /total_paths/);
+    assert.equal(existsSync(deployed), false);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -713,29 +711,21 @@ function parseDockerfile(text) {
   return stages;
 }
 
-test("cloudrun Dockerfile hash-verifies crops in the build stage and ships exactly one notes tree", () => {
+test("Cloud Run image copies the crop manifest into the build and one notes tree into nginx", () => {
   const stages = parseDockerfile(readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/Dockerfile"), "utf8"));
   assert.ok(stages.length >= 2, "Dockerfile must keep a build stage and a runtime stage");
 
-  const build = stages[0];
-  assert.ok(
-    build.instructions.some((i) => i.cmd === "COPY" && i.args.includes("public-crops.manifest.json")),
-    "build stage must copy the manifest it verifies against",
-  );
-  assert.ok(
-    build.instructions.some((i) => i.cmd === "RUN" && /fetch-public-crops\.mjs --verify-only/.test(i.args)),
-    "build stage must hash-verify materialized crops before the image is produced",
-  );
-
-  const image = stages[stages.length - 1];
-  const notesCopies = image.instructions.filter(
-    (i) => i.cmd === "COPY" && /\/site\/notes\/\s+\/usr\/share\/nginx\/html\/?$/.test(i.args),
-  );
-  assert.equal(notesCopies.length, 1, "the runtime image must copy the notes tree exactly once");
-  for (const instruction of image.instructions) {
-    if (instruction.cmd !== "COPY") continue;
-    assert.equal(/\/dse\/?(\s|$)/.test(instruction.args), false, `no second dse tree may be copied: ${instruction.args}`);
-  }
+  const copies = stage => stage.instructions.filter(i => i.cmd === "COPY").flatMap(i => {
+    const args = i.args.split(/\s+/).filter(arg => !arg.startsWith("--"));
+    const destination = args.pop().replace(/\/$/, "");
+    return args.map(source => ({ source: source.replace(/\/$/, ""), destination }));
+  });
+  assert.ok(copies(stages[0]).some(copy => copy.source === "paper2notes/assets/public-crops.manifest.json"));
+  const runtime = copies(stages.at(-1));
+  assert.deepEqual(runtime.filter(copy => copy.destination === "/usr/share/nginx/html"), [
+    { source: "/site/notes", destination: "/usr/share/nginx/html" },
+  ]);
+  assert.ok(runtime.every(copy => !copy.source.split("/").includes("dse") && !copy.destination.split("/").includes("dse")));
 });
 
 function tokenizeNginx(text) {

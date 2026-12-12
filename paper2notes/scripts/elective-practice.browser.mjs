@@ -31,6 +31,8 @@ for (const selection of manifest.pages) {
       const decks = [...document.querySelectorAll('.elective-practice')].map(deck => {
         const count = deck.querySelectorAll('.quiz-slide').length;
         const current = () => deck.querySelector('.quiz-slide.is-current');
+        const caption = deck.querySelector('.quiz-paper-id');
+        const container = deck.querySelector('.quiz-slides');
         const previous = deck.querySelector('[data-quiz-prev]');
         const next = deck.querySelector('[data-quiz-next]');
         previous.click();
@@ -39,6 +41,11 @@ for (const selection of manifest.pages) {
         const slides = [];
         for (let i = 0; i < count; i++) {
           const slide = current();
+          const bounds = container.getBoundingClientRect(), label = caption.getBoundingClientRect();
+          if (!visible(caption) || label.left < bounds.left || label.right > bounds.right ||
+              label.top < bounds.top || label.bottom > bounds.bottom || caption.scrollWidth > caption.clientWidth + 1) {
+            throw new Error(`${slide.id}: clipped scan caption`);
+          }
           const notice = slide.querySelector('[data-practice-notice]');
           const schemeGap = slide.querySelector('[data-practice-scheme-gap]');
           const controls = [...slide.querySelectorAll('[data-quiz-choice]')];
@@ -54,6 +61,7 @@ for (const selection of manifest.pages) {
           if (details) details.querySelector('summary').click();
           slides.push({ id: slide.id, source: slide.dataset.practiceSource || 'qb', status: deck.querySelector('.quiz-status').textContent,
             visible: [...deck.querySelectorAll('.quiz-slide')].filter(visible).length,
+            guidance: [...deck.querySelectorAll('[data-practice-guidance]')].filter(visible).map(p => p.textContent),
             notice: notice ? { text: notice.textContent, visible: visible(notice) } : null,
             schemeGap: schemeGap ? { text: schemeGap.textContent, visible: visible(schemeGap) } : null,
             answerWarning, answerOpened, answerClosed: !details?.open, hasAnswer: Boolean(details),
@@ -81,6 +89,8 @@ for (const selection of manifest.pages) {
       for (const [i, item] of expected.entries()) {
         const slide = deck.slides[i];
         assert(slide.id === item.id && slide.source === item.source && slide.status === `${i + 1} of ${expected.length}` && slide.visible === 1, `${item.id}: navigation`);
+        const guidance = kind === 'lq' && item.source === 'qb' && selection.note;
+        assert(slide.guidance.length === (guidance ? 1 : 0) && (!guidance || slide.guidance[0] === guidance), `${item.id}: publisher guidance`);
         const notice = item.notices?.stem || item.note;
         if (notice) assert(slide.notice?.visible && slide.notice.text === notice, `${item.id}: hidden question notice`);
         const missingScheme = item.source === 'hkdse' && !item.key;
@@ -160,7 +170,8 @@ try {
     };
     const visible = el => Boolean(el?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && el.getClientRects().length);
     const lessonLink = link => [link.getAttribute('href').slice(3), link.textContent];
-    const cards = [], images = new Set();
+    const dseNotes = [], images = new Set();
+    const search = document.getElementById('dse-search');
     let dseMC = 0, dseLQ = 0;
     for (const code of ['E01','E02','E03','E04']) {
       select('dse-topic', code);
@@ -176,18 +187,27 @@ try {
         }));
       }
       select('dse-type', '');
-      cards.push(...document.querySelectorAll('#dse-grid .qb-card'));
+      for (const card of document.querySelectorAll('#dse-grid .qb-card')) {
+        const note = card.querySelector('.qb-card-note');
+        const answer = card.querySelector('.qb-tag--ok');
+        dseNotes.push({
+          id: card.querySelector('input[data-id]').dataset.id.slice(4),
+          lessons: [...card.querySelectorAll('.qb-card-note a[href^="../book"]')].map(lessonLink),
+          schemes: [...card.querySelectorAll('.qb-card-note a:not([href^="../book"])')].map(a => a.getAttribute('href').slice(3)),
+          answer: answer?.textContent, answerVisible: visible(answer),
+          text: note?.textContent || '', visible: visible(note),
+        });
+      }
+      const number = Number(code.slice(1));
+      search.value = `2012 Q.${number}`;
+      search.dispatchEvent(new Event('input'));
+      const matches = document.querySelectorAll('#dse-grid .qb-card-id');
+      if (matches.length !== 1 || matches[0].textContent !== `2012 · Q.${number}`) throw new Error(`${code}: displayed question search`);
+      search.value = '';
+      search.dispatchEvent(new Event('input'));
     }
     if (images.size !== 589) throw new Error(`Expected 589 distinct parts, got ${images.size}`);
-    const dseAll = cards.length;
-    const dseNotes = cards.map(card => ({
-      id: card.querySelector('input[data-id]').dataset.id.slice(4),
-      lessons: [...card.querySelectorAll('.qb-card-note a[href^="../book"]')].map(lessonLink),
-      schemes: [...card.querySelectorAll('.qb-card-note a:not([href^="../book"])')].map(a => a.getAttribute('href').slice(3)),
-      answer: card.querySelector('.qb-tag--ok')?.textContent,
-      text: card.querySelector('.qb-card-note')?.textContent || '',
-      visible: Boolean(card.querySelector('.qb-card-note')?.textContent),
-    }));
+    const dseAll = dseNotes.length;
     select('dse-type', 'mc');
     const first = document.querySelector('#dse-grid .qb-card');
     if (!visible(first)) throw new Error('Filtered question card is hidden');
@@ -230,7 +250,7 @@ try {
     const card = bank.dseNotes.find(n => n.id === item.id);
     checkLessons(card, item);
     if (item.note) assert(card.visible && card.text.includes(item.note), `QB card missing visible notice for ${item.id}`);
-    assert(card.answer === item.key, `Unexpected bank key for ${item.id}`);
+    assert(card.answer === item.key && card.answerVisible === Boolean(item.key), `Unexpected or hidden bank key for ${item.id}`);
     if (!item.key) assert(card.visible && card.text.includes('No marking scheme available here.'), `QB card missing visible scheme gap for ${item.id}`);
   }
   const reviewedQb = Object.entries(manifest.items).map(([id, item]) => ({ id, ...item,
@@ -256,22 +276,32 @@ try {
 } catch (error) { failures.push({ route: 'Question bank', error: String(error) }); }
 for (const chapter of chapters) {
   try {
-    await page.open(base + chapter + '/index.html');
+    const chapterUrl = base + chapter + '/index.html';
+    await page.open(chapterUrl);
     const links = await page.eval(() => [...document.querySelectorAll('main a[href*="?dse-topic="]')].map(a => a.href));
     assert(links.length === 2 && links[0].endsWith('#dse') && links[1].endsWith('#qb'), 'chapter practice links');
     assert(links[0].split('#')[0] === links[1].split('#')[0], 'chapter links disagree');
-    await page.open(links[0]);
-    await page.wait('#qb-grid .qb-card');
-    const actual = await page.eval(() => ['dse', 'qb'].map(store => ({
-      topic: document.getElementById(`${store}-topic`).value,
-      ids: [...document.querySelectorAll(`#${store}-grid input[data-id]`)].map(input => input.dataset.id).sort(),
-    })));
-    for (const [i, store] of ['dse', 'qb'].entries()) {
-      const ids = catalog[store].filter(q => q.routes.some(route => route.startsWith(chapter + '/')))
-        .map(q => `${store}:${q.id}`).sort();
-      assert(actual[i].topic === chapter && JSON.stringify(actual[i].ids) === JSON.stringify(ids), `${store} chapter filter`);
+    for (const [index, link] of links.entries()) {
+      if (index) await page.open(chapterUrl);
+      await page.open(link);
+      await page.wait('#qb-grid .qb-card');
+      const actual = await page.eval(async () => {
+        await document.fonts.ready;
+        const heading = document.querySelector('.qb-store:target h2').getBoundingClientRect();
+        const bar = document.getElementById('selection-summary').getBoundingClientRect();
+        if (heading.top < bar.bottom || heading.bottom > innerHeight) throw new Error(`${location.hash}: heading outside visible area`);
+        return ['dse', 'qb'].map(store => ({
+          topic: document.getElementById(`${store}-topic`).value,
+          ids: [...document.querySelectorAll(`#${store}-grid input[data-id]`)].map(input => input.dataset.id).sort(),
+        }));
+      });
+      for (const [i, store] of ['dse', 'qb'].entries()) {
+        const ids = catalog[store].filter(q => q.routes.some(route => route.startsWith(chapter + '/')))
+          .map(q => `${store}:${q.id}`).sort();
+        assert(actual[i].topic === chapter && JSON.stringify(actual[i].ids) === JSON.stringify(ids), `${store} chapter filter`);
+      }
     }
-    console.log('CHAPTER', chapter, actual[0].ids.length, actual[1].ids.length);
+    console.log('CHAPTER', chapter);
   } catch (error) { failures.push({ route: chapter, error: String(error) }); }
 }
 // The AXI bridge discards console output on an uncaught error. Preserve every result.

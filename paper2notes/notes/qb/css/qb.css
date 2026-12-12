@@ -19,7 +19,7 @@
 .qb-btn--primary{background:var(--teal-600);border-color:transparent;color:#fff;box-shadow:var(--edge-brand)}
 .qb-btn--primary:hover{background:var(--teal-500)}
 
-.qb-store{display:grid;gap:var(--space-4);scroll-margin-top:76px}
+.qb-store{display:grid;gap:var(--space-4);scroll-margin-top:144px}
 .qb-store-head{display:flex;align-items:baseline;gap:var(--space-3);flex-wrap:wrap}
 .qb-count{margin-left:auto;font:700 var(--text-sm)/1 var(--font-mono);color:var(--ink-3)}
 .qb-filters{display:flex;flex-wrap:wrap;gap:var(--space-3)}
@@ -64,7 +64,7 @@
   .qb-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
   .qb-chips::-webkit-scrollbar{display:none}
   .qb-chip{flex:none}
-  .qb-sel{top:60px}
+  .qb-store{scroll-margin-top:176px}
 }
 
 /* Keep the existing wide link row; reuse the native book disclosure in the

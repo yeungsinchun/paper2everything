@@ -116,6 +116,11 @@ test('each lesson renders the complete ordered selection, scoped grading and no 
       const articles = [...deck.matchAll(/<article [^>]*id="([^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
       assert.deepEqual(articles.map(m => m[1]), [...selection[type].map(id => `qb-${type}-${id}`), ...items.map(q => `paper2-${q.id}`)]);
       assert.equal(articles.filter(m => m[0].includes('quiz-slide is-current')).length, 1);
+      if (selection.note) {
+        const guided = articles.filter(m => m[0].includes(selection.note)).map(m => m[1]);
+        assert.deepEqual(guided, type === 'lq' ? selection.lq.map(id => `qb-lq-${id}`) : [], selection.route);
+        assert.equal(deck.split(selection.note).length - 1, guided.length, selection.route);
+      }
       for (const id of selection[type]) {
         const row = reviewed.items[id], slide = articles.find(m => m[1] === `qb-${type}-${id}`)[0];
         assert.equal(slide.includes('data-practice-incomplete'), Boolean(row.incomplete));

@@ -378,7 +378,8 @@ p { margin: 0.45rem 0; }
 .quiz-lo-text::first-letter { text-transform: uppercase; }
 
 .quiz-paper-id {
-  flex: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font: 500 0.75rem/1.6 "SF Mono", Menlo, Consolas, monospace;
   color: var(--muted);
 }
@@ -392,6 +393,7 @@ p { margin: 0.45rem 0; }
 
 .quiz-slide > h3,
 .quiz-slide > p { display: none; }
+.quiz-slide > p[data-practice-guidance],
 .quiz-slide > p[data-practice-notice],
 .quiz-slide > p[data-practice-scheme-gap] { display: block; }
 
