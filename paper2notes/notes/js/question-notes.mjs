@@ -41,8 +41,7 @@ export function canonicalId(corpus, id, kind) {
 export function safeReference(p) {
   return p && typeof p.page === 'string' && p.page === p.page.trim() && PAGE.test(p.page) &&
     typeof p.anchor === 'string' && p.anchor === p.anchor.trim() && ANCHOR.test(p.anchor) &&
-    typeof p.text_sha256 === 'string' && p.text_sha256.length === 64 && /^[0-9a-f]{64}$/.test(p.text_sha256) &&
-    typeof p.source === 'string' && p.source.trim().length > 0 && p.source.length <= 2000;
+    typeof p.text_sha256 === 'string' && p.text_sha256.length === 64 && /^[0-9a-f]{64}$/.test(p.text_sha256);
 }
 
 export function validateRanges(text, highlights) {
@@ -123,19 +122,14 @@ export function findRecord(data, corpus, itemId) {
       !matches[0].passages.length || matches[0].passages.length > 8) {
     throw new Error('This question has malformed or conflicting notes references.');
   }
-  return matches[0];
+  const passages = matches[0].passages.filter(p => p?.tier === 'verified');
+  return passages.length ? { ...matches[0], passages } : null;
 }
 
 async function resolvePassage(p, documents) {
   if (!safeReference(p)) return { status: 'unsafe', reason: 'This notes reference is unsafe or malformed.' };
-  if (p.status !== 'available' || p.tier !== 'verified') {
-    const reasons = {
-      missing: 'The original notes passage is unavailable.',
-      stale: 'The notes changed after this reference was checked.',
-      unsafe: 'This notes reference failed its safety checks.',
-      unverified: 'This teaching reference has not been verified.'
-    };
-    return { status: reasons[p.status] ? p.status : 'unverified', reason: reasons[p.status] || reasons.unverified };
+  if (p.status !== 'available') {
+    return { status: ['missing', 'stale'].includes(p.status) ? p.status : 'unsafe' };
   }
   if (!validateRanges(p.text, p.highlights) || normalizeText(p.text) !== p.text) {
     return { status: 'unsafe', reason: 'The saved sentence highlights are invalid.' };
@@ -159,16 +153,6 @@ async function resolvePassage(p, documents) {
   }
 }
 
-const KATEX = {
-  delimiters: [
-    { left: '$$', right: '$$', display: true },
-    { left: '\\[', right: '\\]', display: true },
-    { left: '\\(', right: '\\)', display: false }
-  ],
-  throwOnError: false,
-  ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-};
-
 function element(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -191,7 +175,7 @@ function renderActive(passage, number, total) {
     cursor = range.end;
   }
   paragraph.append(document.createTextNode(passage.text.slice(cursor)));
-  if (window.renderMathInElement) window.renderMathInElement(paragraph, KATEX);
+  window.renderNotesMath?.(paragraph);
   const link = element('a', 'question-notes-original', 'Open full notes \u2197');
   link.href = passage.href;
   link.target = '_blank';
@@ -207,14 +191,13 @@ function loadFailureCopy(error) {
   return error.message;
 }
 
-let placementIndex = null;
-function placementIndexOnce() {
-  if (!placementIndex) {
-    placementIndex = readResource(new URL('question-notes/passages.json', ROOT), 'application/json', 5000000)
-      .then(text => JSON.parse(text))
-      .catch(error => { placementIndex = null; throw error; });
-  }
-  return placementIndex;
+async function loadIndex() {
+  return JSON.parse(await readResource(new URL('question-notes/passages.json', ROOT), 'application/json', 5000000));
+}
+
+let pendingPlacement;
+function loadPlacementIndex() {
+  return pendingPlacement ??= loadIndex().finally(() => { pendingPlacement = null; });
 }
 
 export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
@@ -248,43 +231,36 @@ export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
   container.append(control);
   let revision = 0;
 
-  function applyPlacement(kind, record) {
-    button.dataset.notesPlacement = kind;
-    if (kind === 'unmapped') {
-      button.disabled = true;
+  function updateToggle() {
+    button.setAttribute('aria-expanded', String(!panel.hidden));
+    button.disabled = panel.hidden && button.dataset.notesPlacement === 'unmapped';
+    if (button.disabled) {
       button.textContent = UNMAPPED_LABEL;
       button.title = UNMAPPED_LABEL;
       button.setAttribute('aria-label', UNMAPPED_LABEL);
-      count.hidden = true;
-      button.removeAttribute('aria-describedby');
       return;
     }
-    button.disabled = false;
     button.removeAttribute('title');
     button.textContent = panel.hidden ? EXPLAIN_CLOSED : EXPLAIN_OPEN;
     button.setAttribute('aria-label', panel.hidden ? `Explain ${identity} with notes` : `Hide notes for ${identity}`);
-    if (kind === 'mapped' && record) {
-      count.hidden = false;
-      count.textContent = linkedCountLabel(record.passages.length);
-      button.setAttribute('aria-describedby', count.id);
-    } else {
-      count.hidden = true;
-      button.removeAttribute('aria-describedby');
-    }
+  }
+  function applyPlacement(kind, record) {
+    button.dataset.notesPlacement = kind;
+    count.hidden = !record;
+    count.textContent = record ? linkedCountLabel(record.passages.length) : '';
+    if (record) button.setAttribute('aria-describedby', count.id);
+    else button.removeAttribute('aria-describedby');
+    updateToggle();
   }
   function close() {
     revision += 1;
     panel.hidden = true;
     panel.replaceChildren();
-    button.setAttribute('aria-expanded', 'false');
-    if (button.dataset.notesPlacement === 'unmapped') {
-      button.disabled = true;
-      button.textContent = UNMAPPED_LABEL;
-      button.setAttribute('aria-label', UNMAPPED_LABEL);
-      return;
-    }
-    button.textContent = EXPLAIN_CLOSED;
-    button.setAttribute('aria-label', `Explain ${identity} with notes`);
+    updateToggle();
+    if (button.disabled) {
+      control.tabIndex = -1;
+      control.focus();
+    } else button.focus();
   }
   function showActive(content, passages, index) {
     const chips = element('div', 'question-notes-chips');
@@ -315,7 +291,7 @@ export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
     content.replaceChildren(...nodes);
   }
   if (canonical) {
-    placementIndexOnce().then(data => {
+    loadPlacementIndex().then(data => {
       if (!container.isConnected) return;
       try {
         const record = findRecord(data, corpus, canonical);
@@ -329,18 +305,16 @@ export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
   } else applyPlacement('unknown', null);
   button.addEventListener('click', async () => {
     if (button.disabled) return;
-    if (!panel.hidden) { close(); button.focus(); return; }
+    if (!panel.hidden) { close(); return; }
     panel.hidden = false;
     panel.dataset.state = 'loading';
-    button.setAttribute('aria-expanded', 'true');
-    button.textContent = EXPLAIN_OPEN;
-    button.setAttribute('aria-label', `Hide notes for ${identity}`);
+    updateToggle();
     const current = ++revision;
     const head = element('div', 'question-notes-head');
     head.append(element('h3', '', 'Notes explanation'));
     const dismiss = element('button', 'question-notes-close', 'Close notes');
     dismiss.type = 'button';
-    dismiss.addEventListener('click', () => { close(); button.focus(); });
+    dismiss.addEventListener('click', close);
     head.append(dismiss);
     const status = element('p', 'question-notes-status', LOADING_LABEL);
     status.setAttribute('role', 'status');
@@ -349,9 +323,10 @@ export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
     dismiss.focus({ preventScroll: true });
     try {
       if (!canonical) throw new Error('This question has no supported source identity.');
-      const data = JSON.parse(await readResource(new URL('question-notes/passages.json', ROOT), 'application/json', 5000000));
+      const data = await loadIndex();
       if (current !== revision || !container.isConnected) return;
       const record = findRecord(data, corpus, canonical);
+      applyPlacement(notesPlacement(record), record);
       if (!record) {
         status.textContent = UNMAPPED_LABEL;
         panel.dataset.state = 'missing';
@@ -373,6 +348,6 @@ export function attachQuestionNotes(container, { corpus, itemId, kind } = {}) {
     }
   });
   panel.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { event.preventDefault(); close(); button.focus(); }
+    if (event.key === 'Escape') { event.preventDefault(); close(); }
   });
 }

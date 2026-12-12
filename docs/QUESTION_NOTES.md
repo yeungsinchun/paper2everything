@@ -22,6 +22,8 @@ At 900 pixels or wider, the open card splits into two equal columns: the questio
 Narrower screens stack the notes under the question.
 The panel does not force a height or an inner scrollbar.
 Close notes, Hide notes, and Escape close the panel and restore focus to the explanation control.
+Each opening refreshes the count. If the mapping disappears, the panel reports **No notes linked yet** and clears the count.
+Closing then disables the button and moves focus to its containing control.
 The panel exposes its expanded state, region name, and loading status to assistive software.
 While passages load, the open region reads **Checking linked notes…**. **Close notes** stays available.
 If the notes service fails, the region reads **Notes could not load. Close notes and try again.**
@@ -84,7 +86,7 @@ Each passage contains these fields:
 - `text_sha256`: SHA-256 of normalized plain text encoded as UTF-8.
 - `highlights`: ordered, nonoverlapping sentence ranges with exact `quote` values.
 - `source`: traceable evidence for conceptual correspondence.
-- `tier`: `verified`, `derived`, or `inferred`.
+- `tier`: only `verified`, after direct review.
 
 Offsets use zero-based UTF-16 code units with exclusive ends.
 Passages have at most 12,000 UTF-16 code units.
@@ -107,13 +109,14 @@ Public producer functions:
 
 The producer raises `ValueError` for malformed canonical structure.
 It converts invalid passage targets into explicit rejected records during publication.
-Rejected records retain identity and provenance but omit text and highlight quotes.
-Only available, verified passages contain excerpt text.
+The publisher keeps review evidence in the authored store and excludes exception details from public records.
+Rejected records carry only the page, anchor, hash, tier, and status.
+Only available, verified passages contain excerpt text and highlights.
 
 The existing anchor validator calls the same producer with `--check` for `notes.json`.
 It continues to validate other pointer files against the answer-pointer contract.
 `--check` writes no projection and rejects stale, missing, or unsafe targets.
-It permits structurally valid unverified references without treating them as available explanations.
+Both publication and `--check` reject any passage without a verified tier and review evidence.
 No second normalizer or authored mapping store exists.
 
 ## Extraction and browser checks
@@ -125,7 +128,8 @@ An anchor inside an excluded ancestor cannot supply a passage.
 The browser mirrors these rules against an inert parsed document.
 
 The browser fetches the projection and current source with cache bypass and bounded requests.
-It checks paths, anchor uniqueness, current text, hashes, provenance, tier, and sentence ranges before rendering.
+Each group of cards shares a pending request. Filtering requests a fresh index after that request finishes.
+The browser counts and displays only verified mappings. It checks paths, anchor uniqueness, current text, hashes, and sentence ranges before rendering.
 It renders text nodes and `mark` elements, never source HTML.
 Passages are then typeset with the notes' own KaTeX auto-render settings, so `\(...\)` and `\[...\]` appear as they do on the notes page.
 Typesetting runs on the generated nodes; the checked text and hashes stay the published strings.
@@ -135,7 +139,7 @@ Malformed HTML can produce different trees in Python and the browser.
 The browser rejects a reference when its extracted text differs from the published text.
 Tests cover this conservative rejection, rather than assuming parser equivalence for malformed HTML.
 
-The panel distinguishes a disabled unmapped control, unavailable services, stale passages, unsafe references, and unverified references.
+The panel distinguishes a disabled unmapped control, unavailable services, stale passages, and unsafe references.
 A rejected passage shows no excerpt. In a multi-passage record its chip stays in place and the active view reads **Passage 2 could not be verified.**
 A record whose only passage fails reads **This notes reference could not be verified.**
 These states do not assert that the corresponding concept is absent from the notes.

@@ -80,6 +80,9 @@ class ProducerTests(unittest.TestCase):
         self.assertEqual(out['schema'], 'paper2notes.question-notes.v1')
         self.assertEqual(len(out['items'][0]['passages']), 2)
         for row in out['items'][0]['passages']:
+            self.assertEqual(set(row), {'page', 'anchor', 'text_sha256', 'tier', 'status', 'text', 'title', 'highlights'})
+            self.assertEqual(row['tier'], 'verified')
+            self.assertEqual(row['highlights'], data['items'][0]['passages'][0]['highlights'])
             self.assertEqual(row['status'], 'available')
             self.assertEqual(row['text'], TEXT)
             self.assertEqual(row['title'], 'Test & notes')
@@ -88,16 +91,20 @@ class ProducerTests(unittest.TestCase):
         for changes, status in [({'page': 'book5/missing.html'}, 'missing'),
                                 ({'page': '../secrets.html'}, 'unsafe'),
                                 ({'anchor': 'absent'}, 'unsafe'),
-                                ({'text_sha256': '0' * 64}, 'stale'),
-                                ({'tier': 'derived'}, 'unverified'),
-                                ({'tier': 'inferred'}, 'unverified')]:
+                                ({'text_sha256': '0' * 64}, 'stale')]:
             data = store()
             data['items'][0]['passages'][0].update(changes)
             row = self.result(data)
             self.assertEqual(row['status'], status)
-            self.assertNotIn('text', row)
-            self.assertNotIn('highlights', row)
-            self.assertIn('source', row)
+            self.assertEqual(set(row), {'page', 'anchor', 'text_sha256', 'tier', 'status'})
+
+    def test_only_reviewed_passages_can_be_published(self):
+        for changes in [{'tier': 'derived'}, {'tier': 'inferred'}, {'source': ' '}]:
+            data = store()
+            passages = data['items'][0]['passages']
+            passages.append({**passages[0], **changes})
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                p.publish(data, self.root)
 
     def test_symlink_escape_rejected(self):
         with tempfile.TemporaryDirectory() as outside:

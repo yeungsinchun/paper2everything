@@ -181,8 +181,8 @@ def validate_store(store):
             keys(p, "page anchor text_sha256 highlights source tier", "passage")
             if not all(isinstance(p[k], str) for k in ("page", "anchor", "text_sha256", "source", "tier")):
                 raise ValueError("invalid passage fields")
-            if p["tier"] not in ("verified", "derived", "inferred") or not p["source"].strip() or len(p["source"]) > 2000:
-                raise ValueError("missing passage provenance or tier")
+            if p["tier"] != "verified" or not p["source"].strip() or len(p["source"]) > 2000:
+                raise ValueError("expected a verified passage with review evidence")
             if not re.fullmatch("[0-9a-f]{64}", p["text_sha256"]):
                 raise ValueError("invalid text hash")
             hs = p["highlights"]
@@ -202,7 +202,7 @@ def publish(store, notes_root):
     for item in store["items"]:
         passages = []
         for p in item["passages"]:
-            result = {**p}
+            result = {key: p[key] for key in ("page", "anchor", "text_sha256", "tier")}
             try:
                 if not PAGE.fullmatch(p["page"]) or not ANCHOR.fullmatch(p["anchor"]):
                     raise ValueError("unsafe notes reference")
@@ -210,24 +210,18 @@ def publish(store, notes_root):
                 if not target.is_relative_to(root):
                     raise ValueError("unsafe notes path")
                 if not target.is_file():
-                    result.update(status="missing", reason="Notes page is unavailable.")
+                    result["status"] = "missing"
                 else:
                     text, title = extract(target.read_text(encoding="utf-8"), p["anchor"])
                     if text_hash(text) != p["text_sha256"]:
-                        result.update(status="stale", reason="Notes changed after this reference was checked.")
+                        result["status"] = "stale"
                     else:
                         check_ranges(text, p["highlights"])
-                        if p["tier"] != "verified":
-                            result.update(status="unverified", reason="This teaching reference has not been verified.")
-                        else:
-                            result.update(status="available", text=text, title=title)
-            except (ValueError, OSError) as exc:
-                result.update(status="unsafe", reason=str(exc))
-            if result["status"] != "available":
-                # Rejected references retain identity/provenance, never saved excerpt quotes.
-                result.pop("highlights", None)
+                        result.update(status="available", text=text, title=title, highlights=p["highlights"])
+            except (ValueError, OSError):
+                result["status"] = "unsafe"
             passages.append(result)
-        rows.append({**item, "passages": passages})
+        rows.append({"corpus": item["corpus"], "item_id": item["item_id"], "passages": passages})
     return {"schema": "paper2notes.question-notes.v1", "items": rows}
 
 
@@ -243,7 +237,7 @@ def main():
         if args.check:
             rejected = [f"{i['corpus']}:{i['item_id']} {p['page']}#{p['anchor']}: {p['status']}"
                         for i in data["items"] for p in i["passages"]
-                        if p["status"] not in ("available", "unverified")]
+                        if p["status"] != "available"]
             if rejected:
                 parser.exit(1, "notes-passages: " + "; ".join(rejected) + "\n")
             print(f"notes-passages: checked {len(data['items'])} mapped questions")

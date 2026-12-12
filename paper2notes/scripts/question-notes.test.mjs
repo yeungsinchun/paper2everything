@@ -24,14 +24,13 @@ test('ECMAScript whitespace and UTF-16 sentence ranges', () => {
   }
 });
 
-test('unsafe source paths, protocols, anchors and absent provenance fail closed', () => {
-  const reference = { page: 'book5/ch03-nuclear-energy/27-1.html', anchor: 'fission-def-1', text_sha256: 'a'.repeat(64), source: 'test fixture' };
+test('public references require safe paths, anchors and hashes without private review evidence', () => {
+  const reference = { page: 'book5/ch03-nuclear-energy/27-1.html', anchor: 'fission-def-1', text_sha256: 'a'.repeat(64) };
   assert.equal(safeReference(reference), true);
   for (const page of ['../private.html', '/book5/test.html', 'https://evil.test/a.html', 'javascript:alert(1)', 'book5/%2e%2e/a.html', 'book5/a.html?x', 'book5/a.html\n']) {
     assert.equal(safeReference({ ...reference, page }), false);
   }
   assert.equal(safeReference({ ...reference, anchor: 'x" onclick="x' }), false);
-  assert.equal(safeReference({ ...reference, source: '' }), false);
   assert.equal(safeReference({ ...reference, text_sha256: 'wrong' }), false);
 });
 
@@ -46,16 +45,25 @@ test('layout A labels one active passage and disables an unmapped card', () => {
   assert.equal(passageChipLabel('A whole sentence.', 3), 'Passage 3');
   assert.equal(passageChipLabel('', 4), 'Passage 4');
   assert.equal(notesPlacement(null), 'unmapped');
-  assert.equal(notesPlacement({ passages: [{}] }), 'mapped');
+  assert.equal(notesPlacement({ passages: [{ tier: 'verified' }] }), 'mapped');
 });
 
 test('index resolves exactly one matching corpus identity and rejects conflicts', () => {
-  const item = { corpus: 'qb', item_id: 'PHY1', passages: [{}] };
+  const item = { corpus: 'qb', item_id: 'PHY1', passages: [{ tier: 'verified' }] };
   const data = { schema: 'paper2notes.question-notes.v1', items: [item] };
-  assert.equal(findRecord(data, 'qb', 'PHY1'), item);
+  assert.deepEqual(findRecord(data, 'qb', 'PHY1'), item);
   assert.equal(findRecord(data, 'dse', 'PHY1'), null);
   assert.equal(findRecord(data, 'qb', 'PHY2'), null);
   assert.throws(() => findRecord({ ...data, items: [item, item] }, 'qb', 'PHY1'));
   assert.throws(() => findRecord({ ...data, schema: 'unknown' }, 'qb', 'PHY1'));
   assert.throws(() => findRecord({ ...data, items: [{ ...item, passages: [] }] }, 'qb', 'PHY1'));
+});
+
+test('only verified passages contribute to placement and counts', () => {
+  const lookup = passages => findRecord({ schema: 'paper2notes.question-notes.v1',
+    items: [{ corpus: 'dse', item_id: 'dse-mc-2018-31', passages }] }, 'dse', 'dse-mc-2018-31');
+  const unreviewed = [{ tier: 'derived' }, { tier: 'inferred' }, {}];
+  const reviewed = { tier: 'verified', anchor: 'chain-def-1' };
+  assert.equal(notesPlacement(lookup(unreviewed)), 'unmapped');
+  assert.deepEqual(lookup([...unreviewed, reviewed]).passages, [reviewed]);
 });

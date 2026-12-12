@@ -67,26 +67,37 @@ export async function run() {
     // Negative index and source mutations exercise the real consumer on this served page.
     const original = structuredClone(index);
     const mapped = d => d.items.find(i => i.item_id === 'dse-mc-2018-31');
+    function serveIndex(data) {
+      window.fetch = (url, options) => String(url).endsWith('/question-notes/passages.json')
+        ? Promise.resolve(new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } }))
+        : nativeFetch(url, options);
+    }
     const mutations = [
-      ['missing', d => { d.items = []; }],
       ['stale', d => { mapped(d).passages.forEach(p => { p.text_sha256 = '0'.repeat(64); }); }],
       ['unsafe', d => { mapped(d).passages.forEach(p => { p.page = 'javascript:alert(1)'; }); }],
       ['unsafe', d => { mapped(d).passages.forEach(p => { p.highlights[0].end = 999999; }); }],
-      ['unverified', d => { mapped(d).passages.forEach(p => { p.tier = 'inferred'; }); }],
       ['unavailable', d => { d.items.push(structuredClone(mapped(d))); }]
     ];
     for (const [expected, mutate] of mutations) {
       const data = structuredClone(original); mutate(data);
-      window.fetch = (url, options) => String(url).endsWith('/question-notes/passages.json') ? Promise.resolve(new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } })) : nativeFetch(url, options);
+      serveIndex(data);
       button.click(); await settled(panel);
       check(panel.dataset.state === expected && !panel.querySelector('mark') && !panel.querySelector('.question-notes-text'), `Reject ${expected} mapping without excerpt`);
       button.click();
     }
     const mixed = structuredClone(original);
-    mapped(mixed).passages[1].tier = 'inferred';
-    window.fetch = (url, options) => String(url).endsWith('/question-notes/passages.json') ? Promise.resolve(new Response(JSON.stringify(mixed), { headers: { 'Content-Type': 'application/json' } })) : nativeFetch(url, options);
+    mapped(mixed).passages[0].tier = 'derived';
+    serveIndex(mixed);
     button.click(); await settled(panel);
-    check(panel.dataset.state === 'available' && panel.querySelectorAll('mark').length === 1 && panel.querySelectorAll('.question-notes-chip').length === 2, 'Mixed references keep the valid passage active');
+    const count = testHost.querySelector('.question-notes-count');
+    check(count.textContent === '1 linked passage' && !panel.querySelector('.question-notes-chip') && panel.querySelector('mark').textContent.includes('chain reaction'), 'Only verified references count and appear');
+    button.click();
+    check(!count.hidden && count.textContent === '1 linked passage' && button.getAttribute('aria-describedby') === count.id, 'Closing keeps the refreshed count');
+    const stale = structuredClone(original);
+    mapped(stale).passages[1].text_sha256 = '0'.repeat(64);
+    serveIndex(stale);
+    button.click(); await settled(panel);
+    check(count.textContent === '2 linked passages' && panel.dataset.state === 'available' && panel.querySelectorAll('mark').length === 1 && panel.querySelectorAll('.question-notes-chip').length === 2, 'A stale verified reference keeps its position');
     panel.querySelectorAll('.question-notes-chip')[1].click();
     check(panel.querySelector('.question-notes-warning').textContent === 'Passage 2 could not be verified.' && !panel.querySelector('mark'), 'A rejected passage keeps its position without an excerpt');
     button.click();
@@ -114,11 +125,12 @@ export async function run() {
     button.click();
 
     const literal = 'A note says <img src=x onerror=window.__questionNotesInjected=1> is text.';
-    const escaped = literal.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const withMath = literal + String.raw` Inline \(x\), display \[y\] and $$z$$ cost $1.20.`;
+    const escaped = withMath.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     const literalData = structuredClone(original);
-    const literalHash = await notes.sha256(literal);
+    const literalHash = await notes.sha256(withMath);
     mapped(literalData).passages.forEach(p => {
-      p.text = literal; p.text_sha256 = literalHash;
+      p.text = withMath; p.text_sha256 = literalHash;
       p.highlights = [{ start: 0, end: literal.length, quote: literal }];
     });
     window.fetch = (url, options) => String(url).endsWith('/question-notes/passages.json')
@@ -128,6 +140,10 @@ export async function run() {
         : nativeFetch(url, options);
     button.click(); await settled(panel);
     check(panel.dataset.state === 'available' && panel.querySelector('mark').textContent === literal && !panel.querySelector('img') && !window.__questionNotesInjected, 'Excerpt renders as text, never injected HTML');
+    for (const index of [1, 0]) {
+      panel.querySelectorAll('.question-notes-chip')[index].click();
+      check(panel.querySelectorAll('.katex').length === 3 && panel.querySelectorAll('.katex-display').length === 2 && panel.textContent.includes('$1.20'), 'Active passage typesets chapter math and keeps prices literal');
+    }
     button.click();
     for (const response of [() => Promise.reject(new TypeError('Network unavailable')), () => Promise.resolve(new Response('<html>wrong format</html>', { headers: { 'Content-Type': 'text/html' } }))]) {
       window.fetch = response;
@@ -160,6 +176,40 @@ export async function run() {
       const checkbox = grid.querySelector('input[type="checkbox"]'); checkbox.click();
       check(checkbox.checked && document.querySelector('#sel-count').textContent === '1 selected', 'Question selection remains operable');
       checkbox.click();
+    }
+    const search = document.getElementById('dse-search');
+    async function renderDseCard() {
+      search.value = '2018 31';
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+      const card = document.querySelector('#dse-grid .qb-card');
+      await placed(card.querySelector('.question-notes-toggle'));
+      return card;
+    }
+    function disabled(card) {
+      const toggle = card.querySelector('.question-notes-toggle');
+      const count = card.querySelector('.question-notes-count');
+      return toggle.disabled && toggle.textContent === notes.UNMAPPED_LABEL && toggle.title === notes.UNMAPPED_LABEL &&
+        toggle.getAttribute('aria-expanded') === 'false' && !toggle.hasAttribute('aria-describedby') &&
+        count.hidden && !count.textContent && card.querySelector('.question-notes').hidden;
+    }
+    for (const action of ['Hide', 'Close', 'Escape']) {
+      serveIndex(original);
+      const card = await renderDseCard();
+      const toggle = card.querySelector('.question-notes-toggle');
+      const region = card.querySelector('.question-notes');
+      check(!toggle.disabled, `${action}: the initial mapping enables Explain`);
+      const removed = structuredClone(original);
+      if (action === 'Hide') removed.items = [];
+      else mapped(removed).passages.forEach(p => { p.tier = action === 'Close' ? 'derived' : 'inferred'; });
+      serveIndex(removed);
+      toggle.click(); await settled(region);
+      check(region.dataset.state === 'missing' && !region.querySelector('mark') && card.querySelector('.question-notes-count').hidden, `${action}: missing mapping clears the count and excerpt`);
+      const dismiss = region.querySelector('.question-notes-close');
+      if (action === 'Hide') toggle.click();
+      else if (action === 'Close') dismiss.click();
+      else dismiss.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      check(disabled(card) && document.activeElement === toggle.parentElement, `${action}: removed mapping leaves focus at the disabled control`);
+      check(disabled(await renderDseCard()), `${action}: filtering cannot restore the obsolete mapping`);
     }
     check(location.href === currentUrl, 'Reader remains on the same question screen');
     return { passed: passed.length, checks: passed };

@@ -24,6 +24,11 @@ test('existing anchor validator consumes teaching references through the shared 
     save();
     assert.deepEqual(lintAnchors({ repoRoot }).errors, []);
     assert.equal(existsSync(join(notesRoot, 'question-notes/passages.json')), false, 'lint never publishes data');
+    for (const tier of ['derived', 'inferred']) {
+      doc.items[0].passages[0].tier = tier; save();
+      assert.match(lintAnchors({ repoRoot }).errors.join('\n'), /notes\.json:.*verified/);
+    }
+    doc.items[0].passages[0].tier = 'verified';
     doc.items[0].passages[0].text_sha256 = '0'.repeat(64); save();
     assert.match(lintAnchors({ repoRoot }).errors.join('\n'), /notes\.json:.*stale/);
     doc.schema = 'unknown'; save();
