@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { loadManifest } from './build/fetch-public-crops.mjs';
 import { loadStore, loadedKeyStores } from './checks/quiz-store-audit.mjs';
-import { BOOK_PRACTICE, CATEGORIES, practiceRecords, recordsForBook, filterRecords, interleaveSources } from '../notes/js/book-practice-data.mjs';
+import { BOOK_PRACTICE, CATEGORIES, SOURCE_NAMES, practiceRecords, recordsForBook, filterRecords, interleaveSources } from '../notes/js/book-practice-data.mjs';
 import { loadPages, loadLayout, renderPage, notesDir, practiceImages } from './build-books.mjs';
 
 const data = name => JSON.parse(readFileSync(new URL(`../notes/qb/data/${name}.json`, import.meta.url), 'utf8'));
@@ -198,16 +198,44 @@ class Element extends EventTarget {
 
 async function openBook(t, book) {
   const fields = Object.fromEntries(['status', 'filters', 'source', 'topic', 'year', 'search', 'categories', 'results', 'count', 'more'].map(id => [id, new Element(id)]));
-  const root = { dataset: { practiceBook: book }, querySelector: selector => fields[selector.slice('#practice-'.length)] };
+  const overview = readFileSync(`${notesDir}/${book}/index.html`, 'utf8');
+  const source = overview.match(/<select id="practice-source">([\s\S]*?)<\/select>/)[1];
+  for (const [, value, textContent] of source.matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)) {
+    fields.source.append(Object.assign(new Element('option'), { value, textContent }));
+  }
+  for (const field of ['source', 'topic', 'year']) fields[field].parentElement = new Element('div');
+  const root = { dataset: { practiceBook: overview.match(/data-practice-book="([^"]+)"/)[1] }, querySelector: selector => fields[selector.slice('#practice-'.length)] };
   globalThis.document = { querySelector: () => root, createElement: tag => new Element(tag) };
   t.after(() => { delete globalThis.document; });
   t.mock.method(globalThis, 'fetch', async url => ({ ok: true, json: () => JSON.parse(readFileSync(url, 'utf8')) }));
-  await import(`../notes/js/book-practice.mjs?${book}`);
+  await import(`../notes/js/book-practice.mjs?${encodeURIComponent(t.name)}`);
   await new Promise(resolve => setImmediate(resolve));
-  assert.match(fields.status.text, /DSE questions/);
+  assert.match(fields.status.text, BOOK_PRACTICE[book].sections.length ? /DSE questions/ : /publisher questions/);
   const category = value => fields.categories.children.find(button => button.dataset.type === value).dispatchEvent(new Event('click'));
   const choose = (field, value) => { field.value = value; field.dispatchEvent(new Event('change')); };
   return { fields, category, choose, cards: fields.results };
+}
+
+for (const [book, mapping] of Object.entries(BOOK_PRACTICE)) {
+  test(`${book} offers source filters only for mixed practice`, async t => {
+    const { fields, cards, choose } = await openBook(t, book);
+    const source = fields.source;
+    const shown = () => new Set(cards.children.map(card => card.dataset.source));
+    assert.equal(Boolean(source.parentElement.hidden), !mapping.sections.length);
+    if (!mapping.sections.length) {
+      assert.deepEqual(shown(), new Set(['qb']));
+      return;
+    }
+    const choices = source.children.map(option => [option.value, option.textContent]);
+    assert.deepEqual(choices, [['', 'All sources'], ...Object.entries(SOURCE_NAMES)]);
+    for (const [value, label] of choices.slice(1)) {
+      choose(source, value);
+      assert.deepEqual(shown(), new Set([value]));
+      assert.ok(cards.children.every(card => card.text.includes(label)));
+    }
+    choose(source, '');
+    assert.deepEqual(shown(), new Set(['dse', 'qb']));
+  });
 }
 
 test('Book 2 shows the corrected DSE option and percentage', async t => {

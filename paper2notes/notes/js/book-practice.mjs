@@ -80,6 +80,7 @@ function options(select, items) {
 }
 function setupFilters(sections) {
   const mapping = BOOK_PRACTICE[root.dataset.practiceBook];
+  options(byId('source'), Object.entries(SOURCE_NAMES));
   options(byId('topic'), sections.sections.filter(section => mapping.sections.includes(section.number))
     .map(section => [String(section.number), section.name]));
   const years = [...new Set(records.filter(record => record.source === 'dse').map(record => record.item.year))].sort();
