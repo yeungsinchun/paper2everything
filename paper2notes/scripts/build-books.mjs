@@ -185,10 +185,11 @@ export function loadLayout(root = layoutDir) {
     if (!/^book[1-9]\d*$/.test(id) || !book || typeof book.label !== 'string' || typeof book.icon !== 'string' ||
         Object.keys(book).some(key => !['label', 'icon'].includes(key))) throw new Error(`Invalid book identity: ${id}`);
   }
-  return { template, books, components, arrangement };
+  const practice = readEditableSource(join(root, 'practice.html'), 'practice', { dropFinalNewline: true });
+  return { template, books, components, arrangement, practice };
 }
 export const defaultFooter = Object.freeze({ commit: 'local', subject: '' });
-export function renderPage(page, { template, books }, footer = defaultFooter) {
+export function renderPage(page, { template, books, practice }, footer = defaultFooter) {
   const book = page.route.split('/')[0];
   const config = books[book];
   if (!config) throw new Error(`${page.route}: unknown book`);
@@ -215,6 +216,20 @@ export function renderPage(page, { template, books }, footer = defaultFooter) {
   // Component placeholders are already resolved. Replace only these values.
   // Lesson text is a replacement value, so braces inside a lesson stay literal.
   const slots = Object.fromEntries(slotNames.map(name => [name, normalizeSlot(page[name])]));
+  if (page.type === 'overview') {
+    const practiceBooks = Object.entries(books).map(([id, b]) =>
+      `<a href="${root}${id}/index.html#practice"${id === book ? ' aria-current="page"' : ''}>${escape(b.label)}</a>`).join('');
+    const values = { book, label: escape(config.label), practiceBooks };
+    const section = practice.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+      if (!Object.hasOwn(values, key)) throw new Error(`Unknown practice slot: ${key}`);
+      return values[key];
+    });
+    // Keep the path-only navigation intact. Put the shortcut beside the book title.
+    slots.content = slots.content.replace('</h1>', '</h1><a class="practice-link" href="#practice">Practice by category ↓</a>');
+    slots.content += `\n${section}`;
+    slots.head += `\n<link rel="stylesheet" href="${root}css/book-practice.css">`;
+    slots.scripts += `\n<script type="module" src="${root}js/book-practice.mjs"></script>`;
+  }
   const pathPicker = `<script src="${escape(root)}js/path-picker.js" data-manifest="${escape(root)}js/path-manifest.json" data-current="${escape(page.route)}" defer></script>`;
   const values = { ...slots, title: escape(page.title), root, home, book, label: escape(config.label), icon: escape(config.icon), navigation, mainClass: mainClasses[page.type], deployCommit: escape(footer.commit), deploySubject: footer.subject ? ` <span class="deploy-commit-subject">${footer.subject}</span>` : '', pathPicker };
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {

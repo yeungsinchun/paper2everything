@@ -3,7 +3,7 @@
 ## Source and output
 
 The compiler uses Node.js built-ins only.
-It reads `book.html`, `components/*.html`, `books.json`, and `pages/book*/**/*.html`.
+It reads `book.html`, `components/*.html`, `practice.html`, `books.json`, and `pages/book*/**/*.html`.
 It writes the same routes under `../notes/`, plus the `notes/js/path-manifest.json` picker inventory.
 It does not write `book.html`, component files, or page sources.
 The output contains complete HTML and works without JavaScript for navigation and notes.
@@ -164,7 +164,44 @@ That means 34 representative routes, each captured before and after at 1280×800
 This visual sample does not prove complete visual or interaction coverage.
 The route-level tests cover all 195 published book routes.
 
-## Work this branch leaves out
+## In-book practice
+
+`practice.html` owns the shared practice section for all nine book overviews.
+The compiler adds a shortcut under the book title and places practice below the chapter cards.
+Only overviews load `css/book-practice.css` and `js/book-practice.mjs`.
+The path navigation, lesson decks and existing `/qb/` selection controls stay independent.
+
+The book list marks the current book beside the categories and results.
+The categories name Multiple choice, Short questions, Long questions and Reading questions.
+Source labels distinguish DSE past papers from publisher practice.
+Choosing a DSE topic or year limits results to DSE.
+Search matches each word literally, ignoring case. It does not correct typos.
+
+`notes/js/book-practice-data.mjs` maps the two sources independently:
+
+| Notes book | Publisher labels | DSE sections in this view |
+| --- | --- | --- |
+| 1 | 1 | 1–4 |
+| 2 | 2 | 5–12 |
+| 3 | 3A, 3B | 13–19 |
+| 4 | 4 | 20–24 |
+| 5 | 5 | 25–27 |
+| 6–9 | E1–E4 respectively | None |
+
+DSE questions appear once per relevant book, including books matching a secondary topic.
+Publisher labels E1–E4 do not identify DSE sections.
+
+The view reads the browser data in `notes/qb/data/`.
+Only `qb_book5.json` supplies full publisher questions and answers.
+Other books show publisher IDs and available details from `qb_full_index.json`, marked as index only.
+The view never derives image paths from staging flags.
+It uses published question images, DSE multiple-choice keys and available performance notes.
+The nginx configuration serves `.mjs` files as JavaScript.
+
+Run `node --test paper2notes/scripts/book-practice.test.mjs paper2notes/scripts/build-books.test.mjs paper2notes/scripts/chapter-presentation.test.mjs`.
+The tests check source identity, book mappings, published paths, filters and lesson preservation.
+
+## Work the original layout migration left out
 
 This branch changes the book layout only, so five pieces of related work stay out:
 
