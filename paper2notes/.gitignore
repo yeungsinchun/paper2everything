@@ -31,6 +31,10 @@ __pycache__/
 # Generated scratch
 *.tmp
 notes/_source/**/_scratch/
+# Private Book 5 textbook source PNGs (restored from private GCS via
+# paper2db/scripts/fetch_private_originals.py; keep INDEX.md and Markdown tracked)
+notes/_source/book5-ch01/images/*.png
+notes/_source/book5-ch02/images/*.png
 
 # Audit harness outputs (contain QB stems/cropped images — never commit)
 .audit/

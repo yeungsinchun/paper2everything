@@ -371,8 +371,11 @@ def stage_keys(*, force: bool) -> None:
         print(f"skip keys: {dest.relative_to(ROOT)} exists (use --force to refresh)")
     else:
         ans_dir = ROOT / "paper" / "ans"
-        if not ans_dir.is_dir():
-            raise SystemExit(f"Missing {ans_dir}. Place marking-scheme PDFs there.")
+        if not ans_dir.is_dir() or not list(ans_dir.glob("*ans.pdf")):
+            raise SystemExit(
+                f"Missing marking-scheme PDFs under {ans_dir}. "
+                "Restore private originals with: python3 scripts/fetch_private_originals.py --group exam-ans-pdf"
+            )
         run_script(
             "extract_answer_keys.py",
             "--answers",

@@ -34,6 +34,22 @@ export LLM_MODEL=meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo
 
 When no API key is set, missing years fall back to the keyword classifiers (`scripts/classify_mc_sections.py`, `scripts/classify_lq_keywords.py`); HTTP 403 and other LLM errors also fall back instead of aborting.
 
+## Private source originals
+
+The 63 HKDSE source exam PDFs (`paper/{ans,lq,mc,performance}/*.pdf`) and 54 Book 5 authoring source PNGs (`../paper2notes/notes/_source/book5-ch0{1,2}/images/*.png`) are gitignored and stored in the private versioned bucket `gs://p2e-originals-152505675251` (inaccessible to `paper2notes-deployer`, never included in the public website crop manifest or image). The 14 `paper/performance/*.md` files and `_source/**/INDEX.md` stay tracked in Git.
+
+Restore all private originals (or a subset) before running `./pipeline` stages that read `paper/*.pdf`:
+
+```bash
+python3 scripts/fetch_private_originals.py --check-manifest   # offline manifest validation
+python3 scripts/fetch_private_originals.py --verify-only      # offline SHA-256/MD5/size check
+python3 scripts/fetch_private_originals.py                    # idempotent generation-pinned restore
+python3 scripts/fetch_private_originals.py --group exam-ans-pdf
+python3 scripts/fetch_private_originals.py 'paper2db/paper/mc/2025*.pdf'
+```
+
+`scripts/fetch_private_originals.py` reads the tracked manifest `metadata/private-originals.manifest.json`, checks every target before downloading, refuses to overwrite inconsistent local bytes or follow symlinks, pins every download to its verified `gcs_generation`, and verifies exact size, SHA-256, and MD5 before atomically publishing new files. Re-running it when local bytes already match makes zero cloud requests.
+
 ## Regenerating `tests/reconstructed/` and `tests/sections/`
 
 Generated crops, section PDFs and `.lavish/` HTML are **not committed** (see `.gitignore`). Rebuild them from `paper/` with:
@@ -55,10 +71,11 @@ Generated crops, section PDFs and `.lavish/` HTML are **not committed** (see `.g
 
 | Path | Role |
 |------|------|
-| `paper/mc/` | Paper 1A PDFs (`2012p1a.pdf`, `ppp1a.pdf`, ...) |
-| `paper/lq/` | Paper 1B PDFs |
-| `paper/ans/` | Marking schemes (`2012ans.pdf`, ...) |
-| `paper/performance/` | Candidate-performance notes (markdown; source for `candidate_performance.json`) |
+| `paper/mc/` | Paper 1A PDFs (`2012p1a.pdf`, `ppp1a.pdf`, ..., gitignored; restore via `scripts/fetch_private_originals.py`) |
+| `paper/lq/` | Paper 1B PDFs (gitignored; restore via `scripts/fetch_private_originals.py`) |
+| `paper/ans/` | Marking schemes (`2012ans.pdf`, ..., gitignored; restore via `scripts/fetch_private_originals.py`) |
+| `paper/performance/` | Candidate-performance notes (`.md` tracked, source for `candidate_performance.json`; `.pdf` gitignored, restore via `scripts/fetch_private_originals.py`) |
+| `metadata/private-originals.manifest.json` | Tracked SHA-256 + generation-pinned restore manifest for the 63 exam PDFs and 54 Book 5 `_source` PNGs in `p2e-originals-152505675251` |
 | `intermediate/mc/<year>/` | MC anchor review PDF (`anchor.pdf`), OCR meta and preview PNGs, ahead of the split |
 | `tests/reconstructed/mc/` | `combined.pdf` (every year's MC paper) + `<year>/` MC question PNGs with a per-year `combined.pdf` |
 | `tests/reconstructed/lq/` | `combined.pdf` (every year's LQ questions) + `<year>/` LQ pages, `qN.png`, `ans/qN.png`, per-year `combined.pdf` |

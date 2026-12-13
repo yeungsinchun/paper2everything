@@ -1,0 +1,1075 @@
+{
+  "schema": "paper2everything.private-originals-manifest.v1",
+  "gcs": {
+    "project_id": "paper2notes-site",
+    "bucket": "p2e-originals-152505675251",
+    "key_prefix": "v1/sha256/"
+  },
+  "summary": {
+    "total_paths": 117,
+    "unique_objects": 117,
+    "total_bytes": 320969917,
+    "by_group": {
+      "book5-source-png": 54,
+      "exam-ans-pdf": 16,
+      "exam-lq-pdf": 16,
+      "exam-mc-pdf": 17,
+      "exam-performance-pdf": 14
+    }
+  },
+  "files": [
+    {
+      "path": "paper2db/paper/ans/2012ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 1907808,
+      "sha256": "68eae3ea30fc2d8d7427a8a54208a8b1c435bbd594e0564c42487680659066c1",
+      "md5": "EP4XaPyDK8vx2D3av6p4yA==",
+      "gcs_key": "v1/sha256/68eae3ea30fc2d8d7427a8a54208a8b1c435bbd594e0564c42487680659066c1",
+      "gcs_generation": "1794824028182749"
+    },
+    {
+      "path": "paper2db/paper/ans/2013ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 3755797,
+      "sha256": "a497ac077a7942724c227da43e1f1f81461ce2b37c6d8ba63e2e7826d80b9c8e",
+      "md5": "XGwL+2X9wuR/tqBTNBF9Ew==",
+      "gcs_key": "v1/sha256/a497ac077a7942724c227da43e1f1f81461ce2b37c6d8ba63e2e7826d80b9c8e",
+      "gcs_generation": "1794824046874800"
+    },
+    {
+      "path": "paper2db/paper/ans/2014ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 3697876,
+      "sha256": "871b255530d74e55c8499c6a345e2c40102352ca165f89854e499eced9ca3d8b",
+      "md5": "cWCiqgj7Y/Pi/GGuZfQ+Uw==",
+      "gcs_key": "v1/sha256/871b255530d74e55c8499c6a345e2c40102352ca165f89854e499eced9ca3d8b",
+      "gcs_generation": "1794824043746117"
+    },
+    {
+      "path": "paper2db/paper/ans/2015ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 3009628,
+      "sha256": "d53c709ce4ff52e1d46850ae6b0c2cf9b1c9dc2ce7b3a47c2255fbbb59ab0414",
+      "md5": "DfjhLH7FVK4nWzXqwq9qyA==",
+      "gcs_key": "v1/sha256/d53c709ce4ff52e1d46850ae6b0c2cf9b1c9dc2ce7b3a47c2255fbbb59ab0414",
+      "gcs_generation": "1794824065795465"
+    },
+    {
+      "path": "paper2db/paper/ans/2016ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 2628296,
+      "sha256": "b2ef08e4977e3210785639fcb5366a99ed2a2d25edad185ec485a25abd73d1f5",
+      "md5": "tthHTXlRROAwd0KCYixKVQ==",
+      "gcs_key": "v1/sha256/b2ef08e4977e3210785639fcb5366a99ed2a2d25edad185ec485a25abd73d1f5",
+      "gcs_generation": "1794824042078122"
+    },
+    {
+      "path": "paper2db/paper/ans/2017ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 4631833,
+      "sha256": "bd4b6a4b384540153ea1abc13a844d2e0b94518d33e3dbe5fa11a67a050dbf3f",
+      "md5": "zv4/me+5NV/QXE8eF/ZjMQ==",
+      "gcs_key": "v1/sha256/bd4b6a4b384540153ea1abc13a844d2e0b94518d33e3dbe5fa11a67a050dbf3f",
+      "gcs_generation": "1794824025038926"
+    },
+    {
+      "path": "paper2db/paper/ans/2018ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 1409217,
+      "sha256": "fb7ebd7dab1f443fc9ed55d41aebd633adfe796f1a7a132984bbeeda7fc96810",
+      "md5": "ZLMlnRnEBLp3eRRnixjrKQ==",
+      "gcs_key": "v1/sha256/fb7ebd7dab1f443fc9ed55d41aebd633adfe796f1a7a132984bbeeda7fc96810",
+      "gcs_generation": "1794823994893448"
+    },
+    {
+      "path": "paper2db/paper/ans/2019ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 4145059,
+      "sha256": "66d42bd995a6ad2d49fb9635d6e08a57125ce03366c4f84fe7b5cbf0f84b9a75",
+      "md5": "7ye3AksHIN2f9MDCAC2udA==",
+      "gcs_key": "v1/sha256/66d42bd995a6ad2d49fb9635d6e08a57125ce03366c4f84fe7b5cbf0f84b9a75",
+      "gcs_generation": "1794824066770915"
+    },
+    {
+      "path": "paper2db/paper/ans/2019ans2.pdf",
+      "group": "exam-ans-pdf",
+      "size": 1861698,
+      "sha256": "ce09a5529ab4d4cc10587bbad54f987381effaf85461add88a895b825bfe0fc8",
+      "md5": "k23ODsvc2/MYZFENU88yYQ==",
+      "gcs_key": "v1/sha256/ce09a5529ab4d4cc10587bbad54f987381effaf85461add88a895b825bfe0fc8",
+      "gcs_generation": "1794823994924019"
+    },
+    {
+      "path": "paper2db/paper/ans/2020ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 18253270,
+      "sha256": "727441c1c2f53c31f354de7ef40a67031cffe24a956199d1b94cbcd170655bd9",
+      "md5": "T1NmXBZ8Qnf8wy9xP5fPFg==",
+      "gcs_key": "v1/sha256/727441c1c2f53c31f354de7ef40a67031cffe24a956199d1b94cbcd170655bd9",
+      "gcs_generation": "1794824067843445"
+    },
+    {
+      "path": "paper2db/paper/ans/2020ans2.pdf",
+      "group": "exam-ans-pdf",
+      "size": 1922260,
+      "sha256": "fadb1697edaa9d8578c1071ab3725d3a00f57f7084a6770f6d82260cb02db083",
+      "md5": "W5HPGYmd6j+DIFWwYfuJKQ==",
+      "gcs_key": "v1/sha256/fadb1697edaa9d8578c1071ab3725d3a00f57f7084a6770f6d82260cb02db083",
+      "gcs_generation": "1794824024957566"
+    },
+    {
+      "path": "paper2db/paper/ans/2021ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 5788126,
+      "sha256": "36128731d2fe3336de7cca514403259113c68cc184f6b555f64646f408aa93f1",
+      "md5": "Vpvpge5dkRDTagqNHbZJuA==",
+      "gcs_key": "v1/sha256/36128731d2fe3336de7cca514403259113c68cc184f6b555f64646f408aa93f1",
+      "gcs_generation": "1794824026215890"
+    },
+    {
+      "path": "paper2db/paper/ans/2022ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 7680570,
+      "sha256": "29f00c00ed9187799bdf8cd7d1c5853b2c59c8b6c6a897cf3ee15f2119956927",
+      "md5": "wxV6LsOYf+ItgqMHZNY0vw==",
+      "gcs_key": "v1/sha256/29f00c00ed9187799bdf8cd7d1c5853b2c59c8b6c6a897cf3ee15f2119956927",
+      "gcs_generation": "1794824047942986"
+    },
+    {
+      "path": "paper2db/paper/ans/2023ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 721019,
+      "sha256": "ae399bc09ea4b8e664d4eff404ef4700f11bc09cffb5d34b4b9f493ad393d8e0",
+      "md5": "kONYxqSstaUW7LjrLgn4Kg==",
+      "gcs_key": "v1/sha256/ae399bc09ea4b8e664d4eff404ef4700f11bc09cffb5d34b4b9f493ad393d8e0",
+      "gcs_generation": "1794823992762186"
+    },
+    {
+      "path": "paper2db/paper/ans/2024ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 2442760,
+      "sha256": "97057a4b3cef865a2baae669f14c4bb0351c12cda00e974744811f056cf932a0",
+      "md5": "JNWeU5PNQmUZTI//vRB0xg==",
+      "gcs_key": "v1/sha256/97057a4b3cef865a2baae669f14c4bb0351c12cda00e974744811f056cf932a0",
+      "gcs_generation": "1794824035712924"
+    },
+    {
+      "path": "paper2db/paper/ans/2025ans.pdf",
+      "group": "exam-ans-pdf",
+      "size": 10633288,
+      "sha256": "f4d4613aa0bf3346601c4491595193530fc69464fc997e97e1908d2f407267d6",
+      "md5": "PDXDMEYSvqCgpnMT38wiYw==",
+      "gcs_key": "v1/sha256/f4d4613aa0bf3346601c4491595193530fc69464fc997e97e1908d2f407267d6",
+      "gcs_generation": "1794824100814977"
+    },
+    {
+      "path": "paper2db/paper/lq/2012p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 4175656,
+      "sha256": "38819a7ffdaf96eb44a9e54f7c72b6ecfe8d16759063ed01ac4a25de5ff02e7b",
+      "md5": "OvE9lBDyowEiXV7dVWiWgA==",
+      "gcs_key": "v1/sha256/38819a7ffdaf96eb44a9e54f7c72b6ecfe8d16759063ed01ac4a25de5ff02e7b",
+      "gcs_generation": "1794824029123873"
+    },
+    {
+      "path": "paper2db/paper/lq/2013p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 5729479,
+      "sha256": "94bf74d590da0ccf03074190a74711a667c40fd6e58f3b7c0e7a2647655cc03a",
+      "md5": "xU2LOveYlJs/Nv0O4usTVQ==",
+      "gcs_key": "v1/sha256/94bf74d590da0ccf03074190a74711a667c40fd6e58f3b7c0e7a2647655cc03a",
+      "gcs_generation": "1794824029397246"
+    },
+    {
+      "path": "paper2db/paper/lq/2014p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 1848721,
+      "sha256": "6ecf0fb4fe8cddc44a651a1e69a3cbc88e52959c2610566fd404ebde20031dd9",
+      "md5": "9YVZU4eHCrmAYhQJQhooiA==",
+      "gcs_key": "v1/sha256/6ecf0fb4fe8cddc44a651a1e69a3cbc88e52959c2610566fd404ebde20031dd9",
+      "gcs_generation": "1794823996341159"
+    },
+    {
+      "path": "paper2db/paper/lq/2015p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 24454448,
+      "sha256": "17301fe660aed94fd154d5f908a69dfb2f64019091b75ecaf8849c14a2760ae6",
+      "md5": "36e+srGG3O7LHwJ5mF6WdA==",
+      "gcs_key": "v1/sha256/17301fe660aed94fd154d5f908a69dfb2f64019091b75ecaf8849c14a2760ae6",
+      "gcs_generation": "1794824088341682"
+    },
+    {
+      "path": "paper2db/paper/lq/2016p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 9359166,
+      "sha256": "fcb8817e9fbfe8f9382080d01b858f8d854d3c56cd6b29ec444f9a779e3c3f78",
+      "md5": "ODBlhCtftxf4BkmKSsVq/w==",
+      "gcs_key": "v1/sha256/fcb8817e9fbfe8f9382080d01b858f8d854d3c56cd6b29ec444f9a779e3c3f78",
+      "gcs_generation": "1794824065040347"
+    },
+    {
+      "path": "paper2db/paper/lq/2017p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 4986505,
+      "sha256": "0de076bf986180be5adcb99610ffb63b2c30b63b3d8f9108f6cea9e4b868b4eb",
+      "md5": "7J17sMclcPtMh9G2N65p9w==",
+      "gcs_key": "v1/sha256/0de076bf986180be5adcb99610ffb63b2c30b63b3d8f9108f6cea9e4b868b4eb",
+      "gcs_generation": "1794824017386435"
+    },
+    {
+      "path": "paper2db/paper/lq/2018p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 33025163,
+      "sha256": "2875a714747932af31f00918eee81016e01070ae2f73644662a39f4e4dc547d0",
+      "md5": "rpKqKQ1l4trbeAGbDCr0pA==",
+      "gcs_key": "v1/sha256/2875a714747932af31f00918eee81016e01070ae2f73644662a39f4e4dc547d0",
+      "gcs_generation": "1794824062120503"
+    },
+    {
+      "path": "paper2db/paper/lq/2019p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 10805017,
+      "sha256": "f2844c8b6dd6ee28bb8735a8b49ecb283bdf7ba66b2bea4d3d4413aa26b79343",
+      "md5": "G6RKoHM11HxQPZJ0icfzjQ==",
+      "gcs_key": "v1/sha256/f2844c8b6dd6ee28bb8735a8b49ecb283bdf7ba66b2bea4d3d4413aa26b79343",
+      "gcs_generation": "1794824093564672"
+    },
+    {
+      "path": "paper2db/paper/lq/2020p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 5902824,
+      "sha256": "70128a6e6a1bddc0224afaf0131581a9a9d0f184ce9dd3f5de3ed861ed54aa23",
+      "md5": "gfiV/Vk8oZ22vi94YfuL/A==",
+      "gcs_key": "v1/sha256/70128a6e6a1bddc0224afaf0131581a9a9d0f184ce9dd3f5de3ed861ed54aa23",
+      "gcs_generation": "1794824079657687"
+    },
+    {
+      "path": "paper2db/paper/lq/2021p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 1117376,
+      "sha256": "94b5d1f61194c91f62622ade322aa5c586f4389b76cba777c619749b48767e1d",
+      "md5": "Vc2jbUxJyJ14szaeVeOoeQ==",
+      "gcs_key": "v1/sha256/94b5d1f61194c91f62622ade322aa5c586f4389b76cba777c619749b48767e1d",
+      "gcs_generation": "1794824030925181"
+    },
+    {
+      "path": "paper2db/paper/lq/2022p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 1151827,
+      "sha256": "eb4bf08b990263056f1c375c05dd7eb17e3ff10ecc408895fcf3ac069bea4031",
+      "md5": "wzTEZSI/h4kootAHFqoMkw==",
+      "gcs_key": "v1/sha256/eb4bf08b990263056f1c375c05dd7eb17e3ff10ecc408895fcf3ac069bea4031",
+      "gcs_generation": "1794824002404791"
+    },
+    {
+      "path": "paper2db/paper/lq/2023p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 9870963,
+      "sha256": "183c8b439158c783c53aa2a1cd5f0e7fb599440e290e617c043e2e5b01710556",
+      "md5": "vEq9VwTNiv5mIz6MteS5GQ==",
+      "gcs_key": "v1/sha256/183c8b439158c783c53aa2a1cd5f0e7fb599440e290e617c043e2e5b01710556",
+      "gcs_generation": "1794824092823706"
+    },
+    {
+      "path": "paper2db/paper/lq/2024p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 713159,
+      "sha256": "3cbd30e4f44f0b6fc10db935ea1ae4699186c7a878c7083fea11caf218ac6f0d",
+      "md5": "N5FC+Wcf1q06AWcsRO570A==",
+      "gcs_key": "v1/sha256/3cbd30e4f44f0b6fc10db935ea1ae4699186c7a878c7083fea11caf218ac6f0d",
+      "gcs_generation": "1794823990098008"
+    },
+    {
+      "path": "paper2db/paper/lq/2025p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 8036847,
+      "sha256": "c581c01e9fc58943f6a044ba703051770e92931ac6b2f2fb42dc98d6c8b471ed",
+      "md5": "3nG7CgAY58Uik0oQohPjQA==",
+      "gcs_key": "v1/sha256/c581c01e9fc58943f6a044ba703051770e92931ac6b2f2fb42dc98d6c8b471ed",
+      "gcs_generation": "1794824081754836"
+    },
+    {
+      "path": "paper2db/paper/lq/2026p1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 6011143,
+      "sha256": "e4c4d1821a8b3874ba8a6d820db2664afbe87173f2f93a7d098d6205aad9763f",
+      "md5": "Bayi1aa1neHh2//jbTAF9Q==",
+      "gcs_key": "v1/sha256/e4c4d1821a8b3874ba8a6d820db2664afbe87173f2f93a7d098d6205aad9763f",
+      "gcs_generation": "1794824084311455"
+    },
+    {
+      "path": "paper2db/paper/lq/ppp1b.pdf",
+      "group": "exam-lq-pdf",
+      "size": 1245123,
+      "sha256": "45119b9f47be2bb03d29ee23fdf2712cddecd3856252dc9699122cdce71b5445",
+      "md5": "R2KARVakiR0ERhSzE9GgRg==",
+      "gcs_key": "v1/sha256/45119b9f47be2bb03d29ee23fdf2712cddecd3856252dc9699122cdce71b5445",
+      "gcs_generation": "1794823987960255"
+    },
+    {
+      "path": "paper2db/paper/mc/2012p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 2988428,
+      "sha256": "72a3619564e96551aa0728f868db55a02422541ee92b7c172018c06b9d3110f2",
+      "md5": "RsEvRhOYykThSVVgHrxnkA==",
+      "gcs_key": "v1/sha256/72a3619564e96551aa0728f868db55a02422541ee92b7c172018c06b9d3110f2",
+      "gcs_generation": "1794824054029471"
+    },
+    {
+      "path": "paper2db/paper/mc/2013p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 2215860,
+      "sha256": "a991313c84a2cceef7468883bee28a6223d7926a9abe7f3b687deafe22f3931c",
+      "md5": "mLKT+iIunFORx3o35AF/5w==",
+      "gcs_key": "v1/sha256/a991313c84a2cceef7468883bee28a6223d7926a9abe7f3b687deafe22f3931c",
+      "gcs_generation": "1794824005594012"
+    },
+    {
+      "path": "paper2db/paper/mc/2014p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 1242852,
+      "sha256": "3566833aeca89f9e1179ebfde9667355303e4e945ebb6bd03edf08ed7a772deb",
+      "md5": "41fYKMPqhBM6JU5Ybkmdhw==",
+      "gcs_key": "v1/sha256/3566833aeca89f9e1179ebfde9667355303e4e945ebb6bd03edf08ed7a772deb",
+      "gcs_generation": "1794824002736040"
+    },
+    {
+      "path": "paper2db/paper/mc/2015p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 2460476,
+      "sha256": "129186e8b390764aa580e45e077c6a148a41c538cc8325620b44c262e0bfca05",
+      "md5": "AB0Nanw8ZV9zCKBdM4HVOQ==",
+      "gcs_key": "v1/sha256/129186e8b390764aa580e45e077c6a148a41c538cc8325620b44c262e0bfca05",
+      "gcs_generation": "1794824033666275"
+    },
+    {
+      "path": "paper2db/paper/mc/2016p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 1924520,
+      "sha256": "f1bb68f1b3dcb1aef07ac2a36c9671cdf3bec4c56ed72924e9bce80f04c0a7ec",
+      "md5": "oIhlc5sKKeGZyikfjXbCJQ==",
+      "gcs_key": "v1/sha256/f1bb68f1b3dcb1aef07ac2a36c9671cdf3bec4c56ed72924e9bce80f04c0a7ec",
+      "gcs_generation": "1794824001268712"
+    },
+    {
+      "path": "paper2db/paper/mc/2017p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 2672869,
+      "sha256": "70898e58d3a58c8ef001b302646c9783dd3cae84c09f370acec729085712350a",
+      "md5": "M9DArCIyUWh1lvo4mcPvRA==",
+      "gcs_key": "v1/sha256/70898e58d3a58c8ef001b302646c9783dd3cae84c09f370acec729085712350a",
+      "gcs_generation": "1794824042223834"
+    },
+    {
+      "path": "paper2db/paper/mc/2018p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 4964216,
+      "sha256": "b63c5e664c5b08e09a7c54a5cb7dec9070485ab868aa0dc01af4a3edad33832d",
+      "md5": "xKlffNFuPqywJI31V9NbMQ==",
+      "gcs_key": "v1/sha256/b63c5e664c5b08e09a7c54a5cb7dec9070485ab868aa0dc01af4a3edad33832d",
+      "gcs_generation": "1794824037276510"
+    },
+    {
+      "path": "paper2db/paper/mc/2019p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 7276437,
+      "sha256": "b140b9c48ee3c765462b101e14f57a7d8a341c8017bf7d3bc8a1e2c40517516f",
+      "md5": "5hqSvtjwTiySWguxXe7Fqw==",
+      "gcs_key": "v1/sha256/b140b9c48ee3c765462b101e14f57a7d8a341c8017bf7d3bc8a1e2c40517516f",
+      "gcs_generation": "1794824028787660"
+    },
+    {
+      "path": "paper2db/paper/mc/2020p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 4318325,
+      "sha256": "99b462e79acdbd4b89dacf41072f943d3b12e819d037258bd70de0cf51ab558e",
+      "md5": "fobmzn+24zNNox5Dy8mIvA==",
+      "gcs_key": "v1/sha256/99b462e79acdbd4b89dacf41072f943d3b12e819d037258bd70de0cf51ab558e",
+      "gcs_generation": "1794824011592679"
+    },
+    {
+      "path": "paper2db/paper/mc/2021p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 534412,
+      "sha256": "3b729cce63ee6e39abf6b735728be885dcc094b018aae2faf96499c9f1ecdbfa",
+      "md5": "TE4V+8dc0C9jYnes1DP0Uw==",
+      "gcs_key": "v1/sha256/3b729cce63ee6e39abf6b735728be885dcc094b018aae2faf96499c9f1ecdbfa",
+      "gcs_generation": "1794823982940135"
+    },
+    {
+      "path": "paper2db/paper/mc/2022p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 797802,
+      "sha256": "2ff8ea255736ce3573ee1eea299cc3afb5fb80d252e395b858caa6a952e02105",
+      "md5": "MLCjk7/8czIaSefThcYzyg==",
+      "gcs_key": "v1/sha256/2ff8ea255736ce3573ee1eea299cc3afb5fb80d252e395b858caa6a952e02105",
+      "gcs_generation": "1794823997112987"
+    },
+    {
+      "path": "paper2db/paper/mc/2023p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 6825197,
+      "sha256": "ae29caaab1ec0369fa094868aa94a9dcf6259276c227c79bcbc66be2f3260434",
+      "md5": "j00dvuT7l4MweBl50YXe7Q==",
+      "gcs_key": "v1/sha256/ae29caaab1ec0369fa094868aa94a9dcf6259276c227c79bcbc66be2f3260434",
+      "gcs_generation": "1794824087564972"
+    },
+    {
+      "path": "paper2db/paper/mc/2024p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 3948368,
+      "sha256": "adf4da44342743ed15e401ccba9eeb856751b6bcd8a8c8c87e925d1622321e7f",
+      "md5": "kLAEobXyFqC2ozJxB7Oetg==",
+      "gcs_key": "v1/sha256/adf4da44342743ed15e401ccba9eeb856751b6bcd8a8c8c87e925d1622321e7f",
+      "gcs_generation": "1794824019929051"
+    },
+    {
+      "path": "paper2db/paper/mc/2025p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 4939719,
+      "sha256": "9605933ebe0e79503f3cfdc4aeeaf3f2e0ad8688d82bd943fe9f7567744fcae6",
+      "md5": "lC+ruqjg+Fc/zEUMmQ6ayA==",
+      "gcs_key": "v1/sha256/9605933ebe0e79503f3cfdc4aeeaf3f2e0ad8688d82bd943fe9f7567744fcae6",
+      "gcs_generation": "1794824030311363"
+    },
+    {
+      "path": "paper2db/paper/mc/2026p1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 4322976,
+      "sha256": "5483836ea34934f6cfe1e4fbbecb73cfd34e3c13bcbeec1aba0487d3115176c2",
+      "md5": "2xkmHaA+0hKXCd7UJC/ZvQ==",
+      "gcs_key": "v1/sha256/5483836ea34934f6cfe1e4fbbecb73cfd34e3c13bcbeec1aba0487d3115176c2",
+      "gcs_generation": "1794824034464740"
+    },
+    {
+      "path": "paper2db/paper/mc/ppp1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 2036486,
+      "sha256": "721270b13729183ffa6ccb7e4e96ab5649194357999451be6d4bbe4b82851ee7",
+      "md5": "0dOjRpctuGBoxRrYJmuMOw==",
+      "gcs_key": "v1/sha256/721270b13729183ffa6ccb7e4e96ab5649194357999451be6d4bbe4b82851ee7",
+      "gcs_generation": "1794824010389106"
+    },
+    {
+      "path": "paper2db/paper/mc/sapp1a.pdf",
+      "group": "exam-mc-pdf",
+      "size": 734721,
+      "sha256": "47d917eeb59c4651c07c5d0f09134f2e8f71a943b89e781d838a9c6513bfdcf1",
+      "md5": "C3NEr+vKApK8TrWyemV/9g==",
+      "gcs_key": "v1/sha256/47d917eeb59c4651c07c5d0f09134f2e8f71a943b89e781d838a9c6513bfdcf1",
+      "gcs_generation": "1794823993410333"
+    },
+    {
+      "path": "paper2db/paper/performance/2012 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 1154034,
+      "sha256": "b3f558206e4049a0418c791158bf6d400ee66aacd8bdfb5b61b5a3ee39ed2994",
+      "md5": "a65PF9fKF+s3yBFA6WR/aw==",
+      "gcs_key": "v1/sha256/b3f558206e4049a0418c791158bf6d400ee66aacd8bdfb5b61b5a3ee39ed2994",
+      "gcs_generation": "1794823992521577"
+    },
+    {
+      "path": "paper2db/paper/performance/2013 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 1218727,
+      "sha256": "a6b71272233d20e8f9ed1f087d813fdf52b0bf41455873cd2f993210bef75187",
+      "md5": "3UHcQ8VwkpszgPuANX8Jzw==",
+      "gcs_key": "v1/sha256/a6b71272233d20e8f9ed1f087d813fdf52b0bf41455873cd2f993210bef75187",
+      "gcs_generation": "1794824010391419"
+    },
+    {
+      "path": "paper2db/paper/performance/2014 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 1131810,
+      "sha256": "efadb990de8d10e143e62cb253965a0551f36b49d5d3f136fbaf8f74a7b7be89",
+      "md5": "ws4m5c0KsH/tYzzYywRKrw==",
+      "gcs_key": "v1/sha256/efadb990de8d10e143e62cb253965a0551f36b49d5d3f136fbaf8f74a7b7be89",
+      "gcs_generation": "1794823985941932"
+    },
+    {
+      "path": "paper2db/paper/performance/2015 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 1012905,
+      "sha256": "c780066994822cc74d9ac68d24eabf7fb575187723e41a6c63ac22160046ac04",
+      "md5": "jql53agds/C0ai64kKRPmg==",
+      "gcs_key": "v1/sha256/c780066994822cc74d9ac68d24eabf7fb575187723e41a6c63ac22160046ac04",
+      "gcs_generation": "1794824009362641"
+    },
+    {
+      "path": "paper2db/paper/performance/2016 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 956367,
+      "sha256": "5eee6f3d2edbfbe265cb266c819bd96721823ef0893308ebcf6d7b9d90c34b81",
+      "md5": "jRDeS1uVMdQ9Tm9eSIkakg==",
+      "gcs_key": "v1/sha256/5eee6f3d2edbfbe265cb266c819bd96721823ef0893308ebcf6d7b9d90c34b81",
+      "gcs_generation": "1794823992011227"
+    },
+    {
+      "path": "paper2db/paper/performance/2017 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 1302296,
+      "sha256": "7a2d2437a7ec78e13f06a9c3f220aca468757d6b51dbb3a24dc5a71a3881be37",
+      "md5": "bgujB1Y1zzZzugm0ZpRXsw==",
+      "gcs_key": "v1/sha256/7a2d2437a7ec78e13f06a9c3f220aca468757d6b51dbb3a24dc5a71a3881be37",
+      "gcs_generation": "1794824007464269"
+    },
+    {
+      "path": "paper2db/paper/performance/2018 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 1224096,
+      "sha256": "0ec18fe7a6456c733798a2991175996dbc9d4509d6738ea7eeece1fa304927bc",
+      "md5": "kQp8o5A9AX5CTxibjuVdcw==",
+      "gcs_key": "v1/sha256/0ec18fe7a6456c733798a2991175996dbc9d4509d6738ea7eeece1fa304927bc",
+      "gcs_generation": "1794823985809664"
+    },
+    {
+      "path": "paper2db/paper/performance/2019 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 1216444,
+      "sha256": "33a8e2c74cf29245ab7acddc0e93b3d8af4a2eaed6148446d11b005435806aed",
+      "md5": "/kve1gzf/rTF4G7RU5azsg==",
+      "gcs_key": "v1/sha256/33a8e2c74cf29245ab7acddc0e93b3d8af4a2eaed6148446d11b005435806aed",
+      "gcs_generation": "1794824002063596"
+    },
+    {
+      "path": "paper2db/paper/performance/2020 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 11713093,
+      "sha256": "1c1e6e48279e1a0352bd83923d2f982641f98a67c7cf7feed3d6ec727e428ec1",
+      "md5": "zcxAXzhEbUjicS7t8NOrNA==",
+      "gcs_key": "v1/sha256/1c1e6e48279e1a0352bd83923d2f982641f98a67c7cf7feed3d6ec727e428ec1",
+      "gcs_generation": "1794824090201724"
+    },
+    {
+      "path": "paper2db/paper/performance/2021 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 1172493,
+      "sha256": "298370edec86662bf3ff10271384103ebdd6747dfad23c34d808cd19e17d2bc4",
+      "md5": "X+QNv9P8MKq4Cmn5Y25gyA==",
+      "gcs_key": "v1/sha256/298370edec86662bf3ff10271384103ebdd6747dfad23c34d808cd19e17d2bc4",
+      "gcs_generation": "1794824024673282"
+    },
+    {
+      "path": "paper2db/paper/performance/2022 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 1224482,
+      "sha256": "1a1873ab70e1336ccd90fc95923e62087459929a5967f9bffc4a7d1737c69b9a",
+      "md5": "8WbDsDGpIf+VOW1UB6YJoA==",
+      "gcs_key": "v1/sha256/1a1873ab70e1336ccd90fc95923e62087459929a5967f9bffc4a7d1737c69b9a",
+      "gcs_generation": "1794824002014597"
+    },
+    {
+      "path": "paper2db/paper/performance/2023 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 284701,
+      "sha256": "21366527654c13735815975bec539a736cee72d35644e520f7677161c15bed19",
+      "md5": "rGssEDq8dM3doS/Bo7kQcw==",
+      "gcs_key": "v1/sha256/21366527654c13735815975bec539a736cee72d35644e520f7677161c15bed19",
+      "gcs_generation": "1794823982823983"
+    },
+    {
+      "path": "paper2db/paper/performance/2024 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 797492,
+      "sha256": "2b4430257dfcf451f80631b538e83e150ebdab173d0a29665fe9526498095166",
+      "md5": "dzh2FPED6JwEqOcJcoZsHQ==",
+      "gcs_key": "v1/sha256/2b4430257dfcf451f80631b538e83e150ebdab173d0a29665fe9526498095166",
+      "gcs_generation": "1794823993219685"
+    },
+    {
+      "path": "paper2db/paper/performance/2025 performance.pdf",
+      "group": "exam-performance-pdf",
+      "size": 15163218,
+      "sha256": "ef0dbcf0cdd6c0ef6b4ae3b783d16f26443804e606efb3c29305dc2908f9820e",
+      "md5": "tv5qA8hUfw+Ak6yOfa5jIA==",
+      "gcs_key": "v1/sha256/ef0dbcf0cdd6c0ef6b4ae3b783d16f26443804e606efb3c29305dc2908f9820e",
+      "gcs_generation": "1794824092173742"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-03-ionization-knockout.png",
+      "group": "book5-source-png",
+      "size": 169145,
+      "sha256": "310031371fce345d18559998b0c765ad5d6121ad5f7f1b5be71ca7f0226d1c0c",
+      "md5": "SEIXoUS6kj+w7vWLofHRDQ==",
+      "gcs_key": "v1/sha256/310031371fce345d18559998b0c765ad5d6121ad5f7f1b5be71ca7f0226d1c0c",
+      "gcs_generation": "1797145841081089"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-05-em-spectrum.png",
+      "group": "book5-source-png",
+      "size": 359965,
+      "sha256": "612fea4d22ac11ec89fad86050eaa50a4d7ed6828b762efef157d2e7c3959ef4",
+      "md5": "Sk5sKS8dpuPAjV79hrtoUQ==",
+      "gcs_key": "v1/sha256/612fea4d22ac11ec89fad86050eaa50a4d7ed6828b762efef157d2e7c3959ef4",
+      "gcs_generation": "1797145843794348"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-06-xray-tube.png",
+      "group": "book5-source-png",
+      "size": 633062,
+      "sha256": "97abbcd3b9a262d7b6bc1318cdc4c89f3db47dced9b2caff6299bf0ed387cb13",
+      "md5": "hsKiKMkrxewm1L80HboPhw==",
+      "gcs_key": "v1/sha256/97abbcd3b9a262d7b6bc1318cdc4c89f3db47dced9b2caff6299bf0ed387cb13",
+      "gcs_generation": "1797145851449909"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-07-xray-imaging.png",
+      "group": "book5-source-png",
+      "size": 535510,
+      "sha256": "27bc86d40d83815b47324648b1a0b0944fe66229e33a45e12d17a6569adceacb",
+      "md5": "x+hW9Dx7F3pbSoTZ0vDODw==",
+      "gcs_key": "v1/sha256/27bc86d40d83815b47324648b1a0b0944fe66229e33a45e12d17a6569adceacb",
+      "gcs_generation": "1797145851531375"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-11-atomic-structure.png",
+      "group": "book5-source-png",
+      "size": 366200,
+      "sha256": "df34e29edf3cf54f94288b885b656d2b7c5ca01a45ba660b1cf8d27f2251a13a",
+      "md5": "Fw+DcthFfqmvIV31r3cxxw==",
+      "gcs_key": "v1/sha256/df34e29edf3cf54f94288b885b656d2b7c5ca01a45ba660b1cf8d27f2251a13a",
+      "gcs_generation": "1797145858122919"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-12-nuclide-notation.png",
+      "group": "book5-source-png",
+      "size": 289623,
+      "sha256": "ed0483c5b0ad298145d1c690a1bad2b7013a462f88986dc22e713f19ea7c7361",
+      "md5": "Ome0CemWkKay7cL2dvqARw==",
+      "gcs_key": "v1/sha256/ed0483c5b0ad298145d1c690a1bad2b7013a462f88986dc22e713f19ea7c7361",
+      "gcs_generation": "1797145856165895"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-13-hydrogen-isotopes.png",
+      "group": "book5-source-png",
+      "size": 322527,
+      "sha256": "f1c3cc324b0de821a01176c3a54c93006279fdcb55f3662a15bf816009fcfff5",
+      "md5": "1VtnR2qcBanVJLdIV6IJvg==",
+      "gcs_key": "v1/sha256/f1c3cc324b0de821a01176c3a54c93006279fdcb55f3662a15bf816009fcfff5",
+      "gcs_generation": "1797145860111491"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-14-radioactive-decay.png",
+      "group": "book5-source-png",
+      "size": 424200,
+      "sha256": "b015b9b1f2b5b6ad6147070530ae02c8110e2b5cc97c5fb057d8d0302fbc243d",
+      "md5": "unjDRKHZ86WAltl3y/+rXQ==",
+      "gcs_key": "v1/sha256/b015b9b1f2b5b6ad6147070530ae02c8110e2b5cc97c5fb057d8d0302fbc243d",
+      "gcs_generation": "1797145863032321"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-15-alpha-decay-po208.png",
+      "group": "book5-source-png",
+      "size": 465890,
+      "sha256": "cd5fc0400459a81fcec454c9eaba2d0a7b94dda834b121f973ea2177670b05be",
+      "md5": "EOwYxs60locNkSD9CmX4JQ==",
+      "gcs_key": "v1/sha256/cd5fc0400459a81fcec454c9eaba2d0a7b94dda834b121f973ea2177670b05be",
+      "gcs_generation": "1797145864366686"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-16-beta-decay-co60.png",
+      "group": "book5-source-png",
+      "size": 446264,
+      "sha256": "60169fcfd65c1ad323925c3e51bb53663f284c0695aeca672dc4b3622920b771",
+      "md5": "GMFtXrC9lXH4RJ4G170l/A==",
+      "gcs_key": "v1/sha256/60169fcfd65c1ad323925c3e51bb53663f284c0695aeca672dc4b3622920b771",
+      "gcs_generation": "1797145867412166"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-17-gamma-emission-ni60.png",
+      "group": "book5-source-png",
+      "size": 460307,
+      "sha256": "fc51ccc57ddf6656e649cbb967beaba201703e4bf9280e07dc6d249626122ccd",
+      "md5": "xHTTBSBBsgGRJz+3AQJOoQ==",
+      "gcs_key": "v1/sha256/fc51ccc57ddf6656e649cbb967beaba201703e4bf9280e07dc6d249626122ccd",
+      "gcs_generation": "1797145867853678"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-18-u238-decay-series.png",
+      "group": "book5-source-png",
+      "size": 1397178,
+      "sha256": "5c84c103c0502d8c274fa8af8c4ac776e5891bd8e39919f0350d2213f6cc9cc7",
+      "md5": "1MFC3SemztnluPcLi0nvdA==",
+      "gcs_key": "v1/sha256/5c84c103c0502d8c274fa8af8c4ac776e5891bd8e39919f0350d2213f6cc9cc7",
+      "gcs_generation": "1797145880360125"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-19-sealed-source.png",
+      "group": "book5-source-png",
+      "size": 457178,
+      "sha256": "e2b63e4a848bcc0e6a0617e04b0fb09f89499e1869bd2e84bbd0b90e0fc6c30f",
+      "md5": "tFnl8bTcHXBkyPRGQUqH6g==",
+      "gcs_key": "v1/sha256/e2b63e4a848bcc0e6a0617e04b0fb09f89499e1869bd2e84bbd0b90e0fc6c30f",
+      "gcs_generation": "1797145874751244"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-24-ion-pair.png",
+      "group": "book5-source-png",
+      "size": 319711,
+      "sha256": "c51e43c6f38d59405ebdd4646ce1c8144d26eb7d9cfeda75397f5a9dd1718fdc",
+      "md5": "Or2tLSoebLA8EwFtQKZKaw==",
+      "gcs_key": "v1/sha256/c51e43c6f38d59405ebdd4646ce1c8144d26eb7d9cfeda75397f5a9dd1718fdc",
+      "gcs_generation": "1797145879314555"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-25-ionizing-power.png",
+      "group": "book5-source-png",
+      "size": 367528,
+      "sha256": "2dd7652c580d5644df8f8d5683cd194ebefae38b3e71b8f77ac111cdd6360ece",
+      "md5": "WGyX5UubeM/9AV42iTs0Xg==",
+      "gcs_key": "v1/sha256/2dd7652c580d5644df8f8d5683cd194ebefae38b3e71b8f77ac111cdd6360ece",
+      "gcs_generation": "1797145882498724"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-26-ionized-gas-current.png",
+      "group": "book5-source-png",
+      "size": 322143,
+      "sha256": "c7aa260850610c04ecbb793d2844ce1785511650085dd7697ceaefaf614aace9",
+      "md5": "e8IPPumgMHMq+/pD8eC2Kw==",
+      "gcs_key": "v1/sha256/c7aa260850610c04ecbb793d2844ce1785511650085dd7697ceaefaf614aace9",
+      "gcs_generation": "1797145884251003"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-27-cloud-chamber.png",
+      "group": "book5-source-png",
+      "size": 458566,
+      "sha256": "6b3a37aaadf3886c6b3f3eada804200f4318432b8f7a323066af8b4a779da36e",
+      "md5": "FxF/EfWI5VkCbmFmtVkIMA==",
+      "gcs_key": "v1/sha256/6b3a37aaadf3886c6b3f3eada804200f4318432b8f7a323066af8b4a779da36e",
+      "gcs_generation": "1797145885293845"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-29-film-badge.png",
+      "group": "book5-source-png",
+      "size": 510558,
+      "sha256": "5710c0f8aed3476913df64c770d95a261abfa1bcab3f35f835db0e10f3b19bd5",
+      "md5": "pppCGWgSyHbV+CIsdhr22A==",
+      "gcs_key": "v1/sha256/5710c0f8aed3476913df64c770d95a261abfa1bcab3f35f835db0e10f3b19bd5",
+      "gcs_generation": "1797145890422265"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-30-gm-counter.png",
+      "group": "book5-source-png",
+      "size": 1047762,
+      "sha256": "4b6cf442618454688845290fb92f7fe44d452e27bec1a9d54c2b216aa460a86c",
+      "md5": "8Hce3GFxfxMMRx8WTO2gDg==",
+      "gcs_key": "v1/sha256/4b6cf442618454688845290fb92f7fe44d452e27bec1a9d54c2b216aa460a86c",
+      "gcs_generation": "1797145904822439"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-31-range-in-air.png",
+      "group": "book5-source-png",
+      "size": 288479,
+      "sha256": "75f8adda4943165a00be8373b4eb127fcee05c701e18577e4bab7f8d90ef9f3d",
+      "md5": "Kkw9CwBQbOY1lwFZ8cTZBQ==",
+      "gcs_key": "v1/sha256/75f8adda4943165a00be8373b4eb127fcee05c701e18577e4bab7f8d90ef9f3d",
+      "gcs_generation": "1797145897807385"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-32-penetrating-power.png",
+      "group": "book5-source-png",
+      "size": 200869,
+      "sha256": "8a698a7075574ac3d5d97c56f9addfe3ea77fa4859555939044d4c466a48fe19",
+      "md5": "2Vz2mZTS6VXupQ0+d2B7Mg==",
+      "gcs_key": "v1/sha256/8a698a7075574ac3d5d97c56f9addfe3ea77fa4859555939044d4c466a48fe19",
+      "gcs_generation": "1797145902979108"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-33-electric-deflection.png",
+      "group": "book5-source-png",
+      "size": 471416,
+      "sha256": "a9f2d36760efb82f7fa11671be36e835c4e2888f339f72556c8788203f3f6a65",
+      "md5": "02YF2zejRPMorHzqA2dhGA==",
+      "gcs_key": "v1/sha256/a9f2d36760efb82f7fa11671be36e835c4e2888f339f72556c8788203f3f6a65",
+      "gcs_generation": "1797145911761100"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/fig25-34-magnetic-deflection.png",
+      "group": "book5-source-png",
+      "size": 559358,
+      "sha256": "7297597c1d7f8c8eadf3b4a4ab0ace41ded49ee34f33060d7c866210e9612b98",
+      "md5": "ksfbGOcpqZOZGKTiyvk8BA==",
+      "gcs_key": "v1/sha256/7297597c1d7f8c8eadf3b4a4ab0ace41ded49ee34f33060d7c866210e9612b98",
+      "gcs_generation": "1797145913996397"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/table25-01-subatomic-particles.png",
+      "group": "book5-source-png",
+      "size": 323365,
+      "sha256": "e5c715ddc6dd8e088c45bb4f1d38045e0d2193dad52c24de16d629676c935735",
+      "md5": "v/EZWu74Lqn8FHMkiuQfyA==",
+      "gcs_key": "v1/sha256/e5c715ddc6dd8e088c45bb4f1d38045e0d2193dad52c24de16d629676c935735",
+      "gcs_generation": "1797145917034890"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/table25-02-nuclide-structures.png",
+      "group": "book5-source-png",
+      "size": 553076,
+      "sha256": "ecabf62f6f0b15e37055770d7660d6a17c39d2e4159082424532e3e5e328e99b",
+      "md5": "XPzqr65wzZw7yaoT5iCnBw==",
+      "gcs_key": "v1/sha256/ecabf62f6f0b15e37055770d7660d6a17c39d2e4159082424532e3e5e328e99b",
+      "gcs_generation": "1797145919622713"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/table25-04-radiation-properties.png",
+      "group": "book5-source-png",
+      "size": 533496,
+      "sha256": "cdaa37a5555b5a02374d174fedb73ee2453c0815fa688c280e1646647b2f2df4",
+      "md5": "5664+J4wqzLVlb1DrF9IDw==",
+      "gcs_key": "v1/sha256/cdaa37a5555b5a02374d174fedb73ee2453c0815fa688c280e1646647b2f2df4",
+      "gcs_generation": "1797145924871663"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/table25-05-cloud-chamber-tracks.png",
+      "group": "book5-source-png",
+      "size": 1058675,
+      "sha256": "6c531713e04bae1f493b0a83cf1205cc737b8cef7c5493f1c6b0f53a5c085469",
+      "md5": "nrAumEWzzsmRoyavI17RoQ==",
+      "gcs_key": "v1/sha256/6c531713e04bae1f493b0a83cf1205cc737b8cef7c5493f1c6b0f53a5c085469",
+      "gcs_generation": "1797145938243899"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch01/images/table25-06-properties-summary.png",
+      "group": "book5-source-png",
+      "size": 2004798,
+      "sha256": "b91288abc4611913956c2f6dbd32cd2e191218a8bf86d76e7a6f421b1036bc46",
+      "md5": "iux1uWmIGPyPxUygrsW0QA==",
+      "gcs_key": "v1/sha256/b91288abc4611913956c2f6dbd32cd2e191218a8bf86d76e7a6f421b1036bc46",
+      "gcs_generation": "1797145974688836"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/ex26-01-count-rate-graph.png",
+      "group": "book5-source-png",
+      "size": 578973,
+      "sha256": "1d2b20b4530a6fda327ca97a28be4d959a1e1aef6f36e24a90e5515dc396c338",
+      "md5": "1yV+gbeM5Btp825SETCvxQ==",
+      "gcs_key": "v1/sha256/1d2b20b4530a6fda327ca97a28be4d959a1e1aef6f36e24a90e5515dc396c338",
+      "gcs_generation": "1797145953622904"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/ex26-07-level-monitor.png",
+      "group": "book5-source-png",
+      "size": 174724,
+      "sha256": "cfc773c35bab14806370b17aad72aabeea7424348ffcf12841d4b04c71a08bda",
+      "md5": "ddP0/yoD/lLJBpr3/EVIjA==",
+      "gcs_key": "v1/sha256/cfc773c35bab14806370b17aad72aabeea7424348ffcf12841d4b04c71a08bda",
+      "gcs_generation": "1797145956091335"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-03-dice-graph.png",
+      "group": "book5-source-png",
+      "size": 412138,
+      "sha256": "7bda19e5909bf83d932091598f09fc240fa4a30b7fac87dd5166a25688440f03",
+      "md5": "8PEihRoHM62hwEWIk+cGxg==",
+      "gcs_key": "v1/sha256/7bda19e5909bf83d932091598f09fc240fa4a30b7fac87dd5166a25688440f03",
+      "gcs_generation": "1797145960592902"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-04-n-against-t.png",
+      "group": "book5-source-png",
+      "size": 215603,
+      "sha256": "d1246e65cfc339d22b2b545ebe7ea9a44c0beed54fe3e10f7e3790fb8fff89dc",
+      "md5": "8KrOeG51LQbZJA3ZOeCznQ==",
+      "gcs_key": "v1/sha256/d1246e65cfc339d22b2b545ebe7ea9a44c0beed54fe3e10f7e3790fb8fff89dc",
+      "gcs_generation": "1797145963524142"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-05-activity-drop.png",
+      "group": "book5-source-png",
+      "size": 671117,
+      "sha256": "a4783beb9b0a7875c11b3d95c3ae6b81505cb45949e4cb683d96d793bb019c31",
+      "md5": "WeNYq8mzOY5a//JyUTXXLQ==",
+      "gcs_key": "v1/sha256/a4783beb9b0a7875c11b3d95c3ae6b81505cb45949e4cb683d96d793bb019c31",
+      "gcs_generation": "1797145968725661"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-06-a-against-t.png",
+      "group": "book5-source-png",
+      "size": 291559,
+      "sha256": "225de0069da28dbd5c0f67ee94fea35ac878bc7df1eca7d11bd1f34ffec20e25",
+      "md5": "a2yShgYfQVBici2cJxWDDQ==",
+      "gcs_key": "v1/sha256/225de0069da28dbd5c0f67ee94fea35ac878bc7df1eca7d11bd1f34ffec20e25",
+      "gcs_generation": "1797145971590537"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-07-exponential-na.png",
+      "group": "book5-source-png",
+      "size": 219778,
+      "sha256": "340e31b0f1e4b1bbb63b06725259dab5eddd520d0e60c4752d487a661f051e64",
+      "md5": "Ufg/W3uhU1h2guZN52liYg==",
+      "gcs_key": "v1/sha256/340e31b0f1e4b1bbb63b06725259dab5eddd520d0e60c4752d487a661f051e64",
+      "gcs_generation": "1797145973307748"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-08-gamma-knife.png",
+      "group": "book5-source-png",
+      "size": 227924,
+      "sha256": "50047448594e4dbfc643a34da243bd04e2de51d2e50544c99258476bd64045d0",
+      "md5": "5eYDRbF/zfZ+GO7wvMtNxg==",
+      "gcs_key": "v1/sha256/50047448594e4dbfc643a34da243bd04e2de51d2e50544c99258476bd64045d0",
+      "gcs_generation": "1797145976924266"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-11-pipeline-leak.png",
+      "group": "book5-source-png",
+      "size": 220340,
+      "sha256": "341f05f4ba188b0e9f5aa462b6dc9e97026acd51c874ceb759006def490ae659",
+      "md5": "1S25Yj3+6GZXXYJuVIDq5g==",
+      "gcs_key": "v1/sha256/341f05f4ba188b0e9f5aa462b6dc9e97026acd51c874ceb759006def490ae659",
+      "gcs_generation": "1797145977174867"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-12-thickness-gauge.png",
+      "group": "book5-source-png",
+      "size": 216903,
+      "sha256": "490640399ae0108d90840f96c70ba6e8c8a3181d2a4b516775641d222ab9e12b",
+      "md5": "WPVfeN1obYlTsh1h2JpQzQ==",
+      "gcs_key": "v1/sha256/490640399ae0108d90840f96c70ba6e8c8a3181d2a4b516775641d222ab9e12b",
+      "gcs_generation": "1797145979445928"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-14-smoke-detector.png",
+      "group": "book5-source-png",
+      "size": 372874,
+      "sha256": "31632cefb5bafe819d8aea0a235db4a36298eb42cc8d72018c95dbcc4748fe38",
+      "md5": "nkziJ3zEWoSW+THPQMDfIA==",
+      "gcs_key": "v1/sha256/31632cefb5bafe819d8aea0a235db4a36298eb42cc8d72018c95dbcc4748fe38",
+      "gcs_generation": "1797145980192313"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-15-plant-tracer.png",
+      "group": "book5-source-png",
+      "size": 415410,
+      "sha256": "03c5bacaca6e062ef010d3fcce19d540633667a1e0a09ffdbc26dd14c2f241fc",
+      "md5": "ri/QXuVQQY3ex4CGFzAUPA==",
+      "gcs_key": "v1/sha256/03c5bacaca6e062ef010d3fcce19d540633667a1e0a09ffdbc26dd14c2f241fc",
+      "gcs_generation": "1797145984482615"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-16-food-sterilization.png",
+      "group": "book5-source-png",
+      "size": 171526,
+      "sha256": "0c7ca50ec604888345b485ce43f6a6108ca32fe90dc28b9feda05b19f8ee1d2b",
+      "md5": "cCvC7zXv+DGrI61iBJQ/GA==",
+      "gcs_key": "v1/sha256/0c7ca50ec604888345b485ce43f6a6108ca32fe90dc28b9feda05b19f8ee1d2b",
+      "gcs_generation": "1797145982466653"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-18-c14-dating.png",
+      "group": "book5-source-png",
+      "size": 508208,
+      "sha256": "40afd399bdaa92202388fae2ab33bfeaad1e9d25803364aee25d223f2c24bfd4",
+      "md5": "DZoonRtWANfOaEPJrAUUzA==",
+      "gcs_key": "v1/sha256/40afd399bdaa92202388fae2ab33bfeaad1e9d25803364aee25d223f2c24bfd4",
+      "gcs_generation": "1797145985382241"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-19-c14-activity-age.png",
+      "group": "book5-source-png",
+      "size": 363239,
+      "sha256": "4283e3659978a5e7bcec4aa0d4d2fd7b0f396136afd0ff867b5069bc2bc40d29",
+      "md5": "Bib6z3t6dRL9WePP6hAbEQ==",
+      "gcs_key": "v1/sha256/4283e3659978a5e7bcec4aa0d4d2fd7b0f396136afd0ff867b5069bc2bc40d29",
+      "gcs_generation": "1797145990151777"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-21-ingest-inhale.png",
+      "group": "book5-source-png",
+      "size": 323285,
+      "sha256": "efafa5d6df23be4cb5498984c1da0ac4835d12a4f32693cadeb3b3d34b9cb9d2",
+      "md5": "rdfZ0khssMbQ9WCRtYsUxg==",
+      "gcs_key": "v1/sha256/efafa5d6df23be4cb5498984c1da0ac4835d12a4f32693cadeb3b3d34b9cb9d2",
+      "gcs_generation": "1797145990022316"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-22-dose-vs-activity.png",
+      "group": "book5-source-png",
+      "size": 449794,
+      "sha256": "45a5134b5e8d35e5213e346b3ab5e69c5601f161fe65367266446d75dc931dec",
+      "md5": "QNzgoOw/kuZyrwaxpACTqg==",
+      "gcs_key": "v1/sha256/45a5134b5e8d35e5213e346b3ab5e69c5601f161fe65367266446d75dc931dec",
+      "gcs_generation": "1797145994564071"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-23-24-weighting.png",
+      "group": "book5-source-png",
+      "size": 513088,
+      "sha256": "da17316eed959a6f579701877888dfa1f3b93c405f566faa6ffab426eb4bb8af",
+      "md5": "BpeRcL5sp7UjA/raaxjMHA==",
+      "gcs_key": "v1/sha256/da17316eed959a6f579701877888dfa1f3b93c405f566faa6ffab426eb4bb8af",
+      "gcs_generation": "1797145994476741"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-25-daily-doses.png",
+      "group": "book5-source-png",
+      "size": 851978,
+      "sha256": "0f57350a7bcb82ed65a08bc5f854645a5a61a345befd9db4ed25bd717c361b56",
+      "md5": "UVHzFArZ0OLk637E5L6hlg==",
+      "gcs_key": "v1/sha256/0f57350a7bcb82ed65a08bc5f854645a5a61a345befd9db4ed25bd717c361b56",
+      "gcs_generation": "1797146003605377"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/fig26-26-sickness-scale.png",
+      "group": "book5-source-png",
+      "size": 354690,
+      "sha256": "42348f0a999b892c7483e1423783f1736941e8618257a2221be9f4c59e33536c",
+      "md5": "JMCq/YL8bNZVy+sco+18gg==",
+      "gcs_key": "v1/sha256/42348f0a999b892c7483e1423783f1736941e8618257a2221be9f4c59e33536c",
+      "gcs_generation": "1797145999941481"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/mistakes-background.png",
+      "group": "book5-source-png",
+      "size": 224132,
+      "sha256": "079671e3c0f77b54c94384b7436998b4633e5c0afbae39ad084ae9c15d966844",
+      "md5": "1f4ohHCZFTCFW7vlS+ld8g==",
+      "gcs_key": "v1/sha256/079671e3c0f77b54c94384b7436998b4633e5c0afbae39ad084ae9c15d966844",
+      "gcs_generation": "1797146001942540"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/mistakes-long-half-life.png",
+      "group": "book5-source-png",
+      "size": 263355,
+      "sha256": "820235071cdb70e23acd67e82543576779d29495b94ffa5d826973e97c95729e",
+      "md5": "SYn1oHkE/d2Ehl5WnTMoCw==",
+      "gcs_key": "v1/sha256/820235071cdb70e23acd67e82543576779d29495b94ffa5d826973e97c95729e",
+      "gcs_generation": "1797146005634467"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/mistakes-nuclei-remain.png",
+      "group": "book5-source-png",
+      "size": 338085,
+      "sha256": "d78167b6dfe8ee5c2c0381c8838813eaf660864b75f74f13327661e681323460",
+      "md5": "Jj9Yn7q/9Y2syi4Mv4jf6Q==",
+      "gcs_key": "v1/sha256/d78167b6dfe8ee5c2c0381c8838813eaf660864b75f74f13327661e681323460",
+      "gcs_generation": "1797146006522024"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/summary-exponential.png",
+      "group": "book5-source-png",
+      "size": 149725,
+      "sha256": "2cdad29f9d3ec1c780b18baf5ad7445838a351cb4277d3a3be83ec623573a586",
+      "md5": "Z3s9j/bKOAkHJhbW8wm10Q==",
+      "gcs_key": "v1/sha256/2cdad29f9d3ec1c780b18baf5ad7445838a351cb4277d3a3be83ec623573a586",
+      "gcs_generation": "1797146007719288"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/summary-half-life-curve.png",
+      "group": "book5-source-png",
+      "size": 172370,
+      "sha256": "f7c71dea1cf38d9109b5e3d71ee27ed1451da2b8a53b62f05dd3c54e075e5d34",
+      "md5": "tJ5YTCy4M6BabHrPlwFD7w==",
+      "gcs_key": "v1/sha256/f7c71dea1cf38d9109b5e3d71ee27ed1451da2b8a53b62f05dd3c54e075e5d34",
+      "gcs_generation": "1797146009150888"
+    },
+    {
+      "path": "paper2notes/notes/_source/book5-ch02/images/table26-02-half-lives-elapsed.png",
+      "group": "book5-source-png",
+      "size": 224506,
+      "sha256": "4548bcbe2cf74695614ccba866d469fc116004c09dc2efdff3ad5929cfdb2b67",
+      "md5": "f0xk/0Xgc+wV7jTc0TdS8g==",
+      "gcs_key": "v1/sha256/4548bcbe2cf74695614ccba866d469fc116004c09dc2efdff3ad5929cfdb2b67",
+      "gcs_generation": "1797146012251748"
+    }
+  ]
+}

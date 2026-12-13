@@ -19,6 +19,10 @@ paper2notes/dse-classified/
 paper2notes/notes/_local/
 paper2notes/notes/**/_local/
 paper2notes/notes/_source/**/_scratch/
+# Private Book 5 textbook source PNGs (restored from private GCS via
+# paper2db/scripts/fetch_private_originals.py; keep INDEX.md and Markdown tracked)
+paper2notes/notes/_source/book5-ch01/images/*.png
+paper2notes/notes/_source/book5-ch02/images/*.png
 # Public DSE and QB crops materialized at build/dev time from GCS
 # (tracked manifest: paper2notes/assets/public-crops.manifest.json; keep notes/dse/availability.json tracked)
 paper2notes/notes/qb/crops/
@@ -32,10 +36,16 @@ paper2notes/bk4-*.png
 # Generated question-to-notes serving projection
 paper2notes/notes/question-notes/passages.json
 
-# paper2db generated
+# paper2db generated and private source originals
 paper2db/.venv/
 paper2db/__pycache__/
 paper2db/*.pyc
+# Private HKDSE original exam PDFs (restored from private GCS via
+# paper2db/scripts/fetch_private_originals.py; keep paper2db/paper/performance/*.md tracked)
+paper2db/paper/ans/*.pdf
+paper2db/paper/lq/*.pdf
+paper2db/paper/mc/*.pdf
+paper2db/paper/performance/*.pdf
 paper2db/qb/
 paper2db/qb-pdf/
 paper2db/qb-web-ui-staging/

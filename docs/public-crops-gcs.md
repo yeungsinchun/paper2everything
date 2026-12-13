@@ -72,7 +72,7 @@ No excluded asset is placed in `assets[]`, baked into the Cloud Run image, or de
 | Excluded group | Location | Count | GCS bucket | Status & retention recommendation |
 |---|---|---:|---|---|
 | Publisher QB originals | `paper2db/qb/`, `paper2db/qb-pdf/` (gitignored) | 0 tracked, 0 in GCS | None | Already absent from Git and GCS; keep local-only. |
-| Private DSE source exam PDFs | `paper2db/paper/{mc,lq,ans}/*.pdf` | 63 files (63 unique) | `p2e-originals-152505675251` | Preserved in place; never bake into public image. Retain in private originals bucket unless explicitly approved for disposal. |
+| Private source originals (DSE exam PDFs and Book 5 `_source` PNGs) | `paper2db/paper/{ans,lq,mc,performance}/*.pdf` (63), `paper2notes/notes/_source/book5-ch0{1,2}/images/*.png` (54) — gitignored | 117 files (117 unique) | `p2e-originals-152505675251` | Removed from Git and restored on demand via `paper2db/scripts/fetch_private_originals.py` from `paper2db/metadata/private-originals.manifest.json`. Bucket is versioned with no `paper2notes-deployer` access; never add to `public-crops.manifest.json` or bake into the public image. |
 | Unpublished QB / DSE staging | `paper2db/qb-web-ui-staging/**` | 9,424 binary paths (9,029 unique: 277 shared with public build, 8,752 storage-only) | `p2e-derived-152505675251` | Preserved in the private derived bucket. A read-only comparison verified object names, byte lengths and MD5 for the removed Git crops. See [local crop staging](../paper2db/README.md#local-crop-staging) for catalog retention and fetching. Do not add private staging crops to the website manifest. No objects are deleted. |
 
 ## Paper 2 Electives (E01–E04) Delivery Contract

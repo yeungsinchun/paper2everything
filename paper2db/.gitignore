@@ -27,6 +27,13 @@ tests/sections/
 qb/
 qb-pdf/
 
+# Private HKDSE original exam PDFs (restored from private GCS via
+# scripts/fetch_private_originals.py; keep paper/performance/*.md tracked)
+/paper/ans/*.pdf
+/paper/lq/*.pdf
+/paper/mc/*.pdf
+/paper/performance/*.pdf
+
 # Local staging for crop generation; the metadata catalog is tracked separately.
 /qb-web-ui-staging/
 
