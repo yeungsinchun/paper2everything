@@ -42,14 +42,14 @@ The verifier matches each elective publisher path to its question and role.
 [In-book practice](../paper2notes/layout/README.md#in-book-practice) uses publisher images only from the Book 5 banks in `assets[]`.
 A publisher entry in the public index does not authorize publication of its images.
 
-### Live Bucket Census (2026-12-11 UTC)
+### Private Additions After the Migration Snapshot (2026-12-11 UTC)
 
-The manifest's `storage_coverage` records 11,089 verified unique objects as the historical migration snapshot. A later census of the same bucket counts 11,207 unique objects. The 1,748 unique objects of the published Paper 1 and Book 5 selection (`assets[]`) are unchanged. The other 9,459 objects lie outside that selection: 589 are the published Paper 2 question and context parts (`planned_electives.items[]`), and 8,870 are private-only.
+`storage_coverage` in the [manifest](../paper2notes/assets/public-crops.manifest.json) owns the bucket object counts and the split between the approved public website build and private-only storage. Its migration snapshot predates two later batches of private objects:
 
-- **Private catalog repairs (+74 objects, 1,858,287 bytes):** the 72 `dse-mc/crops/sap/*` question images for the sample paper plus `qb/crops/PHY15013104.png` and its answer crop. `paper2db/metadata/qb-catalog/crop-sha256.json` records all 74 fingerprints.
-- **Private Paper 2 marking-scheme image parts (+44 objects, 17,161,490 bytes):** image parts for 42 marking-scheme sets, added after the migration snapshot. The 14 verified E02 schemes remain excluded. This census counts the stored parts only; it does not record scheme provenance.
+- **Private catalog repairs (+74 objects, 1,858,287 bytes):** the 72 `dse-mc/crops/sap/*` question images for the sample paper (36 PNG + 36 WebP) plus `qb/crops/PHY15013104.png` and its answer crop. `paper2db/metadata/qb-catalog/crop-sha256.json` records all 74 fingerprints.
+- **Private Paper 2 marking-scheme image parts (+44 objects, 17,161,490 bytes):** image parts for 42 marking-scheme sets. The 14 verified E02 schemes remain excluded. This counts the stored parts only; it does not record scheme provenance.
 
-Each added object was created create-only and verified by full generation-pinned readback of its bytes, SHA-256, size and MD5. These additions change no retention policy and no public manifest or allowlist entry.
+Each added object was created create-only and verified by full generation-pinned readback of its bytes, SHA-256, size and MD5. These additions change no published selection in the manifest, no retention policy and no allowlist entry.
 
 ### Complete QB banks in storage (excluding the separate reviewed WebP subset)
 
