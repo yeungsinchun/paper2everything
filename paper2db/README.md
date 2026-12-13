@@ -13,7 +13,7 @@ pip install -r requirements.txt
 ./pipeline
 ```
 
-That command builds the past-paper banks from `paper/`, then runs the QB question-bank stages when a QB DOCX source tree is available. Generated artifacts are gitignored; the tracked inputs are listed below. The past-paper stages pause at review gates (MC anchors, optional LQ crops, uncertain classifications). Pass `--yes` to print the same paths without waiting for Enter.
+That command builds the past-paper banks from `paper/`, then runs the QB question-bank stages when a QB DOCX source tree is available. The source PDFs are gitignored private originals, so restore them first (see [Private source originals](#private-source-originals)); a stage that finds none stops with the restore command. Generated artifacts are gitignored; the tracked inputs are listed below. The past-paper stages pause at review gates (MC anchors, optional LQ crops, uncertain classifications). Pass `--yes` to print the same paths without waiting for Enter.
 
 ```bash
 ./pipeline --years 2025          # one year
@@ -48,9 +48,11 @@ python3 scripts/fetch_private_originals.py --group exam-ans-pdf
 python3 scripts/fetch_private_originals.py 'paper2db/paper/mc/2025*.pdf'
 ```
 
+Downloads need read access to the private bucket: an authorized `gcloud` login, or `GOOGLE_OAUTH_ACCESS_TOKEN` with that access. `--check-manifest` and `--verify-only` need no cloud credentials.
+
 `scripts/fetch_private_originals.py` reads the tracked manifest `metadata/private-originals.manifest.json`, checks every target before downloading, refuses to overwrite inconsistent local bytes or follow symlinks, pins every download to its verified `gcs_generation`, and verifies exact size, SHA-256, and MD5 before atomically publishing new files. Re-running it when local bytes already match makes zero cloud requests.
 
-A past-paper stage stops with the same restore command when its `paper/` source directory holds no PDFs, rather than silently doing nothing. `--years` or `--from` that filters every paper out of a populated directory still exits 0.
+A past-paper stage stops with the same restore command when its `paper/` source directory holds no PDFs, rather than silently doing nothing. A `--years` filter that leaves no paper in a populated directory still exits 0.
 
 ## Regenerating `tests/reconstructed/` and `tests/sections/`
 

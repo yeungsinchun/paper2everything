@@ -69,7 +69,7 @@ paper2everything/
 | LibreOffice (headless `soffice`), `pdftoppm` | QB stages | QB DOCX to PDF only |
 | Node.js 20 | `build-books.mjs`, `ci-check.mjs`, footer injection, audit harness | |
 | Python 3.9+ (`python3`) | notes preview, passage publication and the anchor check in `ci-check.mjs` | standard library only |
-| Docker, gcloud | Cloud Run deploy | maintainers only |
+| Docker, gcloud | Cloud Run deploy; restoring the private exam originals (a `gcloud` login or read-only `GOOGLE_OAUTH_ACCESS_TOKEN`) | deploy is maintainers only |
 | LLM API key (`LLM_API_KEY`, `OPENAI_API_KEY` or `TOGETHER_API_KEY`) | classifying years missing from tracked metadata | optional; tracked metadata is replayed first, keyword classifiers are the fallback |
 
 ## Quick start

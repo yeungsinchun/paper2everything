@@ -2,6 +2,8 @@
 
 Crops from `active-physics/Book 5.pdf` (Chapter 25 only). Page = printed page on the scan (PDF page + 3). Source scans are ~72 ppi; crops are 3x upscales for later redraw, not publication masters.
 
+These PNGs are gitignored private originals. Restore them with `python3 paper2db/scripts/fetch_private_originals.py --group book5-source-png` (see [private source originals](../../../../../paper2db/README.md#private-source-originals)).
+
 Prefer redrawing these as diagrams / animation in the HTML notes. Photos of people, ads, and uranium ore were skipped.
 
 | File | Printed p. | Caption / topic | Notes use |
