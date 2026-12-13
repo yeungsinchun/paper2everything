@@ -31,9 +31,10 @@ const ROOT = rootFlag !== -1 && process.argv[rootFlag + 1] ? resolve(process.arg
 const NOTES = join(ROOT, "notes");
 const SKIP = new Set(["_local", "vendor", "lib", "crops", "css", "data", "js"]);
 
-/* Papers the answer store has no answer for. Their slides are reported as
-   informational, not as a defect: checks.js tells the student the key is
-   unavailable instead of leaving a dead tile. */
+/* Slides with no published quizKeys entry. They are reported as informational,
+   not as a defect: checks.js tells the student the key is unavailable instead
+   of leaving a dead tile. The `_comment` in quiz-keys-unavailable.json owns
+   which slides qualify and why the store may still hold a derived option. */
 const UNAVAILABLE = new Set(
   Object.keys(
     JSON.parse(readFileSync(join(ROOT, "scripts", "checks", "quiz-keys-unavailable.json"), "utf8")).papers || {},
@@ -242,9 +243,9 @@ function audit(file) {
     dseMc += 1;
     const key = keys[id];
     if (!key) {
-      /* No key: either the answer store has no answer for this paper (known
-         gap, listed in scripts/checks/quiz-keys-unavailable.json) or a key is
-         missing and the slide is dead weight on a live page. */
+      /* No key: either the slide is a known key gap (listed in
+         scripts/checks/quiz-keys-unavailable.json) or a key is missing and the
+         slide is dead weight on a live page. */
       if (UNAVAILABLE.has(id)) {
         informational.push({ kind: "dse-mc-key-unavailable", detail: `slide ${id} has no answer in the store; the page says so on pick` });
       } else {

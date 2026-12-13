@@ -53,7 +53,7 @@ Each added object was created create-only and verified by full generation-pinned
 
 ### Complete QB banks in storage (excluding the separate reviewed WebP subset)
 
-The table covers complete banks only: all **46 QB banks** (7,694 PNG files: 3,847 question + 3,847 answer crops, 266.51 MB) are verified in `p2e-derived-152505675251`. The site publishes complete banks for Book 5 and only the separately approved `elective_publisher[]` selection for Books 6–9. The other banks' staging PNGs remain private, and the private objects back neither a published page nor a build input.
+The table covers complete banks only: all **46 QB banks** (7,694 PNG files: 3,847 question + 3,847 answer crops, 266.51 MB) are verified in `p2e-derived-152505675251`. The site publishes complete banks for Book 5 and only the separately approved `elective_publisher[]` selection for Books 6–9. The other banks' staging PNGs remain private and back no published page or build input.
 
 | Book | Banks | Stored files (Q + Ans) | Stored size | Published in website build? |
 |---|---:|---:|---:|---|
@@ -69,7 +69,7 @@ The table covers complete banks only: all **46 QB banks** (7,694 PNG files: 3,84
 | Book E4 (`QB_E401–E403`) | 3 | 376 (188 + 188) | 12.19 MB | No (storage only) |
 | **Total** | **46** | **7,694 (3,847 + 3,847)** | **266.51 MB** | **3 of 46 banks published (490 files)** |
 
-The table counts the current bucket contents. The manifest's `storage_coverage.qb_books` records the same inventory at its migration snapshot (7,692 files), which the two private `PHY15013104` crops do not update.
+The table counts the current bucket contents. The manifest's `storage_coverage.qb_books` records the same inventory at its migration snapshot (7,692 files, 266,276,134 bytes), which the two private `PHY15013104` crops do not update.
 
 ### Format and Duplicate Preservation
 
