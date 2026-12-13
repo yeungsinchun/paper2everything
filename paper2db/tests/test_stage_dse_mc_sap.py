@@ -1,13 +1,13 @@
-"""SAP sample-paper MC support: the tracked source and overrides must stage 36 crops.
+"""SAP sample-paper MC support: the declared source and tracked overrides must stage 36 crops.
 
 The DSE MC staging slice used to exclude `sap` because its question labels were
 not detectable by mc-anchors OCR. The tracked `scripts/overrides_sap.json`
 supplies all 36 anchors, so `stage_dse_mc.py` now stages `sap` too. These tests
 pin that support without committing the generated crops: they assert the source
-PDF and overrides are the tracked inputs, the override pages are within the
-source PDF, and - as an executable behavior test - that the source actually
-splits into 36 question crops which the staging optimization turns into 36 PNG
-+ 36 WebP images.
+PDF is a declared private original and the overrides are tracked, the override
+pages are within the source PDF, and - as an executable behavior test - that the
+source actually splits into 36 question crops which the staging optimization
+turns into 36 PNG + 36 WebP images.
 """
 from __future__ import annotations
 
@@ -38,6 +38,9 @@ def load_module(name: str, path: Path):
 
 
 stage = load_module("stage_dse_mc", ROOT / "scripts" / "stage_dse_mc.py")
+original_restore = load_module(
+    "fetch_private_originals", ROOT / "scripts" / "fetch_private_originals.py"
+)
 
 
 class SapStageSupportTests(unittest.TestCase):
@@ -46,8 +49,15 @@ class SapStageSupportTests(unittest.TestCase):
         self.assertEqual(stage.source_pdf("pp"), "paper/mc/ppp1a.pdf")
         self.assertEqual(stage.source_pdf("2024"), "paper/mc/2024p1a.pdf")
 
-    def test_sap_source_pdf_is_tracked(self) -> None:
-        self.assertTrue((ROOT / stage.source_pdf("sap")).is_file())
+    def test_sap_source_pdf_is_a_declared_private_original(self) -> None:
+        manifest = original_restore.load_manifest(original_restore.DEFAULT_MANIFEST)
+        self.assertEqual(original_restore.validate_manifest(manifest), [])
+        rel_path = f"paper2db/{stage.source_pdf('sap')}"
+        [entry] = original_restore.select_entries(manifest, [rel_path])
+        self.assertEqual(entry["path"], rel_path)
+        self.assertEqual(entry["group"], "exam-mc-pdf")
+        self.assertGreater(int(entry["gcs_generation"]), 0)
+        self.assertRegex(entry["sha256"], r"^[0-9a-f]{64}$")
 
     def test_sap_overrides_cover_all_36_questions(self) -> None:
         overrides = json.loads(
