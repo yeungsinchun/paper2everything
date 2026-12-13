@@ -25,14 +25,17 @@ class PipelineOriginalsGuardTests(unittest.TestCase):
     def setUp(self) -> None:
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.root = Path(tmp.name).resolve()
         self.script = self.root / "pipeline"
         shutil.copyfile(PIPELINE, self.script)
+        self.restore_script = self.root / "scripts" / "fetch_private_originals.py"
+        self.restore_script.parent.mkdir()
+        shutil.copyfile(REPO / "paper2db" / "scripts" / "fetch_private_originals.py", self.restore_script)
 
     def run_stage(self, stage: str, *args: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [sys.executable, str(self.script), "--only", stage, *args],
-            cwd=self.root,
+            cwd=REPO,
             capture_output=True,
             text=True,
             check=False,
@@ -45,7 +48,7 @@ class PipelineOriginalsGuardTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn("Missing source PDFs", result.stderr)
                 self.assertIn(
-                    f"scripts/fetch_private_originals.py --group {group}",
+                    f"python3 {self.restore_script} --group {group}",
                     result.stderr,
                 )
 

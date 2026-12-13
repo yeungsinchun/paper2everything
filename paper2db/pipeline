@@ -79,7 +79,7 @@ def require_source_pdfs(directory: Path, group: str) -> None:
         return
     raise SystemExit(
         f"Missing source PDFs under {directory}. "
-        f"Restore private originals with: python3 scripts/fetch_private_originals.py --group {group}"
+        f"Restore private originals with: python3 {ROOT / 'scripts' / 'fetch_private_originals.py'} --group {group}"
     )
 
 
