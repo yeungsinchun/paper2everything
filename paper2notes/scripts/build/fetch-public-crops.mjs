@@ -43,7 +43,7 @@ import {
 } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { paper2Delivery, publisherDelivery } from './paper2-delivery.mjs';
+import { paper2Delivery, paper2ImageUrl, publisherDelivery } from './paper2-delivery.mjs';
 export { paper2Delivery, publisherDelivery };
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -378,7 +378,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   if (hasPaper2) {
     try {
       electiveAssets = paper2Delivery(manifest, metadataDir).assets;
-      const published = new Set(electiveAssets.map(a => a.notes_path));
+      const published = new Set(electiveAssets.map(paper2ImageUrl));
       if (assets.some(a => a.notes_path?.startsWith('dse/p2/'))) errors.push('Paper 2 paths must come only from verified parts');
       if (existsSync(catalogPath)) {
         const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));

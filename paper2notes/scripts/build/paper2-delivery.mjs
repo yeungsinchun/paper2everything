@@ -46,6 +46,10 @@ export function publisherDelivery(manifest, items) {
   return assets;
 }
 
+export function paper2ImageUrl({ notes_path, sha256 }) {
+  return notes_path === 'dse/p2/E02/2023-B-MC-2.1-1.png' ? `${notes_path}?v=${sha256}` : notes_path;
+}
+
 // Use the same verified join for the fetcher, lesson builder and question bank.
 // Do not infer publication from bucket membership, or use answer records as crops.
 export function paper2Delivery(manifest, metadataDir) {
@@ -72,8 +76,9 @@ export function paper2Delivery(manifest, metadataDir) {
     parts.delete(key);
     hashes.add(it.encoded_sha256);
     const path = `dse/p2/${it.elective}/${source.id}-${part}.png`;
-    assets.push({ ...it, sha256: it.encoded_sha256, notes_path: path, path: `paper2notes/notes/${path}` });
-    return { path, width: it.width, height: it.height, sourceId: source.id, role: it.role, part };
+    const asset = { ...it, sha256: it.encoded_sha256, notes_path: path, path: `paper2notes/notes/${path}` };
+    assets.push(asset);
+    return { path: paper2ImageUrl(asset), width: it.width, height: it.height, sourceId: source.id, role: it.role, part };
   }
   for (const entry of index.electives) {
     if (!/^e0[1-4]_[a-z_]+\.json$/.test(entry.file)) throw new Error('Unexpected classification file');

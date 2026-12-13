@@ -220,6 +220,20 @@ test('Book 5 and Paper 1 resolve images under /qb/, not at the elective site pat
   } finally { rmSync(notesDir, { recursive: true, force: true }); }
 });
 
+test('elective catalog rejects the cached, unversioned Atomic World scan', () => {
+  const notesDir = mkdtempSync(join(tmpdir(), 'paper2-catalog-'));
+  try {
+    const file = 'qb/data/electives.json';
+    const catalog = JSON.parse(readFileSync(join(PAPER2NOTES_ROOT, 'notes', file)));
+    const scan = catalog.dse.find(q => q.id === '2023-B-MC-2.1').crops[0];
+    scan.path = 'dse/p2/E02/2023-B-MC-2.1-1.png';
+    mkdirSync(join(notesDir, 'qb/data'), { recursive: true });
+    writeFileSync(join(notesDir, file), JSON.stringify(catalog));
+    const { errors } = validateManifest({ notesDir });
+    assert.ok(errors.some(error => error.includes('Paper 2 catalog')));
+  } finally { rmSync(notesDir, { recursive: true, force: true }); }
+});
+
 test('elective catalog cannot swap publisher owners or omit a reviewed supplement', () => {
   const notesDir = mkdtempSync(join(tmpdir(), 'publisher-catalog-'));
   try {

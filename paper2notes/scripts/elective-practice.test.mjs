@@ -99,7 +99,8 @@ test('one shared catalog covers all four papers, orders shared context before qu
   assert.deepEqual(catalog, layout.electivePractice.catalog);
   assert.equal(new Set(catalog.dse.map(q => q.id)).size, 576);
   assert.equal(new Set(catalog.dse.map(q => q.canonical_id)).size, 576);
-  assert.equal(new Set(catalog.dse.flatMap(q => q.crops.map(c => c.path))).size, 589);
+  const urls = new Set(catalog.dse.flatMap(q => q.crops.map(c => c.path)));
+  assert.equal(urls.size, 589);
   assert.deepEqual(catalog.dse.filter(q => !q.routes.length).map(q => q.id), ['2018-B-MC-2.8']);
   assert.ok(!Object.hasOwn(catalog, 'schemes'));
   const approved = new Map(Object.entries(keys.E02).flatMap(([year, { mcKeys }]) =>
@@ -126,9 +127,16 @@ test('one shared catalog covers all four papers, orders shared context before qu
   const restored = catalog.dse.find(q => q.id === '2023-B-MC-2.1');
   assert.equal(restored.note, '');
   assert.deepEqual(restored.crops.map(c => [c.width, c.height]), [[1231, 353]]);
-  const scan = loadManifest().manifest.planned_electives.items.find(it => it.source_id === restored.id);
+  const { manifest } = loadManifest();
+  const scan = manifest.planned_electives.items.find(it => it.source_id === restored.id);
   assert.equal(scan.image_rgb_sha256, '655ed266172222e514cca34088620670ccffb8eb984a56d2ad8db9335dcf09f9');
   assert.equal(scan.encoded_sha256, '15c667f9a311f5c035b1642ba1f320a48d5e98e533a1a5cd2f93f7265bb0d5b9');
+  const original = 'dse/p2/E02/2023-B-MC-2.1-1.png';
+  const corrected = `${original}?v=${scan.encoded_sha256}`;
+  assert.equal(restored.crops[0].path, corrected);
+  assert.deepEqual([...urls].filter(url => url.includes('?')), [corrected]);
+  const { assets } = paper2Delivery(manifest, metadata);
+  assert.deepEqual(new Set(assets.map(a => a.notes_path)), new Set([...urls].map(url => url.split('?')[0])));
 });
 
 test('each lesson renders the complete ordered selection, scoped grading and no unapproved DSE answers', () => {
@@ -158,7 +166,9 @@ test('each lesson renders the complete ordered selection, scoped grading and no 
       }
       for (const q of items) {
         const slide = articles.find(m => m[1] === `paper2-${q.id}`)[0];
-        assert.deepEqual([...slide.matchAll(/<img src="\.\.\/\.\.\/([^"]+)"/g)].map(m => m[1]), q.crops.map(c => c.path));
+        for (const ref of [/<img src="\.\.\/\.\.\/([^"]+)"/g, /<a href="\.\.\/\.\.\/([^"]+)"/g]) {
+          assert.deepEqual([...slide.matchAll(ref)].map(m => m[1]), q.crops.map(c => c.path));
+        }
         assert.equal(slide.match(/data-quiz-answer="([A-D])"/)?.[1], q.key, q.id);
         assert.equal(slide.includes('data-practice-scheme-gap'), !q.key, q.id);
         assert.doesNotMatch(slide, /<details/);
