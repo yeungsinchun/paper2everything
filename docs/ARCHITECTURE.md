@@ -397,7 +397,10 @@ book (Books 2 and 4) or per chapter (Book 5, on the shared scene kit).
 **A12. Dead or duplicated config left from the merge.** Nested
 `.github/workflows/` in paper2notes are copies that GitHub does not run.
 `paper2notes/.dockerignore` is unused (the root one applies).
-`paper2db/.no-mistakes.yaml` is nested with no root equivalent. Three
+A root `.no-mistakes.yaml` declares `no_ci: true`: the repository has no
+pull-request checks. The tool honors that declaration only from the trusted
+default branch, and it never waives a registered check.
+`paper2db/.no-mistakes.yaml` stays as the nested override. Three
 `.gitignore` files overlap. Both `deploy.sh` and the Dockerfile require the monorepo context.
 
 **A13. No automated checks remain.** The repository has no automated check or
