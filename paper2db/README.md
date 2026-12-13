@@ -169,6 +169,8 @@ Run `check` locally; it needs only the standard library. It validates records, k
 .venv/bin/python -m unittest discover -s tests   # seconds; needs no build
 ```
 
+Discovery checks published Paper 1B answers and warnings against the website manifest. If `paper2notes/notes/qb/crops/dse-lq/` exists, discovery also checks all ten 2025 Q3–Q12 WebPs. After [fetching the website crops](../docs/public-crops-gcs.md#local-developer-preview), run `.venv/bin/python tests/test_published_lq_answers_2025.py` from `paper2db/`. This command requires all ten files, even if the directory is missing. It compares their bytes with the manifest, shared copies with each other and decoded pixels with the source PDF.
+
 The suite runs against fixtures (`tests/fixtures/lq_ocr/`, temp trees) and covers the Book 5 listing rule, the reconstructed layout joiner, the upright section-PDF packing, QB extraction and the Paper 2 classification contract (`validate_p2_classifications.py`). Tests that inspect generated banks (`tests/sections/`, `tests/reconstructed/`) skip until `./pipeline` has built them. A full rebuild, especially QB conversion and OCR, can take much longer than the fixture suite. For past-paper evidence, build one track - e.g. `./pipeline --only lq-pages,lq-crops,lq-answers,classify-lq,keys,section-pdfs --yes` for the LQ banks (`section-pdfs` needs `keys`) - or one year with `--years`.
 
 ## Quality bar

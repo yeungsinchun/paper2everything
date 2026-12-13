@@ -74,7 +74,8 @@ paper2everything/
 
 ## Quick start
 
-**Preview the notes** (no install for text and navigation). For practice images, follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview).
+**Preview the notes** (no install for text and navigation).
+Follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview) for past papers across all books and approved publisher images in Books 5–9.
 
 ```bash
 node paper2notes/scripts/build-books.mjs
@@ -85,7 +86,7 @@ python3 -m http.server --directory paper2notes/notes 8000
 # http://localhost:8000/book5/ch01-radiation-and-radioactivity/
 ```
 
-Open [the question bank](http://localhost:8000/qb/) and search Book 5 QB for `PHY15033101`.
+Open [the question bank](http://localhost:8000/qb/#qb) and search **Question-bank sets** for `PHY15033101`.
 Choose **Explain with notes** to read the linked definition without leaving the question.
 
 **Practice an elective (Books 6–9).** Open a chapter and choose **Paper 2 questions** or **Question-bank sets**.
@@ -154,7 +155,7 @@ See [elective practice](docs/elective-exam-practice.md) for the reviewed selecti
 | `paper2db/scripts/overrides_*.json`, `answer_key_overrides.json` | `paper2db/qb/`, `paper2db/qb-pdf/` |
 | `paper2db/tests/reconstructed/lq/*/starts.json`, `paper2db/tests/reconstructed/lq/*/ans_starts.json` | `paper2notes/notes/**/_local/` |
 | `paper2db/metadata/qb-catalog/` ([catalog update and crop fetch commands](paper2db/README.md#local-crop-staging)) | `paper2db/qb-web-ui-staging/`, `.audit/` harness output |
-| `paper2notes/assets/public-crops.manifest.json` (see [crops delivery contract](docs/public-crops-gcs.md)) | `paper2notes/notes/dse/{mc,lq,p2}/` and `paper2notes/notes/qb/crops/**` crops fetched by `fetch-public-crops.mjs` (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) |
+| `paper2notes/assets/public-crops.manifest.json` (see [crops delivery contract](docs/public-crops-gcs.md)) | `paper2notes/notes/dse/{mc,lq,p2}/`, `paper2notes/notes/qb/crops/` and `paper2notes/notes/practice/electives/crops/` images fetched by `fetch-public-crops.mjs` (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) |
 | [Reviewed notes references](docs/QUESTION_NOTES.md#one-canonical-store-and-one-producer) | `paper2notes/notes/question-notes/passages.json` |
 | `paper2notes/scripts/checks/leak/` (`fingerprints.v1.json.gz` + `baseline.json`) | |
 

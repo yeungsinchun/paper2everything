@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, cpSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { loadLayout, renderPage, project, notesDir } from './build-books.mjs';
 import { loadElectivePractice, verifyPublisherImages } from './render-elective-practice.mjs';
-import { loadManifest, paper2Delivery, verifyMaterialized } from './build/fetch-public-crops.mjs';
+import { loadManifest, paper2Delivery, publisherDelivery, verifyMaterialized } from './build/fetch-public-crops.mjs';
 
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
 const db = join(project, '../paper2db/metadata');
@@ -18,7 +18,9 @@ const keys = json(join(practice, 'verified-mc-keys.json'));
 const layout = loadLayout();
 const { pages, navigation } = layout;
 const books = json(join(metadata, 'index.json')).electives.map(e => json(join(metadata, e.file)));
-const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex');
+const hash = data => createHash('sha256').update(data).digest('hex');
+const publisher = publisherDelivery(loadManifest().manifest, reviewed.items);
+const published = new Map(publisher.map(a => [a.notes_path, a.sha256]));
 
 test('all reviewed QB scans, keys and warnings retain their source and only their approved lessons', () => {
   const digests = json(join(db, 'qb-catalog/crop-sha256.json'));
@@ -42,26 +44,48 @@ test('all reviewed QB scans, keys and warnings retain their source and only thei
       assert.equal(q[kind], image.published);
       assert.equal(image.source, `paper2db/qb-web-ui-staging/qb/${source.images[kind][0]}`);
       assert.equal(digests[`qb/${source.images[kind][0]}`], image.sourceSha256);
-      assert.equal(hash(join(notesDir, q[kind])), image.sha256);
+      assert.equal(published.get(q[kind]), image.sha256);
     }
-    if (row.supplement) assert.equal(hash(join(notesDir, q.supplement.path)), row.supplement.sha256);
+    if (row.supplement) assert.equal(published.get(q.supplement.path), row.supplement.sha256);
+  }
+});
+
+test('publisher delivery matches the reviewed path, owner, role, size and SHA-256 inventory', () => {
+  const header = 'repository_path\titem_id\trole\tbytes\tsha256\n';
+  const rows = publisher.map(a => [a.path, a.id, a.role, a.size, a.sha256].join('\t') + '\n');
+  assert.equal(hash(header + rows.join('')), '45bd71606d51ca963d9372f22ae8b5a69a60473d43d2a015d69d0d4f8cf68c20');
+  const { manifest: wrongBucket } = loadManifest();
+  wrongBucket.gcs.bucket = 'unapproved';
+  assert.throws(() => publisherDelivery(wrongBucket, reviewed.items), /storage location/);
+  for (const corrupt of [a => a.pop(), a => a[1] = a[0], a => a[0].notes_path = '../extra.webp',
+    a => a[0].sha256 = 'a'.repeat(64), a => a[0].gcs_key = a[1].gcs_key, a => delete a[0].gcs_generation,
+    a => a[0].gcs_generation = '0', a => a[0].size = 0, a => a[0].md5 = '']) {
+    const { manifest } = loadManifest();
+    corrupt(manifest.elective_publisher);
+    assert.throws(() => publisherDelivery(manifest, reviewed.items), /publisher/);
   }
 });
 
 test('the build rejects altered publisher images, extra files and unapproved answer data', () => {
   const dir = mkdtempSync(join(tmpdir(), 'elective-publication-'));
   try {
-    cpSync(join(notesDir, 'practice'), join(dir, 'practice'), { recursive: true });
-    verifyPublisherImages(reviewed.items, dir);
-    const stem = Object.values(reviewed.items)[0].images.stem.published;
+    const stem = publisher[0].notes_path;
+    const fixture = [{ notes_path: stem, sha256: hash('sample') }];
+    mkdirSync(join(dir, 'practice/electives/crops'), { recursive: true });
+    assert.throws(() => verifyPublisherImages(fixture, dir), /Missing elective image/);
+    writeFileSync(join(dir, stem), 'sample');
+    verifyPublisherImages(fixture, dir);
     writeFileSync(join(dir, stem), 'different bytes');
-    assert.throws(() => verifyPublisherImages(reviewed.items, dir), /Unapproved elective image/);
-    cpSync(join(notesDir, stem), join(dir, stem));
+    assert.throws(() => verifyPublisherImages(fixture, dir), /Unapproved elective image/);
+    writeFileSync(join(dir, stem), 'sample');
     writeFileSync(join(dir, 'practice/electives/extra.webp'), 'not reviewed');
-    assert.throws(() => verifyPublisherImages(reviewed.items, dir), /extra\.webp/);
-    const extra = join(dir, 'dse/p2/E01/extra.png');
-    cpSync(join(notesDir, stem), extra);
-    assert.ok(verifyMaterialized({ notesDir: dir }).errors.includes('Unapproved Paper 2 asset: dse/p2/E01/extra.png'));
+    assert.throws(() => verifyPublisherImages(fixture, dir), /extra\.webp/);
+    cpSync(join(dir, stem), join(dir, 'dse/p2/E01/extra.png'));
+    const { errors } = verifyMaterialized({ notesDir: dir });
+    assert.ok(errors.includes('Unapproved Paper 2 asset: dse/p2/E01/extra.png'));
+    assert.ok(errors.includes('Unapproved publisher asset: practice/electives/extra.webp'));
+    assert.ok(errors.some(e => e.startsWith(`${stem}: size mismatch`)));
+    assert.ok(errors.includes(`${publisher[1].notes_path}: missing`));
     cpSync(join(practice, 'electives.json'), join(dir, 'electives.json'));
     for (const invalid of [{ ...keys, E01: keys.E02 }, { E02: { ...keys.E02, 2026: keys.E02[2025] } },
       { E02: { ...keys.E02, 2025: { ...keys.E02[2025], path: 'private.png' } } }]) {
@@ -75,7 +99,8 @@ test('one shared catalog covers all four papers, orders shared context before qu
   assert.deepEqual(catalog, layout.electivePractice.catalog);
   assert.equal(new Set(catalog.dse.map(q => q.id)).size, 576);
   assert.equal(new Set(catalog.dse.map(q => q.canonical_id)).size, 576);
-  assert.equal(new Set(catalog.dse.flatMap(q => q.crops.map(c => c.path))).size, 589);
+  const urls = new Set(catalog.dse.flatMap(q => q.crops.map(c => c.path)));
+  assert.equal(urls.size, 589);
   assert.deepEqual(catalog.dse.filter(q => !q.routes.length).map(q => q.id), ['2018-B-MC-2.8']);
   assert.ok(!Object.hasOwn(catalog, 'schemes'));
   const approved = new Map(Object.entries(keys.E02).flatMap(([year, { mcKeys }]) =>
@@ -99,7 +124,19 @@ test('one shared catalog covers all four papers, orders shared context before qu
     }
   }
   assert.match(catalog.dse.find(q => q.id === '2015-B-LQ-structured').note, /INCOMPLETE QUESTION/);
-  assert.match(catalog.dse.find(q => q.id === '2023-B-MC-2.1').note, /option D/);
+  const restored = catalog.dse.find(q => q.id === '2023-B-MC-2.1');
+  assert.equal(restored.note, '');
+  assert.deepEqual(restored.crops.map(c => [c.width, c.height]), [[1231, 353]]);
+  const { manifest } = loadManifest();
+  const scan = manifest.planned_electives.items.find(it => it.source_id === restored.id);
+  assert.equal(scan.image_rgb_sha256, '655ed266172222e514cca34088620670ccffb8eb984a56d2ad8db9335dcf09f9');
+  assert.equal(scan.encoded_sha256, '15c667f9a311f5c035b1642ba1f320a48d5e98e533a1a5cd2f93f7265bb0d5b9');
+  const original = 'dse/p2/E02/2023-B-MC-2.1-1.png';
+  const corrected = `${original}?v=${scan.encoded_sha256}`;
+  assert.equal(restored.crops[0].path, corrected);
+  assert.deepEqual([...urls].filter(url => url.includes('?')), [corrected]);
+  const { assets } = paper2Delivery(manifest, metadata);
+  assert.deepEqual(new Set(assets.map(a => a.notes_path)), new Set([...urls].map(url => url.split('?')[0])));
 });
 
 test('each lesson renders the complete ordered selection, scoped grading and no unapproved DSE answers', () => {
@@ -129,7 +166,9 @@ test('each lesson renders the complete ordered selection, scoped grading and no 
       }
       for (const q of items) {
         const slide = articles.find(m => m[1] === `paper2-${q.id}`)[0];
-        assert.deepEqual([...slide.matchAll(/<img src="\.\.\/\.\.\/([^"]+)"/g)].map(m => m[1]), q.crops.map(c => c.path));
+        for (const ref of [/<img src="\.\.\/\.\.\/([^"]+)"/g, /<a href="\.\.\/\.\.\/([^"]+)"/g]) {
+          assert.deepEqual([...slide.matchAll(ref)].map(m => m[1]), q.crops.map(c => c.path));
+        }
         assert.equal(slide.match(/data-quiz-answer="([A-D])"/)?.[1], q.key, q.id);
         assert.equal(slide.includes('data-practice-scheme-gap'), !q.key, q.id);
         assert.doesNotMatch(slide, /<details/);

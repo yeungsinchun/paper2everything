@@ -1,8 +1,6 @@
 # Public Crops Delivery via GCS (Cloud Run Build-Time Baking)
 
-The build fetches approved HKDSE scans, compiled section PDFs and Book 5 publisher images from the private derived bucket in `paper2notes-site`. It verifies each file against the SHA-256 manifest before building the static nginx image.
-
-The [reviewed elective publisher images](elective-exam-practice.md#where-to-edit) come from Git, not the bucket.
+The build fetches approved HKDSE scans, compiled section PDFs and publisher images for Books 5–9 from the private derived bucket in `paper2notes-site`. It verifies each file against the SHA-256 manifest before building the static nginx image.
 
 ## Storage Model and Access Boundary
 
@@ -17,38 +15,36 @@ The [reviewed elective publisher images](elective-exam-practice.md#where-to-edit
 | Manifest | `paper2notes/assets/public-crops.manifest.json` (schema `paper2notes.public-crops-manifest.v1`) |
 | Fetcher / verifier | `paper2notes/scripts/build/fetch-public-crops.mjs` |
 
-No live IAM change, separate managed folder, bucket modification, cloud deletion, or Git history rewrite is performed or proposed by this migration. Existing private bucket access and all current stored objects are preserved; the build combines `assets[]` with only the approved Paper 2 question and context records in the same manifest.
+No live IAM change, separate managed folder, bucket modification, cloud deletion, or Git history rewrite is performed or proposed by this migration. Existing private bucket access and all current stored objects are preserved; the build combines `assets[]` with only the approved Paper 2 parts and reviewed elective publisher images in the same manifest.
 
 ## Storage Coverage vs Approved Public Website Build
 
 See `storage_coverage` in the [manifest](../paper2notes/assets/public-crops.manifest.json) for private and public object counts.
 Run `node paper2notes/scripts/build/fetch-public-crops.mjs --check-manifest` for the combined path, object and byte totals.
 
-- `assets[]` and its `summary` describe the original Paper 1 and Book 5 selection below.
+- `assets[]` and its `summary` describe the published Paper 1 and Book 5 selection below.
 - `planned_electives.items[]` supplies the approved Paper 2 question and context PNGs under `notes/dse/p2/`.
-- The separate publisher selection does not authorize any additional staging objects.
+- `elective_publisher[]` lists the approved WebPs under `notes/practice/electives/crops/`: questions, long-question answers and a supplement. `publisherDelivery` checks each path and hash against the [reviewed selection](elective-exam-practice.md#where-to-edit). The [inventory checks](../paper2notes/scripts/public-crops.test.mjs) pin the file count and total bytes. This selection does not authorize any staging files.
 
 ### Paper 1 and Book 5 inventory (`assets[]`)
 
-Every one of the 1,756 materialized paths (1,748 unique SHA-256 objects; 8 cross-section LQ PNGs share identical content hashes and are downloaded once) maps to a read-back verified object already stored in `p2e-derived-152505675251`:
+See the [manifest](../paper2notes/assets/public-crops.manifest.json) for counts and bytes by category and format (`summary`) and the consumers of each category (`categories`).
+`--check-manifest` recalculates the totals from `assets[]`.
 
-| Category | Paths | Unique objects | Format(s) | Materialized size | Active consumer |
-|---|---:|---:|---|---:|---|
-| `dse-mc-crop` | 250 | 250 | PNG | 14.16 MB | Books 1, 3, 4, 5 DSE decks (`_local/dse/mc/**`) |
-| `dse-lq-crop` | 151 | 143 | PNG | 209.83 MB | Books 1, 3, 4, 5 DSE decks (`_local/dse/lq/**`) |
-| `dse-compiled-pdf` | 46 | 46 | PDF | 52.76 MB | Books 1–5 Export PDF links (`combined.pdf` and subsection PDFs) |
-| `qb-dse-mc-crop` | 537 | 537 | WebP | 12.80 MB | `/qb/` (`notes/qb/data/dse_mc.json`) |
-| `qb-dse-lq-crop` | 170 | 170 | 169 WebP, 1 PNG (`2012-q7.png`) | 95.38 MB | `/qb/` (`notes/qb/data/dse_lq.json`) |
-| `qb-dse-lq-ans-crop` | 112 | 112 | WebP | 10.09 MB | `paper2notes/scripts/audit/dse.mjs` |
-| `qb-publisher-crop` | 490 | 490 | 489 WebP, 1 PNG (`PHY15013103.ans.png`) | 14.85 MB | `/qb/` (`notes/qb/data/qb_book5.json`, Book 5 `QB_501–503` only) |
-| **Total** | **1,756** | **1,748** | **46 PDF, 403 PNG, 1,307 WebP** | **409.87 MB** (381.04 MB unique) | Paper 1 and Book 5 |
+Each entry must pin `gcs_generation` as a positive decimal string.
+Paths with the same SHA-256 must agree on generation, size and MD5.
+The build downloads shared files once but keeps each URL, including the [2025 Paper 1B answers](../paper2db/README.md#tests) for Q3/Q4 and Q7/Q8.
 
-[In-book practice](../paper2notes/layout/README.md#in-book-practice) also uses question images from this inventory.
+The question bank resolves Paper 1 and Book 5 crop paths relative to `/qb/`.
+For `notes/qb/data/electives.json` only, it resolves image paths from the site root.
+The verifier matches each elective publisher path to its question and role.
+
+[In-book practice](../paper2notes/layout/README.md#in-book-practice) uses publisher images only from the Book 5 banks in `assets[]`.
 A publisher entry in the public index does not authorize publication of its images.
 
 ### Complete QB banks in storage (excluding the separate reviewed WebP subset)
 
-All **46 QB banks** (7,692 PNG files: 3,846 question + 3,846 answer crops, 266.27 MB) are already verified in `p2e-derived-152505675251`, while **only Book 5 (`QB_501`, `QB_502`, `QB_503` — 490 WebP/PNG files)** is currently published to `/qb/`. The other 43 banks (7,202 PNG files) stay private in storage and are NOT published to the website without explicit authorization:
+The table covers complete banks only. The site publishes complete banks for Book 5 and only the separately approved `elective_publisher[]` selection for Books 6–9. The other banks' staging PNGs remain private.
 
 | Book | Banks | Stored files (Q + Ans) | Stored size | Published in website build? |
 |---|---:|---:|---:|---|
@@ -81,16 +77,19 @@ No excluded asset is placed in `assets[]`, baked into the Cloud Run image, or de
 
 ## Paper 2 Electives (E01–E04) Delivery Contract
 
-Merged metadata in `paper2db/metadata/p2/index.json` (PR https://github.com/yeungsinchun/paper2everything/pull/177, commit `f0742df2046186ce159ce342c12611c9a938c145`) records **576 questions** (512 MC, 64 LQ) and **603 verified decoded RGB hashes**, split strictly as:
+The [Paper 2 classifications](../paper2db/metadata/p2/README.md) provide the current image dimensions and decoded RGB hashes. `planned_electives.source_revision` identifies the original classification snapshot, before the image correction below. The manifest separates:
 
 - **589 authorized question/context image parts** (`150 E01 + 145 E02 + 146 E03 + 148 E04 = 589`: 584 question parts + 5 shared contexts), recorded verbatim in `planned_electives.items[]` with stable `source_id`, `canonical_id`, `part` order, `topic` (including `2018-B-MC-2.8` preserved as `unclassified`), `width`, `height`, and decoded RGB hash `image_rgb_sha256`.
 - **14 excluded Atomic World (E02) LQ marking-scheme crops**, recorded separately under `planned_electives.excluded_marking_schemes` with `approved_for_public_delivery: false` (preserved privately unless separately approved).
 
-Key contract invariants enforced by `fetch-public-crops.mjs --check-manifest`:
+`fetch-public-crops.mjs --check-manifest` compares the manifest with the classifications and catalog without downloading images.
+Use `--verify-only` to check the actual files against the manifest.
+
 - **Decoded RGB vs encoded-object hash distinction:** `image_rgb_sha256` hashes decoded RGB pixels; GCS object keys `v1/sha256/<encoded_sha256>` hash raw encoded file bytes. Both identities are recorded separately, and every stored item also carries `md5`, `size`, `format`, `content_type`, and `gcs_generation`.
-- **Storage status:** all 589 authorized Paper 2 question/context PNG parts (129,926,154 bytes) are stored create-only (`ifGenerationMatch=0`) in `p2e-derived-152505675251` under `v1/sha256/<encoded_sha256>`, and each was read back generation-pinned and verified against both hashes. `planned_electives.totals.present_in_gcs_derived_bucket` is 589 and `missing_from_gcs_derived_bucket` is 0. The 14 excluded E02 marking-scheme crops were not uploaded (`planned_electives.excluded_marking_schemes.approved_for_public_delivery: false`).
+- **Storage status:** `planned_electives.totals` records the stored bytes and any missing parts. The upload used `ifGenerationMatch=0` to prevent overwrites and verified both hashes by reading back each specific object version. It excluded the E02 marking schemes.
 - **Website build boundary:** `paper2Delivery` accepts only the approved question/context inventory. It checks each part against the classification files, then feeds the same paths into fetch, verification, lessons and `/qb/`. It never selects scheme records.
-- **Local files:** `--verify-only` rejects extra files under `notes/dse/p2/` because Docker copies the whole directory. See [elective practice](elective-exam-practice.md) for placement and answer rules.
+- **Restored question:** `2023-B-MC-2.1` uses the 1,231 × 353 RGB pixels from `bf60079b5531029b139c33bc746f9b6437a8e3de:paper2notes/notes/practice/electives/atomic-world/2023-B-MC-2.1.webp`. The first 332 rows match the original scan. The final 21 restore the bottom of option D and its margin. The earlier PNG remains in private storage outside the build. The classification retains the original page placement bounds. Only this scan’s lesson and bank links append `?v=<encoded_sha256>` to bypass cached copies of the clipped image. The original PNG route still serves the corrected file.
+- **Local files:** `--verify-only` rejects extra files under `notes/dse/p2/` and `notes/practice/electives/` because Docker copies both directories. See [elective practice](elective-exam-practice.md) for placement and answer rules.
 
 ## Build, Local Preview, and Verification
 
@@ -104,12 +103,17 @@ Key contract invariants enforced by `fetch-public-crops.mjs --check-manifest`:
    It then runs `deploy.sh` with `P2E_SKIP_CROP_FETCH=1`, which re-checks the manifest and verifies the
    fetched files (`--check-manifest --verify-only`) instead of downloading them a second time. Without that
    variable `deploy.sh` performs both steps itself, so a manual deploy needs no separate fetch.
-2. `fetch-public-crops.mjs` downloads each missing unique `sha256` once with generation pinning (`?alt=media&generation=<id>`), verifies exact byte length, SHA-256, and MD5, and atomically writes approved files under `paper2notes/notes/dse/` and `paper2notes/notes/qb/crops/`. Git ignores the binaries but tracks `dse/availability.json`.
+2. `fetch-public-crops.mjs` downloads each missing unique `sha256` once with generation pinning (`?alt=media&generation=<id>`), verifies exact byte length, SHA-256, and MD5, and atomically writes approved files under `paper2notes/notes/dse/`, `paper2notes/notes/qb/crops/` and `paper2notes/notes/practice/electives/crops/`. Git ignores the binaries but tracks `dse/availability.json`.
 3. The Dockerfile runs `fetch-public-crops.mjs --verify-only` in its Node stage before compiling books. The Python stage publishes verified notes passages from the compiled pages. The nginx image excludes the crop manifest, build scripts and credentials. See the [deployment guide](../paper2notes/deploy/cloudrun/README.md) for all image inputs.
 4. `nginx.conf` serves **one single physical `/usr/share/nginx/html/dse/` tree** by internally rewriting `/_local/dse/*` and `/book<N>/_local/dse/*` to `/dse/$1` (`last`), and serves `/dse/` and `/qb/crops/` image/PDF responses with `Cache-Control: public, max-age=604800` (`expires 7d`). Before Paper 2 delivery, eliminating the 4× `cp -r` duplication in `Dockerfile` removed **1,076.85 MB** compressed from the Cloud Run image (reducing compressed image size from **1,502.22 MB** measured in live Artifact Registry image `20261205T005221Z-a82995` to **~425.4 MB**, a ~71.7% reduction, while preserving every existing HTML URL across Books 1–5).
 5. `paper2notes/deploy/cloudrun/deploy.sh` smoke-checks representative DSE and QB crop URLs (`/dse/...`, `/_local/dse/...`, `/book{2,4,5}/_local/dse/...`, `/qb/crops/...`) for HTTP 200 after rollout.
 
 ### Local Developer Preview
+
+`build-books.mjs` can generate pages offline without `paper2notes/notes/practice/electives/`.
+If that directory exists, the compiler requires the complete reviewed WebP set with matching hashes and no extra files.
+Fetch the images before previewing questions. Docker always requires the full verified set.
+For downloads, use an authorized `gcloud` login or set `GOOGLE_OAUTH_ACCESS_TOKEN` with read access to the derived bucket.
 
 ```bash
 # Validate manifest and offline checks (requires no GCS credentials):

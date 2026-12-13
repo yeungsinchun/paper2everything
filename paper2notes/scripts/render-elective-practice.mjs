@@ -1,12 +1,11 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadManifest, paper2Delivery, resolvePaper2MetadataDir } from './build/fetch-public-crops.mjs';
+import { loadManifest, paper2Delivery, publisherDelivery, resolvePaper2MetadataDir } from './build/fetch-public-crops.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const warnings = {
-  '2023-B-MC-2.1': 'The bottom edge of option D is clipped in this scan.',
   '2015-B-LQ-structured': 'INCOMPLETE QUESTION: The n = 1 energy level is missing from the diagram in part (d)(iii). Do not attempt that part from this scan.',
 };
 
@@ -17,27 +16,11 @@ const kinds = ['mc', 'lq'];
 const headings = { mc: 'Multiple Choice', lq: 'Long questions' };
 const slot = '<!-- elective-practice -->';
 
-// The build copies the entire public directory, not just the files used by a lesson.
-// Check both the published bytes and the absence of other practice material.
-export function verifyPublisherImages(items, notes = join(project, 'notes')) {
-  const prefix = 'practice/electives/crops';
-  const expected = new Map();
-  function include(name, path, hash) {
-    if (path !== `${prefix}/${name}.webp` || !hash) throw new Error(`Invalid publisher image: ${name}`);
-    expected.set(path, hash);
-  }
-  for (const [id, item] of Object.entries(items)) {
-    if (!/^PHY\d{8}$/.test(id) || !kinds.includes(item.type)) throw new Error(`Invalid publisher question: ${id}`);
-    const { stem, answer } = item.images;
-    include(id, stem.published, stem.sha256);
-    if (item.type === 'lq') {
-      include(`${id}.ans`, answer?.published, answer?.sha256);
-      if (item.supplement) include(`${id}-supplement`, item.supplement.path, item.supplement.sha256);
-    } else if (answer || item.supplement || !/^[A-D]$/.test(item.key)) {
-      throw new Error(`${id}: expected only a publisher MC key`);
-    }
-  }
-  if (Object.keys(items).length !== 120 || expected.size !== 159) throw new Error('Unexpected elective publisher inventory');
+// Offline builds can omit publisher images entirely, but a partial set could
+// hide a failed fetch. Docker requires the full set through --verify-only.
+export function verifyPublisherImages(assets, notes = join(project, 'notes')) {
+  if (!existsSync(join(notes, 'practice/electives'))) return;
+  const expected = new Map(assets.map(asset => [asset.notes_path, asset.sha256]));
   function check(dir) {
     for (const entry of readdirSync(join(notes, dir), { withFileTypes: true })) {
       const path = `${dir}/${entry.name}`;
@@ -59,7 +42,7 @@ export function loadElectivePractice(dir, navigation, metadataDir = resolvePaper
   const delivery = loadManifest(join(project, 'assets/public-crops.manifest.json')).manifest;
   const { books } = paper2Delivery(delivery, metadataDir);
   if (manifest.schema !== 'paper2notes.elective-practice.v1') throw new Error('Unknown elective practice schema');
-  verifyPublisherImages(manifest.items);
+  verifyPublisherImages(publisherDelivery(delivery, manifest.items));
   const years = Object.keys(schemes.E02 ?? {});
   if (Object.keys(schemes).length !== 1 || years.length !== 14 || years.some((year, i) => {
     const record = schemes.E02[year];
