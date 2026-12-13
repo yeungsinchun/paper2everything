@@ -1,23 +1,26 @@
 """Published 2025 Paper 1B Q3–Q12 answers match the source pages.
 
-The ten files are the approved per-question copies of eight marking-scheme
-pages. Q3 and Q4 share one page. Q7 and Q8 share another. The published WebP
-must keep the source ink, including the printed Q12 denominator, and the
-shipped warning must match whether an answer file exists.
+Discovery checks publication against the website manifest. Running this file
+directly or having a local answer directory also requires all ten WebPs.
+Q3 and Q4 share one page. Q7 and Q8 share another. The published WebP must
+keep the source ink, including the printed Q12 denominator.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import unittest
+from io import BytesIO
 from pathlib import Path
 
 from PIL import Image, ImageChops
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = ROOT.parent
-NOTES = REPO / "paper2notes" / "notes" / "qb"
+SITE = ROOT.parent / "paper2notes"
+NOTES = SITE / "notes" / "qb"
 CROPS = NOTES / "crops" / "dse-lq"
+CHECK_FILES = __name__ == "__main__" or CROPS.exists()
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from preprocess_lq_answers import render_page, stitch_vertical, trim_whitespace  # noqa: E402
@@ -33,63 +36,75 @@ def load_items():
     return json.loads((NOTES / "data" / "dse_lq.json").read_text(encoding="utf-8"))["items"]
 
 
-def published_answer(item_id: str) -> Path | None:
-    for ext in ("webp", "png"):
-        path = CROPS / f"{item_id}-ans.{ext}"
-        if path.is_file():
-            return path
-    return None
+def published_answers():
+    manifest = json.loads((SITE / "assets/public-crops.manifest.json").read_text(encoding="utf-8"))
+    answers = {}
+    for asset in manifest["assets"]:
+        path = Path(asset["notes_path"])
+        if path.parent == Path("qb/crops/dse-lq") and path.name.endswith(("-ans.webp", "-ans.png")):
+            answers[path.stem.removesuffix("-ans")] = asset
+    return answers
 
 
-def reviewed_answer_pages() -> dict[str, set[int]]:
-    pages: dict[str, set[int]] = {}
-    for starts in sorted((ROOT / "tests" / "reconstructed" / "lq").glob("*/ans_starts.json")):
-        page_map = json.loads(starts.read_text(encoding="utf-8"))
-        pages[starts.parent.name] = {int(number) for number in page_map["questions"]}
-    return pages
+def reviewed_answer_pages():
+    return {
+        starts.parent.name: json.loads(starts.read_text(encoding="utf-8"))
+        for starts in (ROOT / "tests/reconstructed/lq").glob("*/ans_starts.json")
+    }
 
 
-def source_page(question: str) -> Image.Image:
-    page_map = json.loads(
-        (ROOT / "tests" / "reconstructed" / "lq" / "2025" / "ans_starts.json").read_text(
-            encoding="utf-8"
-        )
-    )
-    pages = page_map["questions"][question]
-    if page_map["source_pdf"] != "2025ans.pdf" or len(pages) != 1:
-        raise AssertionError(f"unexpected 2025 answer map for Q{question}: {pages}")
+def source_page(page: int) -> Image.Image:
     with fitz.open(ROOT / "paper" / "ans" / "2025ans.pdf") as doc:
         if doc.page_count != 10:
             raise AssertionError(f"2025 answer PDF has {doc.page_count} pages, expected 10")
-        rendered = render_page(doc[pages[0] - 1], 2.0)
+        rendered = render_page(doc[page - 1], 2.0)
     return trim_whitespace(stitch_vertical([rendered]))
 
 
 class TestPublished2025Answers(unittest.TestCase):
-    def test_approved_files_match_the_source_pages(self):
+    @classmethod
+    def setUpClass(cls):
+        cls.answers = published_answers()
+        cls.reviewed = reviewed_answer_pages()
+
+    def test_approved_answers_match_the_reviewed_pages(self):
+        page_map = self.reviewed["2025"]
+        self.assertEqual(page_map["source_pdf"], "2025ans.pdf")
         for item_id in APPROVED:
             question = item_id.split("-q", 1)[1]
             with self.subTest(item=item_id):
-                path = published_answer(item_id)
-                self.assertIsNotNone(path, f"{item_id} has no published answer")
-                self.assertEqual(path.suffix, ".webp")
-                source = source_page(question)
-                with Image.open(path) as image:
-                    image.load()
-                    self.assertEqual(image.format, "WEBP")
-                    decoded = image.convert("RGB")
-                self.assertEqual(decoded.size, source.size)
-                delta = ImageChops.difference(source, decoded)
-                peak = max(high for _low, high in delta.getextrema())
-                self.assertLessEqual(peak, MAX_CHANNEL_DELTA)
+                asset = self.answers[item_id]
+                self.assertEqual(asset["notes_path"], f"qb/crops/dse-lq/{item_id}-ans.webp")
+                self.assertEqual(asset["category"], "qb-dse-lq-ans-crop")
+                self.assertRegex(asset["sha256"], r"^[0-9a-f]{64}$")
+                pages = page_map["questions"][question]
+                self.assertEqual(len(pages), 1)
+                self.assertIn(pages[0], page_map["section_b_pdf_pages"])
+                if CHECK_FILES:
+                    data = (CROPS / f"{item_id}-ans.webp").read_bytes()
+                    self.assertEqual(len(data), asset["size"])
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), asset["sha256"])
+                    source = source_page(pages[0])
+                    with Image.open(BytesIO(data)) as image:
+                        self.assertEqual(image.format, "WEBP")
+                        decoded = image.convert("RGB")
+                    self.assertEqual(decoded.size, source.size)
+                    delta = ImageChops.difference(source, decoded)
+                    peak = max(high for _low, high in delta.getextrema())
+                    self.assertLessEqual(peak, MAX_CHANNEL_DELTA)
 
     def test_shared_pages_stay_byte_identical_copies(self):
+        self.assertEqual(len({self.answers[item_id]["sha256"] for item_id in APPROVED}), 8)
+        questions = self.reviewed["2025"]["questions"]
         for left, right in SHARED_PAGES:
             with self.subTest(pair=(left, right)):
-                self.assertEqual(
-                    (CROPS / f"{left}-ans.webp").read_bytes(),
-                    (CROPS / f"{right}-ans.webp").read_bytes(),
-                )
+                self.assertEqual(questions[left.split("-q")[1]], questions[right.split("-q")[1]])
+                self.assertEqual(self.answers[left]["sha256"], self.answers[right]["sha256"])
+                if CHECK_FILES:
+                    self.assertEqual(
+                        (CROPS / f"{left}-ans.webp").read_bytes(),
+                        (CROPS / f"{right}-ans.webp").read_bytes(),
+                    )
 
     def test_approved_records_report_a_published_answer(self):
         warnings = {item["id"]: item["warnings"] for item in load_items()}
@@ -97,23 +112,20 @@ class TestPublished2025Answers(unittest.TestCase):
             with self.subTest(item=item_id):
                 self.assertIn(item_id, warnings)
                 self.assertNotIn("missing_answer", warnings[item_id])
-                self.assertIsNotNone(published_answer(item_id), f"{item_id} has no answer asset")
+                self.assertIn(item_id, self.answers)
 
-    def test_every_record_reports_whether_an_answer_file_exists(self):
+    def test_every_record_reports_whether_an_answer_is_published(self):
         for item in load_items():
             with self.subTest(item=item["id"]):
                 missing = "missing_answer" in item["warnings"]
-                self.assertEqual(missing, published_answer(item["id"]) is None)
+                self.assertEqual(missing, item["id"] not in self.answers)
 
     def test_every_published_answer_belongs_to_a_reviewed_page(self):
-        reviewed = reviewed_answer_pages()
-        for path in sorted(CROPS.glob("*-ans.webp")):
-            item_id = path.name[: -len("-ans.webp")]
+        for item_id in self.answers:
             year, number = item_id.rsplit("-q", 1)
             with self.subTest(item=item_id):
-                self.assertIn(
-                    int(number),
-                    reviewed.get(year, set()),
+                self.assertTrue(
+                    self.reviewed[year]["questions"].get(number),
                     f"{item_id} has no reviewed marking-scheme page",
                 )
 

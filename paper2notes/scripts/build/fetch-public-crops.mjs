@@ -339,28 +339,33 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   const pe = manifest.planned_electives;
   const metadataDir = resolvePaper2MetadataDir(repoRoot);
   const p2IndexPath = join(metadataDir, 'index.json');
-  const hasPaper2 = existsSync(p2IndexPath) || pe?.status === 'approved-question-context-only';
   const site = existsSync(join(repoRoot, 'paper2notes/notes')) ? join(repoRoot, 'paper2notes') : repoRoot;
+  const effectiveNotesDir = notesDir ? resolve(notesDir) : join(site, 'notes');
+  const qbDataDir = join(effectiveNotesDir, "qb", "data");
+  const catalogPath = join(qbDataDir, 'electives.json');
+  const hasPaper2 = existsSync(catalogPath) || existsSync(p2IndexPath) || pe?.status === 'approved-question-context-only';
   const selection = join(site, 'practice/electives.json');
   let publisherAssets = [];
   if (hasPaper2 || manifest.elective_publisher || existsSync(selection)) {
     try {
       const { items } = JSON.parse(readFileSync(selection, 'utf8'));
       publisherAssets = publisherDelivery(manifest, items);
-      for (const asset of publisherAssets) seenPaths.add(asset.path);
     } catch (err) { errors.push(err.message); }
   }
 
   // Verify /qb/ catalog JSON crop references are 100% covered by the manifest
-  const effectiveNotesDir = notesDir ? resolve(notesDir) : join(site, 'notes');
-  const qbDataDir = join(effectiveNotesDir, "qb", "data");
   if (existsSync(qbDataDir)) {
     for (const name of readdirSync(qbDataDir).sort()) {
-      if (!name.endsWith(".json")) continue;
-      const text = readFileSync(join(qbDataDir, name), "utf8");
-      const refs = new Set([...text.matchAll(/(?:practice\/electives\/)?crops\/[A-Za-z0-9_./-]+\.(?:webp|png)/g)].map((m) => m[0]));
+      if (!name.endsWith(".json") || name === "electives.json") continue;
+      const refs = new Set();
+      try {
+        JSON.parse(readFileSync(join(qbDataDir, name), "utf8"), (_, value) => {
+          if (typeof value === 'string' && /crops\/[A-Za-z0-9_./-]+\.(?:webp|png)/.test(value)) refs.add(value);
+          return value;
+        });
+      } catch (err) { errors.push(`notes/qb/data/${name}: ${err.message}`); }
       for (const ref of refs) {
-        const expected = ref.startsWith('practice/') ? `paper2notes/notes/${ref}` : `paper2notes/notes/qb/${ref}`;
+        const expected = `paper2notes/notes/qb/${ref}`;
         if (!seenPaths.has(expected)) {
           errors.push(`notes/qb/data/${name} references ${ref} which is missing from manifest`);
         }
@@ -375,7 +380,6 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
       electiveAssets = paper2Delivery(manifest, metadataDir).assets;
       const published = new Set(electiveAssets.map(a => a.notes_path));
       if (assets.some(a => a.notes_path?.startsWith('dse/p2/'))) errors.push('Paper 2 paths must come only from verified parts');
-      const catalogPath = join(qbDataDir, 'electives.json');
       if (existsSync(catalogPath)) {
         const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
         const publisherPaths = new Map(publisherAssets.map(a => [`${a.id}:${a.role}`, a.notes_path]));

@@ -198,6 +198,28 @@ test("paper2notes and Docker roots validate the same approved crops as the repos
   }
 });
 
+test('Book 5 and Paper 1 resolve images under /qb/, not at the elective site path', () => {
+  const notesDir = mkdtempSync(join(tmpdir(), 'bank-catalog-'));
+  try {
+    const data = join(notesDir, 'qb/data');
+    mkdirSync(data, { recursive: true });
+    const stem = 'practice/electives/crops/PHY16011101.webp';
+    const banks = {
+      'qb_book5.json': { images: { stem: [stem] } },
+      'dse_mc.json': { hasCrop: true, image: stem },
+      'dse_lq.json': { hasCrop: true, image: stem },
+    };
+    for (const [name, item] of Object.entries(banks)) {
+      writeFileSync(join(data, name), JSON.stringify({ items: [item] }));
+    }
+    const { ok, errors } = validateManifest({ notesDir });
+    assert.equal(ok, false);
+    for (const name of Object.keys(banks)) {
+      assert.ok(errors.some(error => error.includes(name) && error.includes(stem)), name);
+    }
+  } finally { rmSync(notesDir, { recursive: true, force: true }); }
+});
+
 test('elective catalog cannot swap publisher owners or omit a reviewed supplement', () => {
   const notesDir = mkdtempSync(join(tmpdir(), 'publisher-catalog-'));
   try {
@@ -766,6 +788,44 @@ test("workflow supplies verified crops to deployment and stops on an invalid man
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+function parseDockerfile(text) {
+  const instructions = [];
+  let buffer = "";
+  for (const raw of text.split(/\r?\n/)) {
+    if (/^\s*#/.test(raw) || !raw.trim()) continue;
+    const continued = /\\\s*$/.test(raw);
+    buffer += (buffer ? " " : "") + raw.replace(/\\\s*$/, "").trim();
+    if (continued) continue;
+    const m = buffer.match(/^([A-Za-z]+)\s+([\s\S]*)$/);
+    if (!m) throw new Error(`Unparsed Dockerfile instruction: ${buffer}`);
+    instructions.push({ cmd: m[1].toUpperCase(), args: m[2].trim() });
+    buffer = "";
+  }
+  const stages = [];
+  for (const instruction of instructions) {
+    if (instruction.cmd === "FROM") stages.push({ base: instruction.args, instructions: [] });
+    else stages[stages.length - 1].instructions.push(instruction);
+  }
+  return stages;
+}
+
+test("Cloud Run image copies the crop manifest into the build and one notes tree into nginx", () => {
+  const stages = parseDockerfile(readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/Dockerfile"), "utf8"));
+  assert.ok(stages.length >= 2, "Dockerfile must keep a build stage and a runtime stage");
+
+  const copies = stage => stage.instructions.filter(i => i.cmd === "COPY").flatMap(i => {
+    const args = i.args.split(/\s+/).filter(arg => !arg.startsWith("--"));
+    const destination = args.pop().replace(/\/$/, "");
+    return args.map(source => ({ source: source.replace(/\/$/, ""), destination }));
+  });
+  assert.ok(copies(stages[0]).some(copy => copy.source === "paper2notes/assets/public-crops.manifest.json"));
+  const runtime = copies(stages.at(-1));
+  assert.deepEqual(runtime.filter(copy => copy.destination === "/usr/share/nginx/html"), [
+    { source: "/site/notes", destination: "/usr/share/nginx/html" },
+  ]);
+  assert.ok(runtime.every(copy => !copy.source.split("/").includes("dse") && !copy.destination.split("/").includes("dse")));
 });
 
 function writeStub(path, body) {
