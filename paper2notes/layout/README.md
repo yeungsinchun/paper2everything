@@ -20,6 +20,11 @@ The remaining comments delimit four raw HTML slots:
 - `scripts`: scripts after the main page, in their original order.
 - `trailing`: existing comments after the document.
 
+In `content`, the compiler adds `open` to `<details>` elements with the `worked` class unless they already have it.
+Worked examples start expanded. Students can use the summary to collapse and reopen each example without JavaScript.
+Other `<details>` elements, including nested figure notes and marking schemes, keep their own initial state.
+The compiler inserts elective quizzes afterward, so their answers stay closed.
+
 In each Book 6–9 section, put exactly one `<!-- elective-practice -->` marker in `content`.
 The compiler replaces it with both practice quizzes and adds chapter filters to the question bank links on each elective map.
 Keep the marker out of all other pages. See [elective practice](../../docs/elective-exam-practice.md) for the reviewed inputs and checks.
@@ -54,7 +59,7 @@ The compiler resolves component placeholders before value placeholders.
 It walks `{{component:name}}` from left to right, then into each component.
 A missing name, a cycle, or a placeholder that is not a lowercase component name is an error.
 It then replaces `{{name}}` values in the composed page.
-It does not scan lesson text, so braces in a lesson stay literal.
+It does not look for placeholders in lesson text, so braces in a lesson stay literal.
 
 | Placeholder | Resolved value | Edit location |
 | --- | --- | --- |
@@ -161,7 +166,8 @@ They also check that every page with an export button loads the shared `js/check
 They rebuild Book 6 and Book 9 lesson pages with their own design sheets and check every stylesheet resolves.
 They enumerate actual routes rather than relying on this table.
 They verify source/output parity and one component edit reaching every route.
-They compare lesson bytes, script bytes, anchor IDs, and lesson links against the migration contract.
+They check lesson bytes, script bytes, and links in the source against the migration contract.
+They check anchor IDs in the generated pages against that same contract.
 For overviews, they also expect the IDs from `practice.html` and the [practice stylesheet](#in-book-practice) after the original stylesheets.
 The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.

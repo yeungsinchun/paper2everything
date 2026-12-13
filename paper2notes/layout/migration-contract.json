@@ -5520,6 +5520,7 @@
         "sum-tube",
         "pictures-fig-2",
         "sum-paths",
+        "sum-paths-replay",
         "glance",
         "glance-notes-1",
         "equations",
@@ -5550,8 +5551,8 @@
         "js/notes.js"
       ],
       "scriptsSha256": "1d47f5d9edae77094dad02668ce2b9ebd5a5fe26863032722f3b105b0a42e543",
-      "normalizedContentSha256": "beb07814e32e8d9000143dbb86ccdbd22ff8f3a652a723ee0b95a7465a0f3b6c",
-      "normalizedScriptsSha256": "8c395f603fa97b15c0d9a2f38fe95266c69d62f00feca4652c4423ddeee366d9",
+      "normalizedContentSha256": "0667313e8fc493770ba2ac1504ede583d21961f36b8819944433543eeb8ace33",
+      "normalizedScriptsSha256": "11c806c465a0e4957372ca0705c0084ae5b3141466d74a02f45e3c91118ba7d1",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
