@@ -44,7 +44,7 @@ A publisher entry in the public index does not authorize publication of its imag
 
 ### Live Bucket Census (2026-12-11 UTC)
 
-`storage_coverage` keeps 11,089 objects as the historical migration snapshot. A later census of the same bucket counts 11,207 unique objects. The approved website build is unchanged at 1,748 unique objects, and 9,459 objects are private-only.
+The manifest's `storage_coverage` records 11,089 verified unique objects as the historical migration snapshot. A later census of the same bucket counts 11,207 unique objects. The 1,748 unique objects of the published Paper 1 and Book 5 selection (`assets[]`) are unchanged. The other 9,459 objects lie outside that selection: 589 are the published Paper 2 question and context parts (`planned_electives.items[]`), and 8,870 are private-only.
 
 - **Private catalog repairs (+74 objects, 1,858,287 bytes):** the 72 `dse-mc/crops/sap/*` question images for the sample paper plus `qb/crops/PHY15013104.png` and its answer crop. `paper2db/metadata/qb-catalog/crop-sha256.json` records all 74 fingerprints.
 - **Private Paper 2 marking-scheme image parts (+44 objects, 17,161,490 bytes):** image parts for 42 marking-scheme sets, added after the migration snapshot. The 14 verified E02 schemes remain excluded. This census counts the stored parts only; it does not record scheme provenance.
@@ -68,6 +68,8 @@ The table covers complete banks only: all **46 QB banks** (7,694 PNG files: 3,84
 | Book E3 (`QB_E301–E304`) | 4 | 414 (207 + 207) | 13.77 MB | No (storage only) |
 | Book E4 (`QB_E401–E403`) | 3 | 376 (188 + 188) | 12.19 MB | No (storage only) |
 | **Total** | **46** | **7,694 (3,847 + 3,847)** | **266.51 MB** | **3 of 46 banks published (490 files)** |
+
+The table counts the current bucket contents. The manifest's `storage_coverage.qb_books` records the same inventory at its migration snapshot (7,692 files), which the two private `PHY15013104` crops do not update.
 
 ### Format and Duplicate Preservation
 
