@@ -50,7 +50,7 @@ paper2everything/
 │   └── deploy/cloudrun/         Dockerfile, nginx.conf, deploy.sh, provision.sh
 ├── paper2db/
 │   ├── pipeline                 entry point: 12 past-paper stages + 4 QB stages (`--list-stages`)
-│   ├── paper/{mc,lq,ans,performance}/   source PDFs and notes
+│   ├── paper/{mc,lq,ans,performance}/   source PDFs (gitignored private originals, restored from GCS) + notes
 │   ├── scripts/                 stage scripts, overrides_*.json, QB converters
 │   ├── metadata/                reviewed pipeline inputs (see paper2db/README.md)
 │   ├── schemas/                 JSON schemas
