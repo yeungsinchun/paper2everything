@@ -12207,13 +12207,15 @@
       "uncertain": false,
       "statementPreview": "Flasks X and Y are identical except that for their outer surfaces: X is black and Y is silvery. Each flask contains the same amount of water initially at 25 °C, sealed and equipped",
       "answer": {
-        "correctOption": "A",
+        "correctOption": null,
+        "derivedOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q1.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12235,13 +12237,15 @@
       "uncertain": false,
       "statementPreview": "The resistance of a resistance thermometer is 100.0 Q in pure melting ice. Its resistance increases linearly with temperature by 0.385 Q °C\"!. Find the temperature when the resista",
       "answer": {
-        "correctOption": "C",
+        "correctOption": null,
+        "derivedOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q2.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12263,13 +12267,15 @@
       "uncertain": false,
       "statementPreview": "J. 9°cOE _— 0°cQ —— > — |_| )_| SSeS | O 25 °C. 35°C 35°C 2 A metal sphere at 90 °C is put into a cup of water. The temperature of the water increases from 25 °C to 35 °C. Ifa seco",
       "answer": {
-        "correctOption": "B",
+        "correctOption": null,
+        "derivedOption": "B",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q3.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12552,13 +12558,15 @@
       "uncertain": false,
       "statementPreview": "The figure shows a string with one end fixed on the wall and the other end tied to a vibrator with frequency f. A stationary wave is formed as shown at a certain instant. The dista",
       "answer": {
-        "correctOption": "A",
+        "correctOption": null,
+        "derivedOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q13.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12580,13 +12588,15 @@
       "uncertain": false,
       "statementPreview": "14, Which of the following phenomena involve(s) the principle of superposition of waves ?  qd) Ripples in a pond overlap and create regions with different amplitudes,  (2) Stationa",
       "answer": {
-        "correctOption": "C",
+        "correctOption": null,
+        "derivedOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q14.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12608,13 +12618,15 @@
       "uncertain": false,
       "statementPreview": "eit ie EET By aa Figure (1) shows the equilibrium positions of particles a to k in a medium. A longitudinal wave is travelling through the medium and the positions of the particles",
       "answer": {
-        "correctOption": "C",
+        "correctOption": null,
+        "derivedOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q15.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12636,13 +12648,15 @@
       "uncertain": false,
       "statementPreview": "The image of an object formed by a convex lens is virtual and is situated at the focus F as shown. virtual image A ' F principal axis Which of the following statements is/are corre",
       "answer": {
-        "correctOption": "B",
+        "correctOption": null,
+        "derivedOption": "B",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q16.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12693,13 +12707,15 @@
       "uncertain": false,
       "statementPreview": "A convex lens is used to project sharp images of an object onto a screen at different object distances u. For each value of wu, the corresponding image distance v and the linear ma",
       "answer": {
-        "correctOption": "A",
+        "correctOption": null,
+        "derivedOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q18.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12721,13 +12737,15 @@
       "uncertain": false,
       "statementPreview": "A monochromatic light beam is directed to a double slit and a fringe pattern is formed. Which of the following physical phenomena is/are involved ? qd) dispersion (2) diffraction (",
       "answer": {
-        "correctOption": "D",
+        "correctOption": null,
+        "derivedOption": "D",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q19.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -12749,13 +12767,15 @@
       "uncertain": false,
       "statementPreview": "A beam of monochromatic light is incident normally on a diffraction grating. Second-order diffracted beams are found at 48° to the incident direction as shown in the figure. Find t",
       "answer": {
-        "correctOption": "A",
+        "correctOption": null,
+        "derivedOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/2026_q20.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13154,13 +13174,15 @@
       "uncertain": false,
       "statementPreview": "Le The graphs below show how the electrical resistances R of three different circuit elements change wi temperature @ Which of the circuit elements can be used to measure temperatu",
       "answer": {
-        "correctOption": "C",
+        "correctOption": null,
+        "derivedOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q1.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13182,13 +13204,15 @@
       "uncertain": false,
       "statementPreview": "2 In the figure below, a training pool B is located next to the main pool A. The training pool B has a small area and is shallower. If the pools are under the sunlight at the same ",
       "answer": {
-        "correctOption": "A",
+        "correctOption": null,
+        "derivedOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q2.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13210,13 +13234,15 @@
       "uncertain": false,
       "statementPreview": "Peter adds 50 g of milk at 20°C to 350 g of tea at 80°C, what is the final temperature of the mixture ? Given: Specific heat capacity of milk = 3800 J kg! °c Specific heat capacity",
       "answer": {
-        "correctOption": "C",
+        "correctOption": null,
+        "derivedOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q3.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13238,13 +13264,15 @@
       "uncertain": false,
       "statementPreview": "The sprinkler system on a rooftop is able to spray small water droplets onto the rooftop which can lov the temperature of the rooftop on hot sunny days. Which of the following expl",
       "answer": {
-        "correctOption": "D",
+        "correctOption": null,
+        "derivedOption": "D",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q4.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13266,13 +13294,15 @@
       "uncertain": false,
       "statementPreview": "*5, A fixed mass of an ideal gas is contained in a cylinder fitted with a frictionless piston as shown in the fig below. If the gas is cooled under constant pressure, V4 piston (1)",
       "answer": {
-        "correctOption": "A",
+        "correctOption": null,
+        "derivedOption": "A",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q5.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13584,13 +13614,15 @@
       "uncertain": false,
       "statementPreview": "Which of the following phenomena demonstrates that light is an electromagnetic wave ? AL Light carries energy.",
       "answer": {
-        "correctOption": "D",
+        "correctOption": null,
+        "derivedOption": "D",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q16.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13641,13 +13673,15 @@
       "uncertain": false,
       "statementPreview": "— > # wall bs > Two pulses, X and Y, are travelling along a string which is fixed at one end to the wall as shown in t figure above. Which of the following is a possible waveform o",
       "answer": {
-        "correctOption": "C",
+        "correctOption": null,
+        "derivedOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q18.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13669,13 +13703,15 @@
       "uncertain": false,
       "statementPreview": "2 90 cm 4 ¢ SB fhm 4 4 $ wall 4 ¢ 4 A stationary wave is set up along a string by a vibrator, The waveform at a certain instant is shown abot If the frequency of the vibrator is 50",
       "answer": {
-        "correctOption": "B",
+        "correctOption": null,
+        "derivedOption": "B",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q19.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13697,13 +13733,15 @@
       "uncertain": false,
       "statementPreview": "' medium 1 medium 2 ' medium 3 As shown above, a ray of light travels from medium 1 to medium 2, and then enters medium 3. T boundaries are parallel to each other. Arrange the spee",
       "answer": {
-        "correctOption": "D",
+        "correctOption": null,
+        "derivedOption": "D",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q20.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13725,13 +13763,15 @@
       "uncertain": false,
       "statementPreview": "illuminated object lly p Jens screen . 0 lu Figure (a) Figure (b) A student uses the set-up in Figure (a) to study the relationship between the object distance w and { image distan",
       "answer": {
-        "correctOption": "D",
+        "correctOption": null,
+        "derivedOption": "D",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q21.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13753,13 +13793,15 @@
       "uncertain": false,
       "statementPreview": "| light source | screen double slit In a Young’s double slit experiment, a monochromatic light source of wavelength 600 nm is used. T fringe separation is 5 mm on the screen. If th",
       "answer": {
-        "correctOption": "C",
+        "correctOption": null,
+        "derivedOption": "C",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q22.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1
@@ -13781,13 +13823,15 @@
       "uncertain": false,
       "statementPreview": "Yellow light of wavelength 590 nm is incident normally on a diffraction grating with 400 lines per m Find the difference in angular positions for the third order and the fourth ord",
       "answer": {
-        "correctOption": "B",
+        "correctOption": null,
+        "derivedOption": "B",
         "percentage": null,
         "deleted": false
       },
       "image": "crops/dse-mc/pp_q23.webp",
       "hasCrop": true,
       "warnings": [
+        "missing_answer",
         "missing_percentage"
       ],
       "marks": 1

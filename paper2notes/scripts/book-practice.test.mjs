@@ -35,26 +35,34 @@ test('every bank maps once, including split waves/optics and all four electives'
   assert.throws(() => recordsForBook(records, 'book10'), /Unknown/);
 });
 
-test('public DSE keys follow official answers or options already approved in public decks', () => {
+test('the bank reserves correctOption for official keys and keeps 22 public deck options separate', () => {
   const store = loadStore();
   const decks = [...loadedKeyStores().values()];
+  assert.equal(corpus.mc.items.filter(item => item.answer.derivedOption).length, 22);
   for (const item of corpus.mc.items) {
     const id = `dse-mc-${item.id}`;
     const answer = store.get(id)?.answer;
     const official = Number(item.year) >= 2012 && Number(item.year) <= 2025;
-    const approved = official || decks.some(keys => keys[id]?.option === answer?.option);
-    const known = approved && answer && !answer.missing && !answer.deleted;
-    assert.deepEqual(item.answer, {
-      correctOption: known ? answer.option : null,
-      percentage: known ? answer.percentage : null,
+    const known = answer && !answer.missing && !answer.deleted;
+    const expected = {
+      correctOption: official && known ? answer.option : null,
+      percentage: official && known ? answer.percentage : null,
       deleted: answer?.deleted ?? false,
-    }, id);
-    assert.equal(item.warnings.includes('missing_answer'), !known && !answer?.deleted, id);
+    };
+    if (!official && known && decks.some(keys => keys[id]?.option === answer.option)) {
+      expected.derivedOption = answer.option;
+    }
+    assert.deepEqual(item.answer, expected, id);
+    assert.equal(item.warnings.includes('missing_answer'), !expected.correctOption && !expected.deleted, id);
     assert.equal(item.warnings.includes('deleted_question'), !!answer?.deleted, id);
     assert.equal(item.warnings.includes('missing_percentage'), !answer?.deleted && item.answer.percentage == null, id);
   }
   assert.deepEqual(corpus.mc.items.find(item => item.id === '2021-5').answer, { correctOption: 'D', percentage: 35, deleted: false });
-  assert.equal(corpus.mc.items.find(item => item.id === '2026-1').answer.correctOption, 'A');
+  for (const [id, derivedOption] of [['2026-1', 'A'], ['pp-1', 'C']]) {
+    assert.deepEqual(corpus.mc.items.find(item => item.id === id).answer, {
+      correctOption: null, derivedOption, percentage: null, deleted: false,
+    });
+  }
 });
 
 test('records retain source identity and reach secondary topics without duplication', () => {
@@ -263,15 +271,19 @@ test('Book 2 identifies the catalog count when the only matching image fails', a
   assert.equal(fields.count.text, 'Showing 1 of 1 · Catalog images: 1');
 });
 
-test('Book 1 distinguishes deleted questions, missing percentages and unavailable images', async t => {
+test('Book 1 distinguishes derived options, official keys, deleted questions and unavailable images', async t => {
   const heat = await openBook(t, 'book1');
   heat.category('mc');
+  for (const [year, paper, option] of [['2026', '2026', 'A'], ['pp', 'Practice paper', 'C']]) {
+    heat.choose(heat.fields.year, year);
+    const first = heat.cards.children.find(card => card.text.startsWith(`${paper} · Q1 `));
+    assert.ok(first.text.endsWith(`Derived option (not official): ${option}`));
+    assert.doesNotMatch(first.text, /Correct option|%/);
+  }
+  heat.choose(heat.fields.year, '2012');
+  assert.match(heat.cards.children.find(card => card.text.startsWith('2012 · Q1 ')).text, /Correct option: C Correct responses: 63%/);
   heat.choose(heat.fields.year, '2018');
   assert.match(heat.cards.children.find(card => card.text.startsWith('2018 · Q1 ')).text, /deleted from marking/);
-  heat.choose(heat.fields.year, '2026');
-  const first = heat.cards.children.find(card => card.text.startsWith('2026 · Q1 '));
-  assert.match(first.text, /Derived option \(not official\): A/);
-  assert.doesNotMatch(first.text, /Correct option|%/);
   heat.choose(heat.fields.year, 'sap');
   assert.ok(heat.cards.children.every(card => card.text.endsWith('Question image unavailable.')));
 });

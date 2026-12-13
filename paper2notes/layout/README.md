@@ -193,14 +193,26 @@ The compiler selects only question images from the [approved public assets](../.
 Only deployed publisher banks qualify. For DSE, the compiler prefers question-bank images and uses lesson images when needed.
 Overviews follow the protected-text rules even when images fail to load. They never show item IDs, previews, worked answers or commentary.
 The DSE multiple-choice catalog follows the answer store for official papers through 2025.
-For papers without official keys, it includes only matching options that existing public lesson decks already use.
-The overview labels these answers **Derived option (not official)**.
+The question bank shows only `correctOption`, which stays null when no official key exists.
+For papers without official keys, `derivedOption` holds only matching options that existing public lesson decks already use.
+Only the overview reads `derivedOption` and labels it **Derived option (not official)**.
 The overview shows key metadata only for DSE multiple-choice questions with images.
 The nginx configuration serves `.mjs` files as JavaScript.
 
 Run `node --test paper2notes/scripts/book-practice.test.mjs paper2notes/scripts/build-books.test.mjs paper2notes/scripts/chapter-presentation.test.mjs`.
 Run `node --test --test-name-pattern='nginx serves both practice modules' paper2notes/scripts/public-crops.test.mjs` for module delivery.
 The tests check source identity, book mappings, published paths, filters and lesson preservation.
+
+For answer labels, [serve the notes locally with the approved images](../../docs/public-crops-gcs.md#local-developer-preview).
+Run these commands from the repository root to check the question bank and Book 1:
+
+```sh
+chrome-devtools-axi open http://127.0.0.1:8000/
+chrome-devtools-axi emulate --viewport 1280x800x1
+chrome-devtools-axi run < paper2notes/scripts/book-practice-answers.browser.mjs
+chrome-devtools-axi emulate --viewport 390x844x1,mobile,touch
+chrome-devtools-axi run < paper2notes/scripts/book-practice-answers.browser.mjs
+```
 
 ## Work the original layout migration left out
 
