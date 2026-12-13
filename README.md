@@ -6,6 +6,24 @@ HKDSE Physics study material from past papers: visual notes and classified quest
 
 The [vision](VISION.md) defines product policy, including what students need to learn. The [design system](paper2notes/design-system/readme.md) governs how shared layouts, components, and motion present it.
 
+## Practice by category
+
+Open a book and select **Practice by category** below its title. Enable JavaScript to browse questions.
+Choose a question type, such as **Multiple choice** or **Long questions**.
+Books 1–5 mix publisher and DSE questions. Filter by source, or choose a DSE topic or paper to see only DSE questions.
+In **Practice by category**, Books 6–9 show the publisher index. Only Book 5 has [publisher images in this view](docs/public-crops-gcs.md#paper-1-and-book-5-inventory-assets).
+For Books 6–9, use the Paper 2 links and [elective lesson quizzes](docs/elective-exam-practice.md) for the separately reviewed questions.
+
+Search matches every whole word you enter across category, source, chapter, paper, question number and topic labels.
+It ignores case and treats punctuation as word breaks. It does not guess spellings or match partial words.
+For example, `chapter 1` excludes chapter 10, and `Q1` excludes Q10.
+
+Category counts include questions without images. **Catalog images** counts matching entries with an image path, even if the image fails to load.
+Cards without a usable image say **Question image unavailable**.
+
+On DSE multiple-choice cards, select **Check option** when available.
+**Correct option** identifies an official answer. **Derived option (not official)** identifies a model’s answer that the general question bank omits.
+
 ## What is in this repo
 
 | Folder | Purpose | Stack | Owner doc |
@@ -23,7 +41,7 @@ paper2everything/
 ├── AGENTS.md, CONTRIBUTING.md   agent map and contribution rules
 ├── docs/                        ARCHITECTURE.md, QUESTION_NOTES.md, public-crops-gcs.md, lavish-notes-boards.md
 ├── paper2notes/
-│   ├── layout/                  arrangement, components/, books.json, pages/ (source for every book page)
+│   ├── layout/                  editable sources for every book page (see layout/README.md)
 │   ├── notes/                   the site: landing, book1–book9/ (generated), qb/, dse/ (crops fetched from GCS)
 │   │   └── _source/<book-ch>/   intake (ocr.md, outline.md, problems.md, images/, INDEX.md)
 │   ├── assets/                  public-crops.manifest.json (SHA-256 manifest for the GCS-backed crops)
@@ -56,7 +74,7 @@ paper2everything/
 
 ## Quick start
 
-**Preview the notes** (no install; build book pages first if you edited `layout/`):
+**Preview the notes** (no install for text and navigation). For practice images, follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview).
 
 ```bash
 node paper2notes/scripts/build-books.mjs
@@ -69,7 +87,6 @@ python3 -m http.server --directory paper2notes/notes 8000
 
 Open [the question bank](http://localhost:8000/qb/) and search Book 5 QB for `PHY15033101`.
 Choose **Explain with notes** to read the linked definition without leaving the question.
-For past papers and Book 5 publisher images, follow the [local crop setup](docs/public-crops-gcs.md#local-developer-preview).
 
 **Practice an elective (Books 6–9).** Open a chapter and choose **Paper 2 questions** or **Question-bank sets**.
 Both links filter the question bank to that chapter.

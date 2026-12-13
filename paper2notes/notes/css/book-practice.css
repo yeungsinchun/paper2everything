@@ -1,0 +1,53 @@
+/* Book-first practice. The shared shell supplies colour, type and spacing. */
+.practice-link{justify-self:start;font-weight:800;color:var(--teal-700);padding-block:8px}
+.book-practice{padding-top:var(--space-6);border-top:2px solid var(--line);scroll-margin-top:72px}
+.practice-heading{margin-bottom:var(--space-5)}
+.practice-heading h2{font-size:var(--text-2xl)}
+.practice-heading p{margin:0 0 6px;color:var(--text-muted)}
+#practice-status{margin:0}
+.practice-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:var(--space-5);align-items:start}
+.practice-layout>*{min-width:0}
+.practice-books{display:grid;gap:8px;position:sticky;top:80px}
+.practice-books a{display:block;padding:10px 12px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--card);font-weight:700;color:var(--ink);text-decoration:none}
+.practice-books a[aria-current="page"]{background:var(--teal-600);border-color:var(--teal-600);color:#fff}
+.practice-categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin:16px 0 24px}
+.book-practice button,.book-practice select,.book-practice input[type="search"]{font:inherit;min-height:44px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--card);color:var(--ink);padding:10px 12px;max-width:100%}
+.book-practice button{cursor:pointer;box-shadow:var(--edge)}
+.book-practice button:hover{border-color:var(--teal-300)}
+.book-practice button:disabled{cursor:default;opacity:.6}
+.book-practice button[aria-pressed="true"]{border-color:var(--teal-600);background:var(--teal-50)}
+.practice-category{text-align:left;min-width:0;overflow-wrap:anywhere}
+.practice-category strong{font-size:var(--text-sm)}
+.practice-category strong,.practice-category span{display:block}
+.practice-category span{font-size:var(--text-sm);color:var(--text-muted);margin-top:4px}
+.practice-filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.practice-filters>div{flex:1 1 140px;min-width:0}
+.practice-filters>.practice-search{flex-basis:65%}
+.practice-filters label{display:block;font-size:var(--text-sm);font-weight:800;margin-bottom:6px}
+.practice-filters select,.practice-filters input{width:100%}
+.practice-filters button{align-self:end}
+#practice-count{margin:12px 0;color:var(--text-muted)}
+.practice-results{display:grid;gap:20px}
+.practice-card{min-width:0;background:var(--card);border:2px solid var(--line);border-radius:var(--radius-lg);padding:20px;overflow-wrap:anywhere}
+.practice-card-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.practice-card h3{font-size:var(--text-lg)}
+.practice-source{font-size:var(--text-xs);font-weight:800;background:var(--teal-50);color:var(--teal-700);padding:4px 8px;border-radius:var(--radius-pill)}
+.practice-meta{font-size:var(--text-sm);color:var(--text-muted)}
+.practice-images :is(img,canvas){display:block;width:100%;height:auto;margin:12px 0;background:#fff}
+.practice-unavailable,.practice-empty{padding:12px;background:var(--sun-100);border-radius:var(--radius-sm);font-size:var(--text-sm)}
+.practice-answer{border-top:1px solid var(--line);margin-top:12px;padding:12px 0}
+.practice-answer summary{cursor:pointer;font-weight:800;min-height:44px;padding:10px 0;color:var(--teal-700)}
+#practice-more{margin:20px 0}
+.book-practice [hidden]{display:none!important}
+.book-practice :is(button,a,select,input,summary):focus-visible{outline:3px solid var(--teal-300);outline-offset:3px}
+@media(max-width:700px){
+  .practice-layout{grid-template-columns:minmax(0,1fr)}
+  .practice-books{position:static;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .practice-books a{padding:10px 8px;font-size:var(--text-sm)}
+  .practice-card{padding:14px}
+  .practice-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .practice-category:first-child:nth-last-child(odd){grid-column:1/-1}
+  .practice-filters>div:first-child{flex-basis:100%}
+  .practice-filters>.practice-search{flex-basis:100%}
+}
+@media print{.practice-link,.book-practice{display:none!important}}

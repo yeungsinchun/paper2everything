@@ -1,0 +1,22 @@
+<!-- source: practice. Edit this file. The compiler does not generate this file. -->
+<section class="book-practice" id="practice" data-practice-book="{{book}}" aria-labelledby="practice-heading">
+  <div class="practice-heading"><p class="p2n-label">{{label}} · Practice</p><h2 id="practice-heading">Practice by category</h2></div>
+  <div class="practice-layout">
+    <nav class="practice-books" aria-label="Books for practice">{{practiceBooks}}</nav>
+    <div class="practice-main">
+      <p id="practice-status" role="status"></p>
+      <noscript><p>Enable JavaScript to browse questions. The chapter notes and their existing practice decks remain available above.</p></noscript>
+      <div id="practice-categories" class="practice-categories" aria-label="Question categories"></div>
+      <form id="practice-filters" class="practice-filters" hidden>
+        <div><label for="practice-source">Source</label><select id="practice-source"><option value="">All sources</option></select></div>
+        <div><label for="practice-topic">DSE topic</label><select id="practice-topic"><option value="">All topics</option></select></div>
+        <div><label for="practice-year">DSE paper</label><select id="practice-year"><option value="">All papers</option></select></div>
+        <div class="practice-search"><label for="practice-search">Search categories, sources and topics</label><input id="practice-search" type="search" placeholder="Enter exact words"></div>
+        <button type="reset">Reset filters</button>
+      </form>
+      <p id="practice-count" role="status"></p>
+      <div id="practice-results" class="practice-results"></div>
+      <button type="button" id="practice-more" hidden>Show more questions</button>
+    </div>
+  </div>
+</section>

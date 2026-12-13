@@ -2762,13 +2762,13 @@
       "paper": "1B",
       "type": "lq",
       "sections": [
-        5
+        20
       ],
       "sectionNames": [
-        "Motion"
+        "Electrostatics"
       ],
-      "book": "02_Force_and_Motion",
-      "reason": "fallback: weak keyword match -> Motion",
+      "book": "04_Electricity_and_Magnetism",
+      "reason": "manual review: Electrostatics",
       "uncertain": false,
       "performance": "Candidates' performance was satisfactory. Most knew that there was separation of positive and negative charges on both spheres in (a). However, some did not pay attention to the balance of opposite charges on each sphere. In (b), a few candidates wrongly thought that the plastic rod would not lose charge as it is an insulator. Although some candidates failed to identify the sign of charges carried by sphere *P*, most were able to describe the procedure for finding the unknown polarity of another",
       "image": "crops/dse-lq/2024-q9.webp",
@@ -3490,13 +3490,13 @@
       "paper": "1B",
       "type": "lq",
       "sections": [
-        5
+        13
       ],
       "sectionNames": [
-        "Motion"
+        "Wave Motion"
       ],
-      "book": "02_Force_and_Motion",
-      "reason": "fallback: weak keyword match -> Motion",
+      "book": "03A_Wave_Motion",
+      "reason": "manual review: Wave Motion",
       "uncertain": false,
       "performance": null,
       "image": "crops/dse-lq/pp-q4.webp",
