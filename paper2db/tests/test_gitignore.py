@@ -69,6 +69,26 @@ class RetainedCatalogTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertTrue(ignored(path))
 
+    def test_private_originals_are_ignored_while_markdown_and_manifest_stay_tracked(self) -> None:
+        for path in (
+            "paper2db/paper/ans/2025ans.pdf",
+            "paper2db/paper/lq/2025p1b.pdf",
+            "paper2db/paper/mc/2025p1a.pdf",
+            "paper2db/paper/performance/2025 performance.pdf",
+            "paper2notes/notes/_source/book5-ch01/images/fig25-03-ionization-knockout.png",
+            "paper2notes/notes/_source/book5-ch02/images/fig26-03-dice-graph.png",
+        ):
+            with self.subTest(ignored_path=path):
+                self.assertTrue(ignored(path))
+        for path in (
+            "paper2db/paper/performance/2025 performance.md",
+            "paper2db/metadata/private-originals.manifest.json",
+            "paper2notes/notes/_source/book5-ch01/images/INDEX.md",
+            "paper2notes/notes/_source/book5-ch02/images/INDEX.md",
+        ):
+            with self.subTest(tracked_path=path):
+                self.assertFalse(ignored(path))
+
 
 if __name__ == "__main__":
     unittest.main()

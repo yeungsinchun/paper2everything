@@ -345,12 +345,12 @@
       "note": "Zero publisher QB original DOCX/PDF files exist in Git or GCS; paper2db/qb/ and paper2db/qb-pdf/ remain local-only and gitignored."
     },
     "dse_source_exam_pdfs": {
-      "tracked_paths": 63,
+      "tracked_paths": 0,
       "gcs_bucket": "p2e-originals-152505675251",
       "gcs_objects": 63,
       "bytes": 296697744,
       "status": "preserved-excluded-from-public-delivery",
-      "note": "Private source exam PDFs under paper2db/paper/ are never fetched into the public site image and are not deleted from Git or GCS by this PR."
+      "note": "Private source exam PDFs under paper2db/paper/ are gitignored and restored on demand from the private bucket via paper2db/scripts/fetch_private_originals.py. They are never fetched into the public site image, and no GCS objects are deleted."
     },
     "unpublished_qb_staging": {
       "tracked_paths": 9424,

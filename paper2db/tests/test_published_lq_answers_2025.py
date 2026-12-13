@@ -54,7 +54,13 @@ def reviewed_answer_pages():
 
 
 def source_page(page: int) -> Image.Image:
-    with fitz.open(ROOT / "paper" / "ans" / "2025ans.pdf") as doc:
+    pdf_path = ROOT / "paper" / "ans" / "2025ans.pdf"
+    if not pdf_path.is_file():
+        raise unittest.SkipTest(
+            "2025ans.pdf not restored locally; run "
+            f"python3 {ROOT / 'scripts' / 'fetch_private_originals.py'} paper2db/paper/ans/2025ans.pdf"
+        )
+    with fitz.open(pdf_path) as doc:
         if doc.page_count != 10:
             raise AssertionError(f"2025 answer PDF has {doc.page_count} pages, expected 10")
         rendered = render_page(doc[page - 1], 2.0)

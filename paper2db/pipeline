@@ -74,9 +74,20 @@ def paper_year_label(stem: str) -> str:
     raise SystemExit(f"Cannot derive year label from {stem!r}")
 
 
+def require_source_pdfs(directory: Path, group: str) -> None:
+    if any(directory.glob("*.pdf")):
+        return
+    raise SystemExit(
+        f"Missing source PDFs under {directory}. "
+        f"Restore private originals with: python3 {ROOT / 'scripts' / 'fetch_private_originals.py'} --group {group}"
+    )
+
+
 def discover_mc_papers(years: list[str] | None) -> list[tuple[Path, str]]:
+    directory = ROOT / "paper" / "mc"
+    require_source_pdfs(directory, "exam-mc-pdf")
     papers: list[tuple[Path, str]] = []
-    for path in sorted((ROOT / "paper" / "mc").glob("*.pdf")):
+    for path in sorted(directory.glob("*.pdf")):
         label = paper_year_label(path.stem)
         if years and label not in years:
             continue
@@ -85,8 +96,10 @@ def discover_mc_papers(years: list[str] | None) -> list[tuple[Path, str]]:
 
 
 def discover_lq_papers(years: list[str] | None) -> list[tuple[Path, str]]:
+    directory = ROOT / "paper" / "lq"
+    require_source_pdfs(directory, "exam-lq-pdf")
     papers: list[tuple[Path, str]] = []
-    for path in sorted((ROOT / "paper" / "lq").glob("*.pdf")):
+    for path in sorted(directory.glob("*.pdf")):
         label = paper_year_label(path.stem)
         if years and label not in years:
             continue
@@ -96,9 +109,8 @@ def discover_lq_papers(years: list[str] | None) -> list[tuple[Path, str]]:
 
 def discover_answer_pdfs(years: list[str] | None) -> list[tuple[Path, str]]:
     ans_dir = ROOT / "paper" / "ans"
+    require_source_pdfs(ans_dir, "exam-ans-pdf")
     papers: list[tuple[Path, str]] = []
-    if not ans_dir.is_dir():
-        return papers
     for path in sorted(ans_dir.glob("*ans.pdf")):
         # Skip *ans2.pdf (handled separately if needed); glob is *ans.pdf only.
         label = path.name[: -len("ans.pdf")]
@@ -371,8 +383,7 @@ def stage_keys(*, force: bool) -> None:
         print(f"skip keys: {dest.relative_to(ROOT)} exists (use --force to refresh)")
     else:
         ans_dir = ROOT / "paper" / "ans"
-        if not ans_dir.is_dir():
-            raise SystemExit(f"Missing {ans_dir}. Place marking-scheme PDFs there.")
+        require_source_pdfs(ans_dir, "exam-ans-pdf")
         run_script(
             "extract_answer_keys.py",
             "--answers",

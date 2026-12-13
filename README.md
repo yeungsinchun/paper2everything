@@ -50,7 +50,7 @@ paper2everything/
 │   └── deploy/cloudrun/         Dockerfile, nginx.conf, deploy.sh, provision.sh
 ├── paper2db/
 │   ├── pipeline                 entry point: 12 past-paper stages + 4 QB stages (`--list-stages`)
-│   ├── paper/{mc,lq,ans,performance}/   source PDFs and notes
+│   ├── paper/{mc,lq,ans,performance}/   source PDFs (gitignored private originals, restored from GCS) + notes
 │   ├── scripts/                 stage scripts, overrides_*.json, QB converters
 │   ├── metadata/                reviewed pipeline inputs (see paper2db/README.md)
 │   ├── schemas/                 JSON schemas
@@ -69,7 +69,7 @@ paper2everything/
 | LibreOffice (headless `soffice`), `pdftoppm` | QB stages | QB DOCX to PDF only |
 | Node.js 20 | `build-books.mjs`, `ci-check.mjs`, footer injection, audit harness | |
 | Python 3.9+ (`python3`) | notes preview, passage publication and the anchor check in `ci-check.mjs` | standard library only |
-| Docker, gcloud | Cloud Run deploy | maintainers only |
+| Docker, gcloud | Cloud Run deploy; restoring the private exam originals (a `gcloud` login or read-only `GOOGLE_OAUTH_ACCESS_TOKEN`) | deploy is maintainers only |
 | LLM API key (`LLM_API_KEY`, `OPENAI_API_KEY` or `TOGETHER_API_KEY`) | classifying years missing from tracked metadata | optional; tracked metadata is replayed first, keyword classifiers are the fallback |
 
 ## Quick start
@@ -96,9 +96,10 @@ Choose an option to check your answer. Without a verified key, the quiz keeps yo
 Use **Show answer** for publisher long questions.
 Choose **Export PDF** under **Multiple Choice** to print both sets of questions, including shared information, without answers.
 
-**Rebuild the DSE banks** (source PDFs in `paper2db/paper/` are tracked; outputs are gitignored):
+**Rebuild the DSE banks** (source PDFs in `paper2db/paper/` are gitignored private originals; restore them first, then rebuild; outputs are gitignored):
 
 ```bash
+python3 paper2db/scripts/fetch_private_originals.py
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r paper2db/requirements.txt
 ./paper2db/pipeline --force --yes
@@ -150,7 +151,7 @@ See [elective practice](docs/elective-exam-practice.md) for the reviewed selecti
 
 | Tracked (edit and commit) | Generated or local (never `git add`) |
 |---|---|
-| `paper2db/paper/**` source PDFs | `paper2db/tests/sections/**`, `paper2db/tests/reconstructed/**` (except `lq/*/starts.json` and `lq/*/ans_starts.json`) |
+| `paper2db/paper/performance/*.md` source notes | `paper2db/paper/{ans,lq,mc,performance}/*.pdf` private exam originals (gitignored; restore with `paper2db/scripts/fetch_private_originals.py`), `paper2db/tests/sections/**`, `paper2db/tests/reconstructed/**` (except `lq/*/starts.json` and `lq/*/ans_starts.json`) |
 | `paper2db/metadata/` inputs (see [authoritative inventory](paper2db/README.md#layout)) | `paper2db/output/`, `paper2db/classified/` (legacy), `.lavish/` boards |
 | `paper2db/scripts/overrides_*.json`, `answer_key_overrides.json` | `paper2db/qb/`, `paper2db/qb-pdf/` |
 | `paper2db/tests/reconstructed/lq/*/starts.json`, `paper2db/tests/reconstructed/lq/*/ans_starts.json` | `paper2notes/notes/**/_local/` |
