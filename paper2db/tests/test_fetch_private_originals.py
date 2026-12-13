@@ -4,7 +4,9 @@ from __future__ import annotations
 import base64
 import hashlib
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -203,6 +205,34 @@ class FetchPrivateOriginalsBehaviorTests(unittest.TestCase):
         drifted["summary"]["total_bytes"] += 1
         errors2 = fetcher.validate_manifest(drifted)
         self.assertTrue(any("summary.total_bytes" in err for err in errors2))
+
+        uppercase = make_entry("paper2db/paper/ans/2012ANS.PDF", "exam-ans-pdf", b"x")
+        errors3 = fetcher.validate_manifest(make_manifest([uppercase]))
+        self.assertTrue(any("invalid path/group pair" in err for err in errors3))
+
+    def test_staging_file_is_ignored_for_every_restored_original(self) -> None:
+        real_link = os.link
+        for entry, data in (
+            (self.pdf_entry, self.pdf_bytes),
+            (self.png_entry, self.png_bytes),
+        ):
+            with self.subTest(suffix=Path(entry["path"]).suffix):
+                dest = self.repo / entry["path"]
+                staged: list[Path] = []
+
+                def recording_link(src, dst, *args, **kwargs):
+                    staged.append(Path(src))
+                    real_link(src, dst, *args, **kwargs)
+
+                with mock.patch.object(fetcher.os, "link", side_effect=recording_link):
+                    fetcher.write_new(dest, data)
+                leftover = Path(entry["path"]).parent / staged[-1].name
+                result = subprocess.run(
+                    ["git", "check-ignore", "--no-index", "--quiet", str(leftover)],
+                    cwd=REPO_ROOT,
+                    check=False,
+                )
+                self.assertEqual(result.returncode, 0, f"{leftover} is not ignored")
 
     def test_download_pinned_verifies_generation_and_hash(self) -> None:
         self.download_patcher.stop()

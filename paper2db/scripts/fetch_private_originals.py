@@ -83,7 +83,7 @@ def _is_allowed_entry_path(rel_path: object, group: object) -> bool:
     for prefix in prefixes:
         if rel_path.startswith(prefix):
             rest = rel_path[len(prefix) :]
-            return bool(rest) and "/" not in rest and rest.lower().endswith(suffix)
+            return bool(rest) and "/" not in rest and rest.endswith(suffix)
     return False
 
 
@@ -340,7 +340,9 @@ def download_pinned(
 def write_new(path: Path, data: bytes) -> None:
     """Publish verified bytes atomically without replacing any existing path."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+    with tempfile.NamedTemporaryFile(
+        dir=path.parent, prefix=".tmp-", suffix=path.suffix, delete=False
+    ) as temp:
         temp_path = Path(temp.name)
         try:
             temp.write(data)
