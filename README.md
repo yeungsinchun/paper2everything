@@ -11,7 +11,8 @@ The [vision](VISION.md) defines product policy, including what students need to 
 Open a book and select **Practice by category** below its title. Enable JavaScript to browse questions.
 Choose a question type, such as **Multiple choice** or **Long questions**.
 Books 1–5 mix publisher and DSE questions. Filter by source, or choose a DSE topic or paper to see only DSE questions.
-Books 6–9 show only the publisher index. [Publisher images](docs/public-crops-gcs.md#complete-qb-book-inventory-storage-coverage-vs-website-publication) are currently available only in Book 5.
+In **Practice by category**, Books 6–9 show the publisher index. Only Book 5 has [publisher images in this view](docs/public-crops-gcs.md#paper-1-and-book-5-inventory-assets).
+For Books 6–9, use the Paper 2 links and [elective lesson quizzes](docs/elective-exam-practice.md) for the separately reviewed questions.
 
 Search matches every whole word you enter across category, source, chapter, paper, question number and topic labels.
 It ignores case and treats punctuation as word breaks. It does not guess spellings or match partial words.
@@ -35,7 +36,7 @@ For DSE multiple-choice questions with an image and an approved answer, select *
 ```
 paper2everything/
 ├── AGENTS.md, CONTRIBUTING.md   agent map and contribution rules
-├── docs/                        ARCHITECTURE.md, public-crops-gcs.md, lavish-notes-boards.md
+├── docs/                        ARCHITECTURE.md, QUESTION_NOTES.md, public-crops-gcs.md, lavish-notes-boards.md
 ├── paper2notes/
 │   ├── layout/                  editable sources for every book page (see layout/README.md)
 │   ├── notes/                   the site: landing, book1–book9/ (generated), qb/, dse/ (crops fetched from GCS)
@@ -64,7 +65,7 @@ paper2everything/
 | tesseract (on `PATH`) | paper2db OCR stages | |
 | LibreOffice (headless `soffice`), `pdftoppm` | QB stages | QB DOCX to PDF only |
 | Node.js 20 | `build-books.mjs`, `ci-check.mjs`, footer injection, audit harness | |
-| `python3 -m http.server` | notes preview | run `node paper2notes/scripts/build-books.mjs` first for book pages |
+| Python 3.9+ (`python3`) | notes preview, passage publication and the anchor check in `ci-check.mjs` | standard library only |
 | Docker, gcloud | Cloud Run deploy | maintainers only |
 | LLM API key (`LLM_API_KEY`, `OPENAI_API_KEY` or `TOGETHER_API_KEY`) | classifying years missing from tracked metadata | optional; tracked metadata is replayed first, keyword classifiers are the fallback |
 
@@ -74,11 +75,23 @@ paper2everything/
 
 ```bash
 node paper2notes/scripts/build-books.mjs
+python3 paper2notes/scripts/publish-notes-passages.py  # Enable Explain with notes
 python3 -m http.server --directory paper2notes/notes 8000
 # http://localhost:8000/                                       landing
 # http://localhost:8000/book2/
 # http://localhost:8000/book5/ch01-radiation-and-radioactivity/
 ```
+
+Open [the question bank](http://localhost:8000/qb/) and search Book 5 QB for `PHY15033101`.
+Choose **Explain with notes** to read the linked definition without leaving the question.
+For past papers and Book 5 publisher images, follow the [local crop setup](docs/public-crops-gcs.md#local-developer-preview).
+
+**Practice an elective (Books 6–9).** Open a chapter and choose **Paper 2 questions** or **Question-bank sets**.
+Both links filter the question bank to that chapter.
+In a lesson, use **Prev** and **Next** under **Multiple Choice** or **Long questions**.
+Choose an option to check your answer. Without a verified key, the quiz keeps your choice without grading it.
+Use **Show answer** for publisher long questions.
+Choose **Export PDF** under **Multiple Choice** to print both sets of questions, including shared information, without answers.
 
 **Rebuild the DSE banks** (source PDFs in `paper2db/paper/` are tracked; outputs are gitignored):
 
@@ -90,7 +103,7 @@ pip install -r paper2db/requirements.txt
 
 Options (`--years`, `--from`, `--only`) are in [`paper2db/README.md`](paper2db/README.md).
 
-**Preview DSE decks locally** (production fetches and hash-verifies the `paper2notes/notes/dse/` crops from GCS and needs no sync; see the [crops delivery contract](docs/public-crops-gcs.md)). Run after the pipeline:
+**Preview Paper 1 decks locally** (production fetches and hash-verifies the `paper2notes/notes/dse/` crops from GCS and needs no sync; see the [crops delivery contract](docs/public-crops-gcs.md)). Run after the pipeline:
 
 ```bash
 ./paper2notes/scripts/build/sync-dse.sh
@@ -123,7 +136,8 @@ node paper2notes/scripts/checks/ci-check.mjs
 
 Book pages are generated from `paper2notes/layout/`; per-book page coverage is in [`paper2notes/layout/README.md`](paper2notes/layout/README.md).
 
-DSE banks cover 27 syllabus sections (MC and LQ). The question bank holds 46 banks and 3,847 items (1,881 in scope).
+The site covers Paper 1 syllabus sections and all four Paper 2 electives.
+See [elective practice](docs/elective-exam-practice.md) for the reviewed selection and [paper2db](paper2db/README.md) for the full publisher inventory.
 
 ## Data flow
 
@@ -138,7 +152,8 @@ DSE banks cover 27 syllabus sections (MC and LQ). The question bank holds 46 ban
 | `paper2db/scripts/overrides_*.json`, `answer_key_overrides.json` | `paper2db/qb/`, `paper2db/qb-pdf/` |
 | `paper2db/tests/reconstructed/lq/*/starts.json`, `paper2db/tests/reconstructed/lq/*/ans_starts.json` | `paper2notes/notes/**/_local/` |
 | `paper2db/metadata/qb-catalog/` ([catalog update and crop fetch commands](paper2db/README.md#local-crop-staging)) | `paper2db/qb-web-ui-staging/`, `.audit/` harness output |
-| `paper2notes/assets/public-crops.manifest.json` (see [crops delivery contract](docs/public-crops-gcs.md)) | `paper2notes/notes/dse/{mc,lq}/<section>/` and `paper2notes/notes/qb/crops/**` crops fetched by `fetch-public-crops.mjs` (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) |
+| `paper2notes/assets/public-crops.manifest.json` (see [crops delivery contract](docs/public-crops-gcs.md)) | `paper2notes/notes/dse/{mc,lq,p2}/` and `paper2notes/notes/qb/crops/**` crops fetched by `fetch-public-crops.mjs` (see [publication rules](docs/ARCHITECTURE.md#2-dse-crops-paper2db--paper2notes-published-snapshot--local-sync)) |
+| [Reviewed notes references](docs/QUESTION_NOTES.md#one-canonical-store-and-one-producer) | `paper2notes/notes/question-notes/passages.json` |
 | `paper2notes/scripts/checks/leak/` (`fingerprints.v1.json.gz` + `baseline.json`) | |
 
 ## Checks and deploy
@@ -169,6 +184,7 @@ Full rules: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 |---|---|
 | [`VISION.md`](VISION.md) | Product direction and acceptance policy |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Diagram, data flows, design findings |
+| [`docs/QUESTION_NOTES.md`](docs/QUESTION_NOTES.md) | Explain with notes: reviewed references, publishing and browser checks |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution rules |
 | [`AGENTS.md`](AGENTS.md) | Agent-facing map |
 | [`paper2notes/README.md`](paper2notes/README.md) | Audit harness, sources, hosting pointer |

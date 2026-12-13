@@ -3,6 +3,7 @@
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join, relative, resolve, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { loadElectivePractice, renderElectivePractice } from './render-elective-practice.mjs';
 
 export const project = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const layoutDir = join(project, 'layout');
@@ -186,10 +187,13 @@ export function loadLayout(root = layoutDir) {
         Object.keys(book).some(key => !['label', 'icon'].includes(key))) throw new Error(`Invalid book identity: ${id}`);
   }
   const practice = readEditableSource(join(root, 'practice.html'), 'practice', { dropFinalNewline: true });
-  return { template, books, components, arrangement, practice };
+  const pages = loadPages(root);
+  const navigation = buildNavigationManifest(pages, books);
+  const electivePractice = loadElectivePractice(join(project, 'practice'), navigation);
+  return { template, books, components, arrangement, pages, navigation, practice, electivePractice };
 }
 export const defaultFooter = Object.freeze({ commit: 'local', subject: '' });
-export function renderPage(page, { template, books, practice }, footer = defaultFooter) {
+export function renderPage(page, { template, books, practice, electivePractice }, footer = defaultFooter) {
   const book = page.route.split('/')[0];
   const config = books[book];
   if (!config) throw new Error(`${page.route}: unknown book`);
@@ -216,6 +220,7 @@ export function renderPage(page, { template, books, practice }, footer = default
   // Component placeholders are already resolved. Replace only these values.
   // Lesson text is a replacement value, so braces inside a lesson stay literal.
   const slots = Object.fromEntries(slotNames.map(name => [name, normalizeSlot(page[name])]));
+  slots.content = renderElectivePractice(slots.content, page, root, electivePractice.byRoute);
   if (page.type === 'overview') {
     const practiceBooks = Object.entries(books).map(([id, b]) =>
       `<a href="${root}${id}/index.html#practice"${id === book ? ' aria-current="page"' : ''}>${escape(b.label)}</a>`).join('');
@@ -257,7 +262,8 @@ export function practiceImages(assets, banks) {
   return images;
 }
 export function checkBooks({ output = notesDir, source = layoutDir, write = false } = {}) {
-  const pages = loadPages(source), layout = loadLayout(source), errors = [];
+  const layout = loadLayout(source), errors = [];
+  const { pages, navigation } = layout;
   const expected = new Set(pages.map(p => p.route));
   for (const route of publishedRoutes(output)) if (!expected.has(route)) errors.push(`${route}: published route has no layout source`);
   for (const page of pages) {
@@ -272,7 +278,7 @@ export function checkBooks({ output = notesDir, source = layoutDir, write = fals
   const { assets } = JSON.parse(readFileSync(join(project, 'assets/public-crops.manifest.json'), 'utf8'));
   const { deployed } = JSON.parse(readFileSync(join(notesDir, 'qb/data/qb_deployed.json'), 'utf8'));
   for (const [name, data] of [
-    ['path-manifest.json', buildNavigationManifest(pages, layout.books)],
+    ['path-manifest.json', navigation],
     ['practice-images.json', practiceImages(assets, deployed.banks)],
   ]) {
     const dest = join(output, 'js', name);
@@ -281,6 +287,12 @@ export function checkBooks({ output = notesDir, source = layoutDir, write = fals
       if (write) { mkdirSync(dirname(dest), { recursive: true }); writeFileSync(dest, json); }
       else errors.push(`js/${name}: stale manifest; run node paper2notes/scripts/build-books.mjs`);
     }
+  }
+  const catalogDest = join(output, 'qb', 'data', 'electives.json');
+  const catalogJson = `${JSON.stringify(layout.electivePractice.catalog, null, 2)}\n`;
+  if (!existsSync(catalogDest) || readFileSync(catalogDest, 'utf8') !== catalogJson) {
+    if (write) { mkdirSync(dirname(catalogDest), { recursive: true }); writeFileSync(catalogDest, catalogJson); }
+    else errors.push('qb/data/electives.json: stale generated elective catalog; run node paper2notes/scripts/build-books.mjs');
   }
   return { count: pages.length, errors };
 }

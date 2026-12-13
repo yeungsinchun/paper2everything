@@ -7,4 +7,5 @@ Rules are enforced by `scripts/checks/anchor-lint.mjs` (called from `scripts/che
 
 Always on, for every deployed page: answer-bearing blocks (`.check`, `.def`, `.eq`, `.worked`, `figure.fig`, `table.notes`, `section.idea`, `section.lo-quiz`, `.tf-item`, `[data-answer]`) must carry an id; ids must be unique per page and never positional (`eq-3`, `block7`, `42`) — name the block by what it teaches (`missing-mass-eq-1`).
 
-`paper2db/metadata/pointers/*.json` (when present) are validated against `paper2db.answer-pointer.v1`, independently of filenames and other files' corpora.
+In `paper2db/metadata/pointers/`, the anchor check sends `notes.json` to the [passage publisher](../../docs/QUESTION_NOTES.md#one-canonical-store-and-one-producer) for validation.
+It checks every other JSON file independently against `paper2db.answer-pointer.v1`.

@@ -97,7 +97,304 @@
     </g>
   </svg>
   <div class="stage-controls"><button class="stage-replay" type="button" hidden>Replay</button></div>
-</div><figcaption>Depth is half the distance travelled during the echo time.</figcaption></figure><p>The A-scan plots echo amplitude against time. A B-scan places echo brightness at the corresponding depth and beam direction to form a cross-section. A dark region can mean little reflection at its boundary; it does not automatically mean strong absorption.</p><div class="eq" id="pulse-echo-eq" role="math">\[s=\frac{ct}{2}\]</div><details class="worked" id="pulse-echo-worked"><summary>Worked example <span>Depth from echo time</span></summary><div class="worked-body"><ol class="steps"><li>An echo returns after 50 μs in tissue where \(c=1600\,\mathrm{m\,s^{-1}}\).</li><li>\(s=ct/2=1600(50 \times10^{-6})/2=0.040\,\mathrm m\).</li><li>The boundary is 4.0 cm below the transducer.</li></ol></div></details><div class="check" id="pulse-echo-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>An echo returns after 20 μs in tissue with sound speed 1500 m/s. What is the boundary depth?</p><div class="choices"><button type="button" data-choice="A">1.5 cm</button><button type="button" data-choice="B">3.0 cm</button><button type="button" data-choice="C">15 cm</button><button type="button" data-choice="D">30 cm</button></div><p class="feedback"></p><div class="explain" hidden><p>The sound travels out and back: depth = 1500 × 20×10⁻⁶ / 2 = 0.015 m.</p></div></div></section><section class="idea" id="resolution"><header><h2><span class="sec-num">D</span>Resolution and penetration</h2></header><table class="notes" id="resolution-table"><thead><tr><th>Frequency</th><th>Wavelength / beam</th><th>Trade-off</th></tr></thead><tbody><tr><td>Higher</td><td>shorter wavelength; narrower beam</td><td>better detail, more attenuation</td></tr><tr><td>Lower</td><td>longer wavelength; broader beam</td><td>deeper penetration, less detail</td></tr></tbody></table><p>Axial resolution improves with shorter pulses. Lateral resolution improves with a narrower beam. Higher frequency can sharpen the image but is absorbed more strongly, so the best frequency depends on target depth.</p><div class="check" id="resolution-check" data-check="mc" data-answer="B"><h3>Quick check</h3><p>Which probe choice suits a deep abdominal organ?</p><div class="choices"><button type="button" data-choice="A">Use the highest available frequency.</button><button type="button" data-choice="B">Use a lower frequency to preserve penetration.</button><button type="button" data-choice="C">Use visible light.</button><button type="button" data-choice="D">Use a longer pulse for finer axial detail.</button></div><p class="feedback"></p><div class="explain" hidden><p>Lower frequency ultrasound is attenuated less and reaches deeper tissue.</p></div></div></section><section class="idea" id="limits"><header><h2><span class="sec-num">E</span>Benefits and limits</h2></header><table class="notes" id="limits-table"><thead><tr><th>Strengths</th><th>Limits</th></tr></thead><tbody><tr><td>No ionizing radiation</td><td>bone and gas block or strongly reflect sound</td></tr><tr><td>Real-time soft-tissue imaging</td><td>resolution depends on frequency and probe</td></tr><tr><td>Portable and widely available</td><td>heating and cavitation require controlled output</td></tr><tr><td>Useful during pregnancy</td><td>not suitable through the skull</td></tr></tbody></table><p>Ultrasound combines soft-tissue contrast with live imaging. Operators choose output and exposure to keep heating and cavitation risks low.</p><div class="check" id="limits-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Why is ordinary ultrasound poor for imaging through the skull?</p><div class="choices"><button type="button" data-choice="A">The skull strongly reflects and attenuates sound.</button><button type="button" data-choice="B">Ultrasound is ionizing.</button><button type="button" data-choice="C">The skull has no acoustic impedance.</button><button type="button" data-choice="D">The skull emits echoes too slowly.</button></div><p class="feedback"></p><div class="explain" hidden><p>Bone has a large impedance mismatch and attenuates sound, so little useful signal reaches the brain.</p></div></div></section><p class="next"><a href="2-1.html">← Previous</a><a href="2-3.html">Next →</a></p>
+</div><figcaption>Depth is half the distance travelled during the echo time.</figcaption></figure><p>The A-scan plots echo amplitude against time. A B-scan places echo brightness at the corresponding depth and beam direction to form a cross-section. A dark region can mean little reflection at its boundary; it does not automatically mean strong absorption.</p><div class="eq" id="pulse-echo-eq" role="math">\[s=\frac{ct}{2}\]</div><details class="worked" id="pulse-echo-worked"><summary>Worked example <span>Depth from echo time</span></summary><div class="worked-body"><ol class="steps"><li>An echo returns after 50 μs in tissue where \(c=1600\,\mathrm{m\,s^{-1}}\).</li><li>\(s=ct/2=1600(50 \times10^{-6})/2=0.040\,\mathrm m\).</li><li>The boundary is 4.0 cm below the transducer.</li></ol></div></details><div class="check" id="pulse-echo-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>An echo returns after 20 μs in tissue with sound speed 1500 m/s. What is the boundary depth?</p><div class="choices"><button type="button" data-choice="A">1.5 cm</button><button type="button" data-choice="B">3.0 cm</button><button type="button" data-choice="C">15 cm</button><button type="button" data-choice="D">30 cm</button></div><p class="feedback"></p><div class="explain" hidden><p>The sound travels out and back: depth = 1500 × 20×10⁻⁶ / 2 = 0.015 m.</p></div></div></section><section class="idea" id="resolution"><header><h2><span class="sec-num">D</span>Resolution and penetration</h2></header><table class="notes" id="resolution-table"><thead><tr><th>Frequency</th><th>Wavelength / beam</th><th>Trade-off</th></tr></thead><tbody><tr><td>Higher</td><td>shorter wavelength; narrower beam</td><td>better detail, more attenuation</td></tr><tr><td>Lower</td><td>longer wavelength; broader beam</td><td>deeper penetration, less detail</td></tr></tbody></table><p>Axial resolution improves with shorter pulses. Lateral resolution improves with a narrower beam. Higher frequency can sharpen the image but is absorbed more strongly, so the best frequency depends on target depth.</p><div class="check" id="resolution-check" data-check="mc" data-answer="B"><h3>Quick check</h3><p>Which probe choice suits a deep abdominal organ?</p><div class="choices"><button type="button" data-choice="A">Use the highest available frequency.</button><button type="button" data-choice="B">Use a lower frequency to preserve penetration.</button><button type="button" data-choice="C">Use visible light.</button><button type="button" data-choice="D">Use a longer pulse for finer axial detail.</button></div><p class="feedback"></p><div class="explain" hidden><p>Lower frequency ultrasound is attenuated less and reaches deeper tissue.</p></div></div></section><section class="idea" id="limits"><header><h2><span class="sec-num">E</span>Benefits and limits</h2></header><table class="notes" id="limits-table"><thead><tr><th>Strengths</th><th>Limits</th></tr></thead><tbody><tr><td>No ionizing radiation</td><td>bone and gas block or strongly reflect sound</td></tr><tr><td>Real-time soft-tissue imaging</td><td>resolution depends on frequency and probe</td></tr><tr><td>Portable and widely available</td><td>heating and cavitation require controlled output</td></tr><tr><td>Useful during pregnancy</td><td>not suitable through the skull</td></tr></tbody></table><p>Ultrasound combines soft-tissue contrast with live imaging. Operators choose output and exposure to keep heating and cavitation risks low.</p><div class="check" id="limits-check" data-check="mc" data-answer="A"><h3>Quick check</h3><p>Why is ordinary ultrasound poor for imaging through the skull?</p><div class="choices"><button type="button" data-choice="A">The skull strongly reflects and attenuates sound.</button><button type="button" data-choice="B">Ultrasound is ionizing.</button><button type="button" data-choice="C">The skull has no acoustic impedance.</button><button type="button" data-choice="D">The skull emits echoes too slowly.</button></div><p class="feedback"></p><div class="explain" hidden><p>Bone has a large impedance mismatch and attenuates sound, so little useful signal reaches the brain.</p></div></div></section><section class="section-dse lo-quiz elective-practice" id="mc-quiz" aria-labelledby="mc-quiz-heading" data-quiz="mc" data-quiz-topic="Ultrasound scans" data-quiz-scan-export>
+    <header><span class="sec-num">MC</span><h2 id="mc-quiz-heading">Multiple Choice</h2></header>
+    <p>2 multiple-choice items from the question bank. 28 from HKDSE Physics Paper 2, Section D.</p>
+    <div class="quiz-slides">
+      <article class="quiz-slide is-current" id="qb-mc-PHY19021110" data-quiz-answer="C">
+        <figure class="dse-paper"><figcaption>Question bank · MC 1 · 2 marks</figcaption><a href="../../practice/electives/crops/PHY19021110.webp" target="_blank" rel="noopener" aria-label="Open question 1 at full size"><img src="../../practice/electives/crops/PHY19021110.webp" alt="Question bank · MC 1 · 2 marks"></a></figure>
+      </article>
+      <article class="quiz-slide" hidden id="qb-mc-PHY19021123" data-quiz-answer="B">
+        <figure class="dse-paper"><figcaption>Question bank · MC 2 · 2 marks</figcaption><a href="../../practice/electives/crops/PHY19021123.webp" target="_blank" rel="noopener" aria-label="Open question 2 at full size"><img src="../../practice/electives/crops/PHY19021123.webp" alt="Question bank · MC 2 · 2 marks"></a></figure>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2012-D-MC-4.4" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2012 Paper 2 · Section D · 4.4</figcaption>
+          <a href="../../dse/p2/E04/2012-D-MC-4.4-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2012-D-MC-4.4-1.png" alt="HKDSE Physics · 2012 Paper 2 · Section D · 4.4" width="1025" height="848" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2012-D-MC-4.5" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2012 Paper 2 · Section D · 4.5</figcaption>
+          <a href="../../dse/p2/E04/2012-D-MC-4.5-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2012-D-MC-4.5-1.png" alt="HKDSE Physics · 2012 Paper 2 · Section D · 4.5" width="1407" height="327" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2013-D-MC-4.7" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2013 Paper 2 · Section D · 4.7</figcaption>
+          <a href="../../dse/p2/E04/2013-D-MC-4.7-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2013-D-MC-4.7-1.png" alt="HKDSE Physics · 2013 Paper 2 · Section D · 4.7" width="1596" height="385" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2013-D-MC-4.8" data-practice-source="hkdse">
+        <p data-practice-notice>cross-topic · Ultrasound, endoscopy, X-ray and CT selection.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2013 Paper 2 · Section D · 4.8</figcaption>
+          <a href="../../dse/p2/E04/2013-D-MC-4.8-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2013-D-MC-4.8-1.png" alt="HKDSE Physics · 2013 Paper 2 · Section D · 4.8" width="1416" height="272" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2014-D-MC-4.3" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2014 Paper 2 · Section D · 4.3</figcaption>
+          <a href="../../dse/p2/E04/2014-D-MC-4.3-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2014-D-MC-4.3-1.png" alt="HKDSE Physics · 2014 Paper 2 · Section D · 4.3" width="1487" height="777" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2014-D-MC-4.5" data-practice-source="hkdse">
+        <p data-practice-notice>cross-topic · Real-time imaging method selection among X-ray, CT, ultrasound and RNI.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2014 Paper 2 · Section D · 4.5</figcaption>
+          <a href="../../dse/p2/E04/2014-D-MC-4.5-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2014-D-MC-4.5-1.png" alt="HKDSE Physics · 2014 Paper 2 · Section D · 4.5" width="1412" height="354" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2015-D-MC-4.3" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2015 Paper 2 · Section D · 4.3</figcaption>
+          <a href="../../dse/p2/E04/2015-D-MC-4.3-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2015-D-MC-4.3-1.png" alt="HKDSE Physics · 2015 Paper 2 · Section D · 4.3" width="1414" height="759" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2015-D-MC-4.4" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2015 Paper 2 · Section D · 4.4</figcaption>
+          <a href="../../dse/p2/E04/2015-D-MC-4.4-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2015-D-MC-4.4-1.png" alt="HKDSE Physics · 2015 Paper 2 · Section D · 4.4" width="979" height="357" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2016-D-MC-4.6" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2016 Paper 2 · Section D · 4.6</figcaption>
+          <a href="../../dse/p2/E04/2016-D-MC-4.6-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2016-D-MC-4.6-1.png" alt="HKDSE Physics · 2016 Paper 2 · Section D · 4.6" width="1413" height="264" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2017-D-MC-4.4" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2017 Paper 2 · Section D · 4.4</figcaption>
+          <a href="../../dse/p2/E04/2017-D-MC-4.4-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2017-D-MC-4.4-1.png" alt="HKDSE Physics · 2017 Paper 2 · Section D · 4.4" width="1279" height="520" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2017-D-MC-4.5" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2017 Paper 2 · Section D · 4.5</figcaption>
+          <a href="../../dse/p2/E04/2017-D-MC-4.5-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2017-D-MC-4.5-1.png" alt="HKDSE Physics · 2017 Paper 2 · Section D · 4.5" width="1338" height="1001" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2019-D-MC-4.4" data-practice-source="hkdse">
+        <p data-practice-notice>cross-topic · Invasive and non-invasive imaging methods.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2019 Paper 2 · Section D · 4.4</figcaption>
+          <a href="../../dse/p2/E04/2019-D-MC-4.4-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2019-D-MC-4.4-1.png" alt="HKDSE Physics · 2019 Paper 2 · Section D · 4.4" width="971" height="370" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2020-D-MC-4.3" data-practice-source="hkdse">
+        <p data-practice-notice>cross-topic · Endoscopy, ultrasound and CT selection.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2020 Paper 2 · Section D · 4.3</figcaption>
+          <a href="../../dse/p2/E04/2020-D-MC-4.3-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2020-D-MC-4.3-1.png" alt="HKDSE Physics · 2020 Paper 2 · Section D · 4.3" width="1422" height="407" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2020-D-MC-4.4" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2020 Paper 2 · Section D · 4.4</figcaption>
+          <a href="../../dse/p2/E04/2020-D-MC-4.4-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2020-D-MC-4.4-1.png" alt="HKDSE Physics · 2020 Paper 2 · Section D · 4.4" width="1424" height="370" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2020-D-MC-4.5" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2020 Paper 2 · Section D · 4.5</figcaption>
+          <a href="../../dse/p2/E04/2020-D-MC-4.5-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2020-D-MC-4.5-1.png" alt="HKDSE Physics · 2020 Paper 2 · Section D · 4.5" width="1421" height="493" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2021-D-MC-4.3" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2021 Paper 2 · Section D · 4.3</figcaption>
+          <a href="../../dse/p2/E04/2021-D-MC-4.3-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2021-D-MC-4.3-1.png" alt="HKDSE Physics · 2021 Paper 2 · Section D · 4.3" width="1534" height="370" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2021-D-MC-4.4" data-practice-source="hkdse">
+        <p data-practice-notice>cross-topic · CT, X-ray, ultrasound and endoscopy.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2021 Paper 2 · Section D · 4.4</figcaption>
+          <a href="../../dse/p2/E04/2021-D-MC-4.4-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2021-D-MC-4.4-1.png" alt="HKDSE Physics · 2021 Paper 2 · Section D · 4.4" width="1428" height="442" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2021-D-MC-4.5" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2021 Paper 2 · Section D · 4.5</figcaption>
+          <a href="../../dse/p2/E04/2021-D-MC-4.5-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2021-D-MC-4.5-1.png" alt="HKDSE Physics · 2021 Paper 2 · Section D · 4.5" width="1429" height="868" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2022-D-MC-4.5" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2022 Paper 2 · Section D · 4.5</figcaption>
+          <a href="../../dse/p2/E04/2022-D-MC-4.5-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2022-D-MC-4.5-1.png" alt="HKDSE Physics · 2022 Paper 2 · Section D · 4.5" width="1179" height="302" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2022-D-MC-4.6" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2022 Paper 2 · Section D · 4.6</figcaption>
+          <a href="../../dse/p2/E04/2022-D-MC-4.6-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2022-D-MC-4.6-1.png" alt="HKDSE Physics · 2022 Paper 2 · Section D · 4.6" width="1431" height="455" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2023-D-MC-4.3" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2023 Paper 2 · Section D · 4.3</figcaption>
+          <a href="../../dse/p2/E04/2023-D-MC-4.3-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2023-D-MC-4.3-1.png" alt="HKDSE Physics · 2023 Paper 2 · Section D · 4.3" width="1381" height="744" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2023-D-MC-4.5" data-practice-source="hkdse">
+        <p data-practice-notice>cross-topic · Ultrasound, endoscopy and radionuclide method selection.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2023 Paper 2 · Section D · 4.5</figcaption>
+          <a href="../../dse/p2/E04/2023-D-MC-4.5-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2023-D-MC-4.5-1.png" alt="HKDSE Physics · 2023 Paper 2 · Section D · 4.5" width="1422" height="405" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2024-D-MC-4.5" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2024 Paper 2 · Section D · 4.5</figcaption>
+          <a href="../../dse/p2/E04/2024-D-MC-4.5-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2024-D-MC-4.5-1.png" alt="HKDSE Physics · 2024 Paper 2 · Section D · 4.5" width="1428" height="684" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2025-D-MC-4.3" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2025 Paper 2 · Section D · 4.3</figcaption>
+          <a href="../../dse/p2/E04/2025-D-MC-4.3-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2025-D-MC-4.3-1.png" alt="HKDSE Physics · 2025 Paper 2 · Section D · 4.3" width="1421" height="953" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2025-D-MC-4.4" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2025 Paper 2 · Section D · 4.4</figcaption>
+          <a href="../../dse/p2/E04/2025-D-MC-4.4-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2025-D-MC-4.4-1.png" alt="HKDSE Physics · 2025 Paper 2 · Section D · 4.4" width="1132" height="368" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-Sample-D-MC-D2" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · Sample Paper 2 · Section D · D2</figcaption>
+          <a href="../../dse/p2/E04/Sample-D-MC-D2-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/Sample-D-MC-D2-1.png" alt="HKDSE Physics · Sample Paper 2 · Section D · D2" width="1415" height="395" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-Sample-D-MC-D3" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · Sample Paper 2 · Section D · D3</figcaption>
+          <a href="../../dse/p2/E04/Sample-D-MC-D3-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/Sample-D-MC-D3-1.png" alt="HKDSE Physics · Sample Paper 2 · Section D · D3" width="1415" height="256" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-Sample-D-MC-D4" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · Sample Paper 2 · Section D · D4 (shared information)</figcaption>
+          <a href="../../dse/p2/E04/Sample-D-context-94-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/Sample-D-context-94-1.png" alt="HKDSE Physics · Sample Paper 2 · Section D · D4 (shared information)" width="1009" height="310" loading="lazy"></a>
+        </figure>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · Sample Paper 2 · Section D · D4</figcaption>
+          <a href="../../dse/p2/E04/Sample-D-MC-D4-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/Sample-D-MC-D4-1.png" alt="HKDSE Physics · Sample Paper 2 · Section D · D4" width="1419" height="547" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+    </div>
+    <div class="quiz-nav"><button type="button" data-quiz-prev>Prev</button><p class="quiz-status" aria-live="polite"></p><button type="button" data-quiz-next>Next</button></div>
+  </section>
+
+  <section class="section-dse lo-quiz elective-practice" id="lq-quiz" aria-labelledby="lq-quiz-heading" data-quiz="lq" data-quiz-topic="Ultrasound scans">
+    <header><span class="sec-num">LQ</span><h2 id="lq-quiz-heading">Long questions</h2></header>
+    <p>1 long-question item from the question bank. 7 from HKDSE Physics Paper 2, Section D.</p>
+    <div class="quiz-slides">
+      <article class="quiz-slide is-current" id="qb-lq-PHY19023105">
+        <figure class="dse-paper"><figcaption>Question bank · LQ 1 · 8 marks</figcaption><a href="../../practice/electives/crops/PHY19023105.webp" target="_blank" rel="noopener" aria-label="Open question 1 at full size"><img src="../../practice/electives/crops/PHY19023105.webp" alt="Question bank · LQ 1 · 8 marks"></a></figure>
+        <details class="worked" id="qb-lq-PHY19023105-answer">
+          <summary>Show answer</summary>
+          <div class="worked-body"><figure class="dse-paper"><figcaption>Marking scheme for long question 1</figcaption><a href="../../practice/electives/crops/PHY19023105.ans.webp" target="_blank" rel="noopener" aria-label="Open marking scheme at full size"><img src="../../practice/electives/crops/PHY19023105.ans.webp" alt="Marking scheme for long question 1" loading="lazy"></a></figure></div>
+        </details>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2012-D-LQ-structured" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2012 Paper 2 · Section D · Q.4</figcaption>
+          <a href="../../dse/p2/E04/2012-D-LQ-structured-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2012-D-LQ-structured-1.png" alt="HKDSE Physics · 2012 Paper 2 · Section D · Q.4" width="1186" height="1751" loading="lazy"></a>
+        </figure>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2012 Paper 2 · Section D · Q.4 (continued)</figcaption>
+          <a href="../../dse/p2/E04/2012-D-LQ-structured-2.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2012-D-LQ-structured-2.png" alt="HKDSE Physics · 2012 Paper 2 · Section D · Q.4 (continued)" width="1184" height="1832" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2014-D-LQ-structured" data-practice-source="hkdse">
+        <p data-practice-notice>cross-topic · Ultrasound and vision.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2014 Paper 2 · Section D · Q.4</figcaption>
+          <a href="../../dse/p2/E04/2014-D-LQ-structured-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2014-D-LQ-structured-1.png" alt="HKDSE Physics · 2014 Paper 2 · Section D · Q.4" width="1408" height="1839" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2018-D-LQ-structured" data-practice-source="hkdse">
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2018 Paper 2 · Section D · Q.4</figcaption>
+          <a href="../../dse/p2/E04/2018-D-LQ-structured-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2018-D-LQ-structured-1.png" alt="HKDSE Physics · 2018 Paper 2 · Section D · Q.4" width="1323" height="1797" loading="lazy"></a>
+        </figure>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2018 Paper 2 · Section D · Q.4 (continued)</figcaption>
+          <a href="../../dse/p2/E04/2018-D-LQ-structured-2.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2018-D-LQ-structured-2.png" alt="HKDSE Physics · 2018 Paper 2 · Section D · Q.4 (continued)" width="1323" height="1843" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2019-D-LQ-structured" data-practice-source="hkdse">
+        <p data-practice-notice>cross-topic · Endoscopy and ultrasound; X-ray comparison.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2019 Paper 2 · Section D · Q.4</figcaption>
+          <a href="../../dse/p2/E04/2019-D-LQ-structured-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2019-D-LQ-structured-1.png" alt="HKDSE Physics · 2019 Paper 2 · Section D · Q.4" width="1409" height="1830" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2021-D-LQ-structured" data-practice-source="hkdse">
+        <p data-practice-notice>cross-topic · Corrective lenses and ultrasound.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2021 Paper 2 · Section D · Q.4</figcaption>
+          <a href="../../dse/p2/E04/2021-D-LQ-structured-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2021-D-LQ-structured-1.png" alt="HKDSE Physics · 2021 Paper 2 · Section D · Q.4" width="1408" height="1829" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2022-D-LQ-structured" data-practice-source="hkdse">
+        <p data-practice-notice>cross-topic · Ultrasound, radionuclide and X-ray.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2022 Paper 2 · Section D · Q.4</figcaption>
+          <a href="../../dse/p2/E04/2022-D-LQ-structured-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2022-D-LQ-structured-1.png" alt="HKDSE Physics · 2022 Paper 2 · Section D · Q.4" width="1408" height="1831" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+      <article class="quiz-slide" hidden id="paper2-2026-D-LQ-structured" data-practice-source="hkdse">
+        <p data-practice-notice>Secondary topic: CT comparison.</p>
+        <figure class="dse-paper">
+          <figcaption>HKDSE Physics · 2026 Paper 2 · Section D · Q.4</figcaption>
+          <a href="../../dse/p2/E04/2026-D-LQ-structured-1.png" target="_blank" rel="noopener"><img src="../../dse/p2/E04/2026-D-LQ-structured-1.png" alt="HKDSE Physics · 2026 Paper 2 · Section D · Q.4" width="1408" height="1843" loading="lazy"></a>
+        </figure>
+        <p data-practice-scheme-gap>No marking scheme is available here for this question.</p>
+      </article>
+    </div>
+    <div class="quiz-nav"><button type="button" data-quiz-prev>Prev</button><p class="quiz-status" aria-live="polite"></p><button type="button" data-quiz-next>Next</button></div>
+  </section>
+
+<p class="next"><a href="2-1.html">← Previous</a><a href="2-3.html">Next →</a></p>
 </main>
 <script src="../../vendor/katex/katex.min.js"></script><script src="../../vendor/katex/auto-render.min.js"></script><script src="../../js/math.js"></script><script src="../../js/checks.js"></script>
 <script src="../js/stage.js"></script>

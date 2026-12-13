@@ -17,11 +17,13 @@ async function load(path) {
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
   return response.json();
 }
-function marking(answer) {
+function marking({ answer, year }) {
   if (answer?.deleted) return element('p', 'practice-meta', 'This question was deleted from marking.');
   if (!/^[A-D]$/.test(answer?.correctOption)) return element('p', 'practice-unavailable', 'No approved key available.');
   const box = element('details', 'practice-answer');
-  box.append(element('summary', '', 'Check option'), element('p', '', `Correct option: ${answer.correctOption}`));
+  const official = Number(year) >= 2012 && Number(year) <= 2025;
+  const label = official ? 'Correct option' : 'Derived option (not official)';
+  box.append(element('summary', '', 'Check option'), element('p', '', `${label}: ${answer.correctOption}`));
   if (Number.isFinite(answer.percentage)) box.append(element('p', '', `Correct responses: ${answer.percentage}%`));
   return box;
 }
@@ -66,7 +68,7 @@ function card({ item, source, title, image }) {
   img.addEventListener('error', () => body.replaceWith(unavailable()));
   img.src = new URL(image, notesURL).href;
   body.append(img);
-  if (source === 'dse' && item.type === 'mc') body.append(marking(item.answer));
+  if (source === 'dse' && item.type === 'mc') body.append(marking(item));
   article.append(body);
   return article;
 }

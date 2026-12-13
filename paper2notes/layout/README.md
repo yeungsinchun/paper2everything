@@ -16,9 +16,13 @@ The metadata names its title and page type.
 The remaining comments delimit four raw HTML slots:
 
 - `head`: book accents, optional chapter styles, KaTeX styles, and page-specific styles.
-- `content`: the main page, including lesson-local subsections and idea links. The compiler adds [practice](#in-book-practice) only to overviews.
+- `content`: the main page, including lesson-local subsections and idea links. The compiler adds [Practice by category](#in-book-practice) only to overviews.
 - `scripts`: scripts after the main page, in their original order.
 - `trailing`: existing comments after the document.
+
+In each Book 6–9 section, put exactly one `<!-- elective-practice -->` marker in `content`.
+The compiler replaces it with both practice quizzes and adds chapter filters to the question bank links on each elective map.
+Keep the marker out of all other pages. See [elective practice](../../docs/elective-exam-practice.md) for the reviewed inputs and checks.
 
 ## Editable components
 
@@ -118,10 +122,11 @@ The arrangement and component files own shared markup outside the main page.
 | `notes/book*/**/*.html` | Static student pages, previously authored with copied shells | Generated output for every published book route |
 | `notes/js/path-manifest.json` | Generated path-picker inventory (one node per book, chapter, section, and summary) | Compiler derives it from real routes; the picker reads it at runtime |
 | `notes/js/practice-images.json` | Generated list of public question images | The compiler matches images by source and question, not staging flags |
-| `scripts/build-books.mjs` | New authoritative compiler | Reads the arrangement, shared components, and explicit page slots |
+| `notes/qb/data/electives.json` | Generated catalog for both question bank grids | `scripts/render-elective-practice.mjs` uses the same selections and navigation as the lesson quizzes |
+| `scripts/build-books.mjs` | Book compiler | Generates pages and all three JSON files together. `--check` rejects stale outputs |
 | `scripts/checks/ci-check.mjs` | Links, shared assets, anchors, protected text, publication checks | Adds output freshness and layout regression tests |
 | `deploy/cloudrun/deploy.sh` | Footer injection, Docker build, Cloud Run publication | Compiles book sources before footer injection |
-| `deploy/cloudrun/Dockerfile` | Static nginx image with footer fallback and DSE aliases | Compiles sources in a Node stage, then copies static output |
+| `deploy/cloudrun/Dockerfile` | Static nginx image with footer fallback and DSE aliases | Compiles pages before [publishing linked passages](../deploy/cloudrun/README.md) |
 | `.github/workflows/deploy-notes.yml` | Main-branch publication | Also triggers for layout sources and compiler changes |
 | `scripts/build/inject-commit-footer.mjs` | Deployment metadata | Keeps ownership of footer values after compilation |
 | `scripts/build/sync-dse.sh` | Mirrors question assets into local-only paths | Does not generate book HTML; unchanged |
@@ -129,7 +134,7 @@ The arrangement and component files own shared markup outside the main page.
 | `scripts/audit/` | Reads notes and generates separate audit artifacts | Continues reading generated routes; unchanged |
 | `notes/_source/` | Ignored intake material | Not a source for the public document shell |
 | `notes/_source/book1-dse/build_snapshot.py` | Generates question crops, PDFs, and legacy Book 1 key data | Does not generate book HTML; unchanged and not run |
-| `notes/index.html`, `notes/qb/`, `notes/dse/` | Landing page, question bank and DSE assets | The compiler does not write these paths. [Practice](#in-book-practice) reads public data and images from `qb/` and `dse/`. |
+| `notes/index.html`, `notes/qb/index.html`, `notes/dse/` | Landing page, question bank and DSE assets | The compiler does not write these paths. [Practice](#in-book-practice) reads public data and images from `qb/` and `dse/`. |
 
 The tracked intake script produces question assets and legacy key data, not document shells.
 No tracked script generated the old book document shells.
@@ -157,6 +162,7 @@ They rebuild Book 6 and Book 9 lesson pages with their own design sheets and che
 They enumerate actual routes rather than relying on this table.
 They verify source/output parity and one component edit reaching every route.
 They compare lesson bytes, script bytes, anchor IDs, and lesson links against the migration contract.
+The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
 Book 2 keeps its existing complete chapter structure.
 Lesson-local subsections remain inside the `content` slot; they are not separate routes.
@@ -178,6 +184,8 @@ The path navigation, lesson decks and existing `/qb/` selection controls stay in
 [`book-practice-data.mjs`](../notes/js/book-practice-data.mjs) defines the category and source labels and the `BOOK_PRACTICE` mapping.
 It maps publisher labels and DSE sections independently. Publisher labels E1–E4 do not identify DSE sections.
 DSE questions appear once per relevant book, including books matching a secondary topic.
+Books 6–9 retain their Paper 2 links and separate [elective lesson quizzes](../../docs/elective-exam-practice.md).
+The overview index does not import those quizzes or their publisher images.
 
 The browser reads publisher metadata from `notes/qb/data/qb_full_index.json`, not the full questions or solutions.
 For books with DSE sections it also reads `dse_mc.json`, `dse_lq.json` and `dse_sections.json` from the same directory.
@@ -186,6 +194,7 @@ Only deployed publisher banks qualify. For DSE, the compiler prefers question-ba
 Overviews follow the protected-text rules even when images fail to load. They never show item IDs, previews, worked answers or commentary.
 The DSE multiple-choice catalog follows the answer store for official papers through 2025.
 For papers without official keys, it includes only matching options that existing public lesson decks already use.
+The overview labels these answers **Derived option (not official)**.
 The overview shows key metadata only for DSE multiple-choice questions with images.
 The nginx configuration serves `.mjs` files as JavaScript.
 

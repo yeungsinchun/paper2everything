@@ -1,0 +1,42 @@
+/* Layout A: question left, notes right at ≥900px; notes stack under the question below that.
+   Highlight H1 shows one active passage. Placement P1 keeps a control on every card. */
+.question-notes-control{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;padding:0 16px 16px;min-width:0;font:400 16px/1.6 var(--font-body,Nunito,system-ui,sans-serif);color:var(--ink,#17212B)}
+.question-notes-toggle{min-height:var(--hit,44px);padding:0 18px;border:2px solid var(--teal-600,#137568);border-radius:var(--radius-md,14px);background:var(--teal-50,#E8F4F1);color:var(--teal-700,#0F5C54);font:600 16px/1.2 var(--font-display,Fredoka,Nunito,system-ui,sans-serif);cursor:pointer;max-width:100%;text-align:left}
+.question-notes-toggle:hover:not(:disabled){background:var(--teal-100,#CFE8E2)}
+.question-notes-toggle:disabled{border-color:var(--line,#E6E0D2);background:var(--card,#fff);color:var(--ink-3,#6E7885);cursor:not-allowed}
+.question-notes-count{margin:0;font:400 12px/1.4 var(--font-body,Nunito,system-ui,sans-serif);color:var(--ink-2,#4A5562)}
+.question-notes-control :is(button,a):focus-visible,.question-notes :is(button,a):focus-visible{outline:3px solid var(--teal-300,#6FBFB0);outline-offset:2px}
+.question-notes[hidden]{display:none!important}
+.question-notes{margin:8px 0 0;padding:12px 0 0;border:0;border-top:2px solid var(--line,#E6E0D2);border-radius:0;background:transparent;color:var(--ink,#17212B);overflow-wrap:anywhere;text-align:left;min-width:0}
+.question-notes-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.question-notes h3{margin:0;font:600 19px/1.15 var(--font-display,Fredoka,Nunito,system-ui,sans-serif)}
+.question-notes-close{min-height:44px;padding:0 14px;border:2px solid var(--teal-600,#137568);border-radius:var(--radius-md,14px);background:var(--card,#fff);color:var(--teal-700,#0F5C54);font:600 14px/1.2 var(--font-display,Fredoka,Nunito,system-ui,sans-serif);cursor:pointer}
+.question-notes-status,.question-notes-meta{margin:0 0 12px;font:400 12px/1.4 var(--font-body,Nunito,system-ui,sans-serif);color:var(--ink-2,#4A5562)}
+.question-notes-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.question-notes-chip{min-height:44px;padding:8px 14px;border:2px solid var(--line,#E6E0D2);border-radius:var(--radius-pill,999px);background:#fff;color:var(--ink,#17212B);font:600 14px/1.2 var(--font-display,Fredoka,Nunito,system-ui,sans-serif);cursor:pointer;text-align:left}
+.question-notes-chip[aria-pressed="true"]{border-color:var(--teal-600,#137568);background:var(--teal-600,#137568);color:#fff}
+.question-notes-passage{margin:0;padding:12px;border-radius:14px;background:var(--paper,#FAF7F0)}
+.question-notes h4{margin:0 0 8px;font:600 16px/1.3 var(--font-display,Fredoka,Nunito,system-ui,sans-serif)}
+.question-notes p,.question-notes-text{font:400 16px/1.6 var(--font-body,Nunito,system-ui,sans-serif)}
+.question-notes-text{margin:0 0 12px}
+.question-notes mark{color:#392D04;background:#FFF0A3;border-bottom:2px solid #9D7714;padding:1px 0}
+.question-notes-original{display:inline-flex;align-items:center;min-height:44px;color:var(--teal-700,#0F5C54);font:700 14px/1.4 var(--font-body,Nunito,system-ui,sans-serif);text-decoration:underline;text-underline-offset:3px}
+.question-notes-warning{margin:0;padding:12px;border-left:3px solid var(--nudge,#D9822B);border-radius:14px;background:var(--nudge-soft,#FDEFDD);color:#633b0f;font:400 16px/1.6 var(--font-body,Nunito,system-ui,sans-serif)}
+@media(max-width:899px){.question-notes-toggle{width:100%}}
+.qb-card:has(> .question-notes-control > .question-notes:not([hidden])){grid-column:1/-1}
+@media(min-width:900px){
+  .question-notes{margin:0;padding:16px;border-top:0;border-left:2px solid var(--line,#E6E0D2)}
+  .question-notes-passage{padding:16px}
+  .qb-card:has(> .question-notes-control > .question-notes:not([hidden])),
+  .quiz-slide.is-current:has(> .question-notes-control > .question-notes:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .qb-card:has(> .question-notes-control > .question-notes:not([hidden])) > .question-notes-control,
+  .quiz-slide.is-current:has(> .question-notes-control > .question-notes:not([hidden])) > .question-notes-control{display:contents}
+  .qb-card:has(> .question-notes-control > .question-notes:not([hidden])) > .question-notes-control > .question-notes-toggle,
+  .quiz-slide.is-current:has(> .question-notes-control > .question-notes:not([hidden])) > .question-notes-control > .question-notes-toggle{grid-column:1;justify-self:start;width:auto;margin:0 16px}
+  .qb-card:has(> .question-notes-control > .question-notes:not([hidden])) > .question-notes-control > .question-notes-count,
+  .quiz-slide.is-current:has(> .question-notes-control > .question-notes:not([hidden])) > .question-notes-control > .question-notes-count{grid-column:1;margin:8px 16px 16px}
+  .qb-card:has(> .question-notes-control > .question-notes:not([hidden])) > .question-notes-control > .question-notes,
+  .quiz-slide.is-current:has(> .question-notes-control > .question-notes:not([hidden])) > .question-notes-control > .question-notes{grid-column:2;grid-row:1/span 20}
+}
+@media(max-width:560px){.question-notes-chips{flex-direction:column}.question-notes-chip{width:100%}}
+@media print{.question-notes-control{display:none!important}.qb-card:has(> .question-notes-control > .question-notes:not([hidden])){display:flex;grid-column:auto}}

@@ -270,8 +270,8 @@ test('Book 1 distinguishes deleted questions, missing percentages and unavailabl
   assert.match(heat.cards.children.find(card => card.text.startsWith('2018 · Q1 ')).text, /deleted from marking/);
   heat.choose(heat.fields.year, '2026');
   const first = heat.cards.children.find(card => card.text.startsWith('2026 · Q1 '));
-  assert.match(first.text, /Correct option: A/);
-  assert.doesNotMatch(first.text, /%/);
+  assert.match(first.text, /Derived option \(not official\): A/);
+  assert.doesNotMatch(first.text, /Correct option|%/);
   heat.choose(heat.fields.year, 'sap');
   assert.ok(heat.cards.children.every(card => card.text.endsWith('Question image unavailable.')));
 });

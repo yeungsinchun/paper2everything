@@ -85,7 +85,9 @@ test('migration preserves notes, local idea links, questions, interactions, anch
     assert.deepEqual(links(p.content + p.scripts), c.links, p.route);
     const rendered = renderPage(p, layout);
     const overview = p.type === 'overview';
-    assert.deepEqual(ids(rendered), overview ? [...c.ids, ...ids(layout.practice)] : c.ids, p.route);
+    const lesson = /^book[6-9]\//.test(p.route) && p.type === 'section'
+      ? rendered.replace(/<section class="section-dse lo-quiz elective-practice"[\s\S]*?<\/section>/g, '') : rendered;
+    assert.deepEqual(ids(lesson), overview ? [...c.ids, ...ids(layout.practice)] : c.ids, p.route);
     const base = new URL(p.route, 'https://notes.test/');
     const stylesheets = [...rendered.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)"/g)].map(m => new URL(m[1], base).href);
     const expected = overview ? [...c.stylesheets, '../css/book-practice.css'] : c.stylesheets;

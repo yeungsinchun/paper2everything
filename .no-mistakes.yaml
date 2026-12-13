@@ -1,0 +1,5 @@
+# Declare that this repository has no pull-request CI.
+# Honored only after this file is on the trusted default branch.
+# Local review, tests, documentation, and lint still run.
+# A registered check is never waived.
+no_ci: true
