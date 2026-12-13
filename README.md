@@ -18,8 +18,11 @@ Search matches every whole word you enter across category, source, chapter, pape
 It ignores case and treats punctuation as word breaks. It does not guess spellings or match partial words.
 For example, `chapter 1` excludes chapter 10, and `Q1` excludes Q10.
 
-Counts include questions without images. Those cards say **Question image unavailable**.
-For DSE multiple-choice questions with an image and an approved answer, select **Check option** to reveal it.
+Category counts include questions without images. **Catalog images** counts matching entries with an image path, even if the image fails to load.
+Cards without a usable image say **Question image unavailable**.
+
+On DSE multiple-choice cards, select **Check option** when available.
+**Correct option** identifies an official answer. **Derived option (not official)** identifies a model’s answer that the general question bank omits.
 
 ## What is in this repo
 
@@ -84,7 +87,6 @@ python3 -m http.server --directory paper2notes/notes 8000
 
 Open [the question bank](http://localhost:8000/qb/) and search Book 5 QB for `PHY15033101`.
 Choose **Explain with notes** to read the linked definition without leaving the question.
-For past papers and Book 5 publisher images, follow the [local crop setup](docs/public-crops-gcs.md#local-developer-preview).
 
 **Practice an elective (Books 6–9).** Open a chapter and choose **Paper 2 questions** or **Question-bank sets**.
 Both links filter the question bank to that chapter.

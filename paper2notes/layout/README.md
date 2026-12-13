@@ -162,6 +162,7 @@ They rebuild Book 6 and Book 9 lesson pages with their own design sheets and che
 They enumerate actual routes rather than relying on this table.
 They verify source/output parity and one component edit reaching every route.
 They compare lesson bytes, script bytes, anchor IDs, and lesson links against the migration contract.
+For overviews, they also expect the IDs from `practice.html` and the [practice stylesheet](#in-book-practice) after the original stylesheets.
 The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
 Book 2 keeps its existing complete chapter structure.
@@ -192,11 +193,10 @@ For books with DSE sections it also reads `dse_mc.json`, `dse_lq.json` and `dse_
 The compiler selects only question images from the [approved public assets](../../docs/public-crops-gcs.md#storage-coverage-vs-approved-public-website-build) for `notes/js/practice-images.json`.
 Only deployed publisher banks qualify. For DSE, the compiler prefers question-bank images and uses lesson images when needed.
 Overviews follow the protected-text rules even when images fail to load. They never show item IDs, previews, worked answers or commentary.
-The DSE multiple-choice catalog follows the answer store for official papers through 2025.
-The question bank shows only `correctOption`, which stays null when no official key exists.
-For papers without official keys, `derivedOption` holds only matching options that existing public lesson decks already use.
-Only the overview reads `derivedOption` and labels it **Derived option (not official)**.
-The overview shows key metadata only for DSE multiple-choice questions with images.
+For Paper 1 multiple choice, `dse_mc.json` reserves `correctOption` and `percentage` for official results from 2012–2025.
+The question bank reads those fields and ignores `derivedOption`. Keep `correctOption` null when no official key exists.
+For papers without official keys, `derivedOption` requires agreement between the answer store and an existing public lesson quiz.
+Only the overview uses this field for [answer labels](../../README.md#practice-by-category) on cards with question images.
 The nginx configuration serves `.mjs` files as JavaScript.
 
 Run `node --test paper2notes/scripts/book-practice.test.mjs paper2notes/scripts/build-books.test.mjs paper2notes/scripts/chapter-presentation.test.mjs`.
