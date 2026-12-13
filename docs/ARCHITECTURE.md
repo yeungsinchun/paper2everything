@@ -388,7 +388,10 @@ Local sync still relies on the layout described in A3/A4.
 **A10. Inconsistent policy on checked-in generated artifacts (partly resolved).**
 `.lavish/` is gitignored everywhere now, and the review boards and stray screen
 captures that used to be tracked under `paper2notes/.lavish/` are gone from git.
-The ~283 MB of source PDFs are still in plain git, not LFS.
+The ~283 MB of source PDFs and the Book 5 source PNGs are no longer tracked:
+they are gitignored and restored from the private bucket
+`p2e-originals-152505675251` with `paper2db/scripts/fetch_private_originals.py`.
+Git does not use LFS.
 
 **A11. Vendored code was copied per chapter (resolved).** Books now link one
 shared copy each of `notes/css/notes.css`, `notes/js/checks.js`, `math.js`,

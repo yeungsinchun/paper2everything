@@ -11,7 +11,6 @@ from __future__ import annotations
 import argparse
 import base64
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
 from fnmatch import fnmatchcase
 import hashlib
 import json
@@ -385,7 +384,6 @@ def restore_originals(
     patterns: list[str] | None = None,
     groups: list[str] | None = None,
     download_base: str = DEFAULT_DOWNLOAD_BASE,
-    concurrency: int = 4,
     retries: int = 4,
 ) -> tuple[int, int]:
     errors = validate_manifest(manifest)
@@ -393,7 +391,7 @@ def restore_originals(
         raise ValueError("Invalid manifest:\n  - " + "\n  - ".join(errors))
 
     selected = select_entries(manifest, patterns=patterns, groups=groups)
-    missing_by_object: dict[tuple[str, str], list[tuple[dict, Path]]] = defaultdict(list)
+    missing: list[tuple[dict, Path]] = []
 
     # Check every selected destination before authenticating or downloading so an
     # inconsistent local file stops immediately with zero cloud calls and zero writes.
@@ -401,32 +399,23 @@ def restore_originals(
         target = safe_local_path(repo_root, entry["path"])
         state = inspect_local_file(target, entry)
         if state == "missing":
-            key = (entry["sha256"], entry["gcs_generation"])
-            missing_by_object[key].append((entry, target))
+            missing.append((entry, target))
 
-    if not missing_by_object:
+    if not missing:
         return len(selected), 0
 
     bucket = manifest["gcs"]["bucket"]
     token = get_access_token()
-
-    def fetch_group(items: list[tuple[dict, Path]]) -> int:
-        exemplar = items[0][0]
+    for entry, dest in missing:
         data = download_pinned(
             bucket,
-            exemplar,
+            entry,
             token,
             download_base=download_base,
             retries=retries,
         )
-        for _entry, dest in items:
-            write_new(dest, data)
-        return len(items)
-
-    workers = max(1, min(concurrency, len(missing_by_object)))
-    with ThreadPoolExecutor(max_workers=workers) as executor:
-        restored = sum(executor.map(fetch_group, missing_by_object.values()))
-    return len(selected), restored
+        write_new(dest, data)
+    return len(selected), len(missing)
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -464,12 +453,6 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--verify-only",
         action="store_true",
         help="Verify selected local originals match manifest size, SHA-256, and MD5 offline",
-    )
-    parser.add_argument(
-        "--concurrency",
-        type=int,
-        default=4,
-        help="Parallel generation-pinned downloads (default: 4)",
     )
     return parser.parse_args(argv)
 
@@ -509,7 +492,6 @@ def main(argv: list[str] | None = None) -> int:
             args.repo_root,
             patterns=args.patterns or None,
             groups=args.groups,
-            concurrency=args.concurrency,
         )
         print(
             f"Verified {selected} private original path(s) ({restored} restored from gs://{manifest['gcs']['bucket']})."
