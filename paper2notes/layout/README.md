@@ -194,6 +194,10 @@ DSE questions appear once per relevant book, including books matching a secondar
 Books 6–9 retain their Paper 2 links and separate [elective lesson quizzes](../../docs/elective-exam-practice.md).
 The overview index does not import those quizzes or their publisher images.
 
+The compiler can build lessons offline without `notes/practice/electives/`.
+If that directory exists, the compiler checks every reviewed WebP against its hash and rejects missing or extra files.
+Follow the [local preview instructions](../../docs/public-crops-gcs.md#local-developer-preview) to fetch the images.
+
 The browser reads publisher metadata from `notes/qb/data/qb_full_index.json`, not the full questions or solutions.
 For books with DSE sections it also reads `dse_mc.json`, `dse_lq.json` and `dse_sections.json` from the same directory.
 The compiler selects only question images from the [approved public assets](../../docs/public-crops-gcs.md#storage-coverage-vs-approved-public-website-build) for `notes/js/practice-images.json`.

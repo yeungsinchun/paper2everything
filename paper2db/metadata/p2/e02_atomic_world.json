@@ -3947,9 +3947,9 @@
       "crops": [
         {
           "part": 1,
-          "image_rgb_sha256": "95bab34b72631e0b575f2677e5ae23d4cb837704161e158abd40306385668011",
+          "image_rgb_sha256": "655ed266172222e514cca34088620670ccffb8eb984a56d2ad8db9335dcf09f9",
           "width": 1231,
-          "height": 332,
+          "height": 353,
           "bounds": [
             30.0,
             78.0,

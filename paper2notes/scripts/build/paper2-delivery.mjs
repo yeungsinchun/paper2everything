@@ -1,6 +1,51 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+// Only the reviewed publication paths and hashes authorize publisher images.
+// The staging PNGs, original supplement and MC answers are not delivery inputs.
+export function publisherDelivery(manifest, items) {
+  const { project_id, bucket, key_prefix } = manifest.gcs ?? {};
+  if (project_id !== 'paper2notes-site' || bucket !== 'p2e-derived-152505675251' || key_prefix !== 'v1/sha256/') {
+    throw new Error('Unexpected elective publisher storage location');
+  }
+  const records = manifest.elective_publisher;
+  if (!Array.isArray(records) || records.length !== 159 || Object.keys(items).length !== 120) {
+    throw new Error('Unexpected elective publisher inventory');
+  }
+  const expected = new Map();
+  function include(id, role, path, sha256) {
+    const suffix = { stem: '', answer: '.ans', supplement: '-supplement' }[role];
+    if (path !== `practice/electives/crops/${id}${suffix}.webp` || !/^[a-f0-9]{64}$/.test(sha256)) {
+      throw new Error(`Invalid publisher ${role}: ${id}`);
+    }
+    expected.set(path, { id, role, sha256 });
+  }
+  for (const [id, item] of Object.entries(items)) {
+    if (!/^PHY\d{8}$/.test(id) || !['mc', 'lq'].includes(item.type)) throw new Error(`Invalid publisher question: ${id}`);
+    const { stem, answer } = item.images;
+    include(id, 'stem', stem.published, stem.sha256);
+    if (item.type === 'lq') {
+      include(id, 'answer', answer?.published, answer?.sha256);
+      if (item.supplement) include(id, 'supplement', item.supplement.path, item.supplement.sha256);
+    } else if (answer || item.supplement || !/^[A-D]$/.test(item.key)) {
+      throw new Error(`${id}: expected only a publisher MC key`);
+    }
+  }
+  const assets = records.map(({ notes_path, sha256, size, md5, gcs_key, gcs_generation }, index) => {
+    const owner = expected.get(notes_path);
+    if (!owner || owner.sha256 !== sha256 || gcs_key !== `${key_prefix}${sha256}` ||
+        typeof gcs_generation !== 'string' || !/^[1-9]\d*$/.test(gcs_generation) ||
+        !Number.isSafeInteger(size) || size <= 0 || !/^[A-Za-z0-9+/]{22}==$/.test(md5) ||
+        (index && records[index - 1].notes_path >= notes_path)) {
+      throw new Error(`Unverified elective publisher image: ${notes_path}`);
+    }
+    expected.delete(notes_path);
+    return { ...owner, notes_path, path: `paper2notes/notes/${notes_path}`, format: 'webp', size, md5, gcs_key, gcs_generation };
+  });
+  if (expected.size) throw new Error(`Missing elective publisher image: ${expected.keys().next().value}`);
+  return assets;
+}
+
 // Use the same verified join for the fetcher, lesson builder and question bank.
 // Do not infer publication from bucket membership, or use answer records as crops.
 export function paper2Delivery(manifest, metadataDir) {

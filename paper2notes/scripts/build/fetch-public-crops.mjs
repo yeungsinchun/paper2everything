@@ -2,14 +2,14 @@
 /**
  * Hash-verified GCS public crop fetcher and manifest validator.
  *
- * Resolves approved paths from the public crop manifest and paper2db/metadata/p2/.
- * The classification files are required even for offline checks of approved Paper 2 assets.
+ * Even offline, elective checks require both the Paper 2 classifications in
+ * paper2db/metadata/p2/ and the publisher selection in paper2notes/practice/electives.json.
  * Modes:
  *   - validates manifest determinism, schema, and consumer coverage (--check-manifest)
  *   - verifies materialized files on disk match exact size + SHA-256 (--verify-only)
  *   - fetches missing/mismatched unique objects once from GCS (or --source-dir),
  *     verifies exact size + SHA-256 (+ MD5 + generation), and materializes them
- *     atomically to paper2notes/notes/{dse,qb/crops}/...
+ *     atomically to paper2notes/notes/{dse,qb/crops,practice/electives/crops}/...
  *
  * Usage:
  *   node paper2notes/scripts/build/fetch-public-crops.mjs [options]
@@ -43,8 +43,8 @@ import {
 } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { paper2Delivery } from './paper2-delivery.mjs';
-export { paper2Delivery };
+import { paper2Delivery, publisherDelivery } from './paper2-delivery.mjs';
+export { paper2Delivery, publisherDelivery };
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_REPO_ROOT = resolve(__dirname, "../../..");
@@ -217,7 +217,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   }
 
   const seenPaths = new Set();
-  const uniqueSizes = new Map();
+  const objects = new Map();
   const catCounts = {};
   const fmtCounts = {};
   let prevPath = "";
@@ -250,7 +250,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
     if (a.gcs_key !== wantKey) {
       errors.push(`assets[${i}] (${a.path}) gcs_key ${JSON.stringify(a.gcs_key)} !== ${wantKey}`);
     }
-    if (a.gcs_generation !== undefined && !/^\d+$/.test(String(a.gcs_generation))) {
+    if (typeof a.gcs_generation !== 'string' || !/^[1-9]\d*$/.test(a.gcs_generation)) {
       errors.push(`assets[${i}] (${a.path}) has invalid gcs_generation: ${JSON.stringify(a.gcs_generation)}`);
     }
     if (!a.source_identity || typeof a.source_identity !== "object") {
@@ -263,10 +263,11 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
       errors.push(`assets[${i}] (${a.path}) must declare at least one consumer`);
     }
 
-    if (uniqueSizes.has(a.sha256) && uniqueSizes.get(a.sha256) !== a.size) {
-      errors.push(`Conflicting sizes for sha256 ${a.sha256}: ${uniqueSizes.get(a.sha256)} vs ${a.size}`);
+    const prior = objects.get(a.sha256);
+    if (prior && (prior.size !== a.size || prior.gcs_generation !== a.gcs_generation || prior.md5 !== a.md5)) {
+      errors.push(`Conflicting object metadata for sha256 ${a.sha256}`);
     }
-    uniqueSizes.set(a.sha256, a.size);
+    objects.set(a.sha256, a);
 
     const cs = (catCounts[a.category] ||= { paths: 0, hashes: new Set(), bytes: 0, formats: {} });
     cs.paths += 1;
@@ -283,12 +284,12 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   // Verify summary counts match computed asset totals
   const summary = manifest.summary || {};
   const totalBytes = assets.reduce((acc, a) => acc + a.size, 0);
-  const uniqueBytes = [...uniqueSizes.values()].reduce((acc, s) => acc + s, 0);
+  const uniqueBytes = [...objects.values()].reduce((acc, a) => acc + a.size, 0);
   if (summary.total_paths !== assets.length) {
     errors.push(`summary.total_paths (${summary.total_paths}) !== assets.length (${assets.length})`);
   }
-  if (summary.unique_objects !== uniqueSizes.size) {
-    errors.push(`summary.unique_objects (${summary.unique_objects}) !== ${uniqueSizes.size}`);
+  if (summary.unique_objects !== objects.size) {
+    errors.push(`summary.unique_objects (${summary.unique_objects}) !== ${objects.size}`);
   }
   if (summary.total_materialized_bytes !== totalBytes) {
     errors.push(`summary.total_materialized_bytes (${summary.total_materialized_bytes}) !== ${totalBytes}`);
@@ -330,27 +331,36 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
       if (!group[key]) errors.push(`summary.${field} declares ${key} but assets[] has none`);
     }
   }
-  const deduplicatedPaths = assets.length - uniqueSizes.size;
+  const deduplicatedPaths = assets.length - objects.size;
   if (summary.deduplicated_paths !== deduplicatedPaths) {
     errors.push(`summary.deduplicated_paths (${summary.deduplicated_paths}) !== assets.length - unique_objects (${deduplicatedPaths})`);
   }
 
+  const pe = manifest.planned_electives;
+  const metadataDir = resolvePaper2MetadataDir(repoRoot);
+  const p2IndexPath = join(metadataDir, 'index.json');
+  const hasPaper2 = existsSync(p2IndexPath) || pe?.status === 'approved-question-context-only';
+  const site = existsSync(join(repoRoot, 'paper2notes/notes')) ? join(repoRoot, 'paper2notes') : repoRoot;
+  const selection = join(site, 'practice/electives.json');
+  let publisherAssets = [];
+  if (hasPaper2 || manifest.elective_publisher || existsSync(selection)) {
+    try {
+      const { items } = JSON.parse(readFileSync(selection, 'utf8'));
+      publisherAssets = publisherDelivery(manifest, items);
+      for (const asset of publisherAssets) seenPaths.add(asset.path);
+    } catch (err) { errors.push(err.message); }
+  }
+
   // Verify /qb/ catalog JSON crop references are 100% covered by the manifest
-  const effectiveNotesDir = notesDir
-    ? resolve(notesDir)
-    : existsSync(join(repoRoot, "paper2notes", "notes"))
-      ? join(repoRoot, "paper2notes", "notes")
-      : join(repoRoot, "notes");
+  const effectiveNotesDir = notesDir ? resolve(notesDir) : join(site, 'notes');
   const qbDataDir = join(effectiveNotesDir, "qb", "data");
   if (existsSync(qbDataDir)) {
     for (const name of readdirSync(qbDataDir).sort()) {
       if (!name.endsWith(".json")) continue;
       const text = readFileSync(join(qbDataDir, name), "utf8");
-      // The reviewed elective QB subset uses its own scanned WebP paths, not staging paths.
-      const catalogText = name === 'electives.json' ? text.replaceAll('practice/electives/crops/', '') : text;
-      const refs = new Set([...catalogText.matchAll(/crops\/[A-Za-z0-9_./-]+\.(?:webp|png)/g)].map((m) => m[0]));
+      const refs = new Set([...text.matchAll(/(?:practice\/electives\/)?crops\/[A-Za-z0-9_./-]+\.(?:webp|png)/g)].map((m) => m[0]));
       for (const ref of refs) {
-        const expected = `paper2notes/notes/qb/${ref}`;
+        const expected = ref.startsWith('practice/') ? `paper2notes/notes/${ref}` : `paper2notes/notes/qb/${ref}`;
         if (!seenPaths.has(expected)) {
           errors.push(`notes/qb/data/${name} references ${ref} which is missing from manifest`);
         }
@@ -359,11 +369,8 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   }
 
   // An approved inventory must never fall back to assets[] if its classification index is missing.
-  const pe = manifest.planned_electives;
-  const metadataDir = resolvePaper2MetadataDir(repoRoot);
-  const p2IndexPath = join(metadataDir, 'index.json');
   let electiveAssets = [];
-  if (existsSync(p2IndexPath) || pe?.status === 'approved-question-context-only') {
+  if (hasPaper2) {
     try {
       electiveAssets = paper2Delivery(manifest, metadataDir).assets;
       const published = new Set(electiveAssets.map(a => a.notes_path));
@@ -371,6 +378,16 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
       const catalogPath = join(qbDataDir, 'electives.json');
       if (existsSync(catalogPath)) {
         const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
+        const publisherPaths = new Map(publisherAssets.map(a => [`${a.id}:${a.role}`, a.notes_path]));
+        for (const q of catalog.qb) {
+          for (const [role, path] of [['stem', q.stem], ['answer', q.answer], ['supplement', q.supplement?.path]]) {
+            if (path === undefined && role !== 'stem') continue;
+            const key = `${q.id}:${role}`;
+            if (!publisherPaths.has(key) || publisherPaths.get(key) !== path) errors.push(`Unexpected publisher image for ${key}`);
+            publisherPaths.delete(key);
+          }
+        }
+        if (publisherPaths.size) errors.push('Publisher catalog is missing approved WebPs');
         const paths = new Set(catalog.dse.flatMap(q => q.crops.map(c => c.path)));
         if (paths.size !== published.size || [...paths].some(p => !published.has(p))) {
           errors.push('Paper 2 catalog does not cover exactly the approved question and context parts');
@@ -479,8 +496,9 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   // published objects (including approved Paper 2 parts), private staging and unpublished parts.
   const coverage = manifest.storage_coverage;
   if (coverage) {
-    const publicUnique = uniqueSizes.size + electiveAssets.length;
-    const storageOnly = plannedStoredObjects - electiveAssets.length;
+    const publicUnique = new Set([...objects.keys(), ...electiveAssets.map(a => a.sha256), ...publisherAssets.map(a => a.sha256)]).size;
+    const superseded = manifest.excluded_inventory?.superseded_paper2?.unique_objects ?? 0;
+    const storageOnly = plannedStoredObjects - electiveAssets.length + superseded;
     const stagingOnly = manifest.excluded_inventory?.unpublished_qb_staging?.staging_only_unique_hashes;
     if (coverage.public_website_build_unique_objects !== publicUnique) {
       errors.push(`storage_coverage.public_website_build_unique_objects (${coverage.public_website_build_unique_objects}) !== ${publicUnique}`);
@@ -490,7 +508,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
         (coverage.public_website_build_unique_objects || 0) + stagingOnly + storageOnly;
       if (coverage.derived_bucket_total_objects !== accounted) {
         errors.push(
-          `storage_coverage.derived_bucket_total_objects (${coverage.derived_bucket_total_objects}) !== public (${coverage.public_website_build_unique_objects}) + staging-only (${stagingOnly}) + unpublished electives (${storageOnly}) = ${accounted}`,
+          `storage_coverage.derived_bucket_total_objects (${coverage.derived_bucket_total_objects}) !== public (${coverage.public_website_build_unique_objects}) + staging-only (${stagingOnly}) + unpublished or superseded electives (${storageOnly}) = ${accounted}`,
         );
       }
       if (coverage.non_published_storage_only_unique_objects !== stagingOnly + storageOnly) {
@@ -547,7 +565,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
     }
   }
 
-  return { ok: errors.length === 0, errors, manifest, delivery: [...assets, ...electiveAssets] };
+  return { ok: errors.length === 0, errors, manifest, delivery: [...assets, ...electiveAssets, ...publisherAssets] };
 }
 
 export function verifyMaterialized({
@@ -574,17 +592,18 @@ export function verifyMaterialized({
   const errors = [];
   let verified = 0;
 
-  // A previous local build may have left private or obsolete files beside the
-  // approved PNGs. The runtime image copies this directory in full.
-  const paper2 = new Set(selected.filter(a => a.notes_path.startsWith('dse/p2/')).map(a => a.notes_path));
-  function checkPaper2Directory(dir) {
+  // The runtime image copies both directories in full. Reject stale and private files.
+  const approved = new Set(selected.map(a => a.notes_path));
+  function checkDirectory(dir, label) {
     for (const entry of readdirSync(join(targetNotesDir, dir), { withFileTypes: true })) {
       const path = `${dir}/${entry.name}`;
-      if (entry.isDirectory()) checkPaper2Directory(path);
-      else if (!entry.isFile() || !paper2.has(path)) errors.push(`Unapproved Paper 2 asset: ${path}`);
+      if (entry.isDirectory()) checkDirectory(path, label);
+      else if (!entry.isFile() || !approved.has(path)) errors.push(`Unapproved ${label} asset: ${path}`);
     }
   }
-  if (existsSync(join(targetNotesDir, 'dse/p2'))) checkPaper2Directory('dse/p2');
+  for (const [dir, label] of [['dse/p2', 'Paper 2'], ['practice/electives', 'publisher']]) {
+    if (existsSync(join(targetNotesDir, dir))) checkDirectory(dir, label);
+  }
 
   for (const asset of selected) {
     const dest = safeDestinationPath(targetNotesDir, asset.notes_path);
@@ -639,9 +658,7 @@ async function downloadFromGcs({
   retries,
 }) {
   const encodedKey = encodeURIComponent(asset.gcs_key);
-  const query = asset.gcs_generation
-    ? `alt=media&generation=${encodeURIComponent(String(asset.gcs_generation))}`
-    : "alt=media";
+  const query = `alt=media&generation=${encodeURIComponent(asset.gcs_generation)}`;
   const url = `${apiBase.replace(/\/+$/, "")}/${encodeURIComponent(bucket)}/o/${encodedKey}?${query}`;
 
   let lastError = null;

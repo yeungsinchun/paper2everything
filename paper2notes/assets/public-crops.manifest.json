@@ -13,11 +13,11 @@
     "iam_policy_note": "Single private derived collection under existing IAM (paper2notes-deployer already holds roles/storage.objectViewer; paper2notes-runtime holds zero IAM roles). No separate staging/published buckets, no managed folders, and no live IAM changes."
   },
   "summary": {
-    "total_paths": 1756,
-    "unique_objects": 1748,
-    "deduplicated_paths": 8,
-    "total_materialized_bytes": 409873318,
-    "unique_object_bytes": 381044171,
+    "total_paths": 1766,
+    "unique_objects": 1756,
+    "deduplicated_paths": 10,
+    "total_materialized_bytes": 410744954,
+    "unique_object_bytes": 381757627,
     "by_category": {
       "dse-compiled-pdf": {
         "paths": 46,
@@ -44,11 +44,11 @@
         }
       },
       "qb-dse-lq-ans-crop": {
-        "paths": 112,
-        "unique_objects": 112,
-        "bytes": 10089192,
+        "paths": 122,
+        "unique_objects": 120,
+        "bytes": 10960828,
         "formats": {
-          "webp": 112
+          "webp": 122
         }
       },
       "qb-dse-lq-crop": {
@@ -90,9 +90,9 @@
         "bytes": 225826564
       },
       "webp": {
-        "paths": 1307,
-        "unique_objects": 1307,
-        "bytes": 131286412
+        "paths": 1317,
+        "unique_objects": 1315,
+        "bytes": 132158048
       }
     }
   },
@@ -146,10 +146,10 @@
     }
   },
   "storage_coverage": {
-    "note": "Website delivery combines assets[] with the verified Paper 2 question and context parts. Storage alone never authorizes publication.",
-    "derived_bucket_total_objects": 11089,
-    "public_website_build_unique_objects": 2337,
-    "non_published_storage_only_unique_objects": 8752,
+    "note": "Website delivery combines assets[], verified Paper 2 question and context parts and the reviewed elective publisher WebPs. Storage alone never authorizes publication.",
+    "derived_bucket_total_objects": 11257,
+    "public_website_build_unique_objects": 2504,
+    "non_published_storage_only_unique_objects": 8753,
     "shared_hashes_between_public_build_and_staging": 277,
     "qb_books": {
       "total_banks_in_storage": 46,
@@ -360,6 +360,10 @@
       "staging_only_unique_hashes": 8752,
       "status": "preserved-in-single-derived-bucket-excluded-from-public-build",
       "note": "Stored in the single private derived bucket and preserved in Git for catalog producers and quiz-store-audit.mjs; never baked into the public Cloud Run image unless explicitly approved. No objects are deleted."
+    },
+    "superseded_paper2": {
+      "unique_objects": 1,
+      "note": "The earlier 332-row image for 2023-B-MC-2.1 remains in private storage only."
     }
   },
   "planned_electives": {
@@ -379,7 +383,7 @@
       "excluded_marking_scheme_crops": 14,
       "present_in_gcs_derived_bucket": 589,
       "missing_from_gcs_derived_bucket": 0,
-      "stored_verified_bytes": 129926154,
+      "stored_verified_bytes": 129961703,
       "unique_encoded_objects": 589
     },
     "electives": [
@@ -6878,13 +6882,13 @@
         "placement": "single-topic",
         "part": 1,
         "width": 1231,
-        "height": 332,
-        "image_rgb_sha256": "95bab34b72631e0b575f2677e5ae23d4cb837704161e158abd40306385668011",
-        "encoded_sha256": "f4353a49f6145120c2172fee8ef8336f883bbccf9319a026b946d8e779879aad",
-        "gcs_key": "v1/sha256/f4353a49f6145120c2172fee8ef8336f883bbccf9319a026b946d8e779879aad",
-        "gcs_generation": "1796524386871752",
-        "md5": "DK5vYCy3HV4nAvOOdkauiw==",
-        "size": 159232,
+        "height": 353,
+        "image_rgb_sha256": "655ed266172222e514cca34088620670ccffb8eb984a56d2ad8db9335dcf09f9",
+        "encoded_sha256": "15c667f9a311f5c035b1642ba1f320a48d5e98e533a1a5cd2f93f7265bb0d5b9",
+        "gcs_key": "v1/sha256/15c667f9a311f5c035b1642ba1f320a48d5e98e533a1a5cd2f93f7265bb0d5b9",
+        "gcs_generation": "1797084783694863",
+        "md5": "dfq6MOKIKVv7SnMMtZijtw==",
+        "size": 194781,
         "format": "png",
         "content_type": "image/png",
         "delivery_status": "stored-verified-in-gcs"
@@ -15320,6 +15324,1280 @@
     ],
     "verified_at": "2026-12-06T02:33:15.643065+00:00"
   },
+  "elective_publisher": [
+    {
+      "notes_path": "practice/electives/crops/PHY16011101.webp",
+      "size": 9794,
+      "sha256": "ba09d139fcd8843678abe0133dfc8ca1c569bcb19ef63228d91165d7f483743d",
+      "md5": "k/GSz4+/YQMIySxEnq/Vzw==",
+      "gcs_generation": "1797084744890386",
+      "gcs_key": "v1/sha256/ba09d139fcd8843678abe0133dfc8ca1c569bcb19ef63228d91165d7f483743d"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16011104.webp",
+      "size": 10374,
+      "sha256": "594a38d7db6a3fccf166e1bc48af675c5f84447e707d11c5772b4ccb6aaedb6f",
+      "md5": "Iryn9bbd2ZZkCCLineJitQ==",
+      "gcs_generation": "1797084745121033",
+      "gcs_key": "v1/sha256/594a38d7db6a3fccf166e1bc48af675c5f84447e707d11c5772b4ccb6aaedb6f"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16011107.webp",
+      "size": 5058,
+      "sha256": "d11c0d17533fd8144d6b67f79fe3988658e8a648d838ca90033b03dac6eb7f8d",
+      "md5": "rvFKS9KhwXkGS0C4WPs5qA==",
+      "gcs_generation": "1797084744837407",
+      "gcs_key": "v1/sha256/d11c0d17533fd8144d6b67f79fe3988658e8a648d838ca90033b03dac6eb7f8d"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16011109.webp",
+      "size": 5994,
+      "sha256": "018bf610219ceae02b678da65d6f360980b7ed76eeb66e62d9a6fa0a89c83a59",
+      "md5": "RYhlf64mGm1KkdifLAIEpQ==",
+      "gcs_generation": "1797084744837269",
+      "gcs_key": "v1/sha256/018bf610219ceae02b678da65d6f360980b7ed76eeb66e62d9a6fa0a89c83a59"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16011111.webp",
+      "size": 6320,
+      "sha256": "431ea95036c56592682acf8df6eea9576aadfca01237dbe6a07851af60a2df86",
+      "md5": "VseVV1RT5GjMQDnICFhjlA==",
+      "gcs_generation": "1797084745236955",
+      "gcs_key": "v1/sha256/431ea95036c56592682acf8df6eea9576aadfca01237dbe6a07851af60a2df86"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16011116.webp",
+      "size": 6792,
+      "sha256": "2e22a5a213ad88fbf0f02953444709ae8b11b64808930279664584c30f03b4b8",
+      "md5": "LPhWdfYMt0/Mu/nRn42Cyw==",
+      "gcs_generation": "1797084744808761",
+      "gcs_key": "v1/sha256/2e22a5a213ad88fbf0f02953444709ae8b11b64808930279664584c30f03b4b8"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16011121.webp",
+      "size": 12664,
+      "sha256": "c66e465a999baee2e5987b8cb92fcea66c89506abb7393c208c3beccce72736c",
+      "md5": "II2eCyEKiP9h5rRK3JacXw==",
+      "gcs_generation": "1797084744964726",
+      "gcs_key": "v1/sha256/c66e465a999baee2e5987b8cb92fcea66c89506abb7393c208c3beccce72736c"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16011123.webp",
+      "size": 8866,
+      "sha256": "49b3b8545830f310745013ebfa8373ee82b32f9498091e708cc2ce21184b234c",
+      "md5": "NiSrDnhZ4M/QDL9edb0VPw==",
+      "gcs_generation": "1797084744865458",
+      "gcs_key": "v1/sha256/49b3b8545830f310745013ebfa8373ee82b32f9498091e708cc2ce21184b234c"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16011124.webp",
+      "size": 5776,
+      "sha256": "c0351c36caf9c8b0d4a6e68c61fe1e15af727074d595ad0655b642a8e8dedee8",
+      "md5": "bJZimLH0Xx9uORi7PcnXCw==",
+      "gcs_generation": "1797084745436211",
+      "gcs_key": "v1/sha256/c0351c36caf9c8b0d4a6e68c61fe1e15af727074d595ad0655b642a8e8dedee8"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16011126.webp",
+      "size": 9236,
+      "sha256": "05929f4812e0c5efebf28779df7f4d7c95f5bb55018b1ebdb36c26e75d9d2484",
+      "md5": "z336L7idbMAphra/faeObw==",
+      "gcs_generation": "1797084744821682",
+      "gcs_key": "v1/sha256/05929f4812e0c5efebf28779df7f4d7c95f5bb55018b1ebdb36c26e75d9d2484"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16013102.ans.webp",
+      "size": 43924,
+      "sha256": "2710c451329dceca6a204426cb5a89a4b1a46e78163da0e728a650c814b318aa",
+      "md5": "L6v8J7frUL3JWqpDVrUGNw==",
+      "gcs_generation": "1797084746829180",
+      "gcs_key": "v1/sha256/2710c451329dceca6a204426cb5a89a4b1a46e78163da0e728a650c814b318aa"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16013102.webp",
+      "size": 16738,
+      "sha256": "0990f494a91b257a0101d13df1f3e5db496ce3532a33cac7b61bb75b87e7f3c1",
+      "md5": "/IqOaP/sNx+Utk8RHEo76Q==",
+      "gcs_generation": "1797084745957980",
+      "gcs_key": "v1/sha256/0990f494a91b257a0101d13df1f3e5db496ce3532a33cac7b61bb75b87e7f3c1"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16013103.ans.webp",
+      "size": 72590,
+      "sha256": "626a2386972410175c84a0457a6a96172cd885d640a60d91f6d9ff1cee97faf6",
+      "md5": "1XQePmQfSZ3YOBCZahrUBA==",
+      "gcs_generation": "1797084747064816",
+      "gcs_key": "v1/sha256/626a2386972410175c84a0457a6a96172cd885d640a60d91f6d9ff1cee97faf6"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16013103.webp",
+      "size": 14996,
+      "sha256": "c136579682d6e7e51a1d6de2423d4724b776f8c476dbd8612a9a160886b5aca3",
+      "md5": "yRyJ1zn3xCLiHBdrizBMJg==",
+      "gcs_generation": "1797084746809498",
+      "gcs_key": "v1/sha256/c136579682d6e7e51a1d6de2423d4724b776f8c476dbd8612a9a160886b5aca3"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16013104.ans.webp",
+      "size": 24696,
+      "sha256": "bb9e516f69b963292041e5f6cdc4258717ada1eb684b9f899927e11752a20961",
+      "md5": "LIsuqZNSoBCRGsD0AoU7dQ==",
+      "gcs_generation": "1797084746717306",
+      "gcs_key": "v1/sha256/bb9e516f69b963292041e5f6cdc4258717ada1eb684b9f899927e11752a20961"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16013104.webp",
+      "size": 16504,
+      "sha256": "6a23aa60a94fa4413e9ddaad1a61370681d4c659124867a0a38d9bb52e83560d",
+      "md5": "88jc/OpuBAoinzIuPpko+g==",
+      "gcs_generation": "1797084747565139",
+      "gcs_key": "v1/sha256/6a23aa60a94fa4413e9ddaad1a61370681d4c659124867a0a38d9bb52e83560d"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16021102.webp",
+      "size": 11806,
+      "sha256": "654d1c3c3191eafd4743e6cbeea4bc9294bfafc08618df4ffeaa3d36cafa44ff",
+      "md5": "HacOZR4ad8Sl5c5z22U30g==",
+      "gcs_generation": "1797084746839896",
+      "gcs_key": "v1/sha256/654d1c3c3191eafd4743e6cbeea4bc9294bfafc08618df4ffeaa3d36cafa44ff"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16021108.webp",
+      "size": 8616,
+      "sha256": "21bde931997284f93f2b20b24a3b9e6834eb06944ab87503d6f2e2598dcd19a5",
+      "md5": "+I6vP4W6LlXbY+y81C+g9A==",
+      "gcs_generation": "1797084746888476",
+      "gcs_key": "v1/sha256/21bde931997284f93f2b20b24a3b9e6834eb06944ab87503d6f2e2598dcd19a5"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16021109.webp",
+      "size": 7162,
+      "sha256": "f5709eac15eb22f61e60954c548b6c5c551ad8ed990b9a769a95efdda4e65d78",
+      "md5": "X8Ira2sHSSz1Nx2m3rwFLQ==",
+      "gcs_generation": "1797084746988529",
+      "gcs_key": "v1/sha256/f5709eac15eb22f61e60954c548b6c5c551ad8ed990b9a769a95efdda4e65d78"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16021118.webp",
+      "size": 10602,
+      "sha256": "374a85259f74e4ee8881ea2632e7c88a4d110629b538bc7ea42e1ea90981f19e",
+      "md5": "fqtne/fPx3Uuq2uxWITjUg==",
+      "gcs_generation": "1797084747200468",
+      "gcs_key": "v1/sha256/374a85259f74e4ee8881ea2632e7c88a4d110629b538bc7ea42e1ea90981f19e"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16021122.webp",
+      "size": 9512,
+      "sha256": "42c1cbe95d50a5f22247c7a0edf9782bfc823382cb464ca9f725181609387f9c",
+      "md5": "+O6ceuo/RD7QlEycG5nZDA==",
+      "gcs_generation": "1797084748095757",
+      "gcs_key": "v1/sha256/42c1cbe95d50a5f22247c7a0edf9782bfc823382cb464ca9f725181609387f9c"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16021130.webp",
+      "size": 9086,
+      "sha256": "649fcceca0feeb85c022ee611bce71533aa249a323ea3b388b820cd9444ea24b",
+      "md5": "4lo9JAhTrw60ngcEt9Py6A==",
+      "gcs_generation": "1797084748046098",
+      "gcs_key": "v1/sha256/649fcceca0feeb85c022ee611bce71533aa249a323ea3b388b820cd9444ea24b"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16021134.webp",
+      "size": 12188,
+      "sha256": "28e4ee1120815c2adda324f623fc5bc070ba08d83ca1302961ef1c72cb0545e1",
+      "md5": "zsRo5WWFSn2UJzXCGbAN3w==",
+      "gcs_generation": "1797084749024368",
+      "gcs_key": "v1/sha256/28e4ee1120815c2adda324f623fc5bc070ba08d83ca1302961ef1c72cb0545e1"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16021145.webp",
+      "size": 10294,
+      "sha256": "3a517244f90ec5db2549b0deddea59c6656c5a86e0b8e8a7d854f2ca15468e74",
+      "md5": "bL60g35IMnx8FrOSObbljw==",
+      "gcs_generation": "1797084748510949",
+      "gcs_key": "v1/sha256/3a517244f90ec5db2549b0deddea59c6656c5a86e0b8e8a7d854f2ca15468e74"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16023105.ans.webp",
+      "size": 33276,
+      "sha256": "69728221c2da55a181e45f052a416dbd1d0336058cb6dc18c34ce1b1a03b0aab",
+      "md5": "+qWaWCEGpeTCs2VFQTDT7g==",
+      "gcs_generation": "1797084748911313",
+      "gcs_key": "v1/sha256/69728221c2da55a181e45f052a416dbd1d0336058cb6dc18c34ce1b1a03b0aab"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16023105.webp",
+      "size": 21876,
+      "sha256": "af563b483cece7b1b76a104be8305a7c273136280dfc9ca9ee60b1d08e8ca2e8",
+      "md5": "lDUB9MrrxQU+XTle3TZbHg==",
+      "gcs_generation": "1797084748935537",
+      "gcs_key": "v1/sha256/af563b483cece7b1b76a104be8305a7c273136280dfc9ca9ee60b1d08e8ca2e8"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16023106.ans.webp",
+      "size": 28942,
+      "sha256": "a68e38cfc372ff27ecaa5b7c20af1af7a1bdea6d29b73ed28a46d266b96c8dd8",
+      "md5": "EMun0qt/+/mfrQcgewTHIw==",
+      "gcs_generation": "1797084750044798",
+      "gcs_key": "v1/sha256/a68e38cfc372ff27ecaa5b7c20af1af7a1bdea6d29b73ed28a46d266b96c8dd8"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16023106.webp",
+      "size": 54470,
+      "sha256": "8eef1a770772fdc69353c55c5f1d0c852021951867f17e6d5546c39a2df7b7f8",
+      "md5": "N/E9LeMNuASujH3sRwEIpQ==",
+      "gcs_generation": "1797084749647720",
+      "gcs_key": "v1/sha256/8eef1a770772fdc69353c55c5f1d0c852021951867f17e6d5546c39a2df7b7f8"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16023109.ans.webp",
+      "size": 37904,
+      "sha256": "82c0fd70d3cc9d36e791700864767f0b0fb48b6b691fb3d39da307956aadbe44",
+      "md5": "z+GKteH3tHFuTfihMnlC4w==",
+      "gcs_generation": "1797084749540266",
+      "gcs_key": "v1/sha256/82c0fd70d3cc9d36e791700864767f0b0fb48b6b691fb3d39da307956aadbe44"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16023109.webp",
+      "size": 31174,
+      "sha256": "2e6d0193aa99d8df990d19d8a7079ee244150b91467584f6f2d0afbd8f78655c",
+      "md5": "ov5brDBkWk46T4OT7T8MFg==",
+      "gcs_generation": "1797084749230075",
+      "gcs_key": "v1/sha256/2e6d0193aa99d8df990d19d8a7079ee244150b91467584f6f2d0afbd8f78655c"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16023113.ans.webp",
+      "size": 43804,
+      "sha256": "b7315aa9fc486b7da86078caf654e3dc479f46fdfe613a79ab073ec4243adcff",
+      "md5": "WuORBhPoccSlVrUbMg/FiQ==",
+      "gcs_generation": "1797084750129201",
+      "gcs_key": "v1/sha256/b7315aa9fc486b7da86078caf654e3dc479f46fdfe613a79ab073ec4243adcff"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16023113.webp",
+      "size": 12366,
+      "sha256": "3f17a4176261ed59718afe86ac706fb6a39a9fd0a64d9264e02f366a685ad769",
+      "md5": "rUmVb3usSrvS+z9oWdT0Ig==",
+      "gcs_generation": "1797084750699255",
+      "gcs_key": "v1/sha256/3f17a4176261ed59718afe86ac706fb6a39a9fd0a64d9264e02f366a685ad769"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16031101.webp",
+      "size": 14618,
+      "sha256": "12ded2fb821b7900438798c20c5ac1ee7dfa5df18aaf3820fcc58394bb4a17f7",
+      "md5": "SgeswVrD811ESRfXcpfrhg==",
+      "gcs_generation": "1797084750591247",
+      "gcs_key": "v1/sha256/12ded2fb821b7900438798c20c5ac1ee7dfa5df18aaf3820fcc58394bb4a17f7"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16031103.webp",
+      "size": 108474,
+      "sha256": "72340d8e791767181abd8a363c5e06060eb1e7d11f5fb0e15631609292024ed5",
+      "md5": "HaXG3HLkXxhJFt2KDOO10w==",
+      "gcs_generation": "1797084751696962",
+      "gcs_key": "v1/sha256/72340d8e791767181abd8a363c5e06060eb1e7d11f5fb0e15631609292024ed5"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16031105.webp",
+      "size": 7806,
+      "sha256": "d551707ce5c1785db2530616956dab08897700b2fca84a188d78ded1b40a073e",
+      "md5": "SV/jNVP6ZbU0t9s2mS/fZA==",
+      "gcs_generation": "1797084750692041",
+      "gcs_key": "v1/sha256/d551707ce5c1785db2530616956dab08897700b2fca84a188d78ded1b40a073e"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16031106.webp",
+      "size": 37374,
+      "sha256": "2d1bbf104219a9a9c0d4a7e2e7c89618a049f0df37928bfa3454ff30a78397cb",
+      "md5": "L0mU0nNngben7oSnRSjDqA==",
+      "gcs_generation": "1797084751058134",
+      "gcs_key": "v1/sha256/2d1bbf104219a9a9c0d4a7e2e7c89618a049f0df37928bfa3454ff30a78397cb"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16031111.webp",
+      "size": 7738,
+      "sha256": "c0e9eba2be91198e78af4f17a68daebe8e97945f55d2a2fb6d8c53824999f483",
+      "md5": "Xgd0x53hzBMA1F1xuJvzTg==",
+      "gcs_generation": "1797084751029510",
+      "gcs_key": "v1/sha256/c0e9eba2be91198e78af4f17a68daebe8e97945f55d2a2fb6d8c53824999f483"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16031117.webp",
+      "size": 5980,
+      "sha256": "3b2f53aaa1d96fd51f2d95df8e0b40f904ae47b83b5f4da477a9a83ee66f4acf",
+      "md5": "Ri7F4Wa1pXBsLQfMczmj6Q==",
+      "gcs_generation": "1797084751101927",
+      "gcs_key": "v1/sha256/3b2f53aaa1d96fd51f2d95df8e0b40f904ae47b83b5f4da477a9a83ee66f4acf"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16033104.ans.webp",
+      "size": 15916,
+      "sha256": "e4c2b6d526d5a83cd8012f2ce385a94f64203d4c1997684ec133336cdc88d430",
+      "md5": "snxrQ8JhN0jGON9Bmul2eA==",
+      "gcs_generation": "1797084751212579",
+      "gcs_key": "v1/sha256/e4c2b6d526d5a83cd8012f2ce385a94f64203d4c1997684ec133336cdc88d430"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16033104.webp",
+      "size": 84544,
+      "sha256": "e013697143f382ea4f78c30793b5d116257b80a6043407c6bcac04443c2f2038",
+      "md5": "pTN9M2Gslm2GCEsP54nunQ==",
+      "gcs_generation": "1797084751983625",
+      "gcs_key": "v1/sha256/e013697143f382ea4f78c30793b5d116257b80a6043407c6bcac04443c2f2038"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16033106.ans.webp",
+      "size": 25176,
+      "sha256": "f540aed7275409674763a1067f17c12890235947d5eff7d7c0986f1bb73ea8fb",
+      "md5": "yE0KQ+s+A/zjq1j1RB/s0w==",
+      "gcs_generation": "1797084751715388",
+      "gcs_key": "v1/sha256/f540aed7275409674763a1067f17c12890235947d5eff7d7c0986f1bb73ea8fb"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16033106.webp",
+      "size": 14014,
+      "sha256": "64a99490993a8f79e854fa24539a8d263a7f569e68a5a900ae05464311df1ca0",
+      "md5": "A1icrvoXoEDM/PP4XhxIJw==",
+      "gcs_generation": "1797084752229978",
+      "gcs_key": "v1/sha256/64a99490993a8f79e854fa24539a8d263a7f569e68a5a900ae05464311df1ca0"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16033108.ans.webp",
+      "size": 30370,
+      "sha256": "50fb94b67b6c3c5af438eae58a96a04c4b9e743255e0f797f540c8e487143118",
+      "md5": "y/a3qqneotzxm6iO6uO//A==",
+      "gcs_generation": "1797084752485736",
+      "gcs_key": "v1/sha256/50fb94b67b6c3c5af438eae58a96a04c4b9e743255e0f797f540c8e487143118"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY16033108.webp",
+      "size": 22750,
+      "sha256": "5ec16c4162392f0c21104b2953bf80d87fa8456c9a058cfb04b496a74c169df5",
+      "md5": "ZrRRPYlk4nr8fnGl4UpYZw==",
+      "gcs_generation": "1797084752472443",
+      "gcs_key": "v1/sha256/5ec16c4162392f0c21104b2953bf80d87fa8456c9a058cfb04b496a74c169df5"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17011101.webp",
+      "size": 12494,
+      "sha256": "995b8248e2da3dd859418a5bfa965dfb661406fedadaf92719a81bd9b60f4323",
+      "md5": "If7f0k7ZReoJ4FsNh+rd2w==",
+      "gcs_generation": "1797084752597982",
+      "gcs_key": "v1/sha256/995b8248e2da3dd859418a5bfa965dfb661406fedadaf92719a81bd9b60f4323"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17011120.webp",
+      "size": 8498,
+      "sha256": "c5569365fc76052a073e193560161800bdfa36201e5ed2f3ceef1be2dda9b56b",
+      "md5": "T+vrkD545HAdxPzUq7n3Ig==",
+      "gcs_generation": "1797084752729904",
+      "gcs_key": "v1/sha256/c5569365fc76052a073e193560161800bdfa36201e5ed2f3ceef1be2dda9b56b"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17011121.webp",
+      "size": 12648,
+      "sha256": "13fd9bed079021eabbf6ff544ab4daf6db5c92eae2a045da9c0ba62fe85a97bc",
+      "md5": "juDQf5rm9WSsTgjuuzo/3g==",
+      "gcs_generation": "1797084753625271",
+      "gcs_key": "v1/sha256/13fd9bed079021eabbf6ff544ab4daf6db5c92eae2a045da9c0ba62fe85a97bc"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17011128.webp",
+      "size": 8702,
+      "sha256": "8aa7f5ffa7072941ca8979d5b3f82b4e22b3afd568020967d3e21f9eeace01ef",
+      "md5": "gx0StU3KJHRGVCKBPwjkpw==",
+      "gcs_generation": "1797084752710175",
+      "gcs_key": "v1/sha256/8aa7f5ffa7072941ca8979d5b3f82b4e22b3afd568020967d3e21f9eeace01ef"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17013103.ans.webp",
+      "size": 29820,
+      "sha256": "32ba0e4671faebb56aadc42413bcab3594c3522574168d3e837603b0c55de8f9",
+      "md5": "dPTbXhl4F6fV9Ejqsww2ww==",
+      "gcs_generation": "1797084753487331",
+      "gcs_key": "v1/sha256/32ba0e4671faebb56aadc42413bcab3594c3522574168d3e837603b0c55de8f9"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17013103.webp",
+      "size": 33302,
+      "sha256": "881cb87dad3262f76edaf7bfda5044cf43e6274c20231773cfe18c88e189e290",
+      "md5": "v6RbPV2N7lh+Udx5xeTAAQ==",
+      "gcs_generation": "1797084753662773",
+      "gcs_key": "v1/sha256/881cb87dad3262f76edaf7bfda5044cf43e6274c20231773cfe18c88e189e290"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17013110.ans.webp",
+      "size": 28914,
+      "sha256": "1f0fd37fe6073539cffb49664089e25370bf01b6dc517eba0d3da741825ad897",
+      "md5": "lACjEh+Qi56tSzWyxH6nyw==",
+      "gcs_generation": "1797084753965228",
+      "gcs_key": "v1/sha256/1f0fd37fe6073539cffb49664089e25370bf01b6dc517eba0d3da741825ad897"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17013110.webp",
+      "size": 41504,
+      "sha256": "5ce50b196a0a3e77c5adfc0beaf6f6d2fa73ae59688eeb096846707d2505f940",
+      "md5": "j++9KADRv5iYTcyl8KEgyQ==",
+      "gcs_generation": "1797084753668336",
+      "gcs_key": "v1/sha256/5ce50b196a0a3e77c5adfc0beaf6f6d2fa73ae59688eeb096846707d2505f940"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17021101.webp",
+      "size": 11648,
+      "sha256": "89478349e9ee9b4a43c4879a80e7cd61f1f0264458a3bad9236802c75a466401",
+      "md5": "gBridCHhFHJsrk4h6WKEYA==",
+      "gcs_generation": "1797084753852045",
+      "gcs_key": "v1/sha256/89478349e9ee9b4a43c4879a80e7cd61f1f0264458a3bad9236802c75a466401"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17021107.webp",
+      "size": 10402,
+      "sha256": "7bc58b004d50a96551506d93cebea232b067e009d6a97a16ca95d778b9283cb9",
+      "md5": "c0Zzmc/sppVX3Nd+75Xngg==",
+      "gcs_generation": "1797084754061184",
+      "gcs_key": "v1/sha256/7bc58b004d50a96551506d93cebea232b067e009d6a97a16ca95d778b9283cb9"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17021109.webp",
+      "size": 7914,
+      "sha256": "7257cf51d80524e63464d11d83719fd5b58e18a8719106a885e8534025e810a6",
+      "md5": "gcurhjHsR1rhrzpz/Dcc2w==",
+      "gcs_generation": "1797084755137626",
+      "gcs_key": "v1/sha256/7257cf51d80524e63464d11d83719fd5b58e18a8719106a885e8534025e810a6"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17021111.webp",
+      "size": 13012,
+      "sha256": "79fa98b6338ec77510df73e947af88fa42375e027ffda500530e899c33fd50a6",
+      "md5": "oJJhgjDUKVXGkMDLY08ltw==",
+      "gcs_generation": "1797084754786973",
+      "gcs_key": "v1/sha256/79fa98b6338ec77510df73e947af88fa42375e027ffda500530e899c33fd50a6"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17021113.webp",
+      "size": 7478,
+      "sha256": "5d749374a739e79fa37128605cd9c9d31b0be3c1272ed4bc7f861ec0af586239",
+      "md5": "GfbmvW34KRKYlMHH56Bwag==",
+      "gcs_generation": "1797084754922943",
+      "gcs_key": "v1/sha256/5d749374a739e79fa37128605cd9c9d31b0be3c1272ed4bc7f861ec0af586239"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17021124.webp",
+      "size": 12392,
+      "sha256": "b9a235eec8a8852fad39a2f25059d5065d57e2f79bc0676381cecfc542e24a44",
+      "md5": "bfmtnrlziaGw61Vz/Xv0JQ==",
+      "gcs_generation": "1797084755464838",
+      "gcs_key": "v1/sha256/b9a235eec8a8852fad39a2f25059d5065d57e2f79bc0676381cecfc542e24a44"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17021125.webp",
+      "size": 13902,
+      "sha256": "5fa989d98863a50fd2af916b8589813e2b3ac13c2bdc52bd949eb432e61679ed",
+      "md5": "N4cAVxT5YqbpHPXx75thJA==",
+      "gcs_generation": "1797084756609307",
+      "gcs_key": "v1/sha256/5fa989d98863a50fd2af916b8589813e2b3ac13c2bdc52bd949eb432e61679ed"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17021130.webp",
+      "size": 5882,
+      "sha256": "386c63ec064bd19fb89ea6aabb9abdfc6f0d2f2a042da9abc759f4d8b6264bfc",
+      "md5": "jlfaNADHim3nGIJc/teNAA==",
+      "gcs_generation": "1797084755406104",
+      "gcs_key": "v1/sha256/386c63ec064bd19fb89ea6aabb9abdfc6f0d2f2a042da9abc759f4d8b6264bfc"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17023103.ans.webp",
+      "size": 18492,
+      "sha256": "2908acaad74e83f97cdedf4d2aaa9786bc87dd96fa19efdb1d71ccb4e7f157e5",
+      "md5": "OtY54A+FyNFTBf6eJqDcug==",
+      "gcs_generation": "1797084755765270",
+      "gcs_key": "v1/sha256/2908acaad74e83f97cdedf4d2aaa9786bc87dd96fa19efdb1d71ccb4e7f157e5"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17023103.webp",
+      "size": 38714,
+      "sha256": "9a2dafe1e49ce16b7eb5121afe22bf52414397209bc5fbf85f49aef53d19ad48",
+      "md5": "3bl/qzgUVNZXesIKEAafuQ==",
+      "gcs_generation": "1797084756311889",
+      "gcs_key": "v1/sha256/9a2dafe1e49ce16b7eb5121afe22bf52414397209bc5fbf85f49aef53d19ad48"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17023107.ans.webp",
+      "size": 37532,
+      "sha256": "0c9978ac81ae5363f8cfe5ce1b9f08328d4658e49ce499d2e406d75eb42410d3",
+      "md5": "P/Lsj1S8UP6ZdBeu1hX65g==",
+      "gcs_generation": "1797084758254044",
+      "gcs_key": "v1/sha256/0c9978ac81ae5363f8cfe5ce1b9f08328d4658e49ce499d2e406d75eb42410d3"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17023107.webp",
+      "size": 23340,
+      "sha256": "2994d094b4d872ec596cbce9ee272e21e1044fa1b25916f0f5ee0a459be0a708",
+      "md5": "/JBZRTkQclXg1SUKp0GesA==",
+      "gcs_generation": "1797084758145570",
+      "gcs_key": "v1/sha256/2994d094b4d872ec596cbce9ee272e21e1044fa1b25916f0f5ee0a459be0a708"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17023117.ans.webp",
+      "size": 135796,
+      "sha256": "56995306af8f71b2503fa7606f3d35357cf54dacb6e0a6bf2fd3224ff8c6c967",
+      "md5": "9/ZdArt8bteO7Qyf2Bi7Yg==",
+      "gcs_generation": "1797084757176507",
+      "gcs_key": "v1/sha256/56995306af8f71b2503fa7606f3d35357cf54dacb6e0a6bf2fd3224ff8c6c967"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17023117.webp",
+      "size": 53412,
+      "sha256": "92b5e952830be0476df2490cce5e2a1cb6266d48a8790e19536bae5f0a1401eb",
+      "md5": "4PAADtvqf0kZy6YHInzv3Q==",
+      "gcs_generation": "1797084757139850",
+      "gcs_key": "v1/sha256/92b5e952830be0476df2490cce5e2a1cb6266d48a8790e19536bae5f0a1401eb"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17031104.webp",
+      "size": 8066,
+      "sha256": "c53becbbdf757b0ab623e0183a8a835ed30de3e8d622c94fe716e68810619f91",
+      "md5": "kcCMhC+DpoTy0LlYB8O9OQ==",
+      "gcs_generation": "1797084756788835",
+      "gcs_key": "v1/sha256/c53becbbdf757b0ab623e0183a8a835ed30de3e8d622c94fe716e68810619f91"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17031108.webp",
+      "size": 9572,
+      "sha256": "28be94ecaf06ef2c51e62ff8834b802ca88ae5cc18ee13b6412616340b1c76f5",
+      "md5": "b5lIAhOh7gX67KLwS7evWg==",
+      "gcs_generation": "1797084756970683",
+      "gcs_key": "v1/sha256/28be94ecaf06ef2c51e62ff8834b802ca88ae5cc18ee13b6412616340b1c76f5"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17031112.webp",
+      "size": 12754,
+      "sha256": "d4890924f5da223cbb6e11a7237495489e15136fbf8d143c9037d0f45b248e1d",
+      "md5": "X9I6hj3GjJezaveS/1/egw==",
+      "gcs_generation": "1797084757071432",
+      "gcs_key": "v1/sha256/d4890924f5da223cbb6e11a7237495489e15136fbf8d143c9037d0f45b248e1d"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17031113.webp",
+      "size": 12370,
+      "sha256": "8d7a215321e92d78dee036294eea980a434ef130397f06de5a3a731ef4da1c5c",
+      "md5": "9QqTo+joVr43HNkM0GKL9A==",
+      "gcs_generation": "1797084757243391",
+      "gcs_key": "v1/sha256/8d7a215321e92d78dee036294eea980a434ef130397f06de5a3a731ef4da1c5c"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17031114.webp",
+      "size": 11984,
+      "sha256": "b77908357c88629c4fdb2ef5d8d89696dd014c8442d07fd6a6d31025bf896415",
+      "md5": "8R8bNv38I8iDr+K/i2FOLw==",
+      "gcs_generation": "1797084758465721",
+      "gcs_key": "v1/sha256/b77908357c88629c4fdb2ef5d8d89696dd014c8442d07fd6a6d31025bf896415"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17031117.webp",
+      "size": 8788,
+      "sha256": "3db36be0a0d918b7c3eaf4735b705dbf0d9e901395125e37e9c9e0a28d673b52",
+      "md5": "bsDOU1l3o/gxgLY8YgaqXg==",
+      "gcs_generation": "1797084758286243",
+      "gcs_key": "v1/sha256/3db36be0a0d918b7c3eaf4735b705dbf0d9e901395125e37e9c9e0a28d673b52"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17033101.ans.webp",
+      "size": 27782,
+      "sha256": "dcfbb87db19ec394f80e6c1442e6a5667ecbe8b4dcc1c59e30a24f08f1d86f1c",
+      "md5": "+loQFrnuncr71dY+G5gJdQ==",
+      "gcs_generation": "1797084760197955",
+      "gcs_key": "v1/sha256/dcfbb87db19ec394f80e6c1442e6a5667ecbe8b4dcc1c59e30a24f08f1d86f1c"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17033101.webp",
+      "size": 56514,
+      "sha256": "db374f86a9c048d6341d6c73a3ddffd51f79cc6aed913b13d3f46205e2c9c1ce",
+      "md5": "jV6Wh0AcNN4FC1jaaLViNA==",
+      "gcs_generation": "1797084760329844",
+      "gcs_key": "v1/sha256/db374f86a9c048d6341d6c73a3ddffd51f79cc6aed913b13d3f46205e2c9c1ce"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17033103.ans.webp",
+      "size": 45792,
+      "sha256": "3698f79f167d3c09b5061bde6b203f51e3cd816ddae1f3e699d0fa38f5c2d04d",
+      "md5": "vMPnu4miC1gvWxnPI7WmRA==",
+      "gcs_generation": "1797084760943045",
+      "gcs_key": "v1/sha256/3698f79f167d3c09b5061bde6b203f51e3cd816ddae1f3e699d0fa38f5c2d04d"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17033103.webp",
+      "size": 17732,
+      "sha256": "a3c8667dd48723491d78d809c721d7b08e74fb3ba7d2114652c4b6a73268f28f",
+      "md5": "GW/MLW6cfLGhsbd03eX+jQ==",
+      "gcs_generation": "1797084760089950",
+      "gcs_key": "v1/sha256/a3c8667dd48723491d78d809c721d7b08e74fb3ba7d2114652c4b6a73268f28f"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17033104.ans.webp",
+      "size": 26982,
+      "sha256": "632e0ecd388eb7da20d3883a6e81dc6cdec07447ac1e6aabd1917c6cc6d5e65a",
+      "md5": "8XoRmSJwNc4NWjKgDGkmFA==",
+      "gcs_generation": "1797084762647263",
+      "gcs_key": "v1/sha256/632e0ecd388eb7da20d3883a6e81dc6cdec07447ac1e6aabd1917c6cc6d5e65a"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17033104.webp",
+      "size": 22258,
+      "sha256": "1feb94f9f93afa5220619d2f6a68655618ea06335d907e5cd65e971c238c123e",
+      "md5": "k613Ld/vaXvlpyuaSPC0cA==",
+      "gcs_generation": "1797084760610057",
+      "gcs_key": "v1/sha256/1feb94f9f93afa5220619d2f6a68655618ea06335d907e5cd65e971c238c123e"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17033105.ans.webp",
+      "size": 24278,
+      "sha256": "48b7634a01de2357048f5a399ab360a994c8d5b2f27cbc4a15aefd93d3450266",
+      "md5": "sRnOHVpLgxM2M0Hv+sFnUQ==",
+      "gcs_generation": "1797084761006911",
+      "gcs_key": "v1/sha256/48b7634a01de2357048f5a399ab360a994c8d5b2f27cbc4a15aefd93d3450266"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY17033105.webp",
+      "size": 31774,
+      "sha256": "eed2887f15b1910a4619104584a844a34afe1247030f4880010dc4d899910377",
+      "md5": "VJFJHuE66Im0DiFYu4Y2Ig==",
+      "gcs_generation": "1797084761513300",
+      "gcs_key": "v1/sha256/eed2887f15b1910a4619104584a844a34afe1247030f4880010dc4d899910377"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18011101.webp",
+      "size": 11008,
+      "sha256": "8c163bee05e74133242ce5cb32e04c93b30ead95679bca6351405c2959600bcd",
+      "md5": "v6fEChMKh/PaW7fMbn3XCA==",
+      "gcs_generation": "1797084761612046",
+      "gcs_key": "v1/sha256/8c163bee05e74133242ce5cb32e04c93b30ead95679bca6351405c2959600bcd"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18011102.webp",
+      "size": 12948,
+      "sha256": "6110f475bc3ff55373e38c23600c0ed61ce943715e71c9958254d3bc67f73f1e",
+      "md5": "eSLftdwIVtH0El5yknGGRQ==",
+      "gcs_generation": "1797084761651975",
+      "gcs_key": "v1/sha256/6110f475bc3ff55373e38c23600c0ed61ce943715e71c9958254d3bc67f73f1e"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18011104.webp",
+      "size": 11474,
+      "sha256": "49c76f3c983fe66f832c19d4144a0df9653d0775017e13905338d18f440ffb56",
+      "md5": "wKI2oLCq2hhMTBgUuTqwLw==",
+      "gcs_generation": "1797084762570499",
+      "gcs_key": "v1/sha256/49c76f3c983fe66f832c19d4144a0df9653d0775017e13905338d18f440ffb56"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18011107.webp",
+      "size": 6926,
+      "sha256": "e9c91453a9e2f584a824be00c1a69715ff20fc83951fcf4f7bbb5f404c1705d2",
+      "md5": "5qiKI95T/zp9gigFUa24eA==",
+      "gcs_generation": "1797084762210692",
+      "gcs_key": "v1/sha256/e9c91453a9e2f584a824be00c1a69715ff20fc83951fcf4f7bbb5f404c1705d2"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18011120.webp",
+      "size": 9096,
+      "sha256": "3e76de6b058ebfee936846416b700ff3456ff0f19566549ca6a77adc216ccd50",
+      "md5": "P0ohk2Cc3Eo2qz9es6bl2g==",
+      "gcs_generation": "1797084763107063",
+      "gcs_key": "v1/sha256/3e76de6b058ebfee936846416b700ff3456ff0f19566549ca6a77adc216ccd50"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18011124.webp",
+      "size": 36766,
+      "sha256": "b5394d2deab85ca56e9891e7e83f8fc6c0ada6253d8fa519eef160f8d4fad3b5",
+      "md5": "CdRrtR/bTznCi6xTGr4A1g==",
+      "gcs_generation": "1797084763195565",
+      "gcs_key": "v1/sha256/b5394d2deab85ca56e9891e7e83f8fc6c0ada6253d8fa519eef160f8d4fad3b5"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18013101.ans.webp",
+      "size": 19428,
+      "sha256": "ca8f2292b5c0642334a4a11e667fb2fdd2ce15d9138c4a71eebce076fdf8f424",
+      "md5": "AXp9q5QnFjvEYOYH6DJ2rA==",
+      "gcs_generation": "1797084762908410",
+      "gcs_key": "v1/sha256/ca8f2292b5c0642334a4a11e667fb2fdd2ce15d9138c4a71eebce076fdf8f424"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18013101.webp",
+      "size": 68654,
+      "sha256": "a53d558988d763c42a65ba64861f823cf676868aea1bbda7424dec44f034bf7a",
+      "md5": "XBT400tujWoDxb4GjuPR2g==",
+      "gcs_generation": "1797084763443528",
+      "gcs_key": "v1/sha256/a53d558988d763c42a65ba64861f823cf676868aea1bbda7424dec44f034bf7a"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18013103.ans.webp",
+      "size": 22170,
+      "sha256": "ef7fccd6d14fd609480be08cfd8a92bcde1f532c90c13499b471f06c50510cf2",
+      "md5": "bEy78PF1wtzaaLSVP9TAKQ==",
+      "gcs_generation": "1797084763215779",
+      "gcs_key": "v1/sha256/ef7fccd6d14fd609480be08cfd8a92bcde1f532c90c13499b471f06c50510cf2"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18013103.webp",
+      "size": 24754,
+      "sha256": "ef1494366bad6a39bfe73fab513d624fe3390fc0690ab733cbd45baf743d9641",
+      "md5": "VXzltFKhUFANvKHNC12ijQ==",
+      "gcs_generation": "1797084763903983",
+      "gcs_key": "v1/sha256/ef1494366bad6a39bfe73fab513d624fe3390fc0690ab733cbd45baf743d9641"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18013105.ans.webp",
+      "size": 28316,
+      "sha256": "bdd34f8b5798183c773b9b20dd49d663ffe552152d24949575f6824223e2e5f2",
+      "md5": "fAdUp+DTKRKPdUGEaCHsaQ==",
+      "gcs_generation": "1797084764642255",
+      "gcs_key": "v1/sha256/bdd34f8b5798183c773b9b20dd49d663ffe552152d24949575f6824223e2e5f2"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18013105.webp",
+      "size": 23456,
+      "sha256": "46fdf0dfc4560c8ef48f7a89e3049e108de1512478d21bd1148a2110763c8f07",
+      "md5": "NzaBAdhtdaCocEAId8c5tg==",
+      "gcs_generation": "1797084764421066",
+      "gcs_key": "v1/sha256/46fdf0dfc4560c8ef48f7a89e3049e108de1512478d21bd1148a2110763c8f07"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18021101.webp",
+      "size": 9474,
+      "sha256": "ad2181a553f5e19e8dc3f63a52f12413a391ed5490306e21250f918364f17ce5",
+      "md5": "IUodTZV2QeEE8kcLMP6DtA==",
+      "gcs_generation": "1797084764368648",
+      "gcs_key": "v1/sha256/ad2181a553f5e19e8dc3f63a52f12413a391ed5490306e21250f918364f17ce5"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18021105.webp",
+      "size": 12366,
+      "sha256": "4d9129c9699917ed44618705d15fd66eb1e228c0bff176d445f248a95a766694",
+      "md5": "2eFqGam1EBivH9fFE3tvXg==",
+      "gcs_generation": "1797084764824735",
+      "gcs_key": "v1/sha256/4d9129c9699917ed44618705d15fd66eb1e228c0bff176d445f248a95a766694"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18021109.webp",
+      "size": 3070,
+      "sha256": "1f4516da174606b1c1b201c0f8bdc5bf2d1d0b56442464288d87d38431ddd4b7",
+      "md5": "nqcP2YIDma7DdsccOgWGbA==",
+      "gcs_generation": "1797084764700164",
+      "gcs_key": "v1/sha256/1f4516da174606b1c1b201c0f8bdc5bf2d1d0b56442464288d87d38431ddd4b7"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18021113.webp",
+      "size": 9558,
+      "sha256": "c9b152466f9f4ad31e1d59576eefd60804b21ad922bd69f65c95aba5d65955cd",
+      "md5": "0ZQrlDXBwl/aGJoUPBajww==",
+      "gcs_generation": "1797084764545377",
+      "gcs_key": "v1/sha256/c9b152466f9f4ad31e1d59576eefd60804b21ad922bd69f65c95aba5d65955cd"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18023104.ans.webp",
+      "size": 33968,
+      "sha256": "97af10a12617795470ed8f9ae3595bd2e89afe6f3e17d4b5b8bea82f74a5b38e",
+      "md5": "Uuls/2ljaLwvyVM+GXQZwA==",
+      "gcs_generation": "1797084765631825",
+      "gcs_key": "v1/sha256/97af10a12617795470ed8f9ae3595bd2e89afe6f3e17d4b5b8bea82f74a5b38e"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18023104.webp",
+      "size": 27928,
+      "sha256": "29b814ed85719ec633e9fd8f7439665ce0bec6188fc476548ff208fa83c3f82f",
+      "md5": "r2OGABN8EvTDeatiRpOhoA==",
+      "gcs_generation": "1797084768328891",
+      "gcs_key": "v1/sha256/29b814ed85719ec633e9fd8f7439665ce0bec6188fc476548ff208fa83c3f82f"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18023106-supplement.webp",
+      "size": 17580,
+      "sha256": "10c302ffdf2b0cc172f16049f6884cb18d208d189a9afb3fe4decdba144c6f3b",
+      "md5": "WXXnjMgaoK/EW8O4MvYGPg==",
+      "gcs_generation": "1797084765558590",
+      "gcs_key": "v1/sha256/10c302ffdf2b0cc172f16049f6884cb18d208d189a9afb3fe4decdba144c6f3b"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18023106.ans.webp",
+      "size": 38150,
+      "sha256": "e8200a437768a7b248bea70fe6c1642b284b5ad1be9de82240e1e9e554b915bf",
+      "md5": "KV1pZo6aqhl5Io4jj8e2gA==",
+      "gcs_generation": "1797084768137285",
+      "gcs_key": "v1/sha256/e8200a437768a7b248bea70fe6c1642b284b5ad1be9de82240e1e9e554b915bf"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18023106.webp",
+      "size": 29128,
+      "sha256": "d5203d2ddf89aa7cfdaf63c2b3c69b11dd9f630041adb1911624f6d8d5fbc309",
+      "md5": "Vvr3BBLlAl35l+SKk1EwIA==",
+      "gcs_generation": "1797084766894791",
+      "gcs_key": "v1/sha256/d5203d2ddf89aa7cfdaf63c2b3c69b11dd9f630041adb1911624f6d8d5fbc309"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18031106.webp",
+      "size": 11850,
+      "sha256": "5010b3183b67378d9464b3763256b1ae85929f64ef88272881e95ff750011870",
+      "md5": "KHfXfoI7B6G9LNv0GDUGCQ==",
+      "gcs_generation": "1797084766468082",
+      "gcs_key": "v1/sha256/5010b3183b67378d9464b3763256b1ae85929f64ef88272881e95ff750011870"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18031107.webp",
+      "size": 9880,
+      "sha256": "2c2819532beb2fb8ea639dae9dd3e72b609e3c60cbbbd6371b494d69d14bb61a",
+      "md5": "1iiumKyHBKanNKR6W4NrhQ==",
+      "gcs_generation": "1797084766763790",
+      "gcs_key": "v1/sha256/2c2819532beb2fb8ea639dae9dd3e72b609e3c60cbbbd6371b494d69d14bb61a"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18031110.webp",
+      "size": 10370,
+      "sha256": "8ab228e2f5cc7d6413ca85bd78e461133e6d6f940a2d5e5d7fc06e0d24e5aef4",
+      "md5": "zRK3hYMYvXMtSIotnl6U9A==",
+      "gcs_generation": "1797084766398274",
+      "gcs_key": "v1/sha256/8ab228e2f5cc7d6413ca85bd78e461133e6d6f940a2d5e5d7fc06e0d24e5aef4"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18031113.webp",
+      "size": 9616,
+      "sha256": "492fff3241c56f329f8e944ef4118a97af37656a3b956b7b0ebd55095f865e3a",
+      "md5": "OPP/0bs4I8uFzfJF7bDl5Q==",
+      "gcs_generation": "1797084766811314",
+      "gcs_key": "v1/sha256/492fff3241c56f329f8e944ef4118a97af37656a3b956b7b0ebd55095f865e3a"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18033101.ans.webp",
+      "size": 29470,
+      "sha256": "e0d2490e1ea49b27a0bb29f75520800f4dde779fccebac79dfb2a0f0090eceaa",
+      "md5": "uZU7Tbxk8Ke7B0VC7KNWOQ==",
+      "gcs_generation": "1797084767936036",
+      "gcs_key": "v1/sha256/e0d2490e1ea49b27a0bb29f75520800f4dde779fccebac79dfb2a0f0090eceaa"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18033101.webp",
+      "size": 22320,
+      "sha256": "9dfe5b535cf20d5ea431c3e2799e974f5072d8b478573e872cb40701b3219e04",
+      "md5": "R26PPg56jxAdJ9jZaEW7UA==",
+      "gcs_generation": "1797084768201360",
+      "gcs_key": "v1/sha256/9dfe5b535cf20d5ea431c3e2799e974f5072d8b478573e872cb40701b3219e04"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18033102.ans.webp",
+      "size": 30204,
+      "sha256": "5de44044486c957c45e21e025eac71270fd64cda85a8a4e14f821e7b23ed60fb",
+      "md5": "CCVnwgi4mXnfyvtflLB2DA==",
+      "gcs_generation": "1797084768707321",
+      "gcs_key": "v1/sha256/5de44044486c957c45e21e025eac71270fd64cda85a8a4e14f821e7b23ed60fb"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18033102.webp",
+      "size": 27958,
+      "sha256": "851cb81db7e5faab55a7125eb86a0456fd29729b99c38530ebf696b7fe9aabca",
+      "md5": "Y6Ekv6Bsf6w7Gd7f3Z+Nuw==",
+      "gcs_generation": "1797084768424123",
+      "gcs_key": "v1/sha256/851cb81db7e5faab55a7125eb86a0456fd29729b99c38530ebf696b7fe9aabca"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18041101.webp",
+      "size": 11780,
+      "sha256": "859980a3a99eabfa934c6505b1430ad8540039e6baacae290582ee77c8a92357",
+      "md5": "hUnFSNnQ2h7xDRiwpLJVFQ==",
+      "gcs_generation": "1797084768829286",
+      "gcs_key": "v1/sha256/859980a3a99eabfa934c6505b1430ad8540039e6baacae290582ee77c8a92357"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18041102.webp",
+      "size": 12370,
+      "sha256": "51b1448ca2538d62882fb519d17adc52a7227100140f9742e9c436246aafbe11",
+      "md5": "pJX0GfgimeHyjbP22JBnSQ==",
+      "gcs_generation": "1797084768732669",
+      "gcs_key": "v1/sha256/51b1448ca2538d62882fb519d17adc52a7227100140f9742e9c436246aafbe11"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18041110.webp",
+      "size": 8974,
+      "sha256": "459ec7028e1ca00d011b63706fa7b101698a23db5c1331133bf67741ba7f6131",
+      "md5": "D05nN6A5sZmgX5HMuDh/Ag==",
+      "gcs_generation": "1797084769092434",
+      "gcs_key": "v1/sha256/459ec7028e1ca00d011b63706fa7b101698a23db5c1331133bf67741ba7f6131"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18041111.webp",
+      "size": 7190,
+      "sha256": "aa3ff8ef1c1fe7fc8dc8c43b8d651530f69b9f35a6e0426e55dc78454671de4c",
+      "md5": "dbl+vc9TDmwOHArlS7G0pw==",
+      "gcs_generation": "1797084769344366",
+      "gcs_key": "v1/sha256/aa3ff8ef1c1fe7fc8dc8c43b8d651530f69b9f35a6e0426e55dc78454671de4c"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18041114.webp",
+      "size": 8592,
+      "sha256": "042c29e0256c231b4823eddce37ca53bd67c116cfa28e987d06392290202271b",
+      "md5": "0WgNEoiDdqxtCcNEsBkPJA==",
+      "gcs_generation": "1797084769834596",
+      "gcs_key": "v1/sha256/042c29e0256c231b4823eddce37ca53bd67c116cfa28e987d06392290202271b"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18041127.webp",
+      "size": 11286,
+      "sha256": "31c25257da2b16ee1ea6ca27ba6b037ee00d10b3052b49ede97326f0915b3488",
+      "md5": "lob+51B9gFQQ3ufo7/Qz+w==",
+      "gcs_generation": "1797084771152226",
+      "gcs_key": "v1/sha256/31c25257da2b16ee1ea6ca27ba6b037ee00d10b3052b49ede97326f0915b3488"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18043102.ans.webp",
+      "size": 24962,
+      "sha256": "21642d9a346e5d4a0abe0f93e915a5c98a8680eb2acf5178326cdb2408e6be67",
+      "md5": "axUKUESmnnddVdA7/sU0kA==",
+      "gcs_generation": "1797084770934873",
+      "gcs_key": "v1/sha256/21642d9a346e5d4a0abe0f93e915a5c98a8680eb2acf5178326cdb2408e6be67"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18043102.webp",
+      "size": 69712,
+      "sha256": "705e972c0aac17b8d9acfc444ff088f84c900944e2a3c547130066f3de5a34b3",
+      "md5": "JSh474vbcm+ItFF1XRoSPA==",
+      "gcs_generation": "1797084771970895",
+      "gcs_key": "v1/sha256/705e972c0aac17b8d9acfc444ff088f84c900944e2a3c547130066f3de5a34b3"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18043103.ans.webp",
+      "size": 22690,
+      "sha256": "840ca7df7190c1cf4ed4582403f698738c8f4ae22af823cbeb993f7e265f51c1",
+      "md5": "w05QEngzq/iz+CqwIZbmPw==",
+      "gcs_generation": "1797084771058002",
+      "gcs_key": "v1/sha256/840ca7df7190c1cf4ed4582403f698738c8f4ae22af823cbeb993f7e265f51c1"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18043103.webp",
+      "size": 58088,
+      "sha256": "0fb33782b47ed5bf3bd4d61d460dc97313e91c6a376e2df32a8346d9a2bc2c34",
+      "md5": "tukc186Occ6rHZEERJiHCA==",
+      "gcs_generation": "1797084771787733",
+      "gcs_key": "v1/sha256/0fb33782b47ed5bf3bd4d61d460dc97313e91c6a376e2df32a8346d9a2bc2c34"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18043105.ans.webp",
+      "size": 17618,
+      "sha256": "b85cd26879607f08d04e9e0cf37da6cad741190e57832e0a4e583d9634cc7f63",
+      "md5": "FntbIq0gs/2A8vDWwXEeeA==",
+      "gcs_generation": "1797084771069337",
+      "gcs_key": "v1/sha256/b85cd26879607f08d04e9e0cf37da6cad741190e57832e0a4e583d9634cc7f63"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY18043105.webp",
+      "size": 10060,
+      "sha256": "36ac14db760f31ac354e610cca3969c49b62c83379be7109a6b03d91cc9cd526",
+      "md5": "rSV0+4eAe3UTltu4NZ/ANA==",
+      "gcs_generation": "1797084770931149",
+      "gcs_key": "v1/sha256/36ac14db760f31ac354e610cca3969c49b62c83379be7109a6b03d91cc9cd526"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19011111.webp",
+      "size": 4006,
+      "sha256": "1aca1da766c6c82d832dbf2e725d90c1e355b32150f4a90e5002875a5f7efc2f",
+      "md5": "ZvbVk0yCItSO04dKfRevng==",
+      "gcs_generation": "1797084771498681",
+      "gcs_key": "v1/sha256/1aca1da766c6c82d832dbf2e725d90c1e355b32150f4a90e5002875a5f7efc2f"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19011112.webp",
+      "size": 6734,
+      "sha256": "5b5fda02c710556a151825a83bbc4ff909a9fef300010f91aec9635011d12cd5",
+      "md5": "OUTrVwd0QwoMy+uYxU1Vzg==",
+      "gcs_generation": "1797084771573899",
+      "gcs_key": "v1/sha256/5b5fda02c710556a151825a83bbc4ff909a9fef300010f91aec9635011d12cd5"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19011115.webp",
+      "size": 7146,
+      "sha256": "ea239d0de4d934049ef6fa0c551f07e3864e42f51084ec06ab88f663c9d7e7dd",
+      "md5": "eiiyUCLVXKzLK8PJ2Q1tCg==",
+      "gcs_generation": "1797084771925186",
+      "gcs_key": "v1/sha256/ea239d0de4d934049ef6fa0c551f07e3864e42f51084ec06ab88f663c9d7e7dd"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19011119.webp",
+      "size": 9998,
+      "sha256": "f4edb70e9e4dbc8a9419140809d40f17af7894558634b72d061e5ee070a68b3d",
+      "md5": "HM3wtAOvLjUTf0psIjucPA==",
+      "gcs_generation": "1797084772275588",
+      "gcs_key": "v1/sha256/f4edb70e9e4dbc8a9419140809d40f17af7894558634b72d061e5ee070a68b3d"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19013102.ans.webp",
+      "size": 27842,
+      "sha256": "b15be4f481296d1e1c21d8cd6ebbede3b85d53d15aaf01eb47263e6f66a4e98d",
+      "md5": "oJ44mLLi6HxOuQhe/D+0mg==",
+      "gcs_generation": "1797084772916191",
+      "gcs_key": "v1/sha256/b15be4f481296d1e1c21d8cd6ebbede3b85d53d15aaf01eb47263e6f66a4e98d"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19013102.webp",
+      "size": 19460,
+      "sha256": "88d9ee47374ccb76fb51ff60769c51cace4a370cf5b6fa252ac3accaeff1004c",
+      "md5": "N93ZkyJyVNqC0rBlhNwKSg==",
+      "gcs_generation": "1797084772874365",
+      "gcs_key": "v1/sha256/88d9ee47374ccb76fb51ff60769c51cace4a370cf5b6fa252ac3accaeff1004c"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19013106.ans.webp",
+      "size": 18656,
+      "sha256": "f5d06275d07ef0e2ada1b2d89968e980ded2bd499f6ecc9155513ce0f6d2e2e9",
+      "md5": "+tGisujRKCGfHJoP/HN0QQ==",
+      "gcs_generation": "1797084772828051",
+      "gcs_key": "v1/sha256/f5d06275d07ef0e2ada1b2d89968e980ded2bd499f6ecc9155513ce0f6d2e2e9"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19013106.webp",
+      "size": 17224,
+      "sha256": "8d9226c9102bd885f5e31b80f272b7ccdb966150cee1e4169e5e1c1debf5dac6",
+      "md5": "4pGNtCY6x2l6gcf0rxdrpA==",
+      "gcs_generation": "1797084772927228",
+      "gcs_key": "v1/sha256/8d9226c9102bd885f5e31b80f272b7ccdb966150cee1e4169e5e1c1debf5dac6"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19021110.webp",
+      "size": 7996,
+      "sha256": "806f478202847768d310321ca6baf06f8ffa4e743a44c248c8ab620fb52fa94a",
+      "md5": "la4CBgTHtr2uVBHRR4M6EQ==",
+      "gcs_generation": "1797084773000906",
+      "gcs_key": "v1/sha256/806f478202847768d310321ca6baf06f8ffa4e743a44c248c8ab620fb52fa94a"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19021111.webp",
+      "size": 9450,
+      "sha256": "1d5267b2166a55016f2b47d81336ab8da5a9fae4cbe45d22378a921319c4cd28",
+      "md5": "IFwh09/bQ0SD5Rlq7MlPTg==",
+      "gcs_generation": "1797084773204907",
+      "gcs_key": "v1/sha256/1d5267b2166a55016f2b47d81336ab8da5a9fae4cbe45d22378a921319c4cd28"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19021114.webp",
+      "size": 9832,
+      "sha256": "e43c1f0e8672478730a4133fdda1738bf1da2715235696ef583a90d7d170a0c7",
+      "md5": "1LQZQS1ozY0fx3aIrUnW0g==",
+      "gcs_generation": "1797084775223566",
+      "gcs_key": "v1/sha256/e43c1f0e8672478730a4133fdda1738bf1da2715235696ef583a90d7d170a0c7"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19021123.webp",
+      "size": 9600,
+      "sha256": "f803976bfb61f6ebd5635ec1a2dfbb7a50744c822a5ed3afa4e5e2b36687a5a2",
+      "md5": "F+0c3If26Cmq4s1rSvJjqw==",
+      "gcs_generation": "1797084773853181",
+      "gcs_key": "v1/sha256/f803976bfb61f6ebd5635ec1a2dfbb7a50744c822a5ed3afa4e5e2b36687a5a2"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19023104.ans.webp",
+      "size": 26884,
+      "sha256": "6241cd3c0d9dc7bdccd65eda5c0c134cd2a39418b3093f58781f64dfa86d432a",
+      "md5": "ASCqYWXEn9/IrbAy1MBYqg==",
+      "gcs_generation": "1797084774266526",
+      "gcs_key": "v1/sha256/6241cd3c0d9dc7bdccd65eda5c0c134cd2a39418b3093f58781f64dfa86d432a"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19023104.webp",
+      "size": 10960,
+      "sha256": "ed559125785531fb79fe5b1d9a34313d88f10b3e3ca05dea6deb4ae9f45be106",
+      "md5": "s8/thGKjZ1lrxikJuJ57RA==",
+      "gcs_generation": "1797084774080291",
+      "gcs_key": "v1/sha256/ed559125785531fb79fe5b1d9a34313d88f10b3e3ca05dea6deb4ae9f45be106"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19023105.ans.webp",
+      "size": 29256,
+      "sha256": "374dfbbc65fbc1a138093e06e2b5a03a76ab3154d90f838dfc92e0f6c7b62a61",
+      "md5": "ZWD8J9JJCoYSl7QFt/i9qQ==",
+      "gcs_generation": "1797084775589456",
+      "gcs_key": "v1/sha256/374dfbbc65fbc1a138093e06e2b5a03a76ab3154d90f838dfc92e0f6c7b62a61"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19023105.webp",
+      "size": 17034,
+      "sha256": "5a8de30029dd4972bfd1a6380fd9af0302be11caebe993fb1241bfd7fb3f42ee",
+      "md5": "zhw8XExh4SFcj2Fhw295BQ==",
+      "gcs_generation": "1797084774724775",
+      "gcs_key": "v1/sha256/5a8de30029dd4972bfd1a6380fd9af0302be11caebe993fb1241bfd7fb3f42ee"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031101.webp",
+      "size": 8896,
+      "sha256": "7820668c5e6c1d7e257750ecbc33fe1989d4f1d7edf074609bc7cbbc6c95fec3",
+      "md5": "T87ctkIoHbiw270Y43FJXQ==",
+      "gcs_generation": "1797084774696491",
+      "gcs_key": "v1/sha256/7820668c5e6c1d7e257750ecbc33fe1989d4f1d7edf074609bc7cbbc6c95fec3"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031102.webp",
+      "size": 8562,
+      "sha256": "cb9b961a5d5c4475917628a9302c261fd9a72783ade683e6275df1dffaed7620",
+      "md5": "2nxcMWUOnUIBi88BbALfWQ==",
+      "gcs_generation": "1797084774848295",
+      "gcs_key": "v1/sha256/cb9b961a5d5c4475917628a9302c261fd9a72783ade683e6275df1dffaed7620"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031107.webp",
+      "size": 12612,
+      "sha256": "9d09a8eda941d8d225b4ca01e13d8d58ffe260ab83b3cbdd9621a942a3ca2613",
+      "md5": "1dbQuL/ANuzMusRD2D2bOA==",
+      "gcs_generation": "1797084775411908",
+      "gcs_key": "v1/sha256/9d09a8eda941d8d225b4ca01e13d8d58ffe260ab83b3cbdd9621a942a3ca2613"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031109.webp",
+      "size": 6474,
+      "sha256": "087b4ddf149b325b50b20eea963dff0f186a291d03f52426672b249d09e9ce03",
+      "md5": "i3uErHx5u/6l1ZXZShNU6g==",
+      "gcs_generation": "1797084775516504",
+      "gcs_key": "v1/sha256/087b4ddf149b325b50b20eea963dff0f186a291d03f52426672b249d09e9ce03"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031110.webp",
+      "size": 9754,
+      "sha256": "4d99be9df0120bc7453d880230d199e5100b19c07bdb7bd3d5618cbac03f249e",
+      "md5": "D3Xr4OkU9orgdLddv9u3xg==",
+      "gcs_generation": "1797084775775078",
+      "gcs_key": "v1/sha256/4d99be9df0120bc7453d880230d199e5100b19c07bdb7bd3d5618cbac03f249e"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031115.webp",
+      "size": 13072,
+      "sha256": "9c895067b53e7e56994f5e9c7cb25db90fa295db0e0e0e269323fa3a64b3a745",
+      "md5": "n1bomKCLhyH9zn6Mxme1Hw==",
+      "gcs_generation": "1797084775989423",
+      "gcs_key": "v1/sha256/9c895067b53e7e56994f5e9c7cb25db90fa295db0e0e0e269323fa3a64b3a745"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031116.webp",
+      "size": 8840,
+      "sha256": "a1259319abbb0fa1bf9a1d7e681100a1848735f8337629c1a078d179a1356f63",
+      "md5": "zKViDkRJV+bOAlkhZjFwLA==",
+      "gcs_generation": "1797084776411990",
+      "gcs_key": "v1/sha256/a1259319abbb0fa1bf9a1d7e681100a1848735f8337629c1a078d179a1356f63"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031117.webp",
+      "size": 8894,
+      "sha256": "49438ddb3b5825e9e4205907708ccff786a50da6791d6f3b2e9927eb698d69e7",
+      "md5": "wY3EZsS5UZPmsYGfOLADuw==",
+      "gcs_generation": "1797084776494564",
+      "gcs_key": "v1/sha256/49438ddb3b5825e9e4205907708ccff786a50da6791d6f3b2e9927eb698d69e7"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031118.webp",
+      "size": 9638,
+      "sha256": "54b0431195bd61ec4c3f16a1226d83bbab8aafd9cd361f0f41eddefd4637ed7a",
+      "md5": "BMKShs+7qtx+TIEL9BW8QA==",
+      "gcs_generation": "1797084776586893",
+      "gcs_key": "v1/sha256/54b0431195bd61ec4c3f16a1226d83bbab8aafd9cd361f0f41eddefd4637ed7a"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031119.webp",
+      "size": 8096,
+      "sha256": "cfd3b10163ec7778257402d61476e5c38261626b0131139c26df2837a426e270",
+      "md5": "0ULbM/qzyVRO3ZAEjfxXGw==",
+      "gcs_generation": "1797084777017456",
+      "gcs_key": "v1/sha256/cfd3b10163ec7778257402d61476e5c38261626b0131139c26df2837a426e270"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031122.webp",
+      "size": 45574,
+      "sha256": "6efcb3dea4e1f6c50fc827b80fa55ef5085cfd065bbffe186d32d63b47aa897a",
+      "md5": "awrQvhMfCiSY51B9Ya1Krg==",
+      "gcs_generation": "1797084777479653",
+      "gcs_key": "v1/sha256/6efcb3dea4e1f6c50fc827b80fa55ef5085cfd065bbffe186d32d63b47aa897a"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19031135.webp",
+      "size": 8650,
+      "sha256": "a31534d373c4d8b4f5d954a0431525524bd906c0403cd056dd0d905deacf8a72",
+      "md5": "0gIIb8jb8xUUKPj0Q4jqlA==",
+      "gcs_generation": "1797084777189161",
+      "gcs_key": "v1/sha256/a31534d373c4d8b4f5d954a0431525524bd906c0403cd056dd0d905deacf8a72"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19033102.ans.webp",
+      "size": 30116,
+      "sha256": "a3fa4ea38e23ab21c5361b84aa5740f1071d56185eeedf269d2d650ae1bf98b7",
+      "md5": "+66GcpARn64Sk0/HfVu38A==",
+      "gcs_generation": "1797084777564759",
+      "gcs_key": "v1/sha256/a3fa4ea38e23ab21c5361b84aa5740f1071d56185eeedf269d2d650ae1bf98b7"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19033102.webp",
+      "size": 65794,
+      "sha256": "6dc9cced7748746dc929d4ab9acab2b7114715915078e42ec474221d38b492a1",
+      "md5": "TPiMShKsAFkI7eObNWTxsw==",
+      "gcs_generation": "1797084778399509",
+      "gcs_key": "v1/sha256/6dc9cced7748746dc929d4ab9acab2b7114715915078e42ec474221d38b492a1"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19033105.ans.webp",
+      "size": 25768,
+      "sha256": "c7586558b16b9920f82c4eb993e2a5afeac1e5fdbf082c394f19b41609cd5234",
+      "md5": "IEtrV6fCxdVvgolX7x/vgw==",
+      "gcs_generation": "1797084777999529",
+      "gcs_key": "v1/sha256/c7586558b16b9920f82c4eb993e2a5afeac1e5fdbf082c394f19b41609cd5234"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19033105.webp",
+      "size": 63320,
+      "sha256": "f1ed356289d283defdc948db37fe47cfebb5d381e0f085d0117e76c7b87b800e",
+      "md5": "Okbh5WsYtaPICrpYu4G1AA==",
+      "gcs_generation": "1797084778247041",
+      "gcs_key": "v1/sha256/f1ed356289d283defdc948db37fe47cfebb5d381e0f085d0117e76c7b87b800e"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19033106.ans.webp",
+      "size": 22262,
+      "sha256": "dc4936de19cad863fe1bfaa69181ea43cec3655762beda2d5eee66987a40078b",
+      "md5": "W7Z3NErFah9IWlLocHWb+g==",
+      "gcs_generation": "1797084778157254",
+      "gcs_key": "v1/sha256/dc4936de19cad863fe1bfaa69181ea43cec3655762beda2d5eee66987a40078b"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19033106.webp",
+      "size": 40558,
+      "sha256": "9e092c2532b84d2b9c2eb22be9008d9669664cd850b17b1b0c2ed5e973eccf5d",
+      "md5": "EqimHY83L/IbGd+L1dDIYA==",
+      "gcs_generation": "1797084778535122",
+      "gcs_key": "v1/sha256/9e092c2532b84d2b9c2eb22be9008d9669664cd850b17b1b0c2ed5e973eccf5d"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19033108.ans.webp",
+      "size": 27678,
+      "sha256": "99a851fd52cc204ec05a86e436d7d13f0d1d647dc85e7afaa9a89435de4800c8",
+      "md5": "q5wv/9ZFAY7Mo/0fy3IfoA==",
+      "gcs_generation": "1797084778348246",
+      "gcs_key": "v1/sha256/99a851fd52cc204ec05a86e436d7d13f0d1d647dc85e7afaa9a89435de4800c8"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19033108.webp",
+      "size": 15280,
+      "sha256": "c366721e8e525436a8680f214b500ce91c797cff8950223b4419b5c5fe75b922",
+      "md5": "UGqFey6z0R8CVIvS9YVb0w==",
+      "gcs_generation": "1797084779149000",
+      "gcs_key": "v1/sha256/c366721e8e525436a8680f214b500ce91c797cff8950223b4419b5c5fe75b922"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19033112.ans.webp",
+      "size": 32628,
+      "sha256": "27a5000c91f16c401735289be8f08e5cd847fff4c5d2c735d92ba7a3ed35c990",
+      "md5": "u/gF8NLFqnB8aOgw/iGFCA==",
+      "gcs_generation": "1797084780053197",
+      "gcs_key": "v1/sha256/27a5000c91f16c401735289be8f08e5cd847fff4c5d2c735d92ba7a3ed35c990"
+    },
+    {
+      "notes_path": "practice/electives/crops/PHY19033112.webp",
+      "size": 10278,
+      "sha256": "a509a9e7c30c84942f86c34bf6a4b3df7e9fa73c0252800834a8203761f057b1",
+      "md5": "JrS7CGiG2B2sBXRd/t8Vbw==",
+      "gcs_generation": "1797084779296993",
+      "gcs_key": "v1/sha256/a509a9e7c30c84942f86c34bf6a4b3df7e9fa73c0252800834a8203761f057b1"
+    }
+  ],
   "assets": [
     {
       "path": "paper2notes/notes/dse/lq/01/1.1.pdf",
@@ -32354,6 +33632,32 @@
       "gcs_generation": "1794825041843066"
     },
     {
+      "path": "paper2notes/notes/qb/crops/dse-lq/2025-q10-ans.webp",
+      "notes_path": "qb/crops/dse-lq/2025-q10-ans.webp",
+      "category": "qb-dse-lq-ans-crop",
+      "format": "webp",
+      "source_identity": {
+        "bank": "dse-lq",
+        "paper": "1B",
+        "year": "2025",
+        "question": 10,
+        "role": "answer"
+      },
+      "topics": [
+        "16 Light and Sound",
+        "13 Wave Motion",
+        "15 Interference and Stationary Wave"
+      ],
+      "consumers": [
+        "audit-dse"
+      ],
+      "size": 88354,
+      "sha256": "e8d68f50fa2e363966c53b1a5a93f2bfcb5aecc4db13b52addf5526f7a782566",
+      "md5": "+SApoQEcz0hbs4sVHvGgQg==",
+      "gcs_key": "v1/sha256/e8d68f50fa2e363966c53b1a5a93f2bfcb5aecc4db13b52addf5526f7a782566",
+      "gcs_generation": "1797129907494835"
+    },
+    {
       "path": "paper2notes/notes/qb/crops/dse-lq/2025-q10.webp",
       "notes_path": "qb/crops/dse-lq/2025-q10.webp",
       "category": "qb-dse-lq-crop",
@@ -32380,6 +33684,30 @@
       "gcs_generation": "1794825296431293"
     },
     {
+      "path": "paper2notes/notes/qb/crops/dse-lq/2025-q11-ans.webp",
+      "notes_path": "qb/crops/dse-lq/2025-q11-ans.webp",
+      "category": "qb-dse-lq-ans-crop",
+      "format": "webp",
+      "source_identity": {
+        "bank": "dse-lq",
+        "paper": "1B",
+        "year": "2025",
+        "question": 11,
+        "role": "answer"
+      },
+      "topics": [
+        "22 AC and Domestic Electricity"
+      ],
+      "consumers": [
+        "audit-dse"
+      ],
+      "size": 60170,
+      "sha256": "b531dd60d446e531516e364c1a542ce98bc95fa8d792f12f26cf4052e679f515",
+      "md5": "LcFPDaWinHd2U4zLgVcQYQ==",
+      "gcs_key": "v1/sha256/b531dd60d446e531516e364c1a542ce98bc95fa8d792f12f26cf4052e679f515",
+      "gcs_generation": "1797129910994682"
+    },
+    {
       "path": "paper2notes/notes/qb/crops/dse-lq/2025-q11.webp",
       "notes_path": "qb/crops/dse-lq/2025-q11.webp",
       "category": "qb-dse-lq-crop",
@@ -32402,6 +33730,31 @@
       "md5": "8yil1Nn+Y8MnO4aOPK7gFw==",
       "gcs_key": "v1/sha256/d8f958cf63d695b8a5117ac3e43bdacb840c586729e8c9fb39ef14fcb336fe55",
       "gcs_generation": "1794825318708979"
+    },
+    {
+      "path": "paper2notes/notes/qb/crops/dse-lq/2025-q12-ans.webp",
+      "notes_path": "qb/crops/dse-lq/2025-q12-ans.webp",
+      "category": "qb-dse-lq-ans-crop",
+      "format": "webp",
+      "source_identity": {
+        "bank": "dse-lq",
+        "paper": "1B",
+        "year": "2025",
+        "question": 12,
+        "role": "answer"
+      },
+      "topics": [
+        "26 Rate of Decay and Uses of Radionuclides",
+        "25 Radiation and Radioactivity"
+      ],
+      "consumers": [
+        "audit-dse"
+      ],
+      "size": 88050,
+      "sha256": "88bad69903a0e5621147f6726e5607e1bad2c7ab4353cc5ec7782adf4405f234",
+      "md5": "l70Ik5vYOH7IByiYrE3t7g==",
+      "gcs_key": "v1/sha256/88bad69903a0e5621147f6726e5607e1bad2c7ab4353cc5ec7782adf4405f234",
+      "gcs_generation": "1797129913794645"
     },
     {
       "path": "paper2notes/notes/qb/crops/dse-lq/2025-q12.webp",
@@ -32477,6 +33830,30 @@
       "gcs_generation": "1794825340449062"
     },
     {
+      "path": "paper2notes/notes/qb/crops/dse-lq/2025-q3-ans.webp",
+      "notes_path": "qb/crops/dse-lq/2025-q3-ans.webp",
+      "category": "qb-dse-lq-ans-crop",
+      "format": "webp",
+      "source_identity": {
+        "bank": "dse-lq",
+        "paper": "1B",
+        "year": "2025",
+        "question": 3,
+        "role": "answer"
+      },
+      "topics": [
+        "05 Motion"
+      ],
+      "consumers": [
+        "audit-dse"
+      ],
+      "size": 72516,
+      "sha256": "24fe6228cd30a518a35915b7f3ba855712240c9a5dfbc2a714fb4260862760a6",
+      "md5": "zl8cHUIktDVyZy0sef85rg==",
+      "gcs_key": "v1/sha256/24fe6228cd30a518a35915b7f3ba855712240c9a5dfbc2a714fb4260862760a6",
+      "gcs_generation": "1797129916795831"
+    },
+    {
       "path": "paper2notes/notes/qb/crops/dse-lq/2025-q3.webp",
       "notes_path": "qb/crops/dse-lq/2025-q3.webp",
       "category": "qb-dse-lq-crop",
@@ -32499,6 +33876,31 @@
       "md5": "YtVTvYX0qJdw7FItwYl9Hw==",
       "gcs_key": "v1/sha256/c47b97b54edfbf66db72d3d87d1f1732b42d6cae9a4f38de09a574ddbfea2e6d",
       "gcs_generation": "1794825297372861"
+    },
+    {
+      "path": "paper2notes/notes/qb/crops/dse-lq/2025-q4-ans.webp",
+      "notes_path": "qb/crops/dse-lq/2025-q4-ans.webp",
+      "category": "qb-dse-lq-ans-crop",
+      "format": "webp",
+      "source_identity": {
+        "bank": "dse-lq",
+        "paper": "1B",
+        "year": "2025",
+        "question": 4,
+        "role": "answer"
+      },
+      "topics": [
+        "11 Uniform Circular Motion",
+        "06 Force"
+      ],
+      "consumers": [
+        "audit-dse"
+      ],
+      "size": 72516,
+      "sha256": "24fe6228cd30a518a35915b7f3ba855712240c9a5dfbc2a714fb4260862760a6",
+      "md5": "zl8cHUIktDVyZy0sef85rg==",
+      "gcs_key": "v1/sha256/24fe6228cd30a518a35915b7f3ba855712240c9a5dfbc2a714fb4260862760a6",
+      "gcs_generation": "1797129916795831"
     },
     {
       "path": "paper2notes/notes/qb/crops/dse-lq/2025-q4.webp",
@@ -32526,6 +33928,30 @@
       "gcs_generation": "1794825476499308"
     },
     {
+      "path": "paper2notes/notes/qb/crops/dse-lq/2025-q5-ans.webp",
+      "notes_path": "qb/crops/dse-lq/2025-q5-ans.webp",
+      "category": "qb-dse-lq-ans-crop",
+      "format": "webp",
+      "source_identity": {
+        "bank": "dse-lq",
+        "paper": "1B",
+        "year": "2025",
+        "question": 5,
+        "role": "answer"
+      },
+      "topics": [
+        "09 Momentum"
+      ],
+      "consumers": [
+        "audit-dse"
+      ],
+      "size": 91050,
+      "sha256": "fd4eea4efd45ae3a0d34c8a6376ce84cc3a5084cd1f44a5016dcf74fb8ff639c",
+      "md5": "5kg5bk8/TdxeDXxxizEZdQ==",
+      "gcs_key": "v1/sha256/fd4eea4efd45ae3a0d34c8a6376ce84cc3a5084cd1f44a5016dcf74fb8ff639c",
+      "gcs_generation": "1797129920094654"
+    },
+    {
       "path": "paper2notes/notes/qb/crops/dse-lq/2025-q5.webp",
       "notes_path": "qb/crops/dse-lq/2025-q5.webp",
       "category": "qb-dse-lq-crop",
@@ -32548,6 +33974,30 @@
       "md5": "t+ofQ1MEswzUyHvCKJOk5w==",
       "gcs_key": "v1/sha256/d663ea3891b659e8c5f4b76ee81a4cf57e04944ee4aca168e0c5b54179a43523",
       "gcs_generation": "1794825314348791"
+    },
+    {
+      "path": "paper2notes/notes/qb/crops/dse-lq/2025-q6-ans.webp",
+      "notes_path": "qb/crops/dse-lq/2025-q6-ans.webp",
+      "category": "qb-dse-lq-ans-crop",
+      "format": "webp",
+      "source_identity": {
+        "bank": "dse-lq",
+        "paper": "1B",
+        "year": "2025",
+        "question": 6,
+        "role": "answer"
+      },
+      "topics": [
+        "19 Lenses"
+      ],
+      "consumers": [
+        "audit-dse"
+      ],
+      "size": 175578,
+      "sha256": "ae45dea37e91b3c6b851ed85e2e36a1c66b35378465f251d61d0d6345f6aacd4",
+      "md5": "767evQHhb4JVRlQn2Vg+uw==",
+      "gcs_key": "v1/sha256/ae45dea37e91b3c6b851ed85e2e36a1c66b35378465f251d61d0d6345f6aacd4",
+      "gcs_generation": "1797129923114454"
     },
     {
       "path": "paper2notes/notes/qb/crops/dse-lq/2025-q6.webp",
@@ -32574,6 +34024,30 @@
       "gcs_generation": "1794825530993293"
     },
     {
+      "path": "paper2notes/notes/qb/crops/dse-lq/2025-q7-ans.webp",
+      "notes_path": "qb/crops/dse-lq/2025-q7-ans.webp",
+      "category": "qb-dse-lq-ans-crop",
+      "format": "webp",
+      "source_identity": {
+        "bank": "dse-lq",
+        "paper": "1B",
+        "year": "2025",
+        "question": 7,
+        "role": "answer"
+      },
+      "topics": [
+        "21 Circuit and Power"
+      ],
+      "consumers": [
+        "audit-dse"
+      ],
+      "size": 85664,
+      "sha256": "2bc47d2d26dbe27872832ad89dd4edce2c7f7d74e5786cb69f16300f19bc9d46",
+      "md5": "rhO7RRIw6oluwJbassYIxg==",
+      "gcs_key": "v1/sha256/2bc47d2d26dbe27872832ad89dd4edce2c7f7d74e5786cb69f16300f19bc9d46",
+      "gcs_generation": "1797129927284897"
+    },
+    {
       "path": "paper2notes/notes/qb/crops/dse-lq/2025-q7.webp",
       "notes_path": "qb/crops/dse-lq/2025-q7.webp",
       "category": "qb-dse-lq-crop",
@@ -32598,6 +34072,30 @@
       "gcs_generation": "1794825322244786"
     },
     {
+      "path": "paper2notes/notes/qb/crops/dse-lq/2025-q8-ans.webp",
+      "notes_path": "qb/crops/dse-lq/2025-q8-ans.webp",
+      "category": "qb-dse-lq-ans-crop",
+      "format": "webp",
+      "source_identity": {
+        "bank": "dse-lq",
+        "paper": "1B",
+        "year": "2025",
+        "question": 8,
+        "role": "answer"
+      },
+      "topics": [
+        "23 Electromagnetism"
+      ],
+      "consumers": [
+        "audit-dse"
+      ],
+      "size": 85664,
+      "sha256": "2bc47d2d26dbe27872832ad89dd4edce2c7f7d74e5786cb69f16300f19bc9d46",
+      "md5": "rhO7RRIw6oluwJbassYIxg==",
+      "gcs_key": "v1/sha256/2bc47d2d26dbe27872832ad89dd4edce2c7f7d74e5786cb69f16300f19bc9d46",
+      "gcs_generation": "1797129927284897"
+    },
+    {
       "path": "paper2notes/notes/qb/crops/dse-lq/2025-q8.webp",
       "notes_path": "qb/crops/dse-lq/2025-q8.webp",
       "category": "qb-dse-lq-crop",
@@ -32620,6 +34118,30 @@
       "md5": "SBfQIvnp+28nYe5XR+mckA==",
       "gcs_key": "v1/sha256/f12c24dac353049b4e6ad1dfb364400e201b41c1eaf41962c635dc0eae15fa5b",
       "gcs_generation": "1794825340007723"
+    },
+    {
+      "path": "paper2notes/notes/qb/crops/dse-lq/2025-q9-ans.webp",
+      "notes_path": "qb/crops/dse-lq/2025-q9-ans.webp",
+      "category": "qb-dse-lq-ans-crop",
+      "format": "webp",
+      "source_identity": {
+        "bank": "dse-lq",
+        "paper": "1B",
+        "year": "2025",
+        "question": 9,
+        "role": "answer"
+      },
+      "topics": [
+        "04 Gas Law and Kinetic Theory"
+      ],
+      "consumers": [
+        "audit-dse"
+      ],
+      "size": 52074,
+      "sha256": "3e44695f3c2ccb044a3650cc9417d728c5e676a4a90d98544e44e1af52c9ff4e",
+      "md5": "Kuqzq5ge16sbY6r4o5U6+Q==",
+      "gcs_key": "v1/sha256/3e44695f3c2ccb044a3650cc9417d728c5e676a4a90d98544e44e1af52c9ff4e",
+      "gcs_generation": "1797129931106538"
     },
     {
       "path": "paper2notes/notes/qb/crops/dse-lq/2025-q9.webp",

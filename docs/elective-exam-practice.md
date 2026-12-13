@@ -6,12 +6,12 @@ Edit the inputs, not `paper2notes/notes/qb/data/electives.json` or the generated
 ## Where to edit
 
 - Edit and [validate Paper 2 topics and lesson routes](../paper2db/metadata/p2/README.md#validation) in `paper2db/metadata/p2/`. The renderer uses each primary topic's routes. It takes the union of reviewed related routes for cross-topic questions. It keeps uncertain and boundary notices, and leaves `2018-B-MC-2.8` unclassified in the bank only.
-- Follow the [image delivery contract](public-crops-gcs.md) for Paper 2 scans. Both question sources use chapter names and routes from book navigation.
+- Follow the [image delivery contract](public-crops-gcs.md) for Paper 2 scans and publisher WebPs. Both question sources use chapter names and routes from book navigation.
 - `paper2notes/practice/electives.json` selects the reviewed publisher questions and their lessons. A question can serve multiple lessons. A lesson's `note` applies only to its publisher long questions. The [inventory checks](../paper2notes/scripts/elective-practice.test.mjs) count distinct questions separately from lesson placements.
-- Git tracks approved publisher WebP files under `paper2notes/notes/practice/electives/crops/`. The builder verifies their hashes and rejects extra files under `practice/electives/`. Use the approved supplement without the intake footer, not the earlier source image. Do not import the remaining staging banks. Compare source hashes with `paper2db/metadata/qb-catalog/crop-sha256.json`.
+- Use the approved supplement without the intake footer, not the earlier source image. Do not import the remaining staging banks. Compare source hashes with `paper2db/metadata/qb-catalog/crop-sha256.json`.
 - Only lessons use publisher multiple-choice keys. The bank omits those keys but links to reviewed publisher long-question answers. Keep incomplete-question notices separate from answer notices.
 - `paper2notes/practice/verified-mc-keys.json` contains only existing Section B keys for 2012–2025. The builder assigns each approved key to its question. Lessons and the bank use that same key. All other Paper 2 MC items remain ungraded.
-- `2015-B-LQ-structured` lacks the ground-state energy level in part (d)(iii). The verified `2023-B-MC-2.1` scan clips the bottom of option D. Both questions carry notices. Do not reconstruct missing content.
+- `2015-B-LQ-structured` lacks the ground-state energy level in part (d)(iii). Keep its notice. Do not reconstruct missing content.
 
 ## Rebuild and check
 

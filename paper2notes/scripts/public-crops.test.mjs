@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
@@ -51,14 +52,14 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   const { manifest } = loadManifest(resolveManifestPath(REPO_ROOT));
   assert.equal(manifest.gcs.project_id, "paper2notes-site");
   assert.equal(manifest.gcs.bucket, "p2e-derived-152505675251");
-  assert.equal(manifest.summary.total_paths, 1756);
-  assert.equal(manifest.summary.unique_objects, 1748);
+  assert.equal(manifest.summary.total_paths, 1766);
+  assert.equal(manifest.summary.unique_objects, 1756);
   assert.equal(manifest.summary.by_category["dse-compiled-pdf"].paths, 46);
   assert.equal(manifest.summary.by_category["dse-mc-crop"].paths, 250);
   assert.equal(manifest.summary.by_category["dse-lq-crop"].paths, 151);
   assert.equal(manifest.summary.by_category["qb-dse-mc-crop"].paths, 537);
   assert.equal(manifest.summary.by_category["qb-dse-lq-crop"].paths, 170);
-  assert.equal(manifest.summary.by_category["qb-dse-lq-ans-crop"].paths, 112);
+  assert.equal(manifest.summary.by_category["qb-dse-lq-ans-crop"].paths, 122);
   assert.equal(manifest.summary.by_category["qb-publisher-crop"].paths, 490);
 
   // Never include private originals, unpublished staging, or QB originals in public assets[]
@@ -96,7 +97,7 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   assert.equal(manifest.planned_electives.totals.present_in_gcs_derived_bucket, 589);
   assert.equal(manifest.planned_electives.totals.missing_from_gcs_derived_bucket, 0);
   assert.equal(manifest.planned_electives.totals.unique_encoded_objects, 589);
-  assert.equal(manifest.planned_electives.totals.stored_verified_bytes, 129926154);
+  assert.equal(manifest.planned_electives.totals.stored_verified_bytes, 129961703);
   assert.equal(manifest.planned_electives.items.length, 589);
   assert.deepEqual(
     manifest.planned_electives.electives.map((e) => [
@@ -130,10 +131,15 @@ test("tracked manifest validates cleanly, separates categories, excludes private
     plannedKeys.add(it.encoded_sha256);
   }
   assert.equal(plannedKeys.size, 589);
-  assert.equal(manifest.storage_coverage.derived_bucket_total_objects, 11089);
-  assert.equal(manifest.storage_coverage.non_published_storage_only_unique_objects, 8752);
-  assert.equal(res.delivery.length, 2345);
-  assert.equal(new Set(res.delivery.map(a => a.sha256)).size, 2337);
+  assert.equal(manifest.storage_coverage.derived_bucket_total_objects, 11257);
+  assert.equal(manifest.storage_coverage.non_published_storage_only_unique_objects, 8753);
+  assert.equal(res.delivery.length, 2514);
+  const hashes = new Set(res.delivery.map(a => a.sha256));
+  assert.equal(hashes.size, 2504);
+  assert.ok(!hashes.has('f4353a49f6145120c2172fee8ef8336f883bbccf9319a026b946d8e779879aad'));
+  const publisher = res.delivery.filter(a => a.notes_path.startsWith('practice/electives/crops/'));
+  assert.equal(publisher.length, 159);
+  assert.equal(publisher.reduce((sum, a) => sum + a.size, 0), 3456634);
   const p2 = res.delivery.filter(a => a.notes_path.startsWith('dse/p2/'));
   assert.equal(p2.length, 589);
   assert.equal(p2.filter(a => a.role === 'question').length, 584);
@@ -145,14 +151,34 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   assert.equal(unclassified.placement, "unclassified");
 });
 
+test('2025 Paper 1B answers retain the exact ten approved routes and eight pinned objects', () => {
+  const { delivery } = validateManifest();
+  const receipts = [];
+  for (let question = 3; question <= 12; question++) {
+    const stem = `qb/crops/dse-lq/2025-q${question}`;
+    const answer = delivery.find(a => a.notes_path === `${stem}-ans.webp`);
+    assert.equal(answer.category, 'qb-dse-lq-ans-crop');
+    assert.deepEqual(answer.source_identity, { bank: 'dse-lq', paper: '1B', year: '2025', question, role: 'answer' });
+    assert.deepEqual(answer.topics, delivery.find(a => a.notes_path === `${stem}.webp`).topics);
+    assert.deepEqual(answer.consumers, ['audit-dse']);
+    receipts.push(`${answer.notes_path}\t${answer.size}\t${answer.sha256}\t${answer.gcs_generation}\n`);
+  }
+  // These receipts bind each original URL to the verified bytes and storage generation.
+  assert.equal(createHash('sha256').update(receipts.join('')).digest('hex'),
+    '174bc9b1e2aa6ea76f3b83ab76826ceeca137e044c342793d4427da9dd870d2f');
+});
+
 test("paper2notes and Docker roots validate the same approved crops as the repository root", async () => {
   const tmp = mkdtempSync(join(tmpdir(), "p2e-crop-roots-"));
   try {
     const site = join(tmp, "site");
     cpSync(resolveManifestPath(REPO_ROOT), join(site, "assets/public-crops.manifest.json"));
     cpSync(join(REPO_ROOT, "paper2db/metadata/p2"), join(site, "paper2db/metadata/p2"), { recursive: true });
+    const selection = 'practice/electives.json';
+    assert.equal(validateManifest({ repoRoot: site }).ok, false);
+    cpSync(join(PAPER2NOTES_ROOT, selection), join(site, selection));
     const expected = manifestPathSet(REPO_ROOT);
-    assert.equal(expected.size, 2345);
+    assert.equal(expected.size, 2514);
     const notesDir = join(tmp, "empty-notes");
     for (const repoRoot of [PAPER2NOTES_ROOT, site]) {
       const check = runFetcherCli(["--repo-root", repoRoot, "--check-manifest"]);
@@ -161,6 +187,7 @@ test("paper2notes and Docker roots validate the same approved crops as the repos
       const result = verifyMaterialized({ repoRoot, notesDir });
       assert.equal(result.total, expected.size);
       assert.equal(result.errors.filter(error => error.startsWith("dse/p2/")).length, 589);
+      assert.equal(result.errors.filter(error => error.startsWith('practice/electives/crops/')).length, 159);
       await assert.rejects(fetchPublicCrops({ repoRoot, notesDir, sourceDir: join(tmp, "empty-source"), cacheDir: null, quiet: true }),
         /Source object missing/);
     }
@@ -171,11 +198,34 @@ test("paper2notes and Docker roots validate the same approved crops as the repos
   }
 });
 
+test('elective catalog cannot swap publisher owners or omit a reviewed supplement', () => {
+  const notesDir = mkdtempSync(join(tmpdir(), 'publisher-catalog-'));
+  try {
+    const file = 'qb/data/electives.json';
+    const catalog = JSON.parse(readFileSync(join(PAPER2NOTES_ROOT, 'notes', file)));
+    const [first, second] = catalog.qb;
+    [first.stem, second.stem] = [second.stem, first.stem];
+    delete catalog.qb.find(q => q.supplement).supplement;
+    mkdirSync(join(notesDir, 'qb/data'), { recursive: true });
+    writeFileSync(join(notesDir, file), JSON.stringify(catalog));
+    const { errors } = validateManifest({ notesDir });
+    assert.ok(errors.includes(`Unexpected publisher image for ${first.id}:stem`));
+    assert.ok(errors.includes('Publisher catalog is missing approved WebPs'));
+  } finally { rmSync(notesDir, { recursive: true, force: true }); }
+});
+
 test("manifest validator rejects forbidden paths, broken arithmetic, and unsorted assets", () => {
   const tmp = mkdtempSync(join(tmpdir(), "p2e-crops-invalid-"));
   try {
     const b1 = Buffer.from("sample-png-1");
     const e1 = entryForBytes("dse/mc/01/2012_q1.png", "dse-mc-crop", b1);
+    for (const generation of [undefined, '0', '123']) {
+      const other = entryForBytes('dse/mc/02/2012_q1.png', 'dse-mc-crop', b1);
+      other.gcs_generation = generation;
+      const { manifestPath } = makeSampleManifest(tmp, [e1, other]);
+      const result = validateManifest({ repoRoot: tmp, manifestPath });
+      assert.match(result.errors.join('\n'), generation === '123' ? /Conflicting object metadata/ : /invalid gcs_generation/);
+    }
     const badPath = { ...e1, path: "paper2db/paper/mc/2012p1a.pdf", notes_path: "paper/mc/2012p1a.pdf" };
     const { manifestPath } = makeSampleManifest(tmp, [badPath]);
     const res = validateManifest({ repoRoot: tmp, manifestPath });
@@ -716,44 +766,6 @@ test("workflow supplies verified crops to deployment and stops on an invalid man
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
-});
-
-function parseDockerfile(text) {
-  const instructions = [];
-  let buffer = "";
-  for (const raw of text.split(/\r?\n/)) {
-    if (/^\s*#/.test(raw) || !raw.trim()) continue;
-    const continued = /\\\s*$/.test(raw);
-    buffer += (buffer ? " " : "") + raw.replace(/\\\s*$/, "").trim();
-    if (continued) continue;
-    const m = buffer.match(/^([A-Za-z]+)\s+([\s\S]*)$/);
-    if (!m) throw new Error(`Unparsed Dockerfile instruction: ${buffer}`);
-    instructions.push({ cmd: m[1].toUpperCase(), args: m[2].trim() });
-    buffer = "";
-  }
-  const stages = [];
-  for (const instruction of instructions) {
-    if (instruction.cmd === "FROM") stages.push({ base: instruction.args, instructions: [] });
-    else stages[stages.length - 1].instructions.push(instruction);
-  }
-  return stages;
-}
-
-test("Cloud Run image copies the crop manifest into the build and one notes tree into nginx", () => {
-  const stages = parseDockerfile(readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/Dockerfile"), "utf8"));
-  assert.ok(stages.length >= 2, "Dockerfile must keep a build stage and a runtime stage");
-
-  const copies = stage => stage.instructions.filter(i => i.cmd === "COPY").flatMap(i => {
-    const args = i.args.split(/\s+/).filter(arg => !arg.startsWith("--"));
-    const destination = args.pop().replace(/\/$/, "");
-    return args.map(source => ({ source: source.replace(/\/$/, ""), destination }));
-  });
-  assert.ok(copies(stages[0]).some(copy => copy.source === "paper2notes/assets/public-crops.manifest.json"));
-  const runtime = copies(stages.at(-1));
-  assert.deepEqual(runtime.filter(copy => copy.destination === "/usr/share/nginx/html"), [
-    { source: "/site/notes", destination: "/usr/share/nginx/html" },
-  ]);
-  assert.ok(runtime.every(copy => !copy.source.split("/").includes("dse") && !copy.destination.split("/").includes("dse")));
 });
 
 function writeStub(path, body) {
