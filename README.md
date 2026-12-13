@@ -75,7 +75,7 @@ paper2everything/
 ## Quick start
 
 **Preview the notes** (no install for text and navigation).
-For past papers and approved publisher images in Books 5–9, follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview).
+Follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview) for past papers across all books and approved publisher images in Books 5–9.
 
 ```bash
 node paper2notes/scripts/build-books.mjs

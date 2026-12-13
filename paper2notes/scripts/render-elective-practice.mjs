@@ -16,8 +16,8 @@ const kinds = ['mc', 'lq'];
 const headings = { mc: 'Multiple Choice', lq: 'Long questions' };
 const slot = '<!-- elective-practice -->';
 
-// Offline page generation needs only the reviewed manifest. Once images are
-// present, reject partial or altered sets. Docker always requires --verify-only.
+// Offline builds can omit publisher images entirely, but a partial set could
+// hide a failed fetch. Docker requires the full set through --verify-only.
 export function verifyPublisherImages(assets, notes = join(project, 'notes')) {
   if (!existsSync(join(notes, 'practice/electives'))) return;
   const expected = new Map(assets.map(asset => [asset.notes_path, asset.sha256]));

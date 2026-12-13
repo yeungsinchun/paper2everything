@@ -28,20 +28,18 @@ Run `node paper2notes/scripts/build/fetch-public-crops.mjs --check-manifest` for
 
 ### Paper 1 and Book 5 inventory (`assets[]`)
 
-The build fetches 1,756 unique objects for 1,766 paths. Eight cross-section PNG paths share bytes with other sections. The 2025 Paper 1B answer pairs Q3/Q4 and Q7/Q8 each share a WebP. Each question retains its own URL.
+See the [manifest](../paper2notes/assets/public-crops.manifest.json) for counts and bytes by category and format (`summary`) and the consumers of each category (`categories`).
+`--check-manifest` recalculates the totals from `assets[]`.
 
-| Category | Paths | Unique objects | Format(s) | Materialized size | Active consumer |
-|---|---:|---:|---|---:|---|
-| `dse-mc-crop` | 250 | 250 | PNG | 14.16 MB | Books 1, 3, 4, 5 DSE decks (`_local/dse/mc/**`) |
-| `dse-lq-crop` | 151 | 143 | PNG | 209.83 MB | Books 1, 3, 4, 5 DSE decks (`_local/dse/lq/**`) |
-| `dse-compiled-pdf` | 46 | 46 | PDF | 52.76 MB | Books 1–5 Export PDF links (`combined.pdf` and subsection PDFs) |
-| `qb-dse-mc-crop` | 537 | 537 | WebP | 12.80 MB | `/qb/` (`notes/qb/data/dse_mc.json`) |
-| `qb-dse-lq-crop` | 170 | 170 | 169 WebP, 1 PNG (`2012-q7.png`) | 95.38 MB | `/qb/` (`notes/qb/data/dse_lq.json`) |
-| `qb-dse-lq-ans-crop` | 122 | 120 | WebP | 10.96 MB | `paper2notes/scripts/audit/dse.mjs` |
-| `qb-publisher-crop` | 490 | 490 | 489 WebP, 1 PNG (`PHY15013103.ans.png`) | 14.85 MB | `/qb/` (`notes/qb/data/qb_book5.json`, Book 5 `QB_501–503` only) |
-| **Total** | **1,766** | **1,756** | **46 PDF, 403 PNG, 1,317 WebP** | **410.74 MB** (381.76 MB unique) | Paper 1 and Book 5 |
+Each entry must pin `gcs_generation` as a positive decimal string.
+Paths with the same SHA-256 must agree on generation, size and MD5.
+The build downloads shared files once but keeps each URL, including the [2025 Paper 1B answers](../paper2db/README.md#tests) for Q3/Q4 and Q7/Q8.
 
-[In-book practice](../paper2notes/layout/README.md#in-book-practice) also uses question images from this inventory.
+The question bank resolves Paper 1 and Book 5 crop paths relative to `/qb/`.
+For `notes/qb/data/electives.json` only, it resolves image paths from the site root.
+The verifier matches each elective publisher path to its question and role.
+
+[In-book practice](../paper2notes/layout/README.md#in-book-practice) uses publisher images only from the Book 5 banks in `assets[]`.
 A publisher entry in the public index does not authorize publication of its images.
 
 ### Complete QB banks in storage (excluding the separate reviewed WebP subset)
@@ -115,6 +113,7 @@ Use `--verify-only` to check the actual files against the manifest.
 `build-books.mjs` can generate pages offline without `paper2notes/notes/practice/electives/`.
 If that directory exists, the compiler requires the complete reviewed WebP set with matching hashes and no extra files.
 Fetch the images before previewing questions. Docker always requires the full verified set.
+For downloads, use an authorized `gcloud` login or set `GOOGLE_OAUTH_ACCESS_TOKEN` with read access to the derived bucket.
 
 ```bash
 # Validate manifest and offline checks (requires no GCS credentials):

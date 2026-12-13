@@ -7,8 +7,8 @@
  * Modes:
  *   - validates manifest determinism, schema, and consumer coverage (--check-manifest)
  *   - verifies materialized files on disk match exact size + SHA-256 (--verify-only)
- *   - fetches missing/mismatched unique objects once from GCS (or --source-dir),
- *     verifies exact size + SHA-256 (+ MD5 + generation), and materializes them
+ *   - fetches missing/mismatched objects by pinned GCS generation or from --source-dir,
+ *     verifies size, SHA-256 and any recorded MD5, and materializes them
  *     atomically to paper2notes/notes/{dse,qb/crops,practice/electives/crops}/...
  *
  * Usage:
@@ -147,7 +147,8 @@ function writeFileAtomic(dest, buffer) {
 }
 
 /**
- * Includes derived Paper 2 paths. An invalid manifest throws; only an absent manifest returns null.
+ * Includes Paper 2 and publisher file paths, not URL query strings.
+ * An invalid manifest throws; only an absent manifest returns null.
  */
 export function manifestPathSet(repoRoot = DEFAULT_REPO_ROOT) {
   const manifestPath = resolveManifestPath(repoRoot);
