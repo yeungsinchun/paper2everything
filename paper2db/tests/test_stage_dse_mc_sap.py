@@ -3,11 +3,12 @@
 The DSE MC staging slice used to exclude `sap` because its question labels were
 not detectable by mc-anchors OCR. The tracked `scripts/overrides_sap.json`
 supplies all 36 anchors, so `stage_dse_mc.py` now stages `sap` too. These tests
-pin that support without committing the generated crops: they assert the source
-PDF is a declared private original and the overrides are tracked, the override
-pages are within the source PDF, and - as an executable behavior test - that the
-source actually splits into 36 question crops which the staging optimization
-turns into 36 PNG + 36 WebP images.
+pin that support without committing the generated crops: the source PDF stays a
+declared private original, the tracked overrides are ordered down the 11 content
+pages, and - as an executable behavior test - synthetic question PNGs run through
+`stage.main()` produce 36 ungraded catalog records with 72 recorded crop hashes.
+When the private source PDF and pymupdf are present, the source itself is split
+into the same 36 crops.
 """
 from __future__ import annotations
 
@@ -87,6 +88,30 @@ class SapStageSupportTests(unittest.TestCase):
 class SapOverrideIntegrityTests(unittest.TestCase):
     """The tracked sap overrides must reference pages that exist in the source PDF."""
 
+    def test_sap_overrides_follow_page_reading_order(self) -> None:
+        overrides = json.loads(
+            (ROOT / "scripts" / "overrides_sap.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(sorted(int(key) for key in overrides), list(range(1, 37)))
+        positions = []
+        for number in range(1, 37):
+            page, x, y = overrides[str(number)]
+            with self.subTest(question=number):
+                self.assertIsInstance(page, int)
+                self.assertGreaterEqual(page, 1)
+                self.assertGreaterEqual(x, 0)
+                self.assertGreaterEqual(y, 0)
+            positions.append((page, y))
+        self.assertTrue(
+            all(before < after for before, after in zip(positions, positions[1:])),
+            "question anchors must advance down the page and onto later pages",
+        )
+        self.assertEqual(
+            sorted({page for page, _ in positions}),
+            list(range(1, 12)),
+            "the 36 questions sit on the 11 content pages after the cover page",
+        )
+
     def test_sap_overrides_reference_valid_pages(self) -> None:
         try:
             import pymupdf
@@ -112,6 +137,115 @@ class SapOverrideIntegrityTests(unittest.TestCase):
 
 class SapStagingBehaviorTests(unittest.TestCase):
     """Executable regression: source mapping -> crop generation -> crop staging."""
+
+    def test_sap_producer_stages_36_ungraded_records(self) -> None:
+        from extract_answer_keys import load_derived_keys
+        from PIL import Image
+
+        import pointers
+
+        derived = load_derived_keys()["sap"]
+        candidates = {
+            number: {
+                "Correct Option": derived.get(number, {}).get("Correct Option")
+                or "ABCD"[number % 4],
+                "Correct percentage": None,
+            }
+            for number in range(1, 37)
+        }
+        self.assertTrue(
+            all(
+                candidate["Correct Option"] in ("A", "B", "C", "D")
+                for candidate in candidates.values()
+            )
+        )
+        classifications = [
+            entry
+            for entry in json.loads(
+                (ROOT / "metadata" / "mc" / "llm_classifications.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            if str(entry["Year"]) == "sap"
+        ]
+        self.assertEqual(len(classifications), 36)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            recon = root / "reconstructed"
+            staging_root = root / "qb-web-ui-staging"
+            staging = staging_root / "dse-mc"
+            catalog = root / "qb-catalog"
+            index = catalog / "dse-mc" / "index.json"
+            index.parent.mkdir(parents=True)
+            index.write_text("[]", encoding="utf-8")
+            inventory = catalog / "crop-sha256.json"
+            inventory.write_text("{}", encoding="utf-8")
+            metadata = root / "llm_classifications.json"
+            metadata.write_text(json.dumps(classifications), encoding="utf-8")
+            keys = root / "answer_keys.json"
+            keys.write_text(
+                json.dumps({"sap": {str(q): answer for q, answer in candidates.items()}}),
+                encoding="utf-8",
+            )
+            for number in range(1, 37):
+                source = recon / "sap" / f"q{number}.png"
+                source.parent.mkdir(parents=True, exist_ok=True)
+                Image.new("RGB", (60, 30), (number, number, number)).save(source)
+
+            with (
+                mock.patch.object(stage, "RECON_MC", recon),
+                mock.patch.object(stage, "STAGING", staging),
+                mock.patch.object(stage, "CATALOG_INDEX", index),
+                mock.patch.object(stage, "METADATA_MC", metadata),
+                mock.patch.object(stage, "ANSWER_KEYS", keys),
+                mock.patch.object(stage, "ALT_ANSWER_KEYS", root / "missing.json"),
+                mock.patch.object(stage, "ANSWER_OVERRIDES", root / "no-overrides.json"),
+                mock.patch.object(pointers, "CATALOG", catalog),
+                mock.patch.object(pointers, "STAGING_ROOT", staging_root),
+                mock.patch.object(sys, "argv", ["stage_dse_mc.py"]),
+            ):
+                stage.main()
+
+            crops = staging / "crops" / "sap"
+            expected = {
+                f"q{number:02d}.{fmt}" for number in range(1, 37) for fmt in ("png", "webp")
+            }
+            self.assertEqual({path.name for path in crops.iterdir()}, expected)
+
+            hashes = json.loads(inventory.read_text(encoding="utf-8"))
+            self.assertEqual(
+                set(hashes),
+                {f"dse-mc/crops/sap/{name}" for name in expected},
+            )
+            for relative, digest in hashes.items():
+                self.assertEqual(
+                    digest, hashlib.sha256((staging_root / relative).read_bytes()).hexdigest()
+                )
+
+            records = json.loads(index.read_text(encoding="utf-8"))
+            self.assertEqual({str(record["year"]) for record in records}, {"sap"})
+            self.assertEqual({record["question"] for record in records}, set(range(1, 37)))
+            for record in records:
+                with self.subTest(question=record["question"]):
+                    self.assertEqual(record["sourcePdf"], "paper/mc/sapp1a.pdf")
+                    self.assertTrue(record["image"]["pngExists"])
+                    self.assertTrue(record["image"]["webpExists"])
+                    self.assertEqual(record["warnings"], ["missing_answer", "missing_percentage"])
+                    self.assertIn(
+                        candidates[record["question"]]["Correct Option"],
+                        ("A", "B", "C", "D"),
+                    )
+                    self.assertEqual(
+                        record["answer"],
+                        {"option": None, "percentage": None, "deleted": False, "missing": True},
+                    )
+
+            stats = json.loads((staging / "stats.json").read_text(encoding="utf-8"))
+            self.assertEqual(stats["totalItems"], 36)
+            self.assertEqual(stats["yearCounts"], {"sap": 36})
+            self.assertEqual(stats["missingAnswer"], 36)
+            self.assertEqual(stats["missingPercentage"], 36)
 
     def test_sap_source_splits_and_stages_36_crops(self) -> None:
         try:
