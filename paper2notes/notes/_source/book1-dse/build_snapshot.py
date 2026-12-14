@@ -190,7 +190,7 @@ def main():
                 for f in d.iterdir():
                     f.unlink()
 
-    # Whole-section banks: every item classified to the section.
+    # Whole-section banks: every manifest-approved item classified to the section.
     for sec in range(1, 5):
         mc_items = sorted((it for it in mc.values() if sec in it["sections"] and not it["answer"].get("deleted")),
                           key=lambda it: (year_key(str(it["year"])), it["question"]))
