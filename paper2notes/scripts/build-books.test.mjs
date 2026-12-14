@@ -90,8 +90,11 @@ test('migration preserves notes, local idea links, questions, interactions, anch
       ? rendered.replace(electiveQuizzes, '') : rendered;
     assert.deepEqual(ids(lesson), overview ? [...c.ids, ...ids(layout.practice)] : c.ids, p.route);
     const base = new URL(p.route, 'https://notes.test/');
+    const root = '../'.repeat(p.route.split('/').length - 1);
     const stylesheets = [...rendered.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)"/g)].map(m => new URL(m[1], base).href);
-    const expected = overview ? [...c.stylesheets, '../css/book-practice.css'] : c.stylesheets;
+    const expected = overview
+      ? [...c.stylesheets, `${root}css/chapter-pdf.css`, '../css/book-practice.css']
+      : [...c.stylesheets, `${root}css/chapter-pdf.css`];
     assert.deepEqual(stylesheets, expected.map(href => new URL(href, base).href), `${p.route}: stylesheet order changed`);
     assert.equal(readFileSync(join(notesDir, p.route), 'utf8'), renderPage(p, layout, footerFrom(readFileSync(join(notesDir, p.route), 'utf8'))));
   }

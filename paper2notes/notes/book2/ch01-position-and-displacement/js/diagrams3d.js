@@ -456,7 +456,7 @@
     scene.background = new THREE.Color(cssToken("--fig-bg", "#FFFFFF"));
     var camera = new THREE.OrthographicCamera(-4, 4, 2.35, -2.35, 0.1, 30);
     camera.position.set(0, 0, 12);
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, 2));
 
     var machine = factory(host, canvas, scene, camera);

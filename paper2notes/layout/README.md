@@ -168,7 +168,8 @@ They enumerate actual routes rather than relying on this table.
 They verify source/output parity and one component edit reaching every route.
 They check lesson bytes, script bytes, and links in the source against the migration contract.
 They check anchor IDs in the generated pages against that same contract.
-For overviews, they also expect the IDs from `practice.html` and the [practice stylesheet](#in-book-practice) after the original stylesheets.
+For overviews, they also expect the IDs from `practice.html` and the [practice stylesheet](#in-book-practice) after the original stylesheets and shared `css/chapter-pdf.css`.
+Every book route loads `css/chapter-pdf.css` and `js/chapter-pdf.js` so each single chapter exports its website notes (with `css/chapter-pdf-print.css`) rather than linking past-paper PDFs.
 The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
 Book 2 keeps its existing complete chapter structure.

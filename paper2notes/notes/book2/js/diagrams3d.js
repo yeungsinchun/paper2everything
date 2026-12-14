@@ -9,7 +9,7 @@
     var scene = new T.Scene(); scene.background = new T.Color(0xffffff);
     var camera = new T.OrthographicCamera(-5,5,3,-3,.1,30);
     camera.position.set(0,0,12); camera.lookAt(0,0,0);
-    var renderer = new T.WebGLRenderer({canvas:canvas,antialias:true});
+    var renderer = new T.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true});
     renderer.setPixelRatio(Math.min(global.devicePixelRatio||1,2));
     scene.add(new T.AmbientLight(0xffffff,1));
     var updateHud = null;

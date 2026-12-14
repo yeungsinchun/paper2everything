@@ -207,10 +207,50 @@ export function loadLayout(root = layoutDir) {
   return { template, books, components, arrangement, pages, navigation, practice, electivePractice };
 }
 export const defaultFooter = Object.freeze({ commit: 'local', subject: '' });
-export function renderPage(page, { template, books, practice, electivePractice }, footer = defaultFooter) {
+const pdfDocIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>';
+function chapterInfoMap(navigation = []) {
+  const sectionsByChapter = new Map();
+  const hasSummary = new Set();
+  for (const node of navigation) {
+    if (node.kind === 'section') sectionsByChapter.set(node.parent, (sectionsByChapter.get(node.parent) || 0) + 1);
+    else if (node.kind === 'summary') hasSummary.add(node.parent);
+  }
+  const map = new Map();
+  for (const node of navigation) {
+    if (node.kind !== 'chapter') continue;
+    const sectionCount = sectionsByChapter.get(node.id) || 0;
+    const summary = hasSummary.has(node.id);
+    const overviewScope = sectionCount === 0
+      ? 'Complete chapter'
+      : `${sectionCount} ${sectionCount === 1 ? 'section' : 'sections'}${summary ? ' + summary' : ''}`;
+    map.set(node.id, {
+      chapterId: node.id,
+      chapterLabel: node.label,
+      chapterTitle: node.title,
+      sectionCount,
+      hasSummary: summary,
+      shortScope: overviewScope,
+    });
+  }
+  return map;
+}
+function renderChapterPdfCard(info) {
+  return `<section class="p2n-chapter-pdf-card" data-chapter-pdf-card="${escape(info.chapterId)}" aria-label="Export ${escape(info.chapterLabel)} notes as PDF">` +
+    `<div class="p2n-chapter-pdf-lead">` +
+    `<span class="p2n-chapter-pdf-badge" aria-hidden="true">${pdfDocIconSvg}</span>` +
+    `<div class="p2n-chapter-pdf-copy">` +
+    `<span class="p2n-chapter-pdf-kicker">${escape(info.chapterLabel)} · Website PDF</span>` +
+    `<strong class="p2n-chapter-pdf-title">${escape(info.chapterTitle)}</strong>` +
+    `<span class="p2n-chapter-pdf-sub">${escape(info.shortScope)} · Figures, formulas &amp; worked examples</span>` +
+    `</div></div>` +
+    `<button type="button" class="p2n-pdf-trigger" data-notes-export data-chapter-pdf="${escape(info.chapterId)}">${pdfDocIconSvg}<span>Export chapter PDF</span></button>` +
+    `</section>`;
+}
+export function renderPage(page, { template, books, practice, electivePractice, navigation: navNodes }, footer = defaultFooter) {
   const book = page.route.split('/')[0];
   const config = books[book];
   if (!config) throw new Error(`${page.route}: unknown book`);
+  const chapters = chapterInfoMap(navNodes);
   const root = '../'.repeat(page.route.split('/').length - 1);
   const home = posix.relative(posix.dirname(page.route), `${book}/index.html`);
   const trail = [{ label: 'All books', href: `${root}index.html` }, { label: `Book ${book.slice(4)}`, href: `${root}${book}/index.html` }];
@@ -237,7 +277,23 @@ export function renderPage(page, { template, books, practice, electivePractice }
   // Expand lessons before adding quiz answers, which also use the worked class.
   slots.content = expandWorkedExamples(slots.content);
   slots.content = renderElectivePractice(slots.content, page, root, electivePractice.byRoute);
+  slots.head += `\n<link rel="stylesheet" href="${root}css/chapter-pdf.css">`;
+  const chapterId = chapter ? `${book}/${page.route.split('/')[1]}` : null;
   if (page.type === 'overview') {
+    slots.content = slots.content.replace(
+      /<a\b([^>]*\bclass="[^"]*\bp2n-cc\b[^"]*"[^>]*\bhref="(ch[\w-]+)\/index\.html"[^>]*)>([\s\S]*?)<\/a>/g,
+      (full, attrs, chDir, inner) => {
+        const id = `${book}/${chDir}`;
+        const info = chapters.get(id);
+        if (!info) return full;
+        const styleMatch = /\bstyle="([^"]*)"/.exec(attrs);
+        const wrapStyle = styleMatch ? ` style="${styleMatch[1]}"` : '';
+        return `<div class="p2n-cc-wrap"${wrapStyle}><a${attrs}>${inner}</a><div class="p2n-cc-foot">` +
+          `<span class="p2n-cc-pdf-meta"><span class="p2n-cc-pdf-dot" aria-hidden="true"></span>${escape(info.shortScope)}</span>` +
+          `<button type="button" class="p2n-pdf-chip" data-chapter-pdf="${escape(id)}" aria-label="Export ${escape(info.chapterLabel)} (${escape(info.chapterTitle)}) notes as PDF">${pdfDocIconSvg}<span>Export PDF</span></button>` +
+          `</div></div>`;
+      },
+    );
     const practiceBooks = Object.entries(books).map(([id, b]) =>
       `<a href="${root}${id}/index.html#practice"${id === book ? ' aria-current="page"' : ''}>${escape(b.label)}</a>`).join('');
     const { title, elective } = BOOK_PRACTICE[book];
@@ -256,7 +312,24 @@ export function renderPage(page, { template, books, practice, electivePractice }
     slots.content += `\n${section}`;
     slots.head += `\n<link rel="stylesheet" href="${root}css/book-practice.css">`;
     slots.scripts += `\n<script type="module" src="${root}js/book-practice.mjs"></script>`;
+  } else if (page.type === 'map' && chapterId && chapters.has(chapterId)) {
+    const card = renderChapterPdfCard(chapters.get(chapterId));
+    slots.content = slots.content.replace(/(<div class="toc"[\s\S]*?<\/div>)/, `$1\n${card}`);
+  } else if (page.type === 'chapter' && chapterId && chapters.has(chapterId)) {
+    const card = renderChapterPdfCard(chapters.get(chapterId));
+    if (/<p class="lede">[\s\S]*?<\/p>/.test(slots.content)) {
+      slots.content = slots.content.replace(/(<p class="lede">[\s\S]*?<\/p>)/, `$1\n${card}`);
+    } else {
+      slots.content = slots.content.replace('</h1>', `</h1>\n${card}`);
+    }
+  } else if ((page.type === 'section' || page.type === 'summary') && chapterId) {
+    slots.content = slots.content.replace(
+      /(<button\b[^>]*\bdata-notes-export)(?![^>]*\bdata-chapter-pdf)/g,
+      `$1 data-chapter-pdf="${escape(chapterId)}"`,
+    );
   }
+  slots.scripts = (slots.scripts ? `${slots.scripts}\n` : '') +
+    `<script src="${escape(root)}js/chapter-pdf.js" data-manifest="${escape(root)}js/path-manifest.json" data-current="${escape(page.route)}" defer></script>`;
   const pathPicker = `<script src="${escape(root)}js/path-picker.js" data-manifest="${escape(root)}js/path-manifest.json" data-current="${escape(page.route)}" defer></script>`;
   const values = { ...slots, title: escape(page.title), root, home, book, label: escape(config.label), icon: escape(config.icon), navigation, mainClass: mainClasses[page.type], deployCommit: escape(footer.commit), deploySubject: footer.subject ? ` <span class="deploy-commit-subject">${footer.subject}</span>` : '', pathPicker };
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {

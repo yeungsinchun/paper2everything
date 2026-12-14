@@ -10,7 +10,7 @@
     var topic=name.indexOf('summary-ch')===0?({'01':'coulomb','02':'current-flow','03':'series-parallel','04':'house-wiring','05':'bar-magnet','06':'dc-motor','07':'generator','08':'transformer'})[name.slice(10,12)]:name;
     var scene=new T.Scene();scene.background=new T.Color(0xffffff);
     var camera=new T.OrthographicCamera(-5,5,3,-3,.1,30);camera.position.set(0,0,12);camera.lookAt(0,0,0);
-    var renderer=new T.WebGLRenderer({canvas:canvas,antialias:true});renderer.setPixelRatio(Math.min(global.devicePixelRatio||1,2));
+    var renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(global.devicePixelRatio||1,2));
     scene.add(new T.AmbientLight(0xffffff,1));
     function resize(){var w=canvas.clientWidth||640,h=canvas.clientHeight||360;renderer.setSize(w,h,false);var a=w/h;camera.left=-3*a;camera.right=3*a;camera.updateProjectionMatrix();renderer.render(scene,camera);}
     resize();global.addEventListener('resize',resize);

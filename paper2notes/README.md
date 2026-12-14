@@ -66,7 +66,8 @@ Link shared styles, scripts, and vendored libraries unless the [layout guide](la
 | Shared file (under `notes/`) | What it holds |
 |---|---|
 | `css/notes.css` | Design-system tokens, page frame, top bar and nav, sections, figures and stages, HUD labels, `.def` `.tip` `.eq` `.worked`, `table.notes`, concept checks, DSE quiz decks, chapter cards, traps, formula sheet, learning primitives (`.p2n-defs`, `.p2n-formula`, `.p2n-compare`, readouts, `.fig-frame`, `.scene-toolbar`), print and reduced-motion rules |
-| `js/checks.js` | MC, true/false and Show answer checks; DSE decks (Prev/Next, A to D grading, PDF links); Export notes as PDF |
+| `js/checks.js` | MC, true/false and Show answer checks; DSE decks (Prev/Next, A to D grading, PDF links); fallback notes print |
+| `js/chapter-pdf.js`, `css/chapter-pdf.css`, `css/chapter-pdf-print.css` | Single-chapter website PDF export UI, interactive preview studio, and editorial A4 print stylesheet across all nine books |
 | `js/book-practice*.mjs`, `css/book-practice.css`, `css/question-browser.css` | [Practice by category](../README.md#practice-by-category) on book overviews and shared question bank controls |
 | `js/question-notes.mjs`, `css/question-notes.css` | [Explain with notes](../docs/QUESTION_NOTES.md) on question cards and chapter slides. Follow the [preview steps](../README.md#quick-start). |
 | `js/math.js` | KaTeX auto-render with `\(...\)`, `\[...\]` and `$$...$$` (a single `$` is not maths) |

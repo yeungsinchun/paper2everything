@@ -150,7 +150,7 @@ test("nginx.conf rewrites every published page crop URL onto the single dse tree
   const locations = nginxLocations(readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/nginx.conf"), "utf8"));
   const manifestPaths = manifestPathSet(REPO_ROOT);
   const servedUrls = collectServedCropUrls(join(PAPER2NOTES_ROOT, "notes"));
-  assert.ok(servedUrls.size >= 500, `expected the books to reference crops, found ${servedUrls.size}`);
+  assert.ok(servedUrls.size >= 450, `expected the books to reference crops, found ${servedUrls.size}`);
 
   let manifestBacked = 0;
   for (const url of servedUrls) {

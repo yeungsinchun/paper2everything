@@ -264,7 +264,7 @@
     },
     "book1/ch01-temperature-and-heat-transfer/index.html": {
       "type": "map",
-      "contentSha256": "888665d6a7c419c45e22a3a434784cbf1bc0ea4e711a8ad7290b8b490de45a60",
+      "contentSha256": "63b20142ede7dfe2b849015f5f6295a73ef399ba2cef877b55541a6a688b0fe9",
       "ids": [],
       "links": [
         "1-1.html",
@@ -272,13 +272,12 @@
         "1-3.html",
         "1-4.html",
         "summary.html",
-        "../../_local/dse/mc/01/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "943665deaa6ff958525690f19747fcdf0fdfd100a241008d2a76746ee3b4309b",
-      "normalizedContentSha256": "cb3da063c92561d0a4ccee59e8348a378c5e42b31189f134f97c2fd8f5af329a",
+      "normalizedContentSha256": "5aaea676ff5ef45c5a72d1f8e0f44fe0317f6f45bff0361afcff1f5ec916ef71",
       "normalizedScriptsSha256": "cb64b390c11ad4d2ef8c93fe6eba61fcc5b3754f61b201b6ce3d139c5ee6fe20",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -552,7 +551,7 @@
     },
     "book1/ch02-heat-capacity/index.html": {
       "type": "map",
-      "contentSha256": "64b746a36cd9ac61b24af1a909ffa0675f2bea84979d6380988acb3e39bf794b",
+      "contentSha256": "d9ca8096df58b228ec721759a634e50ffd8b4332398d5fb24a9da3021af02718",
       "ids": [],
       "links": [
         "2-1.html",
@@ -560,13 +559,12 @@
         "2-3.html",
         "2-4.html",
         "summary.html",
-        "../../_local/dse/mc/02/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "943665deaa6ff958525690f19747fcdf0fdfd100a241008d2a76746ee3b4309b",
-      "normalizedContentSha256": "19dc46202b2d96edb910c39c2bd2a4ab3b5345168dd2881aa9a53e75badcae54",
+      "normalizedContentSha256": "4989a9e23a9de16ac3512a8053b84848ef13a338afc0c1af5204d567bf6b3602",
       "normalizedScriptsSha256": "cb64b390c11ad4d2ef8c93fe6eba61fcc5b3754f61b201b6ce3d139c5ee6fe20",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1078,20 +1076,16 @@
     },
     "book1/index.html": {
       "type": "overview",
-      "contentSha256": "9731b109f1bea93b7f4f6043b949fc00db3bdc7463ec49e113584fa6e437c6a1",
+      "contentSha256": "9fb1a1b02bc8b493c86ad8306c87a3a044f23e03b10c26c656c4c26e5a62389d",
       "ids": [],
       "links": [
         "ch01-temperature-and-heat-transfer/index.html",
         "ch02-heat-capacity/index.html",
         "ch03-change-of-state/index.html",
-        "ch04-gas-laws-and-kinetic-theory/index.html",
-        "../dse/mc/01/combined.pdf",
-        "../dse/mc/02/combined.pdf",
-        "../dse/mc/03/combined.pdf",
-        "../dse/mc/04/combined.pdf"
+        "ch04-gas-laws-and-kinetic-theory/index.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "081009eb4114b1b86ac42674fbd438f41a5815aecce4a33effa439b04956da05",
+      "normalizedContentSha256": "404781e1ba6c0bbc74908b30c5a74624835fe8f6fb0b57bb77b2ba3e91577a06",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -1101,7 +1095,7 @@
     },
     "book2/ch01-position-and-displacement/index.html": {
       "type": "chapter",
-      "contentSha256": "02b5d4627a0db3cd6b3290922465036cdafcfe701575301ecaf9f313886c1f78",
+      "contentSha256": "9486b361af07d532f0e57d3e8b6f380297783f2f126cea366a5b09c91c49206f",
       "ids": [
         "ch--lo-1",
         "distance-vs-displacement",
@@ -1136,7 +1130,6 @@
         "quiz--model-1"
       ],
       "links": [
-        "../_local/dse/mc/05/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
@@ -1146,7 +1139,7 @@
         "js/diagrams3d.js"
       ],
       "scriptsSha256": "2bbf8b88f30ec55fc78caf447d3e114fe86dbabe273de9e7c5f57ee1e62eb7fe",
-      "normalizedContentSha256": "80206e2cff8dd58bbd3bbb5faa87f4b93f74adae1c4bc24f7c5ec0414c2e94e6",
+      "normalizedContentSha256": "2565ca890162480cc05d760aee79c556ca834acfc49b697addf99dffded09ec0",
       "normalizedScriptsSha256": "673eded6a1c5e79eb58333689d365910aea6c10706c78a66782c2433b6188bf3",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1158,7 +1151,7 @@
     },
     "book2/ch02-velocity-and-acceleration/index.html": {
       "type": "chapter",
-      "contentSha256": "3037b616fdcbeb5386e7c492ac16ffae6f1c0e2903d567e0eed83008960a753a",
+      "contentSha256": "b75924991f18abc5b843c79b794f3ea7f9132495b20b1bfa5fa9c77de26202cf",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -1216,7 +1209,6 @@
         "quiz--model-1"
       ],
       "links": [
-        "../_local/dse/mc/05/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
@@ -1224,7 +1216,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "bc45d16290c7f6c1f166acb46077a19704a2126810289ce6944fcad4d7bad4dd",
+      "normalizedContentSha256": "01b6d26b1b2063867961a9d768712f4fc7ff94f6e35f0da0663d809e7f034e74",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1237,7 +1229,7 @@
     },
     "book2/ch03-forces-and-newton-i/index.html": {
       "type": "chapter",
-      "contentSha256": "99e9e7ac625fc63172393a8ee4b722d05f2137f945d2b8af7c54e1d7d3e7f61b",
+      "contentSha256": "f16953c7ad43a7dec99ffda161992e993cc1d08b9aebdb0ea81e27f760edcd6f",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -1283,7 +1275,6 @@
         "quiz--model-1"
       ],
       "links": [
-        "../_local/dse/mc/06/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
@@ -1291,7 +1282,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "2d81dc1b2502b18d464a134e6bd1acb42da64b53f39e0c4cfcf0e9e8232244c2",
+      "normalizedContentSha256": "7984c5a92c5e56545662e11b0fe5c0646c11f9e03751e39c5475d42c96e320c6",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1304,7 +1295,7 @@
     },
     "book2/ch04-newton-ii-and-iii/index.html": {
       "type": "chapter",
-      "contentSha256": "7792ad642d37d1a5448baa9ee8b0ce86fe30c8a3ed7cb482475a615213a6e2c4",
+      "contentSha256": "67c2c2adc5a85a8cc3b6c46d59d87aa0503fed7ca82dd4e2bd6709bcbd69964c",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -1358,7 +1349,6 @@
         "quiz--model-1"
       ],
       "links": [
-        "../_local/dse/mc/06/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
@@ -1366,7 +1356,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "75b4ee15840d2244eb3acf596020cdc7de0201266f888c77d86a724075750ce0",
+      "normalizedContentSha256": "c944c99068a9e8594f71460727459d31ab89cd10b1242bccdcb1bbf24b80fa23",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1379,7 +1369,7 @@
     },
     "book2/ch05-moment-and-equilibrium/index.html": {
       "type": "chapter",
-      "contentSha256": "236e072b10722fecf039299e8aef980db959d5b303ea5150e70588fecc36134d",
+      "contentSha256": "85145fb3878e411fc475a2be9134fcd3d979bc8b2cb1bbb7654c5a36260fdca2",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -1414,7 +1404,6 @@
         "quiz--model-1"
       ],
       "links": [
-        "../_local/dse/mc/07/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
@@ -1422,7 +1411,7 @@
         "js/motion.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "653a38713eeded52f1faa0aadd533865058852cc9d6f939863f927d8579c855b",
+      "normalizedContentSha256": "9c5532e42bc9fb0fa465ddb44fe62d69a34181f0a066dd9d6afc845c6cf1c395",
       "normalizedScriptsSha256": "8bb3274fd52b1f9b19897db563cea01b4b651fde63696a219a37ecd4b98763fb",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1435,7 +1424,7 @@
     },
     "book2/ch06-work-energy-power/index.html": {
       "type": "chapter",
-      "contentSha256": "5f5d097fb4610516f1138ea4896dc20c2296ce0c7cb063659dca271888c2508e",
+      "contentSha256": "fd674b39802196ba94b0b14fb03b240bbb1e22ebe861bb2c01b5be4f39474086",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -1474,7 +1463,6 @@
         "quiz--model-1"
       ],
       "links": [
-        "../_local/dse/mc/08/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
@@ -1483,7 +1471,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "ae577555ba5dd07b5f7d479f49429dbfca8cb242751e3bc51fee21e4d15ea2ca",
+      "normalizedContentSha256": "7b172c0a005fc5aa6a0e15b1bbe5e1d87271cc3c2d114355f77e2315d4be95b4",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1495,7 +1483,7 @@
     },
     "book2/ch07-momentum/index.html": {
       "type": "chapter",
-      "contentSha256": "09552d1ba4168f4c54d910a78d527e2a8c285face3d714574afa922b740df58e",
+      "contentSha256": "51cfa48eca3d9727ebe28540d1fdc5d72c796f2ffa8a95af79841cc3a665f24c",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -1530,7 +1518,6 @@
         "quiz--model-1"
       ],
       "links": [
-        "../_local/dse/mc/09/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
@@ -1539,7 +1526,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "81a3f4135058c5d7c2359b67f0e06370e6a6f139970d383dc3c2ffa2a3bbce0d",
+      "normalizedContentSha256": "2f64d72ac417814c2f4ab3aae45b13327554aa137f25eb65bf75b9ae7dd5a4d1",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1551,7 +1538,7 @@
     },
     "book2/ch08-projectile-motion/index.html": {
       "type": "chapter",
-      "contentSha256": "b4f8544b7db69f6a6b9a2a609b56c19c4e0fd611b6fec8d480c461b0968cca64",
+      "contentSha256": "df27abc3845fc3e0ea74b3932550235e41c4ec6464ce74037f0d66d7a1ddb429",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -1580,7 +1567,6 @@
         "quiz--model-1"
       ],
       "links": [
-        "../_local/dse/mc/10/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
@@ -1589,7 +1575,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "f7a56681be511cd6107351f80abe9176846b192ad420044138f0f4925a2de164",
+      "normalizedContentSha256": "37f76fd17ebb90b1dee6322db98813553905a005c99e79ea2d9a0c3e4694d396",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1601,7 +1587,7 @@
     },
     "book2/ch09-circular-motion/index.html": {
       "type": "chapter",
-      "contentSha256": "b09db6e8ea8ad62fb89837343c5f17f1f3f878119620077bfbd795cdad2c1280",
+      "contentSha256": "7b66f19496f6a76f1a69c82ad14c6e24665c520305df59f3b8ae7e88967855aa",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -1635,7 +1621,6 @@
         "quiz--model-1"
       ],
       "links": [
-        "../_local/dse/mc/11/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
@@ -1644,7 +1629,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "d3306304518f88ef78cc977a52073a6b852cfd81caca8e5e710506f59091ce62",
+      "normalizedContentSha256": "03af8fd20ff220b73348863b637fb48dea959918deab982ef1f5ff0789e2d01c",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1656,7 +1641,7 @@
     },
     "book2/ch10-gravitation/index.html": {
       "type": "chapter",
-      "contentSha256": "7e300a5d19f691ab74de4f3ccfa963e29fa447a5454d62fda8713a5c3bba63bc",
+      "contentSha256": "fec6d3122e43b4e1e1c3e3315787e7359a073a2288479de27ae968a5b5c8ff7f",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -1688,7 +1673,6 @@
         "quiz--model-1"
       ],
       "links": [
-        "../_local/dse/mc/12/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
@@ -1697,7 +1681,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "9b4948352d8e5f244c37b3b78dae116d81e9576feca05d9e679f87b171f65bbc",
-      "normalizedContentSha256": "6fb734f4255261e6577abec31ff221ae7920f1275a6dacf6640146e1b9ca70ae",
+      "normalizedContentSha256": "e3f8f06b3d671c99ef2422327365c98a4d61ca736618281d5fb1e3f9462f7ed4",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1709,7 +1693,7 @@
     },
     "book2/index.html": {
       "type": "overview",
-      "contentSha256": "32195f5b0cbbda5838f272ef73d8e4abe786a7f7d2a7048a09a533d480a0666e",
+      "contentSha256": "4dd1af9f24b90dbbf8e34e33a805ba921181de1721bd2db6ff8bccd42aa228da",
       "ids": [],
       "links": [
         "ch01-position-and-displacement/index.html",
@@ -1721,12 +1705,10 @@
         "ch07-momentum/index.html",
         "ch08-projectile-motion/index.html",
         "ch09-circular-motion/index.html",
-        "ch10-gravitation/index.html",
-        "_local/dse/mc/05/combined.pdf",
-        "_local/dse/mc/08/combined.pdf"
+        "ch10-gravitation/index.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "95004c624b40eff5212a0d4e93624663811c430a160eda75157c3a2e9ea573bc",
+      "normalizedContentSha256": "5163f4fc4db11c0dafc4402a8b3fece34a1fe923894ab1dc726e77d0dbf971e9",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -3822,16 +3804,15 @@
     },
     "book4/ch01-electrostatics/index.html": {
       "type": "map",
-      "contentSha256": "371814ab9a7e893481b390c2d4f970ef058481b3e9d5cf2354042f431a451eb8",
+      "contentSha256": "1a6e3fdc78982c8d65364fc954578f44e9678f97156fe98a31879a039c103898",
       "ids": [],
       "links": [
         "20-1.html",
         "20-2.html",
-        "summary.html",
-        "../_local/dse/mc/20/combined.pdf"
+        "summary.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "cde5721cdc7cd5d3d7782812eb5133a467d6f58787f7836580e6c679cbd48d17",
+      "normalizedContentSha256": "e4255f602dc890fe23a85f541eeafd518e76486def54a5b699d35dc943184447",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -4016,16 +3997,15 @@
     },
     "book4/ch02-circuit-fundamentals/index.html": {
       "type": "map",
-      "contentSha256": "4c19fa2ac4bebadd38da7e48fb3a43e56a0f1f3e26883d2c4537ab97ef25861e",
+      "contentSha256": "e0bb9897967f02ff321cbe782df2181cb0cd2bc5ae279ca5a6ba6b7f5fb64810",
       "ids": [],
       "links": [
         "21-1.html",
         "21-2.html",
-        "summary.html",
-        "../_local/dse/mc/21/combined.pdf"
+        "summary.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "5db86cde3d89a80cc3204e4c6024cbbe1ddb1f5977cc4af6ddf49660f32285f3",
+      "normalizedContentSha256": "e114a81d06e4b5e64cd14bb084c6f7205f056364c5879a95568eb1d354eac185",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -4217,16 +4197,15 @@
     },
     "book4/ch03-series-parallel-and-internal-resistance/index.html": {
       "type": "map",
-      "contentSha256": "803bd6566d2ebad9b0e69fb24ee8aeaa5366910f22e67b7f7de431fb73d55004",
+      "contentSha256": "0f321463f1627c432782afc37d94eda918e1396a37e3606708c3e8d148c6843e",
       "ids": [],
       "links": [
         "21-3.html",
         "21-4.html",
-        "summary.html",
-        "../_local/dse/mc/21/combined.pdf"
+        "summary.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "8b180cfcbbe78c64e115c38d231998fdd63898b1c3c6d97f40dac13de2a388cb",
+      "normalizedContentSha256": "24bd8ac0e4735a151871bf7418bb6175015e5fb47fe4c5629c77691f09aa9b51",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -4394,16 +4373,15 @@
     },
     "book4/ch04-power-and-domestic-electricity/index.html": {
       "type": "map",
-      "contentSha256": "4f031e705dc71f986490dec505da87caf665adb8c9c77ba7146bab3ccd9ba503",
+      "contentSha256": "50b70f16609794576dc8079834b080d783d87b6d69effd6f8028a16593914c0c",
       "ids": [],
       "links": [
         "22-1.html",
         "22-2.html",
-        "summary.html",
-        "../_local/dse/mc/22/combined.pdf"
+        "summary.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "880af94cf763a495342a4205da8f67743a000ff2f0d5d73f973b95ce76a9cac0",
+      "normalizedContentSha256": "7eb00df94f3b8a07a93a1d91c76bbe112b0671c6da1204a17ad4b88c3a2f758f",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -4514,15 +4492,14 @@
     },
     "book4/ch05-magnetic-fields-and-electromagnets/index.html": {
       "type": "map",
-      "contentSha256": "9f76af0a13e515e2ef03cabc0713e43dcb1d7a3cd0f0e7453419a45481d102cc",
+      "contentSha256": "c9c6fd531faf6761aa4e34b6a0a99e6ad78fadb473af8fb065dce7175801644b",
       "ids": [],
       "links": [
         "23-1.html",
-        "summary.html",
-        "../_local/dse/mc/23/combined.pdf"
+        "summary.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "dc91be03eec18e052d40c95db0d9521bcf747e837f5e7bd88ed06ec029061067",
+      "normalizedContentSha256": "f271aa6c4fc4d11a09af96928bf75e82680c1eda9abc4198303e38f037ff78f8",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -4699,16 +4676,15 @@
     },
     "book4/ch06-magnetic-force-and-dc-motor/index.html": {
       "type": "map",
-      "contentSha256": "6064818f0021c1f50cf34134808ad1ab4fd6b64b4553ddd8cea1818b722049f4",
+      "contentSha256": "2be525ddf870332d0666f09cd9792dcf8450af209416cb61227fedc6636d220f",
       "ids": [],
       "links": [
         "23-2.html",
         "23-3.html",
-        "summary.html",
-        "../_local/dse/mc/23/combined.pdf"
+        "summary.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "00bb7e84e1e5fb0edddc8ff52c4b36ed242fcf60c684667a29f63034e3e430f4",
+      "normalizedContentSha256": "81a983921e582e28c15600affdb02fda82b7295a8eb804e68fe7de8ba7500ce5",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -4877,16 +4853,15 @@
     },
     "book4/ch07-electromagnetic-induction/index.html": {
       "type": "map",
-      "contentSha256": "ad1df75c98a78ca7d3cccd5de8d89a1ba74587964248e2e91a093020142a06fa",
+      "contentSha256": "1971e39784a89b90389abfb1403a61bc6dc01d535ed9de97b6032d57f688d583",
       "ids": [],
       "links": [
         "24-1.html",
         "24-2.html",
-        "summary.html",
-        "../_local/dse/mc/24/combined.pdf"
+        "summary.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "ef8b5f330e288677d3e15500d80aa3cc197126088c88eda4ad4381b80be1c6a3",
+      "normalizedContentSha256": "d848580ca80baffbb52a2b5188aa07d92e6d7c55f2970f50e6b7677d8bf6e689",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -5049,16 +5024,15 @@
     },
     "book4/ch08-ac-transformers-and-transmission/index.html": {
       "type": "map",
-      "contentSha256": "6cb9c1b7f3a11b935fca553e174338d9a7e606b42ba29365b78c51f849fbca08",
+      "contentSha256": "2d81ec6e6d55d75053144dcdefa4c11946d08191e5d0dee3bfd5b385ff9a05d4",
       "ids": [],
       "links": [
         "24-3.html",
         "24-4.html",
-        "summary.html",
-        "../_local/dse/mc/24/combined.pdf"
+        "summary.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "3aa4a35b8d0a94590af184ded1b0f41c816e35a174ec51101cf686fe55a08b54",
+      "normalizedContentSha256": "fd654860f948d52e9c5822cd76df1f42b3a31ab933568039a1f9750a16cf83a7",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -5103,7 +5077,7 @@
     },
     "book4/index.html": {
       "type": "overview",
-      "contentSha256": "4f8d41bb97d0625c715adbd1614ae9ae78f002569d93ca681b751316bbf4df39",
+      "contentSha256": "752103b8c3b1ae2a7f03c47ab595711109135c0e803e194ea422c1a80f93fbb9",
       "ids": [],
       "links": [
         "ch01-electrostatics/index.html",
@@ -5113,15 +5087,10 @@
         "ch05-magnetic-fields-and-electromagnets/index.html",
         "ch06-magnetic-force-and-dc-motor/index.html",
         "ch07-electromagnetic-induction/index.html",
-        "ch08-ac-transformers-and-transmission/index.html",
-        "_local/dse/mc/20/combined.pdf",
-        "_local/dse/mc/21/combined.pdf",
-        "_local/dse/mc/22/combined.pdf",
-        "_local/dse/mc/23/combined.pdf",
-        "_local/dse/mc/24/combined.pdf"
+        "ch08-ac-transformers-and-transmission/index.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "bb2ecfd12bf618398bdc441b91fe80315c50846a6cfb8fb1bfef1023dc21398a",
+      "normalizedContentSha256": "bf7726c8d3f028a2d334992d5724872d9b70bae6461df0b56282a9e5a3119f58",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../css/p2n-shell.css",
@@ -5491,17 +5460,16 @@
     },
     "book5/ch01-radiation-and-radioactivity/index.html": {
       "type": "map",
-      "contentSha256": "79ce5882eb072f1babe6eb94d9470a146a4d3b37a2ba13ae61fab52113af473b",
+      "contentSha256": "9b0234d7f020fde65ac873a76105100baaf82d93023150cf2c628b7dbef91744",
       "ids": [],
       "links": [
         "25-1.html",
         "25-2.html",
         "25-3.html",
-        "summary.html",
-        "../_local/dse/mc/25/combined.pdf"
+        "summary.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "d8b5a257bfb33b91dcd2b294f51fb1a216bfed2d9e3a2b8b38f593f32fe92c5f",
+      "normalizedContentSha256": "2730e5f058f71eeba413774a5b21071af0415401731ee609baadc8c9c7bee226",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -5850,20 +5818,19 @@
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/index.html": {
       "type": "map",
-      "contentSha256": "1eebfb05fb5270d5f486d4b5ba9d359ab198d2a261cbe216919797b694237944",
+      "contentSha256": "18593883f04ece64fca75f7bdcbb016ee09cc4b6ad986659e91b09d49b908134",
       "ids": [],
       "links": [
         "26-1.html",
         "26-2.html",
         "26-3.html",
         "summary.html",
-        "../_local/dse/mc/26/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "943665deaa6ff958525690f19747fcdf0fdfd100a241008d2a76746ee3b4309b",
-      "normalizedContentSha256": "a4045cb0b34bd034b83780afdd4ad73e261237485371a71d539054ffc774a831",
+      "normalizedContentSha256": "e567b3b2413fefa8e2a903ace39bcd0e1adaa6133ec857aff49dd58a2def47e7",
       "normalizedScriptsSha256": "cb64b390c11ad4d2ef8c93fe6eba61fcc5b3754f61b201b6ce3d139c5ee6fe20",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6096,19 +6063,18 @@
     },
     "book5/ch03-nuclear-energy/index.html": {
       "type": "map",
-      "contentSha256": "50ee8eb30b40a9407b50805e75984669b7e62f7f3ef7af5c6f09a7274bcd633e",
+      "contentSha256": "45a86187f98348e6e1dfdf4b1327b31320a7c3ce96b92e42a1c5338dfd48c896",
       "ids": [],
       "links": [
         "27-1.html",
         "27-2.html",
         "summary.html",
-        "../_local/dse/mc/27/combined.pdf",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "943665deaa6ff958525690f19747fcdf0fdfd100a241008d2a76746ee3b4309b",
-      "normalizedContentSha256": "64e422ae4719fc73e35d2984703ec3d6c68bdd3993de5c1526503b0cb385e32b",
+      "normalizedContentSha256": "416263020de99562bae78af229834fdcc66afa95d6122306e32fcb182969dafc",
       "normalizedScriptsSha256": "cb64b390c11ad4d2ef8c93fe6eba61fcc5b3754f61b201b6ce3d139c5ee6fe20",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6168,18 +6134,15 @@
     },
     "book5/index.html": {
       "type": "overview",
-      "contentSha256": "d3b26fe37d07da461d46b788431db47e007bdffff593925cbf017fa487cad302",
+      "contentSha256": "9c465d759a66a341973f9290e4d82184f51721ea8c9ba4fe675a1a23d82e4abb",
       "ids": [],
       "links": [
         "ch01-radiation-and-radioactivity/index.html",
         "ch02-rate-of-decay-and-uses-of-radionuclides/index.html",
-        "ch03-nuclear-energy/index.html",
-        "_local/dse/mc/25/combined.pdf",
-        "_local/dse/mc/26/combined.pdf",
-        "_local/dse/mc/27/combined.pdf"
+        "ch03-nuclear-energy/index.html"
       ],
       "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "fad045a4a37d02b41a293443dd6065bf56191020d3a76076c402028e711560ed",
+      "normalizedContentSha256": "14883a78657cc9281ef11a8329c1d55bb3287c047398991ab1a6f61c4a1f5f50",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
