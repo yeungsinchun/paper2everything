@@ -96,6 +96,37 @@ class TestStagedAnswersFreshness(unittest.TestCase):
                     staging / "index.json", stage.expected_answers(staged)
                 ))
 
+    def test_sap_answers_stay_unavailable_against_derived_keys(self) -> None:
+        staged = [
+            item(
+                "dse-mc-sap-1",
+                "sap",
+                1,
+                {"option": None, "percentage": None, "deleted": False, "missing": True},
+            )
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            staging = Path(tmp)
+            index = staging / "index.json"
+            index.write_text(json.dumps(staged), encoding="utf-8")
+            keys = staging / "answer_keys.json"
+            keys.write_text(
+                json.dumps({"sap": {"1": {"Correct Option": "B", "Correct percentage": 80}}}),
+                encoding="utf-8",
+            )
+            overrides = staging / "overrides.json"
+            overrides.write_text("{}", encoding="utf-8")
+            with (
+                mock.patch.object(stage, "ANSWER_OVERRIDES", overrides),
+                mock.patch.object(stage, "ANSWER_KEYS", keys),
+                mock.patch.object(stage, "ALT_ANSWER_KEYS", staging / "missing.json"),
+            ):
+                expected = stage.expected_answers(staged)
+                self.assertTrue(stage.verify_staged_answers_current(index, expected))
+                staged[0]["answer"] = {"option": "B", "percentage": 80, "deleted": False, "missing": False}
+                index.write_text(json.dumps(staged), encoding="utf-8")
+                self.assertFalse(stage.verify_staged_answers_current(index, expected))
+
     def test_keys_only_and_partial_crop_refresh_preserve_catalogued_images(self) -> None:
         from PIL import Image
         import pointers

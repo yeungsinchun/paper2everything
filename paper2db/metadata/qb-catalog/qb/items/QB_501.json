@@ -406,22 +406,31 @@
         "source": "QB_501/5_ch01_LQ_e.docx"
       },
       "images": {
-        "stem": [],
-        "answer": []
+        "stem": [
+          "crops/PHY15013104.png"
+        ],
+        "answer": [
+          "crops/PHY15013104.ans.png"
+        ]
       },
       "sources": [
         {
           "file": "QB_501/5_ch01_LQ_e.docx",
           "sha256": "032e6f64dbb7211179e01f5c9e53357edcb34b5c8c680daea5daa4fac1162c2c",
           "pdf": "qb-pdf/QB_501/5_ch01_LQ_e.pdf",
-          "pages": [],
-          "bbox_pt": null,
+          "pages": [
+            4
+          ],
+          "bbox_pt": [
+            51.150001525878906,
+            186.64974975585938,
+            156.4929962158203,
+            198.82675170898438
+          ],
           "origin": "libreoffice"
         }
       ],
-      "warnings": [
-        "anchor not found"
-      ]
+      "warnings": []
     },
     {
       "schema": "paper2db.qb-item.v1",

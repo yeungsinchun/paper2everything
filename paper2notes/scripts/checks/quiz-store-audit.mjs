@@ -20,10 +20,13 @@
         dse-mc-key-disagrees-with-store
         A quizKeys entry that paper2db/metadata/qb-catalog/dse-mc/index.json
         does not back: no record, answer.missing = true, answer.option null, or
-        an option/percentage that differs from the store. The store is derived
-        from paper2db/paper/ans/<year>ans.pdf, so the page must follow it and
-        never the other way round. A slide with no key says "Answer key not
-        available for this paper.", which is the honest state.
+        an option/percentage that differs from the store. The store is the
+        answer of record: marking-scheme OCR where paper2db/paper/ans/<year>ans.pdf
+        exists, retained key-maker options for 2026 and the practice paper, and
+        no option for the sample paper, which has no official marking scheme. The
+        page must follow the store and never the other way round. A slide with no
+        key says "Answer key not available for this paper.", which is the honest
+        state.
         The entry is read from whichever file carries it: a book's js/quiz-data.js
         (quizKeys: {...}) or, before the shared-asset refactor, a per-book
         js/checks.js (var QUIZ_KEYS = {...}).

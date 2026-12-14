@@ -4,7 +4,7 @@
     "book": "01_Heat_and_Gases",
     "section": "01_Temperature_and_Heat_Transfer",
     "title": "Temperature and Heat Transfer",
-    "count": 13
+    "count": 14
   },
   {
     "num": 2,
@@ -18,35 +18,35 @@
     "book": "01_Heat_and_Gases",
     "section": "03_Change_of_State",
     "title": "Change of State",
-    "count": 15
+    "count": 16
   },
   {
     "num": 4,
     "book": "01_Heat_and_Gases",
     "section": "04_Gas_Law_and_Kinetic_Theory",
     "title": "Gas Law and Kinetic Theory",
-    "count": 19
+    "count": 21
   },
   {
     "num": 5,
     "book": "02_Force_and_Motion",
     "section": "05_Motion",
     "title": "Motion",
-    "count": 27
+    "count": 29
   },
   {
     "num": 6,
     "book": "02_Force_and_Motion",
     "section": "06_Force",
     "title": "Force",
-    "count": 33
+    "count": 38
   },
   {
     "num": 7,
     "book": "02_Force_and_Motion",
     "section": "07_More_about_Forces",
     "title": "More about Forces",
-    "count": 21
+    "count": 22
   },
   {
     "num": 8,
@@ -60,7 +60,7 @@
     "book": "02_Force_and_Motion",
     "section": "09_Momentum",
     "title": "Momentum",
-    "count": 20
+    "count": 21
   },
   {
     "num": 10,
@@ -74,7 +74,7 @@
     "book": "02_Force_and_Motion",
     "section": "11_Uniform_Circular_Motion",
     "title": "Uniform Circular Motion",
-    "count": 8
+    "count": 9
   },
   {
     "num": 12,
@@ -88,35 +88,35 @@
     "book": "03A_Wave_Motion",
     "section": "13_Wave_Motion",
     "title": "Wave Motion",
-    "count": 26
+    "count": 28
   },
   {
     "num": 14,
     "book": "03A_Wave_Motion",
     "section": "14_Reflection_Refraction_and_Diffraction",
     "title": "Reflection, Refraction and Diffraction",
-    "count": 26
+    "count": 27
   },
   {
     "num": 15,
     "book": "03A_Wave_Motion",
     "section": "15_Interference_and_Stationary_Wave",
     "title": "Interference and Stationary Wave",
-    "count": 27
+    "count": 29
   },
   {
     "num": 16,
     "book": "03A_Wave_Motion",
     "section": "16_Light_and_Sound",
     "title": "Light and Sound",
-    "count": 25
+    "count": 26
   },
   {
     "num": 17,
     "book": "03B_Ray_Optics",
     "section": "17_Reflection_of_Light",
     "title": "Reflection of Light",
-    "count": 4
+    "count": 5
   },
   {
     "num": 18,
@@ -130,62 +130,62 @@
     "book": "03B_Ray_Optics",
     "section": "19_Lenses",
     "title": "Lenses",
-    "count": 21
+    "count": 23
   },
   {
     "num": 20,
     "book": "04_Electricity_and_Magnetism",
     "section": "20_Electrostatics",
     "title": "Electrostatics",
-    "count": 29
+    "count": 31
   },
   {
     "num": 21,
     "book": "04_Electricity_and_Magnetism",
     "section": "21_Circuit_and_Power",
     "title": "Circuit and Power",
-    "count": 43
+    "count": 45
   },
   {
     "num": 22,
     "book": "04_Electricity_and_Magnetism",
     "section": "22_AC_and_Domestic_Electricity",
     "title": "AC and Domestic Electricity",
-    "count": 24
+    "count": 27
   },
   {
     "num": 23,
     "book": "04_Electricity_and_Magnetism",
     "section": "23_Electromagnetism",
     "title": "Electromagnetism",
-    "count": 27
+    "count": 29
   },
   {
     "num": 24,
     "book": "04_Electricity_and_Magnetism",
     "section": "24_Electromagnetic_Induction",
     "title": "Electromagnetic Induction",
-    "count": 25
+    "count": 26
   },
   {
     "num": 25,
     "book": "05_Radioactivity_and_Nuclear_Energy",
     "section": "25_Radiation_and_Radioactivity",
     "title": "Radiation and Radioactivity",
-    "count": 17
+    "count": 18
   },
   {
     "num": 26,
     "book": "05_Radioactivity_and_Nuclear_Energy",
     "section": "26_Rate_of_Decay_and_Uses_of_Radionuclides",
     "title": "Rate of Decay and Uses of Radionuclides",
-    "count": 16
+    "count": 17
   },
   {
     "num": 27,
     "book": "05_Radioactivity_and_Nuclear_Energy",
     "section": "27_Nuclear_Energy",
     "title": "Nuclear Energy",
-    "count": 12
+    "count": 13
   }
 ]
