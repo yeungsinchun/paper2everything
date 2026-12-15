@@ -13,7 +13,7 @@
 .browse-heading[data-book="book4"] .p2n-cc-ic{--tone:var(--book4);--soft:var(--book4-soft)}
 .browse-heading:is([data-book="book5"],[data-book="book9"]) .p2n-cc-ic{--tone:var(--book5);--soft:var(--book5-soft)}
 .browse-heading:is([data-book="book6"],[data-book="book7"],[data-book="book8"]) .p2n-cc-ic{--tone:var(--teal-700);--soft:var(--teal-50)}
-.browse-actions a,.browse-actions summary{display:inline-flex;align-items:center;justify-content:center;min-height:var(--hit);padding:6px 10px;cursor:pointer;font:600 var(--text-md)/1.2 var(--font-display);color:var(--brand-strong);border-radius:var(--radius-md)}
+.browse-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--hit);padding:6px 10px;cursor:pointer;font:600 var(--text-md)/1.2 var(--font-display);color:var(--brand-strong);border-radius:var(--radius-md)}
 .browse :where(select,input[type="search"],button:not([class^="question-notes-"])){min-width:0;max-width:100%;min-height:var(--hit);border:2px solid var(--line);border-radius:var(--radius-md);background:var(--card);color:var(--ink);padding:8px 12px;font:600 var(--text-md)/1.25 var(--font-body)}
 .browse :where(button:not([class^="question-notes-"])){cursor:pointer;font-family:var(--font-display);box-shadow:var(--edge)}
 .browse .browse-primary,.browse button[aria-pressed="true"]:not(.question-notes-chip){background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:var(--edge-brand)}

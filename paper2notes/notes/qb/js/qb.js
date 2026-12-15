@@ -47,7 +47,9 @@ function setupScope(hasPublisher) {
     tabs[1].textContent = 'Publisher index →';
   }
   function showSource() {
-    const publisher = hasPublisher && location.hash === '#qb';
+    const target = $(location.hash.slice(1));
+    const publisher = hasPublisher && ($('qb').contains(target) ||
+      (!location.hash && query.has('qb-topic') && !query.has('dse-topic')));
     $('dse').hidden = publisher;
     $('qb').hidden = !publisher;
     for (const tab of tabs) {

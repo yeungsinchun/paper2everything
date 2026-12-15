@@ -247,19 +247,4 @@ async function init() {
     console.error('Book practice:', error);
   }
 }
-if (root) {
-  const books = root.querySelector('.practice-books');
-  books.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && books.open) {
-      books.open = false;
-      books.querySelector('summary').focus();
-    }
-  });
-  books.addEventListener('focusout', event => {
-    if (event.relatedTarget && !books.contains(event.relatedTarget)) books.open = false;
-  });
-  document.addEventListener('click', event => {
-    if (!books.contains(event.target)) books.open = false;
-  });
-  init();
-}
+if (root) init();

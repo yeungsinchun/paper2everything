@@ -3,14 +3,12 @@
 .practice-link{justify-self:start;display:inline-flex;align-items:center;min-height:var(--hit);font-weight:800;color:var(--brand-strong)}
 /* Reserve the anchor position while the catalog loads, even for a short index. */
 .book-practice{min-height:calc(100svh - 72px);padding-top:20px;border-top:2px solid var(--line);scroll-margin-top:72px}
-.practice-books{position:relative}
-.practice-books summary{gap:6px}
-.practice-books summary::-webkit-details-marker,.practice-group summary::-webkit-details-marker{display:none}
-.practice-books summary::after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.practice-books[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.practice-books nav{position:absolute;z-index:4;top:100%;left:0;display:grid;min-width:180px;max-height:55vh;overflow:auto;padding:8px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-pop)}
-.practice-books a{justify-content:flex-start}
-.practice-books a[aria-current]{background:var(--brand);color:#fff}
+.practice-group summary::-webkit-details-marker{display:none}
+[popovertarget="practice-books"]::after{content:'';display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+#practice-books{margin:auto;min-width:180px;max-height:65vh;overflow:auto;padding:8px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-pop)}
+#practice-books:popover-open{display:grid}
+#practice-books a{justify-content:flex-start}
+#practice-books a[aria-current]{background:var(--brand);color:#fff}
 .browse-actions .p2n-num{font-size:13px;margin-inline:6px}
 #practice-status,#practice-count,.practice-meta{margin:0;color:var(--ink-2);font:600 var(--text-sm)/1.4 var(--font-body)}
 #practice-status:empty,#practice-categories:empty{display:none}
@@ -60,7 +58,7 @@
 }
 @media(max-width:670px){
   .book-practice{padding-top:16px}
-  .book-practice .browse-actions :is(a,summary){font-size:15px;padding-inline:4px}
+  .book-practice .browse-actions :is(a,button){font-size:15px;padding-inline:4px}
   .browse-actions .p2n-num{margin-inline:4px;font-size:12px}
   .practice-group strong{font-size:17px}
   .practice-group summary{padding:8px 6px}

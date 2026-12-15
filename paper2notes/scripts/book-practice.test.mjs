@@ -268,10 +268,8 @@ async function openBook(t, book) {
     fields.source.append(Object.assign(new Element('option'), { value, textContent }));
   }
   for (const field of ['source', 'topic', 'year']) fields[field].parentElement = new Element('div');
-  const books = new Element('details');
-  const root = { dataset: { practiceBook: overview.match(/data-practice-book="([^"]+)"/)[1] },
-    querySelector: selector => selector === '.practice-books' ? books : fields[selector.slice('#practice-'.length)] };
-  globalThis.document = Object.assign(new EventTarget(), { location: { search: '' }, querySelector: () => root, createElement: tag => new Element(tag) });
+  const root = { dataset: { practiceBook: overview.match(/data-practice-book="([^"]+)"/)[1] }, querySelector: selector => fields[selector.slice('#practice-'.length)] };
+  globalThis.document = { location: { search: '' }, querySelector: () => root, createElement: tag => new Element(tag) };
   t.after(() => { delete globalThis.document; });
   t.mock.method(globalThis, 'fetch', async url => ({ ok: true, json: () => JSON.parse(readFileSync(url, 'utf8')) }));
   await import(`../notes/js/book-practice.mjs?${encodeURIComponent(t.name)}`);
