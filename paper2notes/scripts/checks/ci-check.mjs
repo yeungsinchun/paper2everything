@@ -6,7 +6,8 @@
 // eight chapters, Book 1's four chapters and Book 8's four chapters when
 // present, plus in-repo relative links (href/src) that can be resolved on disk
 // without a browser, plus shared assets (books link notes/css/notes.css,
-// notes/js and notes/vendor and keep no copies), plus lavish notes-refactor boards
+// notes/js and notes/vendor and keep no copies, except the reviewed Book 6
+// and Book 9 css/{notes,p2n}.css design sheets), plus lavish notes-refactor boards
 // (before/after side-by-side and readable prose — enforced only on boards
 // carrying the notes-refactor marker; see .agents/skills/paper2everything-lavish-board/SKILL.md),
 // plus the deploy-commit footer (muted `deployed commit: <6-char> <subject>` per HTML),
@@ -20,7 +21,7 @@
 
 import { existsSync, readdirSync, statSync, readFileSync } from "node:fs";
 import { join, dirname, resolve, relative, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { runLeakCheck } from "./leak-check.mjs";
 import { lintAnchors } from "./anchor-lint.mjs";
 import { checkAbsencePanels, checkPage, checkSnapshot, loadAvailability, loadSource, referenceCounts, checkDocumentedReferenceCounts } from "./dse-availability.mjs";
@@ -245,11 +246,6 @@ function checkRelativeLinks() {
   }
 }
 
-if (!existsSync(notesDir)) {
-  console.log("ci-check: notes/ not found on this branch, skipping (nothing to check).");
-  process.exit(0);
-}
-
 // The Cloud Run service moved from asia-east1 to asia-east2 and the old
 // asia-east1 service was deleted, so any *.run.app URL pointing at the old
 // region serves Google's generic "Error: Page not found" page for every
@@ -457,6 +453,8 @@ function checkDeployFooter() {
 // Shared assets: every book links one copy in notes/css, notes/js and notes/vendor
 // (paper2notes/README.md "Shared assets"). A book keeps only its content, a thin
 // css/book.css, optional chapter sheets, js/quiz-data.js and its own scene scripts.
+// Book 6 and Book 9 are reviewed design exceptions (paper2notes/layout/README.md):
+// they keep and load their own css/notes.css and css/p2n.css sheets.
 const SHARED_ASSETS = {
   "notes.css": "css/notes.css",
   "checks.js": "js/checks.js",
@@ -468,6 +466,10 @@ const SHARED_ASSETS = {
   "three.min.js": "vendor/three/three.min.js",
 };
 const RETIRED_BOOK_SHEETS = new Set(["p2n.css", "p2n-tokens.css"]);
+const BOOK_DESIGN_SHEET_EXCEPTIONS = new Map([
+  ["book6", new Set(["css/notes.css", "css/p2n.css"])],
+  ["book9", new Set(["css/notes.css", "css/p2n.css"])],
+]);
 
 function walkFiles(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -479,18 +481,25 @@ function walkFiles(dir, out = []) {
   return out;
 }
 
-function checkSharedAssets() {
-  const bookDirs = readdirSync(notesDir, { withFileTypes: true })
+export function checkSharedAssets({ notesDir: targetNotesDir = notesDir, repoRoot: targetRepoRoot = repoRoot } = {}) {
+  const problems = [];
+  if (!existsSync(targetNotesDir)) return problems;
+  const bookDirs = readdirSync(targetNotesDir, { withFileTypes: true })
     .filter((e) => e.isDirectory() && /^book\d+$/.test(e.name))
-    .map((e) => join(notesDir, e.name));
+    .map((e) => ({ name: e.name, dir: join(targetNotesDir, e.name) }));
   const howTo = "link the shared copy instead (see paper2notes/README.md, Shared assets)";
-  for (const bookDir of bookDirs) {
+  for (const { name: bookName, dir: bookDir } of bookDirs) {
+    const allowedBookSheets = BOOK_DESIGN_SHEET_EXCEPTIONS.get(bookName);
+    const isAllowedBookSheet = (relPath) => Boolean(allowedBookSheets && allowedBookSheets.has(relPath));
     for (const file of walkFiles(bookDir)) {
-      const rel = relative(bookDir, file);
+      const rel = relative(bookDir, file).split(sep).join("/");
       const name = rel.split("/").pop();
       const isChapterSheet = /^[^/]+\/css\/notes\.css$/.test(rel);
-      if ((SHARED_ASSETS[name] && !isChapterSheet) || RETIRED_BOOK_SHEETS.has(name) || rel.split("/").includes("vendor")) {
-        fail(`Book copy of a shared asset: ${relative(repoRoot, file)}; ${howTo}`);
+      if (
+        ((SHARED_ASSETS[name] && !isChapterSheet) || RETIRED_BOOK_SHEETS.has(name) || rel.split("/").includes("vendor")) &&
+        !isAllowedBookSheet(rel)
+      ) {
+        problems.push(`Book copy of a shared asset: ${relative(targetRepoRoot, file).split(sep).join("/")}; ${howTo}`);
       }
       if (!name.endsWith(".html")) continue;
       const html = readFileSync(file, "utf8");
@@ -499,20 +508,28 @@ function checkSharedAssets() {
       refs.forEach((ref, i) => {
         if (isSkippableLink(ref)) return;
         const target = resolve(dirname(file), ref.split("?")[0]);
-        const base = target.split("/").pop();
+        const targetRelInBook = relative(bookDir, target).split(sep).join("/");
+        const base = target.split(sep).pop();
         const want = SHARED_ASSETS[base];
-        if (target === join(notesDir, "css/notes.css")) sharedSheetAt = i;
+        if (target === join(targetNotesDir, "css/notes.css")) sharedSheetAt = i;
         if (base === "book.css" && sharedSheetAt < 0) {
-          fail(`${relative(repoRoot, file)} loads ${ref} without loading the shared notes/css/notes.css before it`);
+          problems.push(`${relative(targetRepoRoot, file).split(sep).join("/")} loads ${ref} without loading the shared notes/css/notes.css before it`);
+        }
+        if (isAllowedBookSheet(targetRelInBook)) return;
+        if (RETIRED_BOOK_SHEETS.has(base)) {
+          problems.push(`${relative(targetRepoRoot, file).split(sep).join("/")} loads retired book stylesheet "${ref}"; ${howTo}`);
+          return;
         }
         if (!want) return;
-        if (base === "notes.css" && target.startsWith(join(dirname(file), "css") + "/")) return; // chapter sheet
-        if (target !== join(notesDir, want)) {
-          fail(`${relative(repoRoot, file)} loads "${ref}", not the shared notes/${want}; ${howTo}`);
+        // Chapter-specific sheets live beside their chapter directory, never at book root.
+        if (base === "notes.css" && dirname(file) !== bookDir && target === join(dirname(file), "css", "notes.css")) return;
+        if (target !== join(targetNotesDir, want)) {
+          problems.push(`${relative(targetRepoRoot, file).split(sep).join("/")} loads "${ref}", not the shared notes/${want}; ${howTo}`);
         }
       });
     }
   }
+  return problems;
 }
 
 function checkLeaks() {
@@ -560,33 +577,44 @@ function checkPublicCropsManifest() {
   for (const e of result.errors) fail(`public-crops-manifest: ${e}`);
 }
 
-checkSiteRegionConsistency();
-checkLavishBoards();
-
-if (existsSync(book5Dir)) {
-  checkBook5Structure();
-}
-
-checkBook1Structure();
-checkBook2Structure();
-checkBook4Structure();
-checkBook8Structure();
-
-checkRelativeLinks();
-checkSharedAssets();
-checkDeployFooter();
-checkLeaks();
-checkPublicCropsManifest();
-checkDseAvailability();
-errors.push(...lintAnchors({ repoRoot }).errors);
-
-if (errors.length > 0) {
-  console.error(`ci-check: ${errors.length} problem(s) found:\n`);
-  for (const message of errors) {
-    console.error(`  - ${message}`);
+function main() {
+  if (!existsSync(notesDir)) {
+    console.log("ci-check: notes/ not found on this branch, skipping (nothing to check).");
+    process.exit(0);
   }
-  process.exit(1);
+
+  checkSiteRegionConsistency();
+  checkLavishBoards();
+
+  if (existsSync(book5Dir)) {
+    checkBook5Structure();
+  }
+
+  checkBook1Structure();
+  checkBook2Structure();
+  checkBook4Structure();
+  checkBook8Structure();
+
+  checkRelativeLinks();
+  errors.push(...checkSharedAssets());
+  checkDeployFooter();
+  checkLeaks();
+  checkPublicCropsManifest();
+  checkDseAvailability();
+  errors.push(...lintAnchors({ repoRoot }).errors);
+
+  if (errors.length > 0) {
+    console.error(`ci-check: ${errors.length} problem(s) found:\n`);
+    for (const message of errors) {
+      console.error(`  - ${message}`);
+    }
+    process.exit(1);
+  }
+
+  console.log("ci-check: OK");
+  process.exit(0);
 }
 
-console.log("ci-check: OK");
-process.exit(0);
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main();
+}

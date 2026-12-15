@@ -138,10 +138,10 @@ The arrangement and component files own shared markup outside the main page.
 | `paper2db/pipeline` and staging scripts | Questions, crops, keys, and section data | Do not generate book HTML; unchanged |
 | `scripts/audit/` | Reads notes and generates separate audit artifacts | Continues reading generated routes; unchanged |
 | `notes/_source/` | Ignored intake material | Not a source for the public document shell |
-| `notes/_source/book1-dse/build_snapshot.py` | Generates question crops, PDFs, and legacy Book 1 key data | Does not generate book HTML; unchanged and not run |
+| `notes/_source/book1-dse/build_snapshot.py` | Generates question crops, PDFs, and Book 1 `js/quiz-data.js` data | Does not generate book HTML; unchanged by the layout compiler |
 | `notes/index.html`, `notes/qb/index.html`, `notes/dse/` | Landing page, question bank and DSE assets | The compiler does not write these paths. [Practice](#in-book-practice) reads public data and images from `qb/` and `dse/`. |
 
-The tracked intake script produces question assets and legacy key data, not document shells.
+The tracked intake script produces question assets and Book 1 quiz data, not document shells.
 No tracked script generated the old book document shells.
 The compiler therefore replaces the hand-authored source layer rather than adding a browser-time workaround.
 The nginx deployment still serves static files at unchanged addresses.
@@ -236,10 +236,10 @@ These 13 routes therefore differ from the merged stack output, and the migration
 The merged stack also deleted the Book 6 and Book 9 design sheets whose figure and stage rules those pages used.
 This migration restores `notes/book6/css/{notes,p2n}.css` and `notes/book9/css/{notes,p2n}.css` and points those pages at them.
 Those pages load `p2n-shell.css`, the book `notes.css`, the book `p2n.css`, and the shared KaTeX where the page has maths.
-The four sheets are a deliberate exception to the shared-asset rule. The current `ci-check.mjs` flags those files and chapter links to the book copies of `notes.css`.
+The four sheets are a deliberate exception to the shared-asset rule, and `ci-check.mjs` recognizes only those four book-level sheets and Book 6 or Book 9 links to them.
 The Book 6 and Book 9 `book.css` files are gone because those pages no longer load them.
 The two book `p2n.css` sheets also carry the shared `details.worked` summary and `worked-body` rules, because the migrated lesson markup uses that disclosure.
-The site check also flags the copied `js/checks.js` that Book 1 keeps and `notes/_source/book1-dse/build_snapshot.py` reads.
+Book 1 loads the shared `notes/js/checks.js` alongside `notes/book1/js/quiz-data.js` (updated by `notes/_source/book1-dse/build_snapshot.py`) and keeps no per-book `checks.js` copy.
 The quiz audit reports no page problems and two disagreements between Book 1 quiz keys and the answer store.
 The pull request records the exact validation results and browser coverage separately.
 Browser comparison also finds existing mobile autoscaling on Book 5's first chapter summary.
@@ -249,4 +249,4 @@ The browser checks compare behavior at both widths and find no changed behavior.
 The browser checks also fetch and parse all 195 routes without navigation or anchor failures.
 Export checks intercept the print call and apply existing print CSS rules.
 They do not test PDF pagination or every assistive-technology workflow.
-Do not describe the existing site and quiz checks as passing.
+Do not describe the quiz audit as passing while those two Book 1 key disagreements remain.
