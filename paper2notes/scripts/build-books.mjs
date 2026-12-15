@@ -281,17 +281,14 @@ export function renderPage(page, { template, books, practice, electivePractice, 
   const chapterId = chapter ? `${book}/${page.route.split('/')[1]}` : null;
   if (page.type === 'overview') {
     slots.content = slots.content.replace(
-      /<a\b([^>]*\bclass="[^"]*\bp2n-cc\b[^"]*"[^>]*\bhref="(ch[\w-]+)\/index\.html"[^>]*)>([\s\S]*?)<\/a>/g,
-      (full, attrs, chDir, inner) => {
-        const id = `${book}/${chDir}`;
-        const info = chapters.get(id);
-        if (!info) return full;
-        const styleMatch = /\bstyle="([^"]*)"/.exec(attrs);
-        const wrapStyle = styleMatch ? ` style="${styleMatch[1]}"` : '';
-        return `<div class="p2n-cc-wrap"${wrapStyle}><a${attrs}>${inner}</a><div class="p2n-cc-foot">` +
-          `<span class="p2n-cc-pdf-meta"><span class="p2n-cc-pdf-dot" aria-hidden="true"></span>${escape(info.shortScope)}</span>` +
-          `<button type="button" class="p2n-pdf-chip" data-chapter-pdf="${escape(id)}" aria-label="Export ${escape(info.chapterLabel)} (${escape(info.chapterTitle)}) notes as PDF">${pdfDocIconSvg}<span>Export PDF</span></button>` +
-          `</div></div>`;
+      /<a\b[^>]*\bclass="[^"]*\bp2n-cc\b[^"]*"[^>]*\bhref="(ch[\w-]+)\/index\.html"[^>]*>[\s\S]*?<\/a>/g,
+      (chapterLink, chDir) => {
+        const info = chapters.get(`${book}/${chDir}`);
+        if (!info) return chapterLink;
+        const label = `Export ${info.chapterLabel} (${info.chapterTitle}) notes as PDF`;
+        return `<div class="p2n-cc-wrap">${chapterLink}` +
+          `<button type="button" class="p2n-cc-pdf" data-chapter-pdf="${escape(info.chapterId)}" aria-label="${escape(label)}" aria-haspopup="dialog" title="Export chapter PDF">${pdfDocIconSvg}</button>` +
+          `</div>`;
       },
     );
     const practiceBooks = Object.entries(books).map(([id, b]) =>

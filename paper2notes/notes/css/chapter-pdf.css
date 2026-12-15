@@ -1,100 +1,48 @@
 /* Redesigned per-chapter website PDF export UI and preview studio.
    Shared by all nine books; replaces legacy plain past-paper PDF links. */
 
-/* ---------- 1. Overview chapter cards with integrated per-chapter PDF strip ---------- */
+/* The link sets the card height. Keep the separate PDF target in its chevron gutter. */
 .p2n-cc-wrap {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: grid;
   min-width: 0;
-  background: var(--card, #ffffff);
-  border: var(--border-w, 2px) solid var(--line, #e4dfd5);
-  border-radius: var(--radius-lg, 20px);
-  box-shadow: var(--edge, 0 3px 0 #e4dfd5);
-  overflow: hidden;
-  transition: border-color var(--dur-fast, 120ms) var(--ease-out, ease-out);
 }
-.p2n-cc-wrap:hover {
-  border-color: var(--tone, var(--teal-500, #1b9484));
+/* Separate the two actions even on a single-line chapter with a 28px chevron. */
+.p2n-cc-wrap .p2n-cc-go {
+  margin-top: var(--space-4);
 }
-.p2n-cc-wrap > .p2n-cc {
-  flex: 1 1 auto;
+.p2n-cc-wrap button.p2n-cc-pdf {
+  position: absolute;
+  top: var(--border-w);
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: var(--hit);
+  height: var(--hit);
+  padding: 0;
   border: 0;
-  border-radius: 0;
-  box-shadow: none;
+  border-radius: var(--radius-md);
   background: transparent;
-}
-.p2n-cc-wrap > .p2n-cc:hover {
-  background: var(--teal-50, #edf7f5);
-}
-.p2n-cc-wrap > .p2n-cc:active {
-  transform: none;
-}
-
-.p2n-cc-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  border-top: 1px solid var(--line-soft, #eee9df);
-  background: #fcfaf5;
-}
-.p2n-cc-pdf-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  color: var(--ink-3, #667085);
-  font: 600 0.76rem/1.25 var(--font-body, 'Nunito', system-ui, sans-serif);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.p2n-cc-pdf-dot {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--tone, var(--teal-600, #137568));
-}
-
-.p2n-pdf-chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
-  border: var(--border-w, 2px) solid var(--line, #e4dfd5);
-  border-radius: var(--radius-pill, 999px);
-  background: var(--card, #ffffff);
-  color: var(--brand-strong, #0d594f);
-  box-shadow: 0 2px 0 var(--line, #e4dfd5);
-  font: 700 0.8rem/1 var(--font-display, 'Fredoka', system-ui, sans-serif);
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform var(--dur-fast, 120ms) var(--ease-out, ease-out),
-              border-color var(--dur-fast, 120ms),
-              background var(--dur-fast, 120ms),
-              color var(--dur-fast, 120ms);
-}
-.p2n-pdf-chip:hover {
-  border-color: var(--teal-600, #137568);
-  background: var(--teal-600, #137568);
-  color: #ffffff;
-  box-shadow: 0 2px 0 var(--teal-700, #0d594f);
-}
-.p2n-pdf-chip:active {
-  transform: translateY(2px);
   box-shadow: none;
+  transform: none;
+  color: var(--ink-3);
+  cursor: pointer;
 }
-.p2n-pdf-chip:focus-visible {
-  outline: 3px solid var(--teal-300, #72c4b7);
-  outline-offset: 2px;
+.p2n-cc-pdf svg {
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
 }
-.p2n-pdf-chip svg,
+.p2n-cc-pdf:is(:hover, :focus-visible) svg {
+  color: var(--brand-strong);
+  background: var(--brand-soft);
+}
+.p2n-cc-pdf:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -5px;
+}
 .p2n-pdf-trigger svg,
 .p2n-pdf-btn svg,
 .p2n-page-frame :is(.page-tools, .p2n-page-tools) button[data-chapter-pdf] svg {
@@ -483,7 +431,7 @@
 
 @media print {
   .p2n-chapter-pdf-card,
-  .p2n-cc-foot,
+  .p2n-cc-pdf,
   .p2n-pdf-backdrop,
   .p2n-pdf-offscreen {
     display: none !important;
