@@ -346,7 +346,7 @@ button[data-reveal] {
 }
 .p2n-pdf-sheet .check .choices {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 5pt 8pt;
 }
 .p2n-pdf-sheet .check .choices button {
@@ -354,7 +354,9 @@ button[data-reveal] {
   background: #ffffff;
   border: 1pt solid var(--pdf-line);
   border-radius: 6pt;
-  padding: 5pt 8pt;
+  /* Each book reserves its own left inset for the absolutely positioned answer letter. */
+  padding-block: 5pt;
+  padding-inline-end: 8pt;
   color: var(--pdf-ink);
   box-shadow: none;
   font-size: 9.2pt;

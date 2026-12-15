@@ -172,6 +172,7 @@ For overviews, they also expect the IDs from `practice.html` and the [practice s
 Every book route loads `css/chapter-pdf.css` and `js/chapter-pdf.js` so each single chapter exports its website notes (with `css/chapter-pdf-print.css`) rather than linking past-paper PDFs.
 On book overviews, the top-right PDF icon opens the preview independently of the chapter link. The link still sets the tile height.
 With a book overview open in `chrome-devtools-axi`, run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 to check the icon placement and touch target.
+Open a PDF preview with multiple-choice checks (for example, Book 4 Chapter 2) and run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf-choices.browser.mjs` at both widths to check that answer letters clear the text.
 The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
 Book 2 keeps its existing complete chapter structure.
