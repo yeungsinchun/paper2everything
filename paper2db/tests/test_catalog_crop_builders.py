@@ -83,8 +83,8 @@ class TestCatalogCropBuilders(unittest.TestCase):
             staging = root / "staging"
             catalog = root / "catalog"
             dse = root / "dse"
-            checks = root / "checks.js"
-            checks.write_text("  var PAPER_LOS = {};\n  var QUIZ_KEYS = {};\n")
+            quiz_data = root / "quiz-data.js"
+            quiz_data.write_text("window.P2N_QUIZ = {\n  paperLos: {},\n  quizKeys: {}\n};\n", encoding="utf-8")
             write_json(root / "decks.json", {"pages": {"1.1": {"lq": [{"id": "2020-1", "los": ["example"]}]}}})
             write_json(root / "public-crops.manifest.json", {"assets": [manifest_mc_asset(2020, 1, 1)]})
             write_json(catalog / "dse-mc" / "index.json", [mc_item(1)])
@@ -105,7 +105,7 @@ class TestCatalogCropBuilders(unittest.TestCase):
                 mock.patch.object(book1, "CATALOG", catalog),
                 mock.patch.object(book1, "PUBLIC_MANIFEST", root / "public-crops.manifest.json"),
                 mock.patch.object(book1, "DSE", dse),
-                mock.patch.object(book1, "CHECKS", checks),
+                mock.patch.object(book1, "QUIZ_DATA", quiz_data),
                 mock.patch.object(pointers, "CATALOG", catalog),
             ):
                 for rel in (mc, section, central):
@@ -153,9 +153,10 @@ class TestCatalogCropBuilders(unittest.TestCase):
             staging = root / "staging"
             catalog = root / "catalog"
             dse = root / "dse"
-            checks = root / "checks.js"
-            checks.write_text("  var PAPER_LOS = {};\n  var QUIZ_KEYS = {};\n")
-            write_json(root / "decks.json", {"pages": {"1.1": {"mc": [{"id": "2020-1", "los": ["example"]}]}}})
+            quiz_data = root / "quiz-data.js"
+            quiz_data.write_text("window.P2N_QUIZ = {\n  paperLos: {},\n  quizKeys: {}\n};\n", encoding="utf-8")
+            katex_lo = r"define heat capacity as \( C = \dfrac{Q}{\Delta T} \)"
+            write_json(root / "decks.json", {"pages": {"1.1": {"mc": [{"id": "2020-1", "los": [katex_lo]}]}}})
             write_json(root / "public-crops.manifest.json", {"assets": [manifest_mc_asset(2020, 1, 1)]})
             write_json(catalog / "dse-mc" / "index.json", [mc_item(1), mc_item(1, year="sap", question=1)])
             write_json(catalog / "dse-lq" / "index.json", {"items": []})
@@ -168,7 +169,7 @@ class TestCatalogCropBuilders(unittest.TestCase):
                 mock.patch.object(book1, "CATALOG", catalog),
                 mock.patch.object(book1, "PUBLIC_MANIFEST", root / "public-crops.manifest.json"),
                 mock.patch.object(book1, "DSE", dse),
-                mock.patch.object(book1, "CHECKS", checks),
+                mock.patch.object(book1, "QUIZ_DATA", quiz_data),
                 mock.patch.object(pointers, "CATALOG", catalog),
             ):
                 book1.main()
@@ -186,11 +187,23 @@ class TestCatalogCropBuilders(unittest.TestCase):
                 with pymupdf.open(dse / "mc" / "01" / "combined.pdf") as pdf:
                     text = "\n".join(page.get_text() for page in pdf)
                 self.assertNotIn("SAP", text)
-                js = checks.read_text()
+                js = quiz_data.read_text(encoding="utf-8")
                 self.assertEqual(
-                    json.loads(re.search(r"var QUIZ_KEYS = (.*);", js).group(1)),
+                    json.loads(re.search(r"^  paperLos: (.*),$", js, flags=re.M).group(1)),
+                    {"dse-mc-2020-1": [katex_lo]},
+                )
+                self.assertEqual(
+                    json.loads(re.search(r"^  quizKeys: (.*)$", js, flags=re.M).group(1)),
                     {"dse-mc-2020-1": {"option": "B"}},
                 )
+
+    def test_book1_targets_shared_quiz_data_file(self):
+        self.assertEqual(book1.QUIZ_DATA, ROOT.parent / "paper2notes" / "notes" / "book1" / "js" / "quiz-data.js")
+        self.assertTrue(book1.QUIZ_DATA.is_file())
+        self.assertFalse((book1.QUIZ_DATA.parent / "checks.js").exists())
+        text = book1.QUIZ_DATA.read_text(encoding="utf-8")
+        self.assertEqual(len(re.findall(r"^  paperLos: .*,$", text, flags=re.M)), 1)
+        self.assertEqual(len(re.findall(r"^  quizKeys: .*$", text, flags=re.M)), 1)
 
     def test_book1_deck_reference_diagnostics(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -198,8 +211,8 @@ class TestCatalogCropBuilders(unittest.TestCase):
             staging = root / "staging"
             catalog = root / "catalog"
             dse = root / "dse"
-            checks = root / "checks.js"
-            checks.write_text("  var PAPER_LOS = {};\n  var QUIZ_KEYS = {};\n")
+            quiz_data = root / "quiz-data.js"
+            quiz_data.write_text("window.P2N_QUIZ = {\n  paperLos: {},\n  quizKeys: {}\n};\n", encoding="utf-8")
             write_json(root / "public-crops.manifest.json", {"assets": [manifest_mc_asset(2020, 1, 1)]})
             write_json(catalog / "dse-mc" / "index.json", [mc_item(1), mc_item(1, year=2027, question=1)])
             write_json(catalog / "dse-lq" / "index.json", {"items": []})
@@ -210,7 +223,7 @@ class TestCatalogCropBuilders(unittest.TestCase):
                 mock.patch.object(book1, "CATALOG", catalog),
                 mock.patch.object(book1, "PUBLIC_MANIFEST", root / "public-crops.manifest.json"),
                 mock.patch.object(book1, "DSE", dse),
-                mock.patch.object(book1, "CHECKS", checks),
+                mock.patch.object(book1, "QUIZ_DATA", quiz_data),
                 mock.patch.object(pointers, "CATALOG", catalog),
             ):
                 write_json(root / "decks.json", {"pages": {"1.1": {"mc": [{"id": "2027-1", "los": ["example"]}]}}})

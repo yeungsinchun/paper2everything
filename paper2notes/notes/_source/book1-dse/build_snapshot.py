@@ -17,7 +17,7 @@ catalog or is not approved in the public manifest, before any crop check.
 Outputs:
   paper2notes/notes/dse/mc/0N/<year>_q<N>.png, combined.pdf, N.k.pdf    (sections 1-4)
   paper2notes/notes/dse/lq/0N/<year>-q<N>.png, combined.pdf, N.k.pdf
-  the QUIZ_KEYS and PAPER_LOS lines of paper2notes/notes/book1/js/checks.js
+  the paperLos and quizKeys lines of paper2notes/notes/book1/js/quiz-data.js
 
 combined.pdf holds every manifest-approved item classified to the section (the
 whole-chapter bank); N.k.pdf holds the items shown on page N.k. LQ pages are
@@ -43,7 +43,7 @@ CATALOG = REPO / "paper2db" / "metadata" / "qb-catalog"
 PUBLIC_MANIFEST = REPO / "paper2notes" / "assets" / "public-crops.manifest.json"
 NOTES = REPO / "paper2notes" / "notes"
 DSE = NOTES / "dse"
-CHECKS = NOTES / "book1" / "js" / "checks.js"
+QUIZ_DATA = NOTES / "book1" / "js" / "quiz-data.js"
 SECTIONS = {1: "Temperature and Heat Transfer", 2: "Heat Capacity", 3: "Change of State", 4: "Gas Law and Kinetic Theory"}
 LQ_WIDTH = 1400
 A4 = pymupdf.paper_rect("a4")
@@ -240,12 +240,23 @@ def main():
                 pdf_from_images(f"Book 1 section {page}: DSE {'multiple choice' if kind == 'mc' else 'long questions'}",
                                 entries, DSE / kind / f"{sec:02d}" / f"{page}.pdf")
 
-    js = CHECKS.read_text()
-    js, n1 = re.subn(r"^  var PAPER_LOS = .*;$", "  var PAPER_LOS = " + json.dumps(los, ensure_ascii=False, separators=(",", ":")) + ";", js, flags=re.M)
-    js, n2 = re.subn(r"^  var QUIZ_KEYS = .*;$", "  var QUIZ_KEYS = " + json.dumps(keys, separators=(",", ":")) + ";", js, flags=re.M)
+    js = QUIZ_DATA.read_text()
+    # Callable replacements keep JSON backslashes (e.g. KaTeX delimiters) literal.
+    js, n1 = re.subn(
+        r"^  paperLos: .*,$",
+        lambda _: "  paperLos: " + json.dumps(los, ensure_ascii=False, separators=(",", ":")) + ",",
+        js,
+        flags=re.M,
+    )
+    js, n2 = re.subn(
+        r"^  quizKeys: .*$",
+        lambda _: "  quizKeys: " + json.dumps(keys, separators=(",", ":")),
+        js,
+        flags=re.M,
+    )
     if n1 != 1 or n2 != 1:
-        sys.exit("checks.js: PAPER_LOS / QUIZ_KEYS lines not found exactly once")
-    CHECKS.write_text(js)
+        sys.exit("quiz-data.js: paperLos / quizKeys lines not found exactly once")
+    QUIZ_DATA.write_text(js)
     print(f"slides: {len(los)}  keyed MC: {len(keys)}")
 
 

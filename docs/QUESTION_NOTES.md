@@ -230,5 +230,5 @@ These commands do not exercise the Docker build stage.
 The deploy workflow runs that stage; `paper2notes/deploy/cloudrun/README.md` owns the build.
 No repository workflow runs the tests above, so run them deliberately.
 
-`ci-check.mjs` and `quiz-audit.mjs` report pre-existing failures unrelated to this feature.
+`quiz-audit.mjs` may still report pre-existing failures unrelated to this feature.
 Compare a run against the base commit before attributing a finding to the question-to-notes change.
