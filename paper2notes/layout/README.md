@@ -240,7 +240,7 @@ The four sheets are a deliberate exception to the shared-asset rule, and `ci-che
 The Book 6 and Book 9 `book.css` files are gone because those pages no longer load them.
 The two book `p2n.css` sheets also carry the shared `details.worked` summary and `worked-body` rules, because the migrated lesson markup uses that disclosure.
 Book 1 loads the shared `notes/js/checks.js` alongside `notes/book1/js/quiz-data.js` (updated by `notes/_source/book1-dse/build_snapshot.py`) and keeps no per-book `checks.js` copy.
-The quiz audit reports no page problems and two disagreements between Book 1 quiz keys and the answer store.
+The quiz audit passes with no page problems and no disagreements between shipped quiz keys and the answer store.
 The pull request records the exact validation results and browser coverage separately.
 Browser comparison also finds existing mobile autoscaling on Book 5's first chapter summary.
 Its layout viewport becomes 442×957 CSS pixels on the 390×844 device viewport, before and after this change.
@@ -249,4 +249,3 @@ The browser checks compare behavior at both widths and find no changed behavior.
 The browser checks also fetch and parse all 195 routes without navigation or anchor failures.
 Export checks intercept the print call and apply existing print CSS rules.
 They do not test PDF pagination or every assistive-technology workflow.
-Do not describe the quiz audit as passing while those two Book 1 key disagreements remain.

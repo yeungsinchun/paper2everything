@@ -19,17 +19,23 @@
    After the student answers correctly, the short `.explain` line (when present) is shown so
    every check teaches the reasoning; a wrong pick is an amber nudge and the rest of the
    options stay live until one is right.
-   Optional book data: load js/quiz-data.js before this file to set
+   Optional book data: load js/quiz-data.js to set
      window.P2N_QUIZ = { paperLos: { "<paper id>": [syllabus LO stems] },
                          quizKeys: { "<paper id>": { option: "A-D", pct: <percent correct> } } }
-   paperLos orders a deck by learning objective; quizKeys grades DSE MC picks. */
+   paperLos orders a deck by learning objective; quizKeys grades DSE MC picks.
+   Read window.P2N_QUIZ lazily so pages that load quiz-data.js after checks.js still grade. */
 (function () {
   "use strict";
 
-  var QUIZ_DATA = window.P2N_QUIZ || {};
-  var PAPER_LOS = QUIZ_DATA.paperLos || {};
   var questionNotesModule = new URL("question-notes.mjs", document.currentScript.src).href;
-  var QUIZ_KEYS = QUIZ_DATA.quizKeys || {};
+
+  function paperLos() {
+    return (window.P2N_QUIZ && window.P2N_QUIZ.paperLos) || {};
+  }
+
+  function quizKeys() {
+    return (window.P2N_QUIZ && window.P2N_QUIZ.quizKeys) || {};
+  }
 
   function $(sel, root) {
     return (root || document).querySelector(sel);
@@ -146,7 +152,7 @@
   }
 
   function loNumbersFor(paperId, loTexts) {
-    var stems = PAPER_LOS[paperId] || [];
+    var stems = paperLos()[paperId] || [];
     var nums = [];
     var i, j, lo, stem;
     for (i = 0; i < loTexts.length; i += 1) {
@@ -420,7 +426,7 @@
       function markChoice(letterBtn) {
         var slide = letterBtn.closest(".quiz-slide");
         if (!slide || slide.hasAttribute("data-practice-incomplete") || slide.getAttribute("data-quiz-marked")) return;
-        var key = QUIZ_KEYS[slide.id] || { option: slide.getAttribute("data-quiz-answer") };
+        var key = quizKeys()[slide.id] || { option: slide.getAttribute("data-quiz-answer") };
         if (!key || !key.option) {
           /* No key for this paper, so the pick cannot be graded. Keep the
              student's letter and say so, rather than leaving a dead tile. */
