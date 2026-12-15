@@ -1,58 +1,186 @@
-let questionNotes;
-// Two separate stores, never merged: DSE past papers and QB.
-const STORES = { dse_mc: null, dse_lq: null, dse_sections: null, qb_items: null, qb_banks: null, qb_deployed: null, elective: null };
-let selected = new Set(); // ids like "dse:2018-31" and "qb:PHY15031101"
+import { BOOK_PRACTICE, CATEGORIES, bankScope, levelName, paperName } from '../../js/book-practice-data.mjs';
+import { element, button, filterChips, pager } from '../../js/book-practice-controls.mjs';
 
-function fetchJSON(path) {
-  return fetch(path).then(r => { if(!r.ok) throw new Error(path+": "+r.status); return r.json(); });
-}
 const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const noteAsset = path => `../${path}`;
-const chapterOf = route => route.slice(0, route.lastIndexOf('/'));
-const linkedLessons = routes => routes.map(route =>
-  `<a href="${esc(noteAsset(route))}">${esc(STORES.elective.lessonLabels[route])}</a>`).join(' · ');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const query = new URLSearchParams(location.search);
+const book = Object.hasOwn(BOOK_PRACTICE, query.get('book')) ? query.get('book') : '';
+// Keep even the largest elective (144 past-paper questions) together when scoped.
+const pageSize = 150;
+const selected = new Set();
+const selectionKey = 'paper2notes:bank-selection';
+let questionNotes;
 
-function init() {
-  Promise.all([
-    fetchJSON("data/dse_mc.json"),
-    fetchJSON("data/dse_lq.json"),
-    fetchJSON("data/dse_sections.json"),
-    fetchJSON("data/qb_book5.json"),
-    fetchJSON("data/qb_banks.json"),
-    fetchJSON("data/qb_deployed.json").catch(()=>null),
-    fetchJSON("data/electives.json"),
-  ]).then(([mc, lq, sec, qbBook5, qbBanks, qbDeployed, elective]) => {
-    STORES.dse_mc = mc; STORES.dse_lq = lq; STORES.dse_sections = sec;
-    STORES.qb_items = qbBook5; STORES.qb_banks = qbBanks; STORES.qb_deployed = qbDeployed;
-    STORES.elective = elective;
-    setupDSE();
-    setupQB();
-    updateSelectionUI();
-    document.querySelector('.qb-store:target')?.scrollIntoView();
-  }).catch(err => {
-    $("dse-count").textContent = $("qb-count").textContent = "Couldn't load. Try again.";
-    console.error(err);
+async function fetchJSON(file) {
+  const response = await fetch(`data/${file}.json`);
+  if (!response.ok) throw new Error(`${file}: ${response.status}`);
+  return response.json();
+}
+
+function setupScope(hasPublisher) {
+  const scope = $('qb-book');
+  for (const id of Object.keys(BOOK_PRACTICE)) scope.add(new Option(`Book ${id.slice(4)}`, id));
+  scope.value = book;
+  const heading = document.querySelector('.browse-heading');
+  if (book) {
+    const { title, icon } = BOOK_PRACTICE[book];
+    heading.dataset.book = book;
+    heading.querySelector('.p2n-icon').dataset.ic = icon;
+    $('qb-subject').textContent = `Book ${book.slice(4)} · ${title}`;
+  }
+  const from = book || query.get('from');
+  if (Object.hasOwn(BOOK_PRACTICE, from)) {
+    $('qb-practice').href = `../${from}/index.html#practice`;
+    $('qb-practice').textContent = `Book ${from.slice(4)} practice →`;
+    $('qb-practice').hidden = false;
+  }
+  scope.addEventListener('change', () => {
+    const target = new URL(location.pathname, location.origin);
+    if (scope.value) target.searchParams.set('book', scope.value);
+    else if (book) target.searchParams.set('from', book);
+    target.hash = location.hash === '#qb' && (!scope.value || Number(scope.value.slice(4)) >= 5) ? 'qb' : 'dse';
+    location.assign(target);
+  });
+  const tabs = document.querySelectorAll('.qb-tabs a');
+  if (!hasPublisher) {
+    tabs[1].href = `../${book}/index.html?source=qb#practice`;
+    tabs[1].textContent = 'Publisher index →';
+  }
+  function showSource() {
+    const publisher = hasPublisher && location.hash === '#qb';
+    $('dse').hidden = publisher;
+    $('qb').hidden = !publisher;
+    for (const tab of tabs) {
+      if (tab.hash === (publisher ? '#qb' : '#dse')) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    }
+    $(publisher ? 'qb' : 'dse').querySelector('.qb-store-head').before($('selection-summary'));
+  }
+  window.addEventListener('hashchange', showSource);
+  showSource();
+}
+
+function updateSelection() {
+  const ids = [...selected];
+  const dse = ids.filter(id => id.startsWith('dse:')).length;
+  $('sel-count').textContent = `${ids.length} selected`;
+  $('sel-split').textContent = `DSE ${dse} · QB ${ids.length - dse}`;
+  $('selection-summary').hidden = !ids.length;
+  $('export-selection').textContent = 'Copy IDs';
+  try {
+    if (ids.length) sessionStorage.setItem(selectionKey, JSON.stringify(ids));
+    else sessionStorage.removeItem(selectionKey);
+  } catch { /* The in-memory set still works when tab storage is blocked. */ }
+}
+
+function setupSelection(catalog) {
+  const valid = new Set(Object.entries(catalog).flatMap(([source, items]) => items.map(it => `${source}:${it.id}`)));
+  function restore() {
+    let ids;
+    try { ids = JSON.parse(sessionStorage.getItem(selectionKey) || '[]'); }
+    catch { return; }
+    selected.clear();
+    if (Array.isArray(ids)) for (const id of ids) if (valid.has(id)) selected.add(id);
+    document.querySelectorAll('.qb-pick input').forEach(input => { input.checked = selected.has(input.dataset.id); });
+    updateSelection();
+  }
+  restore();
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+  $('clear-selection').addEventListener('click', () => {
+    selected.clear();
+    document.querySelectorAll('.qb-pick input').forEach(input => { input.checked = false; });
+    updateSelection();
+    document.querySelector('.qb-store:not([hidden]) input[type="search"]').focus();
+  });
+  $('export-selection').addEventListener('click', async () => {
+    const text = [...selected].join('\n');
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      $('export-selection').textContent = 'Copied';
+      setTimeout(() => { $('export-selection').textContent = 'Copy IDs'; }, 1600);
+    } catch { window.prompt('Copy IDs:', text); }
   });
 }
 
-function sectionLabel(n) {
-  const sec = STORES.dse_sections.sections.find(s => s.number===n);
-  return sec ? sec.name : `§${n}`;
+function tag(text, kind = '') {
+  return `<span class="qb-tag ${kind && `qb-tag--${kind}`}">${esc(text)}</span>`;
 }
-
-function tag(text, kind) { return `<span class="qb-tag${kind ? " qb-tag--"+kind : ""}">${esc(text)}</span>`; }
-
-function figure(src, alt, fullSize, crop) {
-  if (!src) return `<div class="qb-fig"><div class="qb-fig-miss">Crop coming soon</div></div>`;
+function figure(src, alt, crop) {
+  if (!src) return '<div class="qb-fig-miss">Question image unavailable.</div>';
   const size = crop ? ` width="${esc(crop.width)}" height="${esc(crop.height)}"` : '';
-  const image = `<img data-src="${esc(src)}" alt="${esc(alt)}"${size} loading="lazy">`;
-  return `<div class="qb-fig">${fullSize ? `<a href="${esc(src)}" target="_blank" rel="noopener" aria-label="Open ${esc(alt)} at full size">${image}</a>` : image}</div>`;
+  return `<div class="qb-fig"><a href="${esc(src)}" target="_blank" rel="noopener" aria-label="Open ${esc(alt)} at full size"><img src="${esc(src)}" alt="${esc(alt)}"${size} loading="lazy"></a></div>`;
+}
+function scanLink(path, text) {
+  return `<a href="../${esc(path)}" target="_blank" rel="noopener">${text}</a>`;
+}
+function details(it, source, lessons) {
+  if (!it.routes) {
+    const image = source === 'qb' ? it.images?.stem?.[0] : it.hasCrop && it.image;
+    return figure(image, `${it.id} question`);
+  }
+  const links = it.routes.map(route => `<a href="../${esc(route)}">${esc(lessons[route])}</a>`);
+  const scans = it.elective ? it.crops.map(crop =>
+    figure(`../${crop.path}`, `${crop.sourceId} ${crop.role} part ${crop.part}`, crop)).join('') : figure(`../${it.stem}`, `${it.id} question`);
+  const notices = it.elective ? [esc(it.note), ...links, !it.key && 'No marking scheme available here.'] : [
+    esc(it.notices?.stem), ...links, it.answer && scanLink(it.answer, 'Open marking scheme'),
+    esc(it.notices?.answer), it.supplement && scanLink(it.supplement.path, 'Open source supplement'),
+  ];
+  return `${scans}<div class="qb-card-note">${notices.filter(Boolean).join(' · ')}</div>`;
 }
 
-function pick(id, isSel) {
-  return `<label class="qb-pick"><input type="checkbox" ${isSel?"checked":""} data-id="${esc(id)}"> Select</label>`;
+function row({ it, title, topic }, source, lessons) {
+  const card = element('article', 'qb-card');
+  const id = `${source}:${it.id}`;
+  Object.assign(card.dataset, { corpus: source, itemId: it.id, kind: it.type });
+  const chips = [tag(it.type.toUpperCase())];
+  if (it.elective) chips.push(tag(`Paper 2 · ${it.section}`));
+  if (it.crops?.length > 1) chips.push(tag(`${it.crops.length} scans`));
+  if (it.level) chips.push(tag(levelName(it.level)));
+  if (source === 'dse' && it.type === 'mc') {
+    const key = it.elective ? it.key : it.answer.correctOption;
+    const percentage = it.answer?.percentage;
+    if (it.answer?.deleted) chips.push(tag('Deleted', 'sun'));
+    else if (key) chips.push(tag(percentage != null ? `${key} · ${percentage}%` : key, 'ok'));
+  }
+  if (it.marks) chips.push(tag(`${it.marks} m`, 'sun'));
+  card.innerHTML = `<div class="qb-card-head">
+    <div class="qb-caption"><h3 class="qb-card-id">${esc(title)}</h3><span class="qb-topic">${esc(topic)}</span></div>
+    <div class="qb-card-chips">${chips.join('')}</div>
+    <label class="qb-pick"><input type="checkbox" data-id="${esc(id)}" aria-label="Select ${esc(it.id)}">Select</label>
+    <button type="button" class="qb-open browse-flat" aria-expanded="false" aria-controls="scan-${esc(id)}">Open</button>
+  </div><div class="qb-scans" id="scan-${esc(id)}">${details(it, source, lessons)}</div>`;
+  const input = card.querySelector('input');
+  input.checked = selected.has(id);
+  input.addEventListener('change', () => {
+    if (input.checked) selected.add(id); else selected.delete(id);
+    updateSelection();
+  });
+  const open = card.querySelector('.qb-open');
+  function expand(value) {
+    const dismiss = card.querySelector('.question-notes-close');
+    if (!value && dismiss) {
+      dismiss.click();
+      open.focus();
+    }
+    const action = value ? 'Close' : 'Open';
+    open.setAttribute('aria-expanded', String(value));
+    open.setAttribute('aria-label', `${action} ${it.id}`);
+    open.textContent = action;
+  }
+  expand(false);
+  open.addEventListener('click', () => expand(open.getAttribute('aria-expanded') !== 'true'));
+  card.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented || !card.contains(event.target) || open.getAttribute('aria-expanded') !== 'true') return;
+    expand(false);
+    open.focus();
+  });
+  card.addEventListener('error', event => {
+    if (event.target.matches('.qb-fig img')) {
+      event.target.closest('.qb-fig').replaceWith(element('div', 'qb-fig-miss', `Image unavailable: ${event.target.alt}.`));
+    }
+  }, true);
+  return card;
 }
 
 function attachNotes(root) {
@@ -60,258 +188,91 @@ function attachNotes(root) {
   root.querySelectorAll('.qb-card').forEach(card => questionNotes.attachQuestionNotes(card, card.dataset));
 }
 
-function wireCards(grid) {
-  grid.querySelectorAll("img[data-src]").forEach(img=>{ img.src = img.dataset.src; });
-  grid.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
-    cb.addEventListener("change", e=>{
-      const id = e.target.dataset.id;
-      if (e.target.checked) selected.add(id); else selected.delete(id);
-      updateSelectionUI();
-    });
+function setupStore(source, items, topics, lessons) {
+  const store = $(source), grid = $(`${source}-grid`);
+  const search = $(`${source}-search`), topic = $(`${source}-topic`), type = $(`${source}-type`);
+  const chapter = route => route.slice(0, route.lastIndexOf('/'));
+  const rows = items.map(it => {
+    const chapters = [...new Set(it.routes?.map(chapter))];
+    const keys = source === 'qb' ? (it.routes ? chapters : [it.bank]) :
+      it.elective ? [it.elective, it.topic, ...chapters] : it.sections.map(String);
+    const title = source === 'qb' ? it.id : it.elective ? `${it.year} · ${it.label}` : `${it.year.toUpperCase()} Q${it.question}`;
+    const label = it.elective ? topics[it.topic] : keys.map(key => topics[key]).join(' + ') || 'Unsorted';
+    const text = [`${source}:${it.id}`, `${source}-${it.type}-${it.id}`, it.canonical_id, it.elective, it.placement,
+      title, it.question ?? it.number, it.type, CATEGORIES[it.type],
+      label, ...keys, ...keys.map(key => topics[key]), it.reason, it.note, it.statementPreview, it.performance,
+      it.level, levelName(it.level), it.part, it.stem?.text, it.year && paperName(it.year)].join(' ').toLowerCase();
+    return { it, keys, title, topic: label, text };
   });
-  attachNotes(grid);
-}
-
-function setPressed(box, btn) {
-  [...box.children].forEach(c=>c.setAttribute("aria-pressed","false"));
-  if (btn) btn.setAttribute("aria-pressed","true");
-}
-
-function setupDSE() {
-  const { dse, filters, qbTopics } = STORES.elective;
-  const paper2 = dse.map(it => ({
-    ...it, question: it.number, sections: [it.elective, it.topic, ...new Set(it.routes.map(chapterOf))],
-    sectionNames: [filters[it.topic]],
-  }));
-  const all = [...STORES.dse_mc.items, ...STORES.dse_lq.items, ...paper2];
-  const secStats = [...STORES.dse_sections.stats,
-    ...Object.entries({ ...filters, ...qbTopics }).map(([number, name]) => ({
-      number, name, total: paper2.filter(it => it.sections.includes(number)).length,
-    }))];
-  const sel = $("dse-topic");
-  const chipBox = $("dse-topic-counts");
-  secStats.forEach(s => {
-    const opt = document.createElement("option");
-    opt.value = s.number;
-    opt.textContent = `${typeof s.number === 'number' ? `${String(s.number).padStart(2,'0')} ` : ''}${s.name} (${s.total})`;
-    sel.appendChild(opt);
-    if (s.total===0 || (typeof s.number === 'string' && !/^E0[1-4]$/.test(s.number))) return;
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "qb-chip"; b.setAttribute("aria-pressed","false");
-    b.dataset.section = s.number;
-    b.innerHTML = `${esc(s.name)} <small>${s.total}</small>`;
-    b.addEventListener("click", () => { sel.value = b.dataset.section; applyDSEFilter(); setPressed(chipBox, b); });
-    chipBox.appendChild(b);
-  });
-  const allBtn = document.createElement("button");
-  allBtn.type="button"; allBtn.className="qb-chip"; allBtn.setAttribute("aria-pressed","true");
-  allBtn.textContent="All";
-  allBtn.addEventListener("click",()=>{ sel.value=""; $("dse-search").value=""; $("dse-type").value=""; applyDSEFilter(); setPressed(chipBox, allBtn); });
-  chipBox.prepend(allBtn);
-  sel.addEventListener("change", ()=>{ applyDSEFilter(); setPressed(chipBox, [...chipBox.children].find(c=>c.dataset.section===sel.value) || (sel.value ? null : allBtn)); });
-  $("dse-type").addEventListener("change", applyDSEFilter);
-  $("dse-search").addEventListener("input", applyDSEFilter);
-  window._dseAll = all;
-  const requested = query.get('dse-topic');
-  if (secStats.some(s => String(s.number) === requested)) sel.value = requested;
-  sel.dispatchEvent(new Event('change'));
-}
-
-function dseLabel(it) {
-  return it.elective ? `${it.year} · ${it.label}` : `${it.year.toUpperCase()} Q${it.question}`;
-}
-
-function applyDSEFilter() {
-  const topic = $("dse-topic").value;
-  const type = $("dse-type").value;
-  const q = $("dse-search").value.trim().toLowerCase();
-  let items = window._dseAll || [];
-  if (topic) items = items.filter(it => it.sections.some(s => String(s) === topic));
-  if (type) items = items.filter(it => it.type===type);
-  if (q) {
-    const terms = q.split(/\s+/);
-    items = items.filter(it => {
-      const hay = `${it.id} ${it.canonical_id || ''} ${it.elective || ''} ${it.placement || ''} ${dseLabel(it)} ${it.question} ${it.type} ${it.sectionNames.join(" ")} ${it.reason||""} ${it.note||""} ${it.statementPreview||""} ${it.performance||""}`.toLowerCase();
-      return terms.every(t=> hay.includes(t));
-    });
+  const totals = new Map();
+  for (const { keys } of rows) for (const key of keys) totals.set(key, (totals.get(key) || 0) + 1);
+  for (const [key, name] of Object.entries(topics)) {
+    if (totals.has(key)) topic.add(new Option(`${name} (${totals.get(key)})`, key));
   }
-  items = [...items].sort((a,b)=>{
-    const order = year => ({ pp: 9997, sap: 9998, Sample: 9999 }[year] ?? Number(year));
-    const ya = order(a.year), yb = order(b.year);
-    if (ya!==yb) return ya-yb;
-    return a.question-b.question;
-  });
-  $("dse-count").textContent = `${items.length} / ${window._dseAll.length}`;
-  renderDSE(items);
-}
+  const kinds = new Set(items.map(it => it.type));
+  for (const [value, name] of Object.entries(CATEGORIES)) if (kinds.has(value)) type.add(new Option(name, value));
+  const requested = query.get(topic.id);
+  if (totals.has(requested)) topic.value = requested;
+  document.querySelector(`.qb-tabs a[href="#${source}"] span`).textContent = rows.length.toLocaleString('en-US');
 
-function renderDSE(items) {
-  const grid = $("dse-grid");
-  grid.innerHTML = "";
-  const frag = document.createDocumentFragment();
-  items.slice(0, 400).forEach(it => { // cap for performance
-    const card = document.createElement("article");
-    card.className = "qb-card";
-    const id = `dse:${it.id}`;
-    const paper2 = Boolean(it.elective);
-    const ans = paper2 ? { correctOption: it.key } : (it.answer || {});
-    const chips = [tag(it.type.toUpperCase())];
-    if (paper2) chips.push(tag(`Paper 2 · ${it.section}`));
-    if (it.type==="mc") {
-      if (ans.deleted) chips.push(tag("Deleted"));
-      else if (ans.correctOption) chips.push(tag(ans.percentage!=null ? `${ans.correctOption} · ${ans.percentage}%` : ans.correctOption, "ok"));
+  function clear(field) {
+    for (const control of [search, topic, type]) if (!field || control.id === field) control.value = '';
+    apply();
+    (field ? $(field) : search).focus();
+  }
+  function apply() {
+    const terms = search.value.trim().toLowerCase().split(/\s+/);
+    const matches = rows.filter(r => (!topic.value || r.keys.includes(topic.value)) &&
+      (!type.value || r.it.type === type.value) && terms.every(term => r.text.includes(term)));
+    filterChips(store.querySelector('.browse-chips'), {
+      [search.id]: search.value.trim(), [topic.id]: topics[topic.value], [type.id]: CATEGORIES[type.value],
+    }, clear);
+    function render(page) {
+      const start = page * pageSize;
+      const results = matches.slice(start, start + pageSize);
+      $(`${source}-count`).textContent = `${matches.length.toLocaleString('en-US')} ${matches.length === 1 ? 'match' : 'matches'}`;
+      grid.replaceChildren(...results.map(r => row(r, source, lessons)));
+      if (!matches.length) {
+        const empty = element('div', 'qb-empty', 'No matches. Try another search or filter.');
+        empty.append(button('Reset filters', () => clear()));
+        grid.append(empty);
+      }
+      attachNotes(grid);
+      pager(store.querySelector('.browse-pager'), page, Math.ceil(matches.length / pageSize), next => {
+        render(next);
+        grid.querySelector('input').focus();
+        grid.scrollIntoView({ block: 'start' });
+      });
     }
-    if (it.marks) chips.push(tag(`${it.marks} m`, "sun"));
-    const topic = paper2 ? it.sectionNames[0] : it.sections.length ? it.sections.map(sectionLabel).join(' + ') : 'Unsorted';
-    const scans = paper2 ? it.crops.map(crop => figure(noteAsset(crop.path), `${crop.sourceId} ${crop.role} part ${crop.part}`, true, crop)).join('') : figure(it.hasCrop && it.image, `${it.id} ${it.type} question`);
-    const footnote = paper2 ? [it.note && esc(it.note), linkedLessons(it.routes), !ans.correctOption && 'No marking scheme available here.'].filter(Boolean).join(' · ') : '';
-    card.innerHTML = `
-      <div class="qb-card-head">
-        <span class="qb-card-id">${esc(dseLabel(it))}</span>
-        <span class="qb-card-chips">${chips.join('')}</span>
-      </div>
-      ${scans}
-      <div class="qb-card-foot">
-        <span class="qb-topic" title="${esc(topic)}">${esc(topic)}</span>
-        ${pick(id, selected.has(id))}
-      </div>${footnote ? `<p class="qb-card-note">${footnote}</p>` : ''}`;
-    Object.assign(card.dataset, { corpus: 'dse', itemId: it.id, kind: it.type });
-    frag.appendChild(card);
-  });
-  if (items.length>400) {
-    const more = document.createElement("div");
-    more.className = "qb-empty";
-    more.textContent = `${items.length-400} more. Narrow the filter.`;
-    frag.appendChild(more);
+    render(0);
   }
-  if (!items.length) {
-    const empty = document.createElement("div");
-    empty.className = "qb-empty";
-    empty.textContent = "Nothing here. Try another filter.";
-    frag.appendChild(empty);
-  }
-  grid.appendChild(frag);
-  wireCards(grid);
+  search.addEventListener('input', apply);
+  type.addEventListener('change', apply);
+  topic.addEventListener('change', apply);
+  apply();
 }
 
-function scanLink(path, text) {
-  return `<a href="${esc(noteAsset(path))}" target="_blank" rel="noopener">${esc(text)}</a>`;
+async function init() {
+  const [mc, lq, sections, publisher, banks, elective] = await Promise.all(
+    ['dse_mc', 'dse_lq', 'dse_sections', 'qb_book5', 'qb_banks', 'electives'].map(fetchJSON));
+  const catalog = { dse: [...mc.items, ...lq.items, ...elective.dse], qb: [...publisher.items, ...elective.qb] };
+  const scoped = book ? bankScope(catalog, book) : catalog;
+  const year = value => ({ pp: 9997, sap: 9998, Sample: 9999 })[value] ?? Number(value);
+  scoped.dse.sort((a, b) => year(a.year) - year(b.year) || (a.question ?? a.number) - (b.question ?? b.number));
+  scoped.qb.sort((a, b) => a.id.localeCompare(b.id));
+  const dseTopics = Object.fromEntries(sections.sections.map(s => [s.number, s.name]));
+  const bankNames = Object.fromEntries(banks.banks.map(b => [b.bank, b.sectionName]));
+  setupSelection(catalog);
+  setupStore('dse', scoped.dse, { ...dseTopics, ...elective.filters, ...elective.qbTopics }, elective.lessonLabels);
+  if (scoped.qb.length) setupStore('qb', scoped.qb, { ...bankNames, ...elective.qbTopics }, elective.lessonLabels);
+  setupScope(scoped.qb.length > 0);
+  $('qb-status').hidden = true;
 }
 
-function setupQB() {
-  const deployedBanks = STORES.qb_deployed?.deployed.banks || ['QB_501', 'QB_502', 'QB_503'];
-  const elective = STORES.elective.qb.map(it => ({ ...it, topics: [...new Set(it.routes.map(chapterOf))] }));
-  const topics = STORES.qb_banks.banks.filter(b => deployedBanks.includes(b.bank))
-    .map(b => ({ key: b.bank, name: b.sectionName || b.bank, count: b.expectedItems }));
-  for (const [key, name] of Object.entries(STORES.elective.qbTopics)) {
-    topics.push({ key, name, count: elective.filter(it => it.topics.includes(key)).length });
-  }
-  const sel = $("qb-topic");
-  const chipBox = $("qb-topic-counts");
-  topics.forEach(({ key, name, count }) => {
-    const opt = document.createElement("option");
-    opt.value = key;
-    opt.textContent = `${name} (${count})`;
-    sel.appendChild(opt);
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "qb-chip"; btn.setAttribute("aria-pressed","false");
-    btn.dataset.bank = key;
-    btn.innerHTML = `${esc(name)} <small>${count}</small>`;
-    btn.addEventListener("click",()=>{ sel.value=key; applyQBFilter(); setPressed(chipBox, btn); });
-    chipBox.appendChild(btn);
-  });
-  const allBtn = document.createElement("button");
-  allBtn.type="button"; allBtn.className="qb-chip"; allBtn.setAttribute("aria-pressed","true");
-  allBtn.textContent="All";
-  allBtn.addEventListener("click",()=>{ sel.value=""; $("qb-search").value=""; $("qb-type").value=""; applyQBFilter(); setPressed(chipBox, allBtn); });
-  chipBox.prepend(allBtn);
-  sel.addEventListener("change", ()=>{ applyQBFilter(); setPressed(chipBox, [...chipBox.children].find(c=>c.dataset.bank===sel.value) || allBtn); });
-  $("qb-type").addEventListener("change", applyQBFilter);
-  $("qb-search").addEventListener("input", applyQBFilter);
-  window._qbAll = [...STORES.qb_items.items, ...elective];
-  if (topics.some(t => t.key === query.get('qb-topic'))) sel.value = query.get('qb-topic');
-  sel.dispatchEvent(new Event('change'));
-}
-
-function applyQBFilter(){
-  const bank = $("qb-topic").value;
-  const type = $("qb-type").value;
-  const q = $("qb-search").value.trim().toLowerCase();
-  let items = window._qbAll || [];
-  if (bank) items = items.filter(it => it.topics ? it.topics.includes(bank) : it.bank === bank);
-  if (type) items = items.filter(it=> it.type===type);
-  if (q) {
-    const terms = q.split(/\s+/);
-    items = items.filter(it=>{
-      const context = it.topics ? it.topics.map(t => STORES.elective.qbTopics[t]).join(' ') : `${it.bank} ${it.level} ${it.part} ${it.stem.text||''}`;
-      const hay = `${it.id} ${it.type} ${context}`.toLowerCase();
-      return terms.every(t=> hay.includes(t));
-    });
-  }
-  items = [...items].sort((a,b)=> a.id.localeCompare(b.id));
-  $("qb-count").textContent = `${items.length} / ${window._qbAll.length}`;
-  renderQB(items);
-}
-
-function renderQB(items){
-  const grid = $("qb-grid");
-  grid.innerHTML = "";
-  const frag = document.createDocumentFragment();
-  const bankName = b => (STORES.qb_banks.banks.find(x=>x.bank===b)||{}).sectionName || "";
-  items.slice(0,300).forEach(it=>{
-    const id = `qb:${it.id}`;
-    const levelTag = it.level==="dif" ? tag("Hard","sun") : it.level==="easy" ? tag("Easy","ok") : tag(it.level);
-    const chips = [tag(it.type.toUpperCase()), it.level ? levelTag : '', it.marks ? tag(`${it.marks} m`, 'sun') : ''];
-    const img = it.topics ? noteAsset(it.stem) : it.images?.stem?.[0];
-    const topic = it.topics ? it.topics.map(t => STORES.elective.qbTopics[t]).join(' + ') : `Ch.${it.chapter} ${bankName(it.bank)}`;
-    const footnote = it.topics ? [it.notices?.stem && esc(it.notices.stem), linkedLessons(it.routes), it.answer && scanLink(it.answer, 'Open marking scheme'), it.notices?.answer && esc(it.notices.answer), it.supplement && scanLink(it.supplement.path, 'Open source supplement')].filter(Boolean).join(' · ') : '';
-    const card = document.createElement("article");
-    card.className = "qb-card";
-    card.innerHTML = `
-      <div class="qb-card-head">
-        <span class="qb-card-id">${esc(it.id)}</span>
-        <span class="qb-card-chips">${chips.join("")}</span>
-      </div>
-      ${figure(img, `${it.id} question`, Boolean(it.topics))}
-      <div class="qb-card-foot">
-        <span class="qb-topic" title="${esc(topic)}">${esc(topic)}</span>
-        ${pick(id, selected.has(id))}
-      </div>${footnote ? `<p class="qb-card-note">${footnote}</p>` : ''}`;
-    Object.assign(card.dataset, { corpus: 'qb', itemId: it.id });
-    frag.appendChild(card);
-  });
-  if (items.length>300) {
-    const more = document.createElement("div");
-    more.className = "qb-empty";
-    more.textContent = `${items.length-300} more. Narrow the filter.`;
-    frag.appendChild(more);
-  }
-  if (!items.length) {
-    const empty = document.createElement("div");
-    empty.className = "qb-empty";
-    empty.textContent = "Nothing here. Try another filter.";
-    frag.appendChild(empty);
-  }
-  grid.appendChild(frag);
-  wireCards(grid);
-}
-
-function updateSelectionUI(){
-  const arr = [...selected];
-  const dse = arr.filter(id=>id.startsWith("dse:")).length;
-  const qb = arr.filter(id=>id.startsWith("qb:")).length;
-  $("sel-count").textContent = `${arr.length} selected`;
-  $("sel-split").textContent = arr.length ? `DSE ${dse} · QB ${qb}` : "";
-}
-
-$("clear-selection").addEventListener("click", ()=>{ selected.clear(); document.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.checked=false); updateSelectionUI(); });
-$("export-selection").addEventListener("click", ()=>{
-  if (!selected.size) return;
-  const txt = [...selected].join("\n");
-  navigator.clipboard.writeText(txt).then(()=>{ const b=$("export-selection"); b.textContent="Copied"; setTimeout(()=>{ b.textContent="Copy IDs"; }, 1600); }, ()=> prompt("Copy:",txt));
+init().catch(error => {
+  $('qb-status').textContent = 'Questions could not load. Reload the page to try again.';
+  console.error(error);
 });
-
-init();
 import('../../js/question-notes.mjs').then(module => {
   questionNotes = module;
   attachNotes(document);

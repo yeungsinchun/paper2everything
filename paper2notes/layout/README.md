@@ -182,14 +182,17 @@ The route-level tests cover all 195 published book routes.
 ## In-book practice
 
 Edit `practice.html` for the shared [Practice by category](../../README.md#practice-by-category) section on all nine book overviews.
-The compiler resolves only `{{book}}`, `{{label}}` and `{{practiceBooks}}` in this file.
+The compiler resolves `{{book}}`, `{{label}}`, `{{icon}}`, `{{practiceBooks}}` and `{{bankLinks}}` in this file.
 `{{practiceBooks}}` links to each overview’s `#practice` section and marks the current book.
+`{{bankLinks}}` scopes the bank to the book, with separate past-paper and reviewed publisher counts for electives.
 The compiler adds a shortcut under the book title and places practice below the chapter cards.
 Only overviews load `css/book-practice.css` and `js/book-practice.mjs`.
-The path navigation, lesson decks and existing `/qb/` selection controls stay independent.
+The bank and practice share `css/question-browser.css` and `js/book-practice-controls.mjs` for filters and paging.
+The path navigation, lesson decks and `/qb/` selection controls stay independent.
 
 [`book-practice-data.mjs`](../notes/js/book-practice-data.mjs) defines the category and source labels and the `BOOK_PRACTICE` mapping.
 It maps publisher labels and DSE sections independently. Publisher labels E1–E4 do not identify DSE sections.
+Use the publisher bank key for each short chapter title. A publisher chapter can cover several lessons or use a different chapter number.
 DSE questions appear once per relevant book, including books matching a secondary topic.
 Books 6–9 retain their Paper 2 links and separate [elective lesson quizzes](../../docs/elective-exam-practice.md).
 The overview index does not import those quizzes or their publisher images.

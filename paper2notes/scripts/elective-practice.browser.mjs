@@ -169,6 +169,13 @@ try {
       field.dispatchEvent(new Event('change'));
     };
     const visible = el => Boolean(el?.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && el.getClientRects().length);
+    function openRow(card) {
+      const open = card.querySelector('.qb-open');
+      const scans = card.querySelector('.qb-scans');
+      if (!visible(open) || visible(scans)) throw new Error('Expected a compact elective row');
+      open.click();
+      if (!visible(scans) || open.getAttribute('aria-expanded') !== 'true') throw new Error('Expected visible elective scans');
+    }
     const lessonLink = link => [link.getAttribute('href').slice(3), link.textContent];
     const dseNotes = [], images = new Set();
     const search = document.getElementById('dse-search');
@@ -180,6 +187,7 @@ try {
         const shown = [...document.querySelectorAll('#dse-grid .qb-card')];
         if (shown.length !== (kind === 'mc' ? 128 : 16)) throw new Error(`Wrong ${code} ${kind} count`);
         if (kind === 'mc') dseMC += shown.length; else dseLQ += shown.length;
+        shown.forEach(openRow);
         await Promise.all(shown.flatMap(card => [...card.querySelectorAll('img')]).map(async img => {
           img.loading = 'eager'; await img.decode();
           if (img.closest('a')?.href !== img.src || !img.naturalWidth) throw new Error(img.src);
@@ -188,6 +196,7 @@ try {
       }
       select('dse-type', '');
       for (const card of document.querySelectorAll('#dse-grid .qb-card')) {
+        openRow(card);
         const note = card.querySelector('.qb-card-note');
         const answer = card.querySelector('.qb-tag--ok');
         dseNotes.push({
@@ -211,6 +220,7 @@ try {
     select('dse-type', 'mc');
     const first = document.querySelector('#dse-grid .qb-card');
     if (!visible(first)) throw new Error('Filtered question card is hidden');
+    openRow(first);
     const crop = document.querySelector('#dse-grid .qb-fig img');
     crop.loading = 'eager';
     await crop.decode();
@@ -218,6 +228,10 @@ try {
     document.querySelector('#dse-grid input[data-id]').click();
     select('dse-type', 'lq');
     const schemeWorks = dseNotes.every(card => card.schemes.length === 0);
+    await new Promise(resolve => {
+      window.addEventListener('hashchange', resolve, { once: true });
+      document.querySelector('.qb-tabs a[href="#qb"]').click();
+    });
     const qbTopics = [], lessonLinks = new Set();
     let qbSelected = false;
     for (const option of document.querySelectorAll('#qb-topic option')) {
@@ -227,6 +241,7 @@ try {
       for (const kind of ['', 'mc', 'lq']) {
         select('qb-type', kind);
         filters[kind || 'all'] = [...document.querySelectorAll('#qb-grid .qb-card')].map(card => {
+          openRow(card);
           const note = card.querySelector('.qb-card-note');
           const pick = card.querySelector('input[data-id]');
           const links = [...card.querySelectorAll('.qb-card-note a[href^="../book"]')];
@@ -238,8 +253,10 @@ try {
       qbTopics.push({ topic: option.value, filters });
     }
     const lessonWorks = (await Promise.all([...lessonLinks].map(async href => (await fetch(href)).ok))).every(Boolean);
-    return { dseAll, dseMC, dseLQ, fullSize, schemeWorks, lessonWorks, dseNotes, qbTopics,
-      counts: document.querySelector('#sel-split').textContent, overflow: document.documentElement.scrollWidth > innerWidth + 1 };
+    const counts = document.querySelector('#sel-split').textContent;
+    const overflow = document.documentElement.scrollWidth > innerWidth + 1;
+    document.getElementById('clear-selection').click();
+    return { dseAll, dseMC, dseLQ, fullSize, schemeWorks, lessonWorks, dseNotes, qbTopics, counts, overflow };
   });
   assert(bank.dseAll === 576 && bank.dseMC === 512 && bank.dseLQ === 64, 'Paper 2 filter counts');
   const checkLessons = (card, item) => {

@@ -13,58 +13,48 @@
 <body>
 <header class="p2n-top"><a class="p2n-top-brand p2n-book-brand" href="index.html" aria-label="Question bank home"><span class="p2n-icon p2n-top-book-icon" data-ic="library" aria-hidden="true"></span><span>paper<i>2</i>notes<small>Question bank</small></span></a><nav class="p2n-top-nav qb-book-nav" aria-label="Site navigation"><a href="../index.html">All books</a><a href="../book1/index.html">Book 1</a><a href="../book2/index.html">Book 2</a><a href="../book3/index.html">Book 3</a><a href="../book4/index.html">Book 4</a><a href="../book5/index.html">Book 5</a><a href="../book6/index.html">Book 6 · Elective</a><a href="../book7/index.html">Book 7 · Elective</a><a href="../book8/index.html">Book 8 · Elective</a><a href="../book9/index.html">Book 9 · Elective</a><a href="../qb/index.html" aria-current="page">Question bank</a><details class="p2n-nav-menu qb-book-menu"><summary aria-label="Browse books">Books <span class="p2n-icon qb-book-chevron" data-ic="chevron-right" aria-hidden="true"></span></summary><div class="p2n-nav-popup"><a href="../index.html">All books</a><a href="../book1/index.html">Book 1</a><a href="../book2/index.html">Book 2</a><a href="../book3/index.html">Book 3</a><a href="../book4/index.html">Book 4</a><a href="../book5/index.html">Book 5</a><a href="../book6/index.html">Book 6 · Elective</a><a href="../book7/index.html">Book 7 · Elective</a><a href="../book8/index.html">Book 8 · Elective</a><a href="../book9/index.html">Book 9 · Elective</a><a href="../qb/index.html" aria-current="page">Question bank</a></div></details></nav></header>
 
-<main class="p2n-page qb-page">
-  <div class="qb-head">
-    <span class="p2n-label">Practice</span>
-    <h1>Question bank</h1>
+<main class="p2n-page qb-page browse">
+  <div class="browse-heading">
+    <span class="p2n-cc-ic" aria-hidden="true"><span class="p2n-icon" data-ic="library"></span></span>
+    <div class="browse-title"><div class="browse-subject" id="qb-subject">All books</div><h1>Question bank</h1></div>
+    <div class="browse-actions">
+      <select id="qb-book" aria-label="Book scope"><option value="">All books</option></select>
+      <a id="qb-practice" hidden>Book practice →</a>
+    </div>
   </div>
-
-  <nav class="qb-tabs" aria-label="Sections">
-    <a href="#dse">Past papers</a>
-    <a href="#qb">Question-bank sets</a>
+  <nav class="qb-tabs" aria-label="Question sources">
+    <a href="#dse">Past papers <span class="p2n-num"></span></a>
+    <a href="#qb">Publisher sets <span class="p2n-num"></span></a>
   </nav>
-
-  <div class="qb-sel" id="selection-summary" aria-live="polite">
-    <span class="qb-sel-n" id="sel-count">0 selected</span>
-    <span class="qb-sel-split" id="sel-split"></span>
+  <div class="qb-sel" id="selection-summary" aria-live="polite" hidden>
+    <div><strong id="sel-count"></strong> <span id="sel-split"></span></div>
     <div class="qb-sel-act">
-      <button type="button" class="qb-btn" id="clear-selection">Clear</button>
-      <button type="button" class="qb-btn qb-btn--primary" id="export-selection">Copy IDs</button>
+      <button type="button" class="browse-flat" id="clear-selection">Clear</button>
+      <button type="button" class="browse-primary" id="export-selection">Copy IDs</button>
     </div>
   </div>
-
-  <section id="dse" class="qb-store">
-    <div class="qb-store-head">
-      <h2>Past papers</h2>
-      <span class="qb-count" id="dse-count"></span>
-    </div>
+  <p id="qb-status" role="status">Loading questions…</p>
+  <section id="dse" class="qb-store" aria-label="Past papers" hidden>
     <div class="qb-filters" role="search" aria-label="Past paper filters">
-      <div class="qb-field"><label class="p2n-label" for="dse-topic">Topic</label>
-        <select id="dse-topic"><option value="">All topics</option></select></div>
-      <div class="qb-field"><label class="p2n-label" for="dse-type">Type</label>
-        <select id="dse-type"><option value="">All</option><option value="mc">MC</option><option value="lq">LQ</option></select></div>
-      <div class="qb-field qb-field--grow"><label class="p2n-label" for="dse-search">Search</label>
-        <input id="dse-search" type="search" placeholder="2018 31 fission"></div>
+      <input id="dse-search" aria-label="Search past papers" type="search" placeholder="Year, question, ID or topic">
+      <select id="dse-topic" aria-label="Topic"><option value="">All topics</option></select>
+      <select id="dse-type" aria-label="Past paper type"><option value="">All types</option></select>
     </div>
-    <div class="qb-chips" id="dse-topic-counts" aria-label="Topics"></div>
-    <div class="qb-grid" id="dse-grid" aria-live="polite"></div>
+    <div class="browse-chips"></div>
+    <div class="qb-store-head"><h2>Past papers</h2><span class="qb-count" id="dse-count" role="status"></span></div>
+    <div class="qb-grid" id="dse-grid"></div>
+    <div class="browse-pager"></div>
   </section>
-
-  <section id="qb" class="qb-store">
-    <div class="qb-store-head">
-      <h2>Question-bank sets</h2>
-      <span class="qb-count" id="qb-count"></span>
+  <section id="qb" class="qb-store" aria-label="Publisher sets" hidden>
+    <div class="qb-filters" role="search" aria-label="Publisher filters">
+      <input id="qb-search" aria-label="Search publisher sets" type="search" placeholder="Question ID or chapter">
+      <select id="qb-topic" aria-label="Chapter"><option value="">All chapters</option></select>
+      <select id="qb-type" aria-label="Publisher question type"><option value="">All types</option></select>
     </div>
-    <div class="qb-filters" role="search" aria-label="QB filters">
-      <div class="qb-field"><label class="p2n-label" for="qb-topic">Chapter</label>
-        <select id="qb-topic"><option value="">All chapters</option></select></div>
-      <div class="qb-field"><label class="p2n-label" for="qb-type">Type</label>
-        <select id="qb-type"><option value="">All</option><option value="mc">MC</option><option value="sq">SQ</option><option value="lq">LQ</option><option value="rq">RQ</option></select></div>
-      <div class="qb-field qb-field--grow"><label class="p2n-label" for="qb-search">Search</label>
-        <input id="qb-search" type="search" placeholder="PHY15031101 or fission"></div>
-    </div>
-    <div class="qb-chips" id="qb-topic-counts" aria-label="Chapters"></div>
-    <div class="qb-grid" id="qb-grid" aria-live="polite"></div>
+    <div class="browse-chips"></div>
+    <div class="qb-store-head"><h2>Publisher sets</h2><span class="qb-count" id="qb-count" role="status"></span></div>
+    <div class="qb-grid" id="qb-grid"></div>
+    <div class="browse-pager"></div>
   </section>
 </main>
 

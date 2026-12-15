@@ -39,6 +39,11 @@ for (const page of ['qb/', 'book5/ch03-nuclear-energy/27-1.html']) {
       search.value = '2018';
       search.dispatchEvent(new Event('input', { bubbles: true }));
       window.focusTestHost = document.querySelector('#dse-grid input[data-id="dse:2018-31"]').closest('.qb-card');
+      window.focusTestHost.querySelector('.qb-open').click();
+      const scan = window.focusTestHost.querySelector('.qb-fig img');
+      if (!scan.checkVisibility()) throw new Error('Open did not reveal the mapped question');
+      scan.scrollIntoView({ block: 'center', behavior: 'instant' });
+      await scan.decode();
     } else {
       await wait(() => document.querySelector('#dse-mc-2018-31 .question-notes-toggle'));
       const slide = document.getElementById('dse-mc-2018-31');
