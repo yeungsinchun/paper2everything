@@ -64,6 +64,7 @@
   .practice-group summary{padding:8px 6px}
   #practice-tools button{font-size:15px;padding-inline:9px}
   #practice-count{flex-basis:135px}
+  #practice-filters>div:has(#practice-source){flex-basis:100%}
 }
 @media(max-width:370px){
   .practice-group summary{flex-wrap:wrap}
