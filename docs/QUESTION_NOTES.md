@@ -4,7 +4,8 @@
 
 Readers open corresponding notes without leaving the question screen.
 Both question grids support filtering and selection even if the explanation module or math files load late or fail.
-When the module loads, it adds one control to each current card and each card that later filters display.
+Choose **Open** on a question row to see the scan and the notes control.
+When the module loads, it adds one control to each current row and each row that later filters or pages display.
 Chapter slides for past papers and publisher questions use the same optional module.
 A mapped card's closed control reads **Explain with notes ▾**. Its open control reads **Hide notes ▴**.
 The control shows the number of linked passages, for example **1 linked passage** or **2 linked passages**.
@@ -12,7 +13,7 @@ An unmapped card keeps the control visible and disabled, with the label and titl
 That disabled state means no verified reference is mapped. It is not a claim that the notes lack the concept.
 If the initial lookup fails, **Explain with notes** stays available so the reader can retry.
 
-Opening a mapped card shows **Notes explanation** beside **Close notes**.
+Choosing **Explain with notes** shows **Notes explanation** beside **Close notes**.
 The panel highlights only the active passage's recorded sentences.
 When a question has more than one passage, chips name them, such as **1 · Nuclear fission**, and the line **Passage 1 of 2** names the active one.
 Choosing a chip, or pressing an arrow key on a chip, replaces the active passage. Inactive passages are not shown and are not highlighted.
@@ -52,7 +53,7 @@ One record cites two passages, because the DSE question contrasts the fission de
 ## Sources and inventory
 
 The [question bank script](../paper2notes/notes/qb/js/qb.js) loads both grids, including the [elective catalog](elective-exam-practice.md).
-Each grid limits how many matches it displays. Neither the visible cards nor the search totals measure verified explanation coverage.
+Each source pages through its own matches. Neither the visible rows nor the search totals measure verified explanation coverage.
 Use the [reviewed references](../paper2db/metadata/pointers/notes.json) to identify linked questions.
 
 ## One canonical store and one producer

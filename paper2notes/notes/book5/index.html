@@ -51,26 +51,33 @@
       <a href="_local/dse/mc/26/combined.pdf" download="combined.pdf">Export Ch.2 PDF</a>
       <a href="_local/dse/mc/27/combined.pdf" download="combined.pdf">Export Ch.3 PDF</a>
     </p>
-<section class="book-practice" id="practice" data-practice-book="book5" aria-labelledby="practice-heading">
-  <div class="practice-heading"><p class="p2n-label">Book 5 · Practice</p><h2 id="practice-heading">Practice by category</h2></div>
-  <div class="practice-layout">
-    <nav class="practice-books" aria-label="Books for practice"><a href="../book1/index.html#practice">Book 1</a><a href="../book2/index.html#practice">Book 2</a><a href="../book3/index.html#practice">Book 3</a><a href="../book4/index.html#practice">Book 4</a><a href="../book5/index.html#practice" aria-current="page">Book 5</a><a href="../book6/index.html#practice">Book 6 · Elective</a><a href="../book7/index.html#practice">Book 7 · Elective</a><a href="../book8/index.html#practice">Book 8 · Elective</a><a href="../book9/index.html#practice">Book 9 · Elective</a></nav>
-    <div class="practice-main">
-      <p id="practice-status" role="status"></p>
-      <noscript><p>Enable JavaScript to browse questions. The chapter notes and their existing practice decks remain available above.</p></noscript>
-      <div id="practice-categories" class="practice-categories" aria-label="Question categories"></div>
-      <form id="practice-filters" class="practice-filters" hidden>
-        <div><label for="practice-source">Source</label><select id="practice-source"><option value="">All sources</option></select></div>
-        <div><label for="practice-topic">DSE topic</label><select id="practice-topic"><option value="">All topics</option></select></div>
-        <div><label for="practice-year">DSE paper</label><select id="practice-year"><option value="">All papers</option></select></div>
-        <div class="practice-search"><label for="practice-search">Search categories, sources and topics</label><input id="practice-search" type="search" placeholder="Enter exact words"></div>
-        <button type="reset">Reset filters</button>
-      </form>
-      <p id="practice-count" role="status"></p>
-      <div id="practice-results" class="practice-results"></div>
-      <button type="button" id="practice-more" hidden>Show more questions</button>
+<section class="book-practice browse" id="practice" data-practice-book="book5" aria-labelledby="practice-heading">
+  <div class="browse-heading" data-book="book5">
+    <span class="p2n-cc-ic" aria-hidden="true"><span class="p2n-icon" data-ic="radiation"></span></span>
+    <div class="browse-title"><div class="browse-subject">Book 5 · Radioactivity and Nuclear Energy</div><h2 id="practice-heading">Practice by category</h2></div>
+    <div class="browse-actions">
+      <button type="button" popovertarget="practice-books" class="browse-flat">Books</button>
+      <nav id="practice-books" aria-label="Books for practice" popover><a href="../book1/index.html#practice">Book 1</a><a href="../book2/index.html#practice">Book 2</a><a href="../book3/index.html#practice">Book 3</a><a href="../book4/index.html#practice">Book 4</a><a href="../book5/index.html#practice" aria-current="page">Book 5</a><a href="../book6/index.html#practice">Book 6 · Elective</a><a href="../book7/index.html#practice">Book 7 · Elective</a><a href="../book8/index.html#practice">Book 8 · Elective</a><a href="../book9/index.html#practice">Book 9 · Elective</a></nav>
+      <a href="../qb/index.html?book=book5#dse">Question bank →</a>
     </div>
   </div>
+  <p id="practice-status" role="status"></p>
+  <noscript><p>Enable JavaScript to browse questions. The chapter notes and their existing practice decks remain available above.</p></noscript>
+  <div id="practice-categories" role="group" aria-label="Question categories"></div>
+  <div id="practice-tools" hidden>
+    <p id="practice-count" role="status"></p>
+    <button type="button" id="practice-images" aria-pressed="false">With images</button>
+    <button type="button" id="practice-toggle" aria-expanded="false" aria-controls="practice-filters">Filters</button>
+  </div>
+  <form id="practice-filters" hidden>
+    <div><label for="practice-source">Source</label><select id="practice-source"><option value="">All sources</option></select></div>
+    <div><label for="practice-topic">DSE topic</label><select id="practice-topic"><option value="">All topics</option></select></div>
+    <div><label for="practice-year">DSE paper</label><select id="practice-year"><option value="">All papers</option></select></div>
+    <div class="practice-search"><label for="practice-search">Search labels</label><input id="practice-search" type="search" placeholder="Exact words"></div>
+  </form>
+  <div id="practice-active" class="browse-chips"></div>
+  <div id="practice-results" class="practice-results" tabindex="-1" aria-label="Practice results" role="region"></div>
+  <div id="practice-pages" class="browse-pager"></div>
 </section>
 </main>
 

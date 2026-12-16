@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { loadManifest } from './build/fetch-public-crops.mjs';
 import { loadStore, loadedKeyStores } from './checks/quiz-store-audit.mjs';
-import { BOOK_PRACTICE, CATEGORIES, SOURCE_NAMES, practiceRecords, recordsForBook, filterRecords, interleaveSources } from '../notes/js/book-practice-data.mjs';
+import { BOOK_PRACTICE, CATEGORIES, SOURCE_NAMES, practiceRecords, recordsForBook, bankScope, filterRecords, interleaveSources } from '../notes/js/book-practice-data.mjs';
 import { loadPages, loadLayout, renderPage, notesDir, practiceImages } from './build-books.mjs';
 
 const data = name => JSON.parse(readFileSync(new URL(`../notes/qb/data/${name}.json`, import.meta.url), 'utf8'));
@@ -33,6 +33,53 @@ test('every bank maps once, including split waves/optics and all four electives'
     assert.ok(elective.every(r => r.source === 'qb' && !r.image));
   }
   assert.throws(() => recordsForBook(records, 'book10'), /Unknown/);
+});
+
+test('the scoped bank includes every relevant paper and only publisher sets published for the chosen book', () => {
+  const electives = data('electives');
+  const published = data('qb_book5').items;
+  const catalog = { dse: [...corpus.mc.items, ...corpus.lq.items, ...electives.dse], qb: [...published, ...electives.qb] };
+  const { navigation, books } = loadLayout();
+  for (const [book, mapping] of Object.entries(BOOK_PRACTICE)) {
+    assert.equal(mapping.title, navigation.find(node => node.id === book).title);
+    assert.equal(mapping.icon, books[book].icon);
+    const scoped = bankScope(catalog, book);
+    const expected = mapping.sections.length ? ids(recordsForBook(records, book), 'dse') :
+      electives.dse.filter(q => q.section === { book6: 'A', book7: 'B', book8: 'C', book9: 'D' }[book]).map(q => q.id);
+    assert.deepEqual(scoped.dse.map(q => q.id), expected, book);
+    const reviewed = electives.qb.filter(q => q.id.startsWith(`PHY1${book.slice(4)}`));
+    assert.deepEqual(scoped.qb, book === 'book5' ? published : reviewed, book);
+  }
+});
+
+test('the publisher index names each chapter by subject and keeps number search independent of lesson order', () => {
+  const banks = data('qb_banks').banks;
+  const publisher = records.filter(r => r.source === 'qb');
+  for (const { bank } of banks) {
+    const titles = new Set(publisher.filter(r => r.item.bank === bank).map(r => r.title));
+    assert.equal(titles.size, 1, bank);
+    const [title] = titles;
+    assert.match(title, /^[A-Z]/, bank);
+    assert.doesNotMatch(title, /chapter|publisher|QB_|PHY\d/i, bank);
+    assert.ok(title.split(' ').length <= 5, title);
+  }
+  // The publisher splits Heat and orders optics and lighting differently from the notes.
+  for (const [book, query, bank] of [
+    ['book1', 'chapter 3 heat capacity', 'QB_103'], ['book3', 'chapter 3 lenses', 'QB_3A03'],
+    ['book6', 'chapter 2 orbital', 'QB_E102'], ['book8', 'chapter 2 lighting', 'QB_E302'],
+    ['book9', 'chapter 2 ultrasound', 'QB_E402'],
+  ]) {
+    const matches = filterRecords(recordsForBook(publisher, book), { query });
+    assert.deepEqual(matches.map(r => r.item.id), corpus.index.items.filter(i => i.bank === bank).map(i => i.id), query);
+  }
+});
+
+test('Stack image filtering uses approved paths, not catalog presence flags', () => {
+  for (const book of Object.keys(BOOK_PRACTICE)) {
+    const eligible = recordsForBook(records, book);
+    const filtered = filterRecords(eligible, { imagesOnly: true });
+    assert.deepEqual(filtered, eligible.filter(r => images[r.source][r.item.id]), book);
+  }
 });
 
 test('the bank reserves correctOption for official keys and keeps 22 public deck options separate', () => {
@@ -68,9 +115,9 @@ test('the bank reserves correctOption for official keys and keeps 22 public deck
 test('records retain source identity and reach secondary topics without duplication', () => {
   assert.deepEqual(ids(records, 'qb'), corpus.index.items.map(item => item.id));
   assert.deepEqual(ids(records, 'dse'), [...corpus.mc.items, ...corpus.lq.items].map(item => item.id));
-  const record = { source: 'dse', item: { id: 'test', sections: [12, 25], book: '02_Force_and_Motion' } };
+  const record = records.find(r => r.source === 'dse' && r.item.id === '2020-q2');
   assert.deepEqual(recordsForBook([record], 'book2'), [record]);
-  assert.deepEqual(recordsForBook([record], 'book5'), [record]);
+  assert.deepEqual(recordsForBook([record], 'book1'), [record]);
   assert.deepEqual(recordsForBook([record], 'book4'), []);
   for (const book of Object.keys(BOOK_PRACTICE)) {
     const found = recordsForBook(records, book);
@@ -202,7 +249,10 @@ class Element extends EventTarget {
     this.children.push(...nodes);
   }
   replaceWith(node) { this.parentElement.children.splice(this.parentElement.children.indexOf(this), 1, node); }
-  replaceChildren(...nodes) { this.children = nodes; }
+  replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
+  focus() { document.activeElement = this; }
+  scrollIntoView() { this.scrolled = true; }
+  get selectedOptions() { return this.children.filter(node => node.value === this.value); }
   setAttribute(name, value) { this[name] = value; }
   querySelectorAll(tag) { return this.children.filter(child => child.tag === tag); }
   querySelector(tag) { return this.querySelectorAll(tag)[0]; }
@@ -210,15 +260,16 @@ class Element extends EventTarget {
 }
 
 async function openBook(t, book) {
-  const fields = Object.fromEntries(['status', 'filters', 'source', 'topic', 'year', 'search', 'categories', 'results', 'count', 'more'].map(id => [id, new Element(id)]));
   const overview = readFileSync(`${notesDir}/${book}/index.html`, 'utf8');
+  const fields = Object.fromEntries([...overview.matchAll(/<(\w+) [^>]*id="practice-([\w-]+)"([^>]*)>/g)]
+    .map(([, tag, id, attrs]) => [id, Object.assign(new Element(tag), { hidden: /\bhidden\b/.test(attrs) })]));
   const source = overview.match(/<select id="practice-source">([\s\S]*?)<\/select>/)[1];
   for (const [, value, textContent] of source.matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)) {
     fields.source.append(Object.assign(new Element('option'), { value, textContent }));
   }
   for (const field of ['source', 'topic', 'year']) fields[field].parentElement = new Element('div');
   const root = { dataset: { practiceBook: overview.match(/data-practice-book="([^"]+)"/)[1] }, querySelector: selector => fields[selector.slice('#practice-'.length)] };
-  globalThis.document = { querySelector: () => root, createElement: tag => new Element(tag) };
+  globalThis.document = { location: { search: '' }, querySelector: () => root, createElement: tag => new Element(tag) };
   t.after(() => { delete globalThis.document; });
   t.mock.method(globalThis, 'fetch', async url => ({ ok: true, json: () => JSON.parse(readFileSync(url, 'utf8')) }));
   await import(`../notes/js/book-practice.mjs?${encodeURIComponent(t.name)}`);
@@ -226,7 +277,16 @@ async function openBook(t, book) {
   assert.match(fields.status.text, BOOK_PRACTICE[book].sections.length ? /DSE questions/ : /publisher questions/);
   const category = value => fields.categories.children.find(button => button.dataset.type === value).dispatchEvent(new Event('click'));
   const choose = (field, value) => { field.value = value; field.dispatchEvent(new Event('change')); };
-  return { fields, category, choose, cards: fields.results };
+  function pages(limit = Infinity) {
+    const visible = [...fields.results.children];
+    for (let i = 1; i < limit && fields.pages.children.length && !fields.pages.children.at(-1).disabled; i++) {
+      fields.pages.children.at(-1).dispatchEvent(new Event('click'));
+      assert.equal(document.activeElement, fields.results);
+      visible.push(...fields.results.children);
+    }
+    return visible;
+  }
+  return { fields, category, choose, cards: fields.results, pages };
 }
 
 for (const [book, mapping] of Object.entries(BOOK_PRACTICE)) {
@@ -250,6 +310,37 @@ for (const [book, mapping] of Object.entries(BOOK_PRACTICE)) {
     assert.deepEqual(shown(), new Set(['dse', 'qb']));
   });
 }
+
+test('Stack groups the publisher index and pages through type, level and marks without exposing IDs', async t => {
+  const { fields, cards, choose } = await openBook(t, 'book2');
+  choose(fields.source, 'qb');
+  const banks = data('qb_banks').banks.filter(b => b.book === '2');
+  assert.equal(cards.children.length, banks.length);
+  for (const [i, card] of cards.children.entries()) {
+    const bank = banks[i];
+    const details = card.querySelector('details');
+    assert.match(details.querySelector('summary').text, new RegExp(`${bank.expectedItems} entries`));
+    const list = details.querySelector('ol');
+    const pager = details.querySelector('div');
+    const entries = [...list.children];
+    while (pager.children.length && !pager.children.at(-1).disabled) {
+      pager.children.at(-1).dispatchEvent(new Event('click'));
+      assert.equal(list.start, entries.length + 1);
+      entries.push(...list.children);
+    }
+    const levels = { easy: 'Easy', avg: 'Average', dif: 'Hard' };
+    const items = corpus.index.items.filter(r => r.bank === bank.bank);
+    assert.deepEqual(entries.map(r => r.text), items.map(r =>
+      `${CATEGORIES[r.type]} ${levels[r.level]} · ${r.marks} ${r.marks === 1 ? 'mark' : 'marks'}`));
+    assert.doesNotMatch(card.text, /PHY\d|QB_/);
+  }
+  fields.search.value = 'chapter 10';
+  fields.search.dispatchEvent(new Event('input'));
+  assert.equal(cards.children.length, 1);
+  assert.match(cards.text, /Gravitation/);
+  fields.active.children.at(-1).dispatchEvent(new Event('click'));
+  assert.deepEqual(cards.children.slice(0, 2).map(c => c.dataset.source), ['dse', 'qb']);
+});
 
 test('Book 2 shows the corrected DSE option and percentage', async t => {
   const motion = await openBook(t, 'book2');
@@ -289,9 +380,9 @@ test('Book 1 distinguishes derived options, official keys, deleted questions and
 });
 
 test('Book 5 draws only the publisher question rows, including headers split across pages', async t => {
-  const { fields, cards, choose } = await openBook(t, 'book5');
+  const { fields, pages, choose } = await openBook(t, 'book5');
   choose(fields.source, 'qb');
-  while (!fields.more.hidden) fields.more.dispatchEvent(new Event('click'));
+  const cards = pages();
   const create = document.createElement;
   t.mock.method(document, 'createElement', tag => {
     const node = create(tag);
@@ -306,7 +397,7 @@ test('Book 5 draws only the publisher question rows, including headers split acr
     ['PHY15011131', 1191, 760, 418, 424], ['PHY15012108', 1191, 873, 403, 409],
     ['PHY15022109', 1191, 566, 414, 419], ['PHY15024101', 1191, 744, 72, 92],
   ]) {
-    const body = cards.children.map(card => card.children.at(-1)).find(node => node.querySelector('img')?.src.endsWith(images.qb[id]));
+    const body = cards.map(card => card.children.at(-1)).find(node => node.querySelector('img')?.src.endsWith(images.qb[id]));
     const img = body.querySelector('img');
     assert.equal(img.style.visibility, 'hidden');
     Object.assign(img, { naturalWidth: width, naturalHeight: height });
@@ -321,19 +412,19 @@ test('Book 5 draws only the publisher question rows, including headers split acr
 });
 
 test('Book 5 opens matching question images, preserves order on pagination and omits protected fallbacks', async t => {
-  const { fields, cards, category, choose } = await openBook(t, 'book5');
+  const { fields, cards, category, choose, pages } = await openBook(t, 'book5');
   const image = card => card.children.at(-1).querySelector('img');
   for (const [type, label] of Object.entries(CATEGORIES)) {
     const selected = recordsForBook(records, 'book5').filter(r => r.item.type === type);
     if (!selected.length) continue;
     category(type);
-    if (!fields.more.hidden) fields.more.dispatchEvent(new Event('click'));
+    const shown = pages(2);
     const expected = interleaveSources(selected).slice(0, 40);
-    assert.deepEqual(cards.children.map(card => card.dataset.source), expected.map(r => r.source));
-    assert.ok(cards.children.every(card => card.text.includes(label)));
-    assert.deepEqual(cards.children.map(card => image(card)?.src), expected.map(r => r.image && new URL(`../notes/${r.image}`, import.meta.url).href));
-    assert.ok(cards.children.some(card => image(card)));
-    assert.doesNotMatch(cards.text, /PHY\d+/);
+    assert.deepEqual(shown.map(card => card.dataset.source), expected.map(r => r.source));
+    assert.ok(shown.every(card => card.text.includes(label)));
+    assert.deepEqual(shown.map(card => image(card)?.src), expected.map(r => r.image && new URL(`../notes/${r.image}`, import.meta.url).href));
+    assert.ok(shown.some(card => image(card)));
+    for (const card of shown) assert.doesNotMatch(card.text, /PHY\d+/);
   }
   choose(fields.source, 'qb');
   category('lq');

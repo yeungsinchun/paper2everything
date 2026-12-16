@@ -144,6 +144,9 @@ export async function run() {
   }
   try {
     await until(() => document.querySelector('#qb-grid .question-notes-toggle') && document.querySelector('#dse-grid .question-notes-toggle'));
+    const mappedSearch = document.getElementById('dse-search');
+    mappedSearch.value = 'dse-mc-2018-31';
+    mappedSearch.dispatchEvent(new Event('input'));
     const pageButtons = cardButtons(document);
     await Promise.all(pageButtons.map(placed));
     check(pageButtons.some(b => b.disabled && b.textContent === 'No notes linked yet' && b.title === 'No notes linked yet'), 'Unmapped cards stay disabled');
@@ -289,11 +292,21 @@ export async function run() {
 
     for (const [searchId, value, hasNotes] of [['qb-search', 'PHY15033101', true], ['dse-search', '2018 31', true], ['dse-search', '2020-16', false]]) {
       const search = document.getElementById(searchId);
+      const switchSource = search.closest('.qb-store').hidden;
+      if (switchSource) {
+        const changed = new Promise(resolve => window.addEventListener('hashchange', resolve, { once: true }));
+        document.querySelector(`.qb-tabs a[href="#${search.closest('.qb-store').id}"]`).click();
+        await changed;
+      }
+      const sourceURL = location.href;
       search.value = value; search.dispatchEvent(new Event('input', { bubbles: true }));
       const grid = document.getElementById(searchId.replace('search', 'grid'));
       const [button] = cardButtons(grid);
       const panel = grid.querySelector('.question-notes');
+      check(!button.checkVisibility(), 'Compact rows keep notes behind Open');
+      grid.querySelector('.qb-open').click();
       await placed(button);
+      check(button.checkVisibility(), 'Opening a row exposes its explanation control');
       if (!hasNotes) {
         check(button.disabled && button.textContent === 'No notes linked yet' && button.title === 'No notes linked yet' && panel.hidden && !panel.querySelector('mark'), `Actual ${searchId} ${value} stays disabled when unmapped`);
       } else {
@@ -304,12 +317,19 @@ export async function run() {
       const checkbox = grid.querySelector('input[type="checkbox"]'); checkbox.click();
       check(checkbox.checked && document.querySelector('#sel-count').textContent === '1 selected', 'Question selection remains operable');
       checkbox.click();
+      check(location.href === sourceURL, 'Reading a row leaves the source URL intact');
+      if (switchSource) {
+        const changed = new Promise(resolve => window.addEventListener('hashchange', resolve, { once: true }));
+        history.back();
+        await changed;
+      }
     }
     async function renderCard(corpus) {
       const search = document.getElementById(`${corpus}-search`);
       search.value = corpus === 'dse' ? '2018 31' : 'PHY15033101';
       search.dispatchEvent(new Event('input', { bubbles: true }));
       const card = document.querySelector(`#${corpus}-grid .qb-card`);
+      card.querySelector('.qb-open').click();
       await placed(card.querySelector('.question-notes-toggle'));
       return card;
     }

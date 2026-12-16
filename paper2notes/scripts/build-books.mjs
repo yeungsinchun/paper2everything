@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 
 import { dirname, join, relative, resolve, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadElectivePractice, renderElectivePractice } from './render-elective-practice.mjs';
+import { BOOK_PRACTICE, bankScope } from '../notes/js/book-practice-data.mjs';
 
 export const project = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const layoutDir = join(project, 'layout');
@@ -239,7 +240,13 @@ export function renderPage(page, { template, books, practice, electivePractice }
   if (page.type === 'overview') {
     const practiceBooks = Object.entries(books).map(([id, b]) =>
       `<a href="${root}${id}/index.html#practice"${id === book ? ' aria-current="page"' : ''}>${escape(b.label)}</a>`).join('');
-    const values = { book, label: escape(config.label), practiceBooks };
+    const { title, elective } = BOOK_PRACTICE[book];
+    const bank = `${root}qb/index.html?book=${book}`;
+    const sets = elective && bankScope(electivePractice.catalog, book);
+    const bankLinks = sets
+      ? `<a href="${bank}#dse">Paper 2 <span class="p2n-num">${sets.dse.length}</span> →</a><a href="${bank}#qb">Reviewed sets <span class="p2n-num">${sets.qb.length}</span> →</a>`
+      : `<a href="${bank}#dse">Question bank →</a>`;
+    const values = { book, label: `Book ${book.slice(4)} · ${escape(title)}`, icon: escape(config.icon), practiceBooks, bankLinks };
     const section = practice.replace(/\{\{(\w+)\}\}/g, (_, key) => {
       if (!Object.hasOwn(values, key)) throw new Error(`Unknown practice slot: ${key}`);
       return values[key];

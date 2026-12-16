@@ -9,17 +9,18 @@ The [vision](VISION.md) defines product policy, including what students need to 
 ## Practice by category
 
 Open a book and select **Practice by category** below its title. Enable JavaScript to browse questions.
-Choose a question type, such as **Multiple choice** or **Long questions**.
-Books 1–5 mix publisher and DSE questions. Filter by source, or choose a DSE topic or paper to see only DSE questions.
-In **Practice by category**, Books 6–9 show the publisher index. Only Book 5 has [publisher images in this view](docs/public-crops-gcs.md#paper-1-and-book-5-inventory-assets).
-For Books 6–9, use the Paper 2 links and [elective lesson quizzes](docs/elective-exam-practice.md) for the separately reviewed questions.
+Each category shows its total and image coverage. Choose a type, then use **Filters** to narrow the results or search.
+Books 1–5 mix publisher and DSE questions. Choose a DSE topic or paper to see only DSE questions.
+Only Book 5 has [publisher images in this view](docs/public-crops-gcs.md#paper-1-and-book-5-inventory-assets).
+For publisher-only results in the other books, expand a chapter by subject to compare question types, difficulty and marks.
+Books 6–9 show this index separately from **Paper 2**, **Reviewed sets** and the [elective lesson quizzes](docs/elective-exam-practice.md).
 
 Search matches every whole word you enter across category, source, chapter, paper, question number and topic labels.
 It ignores case and treats punctuation as word breaks. It does not guess spellings or match partial words.
 For example, `chapter 1` excludes chapter 10, and `Q1` excludes Q10.
 
-Category counts include questions without images. **Catalog images** counts matching entries with an image path, even if the image fails to load.
-Cards without a usable image say **Question image unavailable**.
+**With images** limits results to entries with approved image paths. **Catalog images** counts these entries even if an image fails to load.
+**Index only** means no image is published in this view. A missing or failed scan says **Question image unavailable**.
 
 On DSE multiple-choice cards, select **Check option** when available.
 **Correct option** identifies an official answer. **Derived option (not official)** identifies a model’s answer that the general question bank omits.
@@ -86,8 +87,9 @@ python3 -m http.server --directory paper2notes/notes 8000
 # http://localhost:8000/book5/ch01-radiation-and-radioactivity/
 ```
 
-Open [the question bank](http://localhost:8000/qb/#qb) and search **Question-bank sets** for `PHY15033101`.
-Choose **Explain with notes** to read the linked definition without leaving the question.
+Open [the question bank](http://localhost:8000/qb/#qb) and search **Publisher sets** for `PHY15033101`.
+Choose **Open**, then **Explain with notes** to read the linked definition without leaving the question.
+Use **Select** across sources or books in the same tab. **Copy IDs** copies one prefixed ID per line; **Clear** removes the selection.
 
 **Practice an elective (Books 6–9).** Open a chapter and choose **Paper 2 questions** or **Question-bank sets**.
 Both links filter the question bank to that chapter.
