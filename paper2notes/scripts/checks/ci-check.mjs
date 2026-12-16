@@ -224,6 +224,19 @@ function checkRelativeLinks() {
   const monorepoRoot = resolve(repoRoot, "..");
   const manifestPaths = manifestPathSet(monorepoRoot);
   const htmlFiles = walkHtmlFiles(notesDir);
+  // A clean source tree has no compiled editions. Once the directory exists,
+  // check actual files like any other link rather than masking partial builds.
+  const downloads = join(notesDir, "chapters");
+  const planned = new Set();
+  const routes = join(notesDir, "js/path-manifest.json");
+  if (!existsSync(downloads) && existsSync(routes)) {
+    for (const node of JSON.parse(readFileSync(routes, "utf8"))) {
+      if (node.kind !== "chapter") continue;
+      const name = node.id.replace("/", "-");
+      planned.add(join(downloads, `${name}.pdf`));
+      planned.add(join(downloads, `${name}-with-key.pdf`));
+    }
+  }
 
   for (const file of htmlFiles) {
     const contents = readFileSync(file, "utf8");
@@ -239,7 +252,7 @@ function checkRelativeLinks() {
 
       const target = resolve(dirname(file), decodeURIComponent(withoutFragment));
       const repoRel = relative(monorepoRoot, target).split(sep).join("/");
-      if (!existsSync(target) && !(manifestPaths && manifestPaths.has(repoRel))) {
+      if (!existsSync(target) && !planned.has(target) && !(manifestPaths && manifestPaths.has(repoRel))) {
         fail(`Broken relative link in ${relative(repoRoot, file)}: "${raw}"`);
       }
     }

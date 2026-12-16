@@ -177,12 +177,6 @@
       });
     }
 
-    global.addEventListener("beforeprint", function () {
-      playing = false;
-      progress = 1;
-      paint();
-    });
-
     paint();
     frameId = global.requestAnimationFrame(frame);
 

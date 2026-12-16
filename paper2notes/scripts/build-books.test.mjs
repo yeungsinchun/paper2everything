@@ -143,11 +143,11 @@ test('page sources cannot restore the header or add a navigation switch', () => 
   } finally { rmSync(source, { recursive: true, force: true }); }
 });
 
-test('every generated page loads assets that resolve, and export pages load the shared checks script', () => {
+test('every generated page resolves assets and lessons with a tool row keep the shared concept checks', () => {
   const sharedChecks = join(notesDir, 'js/checks.js');
   const assetRefs = html => [...html.matchAll(/<(?:link|script)\b[^>]*\b(?:href|src)="([^"]+)"/g)].map(m => m[1]);
   const resolveRef = (route, ref) => resolve(notesDir, dirname(route), decodeURIComponent(ref.split('#')[0].split('?')[0]));
-  let exports = 0;
+  let toolRows = 0;
   for (const p of pages) {
     const html = readFileSync(join(notesDir, p.route), 'utf8');
     for (const ref of assetRefs(html)) {
@@ -156,10 +156,10 @@ test('every generated page loads assets that resolve, and export pages load the 
       assert.ok(existsSync(resolveRef(p.route, ref)), `${p.route}: ${ref} does not resolve`);
     }
     if (!/data-notes-export/.test(p.content)) continue;
-    exports += 1;
-    assert.ok(assetRefs(p.scripts).some(ref => resolveRef(p.route, ref) === sharedChecks), `${p.route}: export button is not wired to the shared checks script`);
+    toolRows += 1;
+    assert.ok(assetRefs(p.scripts).some(ref => resolveRef(p.route, ref) === sharedChecks), `${p.route}: lesson is missing the shared checks script`);
   }
-  assert.ok(exports > 0);
+  assert.ok(toolRows > 0);
 });
 
 test('Book 6 and Book 9 lesson pages rebuild with their own design sheets', () => {

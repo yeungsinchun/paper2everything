@@ -162,17 +162,18 @@ The nginx deployment still serves static files at unchanged addresses.
 | **Total** | **9** | **10** | **36** | **104** | **36** | **195** |
 
 The regression tests resolve every stylesheet and script in the generated routes, so a page that points at a missing asset fails.
-They also check that every page with an export button loads the shared `js/checks.js`.
+The original `data-notes-export` slot marks the lesson tool row. Those pages still load `js/checks.js` for concept checks, not for chapter downloads.
 They rebuild Book 6 and Book 9 lesson pages with their own design sheets and check every stylesheet resolves.
 They enumerate actual routes rather than relying on this table.
 They verify source/output parity and one component edit reaching every route.
 They check lesson bytes, script bytes, and links in the source against the migration contract.
 They check anchor IDs in the generated pages against that same contract.
 For overviews, they also expect the IDs from `practice.html` and the [practice stylesheet](#in-book-practice) after the original stylesheets and shared `css/chapter-pdf.css`.
-Every book route loads `css/chapter-pdf.css` and `js/chapter-pdf.js` so each single chapter exports its website notes (with `css/chapter-pdf-print.css`) rather than linking past-paper PDFs.
-On book overviews, the top-right PDF icon opens the preview independently of the chapter link. The link still sets the tile height.
-With a book overview open in `chrome-devtools-axi`, run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 to check the icon placement and touch target.
-Open a PDF preview with multiple-choice checks (for example, Book 4 Chapter 2) and run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf-choices.browser.mjs` at both widths to check that answer letters clear the text.
+Every book route loads `css/chapter-pdf.css`. The compiler replaces the old single-page print button with two native links to the [chapter editions](../print/README.md).
+On overviews, the plain page downloads notes only and the checked page adds a final key. Both sit beside the chapter link, which still sets the tile height.
+Maps, complete chapters, sections and summaries label the two choices in text. The links work without JavaScript once the PDFs are built.
+Use `node --test paper2notes/scripts/chapter-pdf.test.mjs` to check the edition targets across all routes.
+With a book overview open in `chrome-devtools-axi`, run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 to check icon placement and touch targets.
 The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
 Book 2 keeps its existing complete chapter structure.
@@ -254,5 +255,4 @@ Its layout viewport becomes 442×957 CSS pixels on the 390×844 device viewport,
 The PNG captures still contain exactly 390×844 pixels.
 The browser checks compare behavior at both widths and find no changed behavior.
 The browser checks also fetch and parse all 195 routes without navigation or anchor failures.
-Export checks intercept the print call and apply existing print CSS rules.
-They do not test PDF pagination or every assistive-technology workflow.
+The original migration checks intercepted the browser print call. The [print build](../print/README.md) now verifies the actual chapter PDFs separately.

@@ -169,12 +169,12 @@
     return nums;
   }
 
-  /* Export notes as PDF: delegate chapter-wired export buttons to the shared
-     whole-chapter PDF studio (js/chapter-pdf.js), falling back to window.print()
-     only on standalone pages without chapter-pdf wiring. */
+  /* Export notes as PDF: the browser's own print of this page (Save as PDF in
+     the dialog). Print styles drop the top bar, page tools and quiz decks, so
+     the PDF is the notes themselves. */
   function initNotesExport() {
     $all("[data-notes-export]").forEach(function (btn) {
-      if (btn.getAttribute("data-notes-export-ready") || btn.hasAttribute("data-chapter-pdf")) return;
+      if (btn.getAttribute("data-notes-export-ready")) return;
       btn.setAttribute("data-notes-export-ready", "true");
       btn.addEventListener("click", function () { window.print(); });
     });

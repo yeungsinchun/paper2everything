@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
+import { referenceCounts } from "./checks/dse-availability.mjs";
 import { DEFAULT_REPO_ROOT as REPO_ROOT, manifestPathSet } from "./build/fetch-public-crops.mjs";
 
 const PAPER2NOTES_ROOT = join(REPO_ROOT, "paper2notes");
@@ -150,7 +151,10 @@ test("nginx.conf rewrites every published page crop URL onto the single dse tree
   const locations = nginxLocations(readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/nginx.conf"), "utf8"));
   const manifestPaths = manifestPathSet(REPO_ROOT);
   const servedUrls = collectServedCropUrls(join(PAPER2NOTES_ROOT, "notes"));
-  assert.ok(servedUrls.size >= 450, `expected the books to reference crops, found ${servedUrls.size}`);
+  // Chapter notes are no longer DSE bundles. Compare the routes with the audited
+  // practice inventory, counting a crop once across the local mirrors.
+  const refs = new Set([...servedUrls].map(url => url.slice(url.indexOf("_local/"))));
+  assert.equal(refs.size, referenceCounts(PAPER2NOTES_ROOT).total.total, "missing practice crop routes");
 
   let manifestBacked = 0;
   for (const url of servedUrls) {

@@ -261,9 +261,8 @@ Local preview (`sync-dse.sh`, developer machine): `paper2notes/scripts/build/syn
 
 Pages then load crops by relative path: Book 1 chapter pages use
 `../../_local/dse/{mc,lq}/<NN>/<file>`, which resolves to `notes/_local/dse/`.
-Book 2, 3, 4 and 5 section pages use `../_local/dse/{mc,lq}/<NN>/<file>`, and
-their indexes use `_local/dse/...`; those paths resolve to each book's local
-mirror. 490 distinct `_local` references are used (Book 1: 108 = 78 PNG + 30
+Sections in Books 3–5 use either `../../_local/dse/` or `../_local/dse/` for practice materials.
+Chapter notes use `/chapters/` instead of these topic bundles. 490 distinct `_local` references are used (Book 1: 108 = 78 PNG + 30
 PDFs, Book 3: 242 = 195 PNG + 47 PDFs, Book 4: 53 = 53 PNG + 0 PDFs, Book 5:
 87 = 71 PNG + 16 PDFs). The standalone run of
 `paper2notes/scripts/checks/dse-availability.mjs` reports references the snapshot does
@@ -302,11 +301,12 @@ See `paper2notes/layout/README.md` for the generation inventory and route covera
 The deploy script builds the Dockerfile with the repository root as context.
 The Dockerfile also compiles book sources in a Node stage, so direct image builds use the authoritative layout.
 A Python stage publishes verified passages from those compiled pages. See the [build inputs](../paper2notes/deploy/cloudrun/README.md) for `.dockerignore` rules.
+A separate [print stage](../paper2notes/print/README.md) reads the same generated lessons and produces two static PDFs per chapter. It does not use the database pipeline or the practice decks.
 The final nginx image contains static files, not the compiler, layout sources, manifest, or verifier.
 The Dockerfile retains footer injection through `ARG GIT_COMMIT` and verifies the materialized crops against the manifest before nginx serves `_local/dse/…` from the single `dse/` tree through the `nginx.conf` rewrite.
 
 The deploy script pushes to `asia-east2-docker.pkg.dev/paper2notes-site/paper2notes/site` and updates Cloud Run.
-It checks `/`, `/book2/`, `/book4/`, `/book5/`, `/qb/`, shared CSS, script, KaTeX, and three.js addresses, plus representative `/dse/`, `/_local/dse/`, `/book<N>/_local/dse/`, and `/qb/crops/` crops.
+It checks `/`, `/book2/`, `/book4/`, `/book5/`, `/qb/`, both editions of Book 2 Chapter 1, shared CSS, script, KaTeX, and three.js addresses, plus representative `/dse/`, `/_local/dse/`, `/book<N>/_local/dse/`, and `/qb/crops/` crops.
 nginx serves static files on port 8080 with `absolute_redirect off`.
 `provision.sh` still owns the cloud resources and authentication setup.
 `paper2notes/deploy/cloudrun/README.md` and `paper2notes/scripts/build/inject-commit-footer.mjs` own deployment-footer details.

@@ -16,6 +16,7 @@ on:
     paths:
       - "paper2notes/notes/**"
       - "paper2notes/layout/**"
+      - "paper2notes/print/**"
       - "paper2notes/assets/public-crops.manifest.json"
       - "paper2notes/scripts/build-books.mjs"
       - "paper2notes/scripts/build/fetch-public-crops.mjs"
@@ -60,6 +61,13 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Restore chapter editions for content-based reuse
+        uses: actions/cache@v4
+        with:
+          path: paper2notes/print/.cache
+          key: notes-editions-${{ github.sha }}
+          restore-keys: notes-editions-
+
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
         with:
@@ -77,6 +85,7 @@ jobs:
       - name: Build, push and roll out
         env:
           P2E_SKIP_CROP_FETCH: "1"
+          P2E_SAVE_CHAPTER_CACHE: "1"
         run: paper2notes/deploy/cloudrun/deploy.sh
 
       - name: Record site address

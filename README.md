@@ -76,6 +76,7 @@ paper2everything/
 ## Quick start
 
 **Preview the notes** (no install for text and navigation).
+To enable **Chapter PDF** locally, [build both editions](paper2notes/print/README.md) after generating the pages. The practice exports are separate.
 Follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview) for past papers across all books and approved publisher images in Books 5–9.
 
 ```bash

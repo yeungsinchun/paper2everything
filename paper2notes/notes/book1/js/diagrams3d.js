@@ -310,7 +310,7 @@
       camera.position.set(0, 0, 20);
       camera.lookAt(new THREE.Vector3(0, 0, 0));
     }
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, preserveDrawingBuffer: true });
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
     renderer.setPixelRatio(Math.min(global.devicePixelRatio || 1, 2));
     scene.add(new THREE.AmbientLight(0xffffff, 0.75));
     var key = new THREE.DirectionalLight(0xfff4e0, 0.9);

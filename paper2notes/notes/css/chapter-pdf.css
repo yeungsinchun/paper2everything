@@ -1,439 +1,91 @@
-/* Redesigned per-chapter website PDF export UI and preview studio.
-   Shared by all nine books; replaces legacy plain past-paper PDF links. */
-
-/* The link sets the card height. Keep the separate PDF target in its chevron gutter. */
-.p2n-cc-wrap {
-  position: relative;
-  display: grid;
-  min-width: 0;
+.chapter-downloads,
+.chapter-legend,
+.chapter-legend span,
+.chapter-downloads a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
-/* Separate the two actions even on a single-line chapter with a 28px chevron. */
-.p2n-cc-wrap .p2n-cc-go {
-  margin-top: var(--space-4);
+.chapter-downloads,
+.chapter-legend {
+  flex-wrap: wrap;
+  color: var(--ink-2);
+  font: 700 var(--text-sm)/1.2 var(--font-body);
 }
-.p2n-cc-wrap button.p2n-cc-pdf {
-  position: absolute;
-  top: var(--border-w);
-  right: 6px;
-  display: grid;
-  place-items: center;
-  width: var(--hit);
-  height: var(--hit);
-  padding: 0;
-  border: 0;
+.chapter-legend {
+  column-gap: var(--space-4);
+  margin-bottom: calc(-1 * var(--space-2));
+}
+.chapter-legend strong { letter-spacing: .08em; }
+.chapter-legend svg,
+.chapter-downloads a { color: var(--brand-strong); }
+.chapter-downloads a {
+  min-height: var(--hit);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: transparent;
-  box-shadow: none;
-  transform: none;
-  color: var(--ink-3);
-  cursor: pointer;
-}
-.p2n-cc-pdf svg {
-  box-sizing: content-box;
-  width: 18px;
-  height: 18px;
-  padding: 6px;
-  border-radius: var(--radius-sm);
-}
-.p2n-cc-pdf:is(:hover, :focus-visible) svg {
-  color: var(--brand-strong);
-  background: var(--brand-soft);
-}
-.p2n-cc-pdf:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: -5px;
-}
-.p2n-pdf-trigger svg,
-.p2n-pdf-btn svg,
-.p2n-page-frame :is(.page-tools, .p2n-page-tools) button[data-chapter-pdf] svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
-}
-
-/* ---------- 2. Chapter-level PDF export banner (chapter maps & Book 2 chapters) ---------- */
-.p2n-chapter-pdf-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin: 20px 0 24px;
-  padding: 16px 18px;
-  background: var(--card, #ffffff);
-  border: var(--border-w, 2px) solid var(--line, #e4dfd5);
-  border-radius: var(--radius-lg, 20px);
-  box-shadow: var(--edge, 0 3px 0 #e4dfd5);
-}
-.p2n-chapter-pdf-lead {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
-  flex: 1 1 260px;
-}
-.p2n-chapter-pdf-badge {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: var(--teal-50, #edf7f5);
-  color: var(--teal-600, #137568);
-  border: 1.5px solid var(--teal-100, #d4efe9);
-}
-.p2n-chapter-pdf-badge svg {
-  width: 24px;
-  height: 24px;
-}
-.p2n-chapter-pdf-copy {
-  min-width: 0;
-}
-.p2n-chapter-pdf-kicker {
-  display: block;
-  margin: 0 0 3px;
-  color: var(--teal-600, #137568);
-  font: 700 0.7rem/1.1 var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.p2n-chapter-pdf-title {
-  display: block;
-  margin: 0;
-  color: var(--ink, #1b2430);
-  font: 600 1.02rem/1.25 var(--font-display, 'Fredoka', system-ui, sans-serif);
-}
-.p2n-chapter-pdf-sub {
-  display: block;
-  margin: 3px 0 0;
-  color: var(--ink-3, #667085);
-  font: 600 0.84rem/1.35 var(--font-body, 'Nunito', system-ui, sans-serif);
-}
-.p2n-pdf-trigger {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: var(--hit, 44px);
-  padding: 0 18px;
-  border: var(--border-w, 2px) solid var(--teal-700, #0d594f);
-  border-radius: var(--radius-md, 14px);
-  background: var(--teal-600, #137568);
-  color: #ffffff;
-  box-shadow: 0 3px 0 var(--teal-700, #0d594f);
-  font: 700 0.92rem/1 var(--font-display, 'Fredoka', system-ui, sans-serif);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform var(--dur-fast, 120ms) var(--ease-out, ease-out),
-              background var(--dur-fast, 120ms);
-}
-.p2n-pdf-trigger:hover {
-  background: var(--teal-700, #0d594f);
-}
-.p2n-pdf-trigger:active {
-  transform: translateY(3px);
-  box-shadow: none;
-}
-.p2n-pdf-trigger:focus-visible {
-  outline: 3px solid var(--teal-300, #72c4b7);
-  outline-offset: 2px;
-}
-
-/* ---------- 3. Upgraded section/summary page-tools export button ---------- */
-.p2n-page-frame :is(.page-tools, .p2n-page-tools) button[data-chapter-pdf] {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: var(--hit, 44px);
-  padding: 0 14px;
-  border: var(--border-w, 2px) solid var(--teal-600, #137568);
-  border-radius: var(--radius-md, 14px);
-  background: var(--card, #ffffff);
-  color: var(--teal-700, #0d594f);
-  box-shadow: 0 3px 0 var(--teal-100, #d4efe9);
-  font: 700 0.86rem/1 var(--font-display, 'Fredoka', system-ui, sans-serif);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: transform var(--dur-fast, 120ms) var(--ease-out, ease-out),
-              background var(--dur-fast, 120ms),
-              color var(--dur-fast, 120ms);
-}
-.p2n-page-frame :is(.page-tools, .p2n-page-tools) button[data-chapter-pdf]:hover {
-  background: var(--teal-600, #137568);
-  color: #ffffff;
+  background: var(--card);
   text-decoration: none;
+  font: inherit;
+  font-weight: 800;
 }
-.p2n-page-frame :is(.page-tools, .p2n-page-tools) button[data-chapter-pdf]:active {
-  transform: translateY(3px);
-  box-shadow: none;
+.chapter-downloads a:is(:hover, :focus-visible) {
+  background: var(--brand-soft);
+  border-color: var(--brand);
 }
+.chapter-downloads a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+.p2n-page-frame > .chapter-downloads {
+  display: flex;
+  margin: var(--space-4) 0;
+}
+.p2n-page-frame > .chapter-downloads strong { margin-right: auto; }
 
-/* ---------- 4. Interactive Chapter PDF Preview Studio Modal ---------- */
-.p2n-pdf-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(20, 28, 38, 0.56);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-}
-.p2n-pdf-backdrop[hidden] {
-  display: none;
-}
-.p2n-pdf-dialog {
-  width: min(980px, 100%);
-  height: min(88vh, 860px);
-  display: flex;
-  flex-direction: column;
-  background: var(--paper, #faf7f0);
-  border: 2px solid var(--line, #e4dfd5);
-  border-radius: 24px;
-  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.28);
-  overflow: hidden;
-  color: var(--ink, #1b2430);
-}
-.p2n-pdf-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 16px 20px 14px;
-  background: var(--card, #ffffff);
-  border-bottom: 1.5px solid var(--line, #e4dfd5);
-}
-.p2n-pdf-head-info {
-  min-width: 0;
-}
-.p2n-pdf-head-kicker {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 4px;
-}
-.p2n-pdf-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--teal-50, #edf7f5);
-  color: var(--teal-700, #0d594f);
-  font: 700 0.7rem/1.1 var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.p2n-pdf-file {
-  color: var(--ink-3, #667085);
-  font: 500 0.76rem/1.2 var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
-  overflow-wrap: anywhere;
-}
-.p2n-pdf-head h2 {
-  margin: 0;
-  font: 600 1.25rem/1.2 var(--font-display, 'Fredoka', system-ui, sans-serif);
-  color: var(--ink, #1b2430);
-}
-.p2n-pdf-close {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 12px;
-  border: 2px solid var(--line, #e4dfd5);
-  border-radius: 14px;
-  background: var(--paper, #faf7f0);
-  color: var(--ink, #1b2430);
-  font: 700 0.88rem/1 var(--font-body, 'Nunito', system-ui, sans-serif);
-  cursor: pointer;
-}
-.p2n-pdf-close:hover {
-  background: var(--teal-50, #edf7f5);
-  border-color: var(--teal-300, #72c4b7);
-}
-.p2n-pdf-close:focus-visible {
-  outline: 3px solid var(--teal-300, #72c4b7);
-  outline-offset: 2px;
-}
-
-.p2n-pdf-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 10px 20px;
-  background: var(--card, #ffffff);
-  border-bottom: 1.5px solid var(--line-soft, #eee9df);
-}
-.p2n-pdf-status {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1 1 240px;
-  min-width: 0;
-  font: 600 0.84rem/1.3 var(--font-body, 'Nunito', system-ui, sans-serif);
-  color: var(--ink-2, #475467);
-}
-.p2n-pdf-progress {
-  width: 96px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--line-soft, #eee9df);
-  overflow: hidden;
-  flex: none;
-}
-.p2n-pdf-progress > span {
-  display: block;
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: var(--teal-600, #137568);
-  transition: width 180ms ease-out;
-}
-.p2n-pdf-controls {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.p2n-pdf-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1.5px solid var(--line, #e4dfd5);
-  border-radius: 12px;
-  background: var(--paper, #faf7f0);
-  color: var(--ink-2, #475467);
-  font: 700 0.82rem/1 var(--font-body, 'Nunito', system-ui, sans-serif);
-  cursor: pointer;
-  user-select: none;
-}
-.p2n-pdf-toggle input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--teal-600, #137568);
-  margin: 0;
-}
-.p2n-pdf-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 14px;
-  font: 700 0.88rem/1 var(--font-display, 'Fredoka', system-ui, sans-serif);
-  cursor: pointer;
-  white-space: nowrap;
-}
-.p2n-pdf-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.p2n-pdf-btn--primary {
-  border: 2px solid var(--teal-700, #0d594f);
-  background: var(--teal-600, #137568);
-  color: #ffffff;
-  box-shadow: 0 3px 0 var(--teal-700, #0d594f);
-}
-.p2n-pdf-btn--primary:hover:not(:disabled) {
-  background: var(--teal-700, #0d594f);
-}
-.p2n-pdf-btn--primary:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: none;
-}
-.p2n-pdf-btn--secondary {
-  border: 2px solid var(--line, #e4dfd5);
-  background: var(--card, #ffffff);
-  color: var(--ink, #1b2430);
-  box-shadow: 0 2px 0 var(--line, #e4dfd5);
-}
-.p2n-pdf-btn--secondary:hover:not(:disabled) {
-  border-color: var(--teal-300, #72c4b7);
-  background: var(--teal-50, #edf7f5);
-}
-
-.p2n-pdf-stage {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 16px 20px 20px;
-  background: #ece7dc;
-}
-.p2n-pdf-preview-frame {
-  flex: 1 1 auto;
-  width: 100%;
-  height: 100%;
-  border: 1px solid #d7d0c3;
-  border-radius: 14px;
-  background: #ffffff;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
-}
-
-.p2n-pdf-offscreen {
-  position: fixed;
-  left: -12000px;
+/* Keep the former chevron gutter in the link's layout. Downloads are siblings,
+   so neither their height nor their hit areas change the lesson's text flow. */
+.p2n-cc-wrap { position: relative; display: grid; min-width: 0; }
+.p2n-cc-wrap .chapter-gutter { visibility: hidden; }
+.p2n-cc-wrap .p2n-label { position: relative; }
+.p2n-cc-wrap .p2n-cc-go {
+  position: absolute;
   top: 0;
-  width: 820px;
-  height: 960px;
-  border: 0;
-  opacity: 0;
-  pointer-events: none;
-  visibility: visible;
+  width: 1em;
+  height: 1em;
+  margin-inline-start: var(--space-1);
+  color: currentColor;
 }
-
-@media (max-width: 600px) {
-  .p2n-chapter-pdf-card {
-    padding: 14px;
-    gap: 12px;
-  }
-  .p2n-pdf-trigger {
-    width: 100%;
-  }
-  .p2n-pdf-backdrop {
-    padding: 8px;
-    align-items: flex-end;
-  }
-  .p2n-pdf-dialog {
-    height: min(92dvh, 780px);
-    border-radius: 20px 20px 14px 14px;
-  }
-  .p2n-pdf-head {
-    padding: 14px;
-  }
-  .p2n-pdf-head h2 {
-    font-size: 1.06rem;
-  }
-  .p2n-pdf-bar {
-    padding: 10px 14px;
-  }
-  .p2n-pdf-controls {
-    width: 100%;
-  }
-  .p2n-pdf-btn--primary {
-    flex: 1 1 auto;
-  }
-  .p2n-pdf-stage {
-    padding: 10px;
-  }
+.p2n-cc-wrap .chapter-downloads {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  flex-direction: column;
+  gap: var(--space-1);
 }
-
+.p2n-cc-wrap .chapter-downloads a {
+  justify-content: center;
+  width: var(--hit);
+  padding: 0;
+  color: var(--ink-2);
+  border: none;
+  background: transparent;
+}
+.p2n-cc-wrap .chapter-downloads a:is(:hover, :focus-visible) {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+@media (max-width: 640px) {
+  .p2n-page-frame > .page-tools { float: none; margin: 0 0 var(--space-3); }
+  .chapter-downloads strong { margin-right: auto; }
+  .page-tools .chapter-downloads { display: flex; }
+  .chapter-downloads a { padding-inline: var(--space-2); }
+  .p2n-page-frame .chapter-downloads svg { display: none; }
+}
+@media (max-width: 374px) {
+  .chapter-downloads strong { width: 100%; }
+  .p2n-page-frame .chapter-downloads a { flex: 1; justify-content: center; white-space: nowrap; }
+}
 @media print {
-  .p2n-chapter-pdf-card,
-  .p2n-cc-pdf,
-  .p2n-pdf-backdrop,
-  .p2n-pdf-offscreen {
-    display: none !important;
-  }
+  .chapter-legend, .chapter-downloads { display: none; }
 }

@@ -15,6 +15,30 @@ COPY paper2notes/scripts/build/fetch-public-crops.mjs paper2notes/scripts/build/
 RUN node scripts/build/fetch-public-crops.mjs --verify-only --repo-root /site --notes-dir /site/notes
 RUN node scripts/build-books.mjs
 
+# Only the static chapter editions leave this build stage. The compiler runs
+# on local lessons and library files; neither question crops nor accounts are inputs.
+FROM python:3.12-slim-bookworm AS chapter-pdfs
+WORKDIR /build
+COPY paper2notes/print/requirements.txt ./print/
+RUN pip install --no-cache-dir -r print/requirements.txt && \
+    python -m playwright install --with-deps --only-shell chromium && \
+    apt-get update && apt-get install -y --no-install-recommends curl xz-utils && \
+    rm -rf /var/lib/apt/lists/*
+RUN case "$(uname -m)" in \
+      x86_64) hash=99816d2982de08d2b091bac56b59b2faa523a10e1378ad3cdd68e35b8eb74b3d ;; \
+      aarch64) hash=3ad461772773256021ff38a0db3acf85f3ecdb00b93606a32f8c5ae043f6c62b ;; \
+      *) exit 1 ;; esac && \
+    dist="typst-$(uname -m)-unknown-linux-musl" && \
+    curl -fsSL "https://github.com/typst/typst/releases/download/v0.14.0/$dist.tar.xz" -o /tmp/typst.tar.xz && \
+    echo "$hash  /tmp/typst.tar.xz" | sha256sum -c - && \
+    tar -xJf /tmp/typst.tar.xz --strip-components=1 -C /usr/local/bin "$dist/typst" && rm /tmp/typst.tar.xz
+COPY paper2notes/print/ ./print/
+COPY --from=book-layout /site/notes/ ./notes/
+RUN python print/publish.py
+
+FROM scratch AS chapter-cache
+COPY --from=chapter-pdfs /build/print/.cache/ /
+
 # The canonical teaching-reference store requires the monorepo build context.
 # Publish from the compiled pages so the served source text matches the hashes.
 FROM python:3.12-alpine AS passages
@@ -29,6 +53,7 @@ FROM nginxinc/nginx-unprivileged:stable-alpine
 COPY paper2notes/deploy/cloudrun/nginx.conf /etc/nginx/conf.d/default.conf
 # .dockerignore (at repo root) keeps paper2notes/notes/_source and _local out of the image.
 COPY --from=book-layout /site/notes/ /usr/share/nginx/html/
+COPY --from=chapter-pdfs /build/notes/chapters/ /usr/share/nginx/html/chapters/
 COPY --from=passages /build/passages.json /usr/share/nginx/html/question-notes/passages.json
 # Direct builds from the repository root need a footer too. deploy.sh already injects
 # before build and passes --build-arg GIT_COMMIT; this is the fallback. A footer whose

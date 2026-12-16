@@ -4,6 +4,9 @@
 *
 !paper2notes/notes/
 !paper2notes/layout/
+!paper2notes/print/
+paper2notes/print/__pycache__/
+paper2notes/notes/chapters/
 !paper2notes/assets/public-crops.manifest.json
 !paper2notes/scripts/build-books.mjs
 !paper2notes/scripts/publish-notes-passages.py

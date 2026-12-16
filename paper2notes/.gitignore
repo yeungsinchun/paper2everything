@@ -35,3 +35,7 @@ notes/_source/**/_scratch/
 # Audit harness outputs (contain QB stems/cropped images — never commit)
 .audit/
 .audit-cache/
+
+# Print-ready editions and the publisher’s private dependency index
+notes/chapters/
+print/.cache/
