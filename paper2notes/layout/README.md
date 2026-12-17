@@ -173,7 +173,8 @@ Every book route loads `css/chapter-pdf.css`. The compiler replaces the old sing
 On overviews, the plain page downloads notes only and the checked page adds a final key. Both sit beside the chapter link, which still sets the tile height.
 Maps, complete chapters, sections and summaries label the two choices in text. The links work without JavaScript once the PDFs are built.
 Use `node --test paper2notes/scripts/chapter-pdf.test.mjs` to check the edition targets across all routes.
-With a book overview open in `chrome-devtools-axi`, run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 to check icon placement and touch targets.
+Run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 on a book overview and a lesson.
+The overview check measures the side-by-side icons against text and touch targets. The lesson check verifies the two edition labels and, on phones, that topic links fit without sideways scrolling.
 The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
 Book 2 keeps its existing complete chapter structure.

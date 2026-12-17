@@ -208,11 +208,11 @@ export function loadLayout(root = layoutDir) {
 }
 export const defaultFooter = Object.freeze({ commit: 'local', subject: '' });
 const editions = [
-  { suffix: '', label: 'Notes only', mark: 'M8 12h8M8 16h6' },
-  { suffix: '-with-key', label: 'With answer key', mark: 'M8 14l2.6 2.6L16.5 11' },
+  { suffix: '', label: 'Notes only', mark: 'M8 8h2M8 12h8M8 16h6' },
+  { suffix: '-with-key', label: 'With answer key', mark: 'M8 14l2.8 2.8L16 11.6' },
 ];
 function pageIcon(mark) {
-  return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H5v20h14V7L14 2ZM14 2v5h5M8 8h2${mark}"/></svg>`;
+  return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v4a2 2 0 0 0 2 2h4${mark}"/></svg>`;
 }
 function chapterDownloads(chapter, root, iconsOnly = false) {
   const links = editions.map(({ suffix, label, mark }) => {
@@ -221,7 +221,7 @@ function chapterDownloads(chapter, root, iconsOnly = false) {
     const text = iconsOnly ? '' : label;
     return `<a href="${root}chapters/${file}" download="${file}" aria-label="${name}" title="${name}">${pageIcon(mark)}${text}</a>`;
   });
-  return `<span class="chapter-downloads">${iconsOnly ? '' : '<strong>Chapter PDF</strong>'}${links.join('')}</span>`;
+  return `<span class="chapter-downloads">${links.join('')}</span>`;
 }
 function chapterTile(link, chapter, root) {
   const arrow = '<span class="p2n-icon p2n-cc-go" data-ic="chevron-right" aria-hidden="true"></span>';

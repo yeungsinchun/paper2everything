@@ -41,7 +41,7 @@ node paper2notes/scripts/checks/ci-check.mjs
 Run these commands from the repository root.
 Commit the source, generated HTML and any updated JSON outputs together.
 `build-books.mjs --check` rejects stale outputs and published book routes without sources.
-For the two **Chapter PDF** downloads, [run the print build](print/README.md) after generating HTML. The Node compiler alone does not generate the files.
+For the **Notes only** and **With answer key** downloads, [run the print build](print/README.md) after generating HTML. The Node compiler alone does not generate the files.
 Serve `notes/` over HTTP for [practice and its question images](../docs/public-crops-gcs.md#local-developer-preview).
 Both `deploy.sh` and the Docker build compile the layout before deployment.
 The deploy workflow also responds to changes in layout sources and the compiler.

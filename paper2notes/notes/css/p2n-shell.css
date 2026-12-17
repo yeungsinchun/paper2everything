@@ -383,7 +383,7 @@ a{text-decoration:none}
   outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
-/* Keep keyboard focus visible inside the scrolling chip strips. */
+/* Keep keyboard focus inside the link, including in desktop scrolling strips. */
 .p2n-page-frame :is(.idea-nav, .idea-chips) > a:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: -4px;
@@ -401,22 +401,54 @@ a{text-decoration:none}
 .p2n-page-frame:has(:is(.idea-jump, .idea-nav, .idea-chips)) section[id] {
   scroll-margin-top: calc(var(--notes-topbar-height) + var(--space-3));
 }
-/* Book 7 keeps its nav sticky at every width; Books 1 and 8 on desktop. */
-.p2n-top[data-book="book7"] ~ .p2n-page-frame:has(.idea-nav) section[id] {
-  scroll-margin-top: calc(var(--notes-topbar-height) + var(--notes-topbar-height) + var(--space-2));
-}
 @media (min-width: 621px) {
-  .p2n-top:is([data-book="book1"], [data-book="book8"]) ~ .p2n-page-frame:has(:is(.idea-nav, .idea-chips)) section[id] {
+  .p2n-top:is([data-book="book1"], [data-book="book7"], [data-book="book8"]) ~ .p2n-page-frame:has(:is(.idea-nav, .idea-chips)) section[id] {
     scroll-margin-top: calc(var(--notes-topbar-height) + var(--notes-topbar-height) + var(--space-2));
   }
 }
 
 @media (max-width: 620px) {
   .p2n-page-frame h1 { font-size: var(--text-2xl); }
-  /* Keep the existing export floated beside the kicker, never beside the
-     enlarged title. Reserve one spacing unit between button and heading. */
   .p2n-page-frame > .page-tools { margin-bottom: var(--space-2); }
   .p2n-page-frame > .page-tools ~ h1 { clear: both; }
+}
+/* Only these books have a scrolling topic strip. A multi-row index should
+   scroll away with the introduction instead of covering the selected idea. */
+@media screen and (max-width: 620px) {
+  :is(.p2n-page-frame .idea-nav, [data-book="book8"] ~ .p2n-page-frame .idea-chips) {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+    border: none;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :is(.p2n-page-frame .idea-nav, [data-book="book8"] ~ .p2n-page-frame .idea-chips) > a {
+    justify-content: flex-start;
+    padding: 6px var(--space-2);
+    border-radius: var(--radius-md);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  :is(.p2n-page-frame .idea-nav, [data-book="book8"] ~ .p2n-page-frame .idea-chips) > a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  :is(.p2n-page-frame .idea-nav, [data-book="book8"] ~ .p2n-page-frame .idea-chips) > a > b {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-sm);
+    background: var(--brand-soft);
+    color: var(--brand-strong);
+    font: 700 var(--text-xs)/1 var(--font-mono);
+  }
 }
 @media print {
   .p2n-page-frame .idea-jump { display: none; }

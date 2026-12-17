@@ -16,7 +16,7 @@ python paper2notes/print/publish.py
 python -m http.server --directory paper2notes/notes 8000
 ```
 
-Open `/book2/`. The upper page icon downloads Chapter 1 without solutions; the lower, checked page downloads it with a final key. Each chapter has its own pair. Maps, sections, summaries and complete chapters label the same downloads in text. No student-side print dialog, API key, question crops or language model is required.
+Open `/book2/`. On Chapter 1, the left page icon downloads the notes without solutions; the checked page on the right adds a final key. Each chapter has its own pair. Maps, sections, summaries and complete chapters label the same downloads in text. No student-side print dialog, API key, question crops or language model is required.
 
 ## Inputs and outputs
 
