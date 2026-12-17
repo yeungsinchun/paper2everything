@@ -1,13 +1,12 @@
 @import url('question-browser.css');
 
-.practice-link{justify-self:start;display:inline-flex;align-items:center;min-height:var(--hit);font-weight:800;color:var(--brand-strong)}
-/* Reserve the anchor position while the catalog loads, even for a short index. */
-.book-practice{min-height:calc(100svh - 72px);padding-top:20px;border-top:2px solid var(--line);scroll-margin-top:72px}
 .practice-group summary::-webkit-details-marker{display:none}
 [popovertarget="practice-books"]::after{content:'';display:inline-block;width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
-#practice-books{margin:auto;min-width:180px;max-height:65vh;overflow:auto;padding:8px;border:2px solid var(--line);border-radius:var(--radius-md);background:var(--card);box-shadow:var(--shadow-pop)}
-#practice-books:popover-open{display:grid}
-#practice-books a{justify-content:flex-start}
+#practice-books{margin:auto;width:min(320px, 100vw - 24px);max-height:80dvh;overflow:auto;padding:14px;border:2px solid var(--line);border-radius:var(--radius-lg);background:var(--card);box-shadow:var(--shadow-pop)}
+#practice-books strong{display:block;margin:0 0 8px;color:var(--ink-2);font:800 var(--text-sm)/1.3 var(--font-body)}
+#practice-books div+strong{margin-top:16px}
+#practice-books div{display:grid;grid-template-columns:repeat(5,minmax(var(--hit),1fr));gap:6px}
+#practice-books a{border:2px solid var(--line);box-shadow:var(--edge);font-size:var(--text-md);height:var(--hit)}
 #practice-books a[aria-current]{background:var(--brand);color:#fff}
 .browse-actions .p2n-num{font-size:13px;margin-inline:6px}
 #practice-status,#practice-count,.practice-meta{margin:0;color:var(--ink-2);font:600 var(--text-sm)/1.4 var(--font-body)}
@@ -57,7 +56,6 @@
   .practice-card:not(.practice-group){padding:14px}
 }
 @media(max-width:670px){
-  .book-practice{padding-top:16px}
   .book-practice .browse-actions :is(a,button){font-size:15px;padding-inline:4px}
   .browse-actions .p2n-num{margin-inline:4px;font-size:12px}
   .practice-group strong{font-size:17px}
@@ -69,4 +67,3 @@
 @media(max-width:370px){
   .practice-group summary{flex-wrap:wrap}
 }
-@media print{.practice-link,.book-practice{display:none!important}}

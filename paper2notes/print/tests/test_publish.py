@@ -49,7 +49,13 @@ class ChapterEditions(unittest.TestCase):
                 self.assertNotIn('2015 MC Q4', body)
                 self.assertNotIn('Distance is the path:', body)
                 self.assertEqual(re.findall(r'\bQ(\d+)\b', body), ['1', '2', '3', '4'])
+            # The static answer must compare the two measures, not flatten the
+            # working into prose or carry browser navigation into the PDF.
+            self.assertIn('Quantity Working', key)
             self.assertIn('Distance is the path:', key)
+            self.assertIn('Divide the displacement by time:', key)
+            self.assertNotIn('Step by step', key)
+            self.assertNotIn('Quantity Working', plain)
             self.assertEqual(re.findall(r'\bQ(\d+) ([A-D])\b', key), [('1', 'B'), ('2', 'C'), ('3', 'B'), ('4', 'B')])
             second = output / (SECOND.replace('/', '-') + '.pdf')
             other = second.read_bytes()

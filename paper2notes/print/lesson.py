@@ -103,6 +103,30 @@ def figure(tag):
     return block('figure', tag, images=images, label=label, caption=description, notes=more, extras=extras)
 
 
+def solution(tag, answer, correct=''):
+    body = tag.select_one('.explain, .model')
+    if not text(body):
+        raise ValueError(f'Missing explanation: {tag["id"]}')
+    grid = body.select_one(':scope > table')
+    note = body.select_one(':scope > .note')
+    comparison = table(grid.extract()) if grid else None
+    aside = text(note.extract()) if note else ''
+    steps = []
+    for el in body.find_all(recursive=False):
+        if has(el, 'reason-steps'):
+            steps.extend(map(text, el.select(':scope > [data-step]')))
+        elif el.name == 'ol':
+            steps.extend(map(text, el.find_all('li', recursive=False)))
+        else:
+            steps.append(text(el))
+    if ''.join(steps).replace(' ', '') != text(body).replace(' ', ''):
+        raise ValueError(f'Unwrapped explanation: {tag["id"]}')
+    if answer and steps:
+        prefix = re.escape(answer) + r'\s*(?:[.:]|—)\s+'
+        steps[0] = re.sub('^' + prefix, '', steps[0])
+    return dict(id=tag['id'], answer=answer, correct=correct, steps=steps, comparison=comparison, note=aside)
+
+
 class Chapter:
     def __init__(self, book, chapter):
         self.notes = dict(book=book['label'], subject=book['title'], title=chapter['title'],
@@ -157,11 +181,10 @@ class Chapter:
                 answer = item['data-answer']
                 if answer not in ('true', 'false'):
                     raise ValueError(f'Invalid truth value: {item["id"]}')
-                why = text(item.select_one('.explain, .model'))
+                solutions.append(solution(item, answer.title()))
                 remove(item, 'button, .explain, .model, .feedback')
                 prompt = re.sub(r'^\([a-z]\)\s*', '', text(item.extract()))
                 items.append(dict(id=item['id'], prompt=prompt))
-                solutions.append(dict(id=item['id'], answer=answer.title(), why=why, correct=''))
         elif kind in ('mc', 'sa'):
             answer = ''
             correct = ''
@@ -171,16 +194,11 @@ class Chapter:
                 correct = dict(options)[answer]
                 if len(dict(options)) != len(options) or not correct:
                     raise ValueError(f'Invalid choices: {tag["id"]}')
-            why = text(tag.select_one('.explain, .model'))
-            solutions.append(dict(id=tag['id'], answer=answer, correct=correct, why=why))
+            solutions.append(solution(tag, answer, correct))
         else:
             raise ValueError(f'Unknown check type: {kind}')
-        if not solutions or any(not s['why'] for s in solutions):
-            raise ValueError(f'Missing explanation: {tag["id"]}')
-        for solution in solutions:
-            if solution['answer']:
-                prefix = re.escape(solution['answer']) + r'\s*(?:[.:]|—)\s+'
-                solution['why'] = re.sub('^' + prefix, '', solution['why'])
+        if not solutions:
+            raise ValueError(f'Missing solutions: {tag["id"]}')
         self.key.append(dict(n=n, id=tag['id'], section=self.notes['sections'][-1]['id'], solutions=solutions))
         remove(tag, '.feedback, .explain, .model, .choices, button[data-reveal]')
         prompt = self.children(tag)

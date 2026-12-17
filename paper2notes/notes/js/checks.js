@@ -133,6 +133,58 @@
     });
   }
 
+  function initReasoning() {
+    $all('.check .model, .check .explain').forEach(function (answer) {
+      if (answer.closest('[data-quiz], #quiz')) return;
+      var rows = $all(':scope > .reason-steps > [data-step], :scope > ol > li, :scope > .reason-table > tbody > tr, :scope > .eq', answer);
+      var figure = answer.closest('.idea')?.querySelectorAll('figure.fig[id]');
+      var label = figure?.length === 1 && $('figcaption b', figure[0])?.textContent.trim();
+      if (rows.length < 2 && !label) return;
+      var tools = document.createElement('div');
+      tools.className = 'reason-tools';
+      if (rows.length > 1) {
+        var step = -1;
+        var note = $(':scope > .note', answer);
+        var headers = $all('thead th', answer);
+        rows.forEach(function (row, i) {
+          if (row.tagName === 'LI') row.value = i + 1;
+          $all('td', row).forEach(function (cell) {
+            cell.dataset.heading = headers[cell.cellIndex].textContent;
+          });
+        });
+        tools.innerHTML = '<button type="button" aria-pressed="false">Step by step</button>' +
+          '<button type="button" hidden>Back</button><span role="status"></span>' +
+          '<button type="button" data-next hidden>Next</button>';
+        var [mode, back, status, next] = tools.children;
+        function display(i) {
+          step = i;
+          var all = step < 0;
+          rows.forEach(function (row, j) { row.hidden = !all && j !== step; });
+          if (note) note.hidden = !all && step !== rows.length - 1;
+          mode.setAttribute('aria-pressed', String(!all));
+          mode.textContent = all ? 'Step by step' : 'Show all';
+          back.hidden = next.hidden = all;
+          back.disabled = step === 0;
+          next.disabled = step === rows.length - 1;
+          status.textContent = all ? '' : (step + 1) + ' / ' + rows.length;
+        }
+        mode.addEventListener('click', function () { display(step < 0 ? 0 : -1); });
+        back.addEventListener('click', function () { display(step - 1); });
+        next.addEventListener('click', function () { display(step + 1); });
+        if (rows.length > 2) display(0);
+      }
+      // Only a single illustration in this idea is unambiguous. Jump to its
+      // live controls rather than copying a canvas without its animation state.
+      if (label) {
+        var link = document.createElement('a');
+        link.textContent = 'View ' + (/^Fig\.?\s*\d+(?:\.\d+)*[a-z]?$/i.test(label) ? label : 'figure');
+        link.href = '#' + figure[0].id;
+        tools.append(link);
+      }
+      answer.prepend(tools);
+    });
+  }
+
   function numberChecks() {
     var n = 0;
     $all(".check").forEach(function (box) {
@@ -498,6 +550,7 @@
     initMc();
     initTf();
     initReveals();
+    initReasoning();
     initQuizDecks();
     initNotesExport();
     // Keep the shared deck controls independent from the optional explanation module.

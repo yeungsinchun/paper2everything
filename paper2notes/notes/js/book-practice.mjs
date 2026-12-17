@@ -243,7 +243,7 @@ async function init() {
     byId('tools').hidden = false;
     update();
   } catch (error) {
-    byId('status').textContent = 'Questions could not load. Reload this page to try again. The chapter notes remain available above.';
+    byId('status').textContent = 'Questions could not load. Reload this page to try again. Use the contents link to return to the notes.';
     console.error('Book practice:', error);
   }
 }

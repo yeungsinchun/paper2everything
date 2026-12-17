@@ -1,6 +1,6 @@
 /* Path picker (fzf-like scope chooser) for Paper2Notes book pages.
  *
- * Design B "Choose each level": open from the mobile ellipsis or with Cmd+/ on
+ * Design B "Choose each level": open from the mobile book and chapter path or with Cmd+/ on
  * macOS and Ctrl+/ on Windows. Type to filter the selected scope, choose an
  * ancestor to widen the scope, browse children to narrow it, and search within
  * the chosen scope. Selections navigate to real book/chapter/section routes.
@@ -188,7 +188,7 @@
     var resultsEl = picker.querySelector('.p2n-picker-results');
 
     var crumbMenu = document.querySelector('.p2n-crumb-collapsed .p2n-crumb-menu');
-    var ellipsisSummary = crumbMenu ? crumbMenu.querySelector('summary') : null;
+    var pathSummary = crumbMenu ? crumbMenu.querySelector('summary') : null;
 
     function currentPathText() {
       return index.chainOf(current.id).map(function (n) { return n.label; }).join(' \u203A ');
@@ -271,7 +271,7 @@
     }
 
     function restoreOpener() {
-      var target = opener && opener.isConnected ? opener : ellipsisSummary;
+      var target = opener && opener.isConnected ? opener : pathSummary;
       if (target && target.focus) target.focus();
     }
 
@@ -302,12 +302,12 @@
     function focusForward() {
       var main = document.querySelector('main');
       var first = main ? main.querySelector('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') : null;
-      var target = first || (opener && opener.isConnected ? opener : ellipsisSummary);
+      var target = first || (opener && opener.isConnected ? opener : pathSummary);
       if (target && target.focus) target.focus();
     }
 
-    if (ellipsisSummary) {
-      ellipsisSummary.addEventListener('click', function (e) {
+    if (pathSummary) {
+      pathSummary.addEventListener('click', function (e) {
         e.preventDefault();
         if (crumbMenu && crumbMenu.hasAttribute('open')) crumbMenu.removeAttribute('open');
         open(e.currentTarget);

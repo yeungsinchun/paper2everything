@@ -1,4 +1,4 @@
-/* The bank and overview use the same controls, inside the site's own page frame. */
+/* The bank and category browser use the same controls, inside the site's own page frame. */
 .browse{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-content:start;color:var(--ink);overflow-wrap:anywhere}
 .browse [hidden],.browse-chips:empty,.browse-pager:empty{display:none!important}
 .browse-heading,.browse-actions,.browse-chips,.browse-pager{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
@@ -21,7 +21,7 @@
 .browse :is(button,select,input[type="search"],.browse-actions a,summary):not(:disabled):hover{background:var(--teal-50);border-color:var(--teal-300);color:var(--brand-strong)}
 .browse button:not(:disabled):active{transform:translateY(3px);box-shadow:none}
 .browse button:disabled{cursor:default;opacity:.45}
-.browse :is(button,a,select,input,summary,[tabindex]):focus-visible,.practice-link:focus-visible{outline:3px solid var(--teal-300);outline-offset:2px}
+.browse :is(button,a,select,input,summary,[tabindex]):focus-visible{outline:3px solid var(--teal-300);outline-offset:2px}
 .browse :is(button,a,select,input,summary,[tabindex]){scroll-margin-top:80px}
 .browse-chips button:not(.browse-flat){max-width:100%;overflow-wrap:anywhere;border:1px solid var(--teal-300);background:var(--brand-soft);color:var(--brand-strong);border-radius:var(--radius-pill);font-size:var(--text-sm);box-shadow:none}
 .browse-pager{justify-content:center;gap:14px}

@@ -16,9 +16,9 @@ const bank = await page.eval(() => {
     return { year, chips };
   });
 });
-await page.open(`${origin}/book1/#practice`);
+await page.open(`${origin}/qb/book1.html`);
 await page.wait('#practice-categories [data-type="mc"]');
-const overview = await page.eval(async () => {
+const categories = await page.eval(async () => {
   document.querySelector('#practice-categories [data-type="mc"]').click();
   const paper = document.querySelector('#practice-year');
   const results = [];
@@ -31,12 +31,19 @@ const overview = await page.eval(async () => {
     paper.dispatchEvent(new Event('change'));
     const card = document.querySelector(`.practice-card img[src$="/${year}_q1.webp"]`).closest('article');
     card.scrollIntoView();
-    await card.querySelector('img').decode();
+    // decode() may reject before the lazy image enters the viewport. Check
+    // the same load that reveals the answer, including a cached completion.
+    const image = card.querySelector('img');
+    if (!image.complete) await new Promise((resolve, reject) => {
+      image.addEventListener('load', resolve, { once: true });
+      image.addEventListener('error', () => reject(Error(`Missing ${year} Q1 scan`)), { once: true });
+    });
+    await image.decode();
     card.querySelector('summary').click();
     const answer = card.querySelector('.practice-answer p');
-    if (!answer.checkVisibility() || answer.innerText !== expected) throw new Error(`${year} Q1 overview: ${answer.innerText}`);
+    if (!answer.checkVisibility() || answer.innerText !== expected) throw new Error(`${year} Q1 category view: ${answer.innerText}`);
     results.push({ year, option: answer.innerText });
   }
   return { width: innerWidth, height: innerHeight, results };
 });
-console.log(JSON.stringify({ bank, overview }));
+console.log(JSON.stringify({ bank, categories }));

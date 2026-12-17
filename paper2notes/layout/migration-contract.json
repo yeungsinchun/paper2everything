@@ -1095,7 +1095,7 @@
     },
     "book2/ch01-position-and-displacement/index.html": {
       "type": "chapter",
-      "contentSha256": "9486b361af07d532f0e57d3e8b6f380297783f2f126cea366a5b09c91c49206f",
+      "contentSha256": "690d98af2bc1d94b11c5f9b11fe67a07a4905ac75c7f035d0a3283e7fcdebbd2",
       "ids": [
         "ch--lo-1",
         "distance-vs-displacement",
@@ -1139,7 +1139,7 @@
         "js/diagrams3d.js"
       ],
       "scriptsSha256": "2bbf8b88f30ec55fc78caf447d3e114fe86dbabe273de9e7c5f57ee1e62eb7fe",
-      "normalizedContentSha256": "2565ca890162480cc05d760aee79c556ca834acfc49b697addf99dffded09ec0",
+      "normalizedContentSha256": "481c07e10235dd50f31ab52082fce2c0b1c91957a1f3cf2987384c760b989f46",
       "normalizedScriptsSha256": "673eded6a1c5e79eb58333689d365910aea6c10706c78a66782c2433b6188bf3",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -5327,7 +5327,7 @@
     },
     "book5/ch01-radiation-and-radioactivity/25-3.html": {
       "type": "section",
-      "contentSha256": "5863d77dad267fed7d454b36c0dd3a7d85eae91c7895b5b3870adf317ac9aba9",
+      "contentSha256": "00be40d75b62c992782248f734723e6e834f8e0ae00e1621fdab31851421725f",
       "ids": [
         "ion-pair",
         "ion-pair-fig-1",
@@ -5448,7 +5448,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "ca3e39270a28285e168241c2680c31cba6499842b9523e6611da73ca67070eb8",
+      "normalizedContentSha256": "0c692537f65cf9e8ff74fbb6992f762316d3753b14bd59800932b45adb15f7b2",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",

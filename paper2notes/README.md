@@ -47,7 +47,7 @@ Both `deploy.sh` and the Docker build compile the layout before deployment.
 The deploy workflow also responds to changes in layout sources and the compiler.
 Deployment still owns commit-footer values; rebuilding preserves those values.
 
-The migration covers 195 routes across Books 1–9.
+The migration covers 195 routes across Books 1–9. The compiler also builds a separate `qb/bookN.html` category browser for each book.
 Book 2 keeps its overview and ten complete chapter pages.
 Other books keep their existing maps, section pages, summaries, and lesson-local subsections.
 `layout/migration-contract.json` records the starting routes, lesson hashes, script hashes, anchors, and lesson links from `36d17fac`.
@@ -69,11 +69,12 @@ Link shared styles, scripts, and vendored libraries unless the [layout guide](la
 | `css/notes.css` | Design-system tokens, page frame, top bar and nav, sections, figures and stages, HUD labels, `.def` `.tip` `.eq` `.worked`, `table.notes`, concept checks, DSE quiz decks, chapter cards, traps, formula sheet, learning primitives (`.p2n-defs`, `.p2n-formula`, `.p2n-compare`, readouts, `.fig-frame`, `.scene-toolbar`), print and reduced-motion rules |
 | `js/checks.js` | MC, true/false and Show answer checks; DSE decks (Prev/Next, A to D grading, PDF links); fallback notes print |
 | `css/chapter-pdf.css` | Shared icon legend and direct downloads for the notes-only and final-key editions of each chapter |
-| `js/book-practice*.mjs`, `css/book-practice.css`, `css/question-browser.css` | [Practice by category](../README.md#practice-by-category) on book overviews and shared question bank controls |
+| `js/book-practice*.mjs`, `css/book-practice.css`, `css/question-browser.css` | [Practice by category](../README.md#practice-by-category) on dedicated book pages and shared question bank controls |
 | `js/question-notes.mjs`, `css/question-notes.css` | [Explain with notes](../docs/QUESTION_NOTES.md) on question cards and chapter slides. Follow the [preview steps](../README.md#quick-start). |
 | `js/math.js` | KaTeX auto-render with `\(...\)`, `\[...\]` and `$$...$$` (a single `$` is not maths) |
 | `js/scene-kit.js` | `window.P2NScene` three.js helpers: `stage`, `placeHud`, `projectXY`, `wavyArrow`, `ball`, `box`, `axes`, `curveLine` |
-| `js/path-picker.js` | fzf-like path picker (scope chooser) opened from the mobile ellipsis or with Cmd+/ on macOS and Ctrl+/ on Windows; reads the generated `js/path-manifest.json` inventory |
+| `js/topic-wheel.js` | Mobile topic menu that keeps the original lesson links available without scripts |
+| `js/path-picker.js` | fzf-like path picker (scope chooser) opened from the mobile book and chapter path or with Cmd+/ on macOS and Ctrl+/ on Windows; reads the generated `js/path-manifest.json` inventory |
 | `vendor/katex/`, `vendor/three/three.min.js` | Vendored KaTeX and three.js |
 
 A book `book<N>/` adds only:

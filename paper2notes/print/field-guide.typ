@@ -73,7 +73,7 @@
 #let comparison(b) = {
   let n = b.rows.first().map(c => c.cols).sum()
   let span = b.rows.flatten().any(c => c.rows > 1 or c.cols > 1)
-  let widths = if n == 3 { (23%, 1fr, 1fr) } else if n == 2 { (36%, 1fr) } else { (1fr,) * n }
+  let widths = if n == 2 and b.rows.first().first().text == "Option" { (16%, 1fr) } else if n == 3 { (23%, 1fr, 1fr) } else if n == 2 { (36%, 1fr) } else { (1fr,) * n }
   let cells(row, head: false) = row.map(c => table.cell(colspan: c.cols, rowspan: c.rows,
     if head or c.strong { bold(rich(c.text), color: if head { teal } else { ink }) } else { rich(c.text) }))
   block(width: 100%, spacing: 6pt, breakable: b.rows.len() > 5 and not span)[
@@ -195,29 +195,34 @@
     else { panic("Unknown block: " + b.kind) }
   }
 }
+#let solution(q, a, i) = {
+  let sub = if q.solutions.len() > 1 { numbering("a", i+1) } else { "" }
+  let correct = if a.correct != "" and not a.steps.at(0, default: "").starts-with(a.correct) { a.correct } else { "" }
+  let short = a.steps.len() == 1 and correct.len() + a.steps.first().len() < 86 and a.comparison == none
+  block(width: 100%, breakable: false, spacing: 9pt, stroke: (top: .55pt + faint), inset: (top: 6pt))[
+    #set text(size: 10.2pt)
+    #set par(leading: 5.5pt)
+    #grid(columns: (55pt, 1fr), column-gutter: 7pt, [
+      #lab("Q" + str(q.n) + sub, size: 9pt, color: slate) #h(2pt) #bold(a.answer, color: rust)
+    ], [
+      #if correct != "" {
+        bold(rich(correct), color: teal)
+        if short { h(6pt) } else { v(4pt) }
+      }
+      #if a.steps.len() > 1 { lines(a.steps, true) } else if a.steps.len() == 1 { rich(a.steps.first()) }
+      #if a.comparison != none { comparison(a.comparison) }
+      #if a.note != "" { v(5pt); text(size: 9.5pt, fill: slate, rich(a.note)) }
+    ])
+  ]
+}
 #let key() = {
   block(width: 100%, sticky: true, stroke: (top: (paint: slate, dash: "dashed", thickness: .65pt)),
-    inset: (top: 6pt), below: 10pt)[
+    inset: (top: 6pt), below: 9pt)[
     #lab("Answer key    /    Quick checks", color: rust, size: 9.8pt) #h(1fr)
     #text(size: 9pt, fill: slate)[Fold here to hide the answers]
   ]
   for q in json("answers.json") {
-    block(width: 100%, breakable: false, spacing: 6pt)[
-      #set text(size: 10pt)
-      #set par(leading: 5pt)
-      #for (i,answer) in q.solutions.enumerate() {
-        let sub = if q.solutions.len() > 1 { numbering("a", i+1) } else { "" }
-        grid(columns: (53pt, 1fr), column-gutter: 6pt, [
-          #lab("Q" + str(q.n) + sub, size: 9pt, color: slate) #h(2pt) #bold(answer.answer, color: rust)
-        ], [
-          #if answer.correct != "" and not answer.why.starts-with(answer.correct) {
-            bold(rich(answer.correct))
-            if answer.correct.len() + answer.why.len() < 78 { h(6pt) } else { v(3pt) }
-          }
-          #rich(answer.why)
-        ])
-      }
-    ]
+    for (i, a) in q.solutions.enumerate() { solution(q, a, i) }
   }
 }
 #let space(held: 0pt) = context {

@@ -8,7 +8,7 @@ It also reads `assets/public-crops.manifest.json` and `notes/qb/data/qb_deployed
 Rebuild after changing any of these inputs. The compiler never writes to `layout/`.
 See the [inventory](#inventory-of-generation-and-publication-paths) for the generated HTML and JSON files.
 The output contains complete HTML and works without JavaScript for navigation and notes.
-The compiler never inserts or hides navigation at browser runtime.
+Native topic links remain in the HTML. On small screens `js/topic-wheel.js` adds a one-handed alternative before hiding the inline strip.
 The compiler inserts the generated-file notice only into generated pages.
 
 Each page starts with JSON metadata inside a `page` comment.
@@ -16,7 +16,7 @@ The metadata names its title and page type.
 The remaining comments delimit four raw HTML slots:
 
 - `head`: book accents, optional chapter styles, KaTeX styles, and page-specific styles.
-- `content`: the main page, including lesson-local subsections and idea links. The compiler adds [Practice by category](#in-book-practice) only to overviews.
+- `content`: the main page, including lesson-local subsections and idea links. Overviews link to [Practice by category](#in-book-practice) with the Question Bank button.
 - `scripts`: scripts after the main page, in their original order.
 - `trailing`: existing comments after the document.
 
@@ -94,18 +94,18 @@ No book has a switch for secondary navigation.
 The top bar shows an inline chevron trail in place of the flat book links.
 The current page is bold text, not a link.
 The trail is path-only: it has no separate Books control and no Question bank control.
-Question bank stays reachable from the landing page card.
+The landing page opens the multi-book question bank. Each book’s **Question Bank** button opens that book’s categories.
 All books links to the landing page, and chapter ancestors link to their chapter index.
-The Book segment is the menu trigger on every page type, including when it is the current page.
+On wide screens the Book segment is the menu trigger on each book page, including when it is the current page.
 Its label is Book N, with no extra word and no down arrow.
 The menu lists every real book index route from `books.json`, including the current book.
 Complete chapters, including Book 2 chapters, end at the chapter level.
 Sections and summaries are leaves, and no chapter or section sibling menu exists.
-At 560px and below, the trail shows its first and last segments.
-The ellipsis disclosure keeps every hidden ancestor route and every book index reachable without JavaScript.
+At 560px and below, the middle of the trail shows the book and, for lessons, its chapter in one disclosure.
+This control keeps every ancestor route and book index reachable without JavaScript.
 The path nav keeps overflow visible, so the Book 6 mobile head slot cannot clip the menus.
 
-A fzf-like path picker opens from the mobile ellipsis or with Cmd+/ on macOS and Ctrl+/ on Windows.
+A fzf-like path picker opens from the mobile book and chapter path or with Cmd+/ on macOS and Ctrl+/ on Windows.
 It starts inside the current chapter, lets a reader choose an ancestor to widen the scope or a child to narrow it, and searches within the chosen scope.
 The picker reads the generated `notes/js/path-manifest.json` inventory, so it can only offer routes the compiler derived from real published pages.
 It never renumbers sections or adds a page level; the existing path-only trail remains the no-JavaScript fallback.
@@ -126,6 +126,7 @@ The arrangement and component files own shared markup outside the main page.
 | --- | --- | --- |
 | `notes/book*/**/*.html` | Static student pages, previously authored with copied shells | Generated output for every published book route |
 | `notes/js/path-manifest.json` | Generated path-picker inventory (one node per book, chapter, section, and summary) | Compiler derives it from real routes; the picker reads it at runtime |
+| `notes/qb/bookN.html` | One Question Bank per book | Generated from `practice.html`, the shared shell and book metadata, outside the lesson manifest |
 | `notes/js/practice-images.json` | Generated list of public question images | The compiler matches images by source and question, not staging flags |
 | `notes/qb/data/electives.json` | Generated catalog for both question bank grids | `scripts/render-elective-practice.mjs` uses the same selections and navigation as the lesson quizzes |
 | `scripts/build-books.mjs` | Book compiler | Generates pages and all three JSON files together. `--check` rejects stale outputs |
@@ -168,13 +169,25 @@ They enumerate actual routes rather than relying on this table.
 They verify source/output parity and one component edit reaching every route.
 They check lesson bytes, script bytes, and links in the source against the migration contract.
 They check anchor IDs in the generated pages against that same contract.
-For overviews, they also expect the IDs from `practice.html` and the [practice stylesheet](#in-book-practice) after the original stylesheets and shared `css/chapter-pdf.css`.
+Overviews contain a link to [practice](#in-book-practice), not its filter IDs or scripts.
 Every book route loads `css/chapter-pdf.css`. The compiler replaces the old single-page print button with two native links to the [chapter editions](../print/README.md).
 On overviews, the plain page downloads notes only and the checked page adds a final key. Both sit beside the chapter link, which still sets the tile height.
-Maps, complete chapters, sections and summaries label the two choices in text. The links work without JavaScript once the PDFs are built.
+Maps, complete chapters, sections and summaries show **PDF** and **PDF + key**, with the full chapter and edition in each accessible name. The links work without JavaScript once the PDFs are built.
 Use `node --test paper2notes/scripts/chapter-pdf.test.mjs` to check the edition targets across all routes.
 Run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 on a book overview and a lesson.
-The overview check measures the side-by-side icons against text and touch targets. The lesson check verifies the two edition labels and, on phones, that topic links fit without sideways scrolling.
+The overview check measures icon placement and checks the Question Bank destination. On phones the lesson check opens and closes the topic fan and verifies its links.
+At 620px or below, tap the bottom-right list button, hover or use Enter. Choose a labelled topic to move to its section. Escape closes the fan.
+
+### Quick-check explanations
+
+Use ordinary paragraphs for short answers, an ordered list for a sequence or a `table.reason-table` with column headers and row headings to compare cases.
+Keep these inside the hidden `.model` or `.explain`, never in the prompt. For longer plain explanations the compiler splits sentences outside math and inline markup. It groups consecutive bold option labels like `<b>A</b>` and `<b>C</b>` into a comparison table.
+The browser offers **Step by step** for multiple rows or equations, **Show all** for comparison and a link back to a single labelled figure in the same idea.
+The keyed edition prints the full steps and tables without controls. The notes-only edition never loads the answer file.
+Run `chrome-devtools-axi run < paper2notes/scripts/check-reasoning.browser.mjs` against a local site at both viewport sizes to check step navigation, figures, comparisons and retries.
+
+### Lesson preservation
+
 The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
 Book 2 keeps its existing complete chapter structure.
@@ -187,12 +200,12 @@ The route-level tests cover all 195 published book routes.
 
 ## In-book practice
 
-Edit `practice.html` for the shared [Practice by category](../../README.md#practice-by-category) section on all nine book overviews.
+Edit `practice.html` for the shared [Practice by category](../../README.md#practice-by-category) view at `notes/qb/book1.html` through `notes/qb/book9.html`.
 The compiler resolves `{{book}}`, `{{label}}`, `{{icon}}`, `{{practiceBooks}}` and `{{bankLinks}}` in this file.
-`{{practiceBooks}}` links to each overview’s `#practice` section and marks the current book.
+`{{practiceBooks}}` groups the numbered book destinations into Core and Electives and marks the current book.
 `{{bankLinks}}` scopes the bank to the book, with separate past-paper and reviewed publisher counts for electives.
-The compiler adds a shortcut under the book title and places practice below the chapter cards.
-Only overviews load `css/book-practice.css` and `js/book-practice.mjs`.
+Existing overview bookmarks ending in `#practice` redirect to the matching page and retain `?source=qb`.
+Only the nine Question Bank category pages load `css/book-practice.css` and `js/book-practice.mjs`.
 The bank and practice share `css/question-browser.css` and `js/book-practice-controls.mjs` for filters and paging.
 The path navigation, lesson decks and `/qb/` selection controls stay independent.
 
@@ -201,7 +214,7 @@ It maps publisher labels and DSE sections independently. Publisher labels E1–E
 Use the publisher bank key for each short chapter title. A publisher chapter can cover several lessons or use a different chapter number.
 DSE questions appear once per relevant book, including books matching a secondary topic.
 Books 6–9 retain their Paper 2 links and separate [elective lesson quizzes](../../docs/elective-exam-practice.md).
-The overview index does not import those quizzes or their publisher images.
+The category browser does not import those quizzes or their publisher images.
 
 See [local preview](../../docs/public-crops-gcs.md#local-developer-preview) for offline builds and how to fetch elective images.
 
@@ -209,11 +222,11 @@ The browser reads publisher metadata from `notes/qb/data/qb_full_index.json`, no
 For books with DSE sections it also reads `dse_mc.json`, `dse_lq.json` and `dse_sections.json` from the same directory.
 The compiler selects only question images from the [approved public assets](../../docs/public-crops-gcs.md#storage-coverage-vs-approved-public-website-build) for `notes/js/practice-images.json`.
 Only deployed publisher banks qualify. For DSE, the compiler prefers question-bank images and uses lesson images when needed.
-Overviews follow the protected-text rules even when images fail to load. They never show item IDs, previews, worked answers or commentary.
+Category pages follow the protected-text rules even when images fail to load. They never show item IDs, previews, worked answers or commentary.
 For Paper 1 multiple choice, `dse_mc.json` reserves `correctOption` and `percentage` for official results from 2012–2025.
 The question bank reads those fields and ignores `derivedOption`. Keep `correctOption` null when no official key exists.
 For papers without official keys, `derivedOption` requires agreement between the answer store and an existing public lesson quiz.
-Only the overview uses this field for [answer labels](../../README.md#practice-by-category) on cards with question images.
+Only the category browser uses this field for [answer labels](../../README.md#practice-by-category) on cards with question images.
 The nginx configuration serves `.mjs` files as JavaScript.
 
 Run `node --test paper2notes/scripts/book-practice.test.mjs paper2notes/scripts/build-books.test.mjs paper2notes/scripts/chapter-presentation.test.mjs`.

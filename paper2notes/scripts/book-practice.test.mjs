@@ -260,15 +260,15 @@ class Element extends EventTarget {
 }
 
 async function openBook(t, book) {
-  const overview = readFileSync(`${notesDir}/${book}/index.html`, 'utf8');
-  const fields = Object.fromEntries([...overview.matchAll(/<(\w+) [^>]*id="practice-([\w-]+)"([^>]*)>/g)]
+  const practice = readFileSync(`${notesDir}/qb/${book}.html`, 'utf8');
+  const fields = Object.fromEntries([...practice.matchAll(/<(\w+) [^>]*id="practice-([\w-]+)"([^>]*)>/g)]
     .map(([, tag, id, attrs]) => [id, Object.assign(new Element(tag), { hidden: /\bhidden\b/.test(attrs) })]));
-  const source = overview.match(/<select id="practice-source">([\s\S]*?)<\/select>/)[1];
+  const source = practice.match(/<select id="practice-source">([\s\S]*?)<\/select>/)[1];
   for (const [, value, textContent] of source.matchAll(/<option value="([^"]*)">([^<]*)<\/option>/g)) {
     fields.source.append(Object.assign(new Element('option'), { value, textContent }));
   }
   for (const field of ['source', 'topic', 'year']) fields[field].parentElement = new Element('div');
-  const root = { dataset: { practiceBook: overview.match(/data-practice-book="([^"]+)"/)[1] }, querySelector: selector => fields[selector.slice('#practice-'.length)] };
+  const root = { dataset: { practiceBook: practice.match(/data-practice-book="([^"]+)"/)[1] }, querySelector: selector => fields[selector.slice('#practice-'.length)] };
   globalThis.document = { location: { search: '' }, querySelector: () => root, createElement: tag => new Element(tag) };
   t.after(() => { delete globalThis.document; });
   t.mock.method(globalThis, 'fetch', async url => ({ ok: true, json: () => JSON.parse(readFileSync(url, 'utf8')) }));
@@ -452,27 +452,29 @@ test('Book 5 opens matching question images, preserves order on pagination and o
   }
 });
 
-test('one shared practice source renders once in each overview, not inside lesson decks', () => {
-  const pages = loadPages(), layout = loadLayout();
-  for (const page of pages) {
+// The Question Bank belongs on its own page, not below chapters or inside a lesson.
+test('each contents button opens that book’s category filters and offers every other book', () => {
+  const layout = loadLayout();
+  for (const page of loadPages()) {
     const rendered = renderPage(page, layout);
-    const occurrences = (rendered.match(/id="practice"/g) ?? []).length;
-    assert.equal(occurrences, page.type === 'overview' ? 1 : 0, page.route);
-    if (page.type !== 'overview') {
-      assert.doesNotMatch(rendered, /book-practice\.(?:mjs|css)|href="#practice"/);
-      continue;
-    }
-    assert.match(rendered, /href="#practice">Practice by category/);
-    assert.doesNotMatch(rendered, /practice-(?:selection|copy|clear|pick)/);
-    const books = [...rendered.matchAll(/href="\.\.\/(book\d+)\/index.html#practice"( aria-current="page")?/g)];
+    assert.doesNotMatch(rendered, /id="practice"|book-practice\.(?:mjs|css)|href="#practice"/, page.route);
+    if (page.type !== 'overview') continue;
+    const book = page.route.split('/')[0];
+    const href = rendered.match(/<a class="practice-link" href="([^"]+)"[^>]*>.*Question Bank<\/a>/)?.[1];
+    assert.ok(href, page.route);
+    const destination = new URL(href, `https://notes.test/${page.route}`);
+    assert.equal(destination.pathname, `/qb/${book}.html`);
+    const bank = readFileSync(`${notesDir}${destination.pathname}`, 'utf8');
+    assert.deepEqual([...bank.matchAll(/data-practice-book="([^"]+)"/g)].map(m => m[1]), [book]);
+    assert.doesNotMatch(bank, /practice-(?:selection|copy|clear|pick)/);
+    const books = [...bank.matchAll(/href="(book\d+)\.html"( aria-current="page")?/g)];
     assert.deepEqual(books.map(match => match[1]), Object.keys(layout.books));
-    assert.deepEqual(books.filter(match => match[2]).map(match => match[1]), [page.route.split('/')[0]]);
-    assert.match(rendered, /aria-label="Books for practice"/);
-    assert.match(rendered, /id="practice-source"/);
-    assert.match(rendered, /id="practice-topic"/);
-    assert.match(rendered, /id="practice-year"/);
-    assert.match(rendered, /type="module" src="\.\.\/js\/book-practice.mjs"/);
+    assert.deepEqual(books.filter(match => match[2]).map(match => match[1]), [book]);
+    assert.match(bank, /aria-label="Books for practice"/);
+    assert.match(bank, /id="practice-source"/);
+    assert.match(bank, /id="practice-topic"/);
+    assert.match(bank, /id="practice-year"/);
+    assert.match(bank, /type="module" src="\.\.\/js\/book-practice.mjs"/);
     assert.ok(existsSync(`${notesDir}/${page.route}`));
   }
-  assert.equal(pages.filter(page => page.type === 'overview').length, 9);
 });

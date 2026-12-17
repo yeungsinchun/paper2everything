@@ -44,7 +44,7 @@ test('one real layout edit rebuilds every route and every book without editing p
     const changed = readFileSync(brandPath, 'utf8').replace('paper<i>2</i>notes', 'paper<i>2</i>notes<span data-layout-edit-proof="edit-once"></span>');
     assert.notEqual(changed, readFileSync(brandPath, 'utf8'));
     writeFileSync(brandPath, changed);
-    assert.equal(checkBooks({ source, output }).errors.length, pages.length);
+    assert.equal(checkBooks({ source, output }).errors.length, pages.length + Object.keys(layout.books).length);
     assert.deepEqual(checkBooks({ source, output, write: true }).errors, []);
     assert.deepEqual(checkBooks({ source, output }).errors, []);
     for (const p of pages) {
@@ -85,16 +85,13 @@ test('migration preserves notes, local idea links, questions, interactions, anch
     assert.equal(hash(normalizeSlot(p.scripts)), c.normalizedScriptsSha256, `${p.route}: scripts changed beyond empty-line whitespace`);
     assert.deepEqual(links(p.content + p.scripts), c.links, p.route);
     const rendered = renderPage(p, layout);
-    const overview = p.type === 'overview';
     const lesson = /^book[6-9]\//.test(p.route) && p.type === 'section'
       ? rendered.replace(electiveQuizzes, '') : rendered;
-    assert.deepEqual(ids(lesson), overview ? [...c.ids, ...ids(layout.practice)] : c.ids, p.route);
+    assert.deepEqual(ids(lesson), c.ids, p.route);
     const base = new URL(p.route, 'https://notes.test/');
     const root = '../'.repeat(p.route.split('/').length - 1);
     const stylesheets = [...rendered.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)"/g)].map(m => new URL(m[1], base).href);
-    const expected = overview
-      ? [...c.stylesheets, `${root}css/chapter-pdf.css`, '../css/book-practice.css']
-      : [...c.stylesheets, `${root}css/chapter-pdf.css`];
+    const expected = [...c.stylesheets, `${root}css/chapter-pdf.css`];
     assert.deepEqual(stylesheets, expected.map(href => new URL(href, base).href), `${p.route}: stylesheet order changed`);
     assert.equal(readFileSync(join(notesDir, p.route), 'utf8'), renderPage(p, layout, footerFrom(readFileSync(join(notesDir, p.route), 'utf8'))));
   }
@@ -202,7 +199,7 @@ test('generated trails expose real ancestors and every book index, never sibling
     const collapsed = trail.match(/<details class="p2n-nav-menu p2n-crumb-menu">[\s\S]*?<\/details>/)?.[0];
     if (p.type === 'overview') assert.equal(collapsed, undefined, p.route);
     else {
-      assert.ok(collapsed, `${p.route}: no ellipsis disclosure`);
+      assert.ok(collapsed, `${p.route}: no breadcrumb disclosure`);
       const leaves = p.type === 'section' || p.type === 'summary' ? [`${book}/${chapter}/index.html`] : [];
       assert.deepEqual([...collapsed.matchAll(/href="([^"]+)"/g)].map(m => toRoute(m[1])).sort(), [...bookRoutes, ...leaves].sort(), p.route);
     }
