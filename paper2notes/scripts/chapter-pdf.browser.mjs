@@ -4,7 +4,19 @@ const result = await page.eval(async () => {
   await document.fonts.ready;
   const fail = problem => { throw new Error(`${location.pathname}: ${problem}`); };
   const hit = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hit'));
-  const cards = document.querySelectorAll('.p2n-cards > *');
+  // Book and section contents use one grid. The chapter PDF belongs to the
+  // chapter as a whole, never to each individual section or summary.
+  const grid = document.querySelector('main > .p2n-cards, main > .toc');
+  if (grid) {
+    const head = document.querySelector('main > .p2n-book-head');
+    if (!head || !head.querySelector('h1') || !grid.querySelector('.p2n-cc')) fail('different contents layout');
+    if (grid.id === 'chapter-sections' && (!head.querySelector('.chapter-downloads') ||
+        grid.querySelector('a[download]') || !grid.lastElementChild.matches('a[href="summary.html"]'))) fail('chapter contents actions');
+    for (const label of grid.querySelectorAll('.p2n-cc-t .p2n-label')) {
+      if (!/^Ch\.\d+\b/.test(label.textContent)) fail(`inconsistent chapter label: ${label.textContent}`);
+    }
+  }
+  const cards = document.querySelectorAll('.p2n-cards > .p2n-cc-wrap');
   if (!cards.length) {
     const tools = document.querySelector('.chapter-downloads');
     const downloads = [...tools.querySelectorAll('a[download]')];

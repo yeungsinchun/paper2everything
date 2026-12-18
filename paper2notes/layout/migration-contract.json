@@ -264,26 +264,27 @@
     },
     "book1/ch01-temperature-and-heat-transfer/index.html": {
       "type": "map",
-      "contentSha256": "63b20142ede7dfe2b849015f5f6295a73ef399ba2cef877b55541a6a688b0fe9",
-      "ids": [],
+      "contentSha256": "d4c0e3253dbb70559f982c38c8eb5c6f56e42590310fd277c80a28ebd646fee9",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book1-ch01-temperature-and-heat-transfer.pdf",
+        "../../chapters/book1-ch01-temperature-and-heat-transfer-with-key.pdf",
         "1-1.html",
         "1-2.html",
         "1-3.html",
         "1-4.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js"
+        "../index.html"
       ],
-      "scriptsSha256": "943665deaa6ff958525690f19747fcdf0fdfd100a241008d2a76746ee3b4309b",
-      "normalizedContentSha256": "5aaea676ff5ef45c5a72d1f8e0f44fe0317f6f45bff0361afcff1f5ec916ef71",
-      "normalizedScriptsSha256": "cb64b390c11ad4d2ef8c93fe6eba61fcc5b3754f61b201b6ce3d139c5ee6fe20",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "4673a52921a77c52e824d587d0ea4911ca516f4a2b63d0f622fbb6c73843e5a6",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book1/ch01-temperature-and-heat-transfer/summary.html": {
@@ -551,25 +552,30 @@
     },
     "book1/ch02-heat-capacity/index.html": {
       "type": "map",
-      "contentSha256": "d9ca8096df58b228ec721759a634e50ffd8b4332398d5fb24a9da3021af02718",
-      "ids": [],
+      "contentSha256": "41e045ff35105ff5b24432131b425413db503b0621cfbc5f0285d72c7c87706b",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book1-ch02-heat-capacity.pdf",
+        "../../chapters/book1-ch02-heat-capacity-with-key.pdf",
         "2-1.html",
         "2-2.html",
         "2-3.html",
         "2-4.html",
         "summary.html",
+        "../index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
-      "scriptsSha256": "943665deaa6ff958525690f19747fcdf0fdfd100a241008d2a76746ee3b4309b",
-      "normalizedContentSha256": "4989a9e23a9de16ac3512a8053b84848ef13a338afc0c1af5204d567bf6b3602",
-      "normalizedScriptsSha256": "cb64b390c11ad4d2ef8c93fe6eba61fcc5b3754f61b201b6ce3d139c5ee6fe20",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "f3737c661c2ff7b4a723932ed28263baaa302a3837d86cde0757761cc650715a",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
+        "../../css/book-layout.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -786,25 +792,26 @@
     },
     "book1/ch03-change-of-state/index.html": {
       "type": "map",
-      "contentSha256": "1034992f48b778b32208a8f31128d5ff5aff65c3ab8f7bb7b9b251a3a96a9319",
-      "ids": [],
+      "contentSha256": "27b70229f6b7628e23aa1cb3e9fc06ca61b3ce96290103cf1fd8d8cd9ea92aba",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book1-ch03-change-of-state.pdf",
+        "../../chapters/book1-ch03-change-of-state-with-key.pdf",
         "3-1.html",
         "3-2.html",
         "3-3.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js"
+        "../index.html"
       ],
-      "scriptsSha256": "d76da55f58fb3fee999dfb88cebbce97136c99ed85db5c89a5022e04e3cc65a4",
-      "normalizedContentSha256": "f65d57b89973c5c6b099f31c70f5dbe14137b2796770885bd1ec1a6e4ca732f8",
-      "normalizedScriptsSha256": "cb64b390c11ad4d2ef8c93fe6eba61fcc5b3754f61b201b6ce3d139c5ee6fe20",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "1aec9c4206cfcd1f11968f4b38c818a2bc288beb7c56c2047700c73d87d14995",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book1/ch03-change-of-state/summary.html": {
@@ -1025,25 +1032,26 @@
     },
     "book1/ch04-gas-laws-and-kinetic-theory/index.html": {
       "type": "map",
-      "contentSha256": "fdb754f50cd044c6a32035f3b7e58c9b0c43fd7d986f15a2cd3394ba5505983a",
-      "ids": [],
+      "contentSha256": "cf636c92288a3636ac617062d0a8a6be6bb3c84964dd572f876a67a34af46949",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book1-ch04-gas-laws-and-kinetic-theory.pdf",
+        "../../chapters/book1-ch04-gas-laws-and-kinetic-theory-with-key.pdf",
         "4-1.html",
         "4-2.html",
         "4-3.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js"
+        "../index.html"
       ],
-      "scriptsSha256": "d76da55f58fb3fee999dfb88cebbce97136c99ed85db5c89a5022e04e3cc65a4",
-      "normalizedContentSha256": "5340e0559f76a86912af2404a5b066e83bfffdc9d60ab4c7c7827a0829b87113",
-      "normalizedScriptsSha256": "cb64b390c11ad4d2ef8c93fe6eba61fcc5b3754f61b201b6ce3d139c5ee6fe20",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "3f0f3aac9e0b4459b94c883f410355853bfd285939cf0177bf43585c3b972bb1",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book1/ch04-gas-laws-and-kinetic-theory/summary.html": {
@@ -1076,16 +1084,25 @@
     },
     "book1/index.html": {
       "type": "overview",
-      "contentSha256": "9fb1a1b02bc8b493c86ad8306c87a3a044f23e03b10c26c656c4c26e5a62389d",
+      "contentSha256": "1c5e1f6d8b87ce9323eaa5e08d327712c4862cb3a714733ab33b9f810a15f72f",
       "ids": [],
       "links": [
+        "../qb/book1.html",
         "ch01-temperature-and-heat-transfer/index.html",
+        "../chapters/book1-ch01-temperature-and-heat-transfer.pdf",
+        "../chapters/book1-ch01-temperature-and-heat-transfer-with-key.pdf",
         "ch02-heat-capacity/index.html",
+        "../chapters/book1-ch02-heat-capacity.pdf",
+        "../chapters/book1-ch02-heat-capacity-with-key.pdf",
         "ch03-change-of-state/index.html",
-        "ch04-gas-laws-and-kinetic-theory/index.html"
+        "../chapters/book1-ch03-change-of-state.pdf",
+        "../chapters/book1-ch03-change-of-state-with-key.pdf",
+        "ch04-gas-laws-and-kinetic-theory/index.html",
+        "../chapters/book1-ch04-gas-laws-and-kinetic-theory.pdf",
+        "../chapters/book1-ch04-gas-laws-and-kinetic-theory-with-key.pdf"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "404781e1ba6c0bbc74908b30c5a74624835fe8f6fb0b57bb77b2ba3e91577a06",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "a794a59fba37f4ad0b960344508b51b092baa9eaa3610176a3bf7dd4c75b61b3",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -1693,22 +1710,43 @@
     },
     "book2/index.html": {
       "type": "overview",
-      "contentSha256": "4dd1af9f24b90dbbf8e34e33a805ba921181de1721bd2db6ff8bccd42aa228da",
+      "contentSha256": "2dfdc8e8f8d9f41600053e3c0d6312578c3a737d70fb3ca7aa597d71b11870c1",
       "ids": [],
       "links": [
+        "../qb/book2.html",
         "ch01-position-and-displacement/index.html",
+        "../chapters/book2-ch01-position-and-displacement.pdf",
+        "../chapters/book2-ch01-position-and-displacement-with-key.pdf",
         "ch02-velocity-and-acceleration/index.html",
+        "../chapters/book2-ch02-velocity-and-acceleration.pdf",
+        "../chapters/book2-ch02-velocity-and-acceleration-with-key.pdf",
         "ch03-forces-and-newton-i/index.html",
+        "../chapters/book2-ch03-forces-and-newton-i.pdf",
+        "../chapters/book2-ch03-forces-and-newton-i-with-key.pdf",
         "ch04-newton-ii-and-iii/index.html",
+        "../chapters/book2-ch04-newton-ii-and-iii.pdf",
+        "../chapters/book2-ch04-newton-ii-and-iii-with-key.pdf",
         "ch05-moment-and-equilibrium/index.html",
+        "../chapters/book2-ch05-moment-and-equilibrium.pdf",
+        "../chapters/book2-ch05-moment-and-equilibrium-with-key.pdf",
         "ch06-work-energy-power/index.html",
+        "../chapters/book2-ch06-work-energy-power.pdf",
+        "../chapters/book2-ch06-work-energy-power-with-key.pdf",
         "ch07-momentum/index.html",
+        "../chapters/book2-ch07-momentum.pdf",
+        "../chapters/book2-ch07-momentum-with-key.pdf",
         "ch08-projectile-motion/index.html",
+        "../chapters/book2-ch08-projectile-motion.pdf",
+        "../chapters/book2-ch08-projectile-motion-with-key.pdf",
         "ch09-circular-motion/index.html",
-        "ch10-gravitation/index.html"
+        "../chapters/book2-ch09-circular-motion.pdf",
+        "../chapters/book2-ch09-circular-motion-with-key.pdf",
+        "ch10-gravitation/index.html",
+        "../chapters/book2-ch10-gravitation.pdf",
+        "../chapters/book2-ch10-gravitation-with-key.pdf"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "5163f4fc4db11c0dafc4402a8b3fece34a1fe923894ab1dc726e77d0dbf971e9",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "400b4e41c7ad4fa261e06b02a02e16b0dc62e0531db982e6971877fdbf272779",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -1970,9 +2008,13 @@
     },
     "book3/ch01-wave-motion/index.html": {
       "type": "map",
-      "contentSha256": "d2dfeb82cfd0adb3545976b2d41dafa01216c93021c14f173e3cf79742d01ece",
-      "ids": [],
+      "contentSha256": "616939c34df1bdc27fcd97a7b8d19d52d630c3ad9cb4cdeacd16af2b7b311b0a",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book3-ch01-wave-motion.pdf",
+        "../../chapters/book3-ch01-wave-motion-with-key.pdf",
         "13-1.html",
         "13-2.html",
         "13-3.html",
@@ -1981,15 +2023,15 @@
         "../index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js"
+        "../../js/math.js"
       ],
-      "scriptsSha256": "06ca075a2696d296ad238da97a2e47039ee326274a962aa2cb56a8f284361d1a",
-      "normalizedContentSha256": "2ef7666217c25b23d9d52cb0f996ade9a6a17fc8f579c320dead5490824359be",
-      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "793dd927fb37ba91a6bca7a5e13fe9973b4cc4fd9dbf80ffd665848975e10e61",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
+        "../../css/book-layout.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -2223,9 +2265,13 @@
     },
     "book3/ch02-reflection-refraction-and-diffraction/index.html": {
       "type": "map",
-      "contentSha256": "e34033d34311b369527cb2157dc2d44ec25e47fd6d38b07974294b059c22dbd6",
-      "ids": [],
+      "contentSha256": "b8b016db4dd8c0f4c67116c949d2182ca3a78059fbf583a46d694d85a86988cf",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book3-ch02-reflection-refraction-and-diffraction.pdf",
+        "../../chapters/book3-ch02-reflection-refraction-and-diffraction-with-key.pdf",
         "14-1.html",
         "14-2.html",
         "14-3.html",
@@ -2233,13 +2279,13 @@
         "summary.html",
         "../index.html"
       ],
-      "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "e34033d34311b369527cb2157dc2d44ec25e47fd6d38b07974294b059c22dbd6",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "ac50b9cb6021ab154d730b9fe26df231af56fb6e05e6d9cd26c123a0d2f4212f",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book3/ch02-reflection-refraction-and-diffraction/summary.html": {
@@ -2473,22 +2519,26 @@
     },
     "book3/ch03-interference-and-stationary-waves/index.html": {
       "type": "map",
-      "contentSha256": "a7a4633dd0fa65a07c8acf37cc71ccb6fc98ca337562ca2f265791b971b77156",
-      "ids": [],
+      "contentSha256": "2b1856ff98fd5e7baa2902ce128ac84609adc777df9cb4f6ad2eed2af8e7a5ea",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book3-ch03-interference-and-stationary-waves.pdf",
+        "../../chapters/book3-ch03-interference-and-stationary-waves-with-key.pdf",
         "15-1.html",
         "15-2.html",
         "15-3.html",
         "summary.html",
         "../index.html"
       ],
-      "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "a7a4633dd0fa65a07c8acf37cc71ccb6fc98ca337562ca2f265791b971b77156",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "68767f6887bd5bac2f58e1f182e53b025997fbc92b74ae26a5486d7cafa4540b",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book3/ch03-interference-and-stationary-waves/summary.html": {
@@ -2816,22 +2866,26 @@
     },
     "book3/ch04-light-and-sound/index.html": {
       "type": "map",
-      "contentSha256": "3fae248bfb8642a47fbfc7923860c12e24eb32caf4aa769ebb63126e7a28111d",
-      "ids": [],
+      "contentSha256": "94d3bc5938925d93088cbd7f14e969b3f28e6340ae90a95ce6532ed67a75252b",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book3-ch04-light-and-sound.pdf",
+        "../../chapters/book3-ch04-light-and-sound-with-key.pdf",
         "16-1.html",
         "16-2.html",
         "16-3.html",
         "summary.html",
         "../index.html"
       ],
-      "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "3fae248bfb8642a47fbfc7923860c12e24eb32caf4aa769ebb63126e7a28111d",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "662ff206ee698fd045aadcc2659a600318bdf067b6fd303af3ff2f428881ac73",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book3/ch04-light-and-sound/summary.html": {
@@ -3021,9 +3075,13 @@
     },
     "book3/ch05-reflection-of-light/index.html": {
       "type": "map",
-      "contentSha256": "33d86e78579a93049d56d14ee31f5f1494e02803260b26e484c5a4fb0895df15",
-      "ids": [],
+      "contentSha256": "dcc1422ed9244378e3a672fa3752ee9dda47be09ec27a5ce635d25aae4456af5",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book3-ch05-reflection-of-light.pdf",
+        "../../chapters/book3-ch05-reflection-of-light-with-key.pdf",
         "17-1.html",
         "17-2.html",
         "17-3.html",
@@ -3031,13 +3089,13 @@
         "summary.html",
         "../index.html"
       ],
-      "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "33d86e78579a93049d56d14ee31f5f1494e02803260b26e484c5a4fb0895df15",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "5d3ee090eb158076778fbbf3b4469430ff3f8535d63c1aae928e827f02fe48c2",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book3/ch05-reflection-of-light/summary.html": {
@@ -3305,9 +3363,13 @@
     },
     "book3/ch06-refraction-of-light/index.html": {
       "type": "map",
-      "contentSha256": "77af0d1ba5a0c1fa02aa66963ea731b675fb0ba38c5d87f640c4e582ddaf4542",
-      "ids": [],
+      "contentSha256": "119ede5ead839660f84c263848ce8964fc304e3d239b9ec9544f557f712b0888",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book3-ch06-refraction-of-light.pdf",
+        "../../chapters/book3-ch06-refraction-of-light-with-key.pdf",
         "18-1.html",
         "18-2.html",
         "18-3.html",
@@ -3315,13 +3377,13 @@
         "summary.html",
         "../index.html"
       ],
-      "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "77af0d1ba5a0c1fa02aa66963ea731b675fb0ba38c5d87f640c4e582ddaf4542",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "65395cc1ad43f45024452ef29dc397611018e55c6b80db5109daa331e1bb5bf4",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book3/ch06-refraction-of-light/summary.html": {
@@ -3635,9 +3697,13 @@
     },
     "book3/ch07-lenses/index.html": {
       "type": "map",
-      "contentSha256": "d68661164055b8ee554d61f3807e3e5f9e1e10e7e2c0c7274850e8e7bef43f9a",
-      "ids": [],
+      "contentSha256": "01e2607e4c2063b464c6c59d63b0cd82389608c0242a3c41444732c646a5d0ca",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book3-ch07-lenses.pdf",
+        "../../chapters/book3-ch07-lenses-with-key.pdf",
         "19-1.html",
         "19-2.html",
         "19-3.html",
@@ -3645,13 +3711,13 @@
         "summary.html",
         "../index.html"
       ],
-      "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "d68661164055b8ee554d61f3807e3e5f9e1e10e7e2c0c7274850e8e7bef43f9a",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "0ba84e8a34c8b342d8e6eb7efa7cbce58f61a1142939e13394e95b818d1ca320",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book3/ch07-lenses/summary.html": {
@@ -3678,19 +3744,34 @@
     },
     "book3/index.html": {
       "type": "overview",
-      "contentSha256": "93a9deb8347bee281ba90868d9ce5483604bd9051adc6672da1e66325bdaeb84",
+      "contentSha256": "2f175c39c87a473b9eaa1e3212a664f0a07f842b2bff975bb15e9e4614e510d0",
       "ids": [],
       "links": [
+        "../qb/book3.html",
         "ch01-wave-motion/index.html",
+        "../chapters/book3-ch01-wave-motion.pdf",
+        "../chapters/book3-ch01-wave-motion-with-key.pdf",
         "ch02-reflection-refraction-and-diffraction/index.html",
+        "../chapters/book3-ch02-reflection-refraction-and-diffraction.pdf",
+        "../chapters/book3-ch02-reflection-refraction-and-diffraction-with-key.pdf",
         "ch03-interference-and-stationary-waves/index.html",
+        "../chapters/book3-ch03-interference-and-stationary-waves.pdf",
+        "../chapters/book3-ch03-interference-and-stationary-waves-with-key.pdf",
         "ch04-light-and-sound/index.html",
+        "../chapters/book3-ch04-light-and-sound.pdf",
+        "../chapters/book3-ch04-light-and-sound-with-key.pdf",
         "ch05-reflection-of-light/index.html",
+        "../chapters/book3-ch05-reflection-of-light.pdf",
+        "../chapters/book3-ch05-reflection-of-light-with-key.pdf",
         "ch06-refraction-of-light/index.html",
-        "ch07-lenses/index.html"
+        "../chapters/book3-ch06-refraction-of-light.pdf",
+        "../chapters/book3-ch06-refraction-of-light-with-key.pdf",
+        "ch07-lenses/index.html",
+        "../chapters/book3-ch07-lenses.pdf",
+        "../chapters/book3-ch07-lenses-with-key.pdf"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "7f164f5b74237ff945c423924a73b75883e70d79c0a55cb3159f82fe80455c53",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "3a68f2749084bd4b7fc0d0960f856071bb9b97740ec4ef08bb6cb90c61f474a9",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -3804,21 +3885,25 @@
     },
     "book4/ch01-electrostatics/index.html": {
       "type": "map",
-      "contentSha256": "1a6e3fdc78982c8d65364fc954578f44e9678f97156fe98a31879a039c103898",
-      "ids": [],
+      "contentSha256": "fe7e479334834c265be7fb4c76c187dc3bc68339c936b5ec46e42e99729eacd1",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book4-ch01-electrostatics.pdf",
+        "../../chapters/book4-ch01-electrostatics-with-key.pdf",
         "20-1.html",
         "20-2.html",
-        "summary.html"
+        "summary.html",
+        "../index.html"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "e4255f602dc890fe23a85f541eeafd518e76486def54a5b699d35dc943184447",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "bc013363455b8345c2c310b263d50f84039e5e1108497706401da8b9c935ce7f",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book4/ch01-electrostatics/summary.html": {
@@ -3997,21 +4082,25 @@
     },
     "book4/ch02-circuit-fundamentals/index.html": {
       "type": "map",
-      "contentSha256": "e0bb9897967f02ff321cbe782df2181cb0cd2bc5ae279ca5a6ba6b7f5fb64810",
-      "ids": [],
+      "contentSha256": "4198025cfdd39019afad155cadb756dd625fac52c3a4cbf303fce4e4e77b1191",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book4-ch02-circuit-fundamentals.pdf",
+        "../../chapters/book4-ch02-circuit-fundamentals-with-key.pdf",
         "21-1.html",
         "21-2.html",
-        "summary.html"
+        "summary.html",
+        "../index.html"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "e114a81d06e4b5e64cd14bb084c6f7205f056364c5879a95568eb1d354eac185",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "821e9ce19dcb8d628655dfbf267659a5a25b8ab7ee122a0164167c9199e5e080",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book4/ch02-circuit-fundamentals/summary.html": {
@@ -4197,21 +4286,25 @@
     },
     "book4/ch03-series-parallel-and-internal-resistance/index.html": {
       "type": "map",
-      "contentSha256": "0f321463f1627c432782afc37d94eda918e1396a37e3606708c3e8d148c6843e",
-      "ids": [],
+      "contentSha256": "124e38ac13d3d90007d87e441c0f74fb90dbf0c5e72c05af23d8b2ad017d32d1",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book4-ch03-series-parallel-and-internal-resistance.pdf",
+        "../../chapters/book4-ch03-series-parallel-and-internal-resistance-with-key.pdf",
         "21-3.html",
         "21-4.html",
-        "summary.html"
+        "summary.html",
+        "../index.html"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "24bd8ac0e4735a151871bf7418bb6175015e5fb47fe4c5629c77691f09aa9b51",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "a657dee441e8e017374965f018eebf680fda2a76b2ba9593375b30a0222c1a85",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book4/ch03-series-parallel-and-internal-resistance/summary.html": {
@@ -4373,21 +4466,25 @@
     },
     "book4/ch04-power-and-domestic-electricity/index.html": {
       "type": "map",
-      "contentSha256": "50b70f16609794576dc8079834b080d783d87b6d69effd6f8028a16593914c0c",
-      "ids": [],
+      "contentSha256": "3e6b1e6d9c8103057b85710c1df3fc458b8af881917c5fa5d193c6d0d15975e3",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book4-ch04-power-and-domestic-electricity.pdf",
+        "../../chapters/book4-ch04-power-and-domestic-electricity-with-key.pdf",
         "22-1.html",
         "22-2.html",
-        "summary.html"
+        "summary.html",
+        "../index.html"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "7eb00df94f3b8a07a93a1d91c76bbe112b0671c6da1204a17ad4b88c3a2f758f",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "59c36bff9712257243f41690f227af12d680cb3dc7266e0c3dc64b6d0954301b",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book4/ch04-power-and-domestic-electricity/summary.html": {
@@ -4492,20 +4589,24 @@
     },
     "book4/ch05-magnetic-fields-and-electromagnets/index.html": {
       "type": "map",
-      "contentSha256": "c9c6fd531faf6761aa4e34b6a0a99e6ad78fadb473af8fb065dce7175801644b",
-      "ids": [],
-      "links": [
-        "23-1.html",
-        "summary.html"
+      "contentSha256": "f6a562049bb96bb5d49cef89b8e785472e75262be66c94f2af467a15e2a6c591",
+      "ids": [
+        "chapter-sections"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "f271aa6c4fc4d11a09af96928bf75e82680c1eda9abc4198303e38f037ff78f8",
+      "links": [
+        "../../chapters/book4-ch05-magnetic-fields-and-electromagnets.pdf",
+        "../../chapters/book4-ch05-magnetic-fields-and-electromagnets-with-key.pdf",
+        "23-1.html",
+        "summary.html",
+        "../index.html"
+      ],
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "8607cb03bed84a6dccf3171f2aa95b453ec1694a76ab651ad4795fcbb35de2bf",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book4/ch05-magnetic-fields-and-electromagnets/summary.html": {
@@ -4676,21 +4777,25 @@
     },
     "book4/ch06-magnetic-force-and-dc-motor/index.html": {
       "type": "map",
-      "contentSha256": "2be525ddf870332d0666f09cd9792dcf8450af209416cb61227fedc6636d220f",
-      "ids": [],
+      "contentSha256": "009cec2c701e82ed52dcde3249216fb7a39b766f22f8396a7a116d734f1cf8ec",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book4-ch06-magnetic-force-and-dc-motor.pdf",
+        "../../chapters/book4-ch06-magnetic-force-and-dc-motor-with-key.pdf",
         "23-2.html",
         "23-3.html",
-        "summary.html"
+        "summary.html",
+        "../index.html"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "81a983921e582e28c15600affdb02fda82b7295a8eb804e68fe7de8ba7500ce5",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "7268040c142c7b2101c4ed476ae381bdf01950b7986261a63f1c34a338655c9e",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book4/ch06-magnetic-force-and-dc-motor/summary.html": {
@@ -4853,21 +4958,25 @@
     },
     "book4/ch07-electromagnetic-induction/index.html": {
       "type": "map",
-      "contentSha256": "1971e39784a89b90389abfb1403a61bc6dc01d535ed9de97b6032d57f688d583",
-      "ids": [],
+      "contentSha256": "2f07b84fca3e8ffc2e383f9ff4e7c066283fdeeb2c2fc8a5b6e3f010ce2256a1",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book4-ch07-electromagnetic-induction.pdf",
+        "../../chapters/book4-ch07-electromagnetic-induction-with-key.pdf",
         "24-1.html",
         "24-2.html",
-        "summary.html"
+        "summary.html",
+        "../index.html"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "d848580ca80baffbb52a2b5188aa07d92e6d7c55f2970f50e6b7677d8bf6e689",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "fc051947e47da178e296af93eaef5e5d523c077558a8b2c0f6446b976441c32e",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book4/ch07-electromagnetic-induction/summary.html": {
@@ -5024,21 +5133,25 @@
     },
     "book4/ch08-ac-transformers-and-transmission/index.html": {
       "type": "map",
-      "contentSha256": "2d81ec6e6d55d75053144dcdefa4c11946d08191e5d0dee3bfd5b385ff9a05d4",
-      "ids": [],
+      "contentSha256": "3864ade424d3e7dc32a83b0445bad24d482aac2b20b60b1084f67f45a11a9032",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book4-ch08-ac-transformers-and-transmission.pdf",
+        "../../chapters/book4-ch08-ac-transformers-and-transmission-with-key.pdf",
         "24-3.html",
         "24-4.html",
-        "summary.html"
+        "summary.html",
+        "../index.html"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "fd654860f948d52e9c5822cd76df1f42b3a31ab933568039a1f9750a16cf83a7",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "3a24f9191c27b15e7e529bb8625845aad5f750fa28390ac3cf0b5daa68659544",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book4/ch08-ac-transformers-and-transmission/summary.html": {
@@ -5077,25 +5190,41 @@
     },
     "book4/index.html": {
       "type": "overview",
-      "contentSha256": "752103b8c3b1ae2a7f03c47ab595711109135c0e803e194ea422c1a80f93fbb9",
+      "contentSha256": "4e9befa07ac76806df9e4e9320e8612533d0d62b3ba2189dc21dcb0386710817",
       "ids": [],
       "links": [
+        "../qb/book4.html",
         "ch01-electrostatics/index.html",
+        "../chapters/book4-ch01-electrostatics.pdf",
+        "../chapters/book4-ch01-electrostatics-with-key.pdf",
         "ch02-circuit-fundamentals/index.html",
+        "../chapters/book4-ch02-circuit-fundamentals.pdf",
+        "../chapters/book4-ch02-circuit-fundamentals-with-key.pdf",
         "ch03-series-parallel-and-internal-resistance/index.html",
+        "../chapters/book4-ch03-series-parallel-and-internal-resistance.pdf",
+        "../chapters/book4-ch03-series-parallel-and-internal-resistance-with-key.pdf",
         "ch04-power-and-domestic-electricity/index.html",
+        "../chapters/book4-ch04-power-and-domestic-electricity.pdf",
+        "../chapters/book4-ch04-power-and-domestic-electricity-with-key.pdf",
         "ch05-magnetic-fields-and-electromagnets/index.html",
+        "../chapters/book4-ch05-magnetic-fields-and-electromagnets.pdf",
+        "../chapters/book4-ch05-magnetic-fields-and-electromagnets-with-key.pdf",
         "ch06-magnetic-force-and-dc-motor/index.html",
+        "../chapters/book4-ch06-magnetic-force-and-dc-motor.pdf",
+        "../chapters/book4-ch06-magnetic-force-and-dc-motor-with-key.pdf",
         "ch07-electromagnetic-induction/index.html",
-        "ch08-ac-transformers-and-transmission/index.html"
+        "../chapters/book4-ch07-electromagnetic-induction.pdf",
+        "../chapters/book4-ch07-electromagnetic-induction-with-key.pdf",
+        "ch08-ac-transformers-and-transmission/index.html",
+        "../chapters/book4-ch08-ac-transformers-and-transmission.pdf",
+        "../chapters/book4-ch08-ac-transformers-and-transmission-with-key.pdf"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "bf7726c8d3f028a2d334992d5724872d9b70bae6461df0b56282a9e5a3119f58",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "9c28a3df249f7d8b853af1c19060d7584354970b07df19361aa50a19b1c5967b",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../css/p2n-shell.css",
-        "../css/notes.css",
-        "css/book.css",
         "../css/book-layout.css"
       ]
     },
@@ -5460,23 +5589,26 @@
     },
     "book5/ch01-radiation-and-radioactivity/index.html": {
       "type": "map",
-      "contentSha256": "9b0234d7f020fde65ac873a76105100baaf82d93023150cf2c628b7dbef91744",
-      "ids": [],
+      "contentSha256": "c9c6a77e85d49c71c4ee6b618c93a704d9c8d5fb2e9eb3d91c39a060163d5114",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book5-ch01-radiation-and-radioactivity.pdf",
+        "../../chapters/book5-ch01-radiation-and-radioactivity-with-key.pdf",
         "25-1.html",
         "25-2.html",
         "25-3.html",
-        "summary.html"
+        "summary.html",
+        "../index.html"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "2730e5f058f71eeba413774a5b21071af0415401731ee609baadc8c9c7bee226",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "be91cc350e9358e576d9ddc41336e31c0d1c2b8bf2906c410f944bbc029c46ee",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "css/notes.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book5/ch01-radiation-and-radioactivity/summary.html": {
@@ -5818,26 +5950,26 @@
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/index.html": {
       "type": "map",
-      "contentSha256": "18593883f04ece64fca75f7bdcbb016ee09cc4b6ad986659e91b09d49b908134",
-      "ids": [],
+      "contentSha256": "e7af4e223edade7be20b417bd418ce16f028f3ca00130d3f98b793db2c5f2e71",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book5-ch02-rate-of-decay-and-uses-of-radionuclides.pdf",
+        "../../chapters/book5-ch02-rate-of-decay-and-uses-of-radionuclides-with-key.pdf",
         "26-1.html",
         "26-2.html",
         "26-3.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js"
+        "../index.html"
       ],
-      "scriptsSha256": "943665deaa6ff958525690f19747fcdf0fdfd100a241008d2a76746ee3b4309b",
-      "normalizedContentSha256": "e567b3b2413fefa8e2a903ace39bcd0e1adaa6133ec857aff49dd58a2def47e7",
-      "normalizedScriptsSha256": "cb64b390c11ad4d2ef8c93fe6eba61fcc5b3754f61b201b6ce3d139c5ee6fe20",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "6f9607a84b381629b547ee1f6800c9287175f550aea86b79fea9dd9a21b37cdc",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "css/notes.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/summary.html": {
@@ -6063,25 +6195,25 @@
     },
     "book5/ch03-nuclear-energy/index.html": {
       "type": "map",
-      "contentSha256": "45a86187f98348e6e1dfdf4b1327b31320a7c3ce96b92e42a1c5338dfd48c896",
-      "ids": [],
+      "contentSha256": "f4574296e4f204435a050e02682224994180801c1be3d1302188a3b005e36f11",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book5-ch03-nuclear-energy.pdf",
+        "../../chapters/book5-ch03-nuclear-energy-with-key.pdf",
         "27-1.html",
         "27-2.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js"
+        "../index.html"
       ],
-      "scriptsSha256": "943665deaa6ff958525690f19747fcdf0fdfd100a241008d2a76746ee3b4309b",
-      "normalizedContentSha256": "416263020de99562bae78af229834fdcc66afa95d6122306e32fcb182969dafc",
-      "normalizedScriptsSha256": "cb64b390c11ad4d2ef8c93fe6eba61fcc5b3754f61b201b6ce3d139c5ee6fe20",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "2ec2b543d4d8041b353cf56d611cc599cb2e24219c8e18782afe8673a0fb47ba",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "css/notes.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book5/ch03-nuclear-energy/summary.html": {
@@ -6134,15 +6266,22 @@
     },
     "book5/index.html": {
       "type": "overview",
-      "contentSha256": "9c465d759a66a341973f9290e4d82184f51721ea8c9ba4fe675a1a23d82e4abb",
+      "contentSha256": "c54d93c40b622fd04b78b9e733d110ac727e3bf71b60fd7db83285864ea46084",
       "ids": [],
       "links": [
+        "../qb/book5.html",
         "ch01-radiation-and-radioactivity/index.html",
+        "../chapters/book5-ch01-radiation-and-radioactivity.pdf",
+        "../chapters/book5-ch01-radiation-and-radioactivity-with-key.pdf",
         "ch02-rate-of-decay-and-uses-of-radionuclides/index.html",
-        "ch03-nuclear-energy/index.html"
+        "../chapters/book5-ch02-rate-of-decay-and-uses-of-radionuclides.pdf",
+        "../chapters/book5-ch02-rate-of-decay-and-uses-of-radionuclides-with-key.pdf",
+        "ch03-nuclear-energy/index.html",
+        "../chapters/book5-ch03-nuclear-energy.pdf",
+        "../chapters/book5-ch03-nuclear-energy-with-key.pdf"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "14883a78657cc9281ef11a8329c1d55bb3287c047398991ab1a6f61c4a1f5f50",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "f95407b149a90db05268756d63620e39ddd8cb9504a9dc801386c26b7f3a28b4",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -6247,21 +6386,27 @@
     },
     "book6/ch01-a-cosmic-journey/index.html": {
       "type": "map",
-      "contentSha256": "b2403bea5034aa160cc662e4020a57f0727c3171e3e7002b10d875e0199b5573",
+      "contentSha256": "a3164afb27a20a1547a2e04b6c03b8630c86bb04c2f55eddcb8859acb0563910",
       "ids": [
         "chapter-sections"
       ],
       "links": [
+        "../../chapters/book6-ch01-a-cosmic-journey.pdf",
+        "../../chapters/book6-ch01-a-cosmic-journey-with-key.pdf",
         "1-1.html",
         "1-2.html",
-        "summary.html"
+        "summary.html",
+        "../index.html",
+        "../../qb/index.html?dse-topic=book6/ch01-a-cosmic-journey&amp;qb-topic=book6/ch01-a-cosmic-journey#dse",
+        "../../qb/index.html?dse-topic=book6/ch01-a-cosmic-journey&amp;qb-topic=book6/ch01-a-cosmic-journey#qb"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "2dc309acda29c6013d17394bd1e966ce714253bccf72001539ab045b38144add",
+      "normalizedContentSha256": "2bd7c9df28fd8585732ff673190efacf3ec35caebf670a8d1fb50bd7a8bec29b",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css"
+        "../../css/book-layout.css"
       ]
     },
     "book6/ch01-a-cosmic-journey/summary.html": {
@@ -6391,22 +6536,28 @@
     },
     "book6/ch02-modelling-the-universe/index.html": {
       "type": "map",
-      "contentSha256": "1bb5ab28c21e37308f1fdd3a1ee029e2d396dd29bc4e67d445d86a60db09a530",
+      "contentSha256": "c9e61fd7e70e8fac139bd4db0ce91ed4e2f846dd53caeb15f09e49e11d06875e",
       "ids": [
         "chapter-sections"
       ],
       "links": [
+        "../../chapters/book6-ch02-modelling-the-universe.pdf",
+        "../../chapters/book6-ch02-modelling-the-universe-with-key.pdf",
         "2-1.html",
         "2-2.html",
         "2-3.html",
-        "summary.html"
+        "summary.html",
+        "../index.html",
+        "../../qb/index.html?dse-topic=book6/ch02-modelling-the-universe&amp;qb-topic=book6/ch02-modelling-the-universe#dse",
+        "../../qb/index.html?dse-topic=book6/ch02-modelling-the-universe&amp;qb-topic=book6/ch02-modelling-the-universe#qb"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "5dcf757d3ec3cc10c2a9c6e93854bd7e755528cbe94e0633a2999f6e7eb00057",
+      "normalizedContentSha256": "9db66940b6caea9783ed5e2b493ae65f38e9ad29620d435da43bdfc477b84847",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css"
+        "../../css/book-layout.css"
       ]
     },
     "book6/ch02-modelling-the-universe/summary.html": {
@@ -6564,23 +6715,29 @@
     },
     "book6/ch03-orbital-motions-under-gravity/index.html": {
       "type": "map",
-      "contentSha256": "35e2501182343718877e0363f7aed808549f89297ad7dbc4906b228aff84d067",
+      "contentSha256": "794ffdde3b833641d93fcc389c4235cad8a05868d3b873d8fd59e116afd24a0d",
       "ids": [
         "chapter-sections"
       ],
       "links": [
+        "../../chapters/book6-ch03-orbital-motions-under-gravity.pdf",
+        "../../chapters/book6-ch03-orbital-motions-under-gravity-with-key.pdf",
         "3-1.html",
         "3-2.html",
         "3-3.html",
         "3-4.html",
-        "summary.html"
+        "summary.html",
+        "../index.html",
+        "../../qb/index.html?dse-topic=book6/ch03-orbital-motions-under-gravity&amp;qb-topic=book6/ch03-orbital-motions-under-gravity#dse",
+        "../../qb/index.html?dse-topic=book6/ch03-orbital-motions-under-gravity&amp;qb-topic=book6/ch03-orbital-motions-under-gravity#qb"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "e4fda062a5de7c10e2e4e15e85cda25a5cf04910b2d273d9ae1173e703d13a91",
+      "normalizedContentSha256": "fa2508210e24b1cb43fa3bcf1771289ca6179bfb4c091c4ef1e038de8b6d55ec",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css"
+        "../../css/book-layout.css"
       ]
     },
     "book6/ch03-orbital-motions-under-gravity/summary.html": {
@@ -6720,22 +6877,28 @@
     },
     "book6/ch04-starlight-messengers-from-the-stars/index.html": {
       "type": "map",
-      "contentSha256": "ae78dfa3fe48779e58082e69579187425295ffa7d1a88e0fbdab6c047c814f64",
+      "contentSha256": "d426efed77400f8a2dce1204ca6e95fcc5ee4bc5d0dce2e76fee9e346d78ea63",
       "ids": [
         "chapter-sections"
       ],
       "links": [
+        "../../chapters/book6-ch04-starlight-messengers-from-the-stars.pdf",
+        "../../chapters/book6-ch04-starlight-messengers-from-the-stars-with-key.pdf",
         "4-1.html",
         "4-2.html",
         "4-3.html",
-        "summary.html"
+        "summary.html",
+        "../index.html",
+        "../../qb/index.html?dse-topic=book6/ch04-starlight-messengers-from-the-stars&amp;qb-topic=book6/ch04-starlight-messengers-from-the-stars#dse",
+        "../../qb/index.html?dse-topic=book6/ch04-starlight-messengers-from-the-stars&amp;qb-topic=book6/ch04-starlight-messengers-from-the-stars#qb"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "ba1e0cf4d94ade05227ac2bda1f16542259dcc8216e70a01655f71255b652d78",
+      "normalizedContentSha256": "89d26167da1923162deebc4bc508d0da02ee4769aca0a9519cfab4b7526b291a",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css"
+        "../../css/book-layout.css"
       ]
     },
     "book6/ch04-starlight-messengers-from-the-stars/summary.html": {
@@ -6766,17 +6929,26 @@
     },
     "book6/index.html": {
       "type": "overview",
-      "contentSha256": "97bb473459d6e519c604c2724c5b6e873f1589316529f0eeae0f513d1d003c24",
+      "contentSha256": "876e18f14381f3ad1cab9cdd0121e012f8bf8eef666e78881de8e7b0f4ec3313",
       "ids": [],
       "links": [
+        "../qb/book6.html",
         "ch01-a-cosmic-journey/index.html",
+        "../chapters/book6-ch01-a-cosmic-journey.pdf",
+        "../chapters/book6-ch01-a-cosmic-journey-with-key.pdf",
         "ch02-modelling-the-universe/index.html",
+        "../chapters/book6-ch02-modelling-the-universe.pdf",
+        "../chapters/book6-ch02-modelling-the-universe-with-key.pdf",
         "ch03-orbital-motions-under-gravity/index.html",
+        "../chapters/book6-ch03-orbital-motions-under-gravity.pdf",
+        "../chapters/book6-ch03-orbital-motions-under-gravity-with-key.pdf",
         "ch04-starlight-messengers-from-the-stars/index.html",
+        "../chapters/book6-ch04-starlight-messengers-from-the-stars.pdf",
+        "../chapters/book6-ch04-starlight-messengers-from-the-stars-with-key.pdf",
         "../qb/index.html?dse-topic=E01#dse"
       ],
-      "scriptsSha256": "294f590e7cbf8735cc114db7352eb0c68f222ba770f243d97ad6dfd42eaf63b5",
-      "normalizedContentSha256": "af2237010af5ed1c823625175ad9d95cc3253dd4535938e0c5a27467b76c96ee",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "d6ae8a097fabf774af5480fdf7f643efb4c697afe77e8c22cb07fab3728fbabd",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -6915,28 +7087,27 @@
     },
     "book7/ch01-photoelectric-effect/index.html": {
       "type": "map",
-      "contentSha256": "06ef65c408d650dee2553120727e1090a491d2b05b5d800897c69b762044da2e",
+      "contentSha256": "19885a1face229f0488478c4395ab945fb54a2e58d7a688b742bff5398546c10",
       "ids": [
         "chapter-sections"
       ],
       "links": [
+        "../../chapters/book7-ch01-photoelectric-effect.pdf",
+        "../../chapters/book7-ch01-photoelectric-effect-with-key.pdf",
         "1-1.html",
         "1-2.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js",
-        "../js/notes.js"
+        "../index.html",
+        "../../qb/index.html?dse-topic=book7/ch01-photoelectric-effect&amp;qb-topic=book7/ch01-photoelectric-effect#dse",
+        "../../qb/index.html?dse-topic=book7/ch01-photoelectric-effect&amp;qb-topic=book7/ch01-photoelectric-effect#qb"
       ],
-      "scriptsSha256": "a768f2cb669023df150bc037a9bd988848c6fa76e02e53317eda7c57798c1c33",
-      "normalizedContentSha256": "e7f364ed7774364733bd50ca6f1a2455fccb79bd1da93613961e027d97f99354",
-      "normalizedScriptsSha256": "9aad3666e58ae5eb0f8d3b9461962276517b496514f6c287f4d43220853ef537",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "7ba80310d80880af5fa0b29d74f5e4e1aa45839fff49b7171aeef3db9381378b",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book7/ch01-photoelectric-effect/summary.html": {
@@ -7160,29 +7331,28 @@
     },
     "book7/ch02-atomic-models-and-spectra/index.html": {
       "type": "map",
-      "contentSha256": "a4c9ff4fbbf1c5877cd70fccc5f545825c5e474e1f9875acb5396b28d740c987",
+      "contentSha256": "0f9483f8c4961b642ff76b67f88ee947f872a8268e027cdf7e6c7fb8282b8be7",
       "ids": [
         "chapter-sections"
       ],
       "links": [
+        "../../chapters/book7-ch02-atomic-models-and-spectra.pdf",
+        "../../chapters/book7-ch02-atomic-models-and-spectra-with-key.pdf",
         "2-1.html",
         "2-2.html",
         "2-3.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js",
-        "../js/notes.js"
+        "../index.html",
+        "../../qb/index.html?dse-topic=book7/ch02-atomic-models-and-spectra&amp;qb-topic=book7/ch02-atomic-models-and-spectra#dse",
+        "../../qb/index.html?dse-topic=book7/ch02-atomic-models-and-spectra&amp;qb-topic=book7/ch02-atomic-models-and-spectra#qb"
       ],
-      "scriptsSha256": "a768f2cb669023df150bc037a9bd988848c6fa76e02e53317eda7c57798c1c33",
-      "normalizedContentSha256": "633f62f3e467175b395230397e1f6ae031e517bdc30c890952e41803fc26c3f0",
-      "normalizedScriptsSha256": "9aad3666e58ae5eb0f8d3b9461962276517b496514f6c287f4d43220853ef537",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "537deb5bf42e63da506f7924ec4f28a2c99f4fd729e84edae5568e9458590e34",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book7/ch02-atomic-models-and-spectra/summary.html": {
@@ -7394,24 +7564,29 @@
     },
     "book7/ch03-nanotechnology/index.html": {
       "type": "map",
-      "contentSha256": "b5ad2413d83082ad10a58bb87e3331838c31aae0075753ad3270e3c49a5ace91",
+      "contentSha256": "3a3e6d6efc9c736ccaf99c99c3452d5903df9bc6565b4ae9ad79b1d5a0c46fdc",
       "ids": [
         "chapter-sections"
       ],
       "links": [
+        "../../chapters/book7-ch03-nanotechnology.pdf",
+        "../../chapters/book7-ch03-nanotechnology-with-key.pdf",
         "3-1.html",
         "3-2.html",
         "3-3.html",
         "3-4.html",
-        "summary.html"
+        "summary.html",
+        "../index.html",
+        "../../qb/index.html?dse-topic=book7/ch03-nanotechnology&amp;qb-topic=book7/ch03-nanotechnology#dse",
+        "../../qb/index.html?dse-topic=book7/ch03-nanotechnology&amp;qb-topic=book7/ch03-nanotechnology#qb"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "54308c5345e26adf6b1fd1306f863df1a73b791b192d727c11e9233b148c88c7",
+      "normalizedContentSha256": "02b861eaee156c2e5620327a5d699e7792e83318b5436104e756a7c3c88c71b3",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css"
+        "../../css/book-layout.css"
       ]
     },
     "book7/ch03-nanotechnology/summary.html": {
@@ -7446,22 +7621,27 @@
     },
     "book7/index.html": {
       "type": "overview",
-      "contentSha256": "ca6efc6f82e9a505ff5a11e091d26ced055ba744fe3a17b6894fe0669133e7c7",
+      "contentSha256": "d11d7c026bbcc948c5db1bb4597c41f3aeeb762fc340bcd34e5331a535877f9f",
       "ids": [],
       "links": [
+        "../qb/book7.html",
         "ch01-photoelectric-effect/index.html",
+        "../chapters/book7-ch01-photoelectric-effect.pdf",
+        "../chapters/book7-ch01-photoelectric-effect-with-key.pdf",
         "ch02-atomic-models-and-spectra/index.html",
+        "../chapters/book7-ch02-atomic-models-and-spectra.pdf",
+        "../chapters/book7-ch02-atomic-models-and-spectra-with-key.pdf",
         "ch03-nanotechnology/index.html",
+        "../chapters/book7-ch03-nanotechnology.pdf",
+        "../chapters/book7-ch03-nanotechnology-with-key.pdf",
         "../qb/index.html?dse-topic=E02#dse"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "831664417551beb4d8c396bc2c8c281f160e24eda62997f52d55d4a40b551af7",
+      "normalizedContentSha256": "fbcf409320d63471a75e353b32236f892c3eff2d70cd0ff6a72eb4d92e1b5800",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../css/p2n-shell.css",
-        "../css/notes.css",
-        "css/book.css",
-        "css/index.css",
         "../css/book-layout.css"
       ]
     },
@@ -7664,29 +7844,28 @@
     },
     "book8/ch01-lighting/index.html": {
       "type": "map",
-      "contentSha256": "733238316befd10a442f0d15f70b7c5f35fc548f9cbb697042084be9e11ced99",
-      "ids": [],
+      "contentSha256": "e3fc7772d84c51ab0b4f24ef2506233a9a7561827d5a15cf330b7ba41e08861a",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book8-ch01-lighting.pdf",
+        "../../chapters/book8-ch01-lighting-with-key.pdf",
         "1-1.html",
         "1-2.html",
         "1-3.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js",
-        "../js/stage.js",
-        "../js/pages.js",
-        "js/figures.js"
+        "../index.html",
+        "../../qb/index.html?dse-topic=book8/ch01-lighting&amp;qb-topic=book8/ch01-lighting#dse",
+        "../../qb/index.html?dse-topic=book8/ch01-lighting&amp;qb-topic=book8/ch01-lighting#qb"
       ],
-      "scriptsSha256": "49ba7fd23f6ebc7d97d9a482aaef8ef1196c7df6f0843b41c27dd0f5acbc94f9",
-      "normalizedContentSha256": "1ea10d65cd682e663bdba60163fb4638eafd7901fcbeb5301a5cf60856d85db2",
-      "normalizedScriptsSha256": "e8706559a13f1c43f00d87ec060a171155117b059f95f1e42efb5d76f9b6c291",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "f03080b7b51f801638043fc696e8e123b36de48792750d42ac2c2499bc22627b",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book8/ch01-lighting/summary.html": {
@@ -7840,28 +8019,27 @@
     },
     "book8/ch02-cooking-and-air-conditioning/index.html": {
       "type": "map",
-      "contentSha256": "c2f59415336316f9e30b5d0c06130250e00a7d7586975341cfdbb0049b95a60f",
-      "ids": [],
+      "contentSha256": "e391d79751f256439d59bca03e26fb704a0f4c7cd9cfc342973fa7629dad5270",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book8-ch02-cooking-and-air-conditioning.pdf",
+        "../../chapters/book8-ch02-cooking-and-air-conditioning-with-key.pdf",
         "2-1.html",
         "2-2.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js",
-        "../js/stage.js",
-        "../js/pages.js",
-        "js/figures.js"
+        "../index.html",
+        "../../qb/index.html?dse-topic=book8/ch02-cooking-and-air-conditioning&amp;qb-topic=book8/ch02-cooking-and-air-conditioning#dse",
+        "../../qb/index.html?dse-topic=book8/ch02-cooking-and-air-conditioning&amp;qb-topic=book8/ch02-cooking-and-air-conditioning#qb"
       ],
-      "scriptsSha256": "49ba7fd23f6ebc7d97d9a482aaef8ef1196c7df6f0843b41c27dd0f5acbc94f9",
-      "normalizedContentSha256": "cdbdf8c8ded9e9c04b58351436639d5f1b44543c96b2314074ace5946ffc411f",
-      "normalizedScriptsSha256": "e8706559a13f1c43f00d87ec060a171155117b059f95f1e42efb5d76f9b6c291",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "e5e908c9dc2042ebd49350a30626f3f63736c4d362d9e0535c06ca21c5865762",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book8/ch02-cooking-and-air-conditioning/summary.html": {
@@ -8023,28 +8201,27 @@
     },
     "book8/ch03-buildings-and-transportation/index.html": {
       "type": "map",
-      "contentSha256": "71e17a73790aea1ba0e35a449689de8d6a431225c728737f275adba7fceb8df5",
-      "ids": [],
+      "contentSha256": "2ad2f1ba98637bc7cb50e4ebb6384a7a587baffc580558ca08427a10dfed7469",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book8-ch03-buildings-and-transportation.pdf",
+        "../../chapters/book8-ch03-buildings-and-transportation-with-key.pdf",
         "3-1.html",
         "3-2.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js",
-        "../js/stage.js",
-        "../js/pages.js",
-        "js/figures.js"
+        "../index.html",
+        "../../qb/index.html?dse-topic=book8/ch03-buildings-and-transportation&amp;qb-topic=book8/ch03-buildings-and-transportation#dse",
+        "../../qb/index.html?dse-topic=book8/ch03-buildings-and-transportation&amp;qb-topic=book8/ch03-buildings-and-transportation#qb"
       ],
-      "scriptsSha256": "49ba7fd23f6ebc7d97d9a482aaef8ef1196c7df6f0843b41c27dd0f5acbc94f9",
-      "normalizedContentSha256": "9f513fadea06656a17a2c7ef655653ac21b6e48c1dad77d7b235d98013ac2152",
-      "normalizedScriptsSha256": "e8706559a13f1c43f00d87ec060a171155117b059f95f1e42efb5d76f9b6c291",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "7802635d985797c3604e87c688903d842a5a0303f19042aa58761441eaf5b117",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book8/ch03-buildings-and-transportation/summary.html": {
@@ -8261,29 +8438,28 @@
     },
     "book8/ch04-different-sources-of-energy/index.html": {
       "type": "map",
-      "contentSha256": "5c23b4906499db01c7d71ccbca0be0acb0a0fa418d5ae3bef8eab09b9ebeafc6",
-      "ids": [],
+      "contentSha256": "088d80a0209808b7dee34ab5549f02721245b48782794c59350877f0af252de9",
+      "ids": [
+        "chapter-sections"
+      ],
       "links": [
+        "../../chapters/book8-ch04-different-sources-of-energy.pdf",
+        "../../chapters/book8-ch04-different-sources-of-energy-with-key.pdf",
         "4-1.html",
         "4-2.html",
         "4-3.html",
         "summary.html",
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js",
-        "../js/stage.js",
-        "../js/pages.js",
-        "js/figures.js"
+        "../index.html",
+        "../../qb/index.html?dse-topic=book8/ch04-different-sources-of-energy&amp;qb-topic=book8/ch04-different-sources-of-energy#dse",
+        "../../qb/index.html?dse-topic=book8/ch04-different-sources-of-energy&amp;qb-topic=book8/ch04-different-sources-of-energy#qb"
       ],
-      "scriptsSha256": "49ba7fd23f6ebc7d97d9a482aaef8ef1196c7df6f0843b41c27dd0f5acbc94f9",
-      "normalizedContentSha256": "5ea71de897206cc5e2419eed2fadc0a27811c370ea030cdc86ac7fd25c665ada",
-      "normalizedScriptsSha256": "e8706559a13f1c43f00d87ec060a171155117b059f95f1e42efb5d76f9b6c291",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "9d173a713d2fc5bbfafeb2ff2f11e698262567b2026c9419019957f722ba9474",
+      "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../../vendor/katex/katex.min.css"
+        "../../css/book-layout.css"
       ]
     },
     "book8/ch04-different-sources-of-energy/summary.html": {
@@ -8327,22 +8503,30 @@
     },
     "book8/index.html": {
       "type": "overview",
-      "contentSha256": "c42802f8302d8917d838ae655ae4dc48bf67edafebe6eb948b49855462f52f8d",
+      "contentSha256": "eea9e6a918493d1b51c2566182bb390ba16d16844cdfe1cc0a7da317c071509c",
       "ids": [],
       "links": [
+        "../qb/book8.html",
         "ch01-lighting/index.html",
+        "../chapters/book8-ch01-lighting.pdf",
+        "../chapters/book8-ch01-lighting-with-key.pdf",
         "ch02-cooking-and-air-conditioning/index.html",
+        "../chapters/book8-ch02-cooking-and-air-conditioning.pdf",
+        "../chapters/book8-ch02-cooking-and-air-conditioning-with-key.pdf",
         "ch03-buildings-and-transportation/index.html",
+        "../chapters/book8-ch03-buildings-and-transportation.pdf",
+        "../chapters/book8-ch03-buildings-and-transportation-with-key.pdf",
         "ch04-different-sources-of-energy/index.html",
+        "../chapters/book8-ch04-different-sources-of-energy.pdf",
+        "../chapters/book8-ch04-different-sources-of-energy-with-key.pdf",
         "../qb/index.html?dse-topic=E03#dse"
       ],
-      "scriptsSha256": "75a11da44c802486bc6f65640aa48a730f0f684c5c07a42ba3cd1735eb3fb070",
-      "normalizedContentSha256": "225c1800e5ea61e4d14681166d169f8ea6618d083c44e8d6d374cac3a367237a",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "1315cba09d796e95d5a3838f88814428c000c2d9ee6797fc2693d6cbb1bd1b52",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../css/p2n-shell.css",
-        "../css/notes.css",
-        "css/book.css",
         "../css/book-layout.css"
       ]
     },
@@ -8502,21 +8686,27 @@
     },
     "book9/ch01-vision-and-hearing/index.html": {
       "type": "map",
-      "contentSha256": "903d0c56fd0251ef9e07d63999927cd9f2b87b4fc469310d46b0f30dedcfbe07",
+      "contentSha256": "a39208be7803a5e0053e62092b48de63f0a0ef4e16401e6de2a1bc436719128d",
       "ids": [
         "chapter-sections"
       ],
       "links": [
+        "../../chapters/book9-ch01-vision-and-hearing.pdf",
+        "../../chapters/book9-ch01-vision-and-hearing-with-key.pdf",
         "1-1.html",
         "1-2.html",
-        "summary.html"
+        "summary.html",
+        "../index.html",
+        "../../qb/index.html?dse-topic=book9/ch01-vision-and-hearing&amp;qb-topic=book9/ch01-vision-and-hearing#dse",
+        "../../qb/index.html?dse-topic=book9/ch01-vision-and-hearing&amp;qb-topic=book9/ch01-vision-and-hearing#qb"
       ],
-      "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "46221c60dcebc3d087adbff83b0dd5f9fff9f9de0167b0d505e7e5624555057d",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "48c2bca24f19377e21706408f14bb37520be7e6eb168f8e48c359bdbb17fd4bf",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css"
+        "../../css/book-layout.css"
       ]
     },
     "book9/ch01-vision-and-hearing/summary.html": {
@@ -8670,22 +8860,28 @@
     },
     "book9/ch02-non-ionizing-medical-imaging/index.html": {
       "type": "map",
-      "contentSha256": "d86972af9ff9f00b8c1c4fb7b52c189cb7873c325b4fbf0997582d925e8c446a",
+      "contentSha256": "01bce2c68f3a035202e3ad9b132578ff7a0f2bab6d68a1e6eea6efb32d0454f1",
       "ids": [
         "chapter-sections"
       ],
       "links": [
+        "../../chapters/book9-ch02-non-ionizing-medical-imaging.pdf",
+        "../../chapters/book9-ch02-non-ionizing-medical-imaging-with-key.pdf",
         "2-1.html",
         "2-2.html",
         "2-3.html",
-        "summary.html"
+        "summary.html",
+        "../index.html",
+        "../../qb/index.html?dse-topic=book9/ch02-non-ionizing-medical-imaging&amp;qb-topic=book9/ch02-non-ionizing-medical-imaging#dse",
+        "../../qb/index.html?dse-topic=book9/ch02-non-ionizing-medical-imaging&amp;qb-topic=book9/ch02-non-ionizing-medical-imaging#qb"
       ],
-      "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "a6a8b7fc9d5654ea31147130889fc9ea6eef4eb44df842d424cd0a000a594772",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "a11cb5b96415bb65cf1f72a0c469a5d441e002822260c00947db45937d3a2935",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css"
+        "../../css/book-layout.css"
       ]
     },
     "book9/ch02-non-ionizing-medical-imaging/summary.html": {
@@ -8905,24 +9101,30 @@
     },
     "book9/ch03-ionizing-medical-imaging/index.html": {
       "type": "map",
-      "contentSha256": "d6514628478fac6942d1d6ba61f6e6d7f3fa0e48151379c4433e2a9e532eef12",
+      "contentSha256": "f885c221d824582c0a7935c3c1fe0a7846057de3f68995a8742b6eabccae18ed",
       "ids": [
         "chapter-sections"
       ],
       "links": [
+        "../../chapters/book9-ch03-ionizing-medical-imaging.pdf",
+        "../../chapters/book9-ch03-ionizing-medical-imaging-with-key.pdf",
         "3-1.html",
         "3-2.html",
         "3-3.html",
         "3-4.html",
         "3-5.html",
-        "summary.html"
+        "summary.html",
+        "../index.html",
+        "../../qb/index.html?dse-topic=book9/ch03-ionizing-medical-imaging&amp;qb-topic=book9/ch03-ionizing-medical-imaging#dse",
+        "../../qb/index.html?dse-topic=book9/ch03-ionizing-medical-imaging&amp;qb-topic=book9/ch03-ionizing-medical-imaging#qb"
       ],
-      "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "bba1b83a60a260102547d5428e91946300f8ec37a2f7b11c61ff1b8566cc4289",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "608a7a0ef9465fb51b04da66a3416c7449b4f4bf2f486c55076a5e73d5ab4dc0",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
-        "../../css/notes.css"
+        "../../css/book-layout.css"
       ]
     },
     "book9/ch03-ionizing-medical-imaging/summary.html": {
@@ -8956,21 +9158,27 @@
     },
     "book9/index.html": {
       "type": "overview",
-      "contentSha256": "7cffdc4d9c1cced6905c640c55cf989fa10ae4e06a29922618bde594a3680d23",
+      "contentSha256": "d203303fdc3c6fca233658261574d708324f78325aa282dda3fea2b9fc9b848f",
       "ids": [],
       "links": [
+        "../qb/book9.html",
         "ch01-vision-and-hearing/index.html",
+        "../chapters/book9-ch01-vision-and-hearing.pdf",
+        "../chapters/book9-ch01-vision-and-hearing-with-key.pdf",
         "ch02-non-ionizing-medical-imaging/index.html",
+        "../chapters/book9-ch02-non-ionizing-medical-imaging.pdf",
+        "../chapters/book9-ch02-non-ionizing-medical-imaging-with-key.pdf",
         "ch03-ionizing-medical-imaging/index.html",
+        "../chapters/book9-ch03-ionizing-medical-imaging.pdf",
+        "../chapters/book9-ch03-ionizing-medical-imaging-with-key.pdf",
         "../qb/index.html?dse-topic=E04#dse"
       ],
-      "scriptsSha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-      "normalizedContentSha256": "be8843269d73d5f8628ba980555ad08299bfc65dae916f28a9d49bf2d202d839",
+      "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "normalizedContentSha256": "087690fc8ec0a73f721582c5416fd74a29f056a8c350c232e0ae3575e9b06fdf",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
+        "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../css/p2n-shell.css",
-        "css/notes.css",
-        "css/p2n.css",
         "../css/book-layout.css"
       ]
     }

@@ -128,13 +128,9 @@ a{text-decoration:none}
 @media (max-width:560px){.p2n-page-head h1{font-size:var(--text-2xl)}}
 
 /* Native NotesPage layouts. Keep one main landmark and select its page role with a modifier.
-   Chapter maps, chapter lessons, sections, and summaries share this frame and existing components. */
+   Chapter lessons, sections and summaries share this frame. Contents use the book index. */
 .p2n-page-frame{max-width:880px;margin:0 auto;padding:1.6rem 1.2rem 4.5rem;min-width:0}
 .p2n-page-frame>*{min-width:0}
-.p2n-page-frame--chapter-map>.toc,
-.p2n-page-frame--chapter-map>.chapter-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.p2n-page-frame--chapter-map>.toc>*,
-.p2n-page-frame--chapter-map>.chapter-cards>*{min-width:0}
 .p2n-page-frame--chapter>.idea,
 .p2n-page-frame--section>.idea,
 .p2n-page-frame--summary>.idea{min-width:0}

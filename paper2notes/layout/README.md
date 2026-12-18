@@ -3,7 +3,7 @@
 ## Source and output
 
 The compiler uses Node.js built-ins only.
-It reads `book.html`, `components/*.html`, `practice.html`, `books.json`, and `pages/book*/**/*.html`.
+It reads `book.html`, `components/*.html`, `contents.html`, `practice.html`, `books.json`, and `pages/book*/**/*.html`.
 It also reads `assets/public-crops.manifest.json` and `notes/qb/data/qb_deployed.json` under `paper2notes/`.
 Rebuild after changing any of these inputs. The compiler never writes to `layout/`.
 See the [inventory](#inventory-of-generation-and-publication-paths) for the generated HTML and JSON files.
@@ -13,10 +13,10 @@ The compiler inserts the generated-file notice only into generated pages.
 
 Each page starts with JSON metadata inside a `page` comment.
 The metadata names its title and page type.
-The remaining comments delimit four raw HTML slots:
+The remaining comments delimit four slots. For lessons, these are HTML:
 
 - `head`: book accents, optional chapter styles, KaTeX styles, and page-specific styles.
-- `content`: the main page, including lesson-local subsections and idea links. Overviews link to [Practice by category](#in-book-practice) with the Question Bank button.
+- `content`: the main page, including lesson-local subsections and idea links.
 - `scripts`: scripts after the main page, in their original order.
 - `trailing`: existing comments after the document.
 
@@ -29,9 +29,25 @@ In each Book 6–9 section, put exactly one `<!-- elective-practice -->` marker 
 The compiler replaces it with both practice quizzes and adds chapter filters to the question bank links on each elective map.
 Keep the marker out of all other pages. See [elective practice](../../docs/elective-exam-practice.md) for the reviewed inputs and checks.
 
+## Book and chapter contents
+
+Edit `contents.html` once to change the nine book overviews and 36 chapter maps. Both levels use `notes/css/book-layout.css`.
+Book 2’s ten chapter pages are complete lessons, not lists of sections.
+
+For an `overview` or `map`, leave `head` and `scripts` empty. Write JSON in `content`:
+
+- Set `heading` and optionally `intro`, `context` (such as a syllabus number) or `note`.
+- Key `entries` by the existing relative destination, for example `ch01-a-cosmic-journey/index.html` or `1-1.html`.
+  Each entry has a `title` and optional `description`. Overview entries also require `icon` and can include a `tag` such as `Extension`.
+- Include `summary.html` with title `Summary` on every map. Use plain text, escaping TeX backslashes for JSON. The compiler loads KaTeX only for math.
+
+The same inventory that powers the path picker supplies the order, links and displayed numbers. Missing or extra destinations fail the build.
+`contentsTile` renders each entry. Overviews put the two PDF icons on each chapter and link to that book’s [Question Bank](#in-book-practice).
+Maps put the downloads beside the chapter title, not on individual sections. Their grid keeps the `chapter-sections` anchor.
+
 ## Editable components
 
-The arrangement, shared components and `practice.html` each start with `<!-- source: <name>. Edit this file. The compiler does not generate this file. -->`.
+The arrangement, shared components, `contents.html` and `practice.html` each start with `<!-- source: <name>. Edit this file. The compiler does not generate this file. -->`.
 `book.html` arranges the document. Edit it to move a component or a page slot.
 The compiler requires exactly these six component files and rejects any other file in `components/`.
 The arrangement must start with `<!DOCTYPE html>`, and every editable file must end with a newline.
@@ -115,8 +131,8 @@ The trail leaf repeats the section number each page's kicker displays, so it mat
 The compiler rejects a section page whose kicker does not show `Section N.N`.
 Route filenames stay unchanged.
 
-Book 6 and Book 9 keep their own `notes.css` and `p2n.css` design sheets, which their `head` slots load.
-Every other book loads the shared `notes/css/notes.css`; every one of them except Book 3 also loads its own `book.css`.
+For lessons, Book 6 and Book 9 keep their own `notes.css` and `p2n.css` design sheets in the `head` slots.
+Other books’ lessons load the shared `notes/css/notes.css`; every one of them except Book 3 also loads its own `book.css`.
 The compiler preserves the existing deployment footer value when rebuilding a generated file.
 The arrangement and component files own shared markup outside the main page.
 
@@ -168,13 +184,14 @@ They rebuild Book 6 and Book 9 lesson pages with their own design sheets and che
 They enumerate actual routes rather than relying on this table.
 They verify source/output parity and one component edit reaching every route.
 They check lesson bytes, script bytes, and links in the source against the migration contract.
+For contents pages, they check parameter hashes and the compiled links and scripts, which are not present in the source slots.
 They check anchor IDs in the generated pages against that same contract.
 Overviews contain a link to [practice](#in-book-practice), not its filter IDs or scripts.
 Every book route loads `css/chapter-pdf.css`. The compiler replaces the old single-page print button with two native links to the [chapter editions](../print/README.md).
 On overviews, the plain page downloads notes only and the checked page adds a final key. Both sit beside the chapter link, which still sets the tile height.
 Maps, complete chapters, sections and summaries show **PDF** and **PDF + key**, with the full chapter and edition in each accessible name. The links work without JavaScript once the PDFs are built.
 Use `node --test paper2notes/scripts/chapter-pdf.test.mjs` to check the edition targets across all routes.
-Run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 on a book overview and a lesson.
+Run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 on an overview, a chapter map and a lesson.
 The overview check measures icon placement and checks the Question Bank destination. On phones the lesson check opens and closes the topic fan and verifies its links.
 At 620px or below, tap the bottom-right list button, hover or use Enter. Choose a labelled topic to move to its section. Escape closes the fan.
 

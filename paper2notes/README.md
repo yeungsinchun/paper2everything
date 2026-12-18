@@ -22,9 +22,10 @@ Published HTML notes live under `notes/`. Follow textbook order.
 `layout/book.html` is editable source. It arranges the shared page. The compiler does not generate it.
 `layout/components/` holds the editable shared components: `head`, `brand`, `navigation`, `header`, `main`, and `footer`.
 `layout/books.json` supplies book labels and icons.
-`layout/pages/book*/**/*.html` supplies each page's title, page type, and four explicit HTML slots: `head`, `content`, `scripts`, and `trailing`.
-The `head` slot retains book accents and chapter styles through existing stylesheet links.
-The `content` slot retains chapter cards, lesson-local idea links, goals, figures and questions. The compiler adds the chapter downloads.
+`layout/pages/book*/**/*.html` supplies each page's title, page type, and four explicit slots: `head`, `content`, `scripts`, and `trailing`.
+`layout/contents.html` renders both book overviews and chapter maps from [JSON parameters](layout/README.md#book-and-chapter-contents) in `content` and the path-picker inventory.
+For lessons, `head` retains book accents and chapter styles through existing stylesheet links.
+The lesson `content` slot retains idea links, goals, figures and questions. The compiler adds the chapter downloads.
 The `scripts` slot retains each page's scripts and their order.
 No page source contains a document shell or secondary header navigation.
 See the [layout guide](layout/README.md#source-and-output) for the elective practice marker and generated outputs.
@@ -83,7 +84,7 @@ A book `book<N>/` adds only:
 - `js/quiz-data.js` for decks that use `window.P2N_QUIZ`. The header of `notes/js/checks.js` describes this format and the alternative for elective quizzes.
 - Its own scene scripts (`js/diagrams3d.js` per book or per chapter) and optional chapter sheets (`ch<NN>-<slug>/css/notes.css`) for that chapter's figures only.
 
-A chapter page (`notes/book<N>/ch<NN>-<slug>/<page>.html`) links them in this order:
+A lesson page (`notes/book<N>/ch<NN>-<slug>/<page>.html`) links them in this order:
 
 ```html
 <link rel="stylesheet" href="../../css/notes.css">

@@ -12,7 +12,7 @@ export const notesDir = join(project, 'notes');
 export const mainClasses = Object.freeze({
   overview: 'p2n-page p2n-book-index',
   chapter: 'p2n-page-frame p2n-page-frame--chapter',
-  map: 'p2n-page-frame p2n-page-frame--chapter-map',
+  map: 'p2n-page p2n-book-index',
   section: 'p2n-page-frame p2n-page-frame--section',
   summary: 'p2n-page-frame p2n-page-frame--summary',
 });
@@ -93,27 +93,34 @@ export function publishedRoutes(root = notesDir) {
   return readdirSync(root).filter(n => /^book[1-9]\d*$/.test(n)).flatMap(n => files(join(root, n)))
     .map(p => relative(root, p).split('\\').join('/')).sort();
 }
-// Chapter maps share the existing core-book card structure. Reject bespoke
-// presentation at the source boundary rather than hiding it in generated HTML.
+// Contents pages supply text, not layout. In particular a pasted chapter link
+// must not be able to override the destination in the path picker.
 export function validateChapterPresentation(page) {
   if (/\b(?:Practice coverage|Exam practice|DSE coverage)<\/h2>/i.test(page.content)) {
     throw new Error(`${page.route}: remove the practice status block; use real shared MC/LQ quizzes`);
   }
-  if (page.type !== 'map') return;
-  const intro = '<p class="kicker">[^<]+<\\/p>\\s*<h1>[^<]+<\\/h1>(?:\\s*<p class="lede">[^<]+<\\/p>)?';
-  const card = '<a href="[^" ]+\\.html">\\s*<span class="num">[^<]+<\\/span>\\s*<strong>[^<]+<\\/strong>(?:\\s*<span>[^<]+<\\/span>)?\\s*<\\/a>';
-  const map = new RegExp(`^\\s*${intro}\\s*<div class="toc"(?: id="chapter-sections")?>\\s*(?:${card}\\s*)+<\\/div>([\\s\\S]*)$`);
-  const match = map.exec(page.content);
-  if (!match) throw new Error(`${page.route}: chapter maps require the shared title, introduction and toc cards`);
-  // Core maps already have optional PDF links, notes and book navigation.
-  // New maps need no extra block when no verified chapter PDF exists.
-  const tail = match[1].trim();
-  if (tail && !/^(?:<p(?: class="(?:note|pager)")?>[\s\S]*?<\/p>\s*)+$/.test(tail)) {
-    throw new Error(`${page.route}: chapter maps cannot add bespoke sections`);
+  if (page.type !== 'map' && page.type !== 'overview') return;
+  if (page.head.trim() || page.scripts.trim() || page.trailing.replace(/<!--[\s\S]*?-->/g, '').trim() || /<\/?[a-z]/i.test(page.content)) {
+    throw new Error(`${page.route}: contents use data only, not bespoke sections, styles or scripts`);
   }
-  if (!/href="summary\.html"/.test(page.content)) {
-    throw new Error(`${page.route}: chapter maps require a Summary card or link`);
+  const data = JSON.parse(page.content);
+  const text = value => typeof value === 'string' && value.trim().length > 0;
+  const record = value => value && typeof value === 'object' && !Array.isArray(value);
+  if (!record(data) || !text(data.heading) || !record(data.entries) || Object.keys(data).some(key =>
+    key !== 'entries' && (!['heading', 'intro', 'context', 'note'].includes(key) || !text(data[key])))) {
+    throw new Error(`${page.route}: invalid contents parameters`);
   }
+  const fields = page.type === 'overview' ? ['title', 'description', 'icon', 'tag'] : ['title', 'description'];
+  for (const [key, entry] of Object.entries(data.entries)) {
+    if (!record(entry) || !text(entry.title) || Object.keys(entry).some(k => !fields.includes(k) || !text(entry[k])) ||
+        (page.type === 'overview' && (!text(entry.icon) || !/^[a-z0-9-]+$/.test(entry.icon)))) {
+      throw new Error(`${page.route}: invalid contents entry ${key}`);
+    }
+  }
+  if (page.type === 'map' && data.entries['summary.html']?.title !== 'Summary') {
+    throw new Error(`${page.route}: chapter maps require a Summary entry`);
+  }
+  return data;
 }
 export function loadPages(root = layoutDir) {
   return files(join(root, 'pages')).map(file => {
@@ -139,7 +146,7 @@ export function loadPages(root = layoutDir) {
       throw new Error(`${route}: page slots must not contain layout markup`);
     }
     const page = { route, ...meta, ...slots };
-    validateChapterPresentation(page);
+    page.contents = validateChapterPresentation(page);
     return page;
   });
 }
@@ -239,10 +246,11 @@ export function loadLayout(root = layoutDir) {
         Object.keys(book).some(key => !['label', 'icon'].includes(key))) throw new Error(`Invalid book identity: ${id}`);
   }
   const practice = readEditableSource(join(root, 'practice.html'), 'practice', { dropFinalNewline: true });
+  const contents = readEditableSource(join(root, 'contents.html'), 'contents', { dropFinalNewline: true });
   const pages = loadPages(root);
   const navigation = buildNavigationManifest(pages, books);
   const electivePractice = loadElectivePractice(join(project, 'practice'), navigation);
-  return { template, books, components, arrangement, pages, navigation, practice, electivePractice };
+  return { template, books, components, arrangement, pages, navigation, contents, practice, electivePractice };
 }
 export const defaultFooter = Object.freeze({ commit: 'local', subject: '' });
 const editions = [
@@ -261,17 +269,70 @@ function chapterDownloads(chapter, root, iconsOnly = false) {
   });
   return `<span class="chapter-downloads">${links.join('')}</span>`;
 }
-function chapterTile(link, chapter, root) {
+function contentsTile(node, entry, href, root) {
+  const chapter = node.kind === 'chapter';
   const arrow = '<span class="p2n-icon p2n-cc-go" data-ic="chevron-right" aria-hidden="true"></span>';
-  const navigation = link.replace(arrow, '<span class="p2n-icon chapter-gutter" aria-hidden="true"></span>')
-    .replace(/<span class="p2n-label">[^<]+/, `$&${arrow}`);
-  return `<div class="p2n-cc-wrap">${navigation}${chapterDownloads(chapter, root, true)}</div>`;
+  const badge = chapter ? `<span class="p2n-icon" data-ic="${entry.icon}" aria-hidden="true"></span>`
+    : `<span class="num">${node.kind === 'summary' ? 'Σ' : escape(node.label)}</span>`;
+  const label = chapter ? `<span class="p2n-label">${escape(node.label)}${entry.tag ? ` · ${escape(entry.tag)}` : ''}${arrow}</span>` : '';
+  const description = entry.description ? `<small>${escape(entry.description)}</small>` : '';
+  const link = `<a class="p2n-cc" href="${escape(href)}">
+    <span class="p2n-cc-ic">${badge}</span>
+    <span class="p2n-cc-t">${label}<b>${escape(entry.title)}</b>${description}</span>
+    ${chapter ? '<span class="p2n-icon chapter-gutter" aria-hidden="true"></span>' : arrow}
+  </a>`;
+  return chapter ? `<div class="p2n-cc-wrap">${link}${chapterDownloads(node, root, true)}</div>` : link;
 }
-export function renderPage(page, { template, books, electivePractice, navigation: navNodes }, footer = defaultFooter) {
+const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">';
+function renderContents(page, { contents, navigation, books }, book, root) {
+  const parent = navigation.find(node => node.route === page.route);
+  const children = navigation.filter(node => node.parent === parent.id);
+  const data = page.contents;
+  const overview = parent.kind === 'book';
+  if (!children.length || children.length !== Object.keys(data.entries).length) {
+    throw new Error(`${page.route}: contents entries must match the navigation inventory`);
+  }
+  const entries = children.map(node => {
+    const href = posix.relative(parent.id, node.route);
+    if (!Object.hasOwn(data.entries, href)) throw new Error(`${page.route}: missing contents entry ${href}`);
+    return contentsTile(node, data.entries[href], href, root);
+  });
+  const scope = [books[book].label, !overview && parent.label, data.context].filter(Boolean).join(' · ');
+  const bank = `<a class="practice-link" href="${root}qb/${book}.html"><span class="p2n-icon" data-ic="library" aria-hidden="true"></span>Question Bank</a>`;
+  const legend = editions.map(({ label, mark }) => `<span>${pageIcon(mark)}${label}</span>`).join('');
+  const { elective } = BOOK_PRACTICE[book];
+  let more = '';
+  if (!overview) more = `<a class="contents-back" href="../index.html">← Book ${book.slice(4)} contents</a>`;
+  else if (elective) {
+    const section = 'ABCD'[Number(elective.slice(1)) - 1];
+    more = `<p class="note"><a href="${root}qb/index.html?dse-topic=${elective}#dse">Browse Paper 2 questions for Section ${section}</a>. Each lesson also includes question-bank practice.</p>`;
+  }
+  const content = fillTemplate(contents, {
+    book, scope: escape(scope), heading: escape(data.heading), action: overview ? bank : chapterDownloads(parent, root),
+    intro: data.intro ? `<p class="contents-intro">${escape(data.intro)}</p>` : '',
+    legend: overview ? `<div class="chapter-legend"><strong>PDF</strong>${legend}</div>` : '',
+    anchor: overview ? '' : ' id="chapter-sections"', entries: entries.join('\n'),
+    note: data.note ? `<p class="note">${escape(data.note)}</p>` : '', more,
+  });
+  let head = `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+${fonts}
+<link rel="stylesheet" href="${root}css/p2n-shell.css">
+<link rel="stylesheet" href="${root}css/book-layout.css">`;
+  // Bookmarks from the former embedded practice list can include a source filter.
+  let scripts = overview ? `<script>if (location.hash === '#practice') location.replace('${root}qb/${book}.html' + location.search);</script>` : '';
+  if (/\\[([]|\$\$/.test(content)) {
+    head += `\n<link rel="stylesheet" href="${root}vendor/katex/katex.min.css">`;
+    scripts += ['vendor/katex/katex.min.js', 'vendor/katex/auto-render.min.js', 'js/math.js']
+      .map(src => `<script src="${root}${src}"></script>`).join('\n');
+  }
+  return { head, content, scripts };
+}
+export function renderPage(page, layout, footer = defaultFooter) {
+  const { template, books, electivePractice, navigation: navNodes } = layout;
   const book = page.route.split('/')[0];
   const config = books[book];
   if (!config) throw new Error(`${page.route}: unknown book`);
-  const chapters = new Map(navNodes.filter(n => n.kind === 'chapter').map(n => [n.id, n]));
   const root = '../'.repeat(page.route.split('/').length - 1);
   const home = posix.relative(posix.dirname(page.route), `${book}/index.html`);
   const trail = [{ label: 'All books', href: `${root}index.html` }, { label: `Book ${book.slice(4)}`, href: `${root}${book}/index.html` }];
@@ -298,36 +359,23 @@ export function renderPage(page, { template, books, electivePractice, navigation
   // Component placeholders are already resolved. Replace only these values.
   // Lesson text is a replacement value, so braces inside a lesson stay literal.
   const slots = Object.fromEntries(slotNames.map(name => [name, normalizeSlot(page[name])]));
-  // Expand lessons before adding quiz answers, which also use the worked class.
-  slots.content = groupReasoning(expandWorkedExamples(slots.content));
-  slots.content = renderElectivePractice(slots.content, page, root, electivePractice.byRoute);
-  slots.head += `\n<link rel="stylesheet" href="${root}css/chapter-pdf.css">`;
-  const chapterId = chapter ? `${book}/${page.route.split('/')[1]}` : null;
-  if (page.type === 'overview') {
-    slots.content = slots.content.replace(
-      /<a\b[^>]*\bclass="[^"]*\bp2n-cc\b[^"]*"[^>]*\bhref="(ch[\w-]+)\/index\.html"[^>]*>[\s\S]*?<\/a>/g,
-      (link, dir) => chapterTile(link, chapters.get(`${book}/${dir}`), root),
-    );
-    const legend = editions.map(({ label, mark }) => `<span>${pageIcon(mark)}${label}</span>`).join('');
-    slots.content = slots.content.replace('<div class="p2n-cards">',
-      `<div class="chapter-legend"><strong>PDF</strong>${legend}</div>\n$&`);
-    const bank = `<a class="practice-link" href="${root}qb/${book}.html"><span class="p2n-icon" data-ic="library" aria-hidden="true"></span>Question Bank</a>`;
-    slots.content = slots.content.replace('</h1>', `</h1>${bank}`);
-    // Existing bookmarks include #practice and sometimes a publisher filter.
-    slots.scripts += `\n<script>if (location.hash === '#practice') location.replace('${root}qb/${book}.html' + location.search);</script>`;
-  } else {
+  if (page.contents) Object.assign(slots, renderContents(page, layout, book, root));
+  else {
+    // Expand lessons before adding quiz answers, which also use the worked class.
+    slots.content = groupReasoning(expandWorkedExamples(slots.content));
     if (/class="idea-(?:nav|chips|jump)"/.test(slots.content)) {
       slots.scripts += `\n<script defer src="${root}js/topic-wheel.js"></script>`;
     }
-    const downloads = chapterDownloads(chapters.get(chapterId), root);
-    if (page.type === 'map') {
-      slots.content = slots.content.replace(/<div class="toc"[\s\S]*?<\/div>/, `$&\n${downloads}`);
-    } else if (page.type === 'chapter') {
+    const chapterId = posix.dirname(page.route);
+    const downloads = chapterDownloads(navNodes.find(n => n.id === chapterId), root);
+    if (page.type === 'chapter') {
       slots.content = slots.content.replace('</h1>', `$&\n${downloads}`);
     } else {
       slots.content = slots.content.replace(/<button\b[^>]*\bdata-notes-export[^>]*>[^<]*<\/button>/, downloads);
     }
   }
+  slots.content = renderElectivePractice(slots.content, page, root, electivePractice.byRoute);
+  slots.head += `\n<link rel="stylesheet" href="${root}css/chapter-pdf.css">`;
   const pathPicker = `<script src="${escape(root)}js/path-picker.js" data-manifest="${escape(root)}js/path-manifest.json" data-current="${escape(page.route)}" defer></script>`;
   const values = { ...slots, title: escape(page.title), root, home, book, label: escape(config.label), icon: escape(config.icon), navigation, mainClass: mainClasses[page.type], deployCommit: escape(footer.commit), deploySubject: footer.subject ? ` <span class="deploy-commit-subject">${footer.subject}</span>` : '', pathPicker };
   return fillTemplate(template, values);
@@ -356,7 +404,7 @@ function renderBank(book, { template, books, practice, electivePractice }, foote
   const practiceBooks = row('Core', false) + row('Electives', true);
   const content = fillTemplate(practice, { book, icon: escape(icon), label: escape(`Book ${book.slice(4)} · ${title}`), practiceBooks, bankLinks });
   const home = `../${book}/index.html`;
-  const head = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+  const head = `${fonts}
 <link rel="stylesheet" href="../css/p2n-shell.css">
 <link rel="stylesheet" href="../css/book-layout.css">
 <link rel="stylesheet" href="../css/book-practice.css">`;

@@ -1,20 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadPages, validateChapterPresentation } from './build-books.mjs';
+import { loadLayout, renderPage, validateChapterPresentation } from './build-books.mjs';
 
-const pages = loadPages();
+const layout = loadLayout();
+const { pages } = layout;
 const electives = pages.filter(p => /^book[6-9]\//.test(p.route));
 const maps = electives.filter(p => p.type === 'map');
 
 test('all 14 elective maps follow the core chapter map structure and stylesheet', () => {
   assert.equal(maps.length, 14);
   for (const p of maps) {
-    assert.doesNotThrow(() => validateChapterPresentation(p), p.route);
-    assert.match(p.head, /href="\.\.\/\.\.\/css\/notes\.css"/, p.route);
-    assert.doesNotMatch(p.content, /chapter-cards|quick-digest|section-dse|class="next"|class="tip"/, p.route);
-    assert.deepEqual([...p.content.matchAll(/<h[1-6]\b/g)].map(m => m[0]), ['<h1'], p.route);
-    assert.match(p.content, /<strong>Summary<\/strong>/, p.route);
-    const cards = [...p.content.matchAll(/<a href="([^"]+)">\s*<span class="num">([^<]+)<\/span>\s*<strong>([^<]+)<\/strong>/g)];
+    const html = renderPage(p, layout);
+    assert.match(html, /href="\.\.\/\.\.\/css\/book-layout\.css"/, p.route);
+    assert.doesNotMatch(html, /chapter-cards|quick-digest|section-dse|class="next"|class="tip"/, p.route);
+    assert.deepEqual([...html.matchAll(/<h[1-6]\b/g)].map(m => m[0]), ['<h1'], p.route);
+    assert.match(html, /<b>Summary<\/b>/, p.route);
+    const cards = [...html.matchAll(/<a class="p2n-cc" href="([^"]+)">\s*<span class="p2n-cc-ic"><span class="num">([^<]+)<\/span><\/span>\s*<span class="p2n-cc-t"><b>([^<]+)<\/b>/g)];
+    assert.equal(cards.length, Object.keys(p.contents.entries).length, p.route);
     assert.equal(cards.filter(([, href]) => href === 'summary.html').length, 1, p.route);
     for (const [, href, number, title] of cards) {
       if (href === 'summary.html') continue;
@@ -36,7 +38,8 @@ test('shared source validation rejects returning elective-only presentation', ()
   ]) {
     assert.throws(() => validateChapterPresentation({ ...page, content: page.content + block }), /practice status block|bespoke sections/);
   }
-  assert.throws(() => validateChapterPresentation({ ...page, content: page.content.replace('class="toc"', 'class="chapter-cards"') }), /toc cards/);
+  assert.throws(() => validateChapterPresentation({ ...page, content: JSON.stringify({ ...page.contents, class: 'chapter-cards' }) }), /invalid contents parameters/);
+  assert.throws(() => validateChapterPresentation({ ...page, head: '<link rel="stylesheet" href="../css/book.css">' }), /bespoke sections/);
 });
 
 test('real shared quiz sections and the lesson tool row remain valid and unchanged', () => {

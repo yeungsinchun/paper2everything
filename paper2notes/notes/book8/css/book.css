@@ -1,6 +1,6 @@
 /* Book 8-specific visual rules retained while common styles move to notes/css/notes.css. */
 
-/* Book 8 notes: one stylesheet for the book map, every chapter page and the summaries.
+/* Book 8 lessons and summaries use this sheet; contents use the shared book layout.
    Copied from the Book 5 sheet with the Book 5-only
    figure rules dropped; Book 8 additions are at the end, after "Book 8 components".
    Document look: flat paper, serif headings, numbered sections, captioned figures,

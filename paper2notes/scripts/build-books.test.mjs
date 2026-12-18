@@ -54,6 +54,26 @@ test('one real layout edit rebuilds every route and every book without editing p
   } finally { rmSync(temp, { recursive: true, force: true }); }
 });
 
+// A contents edit must reach both the book list and its section lists, including electives.
+test('one contents template drives every book and chapter map in navigation order', () => {
+  const lists = pages.filter(p => ['overview', 'map'].includes(p.type));
+  for (const p of lists) {
+    const html = renderPage(p, layout);
+    const parent = layout.navigation.find(n => n.route === p.route);
+    const destinations = layout.navigation.filter(n => n.parent === parent.id).map(n => n.route);
+    const links = [...html.matchAll(/<a class="p2n-cc" href="([^"]+)"/g)];
+    assert.deepEqual(links.map(m => `${parent.id}/${m[1]}`), destinations, p.route);
+  }
+  withLayoutCopy(source => {
+    const file = join(source, 'contents.html');
+    writeFileSync(file, readFileSync(file, 'utf8').replace('<h1>', '<h1 id="contents-title">'));
+    const changed = loadLayout(source);
+    for (const p of lists) {
+      assert.deepEqual(ids(renderPage(p, changed)), ['contents-title', ...contract.pages[p.route].ids], p.route);
+    }
+  });
+});
+
 test('all routes use one primary navigation and no secondary header chapter row', () => {
   const routes = new Set(['index.html', 'qb/index.html', ...publishedRoutes()]);
   for (const p of pages) {
@@ -83,8 +103,10 @@ test('migration preserves notes, local idea links, questions, interactions, anch
     assert.equal(p.type, c.type, p.route);
     assert.equal(hash(normalizeSlot(p.content)), c.normalizedContentSha256, `${p.route}: lesson changed beyond empty-line whitespace`);
     assert.equal(hash(normalizeSlot(p.scripts)), c.normalizedScriptsSha256, `${p.route}: scripts changed beyond empty-line whitespace`);
-    assert.deepEqual(links(p.content + p.scripts), c.links, p.route);
     const rendered = renderPage(p, layout);
+    // For parameter-only pages the links and math scripts exist only after compilation.
+    const body = p.contents ? rendered.slice(rendered.indexOf('<main '), rendered.indexOf('<footer ')) : p.content + p.scripts;
+    assert.deepEqual(links(body), c.links, p.route);
     const lesson = /^book[6-9]\//.test(p.route) && p.type === 'section'
       ? rendered.replace(electiveQuizzes, '') : rendered;
     assert.deepEqual(ids(lesson), c.ids, p.route);
@@ -221,11 +243,10 @@ test('every section trail leaf repeats the number its kicker and chapter-map car
     assert.equal(leaf, displayedSection(html), `${p.route}: trail leaf disagrees with its kicker`);
     const file = p.route.split('/').at(-1);
     const map = byRoute.get(`${p.route.split('/').slice(0, -1).join('/')}/index.html`);
-    const cards = renderPage(map, layout).split(`<a href="${file}">`).slice(1)
-      .map(rest => rest.match(/^\s*<span class="num">([^<]+)<\/span>/)?.[1]?.trim())
-      .filter(Boolean);
-    assert.ok(cards.length, `${p.route}: chapter map has no card for this section`);
-    for (const card of cards) assert.equal(leaf, card, `${p.route}: trail leaf disagrees with the chapter-map card`);
+    const cards = [...renderPage(map, layout).matchAll(/<a class="p2n-cc" href="([^"]+)">([\s\S]*?)<\/a>/g)]
+      .filter(([, href]) => href === file)
+      .map(([, , body]) => body.match(/<span class="num">([^<]+)<\/span>/)?.[1]);
+    assert.deepEqual(cards, [leaf], `${p.route}: expected one matching chapter-map number`);
   }
 });
 
@@ -301,12 +322,13 @@ test('braces inside a lesson stay literal in emitted output', () => {
   const output = mkdtempSync(join(tmpdir(), 'book-layout-braces-'));
   try {
     withLayoutCopy(source => {
-      const file = join(source, 'pages/book2/index.html');
+      const route = 'book2/ch01-position-and-displacement/index.html';
+      const file = join(source, 'pages', route);
       writeFileSync(file, readFileSync(file, 'utf8').replace('<!-- slot:content -->\n', '<!-- slot:content -->\n<p>{{title}} {{component:brand}} {{navigation}}</p>\n'));
       assert.deepEqual(checkBooks({ source, output, write: true }).errors, []);
-      const html = readFileSync(join(output, 'book2/index.html'), 'utf8');
-      assert.match(html, /<main class="p2n-page p2n-book-index">\n<p>\{\{title\}\} \{\{component:brand\}\} \{\{navigation\}\}<\/p>/);
-      assert.match(html, /<title>Active Physics Book 2 · Force and Motion<\/title>/);
+      const html = readFileSync(join(output, route), 'utf8');
+      assert.match(html, /<main class="p2n-page-frame p2n-page-frame--chapter">\n<p>\{\{title\}\} \{\{component:brand\}\} \{\{navigation\}\}<\/p>/);
+      assert.match(html, /<title>Book 2 Ch\.1 · Position and displacement<\/title>/);
       assert.match(html, /<a class="p2n-top-brand p2n-book-brand"/);
     });
   } finally { rmSync(output, { recursive: true, force: true }); }
