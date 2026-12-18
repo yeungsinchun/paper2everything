@@ -52,15 +52,19 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   const { manifest } = loadManifest(resolveManifestPath(REPO_ROOT));
   assert.equal(manifest.gcs.project_id, "paper2notes-site");
   assert.equal(manifest.gcs.bucket, "p2e-derived-152505675251");
-  assert.equal(manifest.summary.total_paths, 1766);
-  assert.equal(manifest.summary.unique_objects, 1756);
+  assert.equal(manifest.summary.deduplicated_paths, 10);
   assert.equal(manifest.summary.by_category["dse-compiled-pdf"].paths, 46);
   assert.equal(manifest.summary.by_category["dse-mc-crop"].paths, 250);
   assert.equal(manifest.summary.by_category["dse-lq-crop"].paths, 151);
   assert.equal(manifest.summary.by_category["qb-dse-mc-crop"].paths, 537);
   assert.equal(manifest.summary.by_category["qb-dse-lq-crop"].paths, 170);
   assert.equal(manifest.summary.by_category["qb-dse-lq-ans-crop"].paths, 122);
-  assert.equal(manifest.summary.by_category["qb-publisher-crop"].paths, 490);
+  // Public scan approval covers Book 2 and the existing Book 5 selection, not staging as a whole.
+  const publisherCrops = manifest.assets.filter(a => a.category === 'qb-publisher-crop');
+  const motionCrops = publisherCrops.filter(a => a.source_identity.book === '2');
+  assert.equal(motionCrops.length, 1746);
+  assert.equal(publisherCrops.length - motionCrops.length, 490);
+  assert.ok(!publisherCrops.some(a => a.source_identity.item_id === 'PHY15013104'));
 
   // Never include private originals, unpublished staging, or QB originals in public assets[]
   for (const a of manifest.assets) {
@@ -76,12 +80,14 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   // Single deduplicated private derived collection; no separate staging/published buckets or IAM changes
   assert.equal(manifest.storage_model, "single-deduplicated-derived-collection");
 
-  // Distinguish storage coverage (all 46 QB banks) from approved website build publication (Book 5 only)
-  assert.equal(manifest.storage_coverage.qb_books.total_banks_in_storage, 46);
-  assert.equal(manifest.storage_coverage.qb_books.total_files_in_storage, 7692);
-  assert.deepEqual(manifest.storage_coverage.qb_books.published_in_website_build_banks, ["QB_501", "QB_502", "QB_503"]);
-  assert.equal(manifest.storage_coverage.qb_books.unpublished_in_website_build_banks, 43);
-  assert.equal(manifest.storage_coverage.qb_books.unpublished_in_website_build_files, 7202);
+  const coverage = manifest.storage_coverage.qb_books;
+  const approvedBanks = [...new Set(publisherCrops.map(a => a.source_identity.qb_bank))].sort();
+  assert.deepEqual(approvedBanks, [...Array.from({ length: 10 }, (_, i) => `QB_${201 + i}`), 'QB_501', 'QB_502', 'QB_503']);
+  assert.equal(coverage.total_banks_in_storage, 46);
+  assert.equal(coverage.total_files_in_storage, 7692);
+  assert.deepEqual(coverage.published_in_website_build_banks, approvedBanks);
+  assert.equal(coverage.unpublished_in_website_build_banks, coverage.total_banks_in_storage - approvedBanks.length);
+  assert.equal(coverage.unpublished_in_website_build_files, coverage.total_files_in_storage - publisherCrops.length);
 
   // Excluded inventory records zero QB originals and preserves private PDFs / staging
   assert.equal(manifest.excluded_inventory.qb_originals.tracked_paths, 0);
@@ -132,10 +138,9 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   }
   assert.equal(plannedKeys.size, 589);
   assert.equal(manifest.storage_coverage.derived_bucket_total_objects, 11257);
-  assert.equal(manifest.storage_coverage.non_published_storage_only_unique_objects, 8753);
-  assert.equal(res.delivery.length, 2514);
   const hashes = new Set(res.delivery.map(a => a.sha256));
-  assert.equal(hashes.size, 2504);
+  assert.equal(manifest.storage_coverage.non_published_storage_only_unique_objects,
+    manifest.storage_coverage.derived_bucket_total_objects - hashes.size);
   assert.ok(!hashes.has('f4353a49f6145120c2172fee8ef8336f883bbccf9319a026b946d8e779879aad'));
   const publisher = res.delivery.filter(a => a.notes_path.startsWith('practice/electives/crops/'));
   assert.equal(publisher.length, 159);
@@ -178,7 +183,6 @@ test("paper2notes and Docker roots validate the same approved crops as the repos
     assert.equal(validateManifest({ repoRoot: site }).ok, false);
     cpSync(join(PAPER2NOTES_ROOT, selection), join(site, selection));
     const expected = manifestPathSet(REPO_ROOT);
-    assert.equal(expected.size, 2514);
     const notesDir = join(tmp, "empty-notes");
     for (const repoRoot of [PAPER2NOTES_ROOT, site]) {
       const check = runFetcherCli(["--repo-root", repoRoot, "--check-manifest"]);

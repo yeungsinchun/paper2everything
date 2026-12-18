@@ -4,12 +4,22 @@
   "total_banks": 46,
   "deployed": {
     "banks": [
+      "QB_201",
+      "QB_202",
+      "QB_203",
+      "QB_204",
+      "QB_205",
+      "QB_206",
+      "QB_207",
+      "QB_208",
+      "QB_209",
+      "QB_210",
       "QB_501",
       "QB_502",
       "QB_503"
     ],
-    "items": 246,
-    "note": "Only Book5 (QB_501-503) crops are deployed to notes/qb/crops/qb as WebP. Other 43 banks are surfaced as 'crop pending' in UI. The catalog at paper2db/metadata/qb-catalog/qb/manifest.json records the former staging inventory; staging crops are now local generated files."
+    "items": 1119,
+    "note": "The public crop manifest approves scans from Books 2 and 5. Other banks remain index-only in Practice; staging is not a publication list."
   },
   "staging": {
     "total_files": 7692,

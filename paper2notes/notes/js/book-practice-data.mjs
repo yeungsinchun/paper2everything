@@ -54,7 +54,8 @@ export function paperName(year) {
 export function practiceRecords({ index, mc, lq, images }) {
   return [
     ...index.items.map(item => ({
-      source: 'qb', item, image: images.qb[item.id], title: chapterTitles[item.bank],
+      source: 'qb', item, image: images.qb[item.id], rows: images.qbRows?.[item.id],
+      answerScan: images.qbAnswers?.[item.id], title: chapterTitles[item.bank],
     })),
     ...[...mc.items, ...lq.items].map(item => ({
       source: 'dse', item, image: images.dse[item.id], title: `${paperName(item.year)} · Q${item.question}`,

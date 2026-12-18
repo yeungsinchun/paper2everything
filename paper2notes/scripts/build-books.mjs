@@ -444,12 +444,19 @@ export function footerFrom(html) {
   return { commit: footer.match(/data-commit="([^"]*)"/)?.[1] ?? 'local', subject: footer.match(/<span class="deploy-commit-subject">([^<]*)<\/span>/)?.[1] ?? '' };
 }
 export function practiceImages(assets, banks) {
-  const images = { qb: {}, dse: {} };
-  for (const { notes_path: path, source_identity: item } of assets) {
-    if (item.role !== 'question' || !/^(?:qb\/crops\/(?:qb|dse-mc|dse-lq)|dse\/(?:mc|lq)\/\d+)\/[\w-]+\.(?:png|webp)$/.test(path)) continue;
+  const images = { qb: {}, qbRows: {}, qbAnswers: {}, dse: {} };
+  for (const { notes_path: path, source_identity: item, practice_rows: rows } of assets) {
     if (item.bank === 'qb' && banks.includes(item.qb_bank)) {
-      images.qb[item.item_id] = path;
-    } else if (item.bank === 'dse-mc' || item.bank === 'dse-lq') {
+      const match = /^qb\/crops\/qb\/(PHY\d+)(\.ans)?\.(?:png|webp)$/.exec(path);
+      if (!match || match[1] !== item.item_id) continue;
+      if (item.role === 'question' && !match[2]) {
+        images.qb[item.item_id] = path;
+        if (rows) images.qbRows[item.item_id] = rows;
+      } else if (item.role === 'answer' && match[2] && rows) {
+        images.qbAnswers[item.item_id] = { path, rows };
+      }
+    } else if ((item.bank === 'dse-mc' || item.bank === 'dse-lq') && item.role === 'question' &&
+        /^(?:qb\/crops\/dse-(?:mc|lq)|dse\/(?:mc|lq)\/\d+)\/[\w-]+\.(?:png|webp)$/.test(path)) {
       const id = `${item.year}-${item.bank === 'dse-lq' ? 'q' : ''}${item.question}`;
       if (path.startsWith('qb/') || !images.dse[id]) images.dse[id] = path;
     }

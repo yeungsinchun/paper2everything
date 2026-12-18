@@ -1,6 +1,6 @@
 # Public Crops Delivery via GCS (Cloud Run Build-Time Baking)
 
-The build fetches approved HKDSE scans, compiled section PDFs and publisher images for Books 5–9 from the private derived bucket in `paper2notes-site`. It verifies each file against the SHA-256 manifest before building the static nginx image.
+The build fetches approved HKDSE scans, compiled section PDFs and publisher images for Books 2 and 5–9 from the private derived bucket in `paper2notes-site`. It verifies each file against the SHA-256 manifest before building the static nginx image.
 
 ## Storage Model and Access Boundary
 
@@ -22,11 +22,11 @@ No live IAM change, separate managed folder, bucket modification, cloud deletion
 See `storage_coverage` in the [manifest](../paper2notes/assets/public-crops.manifest.json) for private and public object counts.
 Run `node paper2notes/scripts/build/fetch-public-crops.mjs --check-manifest` for the combined path, object and byte totals.
 
-- `assets[]` and its `summary` describe the published Paper 1 and Book 5 selection below.
+- `assets[]` and its `summary` describe the published Paper 1, Book 2 and Book 5 selection below.
 - `planned_electives.items[]` supplies the approved Paper 2 question and context PNGs under `notes/dse/p2/`.
 - `elective_publisher[]` lists the approved WebPs under `notes/practice/electives/crops/`: questions, long-question answers and a supplement. `publisherDelivery` checks each path and hash against the [reviewed selection](elective-exam-practice.md#where-to-edit). The [inventory checks](../paper2notes/scripts/public-crops.test.mjs) pin the file count and total bytes. This selection does not authorize any staging files.
 
-### Paper 1 and Book 5 inventory (`assets[]`)
+### Paper 1 and publisher inventory (`assets[]`)
 
 See the [manifest](../paper2notes/assets/public-crops.manifest.json) for counts and bytes by category and format (`summary`) and the consumers of each category (`categories`).
 `--check-manifest` recalculates the totals from `assets[]`.
@@ -39,7 +39,8 @@ The question bank resolves Paper 1 and Book 5 crop paths relative to `/qb/`.
 For `notes/qb/data/electives.json` only, it resolves image paths from the site root.
 The verifier matches each elective publisher path to its question and role.
 
-[In-book practice](../paper2notes/layout/README.md#in-book-practice) uses publisher images only from the Book 5 banks in `assets[]`.
+[In-book practice](../paper2notes/layout/README.md#in-book-practice) uses approved question scans from Books 2 and 5 in `assets[]`.
+The Book 2 release covers 873 question and 873 answer PNGs in `QB_201–210`; it does not change the separate Browse scans catalog. The manifest's `practice_rows` records the visible row ranges as inclusive starts and exclusive ends. A final unpaired start continues to the bottom of the scan. Several scans have more than one range to omit publisher tags repeated at page breaks. The asset URLs serve the original approved PNGs.
 A publisher entry in the public index does not authorize publication of its images.
 
 ### Private Additions After the Migration Snapshot (2026-12-11 UTC)
@@ -53,12 +54,12 @@ Each added object was created create-only and verified by full generation-pinned
 
 ### Complete QB banks in storage (excluding the separate reviewed WebP subset)
 
-The table covers complete banks only: all **46 QB banks** (7,694 PNG files: 3,847 question + 3,847 answer crops, 266.51 MB) are verified in `p2e-derived-152505675251`. The site publishes complete banks for Book 5 and only the separately approved `elective_publisher[]` selection for Books 6–9. The other banks' staging PNGs remain private and back no published page or build input.
+The table covers complete banks only: all **46 QB banks** (7,694 PNG files: 3,847 question + 3,847 answer crops, 266.51 MB) are verified in `p2e-derived-152505675251`. The site publishes the approved banks for Books 2 and 5 and only the separately approved `elective_publisher[]` selection for Books 6–9. The other banks' staging PNGs remain private and back no published page or build input.
 
 | Book | Banks | Stored files (Q + Ans) | Stored size | Published in website build? |
 |---|---:|---:|---:|---|
 | Book 1 (`QB_101–105`) | 5 | 820 (410 + 410) | 31.14 MB | No (storage only) |
-| Book 2 (`QB_201–210`) | 10 | 1,746 (873 + 873) | 60.06 MB | No (storage only) |
+| Book 2 (`QB_201–210`) | 10 | 1,746 (873 + 873) | 60.06 MB | Yes (1,746 PNGs) |
 | Book 3A (`QB_3A01–3A03`) | 3 | 610 (305 + 305) | 25.07 MB | No (storage only) |
 | Book 3B (`QB_3B04–3B07`) | 4 | 800 (400 + 400) | 28.11 MB | No (storage only) |
 | Book 4 (`QB_401–408`) | 8 | 1,524 (762 + 762) | 52.66 MB | No (storage only) |
@@ -67,7 +68,7 @@ The table covers complete banks only: all **46 QB banks** (7,694 PNG files: 3,84
 | Book E2 (`QB_E201–E203`) | 3 | 498 (249 + 249) | 16.29 MB | No (storage only) |
 | Book E3 (`QB_E301–E304`) | 4 | 414 (207 + 207) | 13.77 MB | No (storage only) |
 | Book E4 (`QB_E401–E403`) | 3 | 376 (188 + 188) | 12.19 MB | No (storage only) |
-| **Total** | **46** | **7,694 (3,847 + 3,847)** | **266.51 MB** | **3 of 46 banks published (490 files)** |
+| **Total** | **46** | **7,694 (3,847 + 3,847)** | **266.51 MB** | **13 of 46 banks published (2,236 files)** |
 
 The table counts the current bucket contents. The manifest's `storage_coverage.qb_books` records the same inventory at its migration snapshot (7,692 files, 266,276,134 bytes), which the two private `PHY15013104` crops do not update.
 
@@ -84,7 +85,7 @@ No excluded asset is placed in `assets[]`, baked into the Cloud Run image, or de
 |---|---|---:|---|---|
 | Publisher QB originals | `paper2db/qb/`, `paper2db/qb-pdf/` (gitignored) | 0 tracked, 0 in GCS | None | Already absent from Git and GCS; keep local-only. |
 | Private source originals (DSE exam PDFs and Book 5 `_source` PNGs) | `paper2db/paper/{ans,lq,mc,performance}/*.pdf` (63), `paper2notes/notes/_source/book5-ch0{1,2}/images/*.png` (54) — gitignored | 117 files (117 unique) | `p2e-originals-152505675251` | Removed from Git and restored on demand via `paper2db/scripts/fetch_private_originals.py` from `paper2db/metadata/private-originals.manifest.json`. Bucket is versioned with no `paper2notes-deployer` access; never add to `public-crops.manifest.json` or bake into the public image. |
-| Unpublished QB / DSE staging | `paper2db/qb-web-ui-staging/**` | 9,498 binary paths (9,103 unique: 277 shared with public build, 8,826 storage-only) | `p2e-derived-152505675251` | Preserved in the private derived bucket. A read-only comparison verified object names, byte lengths and MD5 for the removed Git crops. See [local crop staging](../paper2db/README.md#local-crop-staging) for catalog retention and fetching. Do not add private staging crops to the website manifest. No objects are deleted. |
+| QB / DSE staging | `paper2db/qb-web-ui-staging/**` | 9,498 binary paths (9,103 unique: 2,023 shared with public build, 7,080 storage-only) | `p2e-derived-152505675251` | Preserved in the private derived bucket. A read-only comparison verified object names, byte lengths and MD5 for the removed Git crops. See [local crop staging](../paper2db/README.md#local-crop-staging) for catalog retention and fetching. Only explicitly approved scans enter the website manifest. No objects are deleted. |
 
 ## Paper 2 Electives (E01–E04) Delivery Contract
 

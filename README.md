@@ -13,7 +13,7 @@ Choose **Books** to switch between core books and electives. Use the contents li
 Enable JavaScript to browse questions.
 Each category shows its total and image coverage. Choose a type, then use **Filters** to narrow the results or search.
 Books 1–5 mix publisher and DSE questions. Choose a DSE topic or paper to see only DSE questions.
-Only Book 5 has [publisher images in this view](docs/public-crops-gcs.md#paper-1-and-book-5-inventory-assets).
+Books 2 and 5 show [approved publisher question scans](docs/public-crops-gcs.md#paper-1-and-publisher-inventory-assets).
 For publisher-only results in the other books, expand a chapter by subject to compare question types, difficulty and marks.
 Books 6–9 show this index separately from **Paper 2**, **Reviewed sets** and the [elective lesson quizzes](docs/elective-exam-practice.md).
 
@@ -24,6 +24,7 @@ For example, `chapter 1` excludes chapter 10, and `Q1` excludes Q10.
 **With images** limits results to entries with approved image paths. **Catalog images** counts these entries even if an image fails to load.
 **Index only** means no image is published in this view. A missing or failed scan says **Question image unavailable**.
 
+On Book 2 publisher cards, select **Check answer** to open the approved answer scan.
 On DSE multiple-choice cards, select **Check option** when available.
 **Correct option** identifies an official answer. **Derived option (not official)** identifies a model’s answer that the general question bank omits.
 
@@ -79,7 +80,7 @@ paper2everything/
 
 **Preview the notes** (no install for text and navigation).
 To enable chapter downloads locally, [build both editions](paper2notes/print/README.md) after generating the pages. The practice exports are separate.
-Follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview) for past papers across all books and approved publisher images in Books 5–9.
+Follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview) for past papers across all books and approved publisher images in Books 2 and 5–9.
 
 ```bash
 node paper2notes/scripts/build-books.mjs
