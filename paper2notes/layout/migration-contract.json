@@ -1112,7 +1112,7 @@
     },
     "book2/ch01-position-and-displacement/index.html": {
       "type": "chapter",
-      "contentSha256": "690d98af2bc1d94b11c5f9b11fe67a07a4905ac75c7f035d0a3283e7fcdebbd2",
+      "contentSha256": "80c0bc8d319f892d5d169876a9b6af9866026b30b406bcc100820c7685372af8",
       "ids": [
         "ch--lo-1",
         "distance-vs-displacement",
@@ -1156,7 +1156,7 @@
         "js/diagrams3d.js"
       ],
       "scriptsSha256": "2bbf8b88f30ec55fc78caf447d3e114fe86dbabe273de9e7c5f57ee1e62eb7fe",
-      "normalizedContentSha256": "481c07e10235dd50f31ab52082fce2c0b1c91957a1f3cf2987384c760b989f46",
+      "normalizedContentSha256": "78772fd84b0a96840a5e49544a2ef03c1eb2426df909c703c39c5b49ee6c7579",
       "normalizedScriptsSha256": "673eded6a1c5e79eb58333689d365910aea6c10706c78a66782c2433b6188bf3",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6291,7 +6291,7 @@
     },
     "book6/ch01-a-cosmic-journey/1-1.html": {
       "type": "section",
-      "contentSha256": "76dc7a785c36ce97e098c8e6221ff0e4b7c7add4deb4c0a15ce8a8ad35240a3e",
+      "contentSha256": "61809798fc86c579bd5344bae8cd587bc9d595ac010cbfe87e640a0cbeb3d47d",
       "ids": [
         "journey",
         "journey-fig-ladder",
@@ -6328,7 +6328,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "e64b81f8c63de1bb5503d9ca0125474213e785271047af0540398219414e3880",
-      "normalizedContentSha256": "9e96cb8f0980983c3ffde7d2a749d7fff90f00f7cd19ae7a0ea4cfb4e1eb44ca",
+      "normalizedContentSha256": "04b6a5fa2181c5f00a086b811801472e7704b892c7807acdbee1ae906343e17e",
       "normalizedScriptsSha256": "ef650a0c85c673c3ff18af243a17d2d4ba90393fdb403c2190ce6af59d54c2e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
