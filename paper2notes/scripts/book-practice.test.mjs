@@ -452,17 +452,18 @@ test('Book 5 opens matching question images, preserves order on pagination and o
   }
 });
 
-// The Question Bank belongs on its own page, not below chapters or inside a lesson.
-test('each contents button opens that book’s category filters and offers every other book', () => {
+// The Practice tile links to a separate bank instead of embedding its filters below the chapters.
+test('each Practice tile opens that book’s category filters and offers every other book', () => {
   const layout = loadLayout();
   for (const page of loadPages()) {
     const rendered = renderPage(page, layout);
     assert.doesNotMatch(rendered, /id="practice"|book-practice\.(?:mjs|css)|href="#practice"/, page.route);
     if (page.type !== 'overview') continue;
     const book = page.route.split('/')[0];
-    const href = rendered.match(/<a class="practice-link" href="([^"]+)"[^>]*>.*Question Bank<\/a>/)?.[1];
-    assert.ok(href, page.route);
-    const destination = new URL(href, `https://notes.test/${page.route}`);
+    const tiles = [...rendered.matchAll(/<a class="p2n-cc" href="([^"]+)">([\s\S]*?)<\/a>/g)];
+    const practice = tiles.filter(([, , body]) => body.includes('<b>Practice</b>'));
+    assert.equal(practice.length, 1, page.route);
+    const destination = new URL(practice[0][1], `https://notes.test/${page.route}`);
     assert.equal(destination.pathname, `/qb/${book}.html`);
     const bank = readFileSync(`${notesDir}${destination.pathname}`, 'utf8');
     assert.deepEqual([...bank.matchAll(/data-practice-book="([^"]+)"/g)].map(m => m[1]), [book]);

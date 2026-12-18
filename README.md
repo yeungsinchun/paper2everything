@@ -8,7 +8,7 @@ The [vision](VISION.md) defines product policy, including what students need to 
 
 ## Practice by category
 
-On any book’s contents page, choose **Question Bank**. Its categories open on a separate page for that book.
+On any book’s contents page, choose **Practice** after the last chapter. This opens the book’s Question Bank by category.
 Choose **Books** to switch between core books and electives. Use the contents link to return to the chapters.
 Enable JavaScript to browse questions.
 Each category shows its total and image coverage. Choose a type, then use **Filters** to narrow the results or search.
