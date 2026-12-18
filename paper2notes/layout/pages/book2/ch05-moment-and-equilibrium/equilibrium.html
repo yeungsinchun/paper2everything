@@ -1,0 +1,51 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 5.2 Equilibrium and centre of gravity"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 5.2</p>
+    <h1>Equilibrium and centre of gravity</h1>
+<section class="idea" id="equilibrium">
+      <header><h2><span class="sec-num">B</span>Equilibrium and centre of gravity</h2></header>
+      <figure class="fig" id="equilibrium--fig-1">
+        <div class="visual svg-fig moment-diagram" id="board-vis">
+          <svg viewBox="0 0 480 250" role="img" aria-label="Stationary square board. Equal upward and downward forces act along the same line through its centre. The net force and net turning effect are zero." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="board-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker></defs>
+
+            <path class="object" d="M170 65 H310 V205 H170 Z"/>
+            <circle cx="240" cy="135" r="6" class="ink-fill"/>
+            <path class="guide" d="M240 30 V220"/>
+            <path class="force" marker-end="url(#board-vis-force)" d="M240 135 V70"/>
+            <path class="force" marker-end="url(#board-vis-force)" d="M240 135 V200"/>
+            <text class="force-text" x="264" y="79">F</text><text class="force-text" x="264" y="194">F</text>
+            <text x="240" y="25">Same line</text>
+            <text x="240" y="233">No translation or rotation</text>
+          </svg>
+        </div>
+        <figcaption><b>Fig 5.2</b> Balance needs \( \sum F=0 \) and \( \sum M=0 \).</figcaption>
+        <details class="fig-more"><summary>More</summary><p>The diagram isolates two equal opposite forces along a common line of action. In the square board example (0.3 m, pivoted at B), forces at A and C and the pivot reaction must be included in the equilibrium conditions. Balance needs two things: \( \sum \vec F=0 \) and \( \sum M=0 \) about any point. The centre of gravity is where the total weight can be considered to act — found by plumb-line crossing or balancing.</p></details>
+      </figure>
+      <div class="def" id="equilibrium--def-1"><span class="tag">Equilibrium</span><p>Rigid body: (1) \( \sum \vec F=0 \) (no translation) and (2) \( \sum M=0 \) (no rotation). For a regular shape with uniform density, C.G. is geometric centre; hanging gives two lines that cross at C.G.</p></div>
+      <div class="check" id="equilibrium--check-1" data-check="sa" data-answer="cg">
+        <h3>Quick check</h3>
+        <p>How do you find the C.G. of an irregular lamina experimentally?</p>
+        <button type="button" data-reveal>Reveal</button>
+        <div class="model" id="equilibrium--model-1" hidden><p>Hang from two different points; hang a plumb line each time and draw the vertical through the suspension. The intersection is C.G. (weight acts there).</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="js/motion.js"></script>
+<!-- slot:trailing -->

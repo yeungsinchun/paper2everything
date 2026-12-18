@@ -1,0 +1,55 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 6.2 Energy and conservation"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 6.2</p>
+    <h1>Energy and conservation</h1>
+<section class="idea" id="energy">
+      <header><h2><span class="sec-num">B</span>Energy and conservation</h2></header>
+      <figure class="fig" id="energy--fig-1">
+        <div class="visual stage" id="energy-vis" data-scene="energy">
+          <canvas class="scene-canvas" width="960" height="420" aria-label="Energy bars: PE falls as KE rises, total constant without loss, loss as heat"></canvas>
+          <span class="hud-label" data-hud="PE">\( mgh \)</span><span class="hud-label" data-hud="KE">\( \tfrac12 mv^2 \)</span>
+          <span class="energy-dot" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 6.2</b> Height ↔ speed: PE and KE swap.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>PE depends on height relative to a reference; KE on speed. On a frictionless slope the bars swap height. With water resistance (diver) the total drops — energy is not “lost”, it is transferred (heat, sound).</p></details>
+      </figure>
+      <div class="def" id="energy--def-1"><span class="tag">Energies</span><p>\[ \text{PE}=mgh \quad (\text{relative}) \qquad \text{KE}=\tfrac12 mv^2 \qquad E_{\text{mech}}=\text{PE}+\text{KE} \] Closed isolated system: \( E_{\text{total}} \) constant — PE↔KE with some loss to heat.</p></div>
+      <table class="notes" id="energy--table-1">
+        <thead><tr><th>Situation</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>Drop from rest, no drag</td><td>\( mgh = \tfrac12 mv^2 \)</td></tr>
+          <tr><td>Diver 60 kg, 3 m drop into water with 1500 N drag to depth \( d \)</td><td>\( mg(3+d)=F_{\text{water}} d \) → \( d≈1.18\ \text{m} \)</td></tr>
+          <tr><td>Worker 75 kg lifted 3.5 m at 0.2 m s\(^{-1}\)</td><td>\( \Delta\text{PE}=mgh=2572\ \text{J} \) uniform → no ΔKE</td></tr>
+        </tbody>
+      </table>
+      <div class="check" id="energy--check-1" data-check="mc" data-answer="A">
+        <h3>Quick check</h3>
+        <p>Diver 60 kg from 3 m, water 1500 N. How deep does he go (no air drag)?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">≈1.18 m</button>
+          <button type="button" data-choice="B">1.94 m</button>
+          <button type="button" data-choice="C">2.18 m</button>
+          <button type="button" data-choice="D">2.8 m</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="energy--explain-1" hidden><p>Energy over total fall \( 3+d \): \( mg(3+d)=1500 d \) → \( 588(3+d)=1500 d \) → \( 1764=912 d \) → \( d≈1.94 \) m.</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

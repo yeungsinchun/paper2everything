@@ -1,6 +1,6 @@
 {
   "books": {
-    "book2": { "layout": "chapter-index" },
+    "book2": { "layout": "named-sections" },
     "book4": { "layout": "sections" },
     "book5": { "layout": "sections" }
   },

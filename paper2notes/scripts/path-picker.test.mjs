@@ -82,12 +82,9 @@ test('structural prefixes and suffixes are stripped from every real title form',
   assert.equal(byId.get('book9/ch01-vision-and-hearing').title, 'Vision and Hearing');
 });
 
-test('Book 2 complete chapters are leaves; other chapters have child pages', () => {
-  for (const n of manifest.filter(n => n.kind === 'chapter' && n.id.startsWith('book2/'))) {
-    assert.equal(index.childrenOf(n.id).length, 0, n.id);
-  }
-  for (const n of manifest.filter(n => n.kind === 'chapter' && !n.id.startsWith('book2/'))) {
-    assert.ok(index.childrenOf(n.id).length > 0, `${n.id}: expected child pages`);
+test('every chapter has section pages', () => {
+  for (const n of manifest.filter(n => n.kind === 'chapter')) {
+    assert.ok(index.childrenOf(n.id).some(child => child.kind === 'section'), n.id);
   }
 });
 

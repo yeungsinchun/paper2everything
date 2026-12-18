@@ -1,7 +1,7 @@
 // Quick checks should teach one step at a time without revealing an answer on
 // a wrong attempt. Exercise a computation, an experiment and a retryable check.
 const origin = await page.eval(() => location.origin);
-await page.open(`${origin}/book2/ch01-position-and-displacement/index.html`);
+await page.open(`${origin}/book2/ch01-position-and-displacement/distance-vs-displacement.html`);
 const motion = await page.eval(() => {
   const question = document.getElementById('distance-vs-displacement--check-1');
   const solution = question.querySelector('.model');

@@ -1,0 +1,40 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 9.3 G-value and the washing machine"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 9.3</p>
+    <h1>G-value and the washing machine</h1>
+<section class="idea" id="orbit-type">
+      <header><h2><span class="sec-num">C</span>G-value and the washing machine</h2></header>
+      <figure class="fig" id="orbit-type--fig-1">
+        <div class="visual stage" id="gvalue-vis" data-scene="gvalue">
+          <canvas class="scene-canvas" width="960" height="320" aria-label="G-value vs speed, washing machine 137g"></canvas>
+          <span class="hud-label" data-hud="G">G = \( a/g \)</span><span class="hud-label" data-hud="137">137 g at 700 rpm</span>
+          <span class="gvalue-dot" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 9.3</b> G-value = centripetal \( a \) in units of \( g \).</figcaption>
+        <details class="fig-more"><summary>More</summary><p>G-value is the centripetal \( a \) in \( g \)’s. Racing car \( G≈1.5 \), drum \( ≈137 \) — that is why water is flung out through holes (in the drum frame it feels pushed out; in lab frame it tries to go straight and is forced in).</p></details>
+      </figure>
+      <div class="check" id="orbit-type--check-1" data-check="tf">
+        <h3>Quick check</h3>
+        <div class="tf-item" id="orbit-type--tf-1" data-answer="true"><p>Doubling speed at same radius quadruples the required centripetal force.</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="orbit-type--explain-1" hidden><p>True — \( F=mv^2/r \).</p></div></div>
+        <div class="tf-item" id="orbit-type--tf-2" data-answer="false"><p>Centripetal force is a new type of force like weight.</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="orbit-type--explain-2" hidden><p>False — it is the role played by tension/gravity/normal etc., not a new kind.</p></div></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

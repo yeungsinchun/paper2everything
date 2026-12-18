@@ -1,0 +1,84 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 2.1 Speed and velocity"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <style>
+    /* Ch.2 only: quantity colors for displacement graphs. */
+    .physics-figure svg .displacement { stroke: var(--fig-displacement); stroke-width: var(--fig-stroke-bold); fill: none; stroke-linecap: round; }
+    .physics-figure svg .displacement-text { fill: var(--fig-displacement); }
+    .physics-figure svg .displacement-guide { stroke: var(--fig-displacement); stroke-width: var(--fig-stroke-hair); fill: none; }
+  </style>
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 2.1</p>
+    <h1>Speed and velocity</h1>
+<section class="lo-block" id="ch--lo-1" aria-labelledby="lo-heading">
+      <h2 id="lo-heading">Goals</h2>
+      <p class="lo-stem">Students should be able to:</p>
+      <ul class="lo-list">
+        <li><p>define average speed as distance travelled in a given period of time and average velocity as displacement changed in a period of time</p></li>
+        <li><p>distinguish between instantaneous and average speed/velocity</p></li>
+        <li><p>present information on velocity-time graphs and acceleration-time graphs</p></li>
+        <li><p>derive equations of uniformly accelerated motion \( v = u + at \), \( s = \tfrac12(u+v)t \), \( s = ut + \tfrac12 at^2 \), \( v^2 = u^2 + 2as \) and solve problems</p></li>
+        <li><p>examine free-fall and estimate \( g \), describe effect of air resistance</p></li>
+      </ul>
+    </section>
+
+<section class="idea" id="speed-velocity">
+      <header><h2><span class="sec-num">A</span>Speed and velocity</h2></header>
+      <figure class="fig" id="speed-velocity--fig-1">
+        <div class="visual stage physics-figure" id="st-vt-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Displacement over time is a straight line for constant velocity; its rise divided by run equals velocity. Velocity over time is horizontal; the shaded area equals displacement." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="st-vt-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="st-vt-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="st-vt-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+
+            <text class="displacement-text" x="125" y="24">Displacement</text><text class="velocity-text" x="355" y="24">Velocity</text>
+            <path class="guide" d="M40 54 V200 H215"/><text x="205" y="220">t</text><text class="displacement-text" x="48" y="44">s</text><path class="guide" d="M270 54 V200 H445"/><text x="435" y="220">t</text><text class="velocity-text" x="278" y="44">v</text>
+            <path class="displacement" data-reveal d="M40 200 L205 70"/>
+            <path class="guide" stroke-dasharray="5 4" d="M95 157 H180"/><path class="displacement-guide" stroke-dasharray="5 4" d="M180 157 V90"/>
+            <text x="137" y="177">Δt</text><text class="displacement-text" x="191" y="130">Δs</text>
+            <rect x="270" y="98" width="165" height="102" fill="var(--fig-displacement)" opacity=".18"/>
+            <path class="velocity" data-reveal d="M270 98 H435"/>
+            <path class="guide" d="M435 98 V200"/>
+            <text class="displacement-text" x="350" y="154">Area = s</text><text class="velocity-text" x="125" y="246">Slope = v</text><text class="velocity-text" x="355" y="246">Constant v</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
+        </div>
+        <figcaption><b>Fig 2.1</b> \( s\!-\!t \) slope is velocity; \( v\!-\!t \) area is displacement.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>On \( s\!-\!t \), slope is velocity; on \( v\!-\!t \), area under the curve is displacement. Instantaneous = tangent at that time; average = secant over an interval.</p></details>
+      </figure>
+      <div class="def" id="speed-velocity--def-1"><span class="tag">Definitions</span><p>Average speed \( = \dfrac{\text{distance}}{\Delta t} \) (scalar). Average velocity \( = \dfrac{\Delta\vec s}{\Delta t} \) (vector). Instantaneous = limit \( \Delta t \to 0 \) — the tangent.</p></div>
+      <table class="notes" id="speed-velocity--table-1">
+        <thead><tr><th>Graph</th><th>What you read</th><th>Therefore</th></tr></thead>
+        <tbody>
+          <tr><td>\( s\!-\!t \)</td><td>slope at a point</td><td>velocity at that time</td></tr>
+          <tr><td>\( v\!-\!t \)</td><td>area under curve</td><td>displacement</td></tr>
+          <tr><td>\( v\!-\!t \)</td><td>slope</td><td>acceleration</td></tr>
+        </tbody>
+      </table>
+      <div class="check" id="speed-velocity--check-1" data-check="mc" data-answer="C">
+        <h3>Quick check</h3>
+        <p>A car holds \( 15\ \text{m s}^{-1} \) round a bend radius \( 50\ \text{m} \). What changes while speed stays the same?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">Velocity stays the same</button>
+          <button type="button" data-choice="B">Displacement magnitude equals distance</button>
+          <button type="button" data-choice="C">Velocity changes because direction changes</button>
+          <button type="button" data-choice="D">Speed is a vector</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="speed-velocity--explain-1" hidden><p>Speed scalar, velocity vector — turning changes velocity even at constant speed. Displacement is the chord, smaller than arc length.</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/figure-motion.js"></script>
+<!-- slot:trailing -->

@@ -1,0 +1,36 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 8.3 Range and optimal angle"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 8.3</p>
+    <h1>Range and optimal angle</h1>
+<section class="idea" id="range">
+      <header><h2><span class="sec-num">C</span>Range and optimal angle</h2></header>
+      <figure class="fig" id="range--fig-1">
+        <div class="visual stage" id="range-vis" data-scene="range">
+          <canvas class="scene-canvas" width="960" height="320" aria-label="Projectile range vs angle, 45 degrees max without air"></canvas>
+          <span class="hud-label" data-hud="45">\( 45^\circ \) max range (no air)</span>
+          <span class="range-dot" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 8.3</b> Level ground: \( R=u^2\sin2\theta/g \), max at \( 45^\circ \).</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Range \( R = (u^2\sin2\theta)/g \) (level ground, no air) → max at \( 45^\circ \). With a height difference (bomber at 500 m), the optimum shifts and the tower clearance check matters.</p></details>
+      </figure>
+      <div class="check" id="range--check-1" data-check="sa" data-answer="range"><h3>Quick check</h3><p>Why does the Javelin RQ mention air and rule changes?</p><button type="button" data-reveal>Reveal</button><div class="model" id="range--model-1" hidden><p>Real javelin has drag/lift; shape matters. Rules shifted to reduce range by moving C.G. Experimentally the \( 45^\circ \) ideal is only for vacuum point mass.</p></div></div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

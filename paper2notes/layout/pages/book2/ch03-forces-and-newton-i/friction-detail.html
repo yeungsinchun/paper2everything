@@ -1,0 +1,51 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 3.4 Static vs kinetic friction"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 3.4</p>
+    <h1>Static vs kinetic friction</h1>
+<section class="idea" id="friction-detail">
+      <header><h2><span class="sec-num">D</span>Static vs kinetic friction</h2></header>
+      <figure class="fig" id="friction-detail--fig-1">
+        <div class="visual stage physics-figure" id="friction2-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Friction matches applied force until static friction reaches its maximum. After sliding begins, the kinetic-friction force is usually lower and roughly constant." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="friction2-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="friction2-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="friction2-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+
+            <path class="guide" d="M60 36 V211 H440"/>
+            <text x="74" y="22">Friction</text><text x="401" y="247">Applied force</text>
+            <path class="force" data-reveal d="M60 211 L254 57"/>
+            <circle cx="254" cy="57" r="6" class="force-fill"/>
+            <path class="guide" stroke-dasharray="5 4" d="M60 57 H254 V211 M60 103 H430"/>
+            <path class="force" data-reveal data-start=".45" d="M254 103 H432"/>
+            <circle cx="254" cy="103" r="5" fill="var(--fig-bg)" stroke="var(--fig-force)" stroke-width="2"/>
+            <text class="force-text" x="148" y="122">Static</text><text class="force-text" x="355" y="92">Kinetic</text>
+            <text x="254" y="34">Maximum static</text>
+            <text x="254" y="229">Slip begins</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
+        </div>
+        <figcaption><b>Fig 3.4</b> Static friction holds up to \( \mu_s N \), then slips.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Pull gently: static friction matches you and holds. Pass \( \mu_s N \): it slips and kinetic \( \mu_k N \) (usually smaller) takes over. The block on a slope will slide only if component \( mg\sin\theta > f_s \) max.</p></details>
+      </figure>
+      <div class="check" id="friction-detail--check-1" data-check="tf">
+        <h3>Quick check</h3>
+        <div class="tf-item" id="friction-detail--tf-1" data-answer="true"><p>Friction always opposes the motion, not causes it.</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="friction-detail--explain-1" hidden><p>True — it opposes sliding/tendency; it can’t initiate motion alone.</p></div></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/figure-motion.js"></script>
+<!-- slot:trailing -->

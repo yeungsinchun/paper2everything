@@ -1,5 +1,4 @@
-/* Book 2 sheet: loaded after ../../css/notes.css (the shared sheet for every book).
-   Sets the book's identity colour; every other rule is shared. */
+/* Book 2 sheet: loaded after the shared notes styles. */
 
 :root {
   --tone: var(--book2);
@@ -9,3 +8,6 @@
 /* Book 2 HUD coordinates are the label centre;
    the shared sheet anchors labels by their top edge. */
 .stage .hud-label { transform: translate(-50%, -50%); }
+
+/* Each section's page title already names the idea; its numbered heading still serves print. */
+.p2n-page-frame--section > .idea > header:first-child { display: none; }

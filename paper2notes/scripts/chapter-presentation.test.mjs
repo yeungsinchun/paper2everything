@@ -55,6 +55,6 @@ test('real shared quiz sections and the lesson tool row remain valid and unchang
 
 test('the same source validation accepts every core chapter map', () => {
   const core = pages.filter(p => /^book[1-5]\//.test(p.route) && p.type === 'map');
-  assert.equal(core.length, 22);
+  assert.equal(core.length, 32);
   for (const p of core) assert.doesNotThrow(() => validateChapterPresentation(p), p.route);
 });

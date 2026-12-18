@@ -1,0 +1,35 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 8.4 Baseball optimum"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 8.4</p>
+    <h1>Baseball optimum</h1>
+<section class="idea" id="baseball">
+      <header><h2><span class="sec-num">D</span>Baseball optimum</h2></header>
+      <figure class="fig" id="baseball--fig-1">
+        <div class="visual stage" id="baseball-vis" data-scene="baseball">
+          <canvas class="scene-canvas" width="960" height="320" aria-label="Baseball 40 degrees, components 12 vs 10"></canvas>
+          <span class="hud-label" data-hud="40deg">\( 40^\circ \), \( v_x=12 \) → \( v≈15.7 \)</span>
+        </div>
+        <figcaption><b>Fig 8.4</b> Vertical part sets time aloft; horizontal sets range.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Same as the check: \( v_x = v\cos\theta \). The 40° and 12 gives \( v=15.7 \). The vertical component decides the time aloft; the horizontal decides the range.</p></details>
+      </figure>
+      <div class="table"><table class="notes" id="baseball--table-1"><thead><tr><th>Know</th><th>Find</th></tr></thead><tbody><tr><td>\( u, \theta \)</td><td>Split first: \( u_x = u\cos\theta, u_y=u\sin\theta \)</td></tr><tr><td>Range</td><td>\( R = u_x T \), \( T =2u_y/g \) (level)</td></tr></tbody></table></div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

@@ -1,0 +1,68 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 3.1 Adding and splitting forces"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 3.1</p>
+    <h1>Adding and splitting forces</h1>
+<section class="lo-block" id="ch--lo-1" aria-labelledby="lo-heading">
+      <h2 id="lo-heading">Goals</h2>
+      <p class="lo-stem">Students should be able to:</p>
+      <ul class="lo-list">
+        <li><p>describe the meaning of inertia and its relationship to mass</p></li>
+        <li><p>state Newton’s First Law and use it to explain rest or uniform motion</p></li>
+        <li><p>understand friction as a force opposing motion/tendency of motion</p></li>
+        <li><p>find the vector sum of coplanar forces graphically and algebraically</p></li>
+        <li><p>resolve a force into components along two perpendicular directions</p></li>
+      </ul>
+    </section>
+
+<section class="idea" id="vector-forces">
+      <header><h2><span class="sec-num">A</span>Adding and splitting forces</h2></header>
+      <figure class="fig" id="vector-forces--fig-1">
+        <div class="visual stage physics-figure" id="add-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="The four horizontal forces acting on the block have equal scale arrows. Five newtons and two newtons right, one newton and three newtons left. The resulting force is three newtons right." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="add-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="add-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="add-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+
+            <rect class="object" x="205" y="48" width="70" height="130" rx="6"/>
+            <path class="force" d="M205 78 L180 78" marker-end="url(#add-vis-force)" /><text class="force-text" x="180" y="63">1 N</text>
+            <path class="force" d="M205 144 L130 144" marker-end="url(#add-vis-force)" /><text class="force-text" x="130" y="128">3 N</text>
+            <path class="force" d="M275 78 L400 78" marker-end="url(#add-vis-force)" /><text class="force-text" x="400" y="63">5 N</text>
+            <path class="force" d="M275 144 L325 144" marker-end="url(#add-vis-force)" /><text class="force-text" x="325" y="129">2 N</text>
+            <path class="guide" d="M60 197 H420"/>
+            <g data-fade data-start=".4"><path class="force" d="M205 224 L280 224" marker-end="url(#add-vis-force)" /><text class="force-text" x="340" y="229">Net: 3 N right</text></g>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
+        </div>
+        <figcaption><b>Fig 3.1</b> Net force \( = +5+2-1-3 = +3\ \text{N} \) to the right.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Four horizontal forces: \( 5\ \text{N} \) and \( 2\ \text{N} \) right, \( 1\ \text{N} \) and \( 3\ \text{N} \) left → \( F_{\text{net}} = +5+2-1-3 = +3\ \text{N} \) (3 N right). Resolve any \( F \) into \( F_x=F\cos\theta,\ F_y=F\sin\theta \) for sum by components.</p></details>
+      </figure>
+      <div class="def" id="vector-forces--def-1"><span class="tag">Net force</span><p>\( \vec F_{\text{net}} = \sum \vec F_i \) (vector sum). Graphical: triangle/parallelogram; algebraic: add \( x \) and \( y \) components separately. A zero net force is not zero motion — it is zero acceleration.</p></div>
+      <div class="check" id="vector-forces--check-1" data-check="mc" data-answer="C">
+        <h3>Quick check</h3>
+        <p>Forces \( 1\ \text{N} \) and \( 3\ \text{N} \) left, \( 5\ \text{N} \) and \( 2\ \text{N} \) right (right = +). Net?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">\( -11\ \text{N} \)</button>
+          <button type="button" data-choice="B">\( -3\ \text{N} \)</button>
+          <button type="button" data-choice="C">\( 3\ \text{N} \)</button>
+          <button type="button" data-choice="D">\( 11\ \text{N} \)</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="vector-forces--explain-1" hidden><p>Left is negative: \( -1-3=-4\ \text{N} \); right is positive: \( +5+2=+7\ \text{N} \). \( F_{\text{net}}=-4+7=+3\ \text{N} \), i.e. 3 N to the right.</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/figure-motion.js"></script>
+<!-- slot:trailing -->

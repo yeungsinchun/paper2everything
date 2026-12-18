@@ -1,0 +1,57 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 8.1 Path and the two directions"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 8.1</p>
+    <h1>Path and the two directions</h1>
+<section class="lo-block" id="ch--lo-1" aria-labelledby="lo-heading">
+      <h2 id="lo-heading">Goals</h2>
+      <p class="lo-stem">Students should be able to:</p>
+      <ul class="lo-list">
+        <li><p>describe shape of path of projectile launched at an angle</p></li>
+        <li><p>understand independence of horizontal and vertical motions</p></li>
+        <li><p>solve problems involving projectile motion</p></li>
+      </ul>
+    </section>
+
+<section class="idea" id="trajectory">
+      <header><h2><span class="sec-num">A</span>Path and the two directions</h2></header>
+      <figure class="fig" id="trajectory--fig-1">
+        <div class="visual stage" id="proj-vis" data-scene="projectile">
+          <canvas class="scene-canvas" width="960" height="420" aria-label="Projectile parabola, split into horizontal uniform and vertical accelerated"></canvas>
+          <span class="hud-label" data-hud="vx">\( v_x \) constant</span><span class="hud-label" data-hud="vy">\( v_y = u_y - gt \)</span><span class="hud-label" data-hud="parabola">parabola</span>
+          <span class="projectile-dot" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 8.1</b> Horizontal constant; vertical \( a=g \). Same time.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Parabola without air. Horizontal: \( v_x = u\cos\theta \) constant (no force). Vertical: \( a=g \) downward, \( y = u_y t - \tfrac12 gt^2 \). The time is the same for both — that is the link.</p></details>
+      </figure>
+      <div class="def" id="trajectory--def-1"><span class="tag">Independence</span><p>\[ x = (u\cos\theta) t \qquad y = (u\sin\theta) t - \tfrac12 gt^2 \qquad v_x = u\cos\theta,\; v_y = u\sin\theta - gt \] Only weight acts (vertical). Horizontal and vertical are independent but share \( t \).</p></div>
+      <div class="check" id="trajectory--check-1" data-check="mc" data-answer="B">
+        <h3>Quick check</h3>
+        <p>Baseball thrown 40° above horizontal, horizontal component 12 m s\(^{-1}\). Initial speed?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">7.71 m s\(^{-1}\)</button>
+          <button type="button" data-choice="B">15.7 m s\(^{-1}\)</button>
+          <button type="button" data-choice="C">9.20 m s\(^{-1}\)</button>
+          <button type="button" data-choice="D">12 m s\(^{-1}\)</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="trajectory--explain-1" hidden><p>\( v_x = v\cos40^\circ =12 \) → \( v =12/\cos40≈15.7 \) m s\(^{-1}\).</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

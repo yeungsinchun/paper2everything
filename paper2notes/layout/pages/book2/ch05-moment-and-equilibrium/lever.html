@@ -1,0 +1,64 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 5.3 Levers and couples"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 5.3</p>
+    <h1>Levers and couples</h1>
+<section class="idea" id="lever">
+      <header><h2><span class="sec-num">C</span>Levers and couples</h2></header>
+      <figure class="fig" id="lever--fig-1">
+        <div class="visual stage moment-diagram" id="lever-vis">
+          <svg viewBox="0 0 480 250" role="img" aria-label="Applying a downward effort on the long arm raises the load on the short arm. The dashed line shows the original position." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="lever-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker></defs>
+
+            <path class="guide" stroke-dasharray="5 5" d="M90 140 H400"/>
+            <path class="object" d="M182 204 L205 140 L228 204 Z"/>
+            <g class="lever-moving">
+              <path class="object" d="M85 140 H405"/>
+              <rect x="95" y="101" width="46" height="36" rx="4" class="object"/>
+            </g>
+            <g class="lever-load-arrow">
+              <path class="force" marker-end="url(#lever-vis-force)" d="M118 67 V98"/>
+              <text class="force-text" x="118" y="56">Load</text>
+            </g>
+            <g class="lever-effort-arrow">
+              <path class="force" marker-end="url(#lever-vis-force)" d="M390 75 V130"/>
+              <text class="force-text" x="390" y="63">Effort</text>
+            </g>
+            <circle cx="205" cy="140" r="6" class="ink-fill"/>
+            <text x="205" y="225">Pivot</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden aria-label="Replay Applying a downward effort on the long arm raises the load on the short arm">Replay</button>
+        </div>
+        <figcaption><b>Fig 5.3</b> Lever balances: effort × arm = load × arm.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Lever: effort × effort arm = load × load arm when balanced. A couple (two equal opposite forces) gives pure moment with zero net force.</p></details>
+      </figure>
+      <div class="check" id="lever--check-1" data-check="mc" data-answer="C">
+        <h3>Quick check</h3>
+        <p>Door handle far from hinges — why?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">Less friction</button>
+          <button type="button" data-choice="B">Less weight</button>
+          <button type="button" data-choice="C">Larger moment for same force (larger \( d_\perp \))</button>
+          <button type="button" data-choice="D">More mass</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="lever--explain-1" hidden><p>C — moment grows with distance, so same push turns more.</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="js/motion.js"></script>
+<!-- slot:trailing -->

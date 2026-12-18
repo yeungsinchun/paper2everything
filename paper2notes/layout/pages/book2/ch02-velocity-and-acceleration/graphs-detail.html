@@ -1,0 +1,60 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 2.4 Graphs and ticker tape"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <style>
+    /* Ch.2 only: quantity colors for displacement graphs. */
+    .physics-figure svg .displacement { stroke: var(--fig-displacement); stroke-width: var(--fig-stroke-bold); fill: none; stroke-linecap: round; }
+    .physics-figure svg .displacement-text { fill: var(--fig-displacement); }
+    .physics-figure svg .displacement-guide { stroke: var(--fig-displacement); stroke-width: var(--fig-stroke-hair); fill: none; }
+  </style>
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 2.4</p>
+    <h1>Graphs and ticker tape</h1>
+<section class="idea" id="graphs-detail">
+      <header><h2><span class="sec-num">D</span>Graphs and ticker tape</h2></header>
+      <figure class="fig" id="graphs-detail--fig-1">
+        <div class="visual stage physics-figure" id="ticker-vis" data-motion="once">
+          <svg viewBox="0 0 480 170" role="img" aria-label="A ticker tape marked at equal time intervals. Dots become increasingly far apart." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="ticker-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="ticker-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="ticker-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+
+            <rect class="object" x="25" y="70" width="430" height="50" rx="8"/>
+            <circle cx="55" cy="95" r="5" class="ink-fill" data-fade data-start="0"/><circle cx="68" cy="95" r="5" class="ink-fill" data-fade data-start="0.13"/><circle cx="107" cy="95" r="5" class="ink-fill" data-fade data-start="0.26"/><circle cx="172" cy="95" r="5" class="ink-fill" data-fade data-start="0.39"/><circle cx="263" cy="95" r="5" class="ink-fill" data-fade data-start="0.52"/><circle cx="380" cy="95" r="5" class="ink-fill" data-fade data-start="0.65"/>
+            <path class="velocity" marker-end="url(#ticker-vis-velocity)" d="M60 49 H410"/>
+            <text class="velocity-text" x="235" y="35">Motion</text><text x="240" y="152">Each interval takes the same time</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
+        </div>
+        <figcaption><b>Fig 2.4</b> Equal time per dot; wider spacing → faster.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Ticker tape: each dot is constant time (e.g. 0.02 s). Wider spacing → faster. Slope of \( v\!-\!t \) is \( a \); area under \( v\!-\!t \) is displacement.</p></details>
+      </figure>
+      <table class="notes" id="graphs-detail--table-1">
+        <thead><tr><th>Graph</th><th>Slope</th><th>Area</th></tr></thead>
+        <tbody>
+          <tr><td>\( s\!-\!t \)</td><td>velocity</td><td>—</td></tr>
+          <tr><td>\( v\!-\!t \)</td><td>acceleration</td><td>displacement</td></tr>
+          <tr><td>\( a\!-\!t \)</td><td>—</td><td>change in velocity</td></tr>
+        </tbody>
+      </table>
+      <div class="check" id="graphs-detail--check-1" data-check="tf">
+        <h3>Quick check</h3>
+        <div class="tf-item" id="graphs-detail--tf-1" data-answer="true"><p>In uniformly accelerated motion, \( v\!-\!t \) is a straight line.</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="graphs-detail--explain-1" hidden><p>True — constant slope = constant \( a \).</p></div></div>
+        <div class="tf-item" id="graphs-detail--tf-2" data-answer="true"><p>Ticker spacing increasing uniformly means constant acceleration.</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="graphs-detail--explain-2" hidden><p>True — distance per time interval grows linearly with \( v \).</p></div></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/figure-motion.js"></script>
+<!-- slot:trailing -->

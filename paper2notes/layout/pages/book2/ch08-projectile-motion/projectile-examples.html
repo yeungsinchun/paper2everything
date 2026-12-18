@@ -1,0 +1,36 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 8.2 Bomber and horizontal launch"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 8.2</p>
+    <h1>Bomber and horizontal launch</h1>
+<section class="idea" id="projectile-examples">
+      <header><h2><span class="sec-num">B</span>Bomber and horizontal launch</h2></header>
+      <figure class="fig" id="projectile-examples--fig-1">
+        <div class="visual stage" id="bomber-vis" data-scene="bomber">
+          <canvas class="scene-canvas" width="960" height="420" aria-label="Bomber 500 m 150 m s-1 over 30 m tower to target"></canvas>
+          <span class="hud-label" data-hud="bomber">500 m</span><span class="hud-label" data-hud="tower">30 m tower</span><span class="hud-label" data-hud="target">target</span>
+          <span class="bomber-dot" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 8.2</b> Launch height sets time: \( t=\sqrt{2h/g} \).</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Bomber at 500 m, 150 m s\(^{-1}\), tower 30 m high 80 m before target. Does a bomb aimed at the target clear the tower? Use \( t = x/v_x \) and \( y \) from vertical. A ball launched horizontally 0.5 m s\(^{-1}\) from 6 m: time \( = \sqrt{2·6/g}=1.11 \) s, independent of \( v_x \).</p></details>
+      </figure>
+      <div class="check" id="projectile-examples--check-1" data-check="sa" data-answer="bomber"><h3>Quick check</h3><p>A ball launched horizontally at 0.5 m s\(^{-1}\) from 6 m above ground. How does \( v_x \) affect time of flight?</p><button type="button" data-reveal>Reveal</button><div class="model" id="projectile-examples--model-1" hidden><p>Not at all — vertical \( t = \sqrt{2h/g} \) uses only height and \( g \). Horizontal determines range \( x=v_x t \).</p></div></div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

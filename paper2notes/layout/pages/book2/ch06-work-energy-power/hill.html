@@ -1,0 +1,38 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 6.5 Roller track energy"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 6.5</p>
+    <h1>Roller track energy</h1>
+<section class="idea" id="hill">
+      <header><h2><span class="sec-num">E</span>Roller track energy</h2></header>
+      <figure class="fig" id="hill--fig-1">
+        <div class="visual stage" id="roller-vis" data-scene="roller">
+          <canvas class="scene-canvas" width="960" height="280" aria-label="Roller coasts, PE to KE and back, loss as heat"></canvas>
+          <span class="hud-label" data-hud="PE">max PE at top</span><span class="hud-label" data-hud="KE">max KE at bottom</span>
+        </div>
+        <figcaption><b>Fig 6.5</b> Top all PE, bottom all KE; friction → heat.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Without loss, \( mgh + \tfrac12 mv^2 \) constant — top is all PE, bottom all KE. With friction, the peak after is lower; the missing is heat.</p></details>
+      </figure>
+      <div class="check" id="hill--check-1" data-check="tf">
+        <h3>Quick check</h3>
+        <div class="tf-item" id="hill--tf-1" data-answer="false"><p>PE has an absolute zero independent of reference.</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="hill--explain-1" hidden><p>False — \( mgh \) is relative; only differences matter.</p></div></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

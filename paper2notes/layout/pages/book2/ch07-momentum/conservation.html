@@ -1,0 +1,44 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 7.2 Conservation and collisions"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 7.2</p>
+    <h1>Conservation and collisions</h1>
+<section class="idea" id="conservation">
+      <header><h2><span class="sec-num">B</span>Conservation and collisions</h2></header>
+      <figure class="fig" id="conservation--fig-1">
+        <div class="visual stage" id="collision-vis" data-scene="collision">
+          <canvas class="scene-canvas" width="960" height="420" aria-label="Trolleys A 5.5 kg 2 m/s and B 7 kg 1.5 m/s head-on stick together"></canvas>
+          <span class="hud-label" data-hud="before">before</span><span class="hud-label" data-hud="after">after: stick</span>
+          <span class="trolley-a" aria-hidden="true"></span><span class="trolley-b" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 7.2</b> Total \( p \) before = after; stuck \( v'\approx0.04\ \text{m s}^{-1} \).</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Total \( p \) before = after (isolated). A (5.5 kg, 2 m/s right) + B (7 kg, 1.5 m/s left): \( 11 -10.5 =0.5 = (12.5)v' \) → \( v'≈0.04 \) m/s right (stick). Elastic would also conserve KE; inelastic not.</p></details>
+      </figure>
+      <div class="def" id="conservation--def-1"><span class="tag">Conservation</span><p>Isolated system (no external net force or little over short impulse): \( \sum \vec p_{\text{before}} = \sum \vec p_{\text{after}} \). Follows from Newton III — internal forces cancel. Ball thrown up with air drag returns with less momentum magnitude because drag was external.</p></div>
+      <table class="notes" id="conservation--table-1"><thead><tr><th>Collision</th><th>Momentum</th><th>Kinetic energy</th></tr></thead>
+        <tbody><tr><td>Elastic</td><td>conserved</td><td>conserved</td></tr><tr><td>Inelastic (stick)</td><td>conserved</td><td>some → heat/sound/deformation</td></tr></tbody>
+      </table>
+      <div class="check" id="conservation--check-1" data-check="tf">
+        <h3>Quick check</h3>
+        <div class="tf-item" id="conservation--tf-1" data-answer="true"><p>In a head-on stick collision of opposite directions, the heavier slower trolley can reverse the lighter faster one.</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="conservation--explain-1" hidden><p>True if its momentum magnitude is larger — sign matters.</p></div></div>
+        <div class="tf-item" id="conservation--tf-2" data-answer="false"><p>Air resistance is an internal force for the ball.</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="conservation--explain-2" hidden><p>False — air is external to the ball, so it removes momentum from the ball system.</p></div></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

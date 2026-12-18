@@ -1,0 +1,51 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 4.2 Newton III, mass and weight"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 4.2</p>
+    <h1>Newton III, mass and weight</h1>
+<section class="idea" id="newton3">
+      <header><h2><span class="sec-num">B</span>Newton III, mass and weight</h2></header>
+      <figure class="fig" id="newton3--fig-1">
+        <div class="visual stage physics-figure" id="action-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="A block presses down on a table. The table pushes up on the block with an equal and opposite normal force. The arrows act on different objects." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="action-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="action-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="action-vis-accel" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-accel)"/></marker><marker id="action-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+
+            <rect class="object" x="105" y="63" width="92" height="80" rx="6"/>
+            <path class="object" d="M45 143 H255 V163 H45 Z M67 163 V224 M231 163 V224"/>
+            <path class="force" d="M151 143 L151 76" marker-end="url(#action-vis-force)"/>
+            <g data-fade data-start=".35"><path class="force" d="M151 143 L151 210" marker-end="url(#action-vis-force)"/></g>
+            <text x="151" y="44">Block</text>
+            <g data-fade data-start=".1"><text class="force-text" x="352" y="92">On block</text><path class="guide" d="M197 92 H285"/></g>
+            <g data-fade data-start=".35"><text class="force-text" x="352" y="190">On table</text><path class="guide" d="M161 190 H285"/></g>
+            <text x="240" y="249">Equal · opposite · different bodies</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
+        </div>
+        <figcaption><b>Fig 4.2</b> Action and reaction act on different bodies.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Action–reaction are equal opposite but on <b>different</b> bodies (block on table vs table on block; block weight vs block pull on Earth). A free-body never contains both — weight and normal on the same block are not a pair.</p></details>
+      </figure>
+      <div class="def" id="newton3--def-1"><span class="tag">Mass vs weight</span><p>Mass \( m \) (kg) — amount of matter, same everywhere. Weight \( W = mg \) (N) — gravitational force on that mass; \( g \) changes (e.g. Moon \( \sim 1.62\ \text{m s}^{-2} \)). Weighing measures \( N \) which equals \( mg \) at rest.</p></div>
+      <div class="check" id="newton3--check-1" data-check="tf">
+        <h3>Quick check</h3>
+        <div class="tf-item" id="newton3--tf-1" data-answer="false"><p>Weight and normal force on a block at rest on a table are an action–reaction pair.</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="newton3--explain-1" hidden><p>False — same body. Pairs are across two bodies (Earth–block for weight).</p></div></div>
+        <div class="tf-item" id="newton3--tf-2" data-answer="false"><p>Static friction can be larger than \( \mu_s N \).</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="newton3--explain-2" hidden><p>False — \( f_s \le \mu_s N \); kinetic ~ \( \mu_k N \).</p></div></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/figure-motion.js"></script>
+<!-- slot:trailing -->

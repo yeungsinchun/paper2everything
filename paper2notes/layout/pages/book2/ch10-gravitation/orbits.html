@@ -1,0 +1,37 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 10.2 Orbits and field strength"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 10.2</p>
+    <h1>Orbits and field strength</h1>
+<section class="idea" id="orbits">
+      <header><h2><span class="sec-num">B</span>Orbits and field strength</h2></header>
+      <figure class="fig" id="orbits--fig-1">
+        <div class="visual stage" id="orbit-vis" data-scene="orbit">
+          <canvas class="scene-canvas" width="960" height="420" aria-label="GPS satellite orbit, angular speed, debris"></canvas>
+          <span class="hud-label" data-hud="v">\( v=\sqrt{GM/r} \)</span><span class="hud-label" data-hud="debris">debris also orbits</span>
+          <span class="orbit-dot" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 10.2</b> Higher orbit → slower: \( v=\sqrt{GM/r} \).</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Circular orbit speed \( v = \sqrt{GM/r} \) — higher orbit means slower. GPS is one such orbit; debris stays in similar orbits until drag lowers them. Angular speed \( \omega = v/r \).</p></details>
+      </figure>
+      <div class="def" id="orbits--def-1"><span class="tag">Orbit condition</span><p>\[ \frac{GMm}{r^2} = \frac{mv^2}{r} \quad\Rightarrow\quad v = \sqrt{\frac{GM}{r}} \qquad \omega = \frac{v}{r} \] Measured Earth orbit (\( r=1.496×10^{11} \) m, \( T=365.3 \) d) estimates Earth’s \( M_{\text{sun}} \) etc.</p></div>
+      <div class="check" id="orbits--check-1" data-check="sa" data-answer="orbit"><h3>Quick check</h3><p>Estimate Earth’s angular speed around Sun (take \( T=365.3 \) d).</p><button type="button" data-reveal>Reveal</button><div class="model" id="orbits--model-1" hidden><p>\( \omega =2\pi/T =2\pi/(365.3×86400)≈1.99×10^{-7}\ \text{rad s}^{-1} \). Then \( g_{\text{field}} \) vs height or \( M \) from \( v^2 r = GM \).</p></div></div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

@@ -10,8 +10,11 @@ const result = await page.eval(async () => {
   if (grid) {
     const head = document.querySelector('main > .p2n-book-head');
     if (!head || !head.querySelector('h1') || !grid.querySelector('.p2n-cc')) fail('different contents layout');
-    if (grid.id === 'chapter-sections' && (!head.querySelector('.chapter-downloads') ||
-        grid.querySelector('a[download]') || !grid.lastElementChild.matches('a[href="summary.html"]'))) fail('chapter contents actions');
+    if (grid.id === 'chapter-sections') {
+      const summary = [...grid.querySelectorAll('a[href="summary.html"]')];
+      if (!head.querySelector('.chapter-downloads') || grid.querySelector('a[download]') ||
+          (summary.length && grid.lastElementChild !== summary.at(-1) && !grid.lastElementChild.contains(summary.at(-1)))) fail('chapter contents actions');
+    }
     for (const label of grid.querySelectorAll('.p2n-cc-t .p2n-label')) {
       if (!/^Ch\.\d+\b/.test(label.textContent)) fail(`inconsistent chapter label: ${label.textContent}`);
     }

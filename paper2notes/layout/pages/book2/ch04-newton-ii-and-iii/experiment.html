@@ -1,0 +1,50 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 4.3 Verifying \\( F=ma \\)"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 4.3</p>
+    <h1>Verifying \( F=ma \)</h1>
+<section class="idea" id="experiment">
+      <header><h2><span class="sec-num">C</span>Verifying \( F=ma \)</h2></header>
+      <figure class="fig" id="experiment--fig-1">
+        <div class="visual stage physics-figure" id="exp-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Acceleration is directly proportional to applied force at fixed mass, and directly proportional to reciprocal mass at fixed force. Both ideal graphs pass through the origin." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="exp-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="exp-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="exp-vis-accel" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-accel)"/></marker><marker id="exp-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+
+            <text x="125" y="25">Same mass</text><text x="355" y="25">Same force</text>
+            <path class="guide" d="M45 55 V200 H220 M270 55 V200 H445"/>
+            <text x="50" y="47">a</text><text x="275" y="47">a</text>
+            <text x="215" y="224">F</text><text x="435" y="224">1/m</text>
+            <path class="accel" data-reveal d="M45 200 L204 70"/>
+            <path class="accel" data-reveal d="M270 200 L429 70"/>
+            <circle cx="76.8" cy="174" r="5" fill="var(--fig-accel)" data-fade data-start="0.2"/><circle cx="301.8" cy="174" r="5" fill="var(--fig-accel)" data-fade data-start="0.2"/><circle cx="108.6" cy="148" r="5" fill="var(--fig-accel)" data-fade data-start="0.4"/><circle cx="333.6" cy="148" r="5" fill="var(--fig-accel)" data-fade data-start="0.4"/><circle cx="140.39999999999998" cy="122" r="5" fill="var(--fig-accel)" data-fade data-start="0.6"/><circle cx="365.4" cy="122" r="5" fill="var(--fig-accel)" data-fade data-start="0.6"/><circle cx="172.2" cy="96" r="5" fill="var(--fig-accel)" data-fade data-start="0.8"/><circle cx="397.2" cy="96" r="5" fill="var(--fig-accel)" data-fade data-start="0.8"/>
+            <text x="125" y="248">a ∝ F</text><text x="355" y="248">a ∝ 1/m</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
+        </div>
+        <figcaption><b>Fig 4.3</b> Constant mass: \( a\!-\!F \) is a line through the origin.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Constant mass: \( a\!-\!F \) straight through origin, slope \( 1/m \). Constant force: \( a \) vs \( 1/m \) also straight. Compensation removes friction.</p></details>
+      </figure>
+      <div class="check" id="experiment--check-1" data-check="tf">
+        <h3>Quick check</h3>
+        <div class="tf-item" id="experiment--tf-1" data-answer="true"><p>Doubling the pull with same trolley doubles the acceleration (friction compensated).</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="experiment--explain-1" hidden><p>True — \( a=F/m \).</p></div></div>
+        <div class="tf-item" id="experiment--tf-2" data-answer="false"><p>Mass and weight are the same thing.</p><button type="button" data-tf="true">True</button><button type="button" data-tf="false">False</button><p class="feedback"></p><div class="explain" id="experiment--explain-2" hidden><p>False — mass is matter (kg), weight is force (N) \( mg \).</p></div></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/figure-motion.js"></script>
+<!-- slot:trailing -->

@@ -1,0 +1,62 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 4.4 Inclined plane"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 4.4</p>
+    <h1>Inclined plane</h1>
+<section class="idea" id="inclined">
+      <header><h2><span class="sec-num">D</span>Inclined plane</h2></header>
+      <figure class="fig" id="inclined--fig-1">
+        <div class="visual stage physics-figure" id="incline-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Resolve the weight vector vertically down into components parallel to a downward-sloping incline and perpendicular into the surface. Friction opposes sliding; the normal reaction is perpendicular out of the surface." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="incline-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="incline-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="incline-vis-accel" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-accel)"/></marker><marker id="incline-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+
+            <path class="object" d="M70 36 L410 232 H70 Z"/>
+            <g transform="rotate(30 235 100)"><rect class="object" x="205" y="73" width="60" height="54" rx="4"/></g>
+            <circle cx="235" cy="100" r="5" class="ink-fill"/>
+            <path class="force" d="M235 100 L235 200" marker-end="url(#incline-vis-force)"/>
+            <text class="force-text" x="250" y="211">mg</text>
+            <path class="guide" stroke-dasharray="4 4" d="M278.3 125 L235 200 L191.7 175"/>
+            <g data-fade data-start=".25"><path class="force" d="M235 100 L278.3 125" marker-end="url(#incline-vis-force)"/><text class="force-text" x="351" y="119">mg sin θ</text><path class="guide" d="M285 125 L306 120"/></g>
+            <g data-fade data-start=".5"><path class="force" d="M235 100 L191.7 175" marker-end="url(#incline-vis-force)"/><text class="force-text" x="150" y="182">mg cos θ</text><path class="guide" d="M189 175 H174"/></g>
+            <path class="force" d="M235 100 L278.3 25" marker-end="url(#incline-vis-force)"/>
+            <text class="force-text" x="292" y="24">N</text>
+            <path class="force" d="M235 100 L187 72" marker-end="url(#incline-vis-force)"/>
+            <text class="force-text" x="178" y="62">f</text>
+            <path class="guide" d="M350 232 A60 60 0 0 1 358 202"/>
+            <text x="334" y="222">θ</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
+        </div>
+        <figcaption><b>Fig 4.4</b> Down-slope \( mg\sin\theta \); into the plane \( mg\cos\theta \).</figcaption>
+        <details class="fig-more"><summary>More</summary><p>On a rough incline, resolve weight: down-slope \( mg\sin\theta \), into plane \( mg\cos\theta \). Acceleration \( a = g\sin\theta - f/m \). Push up → velocity falls then reverses.</p></details>
+      </figure>
+      <div class="check" id="inclined--check-1" data-check="mc" data-answer="A">
+        <h3>Quick check</h3>
+        <p>Block released on rough incline slides down. \( a \)?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">\( g\sin\theta - \mu g\cos\theta \)</button>
+          <button type="button" data-choice="B">\( g\cos\theta \)</button>
+          <button type="button" data-choice="C">\( g \)</button>
+          <button type="button" data-choice="D">Zero</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="inclined--explain-1" hidden><p>A — net down-slope \( mg\sin\theta - f \), \( f=\mu N =\mu mg\cos\theta \).</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/figure-motion.js"></script>
+<!-- slot:trailing -->

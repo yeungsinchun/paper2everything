@@ -1,0 +1,36 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 10.4 Space debris"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 10.4</p>
+    <h1>Space debris</h1>
+<section class="idea" id="debris">
+      <header><h2><span class="sec-num">D</span>Space debris</h2></header>
+      <figure class="fig" id="debris--fig-1">
+        <div class="visual stage" id="debris-vis" data-scene="debris">
+          <canvas class="scene-canvas" width="960" height="280" aria-label="Debris around Earth, orbits crowded"></canvas>
+          <span class="hud-label" data-hud="crowd">LEO crowded</span>
+          <span class="debris-dot" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 10.4</b> Satellites and debris share orbits; drag lowers low ones.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Space around Earth is crowded — useful satellites plus debris share similar orbits (\( v=\sqrt{GM/r} \)). Drag at low heights slowly decays them; higher stays for centuries.</p></details>
+      </figure>
+      <div class="check" id="debris--check-1" data-check="sa" data-answer="debris"><h3>Quick check</h3><p>Why does low debris fall faster?</p><button type="button" data-reveal>Reveal</button><div class="model" id="debris--model-1" hidden><p>Air drag (most at LEO) removes energy; radius shrinks → hotter but still loses.</p></div></div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->
