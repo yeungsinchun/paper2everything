@@ -42,7 +42,7 @@ For an `overview` or `map`, leave `head` and `scripts` empty. Write JSON in `con
 - Include `summary.html` with title `Summary` on every map. Use plain text, escaping TeX backslashes for JSON. The compiler loads KaTeX only for math.
 
 The same inventory that powers the path picker supplies the order, links and displayed numbers. Missing or extra destinations fail the build.
-`contentsTile` renders each entry. Overviews put the two PDF icons on each chapter and link to that book’s [Question Bank](#in-book-practice).
+`contentsTile` renders each entry. Overviews put the two PDF icons on each chapter. The final **Practice** tile links to that book’s [Question Bank](#in-book-practice) without adding a chapter number, downloads or a lesson route.
 Maps put the downloads beside the chapter title, not on individual sections. Their grid keeps the `chapter-sections` anchor.
 
 ## Editable components
@@ -110,7 +110,7 @@ No book has a switch for secondary navigation.
 The top bar shows an inline chevron trail in place of the flat book links.
 The current page is bold text, not a link.
 The trail is path-only: it has no separate Books control and no Question bank control.
-The landing page opens the multi-book question bank. Each book’s **Question Bank** button opens that book’s categories.
+The landing page opens the multi-book question bank. Each book’s **Practice** tile opens that book’s categories.
 All books links to the landing page, and chapter ancestors link to their chapter index.
 On wide screens the Book segment is the menu trigger on each book page, including when it is the current page.
 Its label is Book N, with no extra word and no down arrow.

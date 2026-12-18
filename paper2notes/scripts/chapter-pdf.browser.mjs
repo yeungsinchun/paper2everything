@@ -58,9 +58,13 @@ const result = await page.eval(async () => {
     }
     return { lesson: location.pathname, width: innerWidth, topics: topics.length };
   }
-  const bank = document.querySelector('.p2n-book-head .practice-link');
-  if (document.getElementById('practice') || bank?.innerText.trim() !== 'Question Bank' ||
-      bank.pathname === location.pathname) fail('practice needs a separate Question Bank destination');
+  // Practice shares the chapter grid, but the two downloads belong only to numbered chapters.
+  const bank = grid.querySelector(':scope > a.p2n-cc:last-child');
+  if (document.getElementById('practice') || bank?.querySelector('b')?.innerText !== 'Practice' ||
+      bank.pathname === location.pathname || bank.getBoundingClientRect().height < hit ||
+      Math.abs(bank.getBoundingClientRect().width - cards[0].getBoundingClientRect().width) > 1) {
+    fail('expected a chapter-sized Practice link to the separate Question Bank');
+  }
   for (const card of cards) {
     const link = card.querySelector('a.p2n-cc');
     const buttons = [...card.querySelectorAll('a[download]')];

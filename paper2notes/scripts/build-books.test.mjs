@@ -61,8 +61,11 @@ test('one contents template drives every book and chapter map in navigation orde
     const html = renderPage(p, layout);
     const parent = layout.navigation.find(n => n.route === p.route);
     const destinations = layout.navigation.filter(n => n.parent === parent.id).map(n => n.route);
+    // Practice follows the chapters on the contents page, not in the lesson picker.
+    if (p.type === 'overview') destinations.push(`qb/${parent.id}.html`);
     const links = [...html.matchAll(/<a class="p2n-cc" href="([^"]+)"/g)];
-    assert.deepEqual(links.map(m => `${parent.id}/${m[1]}`), destinations, p.route);
+    const url = new URL(p.route, 'https://notes.test/');
+    assert.deepEqual(links.map(m => new URL(m[1], url).pathname.slice(1)), destinations, p.route);
   }
   withLayoutCopy(source => {
     const file = join(source, 'contents.html');

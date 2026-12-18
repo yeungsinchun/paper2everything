@@ -1087,7 +1087,6 @@
       "contentSha256": "1c5e1f6d8b87ce9323eaa5e08d327712c4862cb3a714733ab33b9f810a15f72f",
       "ids": [],
       "links": [
-        "../qb/book1.html",
         "ch01-temperature-and-heat-transfer/index.html",
         "../chapters/book1-ch01-temperature-and-heat-transfer.pdf",
         "../chapters/book1-ch01-temperature-and-heat-transfer-with-key.pdf",
@@ -1099,7 +1098,8 @@
         "../chapters/book1-ch03-change-of-state-with-key.pdf",
         "ch04-gas-laws-and-kinetic-theory/index.html",
         "../chapters/book1-ch04-gas-laws-and-kinetic-theory.pdf",
-        "../chapters/book1-ch04-gas-laws-and-kinetic-theory-with-key.pdf"
+        "../chapters/book1-ch04-gas-laws-and-kinetic-theory-with-key.pdf",
+        "../qb/book1.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "normalizedContentSha256": "a794a59fba37f4ad0b960344508b51b092baa9eaa3610176a3bf7dd4c75b61b3",
@@ -1713,7 +1713,6 @@
       "contentSha256": "2dfdc8e8f8d9f41600053e3c0d6312578c3a737d70fb3ca7aa597d71b11870c1",
       "ids": [],
       "links": [
-        "../qb/book2.html",
         "ch01-position-and-displacement/index.html",
         "../chapters/book2-ch01-position-and-displacement.pdf",
         "../chapters/book2-ch01-position-and-displacement-with-key.pdf",
@@ -1743,7 +1742,8 @@
         "../chapters/book2-ch09-circular-motion-with-key.pdf",
         "ch10-gravitation/index.html",
         "../chapters/book2-ch10-gravitation.pdf",
-        "../chapters/book2-ch10-gravitation-with-key.pdf"
+        "../chapters/book2-ch10-gravitation-with-key.pdf",
+        "../qb/book2.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "normalizedContentSha256": "400b4e41c7ad4fa261e06b02a02e16b0dc62e0531db982e6971877fdbf272779",
@@ -3747,7 +3747,6 @@
       "contentSha256": "2f175c39c87a473b9eaa1e3212a664f0a07f842b2bff975bb15e9e4614e510d0",
       "ids": [],
       "links": [
-        "../qb/book3.html",
         "ch01-wave-motion/index.html",
         "../chapters/book3-ch01-wave-motion.pdf",
         "../chapters/book3-ch01-wave-motion-with-key.pdf",
@@ -3768,7 +3767,8 @@
         "../chapters/book3-ch06-refraction-of-light-with-key.pdf",
         "ch07-lenses/index.html",
         "../chapters/book3-ch07-lenses.pdf",
-        "../chapters/book3-ch07-lenses-with-key.pdf"
+        "../chapters/book3-ch07-lenses-with-key.pdf",
+        "../qb/book3.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "normalizedContentSha256": "3a68f2749084bd4b7fc0d0960f856071bb9b97740ec4ef08bb6cb90c61f474a9",
@@ -5193,7 +5193,6 @@
       "contentSha256": "4e9befa07ac76806df9e4e9320e8612533d0d62b3ba2189dc21dcb0386710817",
       "ids": [],
       "links": [
-        "../qb/book4.html",
         "ch01-electrostatics/index.html",
         "../chapters/book4-ch01-electrostatics.pdf",
         "../chapters/book4-ch01-electrostatics-with-key.pdf",
@@ -5217,7 +5216,8 @@
         "../chapters/book4-ch07-electromagnetic-induction-with-key.pdf",
         "ch08-ac-transformers-and-transmission/index.html",
         "../chapters/book4-ch08-ac-transformers-and-transmission.pdf",
-        "../chapters/book4-ch08-ac-transformers-and-transmission-with-key.pdf"
+        "../chapters/book4-ch08-ac-transformers-and-transmission-with-key.pdf",
+        "../qb/book4.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "normalizedContentSha256": "9c28a3df249f7d8b853af1c19060d7584354970b07df19361aa50a19b1c5967b",
@@ -6269,7 +6269,6 @@
       "contentSha256": "c54d93c40b622fd04b78b9e733d110ac727e3bf71b60fd7db83285864ea46084",
       "ids": [],
       "links": [
-        "../qb/book5.html",
         "ch01-radiation-and-radioactivity/index.html",
         "../chapters/book5-ch01-radiation-and-radioactivity.pdf",
         "../chapters/book5-ch01-radiation-and-radioactivity-with-key.pdf",
@@ -6278,7 +6277,8 @@
         "../chapters/book5-ch02-rate-of-decay-and-uses-of-radionuclides-with-key.pdf",
         "ch03-nuclear-energy/index.html",
         "../chapters/book5-ch03-nuclear-energy.pdf",
-        "../chapters/book5-ch03-nuclear-energy-with-key.pdf"
+        "../chapters/book5-ch03-nuclear-energy-with-key.pdf",
+        "../qb/book5.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "normalizedContentSha256": "f95407b149a90db05268756d63620e39ddd8cb9504a9dc801386c26b7f3a28b4",
@@ -6932,7 +6932,6 @@
       "contentSha256": "876e18f14381f3ad1cab9cdd0121e012f8bf8eef666e78881de8e7b0f4ec3313",
       "ids": [],
       "links": [
-        "../qb/book6.html",
         "ch01-a-cosmic-journey/index.html",
         "../chapters/book6-ch01-a-cosmic-journey.pdf",
         "../chapters/book6-ch01-a-cosmic-journey-with-key.pdf",
@@ -6945,6 +6944,7 @@
         "ch04-starlight-messengers-from-the-stars/index.html",
         "../chapters/book6-ch04-starlight-messengers-from-the-stars.pdf",
         "../chapters/book6-ch04-starlight-messengers-from-the-stars-with-key.pdf",
+        "../qb/book6.html",
         "../qb/index.html?dse-topic=E01#dse"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -7624,7 +7624,6 @@
       "contentSha256": "d11d7c026bbcc948c5db1bb4597c41f3aeeb762fc340bcd34e5331a535877f9f",
       "ids": [],
       "links": [
-        "../qb/book7.html",
         "ch01-photoelectric-effect/index.html",
         "../chapters/book7-ch01-photoelectric-effect.pdf",
         "../chapters/book7-ch01-photoelectric-effect-with-key.pdf",
@@ -7634,6 +7633,7 @@
         "ch03-nanotechnology/index.html",
         "../chapters/book7-ch03-nanotechnology.pdf",
         "../chapters/book7-ch03-nanotechnology-with-key.pdf",
+        "../qb/book7.html",
         "../qb/index.html?dse-topic=E02#dse"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -8506,7 +8506,6 @@
       "contentSha256": "eea9e6a918493d1b51c2566182bb390ba16d16844cdfe1cc0a7da317c071509c",
       "ids": [],
       "links": [
-        "../qb/book8.html",
         "ch01-lighting/index.html",
         "../chapters/book8-ch01-lighting.pdf",
         "../chapters/book8-ch01-lighting-with-key.pdf",
@@ -8519,6 +8518,7 @@
         "ch04-different-sources-of-energy/index.html",
         "../chapters/book8-ch04-different-sources-of-energy.pdf",
         "../chapters/book8-ch04-different-sources-of-energy-with-key.pdf",
+        "../qb/book8.html",
         "../qb/index.html?dse-topic=E03#dse"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -9161,7 +9161,6 @@
       "contentSha256": "d203303fdc3c6fca233658261574d708324f78325aa282dda3fea2b9fc9b848f",
       "ids": [],
       "links": [
-        "../qb/book9.html",
         "ch01-vision-and-hearing/index.html",
         "../chapters/book9-ch01-vision-and-hearing.pdf",
         "../chapters/book9-ch01-vision-and-hearing-with-key.pdf",
@@ -9171,6 +9170,7 @@
         "ch03-ionizing-medical-imaging/index.html",
         "../chapters/book9-ch03-ionizing-medical-imaging.pdf",
         "../chapters/book9-ch03-ionizing-medical-imaging-with-key.pdf",
+        "../qb/book9.html",
         "../qb/index.html?dse-topic=E04#dse"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

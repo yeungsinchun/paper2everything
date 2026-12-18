@@ -272,7 +272,7 @@ function chapterDownloads(chapter, root, iconsOnly = false) {
 function contentsTile(node, entry, href, root) {
   const chapter = node.kind === 'chapter';
   const arrow = '<span class="p2n-icon p2n-cc-go" data-ic="chevron-right" aria-hidden="true"></span>';
-  const badge = chapter ? `<span class="p2n-icon" data-ic="${entry.icon}" aria-hidden="true"></span>`
+  const badge = entry.icon ? `<span class="p2n-icon" data-ic="${entry.icon}" aria-hidden="true"></span>`
     : `<span class="num">${node.kind === 'summary' ? 'Σ' : escape(node.label)}</span>`;
   const label = chapter ? `<span class="p2n-label">${escape(node.label)}${entry.tag ? ` · ${escape(entry.tag)}` : ''}${arrow}</span>` : '';
   const description = entry.description ? `<small>${escape(entry.description)}</small>` : '';
@@ -298,7 +298,10 @@ function renderContents(page, { contents, navigation, books }, book, root) {
     return contentsTile(node, data.entries[href], href, root);
   });
   const scope = [books[book].label, !overview && parent.label, data.context].filter(Boolean).join(' · ');
-  const bank = `<a class="practice-link" href="${root}qb/${book}.html"><span class="p2n-icon" data-ic="library" aria-hidden="true"></span>Question Bank</a>`;
+  if (overview) {
+    const practice = { title: 'Practice', description: 'Questions by category', icon: 'library' };
+    entries.push(contentsTile({ kind: 'practice' }, practice, `${root}qb/${book}.html`, root));
+  }
   const legend = editions.map(({ label, mark }) => `<span>${pageIcon(mark)}${label}</span>`).join('');
   const { elective } = BOOK_PRACTICE[book];
   let more = '';
@@ -308,7 +311,8 @@ function renderContents(page, { contents, navigation, books }, book, root) {
     more = `<p class="note"><a href="${root}qb/index.html?dse-topic=${elective}#dse">Browse Paper 2 questions for Section ${section}</a>. Each lesson also includes question-bank practice.</p>`;
   }
   const content = fillTemplate(contents, {
-    book, scope: escape(scope), heading: escape(data.heading), action: overview ? bank : chapterDownloads(parent, root),
+    book, scope: escape(scope), heading: escape(data.heading),
+    downloads: overview ? '' : `\n    ${chapterDownloads(parent, root)}`,
     intro: data.intro ? `<p class="contents-intro">${escape(data.intro)}</p>` : '',
     legend: overview ? `<div class="chapter-legend"><strong>PDF</strong>${legend}</div>` : '',
     anchor: overview ? '' : ' id="chapter-sections"', entries: entries.join('\n'),
