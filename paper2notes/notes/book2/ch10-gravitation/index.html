@@ -9,14 +9,16 @@
   <link rel="stylesheet" href="../css/book.css">
   <link rel="stylesheet" href="css/notes.css">
   <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../css/chapter-pdf.css">
 </head>
 <body>
 <header class="p2n-top" data-book="book2">
 <a class="p2n-top-brand p2n-book-brand" href="../index.html" aria-label="Book 2 home"><span class="p2n-icon p2n-top-book-icon" data-ic="rocket" aria-hidden="true"></span><span>paper<i>2</i>notes<small>Book 2</small></span></a>
-<nav class="p2n-top-nav p2n-path-nav" aria-label="Site navigation"><ol class="p2n-breadcrumb" aria-label="Breadcrumb"><li><a href="../../index.html">All books</a></li><li class="p2n-crumb-collapsed"><details class="p2n-nav-menu p2n-crumb-menu"><summary aria-label="Show hidden pages and every book">…</summary><div class="p2n-nav-popup"><a href="../../book2/index.html">Book 2</a><a href="../../book1/index.html">Book 1</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li class="p2n-crumb-middle"><details class="p2n-nav-menu p2n-book-menu"><summary>Book 2</summary><div class="p2n-nav-popup"><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li><strong aria-current="page">Ch.10</strong></li></ol></nav>
+<nav class="p2n-top-nav p2n-path-nav" aria-label="Site navigation"><ol class="p2n-breadcrumb" aria-label="Breadcrumb"><li><a href="../../index.html">All books</a></li><li class="p2n-crumb-collapsed"><details class="p2n-nav-menu p2n-crumb-menu"><summary aria-label="Book 2: browse pages and books">Book 2</summary><div class="p2n-nav-popup"><a href="../../book2/index.html">Book 2</a><a href="../../book1/index.html">Book 1</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li class="p2n-crumb-middle"><details class="p2n-nav-menu p2n-book-menu"><summary>Book 2</summary><div class="p2n-nav-popup"><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li><strong aria-current="page">Ch.10</strong></li></ol></nav>
 </header>
 <main class="p2n-page-frame p2n-page-frame--chapter">
 <h1>Gravitation</h1>
+<span class="chapter-downloads"><a href="../../chapters/book2-ch10-gravitation.pdf" download="book2-ch10-gravitation.pdf" aria-label="Download Ch.10 Gravitation PDF · Notes only" title="Download Ch.10 Gravitation PDF · Notes only"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v4a2 2 0 0 0 2 2h4M8 8h2M8 12h8M8 16h6"/></svg>PDF</a><a href="../../chapters/book2-ch10-gravitation-with-key.pdf" download="book2-ch10-gravitation-with-key.pdf" aria-label="Download Ch.10 Gravitation PDF · With answer key" title="Download Ch.10 Gravitation PDF · With answer key"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v4a2 2 0 0 0 2 2h4M8 14l2.8 2.8L16 11.6"/></svg>PDF + key</a></span>
     <p class="lede">Every mass pulls every other mass.</p>
 
     <section class="lo-block" id="ch--lo-1" aria-labelledby="lo-heading">
@@ -54,7 +56,7 @@
           <button type="button" data-choice="C">365 days</button>
           <button type="button" data-choice="D">730 days</button>
         </div>
-        <p class="feedback"></p><div class="explain" id="universal--explain-1" hidden><p>Gravity = centripetal: \( GMm/r^2 = m\omega^2 r \), \( \omega=2\pi/T \), so \( T^2 = 4\pi^2 r^3/(GM) \). Halve \( r \) → \( T^2 \) × \( 1/8 \) → \( T \) × \( 1/(2\sqrt2) \) ≈0.3535 → 129 d.</p></div>
+        <p class="feedback"></p><div class="explain" id="universal--explain-1" hidden><div class="reason-steps" role="list"><span role="listitem" data-step="1">Gravity = centripetal: \( GMm/r^2 = m\omega^2 r \), \( \omega=2\pi/T \), so \( T^2 = 4\pi^2 r^3/(GM) \).</span> <span role="listitem" data-step="2">Halve \( r \) → \( T^2 \) × \( 1/8 \) → \( T \) × \( 1/(2\sqrt2) \) ≈0.3535 → 129 d.</span></div></div>
       </div>
     </section>
 
@@ -70,7 +72,7 @@
         <details class="fig-more"><summary>More</summary><p>Circular orbit speed \( v = \sqrt{GM/r} \) — higher orbit means slower. GPS is one such orbit; debris stays in similar orbits until drag lowers them. Angular speed \( \omega = v/r \).</p></details>
       </figure>
       <div class="def" id="orbits--def-1"><span class="tag">Orbit condition</span><p>\[ \frac{GMm}{r^2} = \frac{mv^2}{r} \quad\Rightarrow\quad v = \sqrt{\frac{GM}{r}} \qquad \omega = \frac{v}{r} \] Measured Earth orbit (\( r=1.496×10^{11} \) m, \( T=365.3 \) d) estimates Earth’s \( M_{\text{sun}} \) etc.</p></div>
-      <div class="check" id="orbits--check-1" data-check="sa" data-answer="orbit"><h3>Quick check</h3><p>Estimate Earth’s angular speed around Sun (take \( T=365.3 \) d).</p><button type="button" data-reveal>Reveal</button><div class="model" id="orbits--model-1" hidden><p>\( \omega =2\pi/T =2\pi/(365.3×86400)≈1.99×10^{-7}\ \text{rad s}^{-1} \). Then \( g_{\text{field}} \) vs height or \( M \) from \( v^2 r = GM \).</p></div></div>
+      <div class="check" id="orbits--check-1" data-check="sa" data-answer="orbit"><h3>Quick check</h3><p>Estimate Earth’s angular speed around Sun (take \( T=365.3 \) d).</p><button type="button" data-reveal>Reveal</button><div class="model" id="orbits--model-1" hidden><div class="reason-steps" role="list"><span role="listitem" data-step="1">\( \omega =2\pi/T =2\pi/(365.3×86400)≈1.99×10^{-7}\ \text{rad s}^{-1} \).</span> <span role="listitem" data-step="2">Then \( g_{\text{field}} \) vs height or \( M \) from \( v^2 r = GM \).</span></div></div></div>
     </section>
 
 
@@ -122,9 +124,8 @@
           <h3>2014 MC Q12</h3>
           <p>A satellite orbits at height equal to Earth’s radius. If surface gravitational acceleration is g, what is its orbital acceleration?</p>
           <button type="button" data-reveal>Show answer</button>
-          <div class="model" id="quiz--model-1" hidden><p>Its distance from Earth’s centre is 2R. Inverse square gravity gives GM/(2R)² = g/4.</p></div>
+          <div class="model" id="quiz--model-1" hidden><div class="reason-steps" role="list"><span role="listitem" data-step="1">Its distance from Earth’s centre is 2R.</span> <span role="listitem" data-step="2">Inverse square gravity gives GM/(2R)² = g/4.</span></div></div>
         </div>
-        <p><a class="quiz-export" href="../_local/dse/mc/12/combined.pdf" download>Export PDF for this section</a></p>
       </div>
     </section>
 </main>

@@ -30,7 +30,7 @@ function setupScope(hasPublisher) {
   }
   const from = book || query.get('from');
   if (Object.hasOwn(BOOK_PRACTICE, from)) {
-    $('qb-practice').href = `../${from}/index.html#practice`;
+    $('qb-practice').href = `${from}.html`;
     $('qb-practice').textContent = `Book ${from.slice(4)} practice →`;
     $('qb-practice').hidden = false;
   }
@@ -43,7 +43,7 @@ function setupScope(hasPublisher) {
   });
   const tabs = document.querySelectorAll('.qb-tabs a');
   if (!hasPublisher) {
-    tabs[1].href = `../${book}/index.html?source=qb#practice`;
+    tabs[1].href = `${book}.html?source=qb`;
     tabs[1].textContent = 'Publisher index →';
   }
   function showSource() {

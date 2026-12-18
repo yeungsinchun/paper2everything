@@ -1,0 +1,139 @@
+.chapter-downloads,
+.chapter-legend,
+.chapter-legend span,
+.chapter-downloads a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.chapter-downloads,
+.chapter-legend {
+  flex-wrap: wrap;
+  color: var(--ink-2);
+  font: 700 var(--text-sm)/1.2 var(--font-body);
+}
+.chapter-legend {
+  column-gap: var(--space-4);
+  margin-bottom: calc(-1 * var(--space-2));
+}
+.chapter-legend strong { letter-spacing: .08em; }
+.chapter-legend svg,
+.chapter-downloads a { color: var(--brand-strong); }
+.chapter-downloads a {
+  min-height: var(--hit);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  text-decoration: none;
+  font: inherit;
+  font-weight: 800;
+}
+.chapter-downloads a:is(:hover, :focus-visible) {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+}
+.chapter-downloads a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+.p2n-page-frame > .chapter-downloads {
+  display: flex;
+  margin: var(--space-4) 0;
+}
+
+/* Keep the original line widths and tile height. Give the 44px hit areas
+   the chapter number's row by moving only the title and description down. */
+.p2n-cc-wrap { position: relative; display: grid; min-width: 0; }
+.p2n-cc-wrap .chapter-gutter { visibility: hidden; }
+.p2n-cc-wrap .p2n-cc-t { margin-block: var(--space-3) calc(-1 * var(--space-3)); }
+.p2n-cc-wrap .p2n-label {
+  position: relative;
+  bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  height: 1em;
+  max-width: calc(100% - var(--hit));
+  letter-spacing: .05em;
+}
+.p2n-cc-wrap .p2n-cc-go {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-inline-start: var(--space-1);
+  color: currentColor;
+}
+.p2n-cc-wrap .chapter-downloads {
+  position: absolute;
+  top: 0;
+  right: var(--space-1);
+  flex-wrap: nowrap;
+  gap: 0;
+}
+/* The visible pair is inset from the two full-size, non-overlapping targets. */
+.p2n-cc-wrap .chapter-downloads::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--brand-soft);
+}
+.p2n-cc-wrap .chapter-downloads::after {
+  content: '';
+  position: absolute;
+  inset-block: 14px;
+  left: 50%;
+  border-left: 1px solid var(--teal-300);
+  pointer-events: none;
+}
+.p2n-cc-wrap .chapter-downloads a {
+  position: relative;
+  justify-content: center;
+  width: var(--hit);
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.p2n-cc-wrap .chapter-downloads a:first-child { padding-left: var(--space-2); }
+.p2n-cc-wrap .chapter-downloads a:last-child { padding-right: var(--space-2); }
+.p2n-cc-wrap .chapter-downloads a:is(:hover, :focus-visible) {
+  color: var(--teal-900);
+  background: var(--teal-100);
+}
+/* Keep the pair together beside a heading or in the lesson's compact tool row. */
+:is(.p2n-page-frame, .p2n-book-head) .chapter-downloads {
+  width: fit-content;
+  flex-wrap: nowrap;
+  gap: 0;
+  vertical-align: top;
+}
+:is(.p2n-page-frame, .p2n-book-head) .chapter-downloads a {
+  gap: var(--space-1);
+  justify-content: center;
+  padding: 0 7px;
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
+  font: 800 13px/1 var(--font-body);
+}
+:is(.p2n-page-frame, .p2n-book-head) .chapter-downloads svg { width: 17px; height: 17px; }
+:is(.p2n-page-frame, .p2n-book-head) .chapter-downloads a:is(:hover, :focus-visible) { background: var(--brand-soft); }
+.p2n-page-frame > .page-tools,
+.p2n-page-frame--chapter > .chapter-downloads:has(+ .lede) {
+  float: right;
+  margin: -12px -7px 0 8px;
+}
+.p2n-page-frame--chapter > .chapter-downloads + .lede + * { clear: both; }
+@media (max-width: 620px) {
+  .p2n-page-frame { padding-top: var(--space-5); }
+  .p2n-page-frame > .page-tools { margin-top: -10px; }
+  .p2n-page-frame > .page-tools ~ h1 { clear: both; }
+}
+@media (max-width: 374px) {
+  .p2n-cc-wrap .p2n-label { letter-spacing: normal; }
+  :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads svg { display: none; }
+  :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads a { min-width: var(--hit); }
+}
+@media print {
+  .chapter-legend, .chapter-downloads { display: none; }
+}

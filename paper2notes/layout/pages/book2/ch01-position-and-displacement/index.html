@@ -92,7 +92,17 @@
         </div>
         <p class="feedback"></p>
         <button type="button" data-reveal>Show answer</button>
-        <div class="model" id="distance-vs-displacement--model-1" hidden><p>Distance is the path: \( 500 + 500 = 1000\ \text{m} \). Displacement is the straight arrow from A to C: \( |\Delta\vec s| = \sqrt{500^2+500^2} = 707\ \text{m} \) at \( 45^\circ \) north of east. Average speed \( = 1000/625 = 1.6\ \text{m s}^{-1} \); average velocity \( = 707/625 = 1.13\ \text{m s}^{-1} \) NE.</p></div>
+        <div class="model" id="distance-vs-displacement--model-1" hidden>
+          <table class="reason-table">
+            <thead><tr><th>Quantity</th><th>Working</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Distance</th><td>Distance is the path: \( 500 + 500 = 1000\ \text{m} \).</td></tr>
+              <tr><th scope="row">Displacement</th><td>Use the straight arrow from A to C: \( |\Delta\vec s| = \sqrt{500^2+500^2} = 707\ \text{m} \) at \( 45^\circ \) north of east.</td></tr>
+              <tr><th scope="row">Average speed</th><td>Divide the path length by time: \( 1000/625 = 1.6\ \text{m s}^{-1} \).</td></tr>
+              <tr><th scope="row">Average velocity</th><td>Divide the displacement by time: \( 707/625 = 1.13\ \text{m s}^{-1} \) NE.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -226,7 +236,6 @@
           <button type="button" data-reveal>Show answer</button>
           <div class="model" id="quiz--model-1" hidden><p>The displacements are 3.0 m east and 4.0 m north, so the resultant displacement is √(3.0² + 4.0²) = 5.0 m. Average velocity = 5.0 m / 2.5 s = 2.0 m s⁻¹.</p></div>
         </div>
-        <p><a class="quiz-export" href="../_local/dse/mc/05/combined.pdf" download>Export PDF for this section</a></p>
       </div>
     </section>
 <!-- slot:scripts -->

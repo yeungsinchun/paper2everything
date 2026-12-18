@@ -5,34 +5,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book 4 Ch.3 · Series, Parallel and Internal Resistance</title>
-<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
-  <link rel="stylesheet" href="../css/book.css">
-  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="../../css/p2n-shell.css">
+<link rel="stylesheet" href="../../css/book-layout.css">
+<link rel="stylesheet" href="../../css/chapter-pdf.css">
 </head>
 <body>
 <header class="p2n-top" data-book="book4">
 <a class="p2n-top-brand p2n-book-brand" href="../index.html" aria-label="Book 4 home"><span class="p2n-icon p2n-top-book-icon" data-ic="zap" aria-hidden="true"></span><span>paper<i>2</i>notes<small>Book 4</small></span></a>
-<nav class="p2n-top-nav p2n-path-nav" aria-label="Site navigation"><ol class="p2n-breadcrumb" aria-label="Breadcrumb"><li><a href="../../index.html">All books</a></li><li class="p2n-crumb-collapsed"><details class="p2n-nav-menu p2n-crumb-menu"><summary aria-label="Show hidden pages and every book">…</summary><div class="p2n-nav-popup"><a href="../../book4/index.html">Book 4</a><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li class="p2n-crumb-middle"><details class="p2n-nav-menu p2n-book-menu"><summary>Book 4</summary><div class="p2n-nav-popup"><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li><strong aria-current="page">Ch.3</strong></li></ol></nav>
+<nav class="p2n-top-nav p2n-path-nav" aria-label="Site navigation"><ol class="p2n-breadcrumb" aria-label="Breadcrumb"><li><a href="../../index.html">All books</a></li><li class="p2n-crumb-collapsed"><details class="p2n-nav-menu p2n-crumb-menu"><summary aria-label="Book 4: browse pages and books">Book 4</summary><div class="p2n-nav-popup"><a href="../../book4/index.html">Book 4</a><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li class="p2n-crumb-middle"><details class="p2n-nav-menu p2n-book-menu"><summary>Book 4</summary><div class="p2n-nav-popup"><a href="../../book1/index.html">Book 1</a><a href="../../book2/index.html">Book 2</a><a href="../../book3/index.html">Book 3</a><a href="../../book4/index.html">Book 4</a><a href="../../book5/index.html">Book 5</a><a href="../../book6/index.html">Book 6 · Elective</a><a href="../../book7/index.html">Book 7 · Elective</a><a href="../../book8/index.html">Book 8 · Elective</a><a href="../../book9/index.html">Book 9 · Elective</a></div></details></li><li><strong aria-current="page">Ch.3</strong></li></ol></nav>
 </header>
-<main class="p2n-page-frame p2n-page-frame--chapter-map">
-<p class="kicker">Book 4 · Ch.3</p>
+<main class="p2n-page p2n-book-index">
+<div class="p2n-book-head">
+  <div class="p2n-page-head">
+    <span class="p2n-label">Book 4 · Ch.3</span>
     <h1>Networks and internal resistance</h1>
+    <span class="chapter-downloads"><a href="../../chapters/book4-ch03-series-parallel-and-internal-resistance.pdf" download="book4-ch03-series-parallel-and-internal-resistance.pdf" aria-label="Download Ch.3 Series, Parallel and Internal Resistance PDF · Notes only" title="Download Ch.3 Series, Parallel and Internal Resistance PDF · Notes only"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v4a2 2 0 0 0 2 2h4M8 8h2M8 12h8M8 16h6"/></svg>PDF</a><a href="../../chapters/book4-ch03-series-parallel-and-internal-resistance-with-key.pdf" download="book4-ch03-series-parallel-and-internal-resistance-with-key.pdf" aria-label="Download Ch.3 Series, Parallel and Internal Resistance PDF · With answer key" title="Download Ch.3 Series, Parallel and Internal Resistance PDF · With answer key"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v4a2 2 0 0 0 2 2h4M8 14l2.8 2.8L16 11.6"/></svg>PDF + key</a></span>
+  </div>
+</div>
 
-    <div class="toc">
-      <a href="21-3.html">
-        <span class="num">3.3</span>
-        <strong>Series and parallel combinations</strong>
-      </a>
-      <a href="21-4.html">
-        <span class="num">3.4</span>
-        <strong>Internal resistance and meters</strong>
-      </a>
-      <a href="summary.html">
-        <span class="num">Σ</span>
-        <strong>Chapter summary</strong>
-      </a>
-    </div>
-    <p><a class="quiz-export" href="../_local/dse/mc/21/combined.pdf" download="combined.pdf">Export PDF</a></p>
+
+<div class="p2n-cards" id="chapter-sections" style="--tone:var(--book4,var(--teal-600));--soft:var(--book4-soft,var(--teal-50))">
+<a class="p2n-cc" href="21-3.html">
+    <span class="p2n-cc-ic"><span class="num">3.3</span></span>
+    <span class="p2n-cc-t"><b>Series and parallel combinations</b></span>
+    <span class="p2n-icon p2n-cc-go" data-ic="chevron-right" aria-hidden="true"></span>
+  </a>
+<a class="p2n-cc" href="21-4.html">
+    <span class="p2n-cc-ic"><span class="num">3.4</span></span>
+    <span class="p2n-cc-t"><b>Internal resistance and meters</b></span>
+    <span class="p2n-icon p2n-cc-go" data-ic="chevron-right" aria-hidden="true"></span>
+  </a>
+<a class="p2n-cc" href="summary.html">
+    <span class="p2n-cc-ic"><span class="num">Σ</span></span>
+    <span class="p2n-cc-t"><b>Summary</b></span>
+    <span class="p2n-icon p2n-cc-go" data-ic="chevron-right" aria-hidden="true"></span>
+  </a>
+</div>
+
+<a class="contents-back" href="../index.html">← Book 4 contents</a>
+
 </main>
 
 <footer class="deploy-commit-footer" style="text-align:center;font-size:0.68rem;color:#9aa0a8;padding:10px 1rem 12px;border-top:1px solid #e9e3d6;margin-top:2rem;font-family:ui-monospace,Menlo,Consolas,monospace" data-commit="bb3835">deployed commit: <code style="font:inherit;color:inherit;background:none;border:0;padding:0">bb3835</code> <span class="deploy-commit-subject">fix(skills): clarify gh --attach as preferred, drag-drop as fallback for video and crop (#66)</span></footer>

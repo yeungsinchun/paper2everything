@@ -173,16 +173,21 @@ function checkBook1Structure() {
       }
     }
   }
+}
 
-  const book7Index = join(notesDir, "book7", "index.html");
-  const book7IndexStylesheet = join(notesDir, "book7", "css", "index.css");
-  if (isNonEmptyFile(book7Index) && !readFileSync(book7Index, "utf8").includes('href="css/index.css"')) {
-    fail(`Book 7 chapter map must load its description typography: ${relative(repoRoot, book7Index)}`);
+function checkContentsStyles() {
+  const sheet = join(notesDir, "css", "book-layout.css");
+  if (!isNonEmptyFile(sheet) || !readFileSync(sheet, "utf8").includes("font: 600 0.833333rem/1.45 var(--font-body)")) {
+    fail("Book and chapter descriptions must use the shared prose typography");
   }
-  if (isNonEmptyFile(book7IndexStylesheet)) {
-    const styles = readFileSync(book7IndexStylesheet, "utf8");
-    if (!styles.includes("font: 600 0.833333rem/1.45 var(--font-body)")) {
-      fail(`Book 7 chapter descriptions must match Book 1 prose typography: ${relative(repoRoot, book7IndexStylesheet)}`);
+  const routes = JSON.parse(readFileSync(join(notesDir, "js/path-manifest.json"), "utf8"));
+  const parents = new Set(routes.map(node => node.parent));
+  for (const { id, route, kind } of routes) {
+    if (kind !== "book" && !(kind === "chapter" && parents.has(id))) continue;
+    const file = join(notesDir, route);
+    const href = relative(dirname(file), sheet).split(sep).join("/");
+    if (!isNonEmptyFile(file) || !readFileSync(file, "utf8").includes(`href="${href}"`)) {
+      fail(`Contents must load the shared book layout: ${route}`);
     }
   }
 }
@@ -224,6 +229,19 @@ function checkRelativeLinks() {
   const monorepoRoot = resolve(repoRoot, "..");
   const manifestPaths = manifestPathSet(monorepoRoot);
   const htmlFiles = walkHtmlFiles(notesDir);
+  // A clean source tree has no compiled editions. Once the directory exists,
+  // check actual files like any other link rather than masking partial builds.
+  const downloads = join(notesDir, "chapters");
+  const planned = new Set();
+  const routes = join(notesDir, "js/path-manifest.json");
+  if (!existsSync(downloads) && existsSync(routes)) {
+    for (const node of JSON.parse(readFileSync(routes, "utf8"))) {
+      if (node.kind !== "chapter") continue;
+      const name = node.id.replace("/", "-");
+      planned.add(join(downloads, `${name}.pdf`));
+      planned.add(join(downloads, `${name}-with-key.pdf`));
+    }
+  }
 
   for (const file of htmlFiles) {
     const contents = readFileSync(file, "utf8");
@@ -239,7 +257,7 @@ function checkRelativeLinks() {
 
       const target = resolve(dirname(file), decodeURIComponent(withoutFragment));
       const repoRel = relative(monorepoRoot, target).split(sep).join("/");
-      if (!existsSync(target) && !(manifestPaths && manifestPaths.has(repoRel))) {
+      if (!existsSync(target) && !planned.has(target) && !(manifestPaths && manifestPaths.has(repoRel))) {
         fail(`Broken relative link in ${relative(repoRoot, file)}: "${raw}"`);
       }
     }
@@ -594,6 +612,7 @@ function main() {
   checkBook2Structure();
   checkBook4Structure();
   checkBook8Structure();
+  checkContentsStyles();
 
   checkRelativeLinks();
   errors.push(...checkSharedAssets());

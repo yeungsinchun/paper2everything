@@ -58,6 +58,12 @@ echo "deploy: building $tag from $repo_root (dockerfile $dockerfile, notes $note
 # Cloud Run runs amd64; build for it explicitly so laptops on arm64 work too.
 docker build --platform linux/amd64 --build-arg GIT_COMMIT="$sha" -f "$repo_root/$dockerfile" -t "$tag" "$repo_root"
 
+# Export the already-built chapter layer for the next clean runner, not the web root.
+if [ "${P2E_SAVE_CHAPTER_CACHE:-0}" = 1 ]; then
+  docker build --platform linux/amd64 --target chapter-cache --output "type=local,dest=$repo_root/paper2notes/print/.cache" \
+    -f "$repo_root/$dockerfile" "$repo_root"
+fi
+
 gcloud auth configure-docker "$registry" --quiet
 docker push "$tag"
 
@@ -69,7 +75,7 @@ url="$(gcloud run services describe "$SERVICE" --project "$PROJECT_ID" --region 
   --format='value(status.url)')"
 # Book entries, shared assets, and representative GCS-fetched public DSE/QB crops
 # across canonical /dse/, /_local/dse/, per-book /book{2,4,5}/_local/dse/, and /qb/crops/.
-for path in "/" "/book2/" "/book4/" "/book5/" "/qb/" "/css/notes.css" "/js/checks.js" "/vendor/katex/katex.min.js" "/vendor/three/three.min.js" "/dse/mc/25/2022_q31.png" "/_local/dse/mc/01/2014_q1.png" "/book2/_local/dse/mc/05/combined.pdf" "/book4/_local/dse/mc/20/2012_q24.png" "/book5/_local/dse/mc/25/2022_q31.png" "/qb/crops/dse-mc/2012_q1.webp" "/qb/crops/qb/PHY15011101.webp"; do
+for path in "/" "/book2/" "/book4/" "/book5/" "/qb/" "/chapters/book2-ch01-position-and-displacement.pdf" "/chapters/book2-ch01-position-and-displacement-with-key.pdf" "/css/notes.css" "/js/checks.js" "/vendor/katex/katex.min.js" "/vendor/three/three.min.js" "/dse/mc/25/2022_q31.png" "/_local/dse/mc/01/2014_q1.png" "/book2/_local/dse/mc/05/combined.pdf" "/book4/_local/dse/mc/20/2012_q24.png" "/book5/_local/dse/mc/25/2022_q31.png" "/qb/crops/dse-mc/2012_q1.webp" "/qb/crops/qb/PHY15011101.webp"; do
   echo "deploy: verifying $url$path"
   ok=0
   for _ in 1 2 3 4 5; do

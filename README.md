@@ -8,7 +8,9 @@ The [vision](VISION.md) defines product policy, including what students need to 
 
 ## Practice by category
 
-Open a book and select **Practice by category** below its title. Enable JavaScript to browse questions.
+On any book’s contents page, choose **Question Bank**. Its categories open on a separate page for that book.
+Choose **Books** to switch between core books and electives. Use the contents link to return to the chapters.
+Enable JavaScript to browse questions.
 Each category shows its total and image coverage. Choose a type, then use **Filters** to narrow the results or search.
 Books 1–5 mix publisher and DSE questions. Choose a DSE topic or paper to see only DSE questions.
 Only Book 5 has [publisher images in this view](docs/public-crops-gcs.md#paper-1-and-book-5-inventory-assets).
@@ -76,6 +78,7 @@ paper2everything/
 ## Quick start
 
 **Preview the notes** (no install for text and navigation).
+To enable chapter downloads locally, [build both editions](paper2notes/print/README.md) after generating the pages. The practice exports are separate.
 Follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview) for past papers across all books and approved publisher images in Books 5–9.
 
 ```bash
