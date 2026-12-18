@@ -20,7 +20,7 @@ Open `/book2/`. On Chapter 1, the left page icon downloads the notes without sol
 
 ## Inputs and outputs
 
-- The [book compiler](../layout/README.md) generates the routes, download links and `notes/js/path-manifest.json`. Edit the layout sources, not generated HTML. The publisher follows manifest order: sections and summary, or one complete chapter page in Book 2.
+- The [book compiler](../layout/README.md) generates the routes, download links and `notes/js/path-manifest.json`. Edit the layout sources, not generated HTML. The publisher follows manifest order: sections and summary, or one complete chapter page in Book 2. Book 2’s section list is navigation on that page, not a separate lesson file.
 - `lesson.py` extracts instructional blocks and closed figure explanations from HTML before scripts run. It keeps each check’s ID with its solutions, including comparison cells, numbered reasoning and marking notes. It removes the practice decks before parsing examples and checks.
 - `art.py` and `stills.js` load local assets in an isolated browser, freeze animated stages and prepare labelled canvas images and vector artwork. `typeset.py` converts equations with Pandoc. Only the keyed compilation reads the solution files.
 - `field-guide.typ` sets the shared A4 layout. Change the template here, not per book. `fonts/OFL.txt` covers the bundled print fonts.

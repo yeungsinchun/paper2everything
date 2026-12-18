@@ -77,6 +77,41 @@ test('one contents template drives every book and chapter map in navigation orde
   });
 });
 
+const ideaIds = content => [...content.matchAll(/<section\b(?=[^>]*\bclass="[^"]*\bidea\b)(?=[^>]*\bid="([^"]+)")[^>]*>/g)].map(m => m[1]);
+
+// Source: the ask for the missing section table of contents, on one template, across books.
+test('every chapter lists reachable sections from the shared contents template', () => {
+  const chapters = layout.navigation.filter(n => n.kind === 'chapter');
+  assert.equal(chapters.length, 46);
+  for (const chapter of chapters) {
+    const page = pages.find(p => p.route === chapter.route);
+    const html = renderPage(page, layout);
+    const cards = html.match(/<div class="p2n-cards"[^>]*\bid="chapter-sections"[^>]*>[\s\S]*?<\/div>/);
+    assert.ok(cards, `${chapter.route}: missing shared section list`);
+    const hrefs = [...cards[0].matchAll(/<a class="p2n-cc" href="([^"]+)"/g)].map(m => m[1]);
+    assert.ok(hrefs.length > 0, chapter.route);
+    if (page.type !== 'chapter') {
+      assert.equal(page.type, 'map', chapter.route);
+      continue;
+    }
+    const ideas = ideaIds(page.content);
+    assert.ok(ideas.length > 0, chapter.route);
+    assert.deepEqual(hrefs, ideas.map(id => `#${id}`), chapter.route);
+    for (const id of ideas) assert.equal(html.includes(`id="${id}"`), true, `${chapter.route}#${id}`);
+  }
+});
+
+test('the shared contents template drives complete-chapter section lists', () => {
+  withLayoutCopy(source => {
+    const file = join(source, 'contents.html');
+    writeFileSync(file, readFileSync(file, 'utf8').replace('<div class="p2n-cards"', '<div class="p2n-cards" data-shared-contents="1"'));
+    const changed = loadLayout(source);
+    const chapters = changed.pages.filter(p => p.type === 'chapter');
+    assert.equal(chapters.length, 10);
+    for (const p of chapters) assert.match(renderPage(p, changed), /<div class="p2n-cards" data-shared-contents="1"/, p.route);
+  });
+});
+
 test('all routes use one primary navigation and no secondary header chapter row', () => {
   const routes = new Set(['index.html', 'qb/index.html', ...publishedRoutes()]);
   for (const p of pages) {
@@ -112,11 +147,16 @@ test('migration preserves notes, local idea links, questions, interactions, anch
     assert.deepEqual(links(body), c.links, p.route);
     const lesson = /^book[6-9]\//.test(p.route) && p.type === 'section'
       ? rendered.replace(electiveQuizzes, '') : rendered;
-    assert.deepEqual(ids(lesson), c.ids, p.route);
+    // chapter-sections is compiler chrome on complete chapters, not a lesson anchor.
+    const lessonIds = p.type === 'chapter' ? ids(lesson).filter(id => id !== 'chapter-sections') : ids(lesson);
+    assert.deepEqual(lessonIds, c.ids, p.route);
     const base = new URL(p.route, 'https://notes.test/');
     const root = '../'.repeat(p.route.split('/').length - 1);
     const stylesheets = [...rendered.matchAll(/<link\s+rel="stylesheet"\s+href="([^"]+)"/g)].map(m => new URL(m[1], base).href);
-    const expected = [...c.stylesheets, `${root}css/chapter-pdf.css`];
+    const added = p.type === 'chapter'
+      ? [`${root}css/book-layout.css`, `${root}css/chapter-pdf.css`]
+      : [`${root}css/chapter-pdf.css`];
+    const expected = [...c.stylesheets, ...added];
     assert.deepEqual(stylesheets, expected.map(href => new URL(href, base).href), `${p.route}: stylesheet order changed`);
     assert.equal(readFileSync(join(notesDir, p.route), 'utf8'), renderPage(p, layout, footerFrom(readFileSync(join(notesDir, p.route), 'utf8'))));
   }

@@ -283,6 +283,27 @@ function contentsTile(node, entry, href, root) {
   </a>`;
   return chapter ? `<div class="p2n-cc-wrap">${link}${chapterDownloads(node, root, true)}</div>` : link;
 }
+// Slice to the next idea start. Nested comparison sections also close with </section>.
+function lessonSections(content, route) {
+  const starts = [...content.matchAll(/<section\b(?=[^>]*\bclass="[^"]*\bidea\b)[^>]*>/g)];
+  if (!starts.length) throw new Error(`${route}: complete chapter needs a section list`);
+  return starts.map((start, i) => {
+    const id = /\bid="([^"]+)"/.exec(start[0])?.[1];
+    const body = content.slice(start.index + start[0].length, starts[i + 1]?.index ?? content.length);
+    const heading = /<h2\b[^>]*>([\s\S]*?)<\/h2>/.exec(body);
+    const num = heading && /<span class="sec-num">([^<]*)<\/span>/.exec(heading[1]);
+    if (!id || !num) throw new Error(`${route}: idea section is missing an id, heading or section mark`);
+    const title = heading[1].replace(/<span class="sec-num">[^<]*<\/span>/, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (!title) throw new Error(`${route}#${id}: empty section title`);
+    return { id, label: num[1].trim(), title };
+  });
+}
+function contentsCardGrid(contents, values) {
+  const start = contents.indexOf('<div class="p2n-cards"');
+  const end = contents.indexOf('</div>', start);
+  if (start < 0 || end < 0) throw new Error('contents template is missing the section list');
+  return fillTemplate(contents.slice(start, end + '</div>'.length), values);
+}
 const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">';
 function renderContents(page, { contents, navigation, books }, book, root) {
   const parent = navigation.find(node => node.route === page.route);
@@ -333,7 +354,7 @@ ${fonts}
   return { head, content, scripts };
 }
 export function renderPage(page, layout, footer = defaultFooter) {
-  const { template, books, electivePractice, navigation: navNodes } = layout;
+  const { template, books, electivePractice, navigation: navNodes, contents } = layout;
   const book = page.route.split('/')[0];
   const config = books[book];
   if (!config) throw new Error(`${page.route}: unknown book`);
@@ -374,11 +395,23 @@ export function renderPage(page, layout, footer = defaultFooter) {
     const downloads = chapterDownloads(navNodes.find(n => n.id === chapterId), root);
     if (page.type === 'chapter') {
       slots.content = slots.content.replace('</h1>', `$&\n${downloads}`);
+      const entries = lessonSections(slots.content, page.route).map(section => contentsTile(
+        { kind: 'section', label: section.label },
+        { title: section.title },
+        `#${section.id}`,
+        root,
+      )).join('\n');
+      const cards = contentsCardGrid(contents, { book, anchor: ' id="chapter-sections"', entries });
+      // nav is excluded from the PDF, and a direct cards grid is read as a contents page.
+      const list = `<nav class="chapter-sections" aria-label="Sections">\n${cards}</nav>`;
+      if (!/<p class="lede">[\s\S]*?<\/p>/.test(slots.content)) throw new Error(`${page.route}: section list needs the lesson lede as its anchor`);
+      slots.content = slots.content.replace(/<p class="lede">[\s\S]*?<\/p>/, `$&\n${list}`);
     } else {
       slots.content = slots.content.replace(/<button\b[^>]*\bdata-notes-export[^>]*>[^<]*<\/button>/, downloads);
     }
   }
   slots.content = renderElectivePractice(slots.content, page, root, electivePractice.byRoute);
+  if (page.type === 'chapter') slots.head += `\n<link rel="stylesheet" href="${root}css/book-layout.css">`;
   slots.head += `\n<link rel="stylesheet" href="${root}css/chapter-pdf.css">`;
   const pathPicker = `<script src="${escape(root)}js/path-picker.js" data-manifest="${escape(root)}js/path-manifest.json" data-current="${escape(page.route)}" defer></script>`;
   const values = { ...slots, title: escape(page.title), root, home, book, label: escape(config.label), icon: escape(config.icon), navigation, mainClass: mainClasses[page.type], deployCommit: escape(footer.commit), deploySubject: footer.subject ? ` <span class="deploy-commit-subject">${footer.subject}</span>` : '', pathPicker };

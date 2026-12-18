@@ -49,7 +49,7 @@ The deploy workflow also responds to changes in layout sources and the compiler.
 Deployment still owns commit-footer values; rebuilding preserves those values.
 
 The migration covers 195 routes across Books 1–9. The compiler also builds a separate `qb/bookN.html` category browser for each book.
-Book 2 keeps its overview and ten complete chapter pages.
+Book 2 keeps its overview and ten complete chapter pages. Each chapter page lists its sections from the lesson headings.
 Other books keep their existing maps, section pages, summaries, and lesson-local subsections.
 `layout/migration-contract.json` records the starting routes, lesson hashes, script hashes, anchors, and lesson links from `36d17fac`.
 The preservation tests ignore empty-line whitespace and whitespace at slot boundaries.

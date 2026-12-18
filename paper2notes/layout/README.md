@@ -31,8 +31,8 @@ Keep the marker out of all other pages. See [elective practice](../../docs/elect
 
 ## Book and chapter contents
 
-Edit `contents.html` once to change the nine book overviews and 36 chapter maps. Both levels use `notes/css/book-layout.css`.
-Book 2’s ten chapter pages are complete lessons, not lists of sections.
+Edit `contents.html` once to change the nine book overviews, 36 chapter maps, and the section lists on Book 2’s ten complete chapters. Those pages use `notes/css/book-layout.css`.
+Book 2 chapters stay complete lessons. The compiler lists each lesson’s existing headings before the lesson and links them to the same anchors. They are not separate routes.
 
 For an `overview` or `map`, leave `head` and `scripts` empty. Write JSON in `content`:
 
@@ -115,7 +115,7 @@ All books links to the landing page, and chapter ancestors link to their chapter
 On wide screens the Book segment is the menu trigger on each book page, including when it is the current page.
 Its label is Book N, with no extra word and no down arrow.
 The menu lists every real book index route from `books.json`, including the current book.
-Complete chapters, including Book 2 chapters, end at the chapter level.
+Complete chapters, including Book 2 chapters, end at the chapter level in the trail and the path picker. Book 2’s section list jumps to headings on that same page.
 Sections and summaries are leaves, and no chapter or section sibling menu exists.
 At 560px and below, the middle of the trail shows the book and, for lessons, its chapter in one disclosure.
 This control keeps every ancestor route and book index reachable without JavaScript.
@@ -210,7 +210,7 @@ Run `chrome-devtools-axi run < paper2notes/scripts/check-reasoning.browser.mjs` 
 
 The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
-Book 2 keeps its existing complete chapter structure.
+Book 2 keeps its existing complete chapter structure. The compiler adds a section list from those headings; it does not split the lesson.
 Lesson-local subsections remain inside the `content` slot; they are not separate routes.
 
 Browser review uses one representative for every existing book/page-type pair.
