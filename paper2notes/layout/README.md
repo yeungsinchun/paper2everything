@@ -199,8 +199,11 @@ At 620px or below, tap the bottom-right list button, hover or use Enter. Choose 
 
 Use ordinary paragraphs for short answers, an ordered list for a sequence or a `table.reason-table` with column headers and row headings to compare cases.
 Keep these inside the hidden `.model` or `.explain`, never in the prompt. For longer plain explanations the compiler splits sentences outside math and inline markup. It groups consecutive bold option labels like `<b>A</b>` and `<b>C</b>` into a comparison table.
-The browser offers **Step by step** for multiple rows or equations, **Show all** for comparison and a link back to a single labelled figure in the same idea.
-The keyed edition prints the full steps and tables without controls. The notes-only edition never loads the answer file.
+For lesson multiple-choice checks, **Answer first** keeps every untried choice available after a miss. On success it shows the checked choice and its explanation. **Other choices** pairs alternatives with labelled corrections from the `Option` table, including shared corrections. **Retry** closes the solution and restores the choices. Do not repeat an option letter in a separate result banner.
+
+Use `data-summary` on the check for a short plain-text reason when the detailed solution lives behind **Show answer** or a single static SVG figure. In the solved view, **Show working** opens the original model. For a static figure with a summary, the figure button opens the full paragraph and chart together. Animated figures keep their live controls at the linked lesson anchor.
+
+Longer calculations keep the step controls and **Show all**. The keyed edition prints the full authored steps and tables without controls or the web-only summary. The notes-only edition never loads the answer file.
 Run `chrome-devtools-axi run < paper2notes/scripts/check-reasoning.browser.mjs` against a local site at both viewport sizes to check step navigation, figures, comparisons and retries.
 
 ### Lesson preservation

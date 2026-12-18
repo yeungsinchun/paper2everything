@@ -572,3 +572,110 @@ a{text-decoration:none}
   .p2n-page-frame .reason-table tr + tr { margin-top: 6px; }
 }
 @media print { .p2n-page-frame .check .reason-tools { display: none; } }
+
+/* Scope Answer first to in-lesson choices, not the exam decks or true/false sets. */
+.p2n-page-frame .check[data-check="mc"] { position: relative; }
+.p2n-page-frame .check .mc-retry:not([hidden]) {
+  position: absolute;
+  top: 2px;
+  right: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--hit);
+  padding: 0 4px;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--ink-2);
+  font: 700 13px/1.25 var(--font-body);
+  cursor: pointer;
+}
+.p2n-page-frame .mc-retry::before, .p2n-page-frame .mc-figure::before, .p2n-page-frame .mc-others::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  flex: none;
+  background: currentColor;
+  mask: var(--mc-icon) center/contain no-repeat;
+}
+.p2n-page-frame .mc-retry { --mc-icon: url('../assets/icons/rotate-ccw.svg'); }
+.p2n-page-frame .mc-figure { --mc-icon: url('../assets/icons/chart-spline.svg'); }
+.p2n-page-frame .mc-others { --mc-icon: url('../assets/icons/chevron-right.svg'); }
+.p2n-page-frame .mc-others::after { transform: rotate(90deg); }
+.p2n-page-frame .mc-others[aria-expanded="true"]::after { transform: rotate(-90deg); }
+.p2n-page-frame .check .choices button[hidden], .p2n-page-frame .check .mc-retry[hidden] { display: none; }
+.p2n-page-frame .check .choices[role="group"] {
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--radius-md);
+  scroll-margin-block: 110px 60px;
+}
+.p2n-page-frame .choices[role="group"]:focus-visible, .p2n-page-frame .mc-retry:focus-visible {
+  outline: 3px solid var(--teal-300);
+  outline-offset: 2px;
+}
+.p2n-page-frame .check .choices button.wrong:disabled {
+  opacity: 1;
+  color: #80520b;
+}
+.p2n-page-frame .check .choices button.correct {
+  padding: 10px 36px 10px 44px;
+  min-height: var(--hit);
+  border: 1px solid color-mix(in srgb, var(--ok) 48%, white);
+  box-shadow: none;
+  opacity: 1;
+  color: #10683b;
+  font: 700 15px/1.4 var(--font-body);
+}
+.p2n-page-frame .check .choices button.correct::before, .p2n-page-frame .mc-group [data-option]::before {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  font: 700 14px/1 var(--font-body);
+}
+.p2n-page-frame .check .choices button.correct::before { background: var(--ok-edge); color: white; left: 10px; }
+.p2n-page-frame .check .choices button.correct::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 13px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-70%) rotate(-45deg);
+}
+.p2n-page-frame .check[data-check="mc"]:has(.choices[role="group"]) { padding-bottom: 4px; }
+.p2n-page-frame .check[data-check="mc"] > .explain {
+  margin-top: var(--space-3);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink-2);
+  font: 500 15px/1.5 var(--font-body);
+}
+.p2n-page-frame .check[data-check="mc"] .reason-tools { margin: var(--space-2) 0 0; }
+.p2n-page-frame .check .mc-actions { margin-top: var(--space-3); border-top: 1px solid var(--line-soft); }
+.p2n-page-frame .mc-actions :is(button, a) {
+  gap: var(--space-1);
+  border: none;
+  padding: 0 var(--space-1);
+  font-size: 13px;
+}
+.p2n-page-frame .mc-actions :is(.mc-figure, [data-reveal]) { margin-left: auto; }
+.p2n-page-frame .mc-actions [data-reveal] { margin-block: 0; }
+.p2n-page-frame .mc-actions [data-reveal]:hover,
+.p2n-page-frame .mc-actions [aria-expanded="true"] { background: var(--brand-soft); }
+.p2n-page-frame .mc-group { border-top: 1px solid var(--line-soft); padding: 10px 0 10px 32px; font-size: var(--text-sm); }
+.p2n-page-frame .mc-group [data-option] { position: relative; color: var(--ink); font-weight: 700; min-height: 24px; }
+.p2n-page-frame .mc-group [data-option]::before {
+  content: attr(data-option);
+  position: absolute;
+  left: -32px;
+  color: var(--ink-2);
+  background: var(--line-soft);
+}
+.p2n-page-frame .mc-group div + div { margin-top: 5px; }
+@media print { .p2n-page-frame .check .mc-retry:not([hidden]) { display: none; } }

@@ -16,9 +16,9 @@
        data-quiz-topic                        labels practice when no learning-objective list exists.
    - Each .quiz-slide also receives a .question-notes-control (.question-notes-toggle +
      .question-notes panel) from js/question-notes.mjs; see docs/QUESTION_NOTES.md.
-   After the student answers correctly, the short `.explain` line (when present) is shown so
-   every check teaches the reasoning; a wrong pick is an amber nudge and the rest of the
-   options stay live until one is right.
+   A wrong pick leaves the remaining choices live. After success, keep the original
+   buttons for Retry and the full authored explanation for print. A data-summary on the
+   check can introduce a separate worked solution or the detail behind a static figure.
    Optional book data: load js/quiz-data.js to set
      window.P2N_QUIZ = { paperLos: { "<paper id>": [syllabus LO stems] },
                          quizKeys: { "<paper id>": { option: "A-D", pct: <percent correct> } } }
@@ -58,31 +58,174 @@
     });
   }
 
+  function optionTable(reason) {
+    var table = $(':scope > .reason-table', reason);
+    return table?.tHead?.rows[0].cells[0].textContent === 'Option' ? table : null;
+  }
+
+  function otherChoices(box, buttons, table) {
+    var panel = document.createElement('div');
+    var rows = table ? Array.from(table.tBodies[0].rows) : [];
+    // A single explanation can cover several letters. Keep those choices together
+    // and do not guess a correction for letters explained only in the lead text.
+    var groups = new Map();
+    buttons.forEach(function (button) {
+      var letter = button.dataset.choice;
+      if (letter === box.dataset.answer) return;
+      var row = rows.find(r => r.cells[0].textContent.includes(letter));
+      var key = row || button;
+      if (!groups.has(key)) {
+        var group = document.createElement('div');
+        group.className = 'mc-group';
+        panel.append(group);
+        groups.set(key, group);
+      }
+      var option = document.createElement('div');
+      option.dataset.option = letter;
+      // Preserve inline equations and superscripts without cloning a live button.
+      option.append(...button.cloneNode(true).childNodes);
+      groups.get(key).append(option);
+    });
+    rows.forEach(function (row) {
+      var correction = document.createElement('div');
+      correction.append(row.cells[0].textContent + ' ', ...row.cells[1].childNodes);
+      groups.get(row).append(correction);
+    });
+    if (table) table.remove();
+    return panel;
+  }
+
+  function prepareMcReview(box, buttons) {
+    var reason = $(':scope > .explain', box);
+    if (!reason) {
+      // Two checks keep full working behind Show answer, even after a correct pick.
+      reason = document.createElement('div');
+      reason.className = 'explain';
+      $('.feedback', box).after(reason);
+    }
+    var tools = document.createElement('div');
+    tools.className = 'reason-tools mc-actions';
+    var panels = new Map();
+    function show(active) {
+      panels.forEach(function (panel, toggle) {
+        panel.hidden = toggle !== active;
+        toggle.setAttribute('aria-expanded', String(!panel.hidden));
+      });
+    }
+    function addPanel(name, label, panel) {
+      var toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = name;
+      toggle.textContent = label;
+      panel.id = box.id + '-' + name;
+      toggle.setAttribute('aria-controls', panel.id);
+      toggle.addEventListener('click', () => show(panel.hidden ? toggle : null));
+      panels.set(toggle, panel);
+      tools.append(toggle);
+    }
+    addPanel('mc-others', 'Other choices', otherChoices(box, buttons, optionTable(reason)));
+    var link = $('.reason-tools a', reason);
+    var steps = $('.reason-tools', reason);
+    if (link) {
+      link.textContent = link.textContent.replace(/^View /, '');
+      link.className = 'mc-figure';
+      var figure = document.getElementById(link.hash.slice(1));
+      var svg = $('.svg-fig > svg[viewBox]', figure);
+      if (svg && box.dataset.summary) {
+        // Reuse the static figure without duplicating its IDs. Animated figures
+        // stay at their lesson anchors with their original controls and state.
+        var detail = document.createElement('div');
+        detail.className = 'visual svg-fig svg-narrow';
+        var copy = document.createElementNS(svg.namespaceURI, 'svg');
+        copy.setAttribute('viewBox', svg.getAttribute('viewBox'));
+        copy.setAttribute('role', 'img');
+        copy.setAttribute('aria-label', $('title', svg).textContent);
+        var use = document.createElementNS(svg.namespaceURI, 'use');
+        if (!svg.id) svg.id = figure.id + '-graphic';
+        use.setAttribute('href', '#' + svg.id);
+        copy.append(use);
+        detail.append($(':scope > p', reason), copy, link);
+        addPanel('mc-figure', link.textContent, detail);
+        link.textContent = 'Original figure';
+      } else {
+        tools.append(link);
+      }
+      if (!steps.childElementCount) steps.remove();
+    }
+    if (box.dataset.summary) {
+      var summary = document.createElement('p');
+      summary.textContent = box.dataset.summary;
+      reason.prepend(summary);
+    }
+    reason.append(tools, ...panels.values());
+    show(null);
+    return { reason, close: () => show(null) };
+  }
+
   function initMc() {
-    $all("[data-check='mc']").forEach(function (box) {
-      var answer = box.getAttribute("data-answer");
-      var out = $(".feedback", box);
-      $all("button[data-choice]", box).forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var pick = btn.getAttribute("data-choice");
-          if (pick === answer) {
-            $all("button[data-choice]", box).forEach(function (b) {
-              b.classList.remove("wrong");
-              b.disabled = true;
-            });
-            btn.classList.add("correct");
-            setFeedback(out, true, "Right.");
-          } else {
-            /* wrong answers are a nudge: wobble, dim this option, keep the rest live */
-            btn.classList.remove("wrong");
-            void btn.offsetWidth;
-            btn.classList.add("wrong");
+    $all('.check[data-check="mc"]').forEach(function (box) {
+      var choices = $('.choices', box);
+      var buttons = $all('button[data-choice]', choices);
+      var out = $('.feedback', box);
+      out.setAttribute('role', 'status');
+      var review;
+      var working = $('button[data-reveal]', box);
+      var retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'mc-retry';
+      retry.textContent = 'Retry';
+      retry.hidden = true;
+      $('h3', box).after(retry);
+      retry.addEventListener('click', function () {
+        if (review) {
+          review.close();
+          review.reason.hidden = true;
+        }
+        if (working) {
+          if (working.getAttribute('aria-expanded') === 'true') working.click();
+          if (review) review.reason.after(working);
+          labelReveal(working);
+        }
+        retry.hidden = true;
+        choices.removeAttribute('tabindex');
+        choices.removeAttribute('aria-label');
+        choices.removeAttribute('role');
+        out.textContent = '';
+        buttons.forEach(function (button) {
+          button.hidden = button.disabled = false;
+          button.classList.remove('correct', 'wrong');
+        });
+        buttons[0].focus();
+      });
+      buttons.forEach(function (btn, index) {
+        btn.addEventListener('click', function () {
+          retry.hidden = false;
+          var focused = document.activeElement === btn;
+          if (btn.dataset.choice !== box.dataset.answer) {
+            btn.classList.add('wrong');
             btn.disabled = true;
-            setFeedback(out, false, "Not quite. Try another.");
+            setFeedback(out, false, 'Not quite. Try another.');
+            if (focused) buttons.slice(index + 1).concat(buttons).find(b => !b.disabled).focus({ preventScroll: true });
             return;
           }
-          var ex = $(":scope > .explain", box);
-          if (ex) ex.hidden = false;
+          if (!review) review = prepareMcReview(box, buttons);
+          buttons.forEach(function (button) {
+            button.hidden = button !== btn;
+            button.disabled = true;
+            button.classList.remove('wrong');
+          });
+          btn.classList.add('correct');
+          out.textContent = '';
+          if (working) {
+            $('.mc-actions', review.reason).append(working);
+            labelReveal(working);
+          }
+          review.reason.hidden = false;
+          choices.setAttribute('role', 'group');
+          choices.setAttribute('aria-label', 'Correct answer: ' + btn.dataset.choice);
+          choices.tabIndex = -1;
+          choices.focus({ preventScroll: true });
+          choices.scrollIntoView({ block: 'nearest' });
         });
       });
     });
@@ -115,6 +258,12 @@
     });
   }
 
+  function labelReveal(btn) {
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    if (btn.closest('.mc-actions')) btn.textContent = open ? 'Hide working' : 'Show working';
+    else btn.textContent = open ? 'Hide answer' : btn.getAttribute('data-label-show');
+  }
+
   function initReveals() {
     $all(".check").forEach(function (box) {
       var btn = $("button[data-reveal]", box);
@@ -128,7 +277,7 @@
         var open = target.hidden;
         target.hidden = !open;
         btn.setAttribute("aria-expanded", open ? "true" : "false");
-        btn.textContent = open ? "Hide answer" : btn.getAttribute("data-label-show");
+        labelReveal(btn);
       });
     });
   }
@@ -137,6 +286,8 @@
     $all('.check .model, .check .explain').forEach(function (answer) {
       if (answer.closest('[data-quiz], #quiz')) return;
       var rows = $all(':scope > .reason-steps > [data-step], :scope > ol > li, :scope > .reason-table > tbody > tr, :scope > .eq', answer);
+      var multipleChoice = answer.matches('.check[data-check="mc"] > .explain');
+      if (multipleChoice && optionTable(answer)) rows = [];
       var figure = answer.closest('.idea')?.querySelectorAll('figure.fig[id]');
       var label = figure?.length === 1 && $('figcaption b', figure[0])?.textContent.trim();
       if (rows.length < 2 && !label) return;
@@ -171,7 +322,9 @@
         mode.addEventListener('click', function () { display(step < 0 ? 0 : -1); });
         back.addEventListener('click', function () { display(step - 1); });
         next.addEventListener('click', function () { display(step + 1); });
-        if (rows.length > 2) display(0);
+        var initial = multipleChoice || rows.length > 2 ? 0 : -1;
+        display(initial);
+        $('.mc-retry', answer.closest('.check'))?.addEventListener('click', () => display(initial));
       }
       // Only a single illustration in this idea is unambiguous. Jump to its
       // live controls rather than copying a canvas without its animation state.
@@ -181,7 +334,8 @@
         link.href = '#' + figure[0].id;
         tools.append(link);
       }
-      answer.prepend(tools);
+      if (multipleChoice) answer.append(tools);
+      else answer.prepend(tools);
     });
   }
 
