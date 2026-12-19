@@ -189,10 +189,10 @@ They check anchor IDs in the generated pages against that same contract.
 Overviews contain a link to [practice](#in-book-practice), not its filter IDs or scripts.
 Every book route loads `css/chapter-pdf.css`. The compiler replaces the old single-page print button with two native links to the [chapter editions](../print/README.md).
 On overviews, the plain page downloads notes only and the checked page adds a final key. Both sit beside the chapter link, which still sets the tile height.
-Maps, sections and summaries show two chapter PDF icons. The edition name appears beside the icon on hover or keyboard focus, and the accessible name still names the chapter and edition. The links work without JavaScript once the PDFs are built.
+Maps, sections and summaries show two chapter PDF icons. On chapter maps, both icons share the title row at the upper right, including on phones. The edition name appears next to the control on hover or keyboard focus, and the accessible name still names the chapter and edition. The links work without JavaScript once the PDFs are built.
 Use `node --test paper2notes/scripts/chapter-pdf.test.mjs` to check the edition targets across all routes.
 Run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 on an overview, a chapter map and a lesson.
-The overview check measures icon placement and checks the Question Bank destination. On phones the lesson check opens and closes the topic fan and verifies its links.
+The overview check measures icon placement and checks the Question Bank destination. On phones, the map check keeps the icons beside the title, and the lesson check opens and closes the topic fan and verifies its links.
 At 620px or below, tap the bottom-right list button, hover or use Enter. Choose a labelled topic to move to its section. Escape closes the fan.
 
 ### Quick-check explanations

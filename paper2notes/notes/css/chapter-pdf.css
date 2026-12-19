@@ -142,11 +142,8 @@
   .p2n-book-head .chapter-downloads { position: relative; }
   .p2n-book-head .chapter-downloads a { position: static; }
   .p2n-book-head .chapter-downloads a .pdf-tip {
-    left: calc(100% + 6px);
-    right: auto;
-    top: 50%;
+    top: calc(100% + 2px);
     bottom: auto;
-    transform: translateY(-50%);
   }
 }
 .p2n-page-frame > .page-tools,
