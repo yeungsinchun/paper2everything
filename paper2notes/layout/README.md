@@ -143,7 +143,7 @@ The arrangement and component files own shared markup outside the main page.
 | `notes/book*/**/*.html` | Static student pages, previously authored with copied shells | Generated output for every published book route |
 | `notes/js/path-manifest.json` | Generated path-picker inventory (one node per book, chapter, section, and summary) | Compiler derives it from real routes; the picker reads it at runtime |
 | `notes/qb/bookN.html` | One Question Bank per book | Generated from `practice.html`, the shared shell and book metadata, outside the lesson manifest |
-| `notes/js/practice-images.json` | Generated list of public question images | The compiler matches images by source and question, not staging flags |
+| `notes/js/practice-images.json` | Generated list of public question images and approved publisher answer scans | The compiler matches images by source and question, not staging flags |
 | `notes/qb/data/electives.json` | Generated catalog for both question bank grids | `scripts/render-elective-practice.mjs` uses the same selections and navigation as the lesson quizzes |
 | `scripts/build-books.mjs` | Book compiler | Generates pages and all three JSON files together. `--check` rejects stale outputs |
 | `scripts/checks/ci-check.mjs` | Links, shared assets, anchors, protected text, publication checks | Adds output freshness and layout regression tests |
@@ -241,9 +241,9 @@ See [local preview](../../docs/public-crops-gcs.md#local-developer-preview) for 
 
 The browser reads publisher metadata from `notes/qb/data/qb_full_index.json`, not the full questions or solutions.
 For books with DSE sections it also reads `dse_mc.json`, `dse_lq.json` and `dse_sections.json` from the same directory.
-The compiler selects only question images from the [approved public assets](../../docs/public-crops-gcs.md#storage-coverage-vs-approved-public-website-build) for `notes/js/practice-images.json`.
-Only deployed publisher banks qualify. For DSE, the compiler prefers question-bank images and uses lesson images when needed.
-Category pages follow the protected-text rules even when images fail to load. They never show item IDs, previews, worked answers or commentary.
+The compiler selects images from the [approved public assets](../../docs/public-crops-gcs.md#storage-coverage-vs-approved-public-website-build) for `notes/js/practice-images.json`. Every approved publisher question and answer scan carries manifest `practice_rows` display bounds, which also qualify answer scans for **Check answer**.
+All 46 publisher banks are deployed. Four catalog items have no approved Practice scan: Book 5 `PHY15013104` has no catalog crop; Book 1 `PHY11023109` has a corrupt overlapping scan; and Book 2 `PHY12031101` and `PHY12103109` are withheld until their incomplete source diagrams are restored. For DSE, the compiler prefers question-bank images and uses lesson images when needed.
+Category pages follow the protected-text rules even when images fail to load. They do not show item IDs or fall back to catalog previews, worked-answer text or commentary.
 For Paper 1 multiple choice, `dse_mc.json` reserves `correctOption` and `percentage` for official results from 2012–2025.
 The question bank reads those fields and ignores `derivedOption`. Keep `correctOption` null when no official key exists.
 For papers without official keys, `derivedOption` requires agreement between the answer store and an existing public lesson quiz.

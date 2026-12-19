@@ -5,7 +5,7 @@ const root = document.querySelector('[data-practice-book]');
 const notesURL = new URL('../', import.meta.url);
 const byId = id => root.querySelector(`#practice-${id}`);
 const pageSize = 20;
-let records = [], type = '', imagesOnly = false;
+let records = [], type = '', imagesOnly = false, publisherImages = false;
 
 async function load(path) {
   const response = await fetch(new URL(path, notesURL));
@@ -22,27 +22,43 @@ function marking(answer) {
   if (Number.isFinite(answer.percentage)) box.append(element('p', '', `Correct responses: ${answer.percentage}%`));
   return box;
 }
-// First safe row in each published image size. Three headers span a page
-// break, and one reading question has an extra symbol below the tags.
-const publisherTopByWidth = { 1191: 60, 900: 46 };
-const publisherTopById = { PHY15011131: 421, PHY15012108: 406, PHY15022109: 417, PHY15024101: 75 };
-function publisherQuestion(img, id) {
-  const top = publisherTopById[id] ?? publisherTopByWidth[img.naturalWidth];
-  if (!top || top >= img.naturalHeight) return null;
+function publisherScan(img, rows) {
+  const { naturalWidth: width, naturalHeight: height } = img;
+  if (!Array.isArray(rows) || !rows.length || rows.some((row, i) =>
+    !Number.isInteger(row) || row <= (rows[i - 1] ?? 0) || row > height || (i % 2 === 0 && row === height))) return null;
+  const strips = [];
+  for (let i = 0; i < rows.length; i += 2) strips.push([rows[i], (rows[i + 1] ?? height) - rows[i]]);
   const canvas = element('canvas');
-  canvas.width = img.naturalWidth;
-  canvas.height = img.naturalHeight - top;
+  canvas.width = width;
+  canvas.height = strips.reduce((sum, [, size]) => sum + size, 0);
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', img.alt);
   const context = canvas.getContext('2d');
   if (!context) return null;
-  context.drawImage(img, 0, -top);
+  let y = 0;
+  for (const [top, size] of strips) {
+    context.drawImage(img, 0, top, width, size, 0, y, width, size);
+    y += size;
+  }
   return canvas;
 }
 function marks(item) {
   return item.marks ? `${item.marks} ${item.marks === 1 ? 'mark' : 'marks'}` : '';
 }
-function card({ item, source, title, image }) {
+function answerDetails(scan, alt) {
+  const details = element('details', 'practice-answer');
+  const img = element('img');
+  img.alt = `${alt} · Answer`;
+  img.loading = 'lazy';
+  img.style.visibility = 'hidden';
+  const unavailable = () => element('p', 'practice-unavailable', 'Answer image unavailable.');
+  img.addEventListener('load', () => img.replaceWith(publisherScan(img, scan.rows) ?? unavailable()));
+  img.addEventListener('error', () => img.replaceWith(unavailable()));
+  details.append(element('summary', '', 'Check answer'), img);
+  img.src = new URL(scan.path, notesURL).href;
+  return details;
+}
+function card({ item, source, title, image, rows, answerScan }) {
   const article = element('article', 'practice-card');
   article.dataset.source = source;
   const head = element('div', 'practice-card-head');
@@ -51,7 +67,7 @@ function card({ item, source, title, image }) {
   article.append(head, element('p', 'practice-meta', [CATEGORIES[item.type], marks(item), ...topics].filter(Boolean).join(' · ')));
   const unavailable = () => element('p', 'practice-unavailable', 'Question image unavailable.');
   if (!image) {
-    article.append(source === 'qb' && root.dataset.practiceBook !== 'book5' ? element('p', 'practice-index', 'Index only') : unavailable());
+    article.append(source === 'qb' && !publisherImages ? element('p', 'practice-index', 'Index only') : unavailable());
     return article;
   }
   const body = element('div', 'practice-images');
@@ -60,7 +76,11 @@ function card({ item, source, title, image }) {
   img.loading = 'lazy';
   if (source === 'qb') {
     img.style.visibility = 'hidden';
-    img.addEventListener('load', () => img.replaceWith(publisherQuestion(img, item.id) ?? unavailable()));
+    img.addEventListener('load', () => {
+      const scan = publisherScan(img, rows);
+      if (scan) img.replaceWith(scan);
+      else body.replaceWith(unavailable());
+    });
   }
   img.addEventListener('error', () => body.replaceWith(unavailable()));
   body.append(img);
@@ -69,6 +89,8 @@ function card({ item, source, title, image }) {
     answer.hidden = true;
     img.addEventListener('load', () => { answer.hidden = false; });
     body.append(answer);
+  } else if (answerScan) {
+    body.append(answerDetails(answerScan, img.alt));
   }
   img.src = new URL(image, notesURL).href;
   article.append(body);
@@ -120,7 +142,7 @@ function render(matches) {
     list.replaceChildren(empty);
     return;
   }
-  if (matches.every(r => r.source === 'qb' && !r.image) && root.dataset.practiceBook !== 'book5') {
+  if (!publisherImages && matches.every(r => r.source === 'qb')) {
     const groups = new Map();
     for (const record of matches) {
       const key = record.item.bank;
@@ -167,7 +189,7 @@ function update() {
     const items = category ? available.filter(record => record.item.type === category) : available;
     const images = items.filter(r => r.image).length;
     tile.querySelector('span').textContent = items.length.toLocaleString('en-US');
-    const indexOnly = root.dataset.practiceBook !== 'book5' && items.every(r => r.source === 'qb');
+    const indexOnly = !publisherImages && items.every(r => r.source === 'qb');
     tile.querySelector('small').textContent = !items.length ? 'No matches' : indexOnly ? 'Index only' : `${images} with images`;
     tile.setAttribute('aria-pressed', String(category === type));
   }
@@ -230,15 +252,15 @@ async function init() {
     const book = root.dataset.practiceBook;
     const hasTopics = BOOK_PRACTICE[book].sections.length > 0;
     const [index, images, mc, lq, sections] = await Promise.all([
-      load('qb/data/qb_full_index.json'), hasTopics ? load('js/practice-images.json') : { qb: {}, dse: {} },
+      load('qb/data/qb_full_index.json'), load('js/practice-images.json'),
       hasTopics ? load('qb/data/dse_mc.json') : { items: [] }, hasTopics ? load('qb/data/dse_lq.json') : { items: [] },
       hasTopics ? load('qb/data/dse_sections.json') : { sections: [] },
     ]);
     records = recordsForBook(practiceRecords({ index, images, mc, lq }), book);
     setupFilters(sections);
     const dseCount = records.filter(record => record.source === 'dse').length;
-    const indexOnly = !records.some(record => record.source === 'qb' && record.image);
-    const publisher = `${records.length - dseCount} publisher questions${indexOnly ? ' (index only)' : ''}`;
+    publisherImages = records.some(record => record.source === 'qb' && record.image);
+    const publisher = `${records.length - dseCount} publisher questions${publisherImages ? '' : ' (index only)'}`;
     byId('status').textContent = dseCount ? `${dseCount} DSE questions · ${publisher}` : publisher;
     byId('tools').hidden = false;
     update();
