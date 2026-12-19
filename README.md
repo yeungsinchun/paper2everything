@@ -13,9 +13,9 @@ Choose **Books** to switch between core books and electives. Use the contents li
 Enable JavaScript to browse questions.
 Each category shows its total and image coverage. Choose a type, then use **Filters** to narrow the results or search.
 Books 1–5 mix publisher and DSE questions. Choose a DSE topic or paper to see only DSE questions.
-Books 2 and 5 show [approved publisher question scans](docs/public-crops-gcs.md#paper-1-and-publisher-inventory-assets).
-For publisher-only results in the other books, expand a chapter by subject to compare question types, difficulty and marks.
-Books 6–9 show this index separately from **Paper 2**, **Reviewed sets** and the [elective lesson quizzes](docs/elective-exam-practice.md).
+Every book shows approved publisher question scans for the publisher banks in the public manifest. Each publisher card with an available answer scan has **Check answer**.
+Four publisher questions stay unavailable: Book 5 `PHY15013104` has no catalog crop, Book 1 `PHY11023109` has an unreadable overlapping scan, and Book 2 `PHY12031101` and `PHY12103109` have source diagrams missing labels. The public manifest records the latter three under `excluded_inventory.incomplete_qb_crops`.
+Books 6–9 show publisher practice separately from **Paper 2**, **Reviewed sets** and the [elective lesson quizzes](docs/elective-exam-practice.md).
 
 Search matches every whole word you enter across category, source, chapter, paper, question number and topic labels.
 It ignores case and treats punctuation as word breaks. It does not guess spellings or match partial words.
@@ -24,7 +24,7 @@ For example, `chapter 1` excludes chapter 10, and `Q1` excludes Q10.
 **With images** limits results to entries with approved image paths. **Catalog images** counts these entries even if an image fails to load.
 **Index only** means no image is published in this view. A missing or failed scan says **Question image unavailable**.
 
-On Book 2 publisher cards, select **Check answer** to open the approved answer scan.
+On publisher cards, select **Check answer** to open the approved answer scan.
 On DSE multiple-choice cards, select **Check option** when available.
 **Correct option** identifies an official answer. **Derived option (not official)** identifies a model’s answer that the general question bank omits.
 
@@ -80,7 +80,7 @@ paper2everything/
 
 **Preview the notes** (no install for text and navigation).
 To enable chapter downloads locally, [build both editions](paper2notes/print/README.md) after generating the pages. The practice exports are separate.
-Follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview) for past papers across all books and approved publisher images in Books 2 and 5–9.
+Follow the [local crop preview instructions](docs/public-crops-gcs.md#local-developer-preview) for past papers across all books and approved publisher images in every book.
 
 ```bash
 node paper2notes/scripts/build-books.mjs

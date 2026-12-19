@@ -52,19 +52,27 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   const { manifest } = loadManifest(resolveManifestPath(REPO_ROOT));
   assert.equal(manifest.gcs.project_id, "paper2notes-site");
   assert.equal(manifest.gcs.bucket, "p2e-derived-152505675251");
-  assert.equal(manifest.summary.deduplicated_paths, 10);
+  assert.equal(manifest.summary.deduplicated_paths, 35);
   assert.equal(manifest.summary.by_category["dse-compiled-pdf"].paths, 46);
   assert.equal(manifest.summary.by_category["dse-mc-crop"].paths, 250);
   assert.equal(manifest.summary.by_category["dse-lq-crop"].paths, 151);
   assert.equal(manifest.summary.by_category["qb-dse-mc-crop"].paths, 537);
   assert.equal(manifest.summary.by_category["qb-dse-lq-crop"].paths, 170);
   assert.equal(manifest.summary.by_category["qb-dse-lq-ans-crop"].paths, 122);
-  // Public scan approval covers Book 2 and the existing Book 5 selection, not staging as a whole.
+  // Public scan approval covers every publisher bank, with three items withheld.
   const publisherCrops = manifest.assets.filter(a => a.category === 'qb-publisher-crop');
   const motionCrops = publisherCrops.filter(a => a.source_identity.book === '2');
-  assert.equal(motionCrops.length, 1746);
-  assert.equal(publisherCrops.length - motionCrops.length, 490);
-  assert.ok(!publisherCrops.some(a => a.source_identity.item_id === 'PHY15013104'));
+  assert.equal(motionCrops.length, 1742);
+  assert.equal(publisherCrops.length - motionCrops.length, 5944);
+  assert.equal(publisherCrops.length, 7686);
+  const withheld = new Set(['PHY11023109', 'PHY12031101', 'PHY12103109', 'PHY15013104']);
+  assert.ok(!publisherCrops.some(a => withheld.has(a.source_identity.item_id)));
+  assert.deepEqual(manifest.excluded_inventory.incomplete_qb_crops.items, ['PHY11023109', 'PHY12031101', 'PHY12103109']);
+  for (const a of publisherCrops) {
+    assert.ok(Array.isArray(a.practice_rows) && a.practice_rows.length > 0, a.path);
+    assert.ok(a.practice_rows.every((row, i) => Number.isInteger(row) && row > 0 && row > (a.practice_rows[i - 1] ?? 0)), a.path);
+    assert.ok(a.consumers.includes('book-practice'), a.path);
+  }
 
   // Never include private originals, unpublished staging, or QB originals in public assets[]
   for (const a of manifest.assets) {
@@ -82,12 +90,18 @@ test("tracked manifest validates cleanly, separates categories, excludes private
 
   const coverage = manifest.storage_coverage.qb_books;
   const approvedBanks = [...new Set(publisherCrops.map(a => a.source_identity.qb_bank))].sort();
-  assert.deepEqual(approvedBanks, [...Array.from({ length: 10 }, (_, i) => `QB_${201 + i}`), 'QB_501', 'QB_502', 'QB_503']);
+  const banks = JSON.parse(readFileSync(join(PAPER2NOTES_ROOT, 'notes/qb/data/qb_banks.json'), 'utf8')).banks.map(bank => bank.bank).sort();
+  assert.deepEqual(approvedBanks, banks);
   assert.equal(coverage.total_banks_in_storage, 46);
   assert.equal(coverage.total_files_in_storage, 7692);
   assert.deepEqual(coverage.published_in_website_build_banks, approvedBanks);
+  assert.equal(coverage.published_in_website_build_files, 7686);
   assert.equal(coverage.unpublished_in_website_build_banks, coverage.total_banks_in_storage - approvedBanks.length);
   assert.equal(coverage.unpublished_in_website_build_files, coverage.total_files_in_storage - publisherCrops.length);
+  assert.equal(coverage.unpublished_in_website_build_files, 6);
+  assert.equal(manifest.excluded_inventory.incomplete_qb_crops.files, 6);
+  assert.equal(manifest.excluded_inventory.unpublished_qb_staging.staging_only_unique_hashes, 1581);
+  assert.equal(manifest.excluded_inventory.unpublished_qb_staging.hashes_shared_with_public_manifest, 7448);
 
   // Excluded inventory records zero QB originals and preserves private PDFs / staging
   assert.equal(manifest.excluded_inventory.qb_originals.tracked_paths, 0);

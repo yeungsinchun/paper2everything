@@ -1,6 +1,6 @@
 # Public Crops Delivery via GCS (Cloud Run Build-Time Baking)
 
-The build fetches approved HKDSE scans, compiled section PDFs and publisher images for Books 2 and 5–9 from the private derived bucket in `paper2notes-site`. It verifies each file against the SHA-256 manifest before building the static nginx image.
+The build fetches approved HKDSE scans, compiled section PDFs and publisher images for Books 1–9 from the private derived bucket in `paper2notes-site`. It verifies each file against the SHA-256 manifest before building the static nginx image.
 
 ## Storage Model and Access Boundary
 
@@ -22,7 +22,7 @@ No live IAM change, separate managed folder, bucket modification, cloud deletion
 See `storage_coverage` in the [manifest](../paper2notes/assets/public-crops.manifest.json) for private and public object counts.
 Run `node paper2notes/scripts/build/fetch-public-crops.mjs --check-manifest` for the combined path, object and byte totals.
 
-- `assets[]` and its `summary` describe the published Paper 1, Book 2 and Book 5 selection below.
+- `assets[]` and its `summary` describe the published Paper 1 and publisher selections below.
 - `planned_electives.items[]` supplies the approved Paper 2 question and context PNGs under `notes/dse/p2/`.
 - `elective_publisher[]` lists the approved WebPs under `notes/practice/electives/crops/`: questions, long-question answers and a supplement. `publisherDelivery` checks each path and hash against the [reviewed selection](elective-exam-practice.md#where-to-edit). The [inventory checks](../paper2notes/scripts/public-crops.test.mjs) pin the file count and total bytes. This selection does not authorize any staging files.
 
@@ -35,13 +35,13 @@ Each entry must pin `gcs_generation` as a positive decimal string.
 Paths with the same SHA-256 must agree on generation, size and MD5.
 The build downloads shared files once but keeps each URL, including the [2025 Paper 1B answers](../paper2db/README.md#tests) for Q3/Q4 and Q7/Q8.
 
-The question bank resolves Paper 1 and Book 5 crop paths relative to `/qb/`.
+The question bank resolves Paper 1 and publisher crop paths relative to `/qb/`.
 For `notes/qb/data/electives.json` only, it resolves image paths from the site root.
 The verifier matches each elective publisher path to its question and role.
 
-[In-book practice](../paper2notes/layout/README.md#in-book-practice) uses approved question scans from Books 2 and 5 in `assets[]`.
-The Book 2 release covers 873 question and 873 answer PNGs in `QB_201–210`; it does not change the separate Browse scans catalog. The manifest's `practice_rows` records the visible row ranges as inclusive starts and exclusive ends. A final unpaired start continues to the bottom of the scan. Several scans have more than one range to omit publisher tags repeated at page breaks. The asset URLs serve the original approved PNGs.
-A publisher entry in the public index does not authorize publication of its images.
+[In-book practice](../paper2notes/layout/README.md#in-book-practice) shows approved publisher question and answer scans across all 46 banks in `assets[]`, with Book 5 retaining its existing WebP/PNG selection. The change does not alter the separate Browse scans catalog or the published DSE crops.
+The manifest's `practice_rows` records each scan's visible row ranges as inclusive starts and exclusive ends. A final unpaired start continues to the bottom of the scan. Several scans have more than one range to omit publisher tags repeated at page breaks. The asset URLs serve the original approved crops.
+Four catalog items have no approved Practice scan: Book 5 `PHY15013104` has no catalog crop; Book 1 `PHY11023109` is withheld because overlapping printed lines and internal tags make its question scan unreadable; and Book 2 `PHY12031101` and `PHY12103109` are withheld because their source diagrams omit labels required to answer the questions. The withheld files remain in private storage and are recorded under `excluded_inventory.incomplete_qb_crops`. A publisher entry in the public index does not by itself authorize publication of its images.
 
 ### Private Additions After the Migration Snapshot (2026-12-11 UTC)
 
@@ -54,23 +54,23 @@ Each added object was created create-only and verified by full generation-pinned
 
 ### Complete QB banks in storage (excluding the separate reviewed WebP subset)
 
-The table covers complete banks only: all **46 QB banks** (7,694 PNG files: 3,847 question + 3,847 answer crops, 266.51 MB) are verified in `p2e-derived-152505675251`. The site publishes the approved banks for Books 2 and 5 and only the separately approved `elective_publisher[]` selection for Books 6–9. The other banks' staging PNGs remain private and back no published page or build input.
+The table covers complete banks only: all **46 QB banks** (7,694 PNG files: 3,847 question + 3,847 answer crops, 266.51 MB) are verified in `p2e-derived-152505675251`. The site publishes approved scans for all 46 banks across Books 1–9, with the separately approved `elective_publisher[]` selection for the Paper 2 electives (E01–E04). The two private Book 5 PNGs for `PHY15013104`, the corrupt Book 1 `PHY11023109` pair, and two incomplete Book 2 questions remain private and back no published page or build input.
 
 | Book | Banks | Stored files (Q + Ans) | Stored size | Published in website build? |
 |---|---:|---:|---:|---|
-| Book 1 (`QB_101–105`) | 5 | 820 (410 + 410) | 31.14 MB | No (storage only) |
-| Book 2 (`QB_201–210`) | 10 | 1,746 (873 + 873) | 60.06 MB | Yes (1,746 PNGs) |
-| Book 3A (`QB_3A01–3A03`) | 3 | 610 (305 + 305) | 25.07 MB | No (storage only) |
-| Book 3B (`QB_3B04–3B07`) | 4 | 800 (400 + 400) | 28.11 MB | No (storage only) |
-| Book 4 (`QB_401–408`) | 8 | 1,524 (762 + 762) | 52.66 MB | No (storage only) |
+| Book 1 (`QB_101–105`) | 5 | 820 (410 + 410) | 31.14 MB | Yes (818 PNGs; 2 files withheld: `PHY11023109`) |
+| Book 2 (`QB_201–210`) | 10 | 1,746 (873 + 873) | 60.06 MB | Yes (1,742 PNGs; 4 files withheld: `PHY12031101`, `PHY12103109`) |
+| Book 3A (`QB_3A01–3A03`) | 3 | 610 (305 + 305) | 25.07 MB | Yes (610 PNGs) |
+| Book 3B (`QB_3B04–3B07`) | 4 | 800 (400 + 400) | 28.11 MB | Yes (800 PNGs) |
+| Book 4 (`QB_401–408`) | 8 | 1,524 (762 + 762) | 52.66 MB | Yes (1,524 PNGs) |
 | **Book 5 (`QB_501–503`)** | **3** | **492 (246 + 246)** | **14.94 MB** (14.85 MB WebP/PNG published) | **Yes (`QB_501`, `QB_502`, `QB_503`; 490 of 492 files published)** |
-| Book E1 (`QB_E101–E103`) | 3 | 414 (207 + 207) | 12.28 MB | No (storage only) |
-| Book E2 (`QB_E201–E203`) | 3 | 498 (249 + 249) | 16.29 MB | No (storage only) |
-| Book E3 (`QB_E301–E304`) | 4 | 414 (207 + 207) | 13.77 MB | No (storage only) |
-| Book E4 (`QB_E401–E403`) | 3 | 376 (188 + 188) | 12.19 MB | No (storage only) |
-| **Total** | **46** | **7,694 (3,847 + 3,847)** | **266.51 MB** | **13 of 46 banks published (2,236 files)** |
+| Book E1 (`QB_E101–E103`) | 3 | 414 (207 + 207) | 12.28 MB | Yes (414 PNGs) |
+| Book E2 (`QB_E201–E203`) | 3 | 498 (249 + 249) | 16.29 MB | Yes (498 PNGs) |
+| Book E3 (`QB_E301–E304`) | 4 | 414 (207 + 207) | 13.77 MB | Yes (414 PNGs) |
+| Book E4 (`QB_E401–E403`) | 3 | 376 (188 + 188) | 12.19 MB | Yes (376 PNGs) |
+| **Total** | **46** | **7,694 (3,847 + 3,847)** | **266.51 MB** | **46 of 46 banks published (7,686 of 7,694 stored files)** |
 
-The table counts the current bucket contents. The manifest's `storage_coverage.qb_books` records the same inventory at its migration snapshot (7,692 files, 266,276,134 bytes), which the two private `PHY15013104` crops do not update.
+The table counts the current bucket contents. The manifest's `storage_coverage.qb_books` records the same inventory at its migration snapshot (7,692 files, 266,276,134 bytes), which the two private `PHY15013104` crops do not update. The manifest publishes 7,686 of those 7,692 files; the six omitted files are the question and answer PNGs for the corrupt Book 1 scan and the two incomplete Book 2 diagrams recorded in `excluded_inventory.incomplete_qb_crops`.
 
 ### Format and Duplicate Preservation
 
@@ -85,7 +85,8 @@ No excluded asset is placed in `assets[]`, baked into the Cloud Run image, or de
 |---|---|---:|---|---|
 | Publisher QB originals | `paper2db/qb/`, `paper2db/qb-pdf/` (gitignored) | 0 tracked, 0 in GCS | None | Already absent from Git and GCS; keep local-only. |
 | Private source originals (DSE exam PDFs and Book 5 `_source` PNGs) | `paper2db/paper/{ans,lq,mc,performance}/*.pdf` (63), `paper2notes/notes/_source/book5-ch0{1,2}/images/*.png` (54) — gitignored | 117 files (117 unique) | `p2e-originals-152505675251` | Removed from Git and restored on demand via `paper2db/scripts/fetch_private_originals.py` from `paper2db/metadata/private-originals.manifest.json`. Bucket is versioned with no `paper2notes-deployer` access; never add to `public-crops.manifest.json` or bake into the public image. |
-| QB / DSE staging | `paper2db/qb-web-ui-staging/**` | 9,498 binary paths (9,103 unique: 2,023 shared with public build, 7,080 storage-only) | `p2e-derived-152505675251` | Preserved in the private derived bucket. A read-only comparison verified object names, byte lengths and MD5 for the removed Git crops. See [local crop staging](../paper2db/README.md#local-crop-staging) for catalog retention and fetching. Only explicitly approved scans enter the website manifest. No objects are deleted. |
+| QB / DSE staging | `paper2db/qb-web-ui-staging/**` | 9,424 tracked paths (9,029 unique: 7,450 shared with public build, 1,579 storage-only) | `p2e-derived-152505675251` | Preserved in the private derived bucket. A read-only comparison verified object names, byte lengths and MD5 for the removed Git crops. See [local crop staging](../paper2db/README.md#local-crop-staging) for catalog retention and fetching. Only explicitly approved scans enter the website manifest. No objects are deleted. |
+| Incomplete or corrupt publisher scans | `paper2db/qb-web-ui-staging/qb/crops/PHY11023109{,.ans}.png`, `PHY12031101{,.ans}.png`, `PHY12103109{,.ans}.png` | 6 files (6 unique hashes) | `p2e-derived-152505675251` | Preserved in private storage; withheld from the public manifest and Practice until source restoration supplies readable scans and the missing diagram labels. No objects are deleted. |
 
 ## Paper 2 Electives (E01–E04) Delivery Contract
 

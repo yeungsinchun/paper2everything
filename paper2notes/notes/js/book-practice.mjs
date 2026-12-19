@@ -22,10 +22,6 @@ function marking(answer) {
   if (Number.isFinite(answer.percentage)) box.append(element('p', '', `Correct responses: ${answer.percentage}%`));
   return box;
 }
-// Book 5 predates the manifest's per-scan bounds. Its split headers and
-// one reading question need exceptions to the common header sizes.
-const publisherTopByWidth = { 1191: 60, 900: 46 };
-const publisherTopById = { PHY15011131: 421, PHY15012108: 406, PHY15022109: 417, PHY15024101: 75 };
 function publisherScan(img, rows) {
   const { naturalWidth: width, naturalHeight: height } = img;
   if (!Array.isArray(rows) || !rows.length || rows.some((row, i) =>
@@ -81,8 +77,7 @@ function card({ item, source, title, image, rows, answerScan }) {
   if (source === 'qb') {
     img.style.visibility = 'hidden';
     img.addEventListener('load', () => {
-      const bounds = rows ?? (item.book === '5' ? [publisherTopById[item.id] ?? publisherTopByWidth[img.naturalWidth]] : []);
-      const scan = publisherScan(img, bounds);
+      const scan = publisherScan(img, rows);
       if (scan) img.replaceWith(scan);
       else body.replaceWith(unavailable());
     });
@@ -257,7 +252,7 @@ async function init() {
     const book = root.dataset.practiceBook;
     const hasTopics = BOOK_PRACTICE[book].sections.length > 0;
     const [index, images, mc, lq, sections] = await Promise.all([
-      load('qb/data/qb_full_index.json'), hasTopics ? load('js/practice-images.json') : { qb: {}, dse: {} },
+      load('qb/data/qb_full_index.json'), load('js/practice-images.json'),
       hasTopics ? load('qb/data/dse_mc.json') : { items: [] }, hasTopics ? load('qb/data/dse_lq.json') : { items: [] },
       hasTopics ? load('qb/data/dse_sections.json') : { sections: [] },
     ]);

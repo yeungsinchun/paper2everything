@@ -241,8 +241,8 @@ See [local preview](../../docs/public-crops-gcs.md#local-developer-preview) for 
 
 The browser reads publisher metadata from `notes/qb/data/qb_full_index.json`, not the full questions or solutions.
 For books with DSE sections it also reads `dse_mc.json`, `dse_lq.json` and `dse_sections.json` from the same directory.
-The compiler selects images from the [approved public assets](../../docs/public-crops-gcs.md#storage-coverage-vs-approved-public-website-build) for `notes/js/practice-images.json`. It includes publisher answer scans only when the manifest supplies display bounds.
-Only deployed publisher banks qualify. For DSE, the compiler prefers question-bank images and uses lesson images when needed.
+The compiler selects images from the [approved public assets](../../docs/public-crops-gcs.md#storage-coverage-vs-approved-public-website-build) for `notes/js/practice-images.json`. Every approved publisher question and answer scan carries manifest `practice_rows` display bounds, which also qualify answer scans for **Check answer**.
+All 46 publisher banks are deployed. Four catalog items have no approved Practice scan: Book 5 `PHY15013104` has no catalog crop; Book 1 `PHY11023109` has a corrupt overlapping scan; and Book 2 `PHY12031101` and `PHY12103109` are withheld until their incomplete source diagrams are restored. For DSE, the compiler prefers question-bank images and uses lesson images when needed.
 Category pages follow the protected-text rules even when images fail to load. They do not show item IDs or fall back to catalog previews, worked-answer text or commentary.
 For Paper 1 multiple choice, `dse_mc.json` reserves `correctOption` and `percentage` for official results from 2012–2025.
 The question bank reads those fields and ignores `derivedOption`. Keep `correctOption` null when no official key exists.
