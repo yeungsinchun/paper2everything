@@ -9,5 +9,5 @@
    the shared sheet anchors labels by their top edge. */
 .stage .hud-label { transform: translate(-50%, -50%); }
 
-/* Each section's page title already names the idea; its numbered heading still serves print. */
+/* The page title already names the idea; the numbered heading remains in the source for the audit bundle. */
 .p2n-page-frame--section > .idea > header:first-child { display: none; }
