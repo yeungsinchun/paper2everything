@@ -39,7 +39,7 @@ For an `overview` or `map`, leave `head` and `scripts` empty. Write JSON in `con
 - Set `heading` and optionally `context` (such as a syllabus number) or `note`. Only a chapter map can include an `intro`; the book overview goes straight to the chapter cards.
 - Key `entries` by the existing relative destination, for example `ch01-a-cosmic-journey/index.html` or `1-1.html`.
   Each entry has a `title` and optional `description`. Overview entries also require `icon` and can include a `tag` such as `Extension`.
-- Include `summary.html` with title `Summary` on every map. Use plain text, escaping TeX backslashes for JSON. The compiler loads KaTeX only for math.
+- Include `summary.html` with title `Summary` on every map except Book 2, whose chapters do not have standalone summaries. The compiler puts any Summary card last. Use plain text, escaping TeX backslashes for JSON. The compiler loads KaTeX only for math.
 
 The same inventory that powers the path picker supplies the order, links and displayed numbers. Missing or extra destinations fail the build.
 `contentsTile` renders each entry. Overviews put the two PDF icons on each chapter. The final **Practice** tile links to that book’s [Question Bank](#in-book-practice) without adding a chapter number, downloads or a lesson route.

@@ -61,6 +61,9 @@ class ChapterEditions(unittest.TestCase):
             self.assertNotIn('Quantity Working', plain)
             self.assertEqual(re.findall(r'\bQ(\d+) ([A-D])\b', key), [('1', 'B'), ('2', 'C'), ('3', 'B'), ('4', 'B')])
             second = output / (SECOND.replace('/', '-') + '.pdf')
+            second_keyed = output / (second.stem + '-with-key.pdf')
+            for file in (second, second_keyed):
+                self.assertEqual(read(file)[0].count('Constant acceleration equations'), 1, file.name)
             other = second.read_bytes()
             self.assertNotEqual(other, notes.read_bytes())
             self.assertEqual(publish(site, output, cache)['reused'], 2)

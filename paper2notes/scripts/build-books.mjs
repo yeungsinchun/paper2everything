@@ -118,8 +118,14 @@ export function validateChapterPresentation(page) {
       throw new Error(`${page.route}: invalid contents entry ${key}`);
     }
   }
-  if (page.type === 'map' && Object.hasOwn(data.entries, 'summary.html') && data.entries['summary.html'].title !== 'Summary') {
-    throw new Error(`${page.route}: Summary entry must be titled Summary`);
+  if (page.type === 'map') {
+    const hasSummary = Object.hasOwn(data.entries, 'summary.html');
+    if (!hasSummary && !page.route.startsWith('book2/')) {
+      throw new Error(`${page.route}: chapter map requires a Summary entry`);
+    }
+    if (hasSummary && data.entries['summary.html'].title !== 'Summary') {
+      throw new Error(`${page.route}: Summary entry must be titled Summary`);
+    }
   }
   return data;
 }
@@ -296,7 +302,7 @@ function legacyRedirect(pages, children) {
     }
   }
   if (!Object.keys(moved).length) return '';
-  return `<script>const id=location.hash.slice(1);const moved=${JSON.stringify(moved)};if(/^[A-Za-z0-9_-]+$/.test(id)&&Object.hasOwn(moved,id))location.replace(moved[id]+"#"+id);</script>`;
+  return `<script>(()=>{const moved=${JSON.stringify(moved)};function redirect(){const id=location.hash.slice(1);if(Object.hasOwn(moved,id))location.replace(moved[id]+"#"+id);}addEventListener("hashchange",redirect);redirect();})();</script>`;
 }
 const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">';
 function renderContents(page, { contents, navigation, books, pages }, book, root) {

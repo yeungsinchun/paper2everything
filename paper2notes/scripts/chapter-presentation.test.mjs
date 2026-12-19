@@ -63,6 +63,16 @@ test('book overview data rejects a chapter introduction', () => {
   assert.throws(() => validateChapterPresentation({ ...overview, content }), /invalid contents parameters/);
 });
 
+test('a map without Summary is accepted only for Book 2', () => {
+  const book2 = pages.find(p => p.route === 'book2/ch02-velocity-and-acceleration/index.html');
+  assert.doesNotThrow(() => validateChapterPresentation(book2));
+  const book4 = pages.find(p => p.route === 'book4/ch01-electrostatics/index.html');
+  const { 'summary.html': summary, ...entries } = book4.contents.entries;
+  assert.equal(summary.title, 'Summary');
+  const content = JSON.stringify({ ...book4.contents, entries });
+  assert.throws(() => validateChapterPresentation({ ...book4, content }), /requires a Summary/);
+});
+
 test('the same source validation accepts every core chapter map', () => {
   const core = pages.filter(p => /^book[1-5]\//.test(p.route) && p.type === 'map');
   assert.equal(core.length, 32);

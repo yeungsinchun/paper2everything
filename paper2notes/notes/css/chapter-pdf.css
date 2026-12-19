@@ -129,6 +129,15 @@
 }
 :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads svg { width: 17px; height: 17px; }
 :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads a:is(:hover, :focus-visible) { background: var(--brand-soft); }
+/* The floated lesson tools sit too close to the sticky header for a tip above them. */
+.p2n-page-frame > .page-tools .chapter-downloads { position: relative; }
+.p2n-page-frame > .page-tools .chapter-downloads a { position: static; }
+.p2n-page-frame > .page-tools .chapter-downloads .pdf-tip {
+  right: calc(100% + var(--space-2));
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
 @media (max-width: 719px) {
   .p2n-book-head .chapter-downloads { position: relative; }
   .p2n-book-head .chapter-downloads a { position: static; }

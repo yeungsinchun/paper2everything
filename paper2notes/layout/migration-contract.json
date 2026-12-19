@@ -1216,14 +1216,11 @@
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
-        "../../js/checks.js",
-        "../js/scene-motion.js",
-        "../../vendor/three/three.min.js",
-        "js/diagrams3d.js"
+        "../../js/checks.js"
       ],
-      "scriptsSha256": "5c2238280693344465df18abc9b0ef8bc0110ce989f054bad527f4f146103721",
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
       "normalizedContentSha256": "36ed3b10808c3c48b4ec36b3abaf086714cd82ecb2f5f106ef7a1fd317c8c824",
-      "normalizedScriptsSha256": "673eded6a1c5e79eb58333689d365910aea6c10706c78a66782c2433b6188bf3",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -1438,12 +1435,11 @@
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
-        "../../js/checks.js",
-        "../js/figure-motion.js"
+        "../../js/checks.js"
       ],
-      "scriptsSha256": "8862d24d6041da552ef3454b560af7dbecb10fee33e75600ee93a95d81f95011",
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
       "normalizedContentSha256": "0cbb92e7ad45629693cbb6ce36209e7004d48e0f60a88fbbf5a6bcf99d0c3640",
-      "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -1627,12 +1623,11 @@
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
-        "../../js/checks.js",
-        "../js/figure-motion.js"
+        "../../js/checks.js"
       ],
-      "scriptsSha256": "8862d24d6041da552ef3454b560af7dbecb10fee33e75600ee93a95d81f95011",
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
       "normalizedContentSha256": "06ca94ad08f3b7d00414d6b2079b6356ee73b2e88abfb9edf3f1f14fa7deb916",
-      "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -1894,12 +1889,11 @@
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
-        "../../js/checks.js",
-        "../js/figure-motion.js"
+        "../../js/checks.js"
       ],
-      "scriptsSha256": "8862d24d6041da552ef3454b560af7dbecb10fee33e75600ee93a95d81f95011",
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
       "normalizedContentSha256": "83a46ddbda88e75b414f1cf0eb8f79bcfddc7981d172c3a4ba19245f12d53f15",
-      "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -2074,12 +2068,11 @@
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
-        "../../js/checks.js",
-        "js/motion.js"
+        "../../js/checks.js"
       ],
-      "scriptsSha256": "a535c6c61a9910232889a648bd772808b87289c354ba2d7320d3beb0d2b4efd7",
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
       "normalizedContentSha256": "ecd7844433cac2db3e4a5f313dc9f65f85cb7ab650fd166bc19764f31cb9b111",
-      "normalizedScriptsSha256": "8bb3274fd52b1f9b19897db563cea01b4b651fde63696a219a37ecd4b98763fb",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -2250,13 +2243,11 @@
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
-        "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js"
+        "../../js/checks.js"
       ],
-      "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
       "normalizedContentSha256": "9bd97dc3b38b1664bf3f602f23fa2282e958e8ec94023b254f961442b04e2b86",
-      "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -2434,13 +2425,11 @@
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
-        "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js"
+        "../../js/checks.js"
       ],
-      "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
       "normalizedContentSha256": "b81e32b760c6679b1e1b8d5a73f779fdb1e2b74bbe1c71393f2401851368532a",
-      "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -2572,13 +2561,11 @@
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
-        "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js"
+        "../../js/checks.js"
       ],
-      "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
       "normalizedContentSha256": "737e0428abea0f19233473dabf17511964a5c1089dfcd3c1245ff80c2ea657fe",
-      "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -2812,13 +2799,11 @@
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
-        "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js"
+        "../../js/checks.js"
       ],
-      "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
       "normalizedContentSha256": "77deb3a787f6bb55d6615e5ae7c8071d57472687230882b7205f7462aa7f032e",
-      "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -2956,13 +2941,11 @@
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
-        "../../js/checks.js",
-        "../../vendor/three/three.min.js",
-        "../js/diagrams3d.js"
+        "../../js/checks.js"
       ],
-      "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
       "normalizedContentSha256": "112d7d5336c3e815f4840537b82e654d124f3dd27912b2563227632342498349",
-      "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
