@@ -36,7 +36,7 @@ Book 2 chapter indexes are maps. Each card opens a section page. The chapter goa
 
 For an `overview` or `map`, leave `head` and `scripts` empty. Write JSON in `content`:
 
-- Set `heading` and optionally `intro`, `context` (such as a syllabus number) or `note`.
+- Set `heading` and optionally `context` (such as a syllabus number) or `note`. Only a chapter map can include an `intro`; the book overview goes straight to the chapter cards.
 - Key `entries` by the existing relative destination, for example `ch01-a-cosmic-journey/index.html` or `1-1.html`.
   Each entry has a `title` and optional `description`. Overview entries also require `icon` and can include a `tag` such as `Extension`.
 - Include `summary.html` with title `Summary` on every map. Use plain text, escaping TeX backslashes for JSON. The compiler loads KaTeX only for math.

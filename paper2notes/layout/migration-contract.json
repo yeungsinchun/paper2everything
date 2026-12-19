@@ -1084,7 +1084,7 @@
     },
     "book1/index.html": {
       "type": "overview",
-      "contentSha256": "1c5e1f6d8b87ce9323eaa5e08d327712c4862cb3a714733ab33b9f810a15f72f",
+      "contentSha256": "3b499e413be3eb79adeb664ad50b0cdcde669a7a7aa60f93e1e3bdbdd0ca0b26",
       "ids": [],
       "links": [
         "ch01-temperature-and-heat-transfer/index.html",
@@ -1102,7 +1102,7 @@
         "../qb/book1.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "a794a59fba37f4ad0b960344508b51b092baa9eaa3610176a3bf7dd4c75b61b3",
+      "normalizedContentSha256": "0c27533d1d988bd57f44e8f2dfb72607d9d1435e185f93a03a90a32db9c695a8",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -5040,7 +5040,7 @@
     },
     "book3/index.html": {
       "type": "overview",
-      "contentSha256": "2f175c39c87a473b9eaa1e3212a664f0a07f842b2bff975bb15e9e4614e510d0",
+      "contentSha256": "aa11425f68a9958eaca1fb24e0caa181708eded87523c0150cd8e355414f2fed",
       "ids": [],
       "links": [
         "ch01-wave-motion/index.html",
@@ -5067,7 +5067,7 @@
         "../qb/book3.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "3a68f2749084bd4b7fc0d0960f856071bb9b97740ec4ef08bb6cb90c61f474a9",
+      "normalizedContentSha256": "e40bcb86f1b45c26c54ab55bec72f9e839af7c86335dc86e25377f47fbd26880",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -7562,7 +7562,7 @@
     },
     "book5/index.html": {
       "type": "overview",
-      "contentSha256": "c54d93c40b622fd04b78b9e733d110ac727e3bf71b60fd7db83285864ea46084",
+      "contentSha256": "1666c277c80689bbf884a550f0c7713bdcfbc881b93ed28dde34647eec0bcd90",
       "ids": [],
       "links": [
         "ch01-radiation-and-radioactivity/index.html",
@@ -7577,7 +7577,7 @@
         "../qb/book5.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "f95407b149a90db05268756d63620e39ddd8cb9504a9dc801386c26b7f3a28b4",
+      "normalizedContentSha256": "3163f1655f2154f7882d7660e8ddcbd163249687b121e38054bf865491c39a22",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -8225,7 +8225,7 @@
     },
     "book6/index.html": {
       "type": "overview",
-      "contentSha256": "876e18f14381f3ad1cab9cdd0121e012f8bf8eef666e78881de8e7b0f4ec3313",
+      "contentSha256": "63840029fdab9048668a5f8a767798e2c092c63b2f8fce1f0b33eece80d440d9",
       "ids": [],
       "links": [
         "ch01-a-cosmic-journey/index.html",
@@ -8244,7 +8244,7 @@
         "../qb/index.html?dse-topic=E01#dse"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "d6ae8a097fabf774af5480fdf7f643efb4c697afe77e8c22cb07fab3728fbabd",
+      "normalizedContentSha256": "e0d1ae6c3a62726e40af43a9ccac0c305c08b9fe6cb7e9826f77c51dac75454a",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -8917,7 +8917,7 @@
     },
     "book7/index.html": {
       "type": "overview",
-      "contentSha256": "d11d7c026bbcc948c5db1bb4597c41f3aeeb762fc340bcd34e5331a535877f9f",
+      "contentSha256": "c7d3c563f05614960eb079762db624b3f062990c4c6aea186f5a179383550154",
       "ids": [],
       "links": [
         "ch01-photoelectric-effect/index.html",
@@ -8933,7 +8933,7 @@
         "../qb/index.html?dse-topic=E02#dse"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "fbcf409320d63471a75e353b32236f892c3eff2d70cd0ff6a72eb4d92e1b5800",
+      "normalizedContentSha256": "eedd23ce18b6b2a24a986a46e31b54cdc13871b3dc61fbaf4eee5afee9bd553d",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -10454,7 +10454,7 @@
     },
     "book9/index.html": {
       "type": "overview",
-      "contentSha256": "d203303fdc3c6fca233658261574d708324f78325aa282dda3fea2b9fc9b848f",
+      "contentSha256": "fbd376c5138a895ded6ca08e370011a4bb56c2bd618f3e49de5c4354a19cfc17",
       "ids": [],
       "links": [
         "ch01-vision-and-hearing/index.html",
@@ -10470,7 +10470,7 @@
         "../qb/index.html?dse-topic=E04#dse"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "087690fc8ec0a73f721582c5416fd74a29f056a8c350c232e0ae3575e9b06fdf",
+      "normalizedContentSha256": "c5974e5444b8a02dc5bfd7d662e30157b6593181542a5bfc6f3eeed22595efe5",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",

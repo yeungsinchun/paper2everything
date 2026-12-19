@@ -53,6 +53,16 @@ test('real shared quiz sections and the lesson tool row remain valid and unchang
   }
 });
 
+// Book contents go straight to chapters; a chapter map can still introduce the lesson.
+test('book overview data rejects a chapter introduction', () => {
+  const chapter = pages.find(p => p.route === 'book2/ch02-velocity-and-acceleration/index.html');
+  const overview = pages.find(p => p.route === 'book2/index.html');
+  const { intro } = validateChapterPresentation(chapter);
+  assert.equal(intro, 'How fast, and how fast it changes.');
+  const content = JSON.stringify({ ...overview.contents, intro });
+  assert.throws(() => validateChapterPresentation({ ...overview, content }), /invalid contents parameters/);
+});
+
 test('the same source validation accepts every core chapter map', () => {
   const core = pages.filter(p => /^book[1-5]\//.test(p.route) && p.type === 'map');
   assert.equal(core.length, 32);

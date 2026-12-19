@@ -106,8 +106,9 @@ export function validateChapterPresentation(page) {
   const data = JSON.parse(page.content);
   const text = value => typeof value === 'string' && value.trim().length > 0;
   const record = value => value && typeof value === 'object' && !Array.isArray(value);
+  const copyFields = page.type === 'overview' ? ['heading', 'context', 'note'] : ['heading', 'intro', 'context', 'note'];
   if (!record(data) || !text(data.heading) || !record(data.entries) || Object.keys(data).some(key =>
-    key !== 'entries' && (!['heading', 'intro', 'context', 'note'].includes(key) || !text(data[key])))) {
+    key !== 'entries' && (!copyFields.includes(key) || !text(data[key])))) {
     throw new Error(`${page.route}: invalid contents parameters`);
   }
   const fields = page.type === 'overview' ? ['title', 'description', 'icon', 'tag'] : ['title', 'description'];
