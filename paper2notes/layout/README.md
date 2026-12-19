@@ -191,6 +191,7 @@ Every book route loads `css/chapter-pdf.css`. The compiler replaces the old sing
 On overviews, the plain page downloads notes only and the checked page adds a final key. Both sit beside the chapter link, which still sets the tile height.
 Maps, sections and summaries show two chapter PDF icons. On chapter maps, both icons share the title row at the upper right, including on phones. The edition name appears next to the control on hover or keyboard focus, and the accessible name still names the chapter and edition. The links work without JavaScript once the PDFs are built.
 Use `node --test paper2notes/scripts/chapter-pdf.test.mjs` to check the edition targets across all routes.
+With the [print build’s Python packages and Chromium](../print/README.md#local-build), run `python paper2notes/scripts/chapter-pdf-hover.browser.py` to check the painted bounds at both widths. The hovered edition takes precedence over a keyboard-focused one, even on another chapter card.
 Run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 on an overview, a chapter map and a lesson.
 The overview check measures icon placement and checks the Question Bank destination. On phones, the map check keeps the icons beside the title, and the lesson check opens and closes the topic fan and verifies its links.
 At 620px or below, tap the bottom-right list button, hover or use Enter. Choose a labelled topic to move to its section. Escape closes the fan.

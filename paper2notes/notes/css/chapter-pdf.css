@@ -44,13 +44,14 @@
   opacity: 0;
   visibility: hidden;
 }
+/* Tint the icon, not the larger hit area around it. */
 .chapter-downloads a:is(:hover, :focus-visible) {
-  background: var(--brand-soft);
+  color: var(--teal-900);
   border-color: var(--brand);
 }
 @media (hover: hover) and (pointer: fine) {
   .chapter-downloads a:hover .pdf-tip { opacity: 1; visibility: visible; }
-  .chapter-downloads:has(a:hover) a:not(:hover) .pdf-tip { opacity: 0; visibility: hidden; }
+  main:has(.chapter-downloads a:hover) .chapter-downloads a:not(:hover) .pdf-tip { opacity: 0; visibility: hidden; }
 }
 .chapter-downloads a:focus-visible .pdf-tip { opacity: 1; visibility: visible; }
 .chapter-downloads a:focus-visible {
@@ -110,10 +111,6 @@
   border: none;
   background: transparent;
 }
-.p2n-cc-wrap .chapter-downloads a:is(:hover, :focus-visible) {
-  color: var(--teal-900);
-  background: transparent;
-}
 .p2n-cc-wrap .chapter-downloads .pdf-tip { bottom: calc(100% + 2px); }
 /* Keep the pair together beside a heading or in the lesson's compact tool row. */
 :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads {
@@ -128,7 +125,6 @@
   background: transparent;
 }
 :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads svg { width: 17px; height: 17px; }
-:is(.p2n-page-frame, .p2n-book-head) .chapter-downloads a:is(:hover, :focus-visible) { background: var(--brand-soft); }
 /* The floated lesson tools sit too close to the sticky header for a tip above them. */
 .p2n-page-frame > .page-tools .chapter-downloads { position: relative; }
 .p2n-page-frame > .page-tools .chapter-downloads a { position: static; }
