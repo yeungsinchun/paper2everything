@@ -442,7 +442,7 @@
       "gas-summary-model",
       "gas-summary-traps"
     ],
-    "book2/ch01-position-and-displacement/index.html": [
+    "book2/ch01-position-and-displacement/distance-vs-displacement.html": [
       "ch--lo-1",
       "distance-vs-displacement",
       "distance-vs-displacement--check-1",
@@ -451,43 +451,63 @@
       "distance-vs-displacement--formula-1",
       "distance-vs-displacement--model-1",
       "distance-vs-displacement--table-1",
+      "trench-vis"
+    ],
+    "book2/ch01-position-and-displacement/graphs.html": [
       "graphs",
       "graphs--check-1",
       "graphs--explain-1",
       "graphs--fig-1",
       "graphs--table-1",
-      "peter-vis",
+      "st-graph-vis"
+    ],
+    "book2/ch01-position-and-displacement/index.html": [
+      "chapter-sections"
+    ],
+    "book2/ch01-position-and-displacement/quiz.html": [
       "quiz",
       "quiz--check-1",
-      "quiz--model-1",
+      "quiz--model-1"
+    ],
+    "book2/ch01-position-and-displacement/scalars-vectors.html": [
+      "peter-vis",
       "scalars-vectors",
       "scalars-vectors--check-1",
       "scalars-vectors--def-1",
       "scalars-vectors--fig-1",
       "scalars-vectors--fig-2",
       "scalars-vectors--model-1",
+      "vector-add-vis"
+    ],
+    "book2/ch01-position-and-displacement/vector-example.html": [
       "shirley-vis",
-      "st-graph-vis",
-      "trench-vis",
-      "vector-add-vis",
       "vector-example",
       "vector-example--check-1",
       "vector-example--explain-1",
       "vector-example--fig-1"
     ],
-    "book2/ch02-velocity-and-acceleration/index.html": [
-      "ch--lo-1",
+    "book2/ch02-velocity-and-acceleration/freefall-meas.html": [
+      "freefall-meas",
+      "freefall-meas--check-1",
+      "freefall-meas--fig-1",
+      "freefall-meas--model-1",
+      "g-vis",
+      "g-vis-force",
+      "g-vis-ink",
+      "g-vis-velocity"
+    ],
+    "book2/ch02-velocity-and-acceleration/freefall.html": [
       "freefall",
       "freefall--check-1",
       "freefall--def-1",
       "freefall--fig-1",
       "freefall--model-1",
-      "freefall-meas",
-      "freefall-meas--check-1",
-      "freefall-meas--fig-1",
-      "freefall-meas--model-1",
       "freefall-vis",
-      "g-vis",
+      "freefall-vis-force",
+      "freefall-vis-ink",
+      "freefall-vis-velocity"
+    ],
+    "book2/ch02-velocity-and-acceleration/graphs-detail.html": [
       "graphs-detail",
       "graphs-detail--check-1",
       "graphs-detail--explain-1",
@@ -496,10 +516,22 @@
       "graphs-detail--table-1",
       "graphs-detail--tf-1",
       "graphs-detail--tf-2",
-      "lo-heading",
+      "ticker-vis",
+      "ticker-vis-force",
+      "ticker-vis-ink",
+      "ticker-vis-velocity"
+    ],
+    "book2/ch02-velocity-and-acceleration/index.html": [
+      "chapter-sections"
+    ],
+    "book2/ch02-velocity-and-acceleration/quiz.html": [
       "quiz",
       "quiz--check-1",
-      "quiz--model-1",
+      "quiz--model-1"
+    ],
+    "book2/ch02-velocity-and-acceleration/speed-velocity.html": [
+      "ch--lo-1",
+      "lo-heading",
       "speed-velocity",
       "speed-velocity--check-1",
       "speed-velocity--def-1",
@@ -507,70 +539,126 @@
       "speed-velocity--fig-1",
       "speed-velocity--table-1",
       "st-vt-vis",
-      "ticker-vis",
+      "st-vt-vis-force",
+      "st-vt-vis-ink",
+      "st-vt-vis-velocity"
+    ],
+    "book2/ch02-velocity-and-acceleration/uam.html": [
       "uam",
       "uam--check-1",
       "uam--def-1",
       "uam--explain-1",
       "uam--fig-1",
       "uam--table-1",
-      "uam-vis"
+      "uam-vis",
+      "uam-vis-force",
+      "uam-vis-ink",
+      "uam-vis-velocity"
     ],
-    "book2/ch03-forces-and-newton-i/index.html": [
-      "add-vis",
-      "ch--lo-1",
+    "book2/ch03-forces-and-newton-i/friction-detail.html": [
       "friction-detail",
       "friction-detail--check-1",
       "friction-detail--explain-1",
       "friction-detail--fig-1",
       "friction-detail--tf-1",
       "friction2-vis",
+      "friction2-vis-force",
+      "friction2-vis-ink",
+      "friction2-vis-velocity"
+    ],
+    "book2/ch03-forces-and-newton-i/index.html": [
+      "chapter-sections"
+    ],
+    "book2/ch03-forces-and-newton-i/newton1-friction.html": [
       "inertia-vis",
-      "lo-heading",
+      "inertia-vis-force",
+      "inertia-vis-friction-mask",
+      "inertia-vis-ink",
+      "inertia-vis-velocity",
       "newton1-friction",
       "newton1-friction--check-1",
       "newton1-friction--def-1",
       "newton1-friction--explain-1",
-      "newton1-friction--fig-1",
+      "newton1-friction--fig-1"
+    ],
+    "book2/ch03-forces-and-newton-i/quiz.html": [
       "quiz",
       "quiz--check-1",
-      "quiz--model-1",
+      "quiz--model-1"
+    ],
+    "book2/ch03-forces-and-newton-i/resolution.html": [
       "resolution",
       "resolution--check-1",
       "resolution--def-1",
       "resolution--explain-1",
       "resolution--fig-1",
       "resolve-vis",
+      "resolve-vis-force",
+      "resolve-vis-ink",
+      "resolve-vis-velocity"
+    ],
+    "book2/ch03-forces-and-newton-i/vector-forces.html": [
+      "add-vis",
+      "add-vis-force",
+      "add-vis-ink",
+      "add-vis-velocity",
+      "ch--lo-1",
+      "lo-heading",
       "vector-forces",
       "vector-forces--check-1",
       "vector-forces--def-1",
       "vector-forces--explain-1",
       "vector-forces--fig-1"
     ],
-    "book2/ch04-newton-ii-and-iii/index.html": [
-      "action-vis",
-      "ch--lo-1",
-      "connected-vis",
+    "book2/ch04-newton-ii-and-iii/experiment.html": [
       "exp-vis",
+      "exp-vis-accel",
+      "exp-vis-force",
+      "exp-vis-ink",
+      "exp-vis-velocity",
       "experiment",
       "experiment--check-1",
       "experiment--explain-1",
       "experiment--explain-2",
       "experiment--fig-1",
       "experiment--tf-1",
-      "experiment--tf-2",
+      "experiment--tf-2"
+    ],
+    "book2/ch04-newton-ii-and-iii/inclined.html": [
       "incline-vis",
+      "incline-vis-accel",
+      "incline-vis-force",
+      "incline-vis-ink",
+      "incline-vis-velocity",
       "inclined",
       "inclined--check-1",
       "inclined--explain-1",
-      "inclined--fig-1",
+      "inclined--fig-1"
+    ],
+    "book2/ch04-newton-ii-and-iii/index.html": [
+      "chapter-sections"
+    ],
+    "book2/ch04-newton-ii-and-iii/newton2.html": [
+      "ch--lo-1",
+      "connected-vis",
+      "connected-vis-accel",
+      "connected-vis-force",
+      "connected-vis-ink",
+      "connected-vis-velocity",
       "lo-heading",
       "newton2",
       "newton2--check-1",
       "newton2--def-1",
       "newton2--explain-1",
       "newton2--fig-1",
-      "newton2--table-1",
+      "newton2--table-1"
+    ],
+    "book2/ch04-newton-ii-and-iii/newton3.html": [
+      "action-vis",
+      "action-vis-accel",
+      "action-vis-force",
+      "action-vis-ink",
+      "action-vis-velocity",
       "newton3",
       "newton3--check-1",
       "newton3--def-1",
@@ -578,69 +666,99 @@
       "newton3--explain-2",
       "newton3--fig-1",
       "newton3--tf-1",
-      "newton3--tf-2",
+      "newton3--tf-2"
+    ],
+    "book2/ch04-newton-ii-and-iii/quiz.html": [
       "quiz",
       "quiz--check-1",
       "quiz--model-1"
     ],
-    "book2/ch05-moment-and-equilibrium/index.html": [
-      "board-vis",
+    "book2/ch05-moment-and-equilibrium/cg-find.html": [
       "cg-find",
       "cg-find--check-1",
       "cg-find--fig-1",
       "cg-find--model-1",
-      "ch--lo-1",
+      "plumb-vis",
+      "plumb-vis-force"
+    ],
+    "book2/ch05-moment-and-equilibrium/equilibrium.html": [
+      "board-vis",
+      "board-vis-force",
       "equilibrium",
       "equilibrium--check-1",
       "equilibrium--def-1",
       "equilibrium--fig-1",
-      "equilibrium--model-1",
+      "equilibrium--model-1"
+    ],
+    "book2/ch05-moment-and-equilibrium/index.html": [
+      "chapter-sections"
+    ],
+    "book2/ch05-moment-and-equilibrium/lever.html": [
       "lever",
       "lever--check-1",
       "lever--explain-1",
       "lever--fig-1",
       "lever-vis",
+      "lever-vis-force"
+    ],
+    "book2/ch05-moment-and-equilibrium/moment.html": [
+      "ch--lo-1",
       "lo-heading",
       "moment",
       "moment--check-1",
       "moment--def-1",
       "moment--explain-1",
       "moment--fig-1",
-      "plumb-vis",
+      "seesaw-vis",
+      "seesaw-vis-force"
+    ],
+    "book2/ch05-moment-and-equilibrium/quiz.html": [
       "quiz",
       "quiz--check-1",
-      "quiz--model-1",
-      "seesaw-vis"
+      "quiz--model-1"
     ],
-    "book2/ch06-work-energy-power/index.html": [
-      "ch--lo-1",
+    "book2/ch06-work-energy-power/energy.html": [
       "energy",
       "energy--check-1",
       "energy--def-1",
       "energy--explain-1",
       "energy--fig-1",
       "energy--table-1",
-      "energy-vis",
+      "energy-vis"
+    ],
+    "book2/ch06-work-energy-power/hill.html": [
       "hill",
       "hill--check-1",
       "hill--explain-1",
       "hill--fig-1",
       "hill--tf-1",
-      "lo-heading",
+      "roller-vis"
+    ],
+    "book2/ch06-work-energy-power/index.html": [
+      "chapter-sections"
+    ],
+    "book2/ch06-work-energy-power/power.html": [
       "power",
       "power--check-1",
       "power--fig-1",
       "power--model-1",
-      "power-vis",
+      "power-vis"
+    ],
+    "book2/ch06-work-energy-power/pumped.html": [
       "pumped",
       "pumped--check-1",
       "pumped--fig-1",
       "pumped--model-1",
-      "pumped-vis",
+      "pumped-vis"
+    ],
+    "book2/ch06-work-energy-power/quiz.html": [
       "quiz",
       "quiz--check-1",
-      "quiz--model-1",
-      "roller-vis",
+      "quiz--model-1"
+    ],
+    "book2/ch06-work-energy-power/work.html": [
+      "ch--lo-1",
+      "lo-heading",
       "work",
       "work--check-1",
       "work--def-1",
@@ -649,12 +767,14 @@
       "work--table-1",
       "work-vis"
     ],
-    "book2/ch07-momentum/index.html": [
+    "book2/ch07-momentum/ball-bounce.html": [
       "ball-bounce",
       "ball-bounce--check-1",
       "ball-bounce--fig-1",
       "ball-bounce--model-1",
-      "ch--lo-1",
+      "throw-vis"
+    ],
+    "book2/ch07-momentum/conservation.html": [
       "collision-vis",
       "conservation",
       "conservation--check-1",
@@ -664,106 +784,148 @@
       "conservation--fig-1",
       "conservation--table-1",
       "conservation--tf-1",
-      "conservation--tf-2",
+      "conservation--tf-2"
+    ],
+    "book2/ch07-momentum/index.html": [
+      "chapter-sections"
+    ],
+    "book2/ch07-momentum/momentum-def.html": [
+      "ch--lo-1",
       "hose-vis",
       "lo-heading",
       "momentum-def",
       "momentum-def--check-1",
       "momentum-def--def-1",
       "momentum-def--explain-1",
-      "momentum-def--fig-1",
+      "momentum-def--fig-1"
+    ],
+    "book2/ch07-momentum/quiz.html": [
       "quiz",
       "quiz--check-1",
-      "quiz--model-1",
+      "quiz--model-1"
+    ],
+    "book2/ch07-momentum/safety.html": [
       "safety",
       "safety--check-1",
       "safety--explain-1",
       "safety--fig-1",
-      "safety-vis",
-      "throw-vis"
+      "safety-vis"
     ],
-    "book2/ch08-projectile-motion/index.html": [
+    "book2/ch08-projectile-motion/baseball.html": [
       "baseball",
       "baseball--fig-1",
       "baseball--table-1",
-      "baseball-vis",
+      "baseball-vis"
+    ],
+    "book2/ch08-projectile-motion/index.html": [
+      "chapter-sections"
+    ],
+    "book2/ch08-projectile-motion/projectile-examples.html": [
       "bomber-vis",
-      "ch--lo-1",
-      "lo-heading",
-      "proj-vis",
       "projectile-examples",
       "projectile-examples--check-1",
       "projectile-examples--fig-1",
-      "projectile-examples--model-1",
+      "projectile-examples--model-1"
+    ],
+    "book2/ch08-projectile-motion/quiz.html": [
       "quiz",
       "quiz--check-1",
-      "quiz--model-1",
+      "quiz--model-1"
+    ],
+    "book2/ch08-projectile-motion/range.html": [
       "range",
       "range--check-1",
       "range--fig-1",
       "range--model-1",
-      "range-vis",
+      "range-vis"
+    ],
+    "book2/ch08-projectile-motion/trajectory.html": [
+      "ch--lo-1",
+      "lo-heading",
+      "proj-vis",
       "trajectory",
       "trajectory--check-1",
       "trajectory--def-1",
       "trajectory--explain-1",
       "trajectory--fig-1"
     ],
-    "book2/ch09-circular-motion/index.html": [
+    "book2/ch09-circular-motion/angular.html": [
       "angular",
       "angular--check-1",
       "angular--def-1",
       "angular--explain-1",
       "angular--fig-1",
       "angular--table-1",
+      "ch--lo-1",
+      "circular-vis",
+      "lo-heading"
+    ],
+    "book2/ch09-circular-motion/centripetal-force.html": [
       "bung-vis",
       "centripetal-force",
       "centripetal-force--check-1",
       "centripetal-force--fig-1",
-      "centripetal-force--model-1",
-      "ch--lo-1",
-      "circular-vis",
-      "gvalue-vis",
+      "centripetal-force--model-1"
+    ],
+    "book2/ch09-circular-motion/hole.html": [
       "hole",
       "hole--check-1",
       "hole--explain-1",
       "hole--fig-1",
-      "hole-vis",
-      "lo-heading",
+      "hole-vis"
+    ],
+    "book2/ch09-circular-motion/index.html": [
+      "chapter-sections"
+    ],
+    "book2/ch09-circular-motion/orbit-type.html": [
+      "gvalue-vis",
       "orbit-type",
       "orbit-type--check-1",
       "orbit-type--explain-1",
       "orbit-type--explain-2",
       "orbit-type--fig-1",
       "orbit-type--tf-1",
-      "orbit-type--tf-2",
+      "orbit-type--tf-2"
+    ],
+    "book2/ch09-circular-motion/quiz.html": [
       "quiz",
       "quiz--check-1",
       "quiz--model-1"
     ],
-    "book2/ch10-gravitation/index.html": [
-      "ch--lo-1",
+    "book2/ch10-gravitation/debris.html": [
       "debris",
       "debris--check-1",
       "debris--fig-1",
       "debris--model-1",
-      "debris-vis",
-      "gravity-vis",
+      "debris-vis"
+    ],
+    "book2/ch10-gravitation/index.html": [
+      "chapter-sections"
+    ],
+    "book2/ch10-gravitation/kepler.html": [
       "kepler",
       "kepler--check-1",
       "kepler--explain-1",
       "kepler--fig-1",
-      "kepler-vis",
-      "lo-heading",
+      "kepler-vis"
+    ],
+    "book2/ch10-gravitation/orbits.html": [
       "orbit-vis",
       "orbits",
       "orbits--check-1",
       "orbits--def-1",
       "orbits--fig-1",
-      "orbits--model-1",
+      "orbits--model-1"
+    ],
+    "book2/ch10-gravitation/quiz.html": [
       "quiz",
       "quiz--check-1",
-      "quiz--model-1",
+      "quiz--model-1"
+    ],
+    "book2/ch10-gravitation/universal.html": [
+      "ch--lo-1",
+      "gravity-vis",
+      "lo-heading",
       "universal",
       "universal--check-1",
       "universal--def-1",

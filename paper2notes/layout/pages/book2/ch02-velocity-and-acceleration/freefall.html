@@ -1,0 +1,58 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 2.3 Free-fall and gravitational acceleration"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <style>
+    /* Ch.2 only: quantity colors for displacement graphs. */
+    .physics-figure svg .displacement { stroke: var(--fig-displacement); stroke-width: var(--fig-stroke-bold); fill: none; stroke-linecap: round; }
+    .physics-figure svg .displacement-text { fill: var(--fig-displacement); }
+    .physics-figure svg .displacement-guide { stroke: var(--fig-displacement); stroke-width: var(--fig-stroke-hair); fill: none; }
+  </style>
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 2.3</p>
+    <h1>Free-fall and \( g \)</h1>
+<section class="idea" id="freefall">
+      <header><h2><span class="sec-num">C</span>Free-fall and \( g \)</h2></header>
+      <figure class="fig" id="freefall--fig-1">
+        <div class="visual stage physics-figure" id="freefall-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="Two different masses fall together in vacuum. In the air comparison, drag opposes the lighter object more for the same shape, so it gains speed more slowly." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="freefall-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="freefall-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="freefall-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+
+            <text x="130" y="24">Vacuum</text><text x="350" y="24">Air</text>
+            <path class="guide" d="M240 38 V230 M42 214 H218 M262 214 H438"/>
+            <path class="guide" stroke-dasharray="4 4" d="M42 60 H218 M262 60 H438"/>
+            <g data-move="0,145" data-ease-y="quadratic" transform="translate(0 145)"><circle cx="95" cy="60" r="9" class="object"/><circle cx="165" cy="60" r="9" class="ink-fill"/></g>
+            <g data-move="0,145" data-ease-y="quadratic" transform="translate(0 145)"><circle cx="315" cy="60" r="9" class="ink-fill"/></g>
+            <g data-move="0,97" data-ease-y="quadratic" transform="translate(0 97)"><circle cx="385" cy="60" r="9" class="object"/><path class="force" d="M385 48 V18" marker-end="url(#freefall-vis-force)"/></g>
+            <text x="95" y="244">Light</text><text x="165" y="244">Heavy</text>
+            <text x="315" y="244">Heavy</text><text x="385" y="244">Light</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
+        </div>
+        <figcaption><b>Fig 2.3</b> In vacuum every mass falls with the same \( g \).</figcaption>
+        <details class="fig-more"><summary>More</summary><p>In vacuum, all masses fall with same \( g \) downward. With air, drag grows with speed → slower net acceleration; measured \( g \) from slope of \( v\!-\!t \) after correcting for drag.</p></details>
+      </figure>
+      <div class="def" id="freefall--def-1"><span class="tag">Free-fall</span><p>Vertical UAM with \( a = g \) downward if air negligible. Light gates or ticker give \( v\!-\!t \); slope \( = g \). The resident’s jump (2.5 s to cushion, then 3 m thickness) and the basketball hang-time are solved with the same four equations, using \( s = ut + \tfrac12 gt^2 \) with sign for up/down.</p></div>
+      <div class="check" id="freefall--check-1" data-check="sa" data-answer="freefall">
+        <h3>Quick check</h3>
+        <p>Why does the “hang-time” of a good jumper feel long? Use \( g \).</p>
+        <button type="button" data-reveal>Reveal</button>
+        <div class="model" id="freefall--model-1" hidden><p>Vertical motion is symmetric: time up = time down. High jump means high \( u \); \( t_{\text{flight}} = 2u/g \), so big \( u \) gives long air time plus perception at the top where vertical speed is near zero.</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/figure-motion.js"></script>
+<!-- slot:trailing -->

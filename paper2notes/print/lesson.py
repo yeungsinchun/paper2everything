@@ -162,6 +162,9 @@ class Chapter:
         section = dict(id=page['id'], label=page['label'], title=text(main.h1), lead=text(main.select_one(':scope > .lede')),
                        kind=page['kind'], blocks=[])
         remove(main, ':scope > .kicker, :scope > h1, :scope > .lede')
+        if page['kind'] == 'section' and route.startswith('book2/'):
+            # The numbered section banner replaces the old in-chapter topic heading.
+            remove(main, ':scope > .idea > header:first-child')
         for p in main.select(':scope > p'):
             if p.a and text(p) == text(p.a):
                 p.decompose()

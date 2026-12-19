@@ -33,7 +33,10 @@ class ChapterEditions(unittest.TestCase):
                 copytree(SITE / sub, site / sub)
             manifest = site / 'js/path-manifest.json'
             routes = json.loads(manifest.read_text(encoding='utf-8'))
-            manifest.write_text(json.dumps([r for r in routes if r['id'] in ('root', 'book2', FIRST, SECOND)]))
+            keep = {'root', 'book2', FIRST, SECOND}
+            manifest.write_text(json.dumps([
+                r for r in routes if r['id'] in keep or r.get('parent') in (FIRST, SECOND)
+            ]))
             self.assertEqual(publish(site, output, cache)['built'], 2)
             notes = output / (FIRST.replace('/', '-') + '.pdf')
             keyed = output / (notes.stem + '-with-key.pdf')
@@ -43,8 +46,8 @@ class ChapterEditions(unittest.TestCase):
             lesson, key = full.split('ANSWER KEY / QUICK CHECKS')
             self.assertNotIn('ANSWER KEY', plain)
             for body in (plain, lesson):
-                for phrase in ('the mouse starts at A', 'b starts where a ends', 'The area idea belongs to',
-                               'Tip-to-tail is the same as parallelogram'):
+                for phrase in ('Path length vs straight-line change.', 'the mouse starts at A', 'b starts where a ends',
+                               'The area idea belongs to', 'Tip-to-tail is the same as parallelogram'):
                     self.assertIn(phrase, body)
                 self.assertNotIn('2015 MC Q4', body)
                 self.assertNotIn('Distance is the path:', body)
@@ -58,10 +61,13 @@ class ChapterEditions(unittest.TestCase):
             self.assertNotIn('Quantity Working', plain)
             self.assertEqual(re.findall(r'\bQ(\d+) ([A-D])\b', key), [('1', 'B'), ('2', 'C'), ('3', 'B'), ('4', 'B')])
             second = output / (SECOND.replace('/', '-') + '.pdf')
+            second_keyed = output / (second.stem + '-with-key.pdf')
+            for file in (second, second_keyed):
+                self.assertEqual(read(file)[0].count('Constant acceleration equations'), 1, file.name)
             other = second.read_bytes()
             self.assertNotEqual(other, notes.read_bytes())
             self.assertEqual(publish(site, output, cache)['reused'], 2)
-            page = site / FIRST / 'index.html'
+            page = next(p for p in (site / FIRST).glob('*.html') if 'the mouse starts at A' in p.read_text(encoding='utf-8'))
             html = page.read_text(encoding='utf-8').replace('the mouse starts at A', 'the mouse begins at A')
             page.write_text(html, encoding='utf-8')
             self.assertEqual(publish(site, output, cache)['built'], 1)

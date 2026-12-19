@@ -23,16 +23,16 @@ function chapterDirFor(repoRoot, bank) {
   return path.join(root, chapterDir);
 }
 
-/** Pages of a bank's chapter: section pages (+summary) for sectioned books, the chapter index.html for chapter-index books. */
+/** Lesson pages of a bank's chapter in reading order, including any summary. */
 export function pagesForBank(repoRoot, bank) {
   const spec = bankSpec(bank);
   const dir = chapterDirFor(repoRoot, bank);
-  if (books[spec.book]?.layout === "chapter-index") {
-    const index = path.join(dir, "index.html");
-    if (!fs.existsSync(index)) throw new Error(`Missing chapter page for ${bank}: ${index}`);
-    return [index];
-  }
-  const pages = fs.readdirSync(dir).filter(name => /^(?:\d+-\d+|summary)\.html$/.test(name)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(name => path.join(dir, name));
+  const notes = path.join(repoRoot, "notes");
+  const pages = books[spec.book]?.layout === "named-sections"
+    ? JSON.parse(fs.readFileSync(path.join(notes, "js", "path-manifest.json"), "utf8"))
+      .filter(node => node.parent === `${spec.book}/${path.basename(dir)}` && ["section", "summary"].includes(node.kind))
+      .map(node => path.join(notes, node.route))
+    : fs.readdirSync(dir).filter(name => /^(?:\d+-\d+|summary)\.html$/.test(name)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map(name => path.join(dir, name));
   if (!pages.some(p => path.basename(p) !== "summary.html")) throw new Error(`Missing section pages for ${bank}`);
   return pages;
 }
@@ -42,16 +42,15 @@ export function sectionPagesForBank(repoRoot, bank) {
   return pagesForBank(repoRoot, bank).filter(p => path.basename(p) !== "summary.html");
 }
 
-/** Section id used in mappings/results: `25-1` for section pages, `book2/ch02` for chapter-index pages, `book5/ch01-summary` for summaries. */
+/** Section identity used in mappings and results. */
 export function sectionIdForPage(bank, page) {
   return sectionIdForPath(page);
 }
 
 /**
  * Page identity derived from the page path alone, so bundle.mjs (which has no
- * bank) and verify.mjs agree with every sectionIdForPage consumer. Summary and
- * chapter-index pages get chapter-qualified ids so ids repeated across pages
- * (e.g. `quiz`, `traps`) never collide in a cumulative bundle.
+ * bank) and verify.mjs agree with every sectionIdForPage consumer. Qualify
+ * named sections and summaries so repeated names do not collide in a bundle.
  */
 export function sectionIdForPath(page) {
   const m = String(page).match(/notes\/(book\d+)\/(ch\d+[^/]*)\/([^/]+\.html)$/);
@@ -59,9 +58,11 @@ export function sectionIdForPath(page) {
   const book = m[1];
   const chapter = (m[2].match(/^ch\d+/) || [])[0] || m[2];
   const file = m[3];
-  if (books[book]?.layout === "chapter-index") return `${book}/${chapter}`;
   const base = path.basename(file, ".html");
   if (base === "summary") return `${book}/${chapter}-summary`;
+  if (books[book]?.layout === "named-sections") {
+    return base === "index" ? `${book}/${chapter}` : `${book}/${chapter}/${base}`;
+  }
   return base;
 }
 
@@ -75,7 +76,7 @@ export function cumulativePagesForBank(repoRoot, bank) {
 export function pageMatches(repoRoot, bank, page, arg) {
   const id = sectionIdForPage(bank, page);
   const norm = String(arg).replace(/\.html$/, "");
-  if (norm === id || norm.replace(".", "-") === id) return true;
+  if (norm === id || norm.replace(".", "-") === id || id.startsWith(`${norm}/`)) return true;
   const abs = path.resolve(arg);
   return abs === page || abs === path.dirname(page);
 }

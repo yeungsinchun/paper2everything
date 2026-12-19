@@ -1,0 +1,60 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 10.1 Newton’s law of universal gravitation"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 10.1</p>
+    <h1>Universal gravitation \( F=GMm/r^2 \)</h1>
+<section class="lo-block" id="ch--lo-1" aria-labelledby="lo-heading">
+      <h2 id="lo-heading">Goals</h2>
+      <p class="lo-stem">Students should be able to:</p>
+      <ul class="lo-list">
+        <li><p>state Newton’s law of universal gravitation \( F = GMm/r^2 \)</p></li>
+        <li><p>define gravitational field strength as force per unit mass, determine \( g \) above a planet</p></li>
+        <li><p>determine velocity of object in circular orbit, solve problems involving gravitation</p></li>
+      </ul>
+    </section>
+
+<section class="idea" id="universal">
+      <header><h2><span class="sec-num">A</span>Universal gravitation \( F=GMm/r^2 \)</h2></header>
+      <figure class="fig" id="universal--fig-1">
+        <div class="visual stage" id="gravity-vis" data-scene="gravity">
+          <canvas class="scene-canvas" width="960" height="420" aria-label="Earth Sun pull, inverse square, field weakens with height"></canvas>
+          <span class="hud-label" data-hud="FG">\( F=GMm/r^2 \)</span><span class="hud-label" data-hud="field">\( g=GM/r^2 \)</span>
+          <span class="gravity-dot" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 10.1</b> Force falls as \( 1/r^2 \); field is weaker at height.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Every pair of masses attracts along the line joining them with \( 1/r^2 \). At height \( h \), field \( g' = GM/(R+h)^2 \) is weaker than at surface \( g=GM/R^2 \).</p></details>
+      </figure>
+      <div class="def" id="universal--def-1"><span class="tag">Newton’s law</span><p>\[ F = \frac{GMm}{r^2} \qquad G = 6.67\times10^{-11}\ \text{N m}^2\text{kg}^{-2} \] \( r \) is centre-to-centre distance. \( F \) is the same on both bodies (Newton III).</p></div>
+      <table class="notes" id="universal--table-1"><thead><tr><th>Ask</th><th>Use</th></tr></thead>
+        <tbody><tr><td>Weight at surface</td><td>\( W = mg = GMm/R^2 \) → \( g=GM/R^2 \)</td></tr><tr><td>Field at height \( h \)</td><td>\( g' = GM/(R+h)^2 = g \cdot R^2/(R+h)^2 \)</td></tr><tr><td>Days in year if \( r→r/2 \)</td><td>Kepler: \( T^2 \propto r^3 \) → \( T' = T/ (2\sqrt2) ≈129 \) d</td></tr></tbody>
+      </table>
+      <div class="check" id="universal--check-1" data-check="mc" data-answer="A">
+        <h3>Quick check</h3>
+        <p>Earth–Sun distance became half (circular orbit). New year?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">129 days</button>
+          <button type="button" data-choice="B">182.5 days</button>
+          <button type="button" data-choice="C">365 days</button>
+          <button type="button" data-choice="D">730 days</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="universal--explain-1" hidden><p>Gravity = centripetal: \( GMm/r^2 = m\omega^2 r \), \( \omega=2\pi/T \), so \( T^2 = 4\pi^2 r^3/(GM) \). Halve \( r \) → \( T^2 \) × \( 1/8 \) → \( T \) × \( 1/(2\sqrt2) \) ≈0.3535 → 129 d.</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

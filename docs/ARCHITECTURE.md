@@ -294,7 +294,7 @@ by hand. The repository has no automated test workflows.
 The editable arrangement and component files own the document, primary navigation, page frame, and footer markup.
 The compiler inserts the generated-file notice only into generated book pages.
 Book identities and page slots supply titles, links, accents, notes, and scripts.
-Book 2 retains its complete chapter pages.
+Book 2 chapter indexes are contents pages. Each card opens a section page.
 `paper2notes/scripts/checks/ci-check.mjs` checks source/output agreement and runs the layout regression tests.
 See `paper2notes/layout/README.md` for the generation inventory and route coverage.
 

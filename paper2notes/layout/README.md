@@ -31,15 +31,15 @@ Keep the marker out of all other pages. See [elective practice](../../docs/elect
 
 ## Book and chapter contents
 
-Edit `contents.html` once to change the nine book overviews and 36 chapter maps. Both levels use `notes/css/book-layout.css`.
-Book 2’s ten chapter pages are complete lessons, not lists of sections.
+Edit `contents.html` once to change the nine book overviews and 46 chapter maps. Those pages use `notes/css/book-layout.css`.
+Book 2 chapter indexes are maps. Each card opens a section page. The chapter goals stay at the start of the first section.
 
 For an `overview` or `map`, leave `head` and `scripts` empty. Write JSON in `content`:
 
-- Set `heading` and optionally `intro`, `context` (such as a syllabus number) or `note`.
+- Set `heading` and optionally `context` (such as a syllabus number) or `note`. Only a chapter map can include an `intro`; the book overview goes straight to the chapter cards.
 - Key `entries` by the existing relative destination, for example `ch01-a-cosmic-journey/index.html` or `1-1.html`.
   Each entry has a `title` and optional `description`. Overview entries also require `icon` and can include a `tag` such as `Extension`.
-- Include `summary.html` with title `Summary` on every map. Use plain text, escaping TeX backslashes for JSON. The compiler loads KaTeX only for math.
+- Include `summary.html` with title `Summary` on every map except Book 2, whose chapters do not have standalone summaries. The compiler puts any Summary card last. Use plain text, escaping TeX backslashes for JSON. The compiler loads KaTeX only for math.
 
 The same inventory that powers the path picker supplies the order, links and displayed numbers. Missing or extra destinations fail the build.
 `contentsTile` renders each entry. Overviews put the two PDF icons on each chapter. The final **Practice** tile links to that book’s [Question Bank](#in-book-practice) without adding a chapter number, downloads or a lesson route.
@@ -115,7 +115,7 @@ All books links to the landing page, and chapter ancestors link to their chapter
 On wide screens the Book segment is the menu trigger on each book page, including when it is the current page.
 Its label is Book N, with no extra word and no down arrow.
 The menu lists every real book index route from `books.json`, including the current book.
-Complete chapters, including Book 2 chapters, end at the chapter level.
+A chapter index is a contents page. Its cards open that chapter’s section pages, and the trail and path picker continue to those pages.
 Sections and summaries are leaves, and no chapter or section sibling menu exists.
 At 560px and below, the middle of the trail shows the book and, for lessons, its chapter in one disclosure.
 This control keeps every ancestor route and book index reachable without JavaScript.
@@ -168,7 +168,7 @@ The nginx deployment still serves static files at unchanged addresses.
 | Book | Overview | Complete chapter | Chapter map | Section | Summary | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1 | 0 | 4 | 14 | 4 | 23 |
-| 2 | 1 | 10 | 0 | 0 | 0 | 11 |
+| 2 | 1 | 0 | 10 | 52 | 0 | 63 |
 | 3 | 1 | 0 | 7 | 26 | 7 | 41 |
 | 4 | 1 | 0 | 8 | 15 | 8 | 32 |
 | 5 | 1 | 0 | 3 | 8 | 3 | 15 |
@@ -176,7 +176,7 @@ The nginx deployment still serves static files at unchanged addresses.
 | 7 | 1 | 0 | 3 | 9 | 3 | 16 |
 | 8 | 1 | 0 | 4 | 10 | 4 | 19 |
 | 9 | 1 | 0 | 3 | 10 | 3 | 17 |
-| **Total** | **9** | **10** | **36** | **104** | **36** | **195** |
+| **Total** | **9** | **0** | **46** | **156** | **36** | **247** |
 
 The regression tests resolve every stylesheet and script in the generated routes, so a page that points at a missing asset fails.
 The original `data-notes-export` slot marks the lesson tool row. Those pages still load `js/checks.js` for concept checks, not for chapter downloads.
@@ -189,10 +189,11 @@ They check anchor IDs in the generated pages against that same contract.
 Overviews contain a link to [practice](#in-book-practice), not its filter IDs or scripts.
 Every book route loads `css/chapter-pdf.css`. The compiler replaces the old single-page print button with two native links to the [chapter editions](../print/README.md).
 On overviews, the plain page downloads notes only and the checked page adds a final key. Both sit beside the chapter link, which still sets the tile height.
-Maps, complete chapters, sections and summaries show **PDF** and **PDF + key**, with the full chapter and edition in each accessible name. The links work without JavaScript once the PDFs are built.
+Maps, sections and summaries show two chapter PDF icons. On chapter maps, both icons share the title row at the upper right, including on phones. The edition name appears next to the control on hover or keyboard focus, and the accessible name still names the chapter and edition. The links work without JavaScript once the PDFs are built.
 Use `node --test paper2notes/scripts/chapter-pdf.test.mjs` to check the edition targets across all routes.
+With the [print build’s Python packages and Chromium](../print/README.md#local-build), run `python paper2notes/scripts/chapter-pdf-hover.browser.py` to check the painted bounds at both widths. The hovered edition takes precedence over a keyboard-focused one, even on another chapter card.
 Run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1280×800 and 390×844 on an overview, a chapter map and a lesson.
-The overview check measures icon placement and checks the Question Bank destination. On phones the lesson check opens and closes the topic fan and verifies its links.
+The overview check measures icon placement and checks the Question Bank destination. On phones, the map check keeps the icons beside the title, and the lesson check opens and closes the topic fan and verifies its links.
 At 620px or below, tap the bottom-right list button, hover or use Enter. Choose a labelled topic to move to its section. Escape closes the fan.
 
 ### Quick-check explanations
@@ -210,13 +211,13 @@ Run `chrome-devtools-axi run < paper2notes/scripts/check-reasoning.browser.mjs` 
 
 The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
-Book 2 keeps its existing complete chapter structure.
-Lesson-local subsections remain inside the `content` slot; they are not separate routes.
+Book 2 chapter indexes are contents pages. Each former idea is a section page in that chapter directory, and the goals stay on the first section.
+Lesson-local subsections remain inside a section’s `content` slot; they are not separate routes.
 
 Browser review uses one representative for every existing book/page-type pair.
-That means 34 representative routes, each captured before and after at 1280×800 and 390×844.
+That means 35 representative routes, each captured before and after at 1280×800 and 390×844.
 This visual sample does not prove complete visual or interaction coverage.
-The route-level tests cover all 195 published book routes.
+The route-level tests cover all 247 published book routes.
 
 ## In-book practice
 
@@ -288,5 +289,5 @@ Browser comparison also finds existing mobile autoscaling on Book 5's first chap
 Its layout viewport becomes 442×957 CSS pixels on the 390×844 device viewport, before and after this change.
 The PNG captures still contain exactly 390×844 pixels.
 The browser checks compare behavior at both widths and find no changed behavior.
-The browser checks also fetch and parse all 195 routes without navigation or anchor failures.
+The browser checks also fetch and parse all 247 routes without navigation or anchor failures.
 The original migration checks intercepted the browser print call. The [print build](../print/README.md) now verifies the actual chapter PDFs separately.

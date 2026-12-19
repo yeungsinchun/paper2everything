@@ -12,9 +12,11 @@ import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
+from bs4 import BeautifulSoup
+
 from art import browser, capture
 from audit import verify
-from lesson import Chapter
+from lesson import Chapter, text
 from typeset import compose
 
 HERE = Path(__file__).resolve().parent
@@ -48,8 +50,14 @@ def chapters(notes):
             continue
         if not re.fullmatch(r'book\d+/ch\d+-[a-z0-9-]+', chapter['id']):
             raise ValueError(f'Invalid chapter ID: {chapter["id"]}')
-        pages = [node for node in nodes if node['parent'] == chapter['id']] or [chapter]
-        yield by_id[chapter['parent']], chapter, pages
+        book = by_id[chapter['parent']]
+        pages = [node for node in nodes if node['parent'] == chapter['id']]
+        if book['id'] == 'book2' and pages:
+            # Standalone quiz pages contain the same deck that print omitted in the complete lessons.
+            pages = [page for page in pages if page['route'].rsplit('/', 1)[-1] != 'quiz.html']
+            if not pages:
+                raise ValueError(f'No printable sections: {chapter["id"]}')
+        yield book, chapter, pages or [chapter]
 
 
 def read_lesson(notes, page):
@@ -93,13 +101,19 @@ def publish(notes, output, cache):
             name = chapter['id'].replace('/', '-')
             files = (name + '.pdf', name + '-with-key.pdf')
             sources = [read_lesson(notes, page) for page in pages]
-            content = (tools, book, chapter, pages, sources)
+            lead = ''
+            if book['id'] == 'book2' and pages != [chapter]:
+                contents = BeautifulSoup(read_lesson(notes, chapter), 'html.parser')
+                lead = text(contents.select_one('main > .contents-intro'))
+            content = (tools, book, chapter, pages, sources, lead)
             store = cache / name
             state = cached(store, files, notes, content)
             if state:
                 counts['reused'] += 1
             else:
                 item = Chapter(book, chapter)
+                if lead:
+                    item.notes['chapter_lead'] = lead
                 for page, html in zip(pages, sources, strict=True):
                     item.add(page, html)
                 dependencies = set()

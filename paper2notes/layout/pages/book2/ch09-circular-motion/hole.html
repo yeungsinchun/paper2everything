@@ -1,0 +1,46 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 9.4 String through a hole"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 9.4</p>
+    <h1>String through a hole</h1>
+<section class="idea" id="hole">
+      <header><h2><span class="sec-num">D</span>String through a hole</h2></header>
+      <figure class="fig" id="hole--fig-1">
+        <div class="visual stage" id="hole-vis" data-scene="hole">
+          <canvas class="scene-canvas" width="960" height="320" aria-label="X 1kg circles, Y 16N hangs, balance at radius r"></canvas>
+          <span class="hud-label" data-hud="X">X 1 kg · \( m\omega^2 r \)</span><span class="hud-label" data-hud="Y">Y 16 N</span>
+          <span class="hole-dot" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 9.4</b> Steady when \( T=m_X\omega^2 r=W_Y \).</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Horizontal X circles, vertical Y hangs steady when tension \( T = m_X\omega^2 r = W_Y \). Change \( \omega \) or \( r \): one will slide.</p></details>
+      </figure>
+      <div class="check" id="hole--check-1" data-check="mc" data-answer="B">
+        <h3>Quick check</h3>
+        <p>If \( \omega \) doubles at same \( r \), what happens to required \( T \)?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">Doubles</button>
+          <button type="button" data-choice="B">Quadruples</button>
+          <button type="button" data-choice="C">Halves</button>
+          <button type="button" data-choice="D">Unchanged</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="hole--explain-1" hidden><p>B — \( \omega^2 \).</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

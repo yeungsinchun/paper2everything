@@ -9,7 +9,7 @@ The shared header emits book navigation before it. The shared footer follows it.
 
 Books 1, 3, 4 and 5 use chapter maps: kicker, title, introduction, section cards, and summary navigation.
 Some maps include a verified question PDF link. Others include a note or book navigation.
-Book 2 uses complete lessons: title, Goals, topic sections, Quick check, and DSE practice.
+Book 2 chapter indexes are contents pages. Each former topic is a section page, and the chapter goals stay on the first section.
 Those topic headings describe physics, not optional presentation blocks.
 Elective maps must follow the existing map format, not copy Book 2 physics topics.
 Lesson pages keep their export tool row, topic sections, checks, and real quiz components.

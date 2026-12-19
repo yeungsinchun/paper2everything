@@ -1,0 +1,36 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 7.4 Throw up with air drag"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 7.4</p>
+    <h1>Throw up with air drag</h1>
+<section class="idea" id="ball-bounce">
+      <header><h2><span class="sec-num">D</span>Throw up with air drag</h2></header>
+      <figure class="fig" id="ball-bounce--fig-1">
+        <div class="visual stage" id="throw-vis" data-scene="throw">
+          <canvas class="scene-canvas" width="960" height="320" aria-label="Ball thrown up, returns with less momentum due to air"></canvas>
+          <span class="hud-label" data-hud="up">up: drag down</span><span class="hud-label" data-hud="down">down: drag up</span>
+          <span class="throw-ball" aria-hidden="true"></span><span class="throw-ball-drag" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 7.4</b> Return momentum is smaller: drag took some.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Up, weight+drag both down → large loss. Down, drag up reduces net. On return to same height, momentum magnitude is smaller and direction reversed; total momentum of ball+air is conserved.</p></details>
+      </figure>
+      <div class="check" id="ball-bounce--check-1" data-check="sa" data-answer="throw"><h3>Quick check</h3><p>Why is return momentum smaller?</p><button type="button" data-reveal>Reveal</button><div class="model" id="ball-bounce--model-1" hidden><p>Air was an external impulse on the ball; it carried momentum away.</p></div></div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

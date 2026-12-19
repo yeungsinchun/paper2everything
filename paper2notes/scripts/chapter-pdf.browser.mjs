@@ -10,8 +10,19 @@ const result = await page.eval(async () => {
   if (grid) {
     const head = document.querySelector('main > .p2n-book-head');
     if (!head || !head.querySelector('h1') || !grid.querySelector('.p2n-cc')) fail('different contents layout');
-    if (grid.id === 'chapter-sections' && (!head.querySelector('.chapter-downloads') ||
-        grid.querySelector('a[download]') || !grid.lastElementChild.matches('a[href="summary.html"]'))) fail('chapter contents actions');
+    if (grid.id === 'chapter-sections') {
+      const summary = grid.querySelector('a[href="summary.html"]');
+      const requiresSummary = document.querySelector('.p2n-top')?.dataset.book !== 'book2';
+      if (!head.querySelector('.chapter-downloads') || grid.querySelector('a[download]') ||
+          (requiresSummary && !summary) || (summary && !grid.lastElementChild.contains(summary))) fail('chapter contents actions');
+      if (matchMedia('(max-width: 719px)').matches) {
+        const header = head.getBoundingClientRect();
+        const title = head.querySelector('h1').getBoundingClientRect();
+        const downloads = head.querySelector('.chapter-downloads').getBoundingClientRect();
+        if (Math.abs(header.right - downloads.right) > 1 || downloads.top >= title.bottom ||
+            downloads.left < title.right) fail('keep the chapter PDF pair at the upper right, beside the title');
+      }
+    }
     for (const label of grid.querySelectorAll('.p2n-cc-t .p2n-label')) {
       if (!/^Ch\.\d+\b/.test(label.textContent)) fail(`inconsistent chapter label: ${label.textContent}`);
     }

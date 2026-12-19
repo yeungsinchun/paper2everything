@@ -1,0 +1,57 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 3.3 Resolving into components"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 3.3</p>
+    <h1>Resolving into components</h1>
+<section class="idea" id="resolution">
+      <header><h2><span class="sec-num">C</span>Resolving into components</h2></header>
+      <figure class="fig" id="resolution--fig-1">
+        <div class="visual stage physics-figure" id="resolve-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="A diagonal force at angle theta is resolved into horizontal and vertical components. The component vectors together form the right triangle." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="resolve-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="resolve-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="resolve-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+
+            <path class="guide" d="M95 200 H415 M95 200 V40"/>
+            <path class="force" d="M95 200 L318 65" marker-end="url(#resolve-vis-force)" />
+            <path class="guide" stroke-dasharray="5 4" d="M318 65 V200 M318 65 H95"/>
+            <g data-fade data-start=".25"><path class="force" d="M95 200 L318 200" marker-end="url(#resolve-vis-force)" /><text class="force-text" x="205" y="229">Fₓ = F cos θ</text></g>
+            <g data-fade data-start=".55"><path class="force" d="M95 200 L95 65" marker-end="url(#resolve-vis-force)" /><text class="force-text" x="95" y="49">Fᵧ</text></g>
+            <path class="guide" d="M142 200 A47 47 0 0 0 135 176"/>
+            <text x="158" y="192">θ</text><text class="force-text" x="235" y="115">F</text>
+            <text class="force-text" x="353" y="35">Fᵧ = F sin θ</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
+        </div>
+        <figcaption><b>Fig 3.3</b> \( F_x=F\cos\theta,\ F_y=F\sin\theta \).</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Any force splits cleanly into perpendicular components: adjacent side \( = F\cos\theta \), opposite \( =F\sin\theta \). Add components separately to get the net.</p></details>
+      </figure>
+      <div class="def" id="resolution--def-1"><span class="tag">Resolution</span><p>\[ F_x = F\cos\theta \qquad F_y = F\sin\theta \] Choose axes that make the add easy — often one along the slope.</p></div>
+      <div class="check" id="resolution--check-1" data-check="mc" data-answer="A">
+        <h3>Quick check</h3>
+        <p>A force \( 10\ \text{N} \) at \( 30^\circ \) to the horizontal. \( F_x \)?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">\( 8.66\ \text{N} \)</button>
+          <button type="button" data-choice="B">\( 5\ \text{N} \)</button>
+          <button type="button" data-choice="C">\( 10\ \text{N} \)</button>
+          <button type="button" data-choice="D">\( 0\ \text{N} \)</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="resolution--explain-1" hidden><p>A — \( 10\cos30=8.66 \), \( F_y=5 \).</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/figure-motion.js"></script>
+<!-- slot:trailing -->

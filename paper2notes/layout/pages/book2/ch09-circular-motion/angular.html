@@ -1,0 +1,60 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 9.1 Angular velocity and centripetal acceleration"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 9.1</p>
+    <h1>Angular velocity and \( a=v^2/r \)</h1>
+<section class="lo-block" id="ch--lo-1" aria-labelledby="lo-heading">
+      <h2 id="lo-heading">Goals</h2>
+      <p class="lo-stem">Students should be able to:</p>
+      <ul class="lo-list">
+        <li><p>define angular velocity as rate of change of angular displacement and relate to linear \( v = \omega r \)</p></li>
+        <li><p>state centripetal acceleration \( a = v^2/r = \omega^2 r \) and apply to uniform circular motion</p></li>
+        <li><p>realise resultant force points towards centre of uniform circular motion</p></li>
+      </ul>
+    </section>
+
+<section class="idea" id="angular">
+      <header><h2><span class="sec-num">A</span>Angular velocity and \( a=v^2/r \)</h2></header>
+      <figure class="fig" id="angular--fig-1">
+        <div class="visual stage" id="circular-vis" data-scene="circular">
+          <canvas class="scene-canvas" width="960" height="420" aria-label="Uniform circular motion, velocity tangent, acceleration to centre"></canvas>
+          <span class="hud-label" data-hud="w">\( \omega \)</span><span class="hud-label" data-hud="a">\( a=v^2/r \) → centre</span>
+          <span class="circular-dot" aria-hidden="true"></span>
+        </div>
+        <figcaption><b>Fig 9.1</b> Uniform speed still accelerates: \( a=v^2/r \) toward centre.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Uniform speed still accelerates: direction changes. \( \omega = \Delta\theta/\Delta t \) (rad s\(^{-1}\)), \( v = \omega r \), \( a = v^2/r = \omega^2 r \) toward centre. The net force points the same way.</p></details>
+      </figure>
+      <div class="def" id="angular--def-1"><span class="tag">Uniform circular motion</span><p>\[ \omega = \frac{\Delta\theta}{\Delta t} \qquad v = \omega r \qquad a = \frac{v^2}{r} = \omega^2 r \quad (\text{toward centre}) \] “Uniform” means speed uniform — velocity and acceleration are not.</p></div>
+      <table class="notes" id="angular--table-1"><thead><tr><th>Quantity</th><th>Unit</th><th>Direction</th></tr></thead>
+        <tbody><tr><td>\( \omega \)</td><td>rad s\(^{-1}\)</td><td>perpendicular to plane (right-hand rule, but speed matters here)</td></tr><tr><td>\( v \)</td><td>m s\(^{-1}\)</td><td>tangent</td></tr><tr><td>\( a, F \)</td><td>m s\(^{-2}\), N</td><td>toward centre (centripetal)</td></tr></tbody>
+      </table>
+      <div class="check" id="angular--check-1" data-check="mc" data-answer="C">
+        <h3>Quick check</h3>
+        <p>Washing drum r=0.25 m, 700 rev min\(^{-1}\). Angular speed and centripetal \( a \)?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">\( 73\ \text{rad s}^{-1},\ 1330\ \text{m s}^{-2} \)</button>
+          <button type="button" data-choice="B">\( 11\ \text{rad s}^{-1},\ 30\ \text{m s}^{-2} \)</button>
+          <button type="button" data-choice="C">\( 73.3\ \text{rad s}^{-1},\ \approx 1340\ \text{m s}^{-2} \) (≈137\( g \))</button>
+          <button type="button" data-choice="D">\( 700\ \text{rad s}^{-1},\ 122500\ \text{m s}^{-2} \)</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="angular--explain-1" hidden><p>\( 700/60=11.67 \) rev s\(^{-1}\) → \( \omega=2\pi×11.67≈73.3 \). \( a=\omega^2 r≈1343 \). G-value \( =a/g≈137 \).</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="../js/diagrams3d.js"></script>
+<!-- slot:trailing -->

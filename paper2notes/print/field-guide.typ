@@ -236,10 +236,11 @@
 }
 #let num = guide.chapter.split(".").last()
 #let opening = guide.sections.first()
+#let chapter-lead = if opening.kind == "chapter" { opening.lead } else { guide.at("chapter_lead", default: "") }
 #grid(columns: (auto, 1fr), gutter: 12pt, align: horizon,
   title(if num.len() == 1 { "0" + num } else { num }, 37pt, color: rust), [
     #title(rich(guide.title), 26pt)
-    #if opening.kind == "chapter" { v(3pt); text(fill: slate, size: 10.7pt, rich(opening.lead)) }
+    #if chapter-lead != "" { v(3pt); text(fill: slate, size: 10.7pt, rich(chapter-lead)) }
   ])
 #for section in guide.sections {
   if section.kind != "chapter" {

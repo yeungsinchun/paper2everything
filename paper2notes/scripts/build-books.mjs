@@ -106,8 +106,9 @@ export function validateChapterPresentation(page) {
   const data = JSON.parse(page.content);
   const text = value => typeof value === 'string' && value.trim().length > 0;
   const record = value => value && typeof value === 'object' && !Array.isArray(value);
+  const copyFields = page.type === 'overview' ? ['heading', 'context', 'note'] : ['heading', 'intro', 'context', 'note'];
   if (!record(data) || !text(data.heading) || !record(data.entries) || Object.keys(data).some(key =>
-    key !== 'entries' && (!['heading', 'intro', 'context', 'note'].includes(key) || !text(data[key])))) {
+    key !== 'entries' && (!copyFields.includes(key) || !text(data[key])))) {
     throw new Error(`${page.route}: invalid contents parameters`);
   }
   const fields = page.type === 'overview' ? ['title', 'description', 'icon', 'tag'] : ['title', 'description'];
@@ -117,8 +118,14 @@ export function validateChapterPresentation(page) {
       throw new Error(`${page.route}: invalid contents entry ${key}`);
     }
   }
-  if (page.type === 'map' && data.entries['summary.html']?.title !== 'Summary') {
-    throw new Error(`${page.route}: chapter maps require a Summary entry`);
+  if (page.type === 'map') {
+    const hasSummary = Object.hasOwn(data.entries, 'summary.html');
+    if (!hasSummary && !page.route.startsWith('book2/')) {
+      throw new Error(`${page.route}: chapter map requires a Summary entry`);
+    }
+    if (hasSummary && data.entries['summary.html'].title !== 'Summary') {
+      throw new Error(`${page.route}: Summary entry must be titled Summary`);
+    }
   }
   return data;
 }
@@ -260,12 +267,11 @@ const editions = [
 function pageIcon(mark) {
   return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v4a2 2 0 0 0 2 2h4${mark}"/></svg>`;
 }
-function chapterDownloads(chapter, root, iconsOnly = false) {
+function chapterDownloads(chapter, root) {
   const links = editions.map(({ suffix, label, mark }) => {
     const file = `${chapter.id.replace('/', '-')}${suffix}.pdf`;
     const name = escape(`Download ${chapter.label} ${chapter.title} PDF · ${label}`);
-    const text = iconsOnly ? '' : (suffix ? 'PDF + key' : 'PDF');
-    return `<a href="${root}chapters/${file}" download="${file}" aria-label="${name}" title="${name}">${pageIcon(mark)}${text}</a>`;
+    return `<a href="${root}chapters/${file}" download="${file}" aria-label="${name}"><span class="pdf-tip">${escape(label)}</span>${pageIcon(mark)}</a>`;
   });
   return `<span class="chapter-downloads">${links.join('')}</span>`;
 }
@@ -281,10 +287,25 @@ function contentsTile(node, entry, href, root) {
     <span class="p2n-cc-t">${label}<b>${escape(entry.title)}</b>${description}</span>
     ${chapter ? '<span class="p2n-icon chapter-gutter" aria-hidden="true"></span>' : arrow}
   </a>`;
-  return chapter ? `<div class="p2n-cc-wrap">${link}${chapterDownloads(node, root, true)}</div>` : link;
+  return chapter ? `<div class="p2n-cc-wrap">${link}${chapterDownloads(node, root)}</div>` : link;
+}
+// Old chapter-index fragments now live on the section page. moves.json cannot
+// point an id at another page, so the index sends the fragment there.
+function legacyRedirect(pages, children) {
+  const moved = {};
+  for (const child of children) {
+    const source = pages.find(p => p.route === child.route);
+    if (!source) continue;
+    const file = child.route.split('/').pop();
+    for (const match of source.content.matchAll(/\bid="([^"]+)"/g)) {
+      if (/^[A-Za-z0-9_-]+$/.test(match[1])) moved[match[1]] = file;
+    }
+  }
+  if (!Object.keys(moved).length) return '';
+  return `<script>(()=>{const moved=${JSON.stringify(moved)};function redirect(){const id=location.hash.slice(1);if(Object.hasOwn(moved,id))location.replace(moved[id]+"#"+id);}addEventListener("hashchange",redirect);redirect();})();</script>`;
 }
 const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">';
-function renderContents(page, { contents, navigation, books }, book, root) {
+function renderContents(page, { contents, navigation, books, pages }, book, root) {
   const parent = navigation.find(node => node.route === page.route);
   const children = navigation.filter(node => node.parent === parent.id);
   const data = page.contents;
@@ -302,7 +323,6 @@ function renderContents(page, { contents, navigation, books }, book, root) {
     const practice = { title: 'Practice', description: 'Questions by category', icon: 'library' };
     entries.push(contentsTile({ kind: 'practice' }, practice, `${root}qb/${book}.html`, root));
   }
-  const legend = editions.map(({ label, mark }) => `<span>${pageIcon(mark)}${label}</span>`).join('');
   const { elective } = BOOK_PRACTICE[book];
   let more = '';
   if (!overview) more = `<a class="contents-back" href="../index.html">← Book ${book.slice(4)} contents</a>`;
@@ -314,7 +334,7 @@ function renderContents(page, { contents, navigation, books }, book, root) {
     book, scope: escape(scope), heading: escape(data.heading),
     downloads: overview ? '' : `\n    ${chapterDownloads(parent, root)}`,
     intro: data.intro ? `<p class="contents-intro">${escape(data.intro)}</p>` : '',
-    legend: overview ? `<div class="chapter-legend"><strong>PDF</strong>${legend}</div>` : '',
+    legend: '',
     anchor: overview ? '' : ' id="chapter-sections"', entries: entries.join('\n'),
     note: data.note ? `<p class="note">${escape(data.note)}</p>` : '', more,
   });
@@ -325,6 +345,7 @@ ${fonts}
 <link rel="stylesheet" href="${root}css/book-layout.css">`;
   // Bookmarks from the former embedded practice list can include a source filter.
   let scripts = overview ? `<script>if (location.hash === '#practice') location.replace('${root}qb/${book}.html' + location.search);</script>` : '';
+  if (!overview && page.route.startsWith('book2/')) scripts += legacyRedirect(pages, children);
   if (/\\[([]|\$\$/.test(content)) {
     head += `\n<link rel="stylesheet" href="${root}vendor/katex/katex.min.css">`;
     scripts += ['vendor/katex/katex.min.js', 'vendor/katex/auto-render.min.js', 'js/math.js']
@@ -372,11 +393,8 @@ export function renderPage(page, layout, footer = defaultFooter) {
     }
     const chapterId = posix.dirname(page.route);
     const downloads = chapterDownloads(navNodes.find(n => n.id === chapterId), root);
-    if (page.type === 'chapter') {
-      slots.content = slots.content.replace('</h1>', `$&\n${downloads}`);
-    } else {
-      slots.content = slots.content.replace(/<button\b[^>]*\bdata-notes-export[^>]*>[^<]*<\/button>/, downloads);
-    }
+    if (page.type === 'chapter') slots.content = slots.content.replace('</h1>', `$&\n${downloads}`);
+    else slots.content = slots.content.replace(/<button\b[^>]*\bdata-notes-export[^>]*>[^<]*<\/button>/, downloads);
   }
   slots.content = renderElectivePractice(slots.content, page, root, electivePractice.byRoute);
   slots.head += `\n<link rel="stylesheet" href="${root}css/chapter-pdf.css">`;

@@ -1,0 +1,75 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 2.2 Constant acceleration equations"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../css/figure-motion.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+  <style>
+    /* Ch.2 only: quantity colors for displacement graphs. */
+    .physics-figure svg .displacement { stroke: var(--fig-displacement); stroke-width: var(--fig-stroke-bold); fill: none; stroke-linecap: round; }
+    .physics-figure svg .displacement-text { fill: var(--fig-displacement); }
+    .physics-figure svg .displacement-guide { stroke: var(--fig-displacement); stroke-width: var(--fig-stroke-hair); fill: none; }
+  </style>
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 2.2</p>
+    <h1>Constant acceleration equations</h1>
+<section class="idea" id="uam">
+      <header><h2><span class="sec-num">B</span>Constant acceleration equations</h2></header>
+      <figure class="fig" id="uam--fig-1">
+        <div class="visual stage physics-figure" id="uam-vis" data-motion="once">
+          <svg viewBox="0 0 480 260" role="img" aria-label="With a constant positive acceleration from rest, the position follows a parabola and velocity follows a straight line. Equal time intervals give increasingly wide ticker dots." xmlns="http://www.w3.org/2000/svg">
+            <defs><marker id="uam-vis-force" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-force)"/></marker><marker id="uam-vis-velocity" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-velocity)"/></marker><marker id="uam-vis-ink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L6 4 L0 8 Z" fill="var(--fig-ink)"/></marker></defs>
+
+            <text class="displacement-text" x="125" y="24">Displacement</text><text class="velocity-text" x="355" y="24">Velocity</text>
+            <path class="guide" d="M40 40 V160 H215"/><text x="205" y="180">t</text><text class="displacement-text" x="48" y="30">s</text><path class="guide" d="M270 40 V160 H445"/><text x="435" y="180">t</text><text class="velocity-text" x="278" y="30">v</text>
+            <path class="displacement" data-reveal d="M40 160 Q122.5 160 205 45"/>
+            <path class="velocity" data-reveal d="M270 160 L435 45"/>
+            <text class="velocity-text" x="125" y="194">Slope = v</text><text class="accel-text" x="355" y="194">Slope = a</text>
+            <path class="guide" d="M36 215 H444"/>
+            <circle cx="70" cy="215" r="5" class="ink-fill" data-fade data-start="0"/><circle cx="82" cy="215" r="5" class="ink-fill" data-fade data-start="0.12"/><circle cx="118" cy="215" r="5" class="ink-fill" data-fade data-start="0.24"/><circle cx="178" cy="215" r="5" class="ink-fill" data-fade data-start="0.36"/><circle cx="262" cy="215" r="5" class="ink-fill" data-fade data-start="0.48"/><circle cx="370" cy="215" r="5" class="ink-fill" data-fade data-start="0.6"/>
+            <text x="240" y="246">Equal time steps · increasing distance</text>
+          </svg>
+          <button type="button" class="stage-replay" hidden>Replay</button>
+        </div>
+        <figcaption><b>Fig 2.2</b> Constant \( a \): \( v\!-\!t \) straight, \( s\!-\!t \) parabola.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>With constant acceleration, \( v\!-\!t \) is straight (slope \( a \)), \( s\!-\!t \) is a parabola. Ticker-tape dots are equally spaced in speed increase.</p></details>
+      </figure>
+      <div class="def" id="uam--def-1"><span class="tag">UAM equations (a constant)</span>
+        <p>\[ v = u + at \qquad s = \tfrac12(u+v)t \qquad s = ut + \tfrac12 at^2 \qquad v^2 = u^2 + 2as \]</p>
+        <p>Choose the one that has your unknown and not the one you don’t need. Signs carry direction: take one direction as positive.</p>
+      </div>
+      <table class="notes" id="uam--table-1">
+        <thead><tr><th>If you know</th><th>Use</th></tr></thead>
+        <tbody>
+          <tr><td>\( u, a, t \) → \( v \)</td><td>\( v=u+at \)</td></tr>
+          <tr><td>\( u, v, t \) → \( s \)</td><td>\( s=\tfrac12(u+v)t \)</td></tr>
+          <tr><td>\( u, a, t \) → \( s \)</td><td>\( s=ut+\tfrac12 at^2 \)</td></tr>
+          <tr><td>\( u, v, a \) → \( s \) (no \( t \))</td><td>\( v^2=u^2+2as \)</td></tr>
+        </tbody>
+      </table>
+      <div class="check" id="uam--check-1" data-check="mc" data-answer="B">
+        <h3>Quick check</h3>
+        <p>A ball falls \( 3\ \text{m s}^{-1} \) down, bounces to \( 2\ \text{m s}^{-1} \) up in \( 0.2\ \text{s} \). Average acceleration (take up as +)?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">\( 5\ \text{m s}^{-2} \) downward</button>
+          <button type="button" data-choice="B">\( 25\ \text{m s}^{-2} \) upward</button>
+          <button type="button" data-choice="C">\( 5\ \text{m s}^{-2} \) upward</button>
+          <button type="button" data-choice="D">\( 25\ \text{m s}^{-2} \) downward</button>
+        </div>
+        <p class="feedback"></p><div class="explain" id="uam--explain-1" hidden><p>\( a = (v-u)/t = (2 - (-3))/0.2 = 25\ \text{m s}^{-2} \) up. Sign matters — take one direction as positive and keep it.</p></div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/figure-motion.js"></script>
+<!-- slot:trailing -->

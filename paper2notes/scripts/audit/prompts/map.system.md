@@ -15,7 +15,7 @@ Output exactly one fenced ```json block:
 }
 ```
 
-- section: the primary section id (e.g. "25-1", "26-2", "book2/ch02") that contains the knowledge needed to solve the item. For Book 2, map to chapter page.
+- section: the primary section id (e.g. "25-1", "26-2", "book2/ch02/speed-velocity") that contains the knowledge needed to solve the item.
 - confidence: 0.0-1.0
 - secondary: other sections that also contain relevant material
 

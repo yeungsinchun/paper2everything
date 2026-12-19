@@ -1,38 +1,59 @@
 .chapter-downloads,
-.chapter-legend,
-.chapter-legend span,
 .chapter-downloads a {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
 }
-.chapter-downloads,
-.chapter-legend {
+.chapter-downloads {
   flex-wrap: wrap;
   color: var(--ink-2);
   font: 700 var(--text-sm)/1.2 var(--font-body);
 }
-.chapter-legend {
-  column-gap: var(--space-4);
-  margin-bottom: calc(-1 * var(--space-2));
-}
-.chapter-legend strong { letter-spacing: .08em; }
-.chapter-legend svg,
-.chapter-downloads a { color: var(--brand-strong); }
 .chapter-downloads a {
+  position: relative;
+  box-sizing: border-box;
+  justify-content: center;
+  width: var(--hit);
+  min-width: var(--hit);
+  height: var(--hit);
   min-height: var(--hit);
-  padding: 0 var(--space-3);
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--card);
+  color: var(--brand-strong);
   text-decoration: none;
   font: inherit;
   font-weight: 800;
+  flex: none;
 }
+.chapter-downloads a .pdf-tip {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: calc(100% + 6px);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+  font: 700 var(--text-sm)/1.2 var(--font-body);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+/* Tint the icon, not the larger hit area around it. */
 .chapter-downloads a:is(:hover, :focus-visible) {
-  background: var(--brand-soft);
+  color: var(--teal-900);
   border-color: var(--brand);
 }
+@media (hover: hover) and (pointer: fine) {
+  .chapter-downloads a:hover .pdf-tip { opacity: 1; visibility: visible; }
+  main:has(.chapter-downloads a:hover) .chapter-downloads a:not(:hover) .pdf-tip { opacity: 0; visibility: hidden; }
+}
+.chapter-downloads a:focus-visible .pdf-tip { opacity: 1; visibility: visible; }
 .chapter-downloads a:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: -2px;
@@ -87,19 +108,10 @@
   pointer-events: none;
 }
 .p2n-cc-wrap .chapter-downloads a {
-  position: relative;
-  justify-content: center;
-  width: var(--hit);
-  padding: 0;
   border: none;
   background: transparent;
 }
-.p2n-cc-wrap .chapter-downloads a:first-child { padding-left: var(--space-2); }
-.p2n-cc-wrap .chapter-downloads a:last-child { padding-right: var(--space-2); }
-.p2n-cc-wrap .chapter-downloads a:is(:hover, :focus-visible) {
-  color: var(--teal-900);
-  background: var(--teal-100);
-}
+.p2n-cc-wrap .chapter-downloads .pdf-tip { bottom: calc(100% + 2px); }
 /* Keep the pair together beside a heading or in the lesson's compact tool row. */
 :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads {
   width: fit-content;
@@ -108,16 +120,28 @@
   vertical-align: top;
 }
 :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads a {
-  gap: var(--space-1);
-  justify-content: center;
-  padding: 0 7px;
+  gap: 0;
   border: 0;
   background: transparent;
-  white-space: nowrap;
-  font: 800 13px/1 var(--font-body);
 }
 :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads svg { width: 17px; height: 17px; }
-:is(.p2n-page-frame, .p2n-book-head) .chapter-downloads a:is(:hover, :focus-visible) { background: var(--brand-soft); }
+/* The floated lesson tools sit too close to the sticky header for a tip above them. */
+.p2n-page-frame > .page-tools .chapter-downloads { position: relative; }
+.p2n-page-frame > .page-tools .chapter-downloads a { position: static; }
+.p2n-page-frame > .page-tools .chapter-downloads .pdf-tip {
+  right: calc(100% + var(--space-2));
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+@media (max-width: 719px) {
+  .p2n-book-head .chapter-downloads { position: relative; }
+  .p2n-book-head .chapter-downloads a { position: static; }
+  .p2n-book-head .chapter-downloads a .pdf-tip {
+    top: calc(100% + 2px);
+    bottom: auto;
+  }
+}
 .p2n-page-frame > .page-tools,
 .p2n-page-frame--chapter > .chapter-downloads:has(+ .lede) {
   float: right;
@@ -131,9 +155,7 @@
 }
 @media (max-width: 374px) {
   .p2n-cc-wrap .p2n-label { letter-spacing: normal; }
-  :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads svg { display: none; }
-  :is(.p2n-page-frame, .p2n-book-head) .chapter-downloads a { min-width: var(--hit); }
 }
 @media print {
-  .chapter-legend, .chapter-downloads { display: none; }
+  .chapter-downloads { display: none; }
 }

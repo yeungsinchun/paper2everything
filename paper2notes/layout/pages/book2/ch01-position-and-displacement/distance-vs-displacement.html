@@ -1,0 +1,115 @@
+<!-- page
+{
+  "type": "section",
+  "title": "Section 1.1 Distance vs displacement"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="css/notes.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Section 1.1</p>
+    <h1>Distance vs displacement</h1>
+<section class="lo-block" id="ch--lo-1">
+      <h2>Goals</h2>
+      <p class="lo-stem">Students should be able to:</p>
+      <ul class="lo-list">
+        <li><p>describe the change of position of objects in terms of distance and displacement</p></li>
+        <li><p>present information on displacement-time graphs for moving objects</p></li>
+        <li><p>distinguish between scalar and vector quantities</p></li>
+        <li><p>use scalars and vectors to represent physical quantities</p></li>
+      </ul>
+    </section>
+
+<section class="idea" id="distance-vs-displacement">
+      <header><h2><span class="sec-num">A</span>Distance vs displacement</h2></header>
+      <figure class="fig" id="distance-vs-displacement--fig-1">
+        <div class="fig-frame">
+          <div class="p2n-readouts" role="group" aria-label="Live readouts for the mouse trench">
+            <p class="p2n-readout" data-readout="distance" data-quantity="distance"><span class="p2n-swatch" aria-hidden="true"></span><b>Distance travelled</b><span class="p2n-num">0 m</span></p>
+            <p class="p2n-readout" data-readout="displacement" data-quantity="displacement"><span class="p2n-swatch" aria-hidden="true"></span><b>Displacement</b><span class="p2n-num">0 m</span></p>
+          </div>
+          <div class="visual stage focus-stage" id="trench-vis" data-scene="trench">
+            <canvas class="scene-canvas" width="960" height="420" aria-label="Mouse walks 500 m east then 500 m north: the 1000 m path is drawn as a cyan dashed line A to B to C, and the 707 m straight-line displacement is a violet arrow from A to C"></canvas>
+            <span class="hud-label" data-hud="A">A</span>
+            <span class="hud-label" data-hud="B">B</span>
+            <span class="hud-label" data-hud="C">C</span>
+            <span class="hud-label" data-hud="leg-east" data-quantity="distance">500 m east</span>
+            <span class="hud-label" data-hud="leg-north" data-quantity="distance">500 m north</span>
+            <span class="hud-label" data-hud="diag" data-quantity="displacement">displacement</span>
+            <span class="hud-label" data-hud="mouse">mouse</span>
+          </div>
+        </div>
+        <figcaption><b>Fig 1.1</b> Path 1000 m; straight-line displacement 707 m north-east.</figcaption>
+        <details class="fig-more"><summary>More</summary><p>Givens: the mouse starts at A, walks 500 m due east to B, then 500 m due north to C at a steady \( 1.6\ \text{m s}^{-1} \). The path is 1000 m; the straight-line change of position is 707 m at 45° north of east. The trip takes 625 s, so average velocity \( 707/625 = 1.13\ \text{m s}^{-1} \) NE is smaller than the average speed \( 1.6\ \text{m s}^{-1} \).</p></details>
+      </figure>
+      <dl class="p2n-defs" id="distance-vs-displacement--def-1">
+        <div class="p2n-def" data-quantity="distance">
+          <dt>Distance</dt>
+          <dd>Whole path length: 500 m + 500 m = 1000 m on this trip.</dd>
+          <dd>Scalar — magnitude only, so it is never negative.</dd>
+        </div>
+        <div class="p2n-def" data-quantity="displacement">
+          <dt>Displacement</dt>
+          <dd>Straight arrow from start to finish: 707 m north-east.</dd>
+          <dd>Vector — magnitude and direction both matter.</dd>
+        </div>
+      </dl>
+      <aside class="p2n-formula" id="distance-vs-displacement--formula-1" data-quantity="displacement" aria-label="Displacement formula and key">
+        <p>\( \Delta\vec s \;=\; \vec s_{\text{final}} - \vec s_{\text{initial}} \)</p>
+        <dl class="p2n-formula-key">
+          <dt>\( \Delta\vec s \)</dt><dd>displacement in metres, east and north positive</dd>
+          <dt>\( \vec s_{\text{final}} \)</dt><dd>position of the finish, C</dd>
+          <dt>\( \vec s_{\text{initial}} \)</dt><dd>position of the start, A</dd>
+        </dl>
+      </aside>
+      <div class="p2n-compare" id="distance-vs-displacement--table-1" role="group" aria-label="Distance and displacement compared">
+        <section class="p2n-compare-card" data-quantity="distance">
+          <header><h3>Distance</h3></header>
+          <p class="p2n-compare-row"><b>What it is</b><span>Length of the whole path</span></p>
+          <p class="p2n-compare-row"><b>Sign</b><span>Always \( \ge 0 \)</span></p>
+          <p class="p2n-compare-row"><b>This trip</b><span>1000 m</span></p>
+        </section>
+        <section class="p2n-compare-card" data-quantity="displacement">
+          <header><h3>Displacement</h3></header>
+          <p class="p2n-compare-row"><b>What it is</b><span>Start → finish arrow</span></p>
+          <p class="p2n-compare-row"><b>Sign</b><span>Sign carries the direction</span></p>
+          <p class="p2n-compare-row"><b>This trip</b><span>707 m north-east</span></p>
+        </section>
+      </div>
+      <div class="check" id="distance-vs-displacement--check-1" data-check="mc" data-answer="B" data-summary="Displacement joins the start directly to the finish, regardless of the route.">
+        <h3>Quick check</h3>
+        <p>Which arrow is the displacement for this trip?</p>
+        <div class="choices">
+          <button type="button" data-choice="A">The 1000 m route A → B → C</button>
+          <button type="button" data-choice="B">The 707 m straight arrow A → C</button>
+          <button type="button" data-choice="C">The 500 m leg B → C</button>
+          <button type="button" data-choice="D">There is none: the trip stops at C</button>
+        </div>
+        <p class="feedback"></p>
+        <button type="button" data-reveal>Show answer</button>
+        <div class="model" id="distance-vs-displacement--model-1" hidden>
+          <table class="reason-table">
+            <thead><tr><th>Quantity</th><th>Working</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Distance</th><td>Distance is the path: \( 500 + 500 = 1000\ \text{m} \).</td></tr>
+              <tr><th scope="row">Displacement</th><td>Use the straight arrow from A to C: \( |\Delta\vec s| = \sqrt{500^2+500^2} = 707\ \text{m} \) at \( 45^\circ \) north of east.</td></tr>
+              <tr><th scope="row">Average speed</th><td>Divide the path length by time: \( 1000/625 = 1.6\ \text{m s}^{-1} \).</td></tr>
+              <tr><th scope="row">Average velocity</th><td>Divide the displacement by time: \( 707/625 = 1.13\ \text{m s}^{-1} \) NE.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+  <script src="../js/scene-motion.js"></script>
+  <script src="../../vendor/three/three.min.js"></script>
+  <script src="js/diagrams3d.js"></script>
+<!-- slot:trailing -->
