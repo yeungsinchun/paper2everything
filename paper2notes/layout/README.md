@@ -39,7 +39,7 @@ For an `overview` or `map`, leave `head` and `scripts` empty. Write JSON in `con
 - Set `heading` and optionally `context` (such as a syllabus number) or `note`. Only a chapter map can include an `intro`; the book overview goes straight to the chapter cards.
 - Key `entries` by the existing relative destination, for example `ch01-a-cosmic-journey/index.html` or `1-1.html`.
   Each entry has a `title` and optional `description`. Overview entries also require `icon` and can include a `tag` such as `Extension`.
-- Include `summary.html` with title `Summary` on every map except Book 2, whose chapters do not have standalone summaries. The compiler puts any Summary card last. Use plain text, escaping TeX backslashes for JSON. The compiler loads KaTeX only for math.
+- Include `summary.html` with title `Summary` on every map. The compiler rejects a map without it and puts the Summary card last. Use plain text, escaping TeX backslashes for JSON. The compiler loads KaTeX only for math.
 
 The same inventory that powers the path picker supplies the order, links and displayed numbers. Missing or extra destinations fail the build.
 `contentsTile` renders each entry. Overviews put the two PDF icons on each chapter. The final **Practice** tile links to that book’s [Question Bank](#in-book-practice) without adding a chapter number, downloads or a lesson route.
@@ -168,7 +168,7 @@ The nginx deployment still serves static files at unchanged addresses.
 | Book | Overview | Complete chapter | Chapter map | Section | Summary | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1 | 0 | 4 | 14 | 4 | 23 |
-| 2 | 1 | 0 | 10 | 52 | 0 | 63 |
+| 2 | 1 | 0 | 10 | 42 | 10 | 63 |
 | 3 | 1 | 0 | 7 | 26 | 7 | 41 |
 | 4 | 1 | 0 | 8 | 15 | 8 | 32 |
 | 5 | 1 | 0 | 3 | 8 | 3 | 15 |
@@ -176,7 +176,7 @@ The nginx deployment still serves static files at unchanged addresses.
 | 7 | 1 | 0 | 3 | 9 | 3 | 16 |
 | 8 | 1 | 0 | 4 | 10 | 4 | 19 |
 | 9 | 1 | 0 | 3 | 10 | 3 | 17 |
-| **Total** | **9** | **0** | **46** | **156** | **36** | **247** |
+| **Total** | **9** | **0** | **46** | **146** | **46** | **247** |
 
 The regression tests resolve every stylesheet and script in the generated routes, so a page that points at a missing asset fails.
 The original `data-notes-export` slot marks the lesson tool row. Those pages still load `js/checks.js` for concept checks, not for chapter downloads.
@@ -211,7 +211,8 @@ Run `chrome-devtools-axi run < paper2notes/scripts/check-reasoning.browser.mjs` 
 
 The ID comparison excludes generated elective quizzes. `scripts/elective-practice.test.mjs` checks their question IDs and order separately.
 The byte comparisons ignore only empty-line whitespace and whitespace at slot boundaries.
-Book 2 chapter indexes are contents pages. Each former idea is a section page in that chapter directory, and the goals stay on the first section.
+Book 2 chapter indexes are contents pages. Each former idea is a section page in that chapter directory, and the goals stay on the first section and repeat in the summary.
+Each former Book 2 `quiz.html` address redirects to that chapter’s `summary.html` in `deploy/cloudrun/nginx.conf`.
 Lesson-local subsections remain inside a section’s `content` slot; they are not separate routes.
 
 Browser review uses one representative for every existing book/page-type pair.

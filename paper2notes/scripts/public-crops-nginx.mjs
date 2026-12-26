@@ -147,6 +147,18 @@ test("nginx serves both practice modules as JavaScript", () => {
   }
 });
 
+// Intent: replacing Book 2's chapter-ending DSE practice with Summary must not break saved links.
+test("nginx sends each former Book 2 practice address to that chapter's Summary", () => {
+  const locations = nginxLocations(readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/nginx.conf"), "utf8"));
+  const chapters = readdirSync(join(PAPER2NOTES_ROOT, "notes/book2")).filter(name => name.startsWith("ch"));
+  assert.equal(chapters.length, 10);
+  for (const chapter of chapters) {
+    const { uri } = resolveNginxRequest(locations, `/book2/${chapter}/quiz.html`);
+    assert.equal(uri, `/book2/${chapter}/summary.html`);
+    assert.ok(existsSync(join(PAPER2NOTES_ROOT, "notes", uri)), uri);
+  }
+});
+
 test("nginx.conf rewrites every published page crop URL onto the single dse tree and caches only assets", () => {
   const locations = nginxLocations(readFileSync(join(PAPER2NOTES_ROOT, "deploy/cloudrun/nginx.conf"), "utf8"));
   const manifestPaths = manifestPathSet(REPO_ROOT);

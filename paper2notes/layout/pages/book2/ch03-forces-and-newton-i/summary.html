@@ -1,0 +1,119 @@
+<!-- page
+{
+  "type": "summary",
+  "title": "Book 2 Ch.3 summary: Forces and Newton I"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Chapter 3</p>
+    <h1>Summary: Forces and Newton I</h1>
+    <p class="lede">Formulae, definitions, static and kinetic friction side by side, and the usual traps.</p>
+
+    <section class="lo-block" id="ch3-summary-goals">
+      <h2>Goals</h2>
+      <p class="lo-stem">Students should be able to:</p>
+      <ul class="lo-list">
+        <li><p>describe the meaning of inertia and its relationship to mass</p></li>
+        <li><p>state Newton’s First Law and use it to explain rest or uniform motion</p></li>
+        <li><p>understand friction as a force opposing motion/tendency of motion</p></li>
+        <li><p>find the vector sum of coplanar forces graphically and algebraically</p></li>
+        <li><p>resolve a force into components along two perpendicular directions</p></li>
+      </ul>
+    </section>
+
+    <section class="idea" id="ch3-formulas">
+      <header>
+        <h2><span class="sec-num">1</span>Formula sheet</h2>
+      </header>
+      <div class="formula-sheet">
+        <div class="eq" id="ch3-formulas-eq-net-force">\[ \vec F_{\text{net}} = \sum \vec F \]</div>
+        <div class="eq" id="ch3-formulas-eq-components">\[ \begin{aligned} & F_x = F\cos\theta \\ & F_y = F\sin\theta \\ & (\theta \text{ from the } x\text{-direction}) \end{aligned} \]</div>
+        <div class="eq" id="ch3-formulas-eq-recombine">\[ F = \sqrt{F_x^2 + F_y^2} \qquad \tan\theta = \frac{F_y}{F_x} \]</div>
+        <div class="eq" id="ch3-formulas-eq-first-law">\[ \vec F_{\text{net}} = 0 \quad\Longleftrightarrow\quad \vec v \text{ is constant} \]</div>
+        <div class="eq" id="ch3-formulas-eq-friction">\[ f_s \le \mu_s N \qquad f_k = \mu_k N \]</div>
+      </div>
+    </section>
+
+    <section class="idea" id="ch3-definitions">
+      <header>
+        <h2><span class="sec-num">2</span>Definitions</h2>
+      </header>
+      <table class="notes" id="ch3-definitions-notes">
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th>Force</th><td>a push or a pull; a vector measured in newtons (N)</td></tr>
+          <tr><th>Net force</th><td>the vector sum of all the forces acting on one object</td></tr>
+          <tr><th>Newton’s first law</th><td>an object stays at rest or moves with uniform velocity unless a net force acts on it</td></tr>
+          <tr><th>Inertia</th><td>the tendency of an object to keep its state of motion; a larger mass has more inertia</td></tr>
+          <tr><th>Component</th><td>the part of a force along a chosen direction</td></tr>
+          <tr><th>Friction</th><td>a contact force that opposes sliding, or the tendency to slide, between surfaces</td></tr>
+          <tr><th>Normal force</th><td>the push of a surface on an object, at right angles to the surface</td></tr>
+          <tr><th>Limiting friction</th><td>the largest static friction before sliding starts, \(\mu_s N\)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="idea" id="ch3-compare">
+      <header>
+        <h2><span class="sec-num">3</span>Static and kinetic friction compared</h2>
+      </header>
+      <table class="notes" id="ch3-compare-notes">
+        <thead><tr><th></th><th>Static friction</th><th>Kinetic friction</th></tr></thead>
+        <tbody>
+          <tr><th>Acts when</th><td>surfaces do not slide over each other</td><td>surfaces slide over each other</td></tr>
+          <tr><th>Size</th><td>adjusts to match the push, up to \(\mu_s N\)</td><td>about constant at \(\mu_k N\)</td></tr>
+          <tr><th>Direction</th><td>against the tendency to slide</td><td>against the sliding</td></tr>
+          <tr><th>Usually</th><td>has the larger maximum</td><td>is smaller than limiting friction</td></tr>
+          <tr><th>Example</th><td>a box that a gentle push cannot move</td><td>a block sliding to rest</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="idea" id="ch3-traps">
+      <header>
+        <h2><span class="sec-num">4</span>Traps that cost marks</h2>
+      </header>
+      <div class="trap-grid">
+        <div class="trap">
+          <h3>Zero net force is not "at rest"</h3>
+          <p>The object may be moving at constant speed in a straight line.</p>
+        </div>
+        <div class="trap">
+          <h3>Motion needs no force</h3>
+          <p>A net force changes velocity. No forward force is needed to keep a constant velocity.</p>
+        </div>
+        <div class="trap">
+          <h3>Inertia is not a force</h3>
+          <p>Never draw inertia on a diagram. It depends on mass, not on speed.</p>
+        </div>
+        <div class="trap">
+          <h3>Friction is not always μN</h3>
+          <p>Static friction equals only what is needed to prevent sliding. It reaches \(\mu_s N\) just before slipping.</p>
+        </div>
+        <div class="trap">
+          <h3>Cosine is for the side next to θ</h3>
+          <p>Use \(F\cos\theta\) for the component beside the angle. Check which direction the angle is measured from.</p>
+        </div>
+        <div class="trap">
+          <h3>Do not count a force twice</h3>
+          <p>Once a force is split into components, use the components in place of the force.</p>
+        </div>
+        <div class="trap">
+          <h3>Largest and smallest resultant</h3>
+          <p>Two forces give at most \(F_1 + F_2\) (same direction) and at least \(|F_1 - F_2|\) (opposite directions).</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="next"><a href="../ch04-newton-ii-and-iii/index.html">Next: Chapter 4 Newton II and III →</a></p>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+<!-- slot:trailing -->

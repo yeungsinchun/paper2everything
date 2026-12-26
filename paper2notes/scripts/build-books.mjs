@@ -120,7 +120,7 @@ export function validateChapterPresentation(page) {
   }
   if (page.type === 'map') {
     const hasSummary = Object.hasOwn(data.entries, 'summary.html');
-    if (!hasSummary && !page.route.startsWith('book2/')) {
+    if (!hasSummary) {
       throw new Error(`${page.route}: chapter map requires a Summary entry`);
     }
     if (hasSummary && data.entries['summary.html'].title !== 'Summary') {
@@ -292,8 +292,9 @@ function contentsTile(node, entry, href, root) {
 // Old chapter-index fragments now live on the section page. moves.json cannot
 // point an id at another page, so the index sends the fragment there.
 function legacyRedirect(pages, children) {
-  const moved = {};
-  for (const child of children) {
+  // These ids belonged to the practice ending that each Summary replaced.
+  const moved = Object.fromEntries(['quiz', 'quiz--check-1', 'quiz--model-1'].map(id => [id, 'summary.html']));
+  for (const child of children.filter(node => node.kind === 'section')) {
     const source = pages.find(p => p.route === child.route);
     if (!source) continue;
     const file = child.route.split('/').pop();
@@ -301,7 +302,6 @@ function legacyRedirect(pages, children) {
       if (/^[A-Za-z0-9_-]+$/.test(match[1])) moved[match[1]] = file;
     }
   }
-  if (!Object.keys(moved).length) return '';
   return `<script>(()=>{const moved=${JSON.stringify(moved)};function redirect(){const id=location.hash.slice(1);if(Object.hasOwn(moved,id))location.replace(moved[id]+"#"+id);}addEventListener("hashchange",redirect);redirect();})();</script>`;
 }
 const fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">';

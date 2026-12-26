@@ -464,11 +464,6 @@
     "book2/ch01-position-and-displacement/index.html": [
       "chapter-sections"
     ],
-    "book2/ch01-position-and-displacement/quiz.html": [
-      "quiz",
-      "quiz--check-1",
-      "quiz--model-1"
-    ],
     "book2/ch01-position-and-displacement/scalars-vectors.html": [
       "peter-vis",
       "scalars-vectors",
@@ -478,6 +473,18 @@
       "scalars-vectors--fig-2",
       "scalars-vectors--model-1",
       "vector-add-vis"
+    ],
+    "book2/ch01-position-and-displacement/summary.html": [
+      "ch1-compare",
+      "ch1-compare-notes",
+      "ch1-definitions",
+      "ch1-definitions-notes",
+      "ch1-formulas",
+      "ch1-formulas-eq-displacement",
+      "ch1-formulas-eq-perpendicular",
+      "ch1-formulas-eq-slope",
+      "ch1-summary-goals",
+      "ch1-traps"
     ],
     "book2/ch01-position-and-displacement/vector-example.html": [
       "shirley-vis",
@@ -524,11 +531,6 @@
     "book2/ch02-velocity-and-acceleration/index.html": [
       "chapter-sections"
     ],
-    "book2/ch02-velocity-and-acceleration/quiz.html": [
-      "quiz",
-      "quiz--check-1",
-      "quiz--model-1"
-    ],
     "book2/ch02-velocity-and-acceleration/speed-velocity.html": [
       "ch--lo-1",
       "lo-heading",
@@ -542,6 +544,20 @@
       "st-vt-vis-force",
       "st-vt-vis-ink",
       "st-vt-vis-velocity"
+    ],
+    "book2/ch02-velocity-and-acceleration/summary.html": [
+      "ch2-compare",
+      "ch2-compare-notes",
+      "ch2-definitions",
+      "ch2-definitions-notes",
+      "ch2-formulas",
+      "ch2-formulas-eq-acceleration",
+      "ch2-formulas-eq-averages",
+      "ch2-formulas-eq-free-fall",
+      "ch2-formulas-eq-uniform-acceleration",
+      "ch2-formulas-eq-uniform-displacement",
+      "ch2-summary-goals",
+      "ch2-traps"
     ],
     "book2/ch02-velocity-and-acceleration/uam.html": [
       "uam",
@@ -581,11 +597,6 @@
       "newton1-friction--explain-1",
       "newton1-friction--fig-1"
     ],
-    "book2/ch03-forces-and-newton-i/quiz.html": [
-      "quiz",
-      "quiz--check-1",
-      "quiz--model-1"
-    ],
     "book2/ch03-forces-and-newton-i/resolution.html": [
       "resolution",
       "resolution--check-1",
@@ -596,6 +607,20 @@
       "resolve-vis-force",
       "resolve-vis-ink",
       "resolve-vis-velocity"
+    ],
+    "book2/ch03-forces-and-newton-i/summary.html": [
+      "ch3-compare",
+      "ch3-compare-notes",
+      "ch3-definitions",
+      "ch3-definitions-notes",
+      "ch3-formulas",
+      "ch3-formulas-eq-components",
+      "ch3-formulas-eq-first-law",
+      "ch3-formulas-eq-friction",
+      "ch3-formulas-eq-net-force",
+      "ch3-formulas-eq-recombine",
+      "ch3-summary-goals",
+      "ch3-traps"
     ],
     "book2/ch03-forces-and-newton-i/vector-forces.html": [
       "add-vis",
@@ -668,10 +693,19 @@
       "newton3--tf-1",
       "newton3--tf-2"
     ],
-    "book2/ch04-newton-ii-and-iii/quiz.html": [
-      "quiz",
-      "quiz--check-1",
-      "quiz--model-1"
+    "book2/ch04-newton-ii-and-iii/summary.html": [
+      "ch4-compare",
+      "ch4-compare-notes",
+      "ch4-definitions",
+      "ch4-definitions-notes",
+      "ch4-formulas",
+      "ch4-formulas-eq-incline-acceleration",
+      "ch4-formulas-eq-incline-forces",
+      "ch4-formulas-eq-second-law",
+      "ch4-formulas-eq-third-law",
+      "ch4-formulas-eq-weight",
+      "ch4-summary-goals",
+      "ch4-traps"
     ],
     "book2/ch05-moment-and-equilibrium/cg-find.html": [
       "cg-find",
@@ -712,10 +746,19 @@
       "seesaw-vis",
       "seesaw-vis-force"
     ],
-    "book2/ch05-moment-and-equilibrium/quiz.html": [
-      "quiz",
-      "quiz--check-1",
-      "quiz--model-1"
+    "book2/ch05-moment-and-equilibrium/summary.html": [
+      "ch5-compare",
+      "ch5-compare-notes",
+      "ch5-definitions",
+      "ch5-definitions-notes",
+      "ch5-formulas",
+      "ch5-formulas-eq-couple",
+      "ch5-formulas-eq-equilibrium",
+      "ch5-formulas-eq-lever",
+      "ch5-formulas-eq-moment",
+      "ch5-formulas-eq-principle",
+      "ch5-summary-goals",
+      "ch5-traps"
     ],
     "book2/ch06-work-energy-power/energy.html": [
       "energy",
@@ -751,10 +794,19 @@
       "pumped--model-1",
       "pumped-vis"
     ],
-    "book2/ch06-work-energy-power/quiz.html": [
-      "quiz",
-      "quiz--check-1",
-      "quiz--model-1"
+    "book2/ch06-work-energy-power/summary.html": [
+      "ch6-compare",
+      "ch6-compare-notes",
+      "ch6-definitions",
+      "ch6-definitions-notes",
+      "ch6-formulas",
+      "ch6-formulas-eq-conservation",
+      "ch6-formulas-eq-energies",
+      "ch6-formulas-eq-power",
+      "ch6-formulas-eq-work",
+      "ch6-formulas-eq-work-energy",
+      "ch6-summary-goals",
+      "ch6-traps"
     ],
     "book2/ch06-work-energy-power/work.html": [
       "ch--lo-1",
@@ -799,17 +851,26 @@
       "momentum-def--explain-1",
       "momentum-def--fig-1"
     ],
-    "book2/ch07-momentum/quiz.html": [
-      "quiz",
-      "quiz--check-1",
-      "quiz--model-1"
-    ],
     "book2/ch07-momentum/safety.html": [
       "safety",
       "safety--check-1",
       "safety--explain-1",
       "safety--fig-1",
       "safety-vis"
+    ],
+    "book2/ch07-momentum/summary.html": [
+      "ch7-compare",
+      "ch7-compare-notes",
+      "ch7-definitions",
+      "ch7-definitions-notes",
+      "ch7-formulas",
+      "ch7-formulas-eq-conservation",
+      "ch7-formulas-eq-force",
+      "ch7-formulas-eq-impulse",
+      "ch7-formulas-eq-momentum",
+      "ch7-formulas-eq-stick-together",
+      "ch7-summary-goals",
+      "ch7-traps"
     ],
     "book2/ch08-projectile-motion/baseball.html": [
       "baseball",
@@ -827,17 +888,27 @@
       "projectile-examples--fig-1",
       "projectile-examples--model-1"
     ],
-    "book2/ch08-projectile-motion/quiz.html": [
-      "quiz",
-      "quiz--check-1",
-      "quiz--model-1"
-    ],
     "book2/ch08-projectile-motion/range.html": [
       "range",
       "range--check-1",
       "range--fig-1",
       "range--model-1",
       "range-vis"
+    ],
+    "book2/ch08-projectile-motion/summary.html": [
+      "ch8-compare",
+      "ch8-compare-notes",
+      "ch8-definitions",
+      "ch8-definitions-notes",
+      "ch8-formulas",
+      "ch8-formulas-eq-height",
+      "ch8-formulas-eq-horizontal",
+      "ch8-formulas-eq-horizontal-launch",
+      "ch8-formulas-eq-range",
+      "ch8-formulas-eq-velocity",
+      "ch8-formulas-eq-vertical",
+      "ch8-summary-goals",
+      "ch8-traps"
     ],
     "book2/ch08-projectile-motion/trajectory.html": [
       "ch--lo-1",
@@ -887,10 +958,19 @@
       "orbit-type--tf-1",
       "orbit-type--tf-2"
     ],
-    "book2/ch09-circular-motion/quiz.html": [
-      "quiz",
-      "quiz--check-1",
-      "quiz--model-1"
+    "book2/ch09-circular-motion/summary.html": [
+      "ch9-compare",
+      "ch9-compare-notes",
+      "ch9-definitions",
+      "ch9-definitions-notes",
+      "ch9-formulas",
+      "ch9-formulas-eq-acceleration",
+      "ch9-formulas-eq-angular",
+      "ch9-formulas-eq-force",
+      "ch9-formulas-eq-g-value",
+      "ch9-formulas-eq-linear",
+      "ch9-summary-goals",
+      "ch9-traps"
     ],
     "book2/ch10-gravitation/debris.html": [
       "debris",
@@ -917,10 +997,19 @@
       "orbits--fig-1",
       "orbits--model-1"
     ],
-    "book2/ch10-gravitation/quiz.html": [
-      "quiz",
-      "quiz--check-1",
-      "quiz--model-1"
+    "book2/ch10-gravitation/summary.html": [
+      "ch10-compare",
+      "ch10-compare-notes",
+      "ch10-definitions",
+      "ch10-definitions-notes",
+      "ch10-formulas",
+      "ch10-formulas-eq-field",
+      "ch10-formulas-eq-force",
+      "ch10-formulas-eq-height",
+      "ch10-formulas-eq-kepler",
+      "ch10-formulas-eq-orbit",
+      "ch10-summary-goals",
+      "ch10-traps"
     ],
     "book2/ch10-gravitation/universal.html": [
       "ch--lo-1",

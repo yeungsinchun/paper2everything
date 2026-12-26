@@ -1177,7 +1177,7 @@
     },
     "book2/ch01-position-and-displacement/index.html": {
       "type": "map",
-      "contentSha256": "38848fc071ddd0125c0dd3004615bd06ab738c5f19a3469c63cce1a27fff384f",
+      "contentSha256": "acbfaa042c829094b01e52f46aa1622cbd98d6b59b736c4c6fc88fbaec09784c",
       "ids": [
         "chapter-sections"
       ],
@@ -1188,44 +1188,19 @@
         "scalars-vectors.html",
         "graphs.html",
         "vector-example.html",
-        "quiz.html",
+        "summary.html",
         "../index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "e15365b148c6e99b8ef9cc296f20299836868e458b5c67625d5a6458cb5bc570",
+      "normalizedContentSha256": "2c587df80237f58c9091f26dc73fa380b1bdd046c0b3e03524cbd64a9f17cbed",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
         "../../css/book-layout.css",
-        "../../vendor/katex/katex.min.css"
-      ]
-    },
-    "book2/ch01-position-and-displacement/quiz.html": {
-      "type": "section",
-      "contentSha256": "3c475d8b4fb66cd5a69887b805723655f1b6883d72638ffc5e7eac0901c47ceb",
-      "ids": [
-        "quiz",
-        "quiz--check-1",
-        "quiz--model-1"
-      ],
-      "links": [
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js"
-      ],
-      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "36ed3b10808c3c48b4ec36b3abaf086714cd82ecb2f5f106ef7a1fd317c8c824",
-      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
-      "stylesheets": [
-        "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "css/notes.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -1289,6 +1264,38 @@
         "../../css/notes.css",
         "../css/book.css",
         "css/notes.css",
+        "../../vendor/katex/katex.min.css"
+      ]
+    },
+    "book2/ch01-position-and-displacement/summary.html": {
+      "type": "summary",
+      "contentSha256": "0f746834ae5b086bcd39558d414740d06f1dd20dd525ea55187c4a414cbcb36d",
+      "ids": [
+        "ch1-summary-goals",
+        "ch1-formulas",
+        "ch1-formulas-eq-displacement",
+        "ch1-formulas-eq-perpendicular",
+        "ch1-formulas-eq-slope",
+        "ch1-definitions",
+        "ch1-definitions-notes",
+        "ch1-compare",
+        "ch1-compare-notes",
+        "ch1-traps"
+      ],
+      "links": [
+        "../ch02-velocity-and-acceleration/index.html",
+        "../../vendor/katex/katex.min.js",
+        "../../vendor/katex/auto-render.min.js",
+        "../../js/math.js",
+        "../../js/checks.js"
+      ],
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
+      "normalizedContentSha256": "38fc9f9795a5a57176daab0c31a29e02157d7690ad1886a79a22a800edd696b5",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
+      "stylesheets": [
+        "../../css/p2n-shell.css",
+        "../../css/notes.css",
+        "../css/book.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -1395,7 +1402,7 @@
     },
     "book2/ch02-velocity-and-acceleration/index.html": {
       "type": "map",
-      "contentSha256": "d591766703997702fce8ecbebbb8dd19dcf77d79b95842b6ab4b0f42be5ffa1d",
+      "contentSha256": "73109480434a434ad2033a16af81206a773d1adf1e7ba46ffeafc2730a4be583",
       "ids": [
         "chapter-sections"
       ],
@@ -1407,45 +1414,19 @@
         "freefall.html",
         "graphs-detail.html",
         "freefall-meas.html",
-        "quiz.html",
+        "summary.html",
         "../index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "bbcafde7ff4e430fecdd4e4a27842036498ccc37955788e131fcbaa1505e2ed7",
+      "normalizedContentSha256": "b856c6e517a31d3f08ff76613aa356a7d89ea58f76b29ff81c2b7044d33004bf",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
         "../../css/p2n-shell.css",
         "../../css/book-layout.css",
-        "../../vendor/katex/katex.min.css"
-      ]
-    },
-    "book2/ch02-velocity-and-acceleration/quiz.html": {
-      "type": "section",
-      "contentSha256": "8e290ac27dc5c079c41e3ff9840dc1c2e5521ca6b1ee86c0117c19768034cb35",
-      "ids": [
-        "quiz",
-        "quiz--check-1",
-        "quiz--model-1"
-      ],
-      "links": [
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js"
-      ],
-      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "0cbb92e7ad45629693cbb6ce36209e7004d48e0f60a88fbbf5a6bcf99d0c3640",
-      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
-      "stylesheets": [
-        "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../css/figure-motion.css",
-        "css/notes.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -1519,6 +1500,40 @@
         "../../vendor/katex/katex.min.css"
       ]
     },
+    "book2/ch02-velocity-and-acceleration/summary.html": {
+      "type": "summary",
+      "contentSha256": "36229535f617dd22e92d9baa7335074801c75f46394e4dcd9feedc2b28f3d2e8",
+      "ids": [
+        "ch2-summary-goals",
+        "ch2-formulas",
+        "ch2-formulas-eq-averages",
+        "ch2-formulas-eq-acceleration",
+        "ch2-formulas-eq-uniform-acceleration",
+        "ch2-formulas-eq-uniform-displacement",
+        "ch2-formulas-eq-free-fall",
+        "ch2-definitions",
+        "ch2-definitions-notes",
+        "ch2-compare",
+        "ch2-compare-notes",
+        "ch2-traps"
+      ],
+      "links": [
+        "../ch03-forces-and-newton-i/index.html",
+        "../../vendor/katex/katex.min.js",
+        "../../vendor/katex/auto-render.min.js",
+        "../../js/math.js",
+        "../../js/checks.js"
+      ],
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
+      "normalizedContentSha256": "dcdd00df5cef2a87e6e475b16fbb4929f220ae86d8eeae51e5cc009081978487",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
+      "stylesheets": [
+        "../../css/p2n-shell.css",
+        "../../css/notes.css",
+        "../css/book.css",
+        "../../vendor/katex/katex.min.css"
+      ]
+    },
     "book2/ch03-forces-and-newton-i/friction-detail.html": {
       "type": "section",
       "contentSha256": "03d37e78285db4233dff0923231c262e67224afec5ea8f025b9b35c0371d8063",
@@ -1554,7 +1569,7 @@
     },
     "book2/ch03-forces-and-newton-i/index.html": {
       "type": "map",
-      "contentSha256": "dcdda0d5edb85d32f9ff3a518e39de6a0ae0b8a82e20581635b7319109d67e82",
+      "contentSha256": "f7f5e60255d5a9b1974864e1939a71dace97ed7fa2b8bf0650aab2e2301018e3",
       "ids": [
         "chapter-sections"
       ],
@@ -1565,11 +1580,11 @@
         "newton1-friction.html",
         "resolution.html",
         "friction-detail.html",
-        "quiz.html",
+        "summary.html",
         "../index.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "8d622baece069e821ed39d13844f015bc1099f0922e3fc33a127fb543137c5e3",
+      "normalizedContentSha256": "824a1fd5b99eef4edfb5dd7d1a51b45bc1574785c0c2f6225abb675da6f58e7d",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -1602,32 +1617,6 @@
       "scriptsSha256": "8862d24d6041da552ef3454b560af7dbecb10fee33e75600ee93a95d81f95011",
       "normalizedContentSha256": "451705eec925bc0ceb869963bc5f22606d78fe05f74f54285b476406192e6363",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
-      "stylesheets": [
-        "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "../css/figure-motion.css",
-        "css/notes.css",
-        "../../vendor/katex/katex.min.css"
-      ]
-    },
-    "book2/ch03-forces-and-newton-i/quiz.html": {
-      "type": "section",
-      "contentSha256": "d7404ed31ea24230ff4613ac9ccc8adbc7565b65c19a3b4848fe6e61be394481",
-      "ids": [
-        "quiz",
-        "quiz--check-1",
-        "quiz--model-1"
-      ],
-      "links": [
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js"
-      ],
-      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "06ca94ad08f3b7d00414d6b2079b6356ee73b2e88abfb9edf3f1f14fa7deb916",
-      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -1705,6 +1694,40 @@
         "../../vendor/katex/katex.min.css"
       ]
     },
+    "book2/ch03-forces-and-newton-i/summary.html": {
+      "type": "summary",
+      "contentSha256": "144e53408d2a858cc182d6c05e5e0ced91c5a698284f45610a0b981c8931d79f",
+      "ids": [
+        "ch3-summary-goals",
+        "ch3-formulas",
+        "ch3-formulas-eq-net-force",
+        "ch3-formulas-eq-components",
+        "ch3-formulas-eq-recombine",
+        "ch3-formulas-eq-first-law",
+        "ch3-formulas-eq-friction",
+        "ch3-definitions",
+        "ch3-definitions-notes",
+        "ch3-compare",
+        "ch3-compare-notes",
+        "ch3-traps"
+      ],
+      "links": [
+        "../ch04-newton-ii-and-iii/index.html",
+        "../../vendor/katex/katex.min.js",
+        "../../vendor/katex/auto-render.min.js",
+        "../../js/math.js",
+        "../../js/checks.js"
+      ],
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
+      "normalizedContentSha256": "d3fec7e4db8c8adda50064896e56c5dfe9f378be1523d7229ab45146b160e950",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
+      "stylesheets": [
+        "../../css/p2n-shell.css",
+        "../../css/notes.css",
+        "../css/book.css",
+        "../../vendor/katex/katex.min.css"
+      ]
+    },
     "book2/ch04-newton-ii-and-iii/experiment.html": {
       "type": "section",
       "contentSha256": "de68f58330654742e322af4e085a18275f305ff4b150c0266dd403c861910196",
@@ -1776,7 +1799,7 @@
     },
     "book2/ch04-newton-ii-and-iii/index.html": {
       "type": "map",
-      "contentSha256": "55771bae065fe9c2626d15b6658bd8d5387cd1dbca011910748713de378f6e5d",
+      "contentSha256": "9dd9152801afec250abdbf2ed9b99d9bf3cbaef0e189160a08b73a83ee772659",
       "ids": [
         "chapter-sections"
       ],
@@ -1787,14 +1810,14 @@
         "newton3.html",
         "experiment.html",
         "inclined.html",
-        "quiz.html",
+        "summary.html",
         "../index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "f35b6926044aee4237f9d9b409a5b5fef95e0c174117b8f0c2063b16010729ef",
+      "normalizedContentSha256": "58e27fb5686427447a98dca0c7a98024ce8a49e77c3accb4460123268f1a5dca",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -1877,29 +1900,37 @@
         "../../vendor/katex/katex.min.css"
       ]
     },
-    "book2/ch04-newton-ii-and-iii/quiz.html": {
-      "type": "section",
-      "contentSha256": "088b64324b50e0ce78e1b0b8601362d9efa308556ce456b746524585bbdc1fb1",
+    "book2/ch04-newton-ii-and-iii/summary.html": {
+      "type": "summary",
+      "contentSha256": "320fab751e73b8b2c65baa9ab18a5c9ebb6aa3c0eef3d671a42601ca4269961c",
       "ids": [
-        "quiz",
-        "quiz--check-1",
-        "quiz--model-1"
+        "ch4-summary-goals",
+        "ch4-formulas",
+        "ch4-formulas-eq-second-law",
+        "ch4-formulas-eq-weight",
+        "ch4-formulas-eq-third-law",
+        "ch4-formulas-eq-incline-forces",
+        "ch4-formulas-eq-incline-acceleration",
+        "ch4-definitions",
+        "ch4-definitions-notes",
+        "ch4-compare",
+        "ch4-compare-notes",
+        "ch4-traps"
       ],
       "links": [
+        "../ch05-moment-and-equilibrium/index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js"
       ],
       "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "83a46ddbda88e75b414f1cf0eb8f79bcfddc7981d172c3a4ba19245f12d53f15",
+      "normalizedContentSha256": "8375ce39165008f2c17ab52882f6918f5439af39584b5edeae773d29aa8baede",
       "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
         "../css/book.css",
-        "../css/figure-motion.css",
-        "css/notes.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -1966,7 +1997,7 @@
     },
     "book2/ch05-moment-and-equilibrium/index.html": {
       "type": "map",
-      "contentSha256": "a48a51d4e6d3df5a931ea8ff9ca76bb5e0d2ead01c99645adee61e90219f5348",
+      "contentSha256": "c6c901d6d3f2c9e76055953a494f31997d79da28ccd88470d68b64878d106292",
       "ids": [
         "chapter-sections"
       ],
@@ -1977,14 +2008,14 @@
         "equilibrium.html",
         "lever.html",
         "cg-find.html",
-        "quiz.html",
+        "summary.html",
         "../index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "8b0784fffe632ded4c8b62b94abfa7a429b4f91be8b84b229cac283c16351a9b",
+      "normalizedContentSha256": "2d476aa1699958943b82790d9e2f292cf286c7c4e47de04c55008deda6dd9012",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -2056,29 +2087,37 @@
         "../../vendor/katex/katex.min.css"
       ]
     },
-    "book2/ch05-moment-and-equilibrium/quiz.html": {
-      "type": "section",
-      "contentSha256": "b26b668e7849bb4aa424a635b65aed84abfbb6ab4fbecd048efac30c0603f9ab",
+    "book2/ch05-moment-and-equilibrium/summary.html": {
+      "type": "summary",
+      "contentSha256": "e58e551a961961b9afa16c3cdb24274d556b6b9105677bd158c824f7728869de",
       "ids": [
-        "quiz",
-        "quiz--check-1",
-        "quiz--model-1"
+        "ch5-summary-goals",
+        "ch5-formulas",
+        "ch5-formulas-eq-moment",
+        "ch5-formulas-eq-couple",
+        "ch5-formulas-eq-equilibrium",
+        "ch5-formulas-eq-principle",
+        "ch5-formulas-eq-lever",
+        "ch5-definitions",
+        "ch5-definitions-notes",
+        "ch5-compare",
+        "ch5-compare-notes",
+        "ch5-traps"
       ],
       "links": [
+        "../ch06-work-energy-power/index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js"
       ],
       "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "ecd7844433cac2db3e4a5f313dc9f65f85cb7ab650fd166bc19764f31cb9b111",
+      "normalizedContentSha256": "9745656705812e3fecbd71e036eac40a0294399402a644770451f19b00c1b112",
       "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
         "../css/book.css",
-        "css/notes.css",
-        "css/motion.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -2145,7 +2184,7 @@
     },
     "book2/ch06-work-energy-power/index.html": {
       "type": "map",
-      "contentSha256": "b894fa63efaf469d457903295198bd883ebe56e6b9036a260fb70f823125f4be",
+      "contentSha256": "c8a7dcba61806b85b8e2ed568843e52643a892221738262ba062f9669bb91e02",
       "ids": [
         "chapter-sections"
       ],
@@ -2157,14 +2196,14 @@
         "power.html",
         "pumped.html",
         "hill.html",
-        "quiz.html",
+        "summary.html",
         "../index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "78c582e4764ba3dcbc322a1235b2d3d0ef98ffd1e2abf6c2a69297ffa201e58f",
+      "normalizedContentSha256": "e4dc9697af13019feabc90368cbc765c21bea5dda3447cee4cae1f9564c82b28",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -2231,31 +2270,6 @@
         "../../vendor/katex/katex.min.css"
       ]
     },
-    "book2/ch06-work-energy-power/quiz.html": {
-      "type": "section",
-      "contentSha256": "de9b083cf6b72baee49cecabedf8350dedb671739a6fa7f309cb6b70098de22b",
-      "ids": [
-        "quiz",
-        "quiz--check-1",
-        "quiz--model-1"
-      ],
-      "links": [
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js"
-      ],
-      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "9bd97dc3b38b1664bf3f602f23fa2282e958e8ec94023b254f961442b04e2b86",
-      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
-      "stylesheets": [
-        "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "css/notes.css",
-        "../../vendor/katex/katex.min.css"
-      ]
-    },
     "book2/ch06-work-energy-power/work.html": {
       "type": "section",
       "contentSha256": "ee2a5b8d795afa1daad58d53cb8b70e869441700cbc2ae4e3818128d4cd274e1",
@@ -2286,6 +2300,40 @@
         "../../css/notes.css",
         "../css/book.css",
         "css/notes.css",
+        "../../vendor/katex/katex.min.css"
+      ]
+    },
+    "book2/ch06-work-energy-power/summary.html": {
+      "type": "summary",
+      "contentSha256": "79882b0829bca22fcf4be68c4bb241a1a5b92c909c6dc0c0200218dc7def1015",
+      "ids": [
+        "ch6-summary-goals",
+        "ch6-formulas",
+        "ch6-formulas-eq-work",
+        "ch6-formulas-eq-energies",
+        "ch6-formulas-eq-work-energy",
+        "ch6-formulas-eq-conservation",
+        "ch6-formulas-eq-power",
+        "ch6-definitions",
+        "ch6-definitions-notes",
+        "ch6-compare",
+        "ch6-compare-notes",
+        "ch6-traps"
+      ],
+      "links": [
+        "../ch07-momentum/index.html",
+        "../../vendor/katex/katex.min.js",
+        "../../vendor/katex/auto-render.min.js",
+        "../../js/math.js",
+        "../../js/checks.js"
+      ],
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
+      "normalizedContentSha256": "c42c656e8cc27b43b5581a55cf493f41a62760d1ba2e39d713ab388dbdd9d812",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
+      "stylesheets": [
+        "../../css/p2n-shell.css",
+        "../../css/notes.css",
+        "../css/book.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -2354,7 +2402,7 @@
     },
     "book2/ch07-momentum/index.html": {
       "type": "map",
-      "contentSha256": "93997bba64ed0a3fb7a679aaeef1a33919d00b4c1b2ce824f50df7d2e50ef6c2",
+      "contentSha256": "3a1f0230ad66fa1273353bd166852e189071f42919e51e48661d3e21743dbdb8",
       "ids": [
         "chapter-sections"
       ],
@@ -2365,14 +2413,14 @@
         "conservation.html",
         "safety.html",
         "ball-bounce.html",
-        "quiz.html",
+        "summary.html",
         "../index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "b41d609de6d54c12d65219f41d8c390a09cc1c338e014c5e2bbc595022cc8c6a",
+      "normalizedContentSha256": "12d071f808ebc1d34dec9c96c2558d9198baa943a31fb86020a2722f0d347d98",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -2413,31 +2461,6 @@
         "../../vendor/katex/katex.min.css"
       ]
     },
-    "book2/ch07-momentum/quiz.html": {
-      "type": "section",
-      "contentSha256": "4bb61b83fdbfd43affa6b7fd8db889039165cb4e55892b477ee6278bc96f5d63",
-      "ids": [
-        "quiz",
-        "quiz--check-1",
-        "quiz--model-1"
-      ],
-      "links": [
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js"
-      ],
-      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "b81e32b760c6679b1e1b8d5a73f779fdb1e2b74bbe1c71393f2401851368532a",
-      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
-      "stylesheets": [
-        "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "css/notes.css",
-        "../../vendor/katex/katex.min.css"
-      ]
-    },
     "book2/ch07-momentum/safety.html": {
       "type": "section",
       "contentSha256": "f5f8f6347270c9b8bb0fc53894d4070e7fde5934fb608eb8ce09f6d64cf1f0de",
@@ -2464,6 +2487,40 @@
         "../../css/notes.css",
         "../css/book.css",
         "css/notes.css",
+        "../../vendor/katex/katex.min.css"
+      ]
+    },
+    "book2/ch07-momentum/summary.html": {
+      "type": "summary",
+      "contentSha256": "c1fa9bce6d0235ac3f90be8d6edfbdd18aeee17e480a3bba8990dc998c27ac1c",
+      "ids": [
+        "ch7-summary-goals",
+        "ch7-formulas",
+        "ch7-formulas-eq-momentum",
+        "ch7-formulas-eq-force",
+        "ch7-formulas-eq-impulse",
+        "ch7-formulas-eq-conservation",
+        "ch7-formulas-eq-stick-together",
+        "ch7-definitions",
+        "ch7-definitions-notes",
+        "ch7-compare",
+        "ch7-compare-notes",
+        "ch7-traps"
+      ],
+      "links": [
+        "../ch08-projectile-motion/index.html",
+        "../../vendor/katex/katex.min.js",
+        "../../vendor/katex/auto-render.min.js",
+        "../../js/math.js",
+        "../../js/checks.js"
+      ],
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
+      "normalizedContentSha256": "feaebce83739b125b60cdf5c1b005d036291b190f0e42595dedc4cc81ee5d660",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
+      "stylesheets": [
+        "../../css/p2n-shell.css",
+        "../../css/notes.css",
+        "../css/book.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -2497,7 +2554,7 @@
     },
     "book2/ch08-projectile-motion/index.html": {
       "type": "map",
-      "contentSha256": "6605afd25a882dd872bf0e1c1e824926e6360dad679725d9c031afc8750d92df",
+      "contentSha256": "0d63931ee3d6d63439b9f2dfe22097abe226359d10a4637a1bb0a0d3aee57c81",
       "ids": [
         "chapter-sections"
       ],
@@ -2508,11 +2565,11 @@
         "projectile-examples.html",
         "range.html",
         "baseball.html",
-        "quiz.html",
+        "summary.html",
         "../index.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "89f2cf142965064e71b822d5f84ca7162d21af9e93d0061c751f7372987719b3",
+      "normalizedContentSha256": "16c8016f22feffb9e9180c766f64f30aff4191cca6726e4779d7bedb8a7db92f",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -2541,31 +2598,6 @@
       "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
       "normalizedContentSha256": "6200e2571af042f885085c0bd145505d07d0948a9fae03d6edf04e5de4a567f1",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
-      "stylesheets": [
-        "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "css/notes.css",
-        "../../vendor/katex/katex.min.css"
-      ]
-    },
-    "book2/ch08-projectile-motion/quiz.html": {
-      "type": "section",
-      "contentSha256": "ea5f34ec47caf1842a19af3629f1e7d150a7441fbd654bc38847db0e80a8708b",
-      "ids": [
-        "quiz",
-        "quiz--check-1",
-        "quiz--model-1"
-      ],
-      "links": [
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js"
-      ],
-      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "737e0428abea0f19233473dabf17511964a5c1089dfcd3c1245ff80c2ea657fe",
-      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
@@ -2632,6 +2664,41 @@
         "../../css/notes.css",
         "../css/book.css",
         "css/notes.css",
+        "../../vendor/katex/katex.min.css"
+      ]
+    },
+    "book2/ch08-projectile-motion/summary.html": {
+      "type": "summary",
+      "contentSha256": "2a934232048724d88efaf939c4f0948cd3c33ce6d7682daa0836dad14c5244df",
+      "ids": [
+        "ch8-summary-goals",
+        "ch8-formulas",
+        "ch8-formulas-eq-horizontal",
+        "ch8-formulas-eq-vertical",
+        "ch8-formulas-eq-velocity",
+        "ch8-formulas-eq-horizontal-launch",
+        "ch8-formulas-eq-height",
+        "ch8-formulas-eq-range",
+        "ch8-definitions",
+        "ch8-definitions-notes",
+        "ch8-compare",
+        "ch8-compare-notes",
+        "ch8-traps"
+      ],
+      "links": [
+        "../ch09-circular-motion/index.html",
+        "../../vendor/katex/katex.min.js",
+        "../../vendor/katex/auto-render.min.js",
+        "../../js/math.js",
+        "../../js/checks.js"
+      ],
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
+      "normalizedContentSha256": "41ecde9f7c087a6fce178895c3e99907ce2ed629e8e427cc1a2721acd4e831c9",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
+      "stylesheets": [
+        "../../css/p2n-shell.css",
+        "../../css/notes.css",
+        "../css/book.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -2728,7 +2795,7 @@
     },
     "book2/ch09-circular-motion/index.html": {
       "type": "map",
-      "contentSha256": "39072b6976abb449958115f35af4c39b8e3b5602f247916c93ddafd5822f0bfb",
+      "contentSha256": "96330340cc2d4e1b047afa5361642a9a00ad4c40939a5b3ae699078342f46368",
       "ids": [
         "chapter-sections"
       ],
@@ -2739,14 +2806,14 @@
         "centripetal-force.html",
         "orbit-type.html",
         "hole.html",
-        "quiz.html",
+        "summary.html",
         "../index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "d4bebd63f98c752fc67f73c7e03a89071f811408f4212c4d1c11e1d40d7dc556",
+      "normalizedContentSha256": "1508be95788e8db0093c2daebdf7ac050aad22d61a4d00394acd5eca492de8e7",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -2787,28 +2854,37 @@
         "../../vendor/katex/katex.min.css"
       ]
     },
-    "book2/ch09-circular-motion/quiz.html": {
-      "type": "section",
-      "contentSha256": "b909995088cb971acd47e0a1adcbfe5a6ff62112de60a3006f16def8a63bebdf",
+    "book2/ch09-circular-motion/summary.html": {
+      "type": "summary",
+      "contentSha256": "038e878a90a91f3a82682187fbebec547a01178269e822a695c6ac557be255d0",
       "ids": [
-        "quiz",
-        "quiz--check-1",
-        "quiz--model-1"
+        "ch9-summary-goals",
+        "ch9-formulas",
+        "ch9-formulas-eq-angular",
+        "ch9-formulas-eq-linear",
+        "ch9-formulas-eq-acceleration",
+        "ch9-formulas-eq-force",
+        "ch9-formulas-eq-g-value",
+        "ch9-definitions",
+        "ch9-definitions-notes",
+        "ch9-compare",
+        "ch9-compare-notes",
+        "ch9-traps"
       ],
       "links": [
+        "../ch10-gravitation/index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js",
         "../../js/checks.js"
       ],
       "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "77deb3a787f6bb55d6615e5ae7c8071d57472687230882b7205f7462aa7f032e",
+      "normalizedContentSha256": "4639db3b0d062e7b6fe65ecc19e55a32388bcaee17c45e5713ed48b952f695ca",
       "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
         "../../css/notes.css",
         "../css/book.css",
-        "css/notes.css",
         "../../vendor/katex/katex.min.css"
       ]
     },
@@ -2843,7 +2919,7 @@
     },
     "book2/ch10-gravitation/index.html": {
       "type": "map",
-      "contentSha256": "18d802e3c58133e64da781994eda1c4b023f4233c2f0277c9ac3dd78d59031f4",
+      "contentSha256": "c4059122af892740c09fc8006d3802df2d1ae00e4ebb63b9cfb47c0a735540e3",
       "ids": [
         "chapter-sections"
       ],
@@ -2854,14 +2930,14 @@
         "orbits.html",
         "kepler.html",
         "debris.html",
-        "quiz.html",
+        "summary.html",
         "../index.html",
         "../../vendor/katex/katex.min.js",
         "../../vendor/katex/auto-render.min.js",
         "../../js/math.js"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "794e696d5c311d61beec3dcec917f167dde1fe5cd485868678bd2ac6e0860c7a",
+      "normalizedContentSha256": "5bc56316d82a9bc9bdfc1e8306242cc126447186efc44288097c1843c8ad6cf1",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -2929,31 +3005,6 @@
         "../../vendor/katex/katex.min.css"
       ]
     },
-    "book2/ch10-gravitation/quiz.html": {
-      "type": "section",
-      "contentSha256": "cae2a4faca70c5dffbaf2be18ab6ed4cd8d5210b86be085c959ca6bb0e165efb",
-      "ids": [
-        "quiz",
-        "quiz--check-1",
-        "quiz--model-1"
-      ],
-      "links": [
-        "../../vendor/katex/katex.min.js",
-        "../../vendor/katex/auto-render.min.js",
-        "../../js/math.js",
-        "../../js/checks.js"
-      ],
-      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "112d7d5336c3e815f4840537b82e654d124f3dd27912b2563227632342498349",
-      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
-      "stylesheets": [
-        "../../css/p2n-shell.css",
-        "../../css/notes.css",
-        "../css/book.css",
-        "css/notes.css",
-        "../../vendor/katex/katex.min.css"
-      ]
-    },
     "book2/ch10-gravitation/universal.html": {
       "type": "section",
       "contentSha256": "c7ab00134f8028b96fb2e5178dc547968d1860a290194c62e5fffee9baf03d7e",
@@ -2984,6 +3035,40 @@
         "../../css/notes.css",
         "../css/book.css",
         "css/notes.css",
+        "../../vendor/katex/katex.min.css"
+      ]
+    },
+    "book2/ch10-gravitation/summary.html": {
+      "type": "summary",
+      "contentSha256": "2c511e4b03efe2ff418affbb918ab4c782a1ee30dda3b7efd1cfc1aa1e5d0ecc",
+      "ids": [
+        "ch10-summary-goals",
+        "ch10-formulas",
+        "ch10-formulas-eq-force",
+        "ch10-formulas-eq-field",
+        "ch10-formulas-eq-height",
+        "ch10-formulas-eq-orbit",
+        "ch10-formulas-eq-kepler",
+        "ch10-definitions",
+        "ch10-definitions-notes",
+        "ch10-compare",
+        "ch10-compare-notes",
+        "ch10-traps"
+      ],
+      "links": [
+        "../index.html",
+        "../../vendor/katex/katex.min.js",
+        "../../vendor/katex/auto-render.min.js",
+        "../../js/math.js",
+        "../../js/checks.js"
+      ],
+      "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
+      "normalizedContentSha256": "cb1f54880059a34d89feba091244fe96705e3d4e6e8b60e040f4f2927f220eb7",
+      "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
+      "stylesheets": [
+        "../../css/p2n-shell.css",
+        "../../css/notes.css",
+        "../css/book.css",
         "../../vendor/katex/katex.min.css"
       ]
     },

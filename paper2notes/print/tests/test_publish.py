@@ -49,7 +49,8 @@ class ChapterEditions(unittest.TestCase):
                 for phrase in ('Path length vs straight-line change.', 'the mouse starts at A', 'b starts where a ends',
                                'The area idea belongs to', 'Tip-to-tail is the same as parallelogram'):
                     self.assertIn(phrase, body)
-                self.assertNotIn('2015 MC Q4', body)
+                # Every printed chapter ends in its summary, like the website.
+                self.assertIn('Traps that cost marks', body)
                 self.assertNotIn('Distance is the path:', body)
                 self.assertEqual(re.findall(r'\bQ(\d+)\b', body), ['1', '2', '3', '4'])
             # The static answer must compare the two measures, not flatten the

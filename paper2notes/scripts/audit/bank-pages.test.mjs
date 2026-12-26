@@ -7,7 +7,7 @@ import { bankForSection, pageMatches, sectionIdForPage, sectionPagesForBank } fr
 const notesRoot = fileURLToPath(new URL('../../', import.meta.url));
 
 test('the Book 2 contents split keeps the question-bank audit on the chapter lessons in reading order', () => {
-  const sectionFiles = ['speed-velocity', 'uam', 'freefall', 'graphs-detail', 'freefall-meas', 'quiz'];
+  const sectionFiles = ['speed-velocity', 'uam', 'freefall', 'graphs-detail', 'freefall-meas'];
   const pages = sectionPagesForBank(notesRoot, 'QB_202');
   assert.deepEqual(pages.map(page => relative(notesRoot, page)),
     sectionFiles.map(file => `notes/book2/ch02-velocity-and-acceleration/${file}.html`));
