@@ -7027,7 +7027,7 @@
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/26-1.html": {
       "type": "section",
-      "contentSha256": "cae10f7ba1773ae2b9d8ed4c7abadf20a4391c220760e3f28f0525abb707a543",
+      "contentSha256": "ef8d86890ebded03217e3f35f6df32152cb1130116057e9eb5f0895473a5fdc0",
       "ids": [
         "random",
         "random-fig-1",
@@ -7146,7 +7146,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "a8b0a74dbe7f8ed6750b6c60ff32c6a29874dedecefb6a1befd5635b28433975",
+      "normalizedContentSha256": "ced0f61f5bb423ed6d4a26950e5e65be3bb4d31053669270f218cc6872afab21",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",
