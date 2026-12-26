@@ -52,7 +52,7 @@ test('all reviewed QB scans, keys and warnings retain their source and only thei
 test('publisher delivery matches the reviewed path, owner, role, size and SHA-256 inventory', () => {
   const header = 'repository_path\titem_id\trole\tbytes\tsha256\n';
   const rows = publisher.map(a => [a.path, a.id, a.role, a.size, a.sha256].join('\t') + '\n');
-  assert.equal(hash(header + rows.join('')), '45bd71606d51ca963d9372f22ae8b5a69a60473d43d2a015d69d0d4f8cf68c20');
+  assert.equal(hash(header + rows.join('')), '46defad8ed64ecf35f4349778bcf0ef328a5b9cab198f13530504479b46efaed');
   const { manifest: wrongBucket } = loadManifest();
   wrongBucket.gcs.bucket = 'unapproved';
   assert.throws(() => publisherDelivery(wrongBucket, reviewed.items), /storage location/);

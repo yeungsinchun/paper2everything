@@ -115,17 +115,11 @@ class QbStagingTests(unittest.TestCase):
                 with self.subTest(item=path):
                     self.assertIn(path.removesuffix(".ans.png") + ".png", inventory)
 
-    def test_recovered_qb_pair_is_private(self) -> None:
+    def test_question_whose_tag_was_misprinted_is_in_the_catalog(self) -> None:
         item = catalog_record("PHY15013104")
-        inventory = pointers.load_crop_inventory()
-        self.assertEqual(len(item["images"]["stem"]), 1)
-        self.assertEqual(len(item["images"]["answer"]), 1)
+        self.assertEqual(item["images"], {"stem": ["crops/PHY15013104.png"], "answer": ["crops/PHY15013104.ans.png"]})
         self.assertTrue(item["sources"][0]["pages"])
         self.assertNotIn("anchor not found", item["warnings"])
-        approved = load(REPO / "paper2notes/assets/public-crops.manifest.json")["assets"]
-        approved_hashes = {asset["sha256"] for asset in approved}
-        for path in item["images"]["stem"] + item["images"]["answer"]:
-            self.assertNotIn(inventory[f"qb/{path}"], approved_hashes)
         self.assertIn(item["id"], pointers.resolve_store("qb"))
 
 

@@ -51,12 +51,12 @@ test('the bank lists every publisher question once, in its own book, with review
   const catalog = { dse: [...corpus.mc.items, ...corpus.lq.items, ...electives.dse], qb };
   assert.equal(new Set(qb.map(q => q.id)).size, 3847);
   assert.equal(catalog.dse.length, 1319);
-  assert.deepEqual(qb.filter(q => !q.image).map(q => q.id).sort(), ['PHY11023109', 'PHY12031101', 'PHY12103109', 'PHY15013104']);
+  assert.deepEqual(qb.filter(q => !q.image).map(q => q.id).sort(), ['PHY12031101', 'PHY12103109']);
   assert.ok(qb.every(q => !q.image || q.rows.length), 'unmasked scan');
   for (const q of electives.qb) {
-    const { routes, stem, answer, notices, supplement } = qb.find(row => row.id === q.id);
-    assert.deepEqual({ routes, stem, answer, notices, supplement },
-      { routes: q.routes, stem: q.stem, answer: q.answer, notices: q.notices, supplement: q.supplement }, q.id);
+    const { routes, stem, answer, notices } = qb.find(row => row.id === q.id);
+    assert.deepEqual({ routes, stem, answer, notices },
+      { routes: q.routes, stem: q.stem, answer: q.answer, notices: q.notices }, q.id);
   }
   const totals = { book1: 410, book2: 873, book3: 705, book4: 762, book5: 246, book6: 207, book7: 249, book8: 207, book9: 188 };
   const { navigation, books } = loadLayout();

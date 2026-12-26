@@ -1075,8 +1075,7 @@ def main() -> None:
             if eq_count >= 3:
                 warnings.append("equation_heavy")
 
-            # Try best variant's PDF first, then other variants' PDFs if anchor not found
-            # (seen for PHY15013104: _ans PDF doesn't contain the code, but plain PDF does)
+            # LibreOffice can lose an item's tag line in one variant's PDF and keep it in another's.
             pdf_candidates: list[Path] = []
             seen_stems: set[str] = set()
             for cand in [best["_docx"]] + [v["_docx"] for v in data["_variants"]]:
