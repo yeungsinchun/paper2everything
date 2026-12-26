@@ -906,8 +906,6 @@ button[data-reveal] { margin-top: var(--space-2); }
 .edge.lit { stroke: var(--teal-600); stroke-width: 4; marker-end: url(#arrow-lit); }
 .edge-label { font-size: 11px; fill: var(--ink-2); }
 
-#track-vis canvas.scene-canvas { background: #11150f; }
-#track-vis .hud-label { color: #f4f0e4; text-shadow: 0 0 6px #11150f; }
 #imaging-vis canvas.scene-canvas { height: 440px; }
 
 @media (max-width: 760px) {

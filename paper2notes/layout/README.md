@@ -134,6 +134,7 @@ Route filenames stay unchanged.
 
 For lessons, Book 6 and Book 9 keep their own `notes.css` and `p2n.css` design sheets in the `head` slots.
 Other books’ lessons load the shared `notes/css/notes.css`; every one of them except Book 3 also loads its own `book.css`.
+Those sheets give the `.hud-label` words on a moving figure dark ink and a white backing. Book 4 leaves out the backing, so its labels sit on the white drawing. A chapter sheet that changes the ink or the backing must keep the two readable together. After such a change, serve the notes locally, open them in the browser and run `chrome-devtools-axi run < paper2notes/scripts/label-contrast.browser.mjs`. One run reads every book at laptop and phone width.
 The compiler preserves the existing deployment footer value when rebuilding a generated file.
 The arrangement and component files own shared markup outside the main page.
 

@@ -1,6 +1,6 @@
 /* Book 1 sheet: loaded after ../../css/notes.css (the shared sheet for every book).
    Carries Book 1's own rules that the shared sheet does not hold yet: its
-   spectrum, track and imaging figures, the one-screen recap, the idea chips,
+   spectrum and imaging figures, the one-screen recap, the idea chips,
    the collapsible worked examples and its slider controls. Remove a rule here
    once the shared sheet carries it for every book. */
 
@@ -20,13 +20,6 @@
 .spectrum-svg .threshold-label { font-size: 12.5px; fill: var(--muted); }
 
 .spectrum-svg .axis-label { font-size: 12.5px; fill: var(--muted); }
-
-#track-vis canvas.scene-canvas { background: #11150f; }
-
-#track-vis .hud-label {
-  color: #f4f0e4;
-  text-shadow: 0 0 6px #11150f;
-}
 
 #imaging-vis canvas.scene-canvas { height: 440px; }
 
