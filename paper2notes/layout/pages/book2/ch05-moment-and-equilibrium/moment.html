@@ -52,12 +52,12 @@
         <h3>Quick check</h3>
         <p>Seesaw pivot O, PQ = QO = OR = RS. Balanced. Swap P↔Q and R↔S, still balanced. What must hold?</p>
         <div class="choices">
-          <button type="button" data-choice="A">\( m_P=m_Q \) and \( m_R=m_S \)</button>
+          <button type="button" data-choice="A">\( m_P=m_S \) and \( m_Q=m_R \)</button>
           <button type="button" data-choice="B">\( m_P=m_R \) only</button>
           <button type="button" data-choice="C">All four equal</button>
           <button type="button" data-choice="D">\( m_P+m_Q=m_R+m_S \) only</button>
         </div>
-        <p class="feedback"></p><div class="explain" id="moment--explain-1" hidden><p>A — swap symmetry requires pairwise equality to keep \( \sum M=0 \).</p></div>
+        <p class="feedback"></p><div class="explain" id="moment--explain-1" hidden><p>A — before the swap, \( 2m_P+m_Q=m_R+2m_S \). After it, \( m_P+2m_Q=2m_R+m_S \). Subtracting gives \( m_P-m_Q=m_S-m_R \) and adding gives \( m_P+m_Q=m_R+m_S \), so \( m_P=m_S \) and \( m_Q=m_R \).</p></div>
       </div>
     </section>
 <!-- slot:scripts -->

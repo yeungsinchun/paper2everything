@@ -886,7 +886,7 @@
     },
     "book1/ch04-gas-laws-and-kinetic-theory/4-2.html": {
       "type": "section",
-      "contentSha256": "7fef3fd71eff0390c1ded517a2c9ec072853d44c6ce5331c408f972abe4906a9",
+      "contentSha256": "d14dfd98e5aa69f69fe32a488ad5f955763b885e44e48899fa6203d259334ea6",
       "ids": [
         "boyle",
         "boyle-fig",
@@ -959,7 +959,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "c363a7448b88a477e211c6d99a23b0ce0f507b5d066f6c760961c44ea3c98576",
-      "normalizedContentSha256": "862276df0d450e9032c483596d3c80d4ef4a3cc52ba665f36c96c8ce38015249",
+      "normalizedContentSha256": "e0d60341b711d98a3d7665b0f28a3ee46f7357a1216a8a6d6a0ae83da0518e2c",
       "normalizedScriptsSha256": "e1863d2030bc5a4d04ff8fb39dceeb174eed3599a03ea9ddca6f194ef5ae521a",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1056,7 +1056,7 @@
     },
     "book1/ch04-gas-laws-and-kinetic-theory/summary.html": {
       "type": "summary",
-      "contentSha256": "e8463b5a073383502577ba084be016948822ff7bd646bbe18b45ccb57c575900",
+      "contentSha256": "d3444eeb0bcc56a73e386646324fef674463e217ed19a59ccfe40f0d6bccae65",
       "ids": [
         "gas-summary-definitions",
         "gas-summary-laws",
@@ -1073,7 +1073,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "73ec50fb76cd68056dbef52569e0b3f0374e91d55adf1a3bf8a4c87fd2f2235b",
-      "normalizedContentSha256": "0e934719c9c3b18fc55582858daf83ac47bd87f73af944fce222bb8729ded77b",
+      "normalizedContentSha256": "38e2cc87839683e2c26e9d2623e9cfb5a3bfb04b60a0860ddc4253fdace80c52",
       "normalizedScriptsSha256": "853c22e2f80c4b01ebfa8906d9a91dc08c615aa486a512781b9ab138c183dc39",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1206,7 +1206,7 @@
     },
     "book2/ch01-position-and-displacement/scalars-vectors.html": {
       "type": "section",
-      "contentSha256": "ffde8f50d864ab67fb224010d9d72d8cfb6edabe4620be30c9c3f3ba1b8e89a2",
+      "contentSha256": "479528ebc02742092e2af0243dcb7eedb4fb93c5fb41a1a4809014027772f286",
       "ids": [
         "scalars-vectors",
         "scalars-vectors--fig-1",
@@ -1227,7 +1227,7 @@
         "js/diagrams3d.js"
       ],
       "scriptsSha256": "5c2238280693344465df18abc9b0ef8bc0110ce989f054bad527f4f146103721",
-      "normalizedContentSha256": "d6afdbf142522aff08b090261aa3f51aa9c9331ffbda26e4b261e003091d1312",
+      "normalizedContentSha256": "0f12b829c4605bf03ed1186069020ea9b3a7f4294c2a3f615d661485ccd28c70",
       "normalizedScriptsSha256": "673eded6a1c5e79eb58333689d365910aea6c10706c78a66782c2433b6188bf3",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1239,7 +1239,7 @@
     },
     "book2/ch01-position-and-displacement/vector-example.html": {
       "type": "section",
-      "contentSha256": "90d6e402ea99df6ea3052dc33aa1509f95445e8102664081d1d596e731831237",
+      "contentSha256": "e4fe9716439e1ee24131f83b5f685eda5279eacc12fbbaecdbc86415564fb6cd",
       "ids": [
         "vector-example",
         "vector-example--fig-1",
@@ -1257,7 +1257,7 @@
         "js/diagrams3d.js"
       ],
       "scriptsSha256": "5c2238280693344465df18abc9b0ef8bc0110ce989f054bad527f4f146103721",
-      "normalizedContentSha256": "230934a9b872cd5a8a6826d054981736680e881e751bb1e3d987aafcfba70fb7",
+      "normalizedContentSha256": "bbeef10369f1bcd6356a8b09839cedbe3b5e36b16493719bacb4b0c89b7b2ad7",
       "normalizedScriptsSha256": "673eded6a1c5e79eb58333689d365910aea6c10706c78a66782c2433b6188bf3",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1301,7 +1301,7 @@
     },
     "book2/ch02-velocity-and-acceleration/freefall-meas.html": {
       "type": "section",
-      "contentSha256": "a13a9c26d6130caba1fd39bfffb339bac48e9b6890a8fc8af13a2a1e1242a578",
+      "contentSha256": "b7cdbe923c3de078b4fca1f02ae6e30edc3373387318ea759965737cc098dfe2",
       "ids": [
         "freefall-meas",
         "freefall-meas--fig-1",
@@ -1320,7 +1320,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "8862d24d6041da552ef3454b560af7dbecb10fee33e75600ee93a95d81f95011",
-      "normalizedContentSha256": "4da05039a4d288221ddc6a260837b9c4f2a3ee08a27106270b833c64301b013f",
+      "normalizedContentSha256": "e19b314890b6637149ed6d1f7fbf56737ea0c31c387d6222948a21931818447f",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1536,7 +1536,7 @@
     },
     "book2/ch03-forces-and-newton-i/friction-detail.html": {
       "type": "section",
-      "contentSha256": "03d37e78285db4233dff0923231c262e67224afec5ea8f025b9b35c0371d8063",
+      "contentSha256": "ea7a6f159dccedd98544b884750ae8d40b52bae22c78434837f07a867f72fcf6",
       "ids": [
         "friction-detail",
         "friction-detail--fig-1",
@@ -1556,7 +1556,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "8862d24d6041da552ef3454b560af7dbecb10fee33e75600ee93a95d81f95011",
-      "normalizedContentSha256": "b6d32def9b3eda106713068ae2b897b5eabf14e933cdd591f33d6de74308501b",
+      "normalizedContentSha256": "3e62542f1331c42109bbae19d31e22c01e79606a8e8506a849e5f6a989695ffe",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1594,7 +1594,7 @@
     },
     "book2/ch03-forces-and-newton-i/newton1-friction.html": {
       "type": "section",
-      "contentSha256": "2c828065c79e72076f8aabaf55d79c51b30253a2c82bd7c23d07925660da9a71",
+      "contentSha256": "d6bdaf1ad607c060346da0ac24289ab54c5ee952f9a34ee23653799f1f5e4f12",
       "ids": [
         "newton1-friction",
         "newton1-friction--fig-1",
@@ -1615,7 +1615,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "8862d24d6041da552ef3454b560af7dbecb10fee33e75600ee93a95d81f95011",
-      "normalizedContentSha256": "451705eec925bc0ceb869963bc5f22606d78fe05f74f54285b476406192e6363",
+      "normalizedContentSha256": "fdbc270474ffd96d5c7957021719dc69c12b164ae05e65ec3a696c14c6f96532",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1730,7 +1730,7 @@
     },
     "book2/ch04-newton-ii-and-iii/experiment.html": {
       "type": "section",
-      "contentSha256": "de68f58330654742e322af4e085a18275f305ff4b150c0266dd403c861910196",
+      "contentSha256": "96edd205e0241ab1c493601765f87be5de1857e8623b16eb3f4cf93ddc67c291",
       "ids": [
         "experiment",
         "experiment--fig-1",
@@ -1753,7 +1753,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "8862d24d6041da552ef3454b560af7dbecb10fee33e75600ee93a95d81f95011",
-      "normalizedContentSha256": "aff8ac22b60cee73342a9c38ca9623e164f1b49b66f2d2867904d539511ce7d8",
+      "normalizedContentSha256": "86b7b20da1732bea3cde04869a5ac9fa1fe8277ce685a0b0fb8e9dd7319674a8",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -1766,7 +1766,7 @@
     },
     "book2/ch04-newton-ii-and-iii/inclined.html": {
       "type": "section",
-      "contentSha256": "462e9e9d6a606d46b49a6a8b96315b43fdc8b96fa9ecc33e510d90e16b0ce6c8",
+      "contentSha256": "8c92b71d4d1ad26b5c3ef9112e8e18b0b8ceb15faf44f6f281972b3a9fcc5e2e",
       "ids": [
         "inclined",
         "inclined--fig-1",
@@ -1786,7 +1786,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "8862d24d6041da552ef3454b560af7dbecb10fee33e75600ee93a95d81f95011",
-      "normalizedContentSha256": "45509b5f6ea0246f4f22f3f4044f99091a83d69586da65787cc9f3ce004a166f",
+      "normalizedContentSha256": "0697d82d7f980f5589e83df3570f9a91b7ef1cc7596dd3ae5d751284d6ce29d5",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -2056,7 +2056,7 @@
     },
     "book2/ch05-moment-and-equilibrium/moment.html": {
       "type": "section",
-      "contentSha256": "4991ebd66d7f671414ee0a5d864b66cfb65e541dd85d6746d563b2a762283cc4",
+      "contentSha256": "1da443f4049ee86a499d86b24efcefeb849adbbb353a3ef5aadc6a4a96d48f48",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -2076,7 +2076,7 @@
         "js/motion.js"
       ],
       "scriptsSha256": "a535c6c61a9910232889a648bd772808b87289c354ba2d7320d3beb0d2b4efd7",
-      "normalizedContentSha256": "999dc8f86a8eeec0326dd5d6b088e524d4f11e7408753537deb7e2b07ae15a61",
+      "normalizedContentSha256": "ff12234c9c555c3cdae3bd10ab1763c03a8de9451f40728a10fe442f6a23260f",
       "normalizedScriptsSha256": "8bb3274fd52b1f9b19897db563cea01b4b651fde63696a219a37ecd4b98763fb",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -2123,7 +2123,7 @@
     },
     "book2/ch06-work-energy-power/energy.html": {
       "type": "section",
-      "contentSha256": "9161764f5d5f8ea6ee82f0c5f1eb1c2d6bad37f68097c4c6b0bd89cd6560177d",
+      "contentSha256": "7cd322c333818b3c7d9808b153e510d8e93ee3afabcc0a6e686377eeb3d4e3d7",
       "ids": [
         "energy",
         "energy--fig-1",
@@ -2142,7 +2142,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
-      "normalizedContentSha256": "f5e5fb7bb637ef3dfafc1602fd3581e686c088fe68df0bb3b91fd42dfe76ba58",
+      "normalizedContentSha256": "ae8dc216d1444c6729fb2cee04e55ed23aa99a11cafe0101358b58d470aa7a54",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -2339,7 +2339,7 @@
     },
     "book2/ch07-momentum/ball-bounce.html": {
       "type": "section",
-      "contentSha256": "a9af8bf15924aca00aa98ddc7f0460a72c7197155265bc765f1b37f95906ab8a",
+      "contentSha256": "a813f78a22af77284a9d92b9d9ed5181cc0c8409d1935e616a88b87c3e05cd17",
       "ids": [
         "ball-bounce",
         "ball-bounce--fig-1",
@@ -2356,7 +2356,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
-      "normalizedContentSha256": "51a0c3bf5b998d832ef88e014fc7a9bd95f1cb23d9dbab1c3c32d0283563db3e",
+      "normalizedContentSha256": "d88a58a0e328d7b59c9333fe36deb3d38ad563843cfcf8e1414bf448773028cd",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -2492,7 +2492,7 @@
     },
     "book2/ch07-momentum/summary.html": {
       "type": "summary",
-      "contentSha256": "c1fa9bce6d0235ac3f90be8d6edfbdd18aeee17e480a3bba8990dc998c27ac1c",
+      "contentSha256": "d844a6c20033e2176e9e498cdd9a6007f119aed37dd72a94d11d67af181585f3",
       "ids": [
         "ch7-summary-goals",
         "ch7-formulas",
@@ -2515,7 +2515,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "feaebce83739b125b60cdf5c1b005d036291b190f0e42595dedc4cc81ee5d660",
+      "normalizedContentSha256": "20f982c9acd18470e0d6e46b8bffe4deca95ff08f2c0e99900f03bb130563145",
       "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -2704,7 +2704,7 @@
     },
     "book2/ch09-circular-motion/angular.html": {
       "type": "section",
-      "contentSha256": "98f5a4f677cce12f1152f2c9b9e35618fcdcbb6c809cf788275ff80a20e47831",
+      "contentSha256": "2178d404282fb0510d15dac37b39dc1ccd49bd88fcf519e32f2d8da9a911f125",
       "ids": [
         "ch--lo-1",
         "lo-heading",
@@ -2725,7 +2725,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
-      "normalizedContentSha256": "ab94216f68698e97b6a3e7a91c0ba45987b5a81c8b951b9ec0693fdf682aedfa",
+      "normalizedContentSha256": "0c3e71ed85eed2f378491d56cc530d57bd05fc961571eef673db5832df14bc0b",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -2824,7 +2824,7 @@
     },
     "book2/ch09-circular-motion/orbit-type.html": {
       "type": "section",
-      "contentSha256": "2e39c1b590c84b7c86f6326ca8a49606ba27fc0d49631c84f45676496be9df7c",
+      "contentSha256": "3a4db394cad89bbf5a9976adc488c75831428d26a45e85f31d970a12e8b9f310",
       "ids": [
         "orbit-type",
         "orbit-type--fig-1",
@@ -2844,7 +2844,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
-      "normalizedContentSha256": "68b57b992f834ad9f7ae9bf9c0e87b3eacac8cf6c619fd8d229cf860932bd2cf",
+      "normalizedContentSha256": "5f5c31ea6f59a0f697da46137be4495595d55a191948556769ad1417eb24d84f",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -2890,7 +2890,7 @@
     },
     "book2/ch10-gravitation/debris.html": {
       "type": "section",
-      "contentSha256": "b279041ee361fccd340ffc2396b4699ad838972b3995c974645ef27050e4dbeb",
+      "contentSha256": "bf369b1d68386f9c3ba6d0a712ac500f38ea66a0a33a0d22f85c66c1e4cd1352",
       "ids": [
         "debris",
         "debris--fig-1",
@@ -2907,7 +2907,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
-      "normalizedContentSha256": "f921d7e510ce1f2b69785fab89534d0ebd752c1ada0bbf566f537279c33fe473",
+      "normalizedContentSha256": "7528e22d219a9027339b38df5f4ae3059185d53cc8a54ac81dd3d4442bfc5969",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -2977,7 +2977,7 @@
     },
     "book2/ch10-gravitation/orbits.html": {
       "type": "section",
-      "contentSha256": "be8df6f7b8a53228d7a4dcfda1fd5abef463e96bb3a683fa4aac42a02c2cd9a8",
+      "contentSha256": "195c65d442769583b4b0660bb2b3b559b422469771e8f8256f4fc85e6ace2efa",
       "ids": [
         "orbits",
         "orbits--fig-1",
@@ -2995,7 +2995,7 @@
         "../js/diagrams3d.js"
       ],
       "scriptsSha256": "5762b20c6121ebf15fde2e8206eb465ea7769a2de0b977f52be2a18872903735",
-      "normalizedContentSha256": "9de9ffb516be031a9eeac04f511013362427b750d590018e7f04c58f020e7cb6",
+      "normalizedContentSha256": "11c30f37c669958cb96a03fbfa8ac9681dc95723e7e28585ba1b61f496444680",
       "normalizedScriptsSha256": "903b05fc508eeb33416604c4bdee6c6f46dfbdd22c4362dac6c22de19d868b18",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -3283,7 +3283,7 @@
     },
     "book3/ch01-wave-motion/13-4.html": {
       "type": "section",
-      "contentSha256": "9edd086231535a02614a8448de9d476031537a946fb67b5726a023aa70067c0b",
+      "contentSha256": "812f49cbdb0f4db346f5d4c9cf7b7e0e823ab63b2a8bed02d6775836de00f273",
       "ids": [
         "goals",
         "particle-motion",
@@ -3362,7 +3362,7 @@
         "../js/scenes-ch13.js"
       ],
       "scriptsSha256": "bef0dde5500f9bda74f127a530504d25152eb0f4d44e71ee05100df6ced890a6",
-      "normalizedContentSha256": "30f07bf188fcf8c950368e04f1c6d9734da0fec97e9832a61218fb25d3b00e71",
+      "normalizedContentSha256": "99fd3fdd1e64240184fa5eafd62af7ab1ed76580659de8fccce65d9fb0f9294c",
       "normalizedScriptsSha256": "9de31c7901139b50e8c55dabc0675e2e2ae383c78723ea14d40d9dacb9cfe5a8",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -3521,7 +3521,7 @@
     },
     "book3/ch02-reflection-refraction-and-diffraction/14-3.html": {
       "type": "section",
-      "contentSha256": "1afc5f3eddf1ac9cc321589d334994e7a49903b522499285cfad4b9c351cf1e1",
+      "contentSha256": "c8356f63905c12042b4598fe22a3856cc34c75179b98fc1a83d9a8b23af53929",
       "ids": [
         "model",
         "refraction-diagram",
@@ -3565,7 +3565,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "a3eec17f8942167303a3e40b9de1c1571ff291cf9a9e32ff7f383dddc230c611",
+      "normalizedContentSha256": "772ce23308be12f5dffe93ef793d763d968ffe4bed65a24bf5afd00289fca938",
       "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -3629,7 +3629,7 @@
     },
     "book3/ch02-reflection-refraction-and-diffraction/index.html": {
       "type": "map",
-      "contentSha256": "b8b016db4dd8c0f4c67116c949d2182ca3a78059fbf583a46d694d85a86988cf",
+      "contentSha256": "9a9841964845e471fed90587baca4c10bd6ba7aea10490b77fe5d3da7cdae48d",
       "ids": [
         "chapter-sections"
       ],
@@ -3644,7 +3644,7 @@
         "../index.html"
       ],
       "scriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "normalizedContentSha256": "ac50b9cb6021ab154d730b9fe26df231af56fb6e05e6d9cd26c123a0d2f4212f",
+      "normalizedContentSha256": "58168d035176e2eac0d6d59172a14557636b419084d09fcc0586a95ec835445b",
       "normalizedScriptsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "stylesheets": [
         "https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap",
@@ -3654,7 +3654,7 @@
     },
     "book3/ch02-reflection-refraction-and-diffraction/summary.html": {
       "type": "summary",
-      "contentSha256": "04048a16cc7c9d42fc8de8e6091285bb6e38079c7547cb67828287d803db608d",
+      "contentSha256": "be73c9ff9beae3350b0665e2c5fecb16fb082c99d874e61116744c8006efd9b7",
       "ids": [
         "summary",
         "formula-sheet",
@@ -3666,7 +3666,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "4364041c9a0fc6cff5be590c1008847180d66657f3d7e460fdb5d9719d4efd27",
-      "normalizedContentSha256": "04048a16cc7c9d42fc8de8e6091285bb6e38079c7547cb67828287d803db608d",
+      "normalizedContentSha256": "3eae7fccbf6eafaa4f6c91edfe7d0c56a067941acb5748395f5ee459a1742c3a",
       "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -4068,7 +4068,7 @@
     },
     "book3/ch04-light-and-sound/16-2.html": {
       "type": "section",
-      "contentSha256": "d3cda9f98b9cf5ab4da4606acbd67dccfb18d3580a6ecbcbcbc5737c7a6eee92",
+      "contentSha256": "9c4ea631a3ad9042ddd82f1bcae7b0704a239b1ec3944edf25ea53eb567da13d",
       "ids": [
         "model",
         "sound-diagram",
@@ -4172,7 +4172,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "580b6653d2d1e2e3eecaf12d687d4f1977ecd76029a7f9bc3fb34b561fb2e97d",
+      "normalizedContentSha256": "f550f4683b85070c01711e85159669a797787a6a5d3ebf05c421129862dd7407",
       "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -4938,7 +4938,7 @@
     },
     "book3/ch07-lenses/19-3.html": {
       "type": "section",
-      "contentSha256": "0443aa7e38c2328459c0ca1027f778f1cb31b660123c5ffed9ee64a2c7592e05",
+      "contentSha256": "d4b9fae9576de0e13191171dee36a6ea93d26289fef150d5f47fe6bae7ac5c2b",
       "ids": [
         "model",
         "graphical-methods-for-lenses-diagram",
@@ -4993,7 +4993,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "67a02cff20ac4dfc7f9b70061674d7ea0711542948de57c07dffa4570c50bdd8",
-      "normalizedContentSha256": "56b422a8ff922a5adf86673026e562048f1819eaa22e07053fb44e64636e8aa7",
+      "normalizedContentSha256": "d659124f2d3dddcde22cb6fbee780b678d9eeefb1b3b5c770161a2f334e81114",
       "normalizedScriptsSha256": "0b6d825574b1a2c6824a581b161569878c76089a138af1dddbd30966963425fe",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -5145,7 +5145,7 @@
     },
     "book4/ch01-electrostatics/20-1.html": {
       "type": "section",
-      "contentSha256": "04a225869dfb3ac2d0f351aac5271d33d9530f5c07f2dc4a555fe0f3495f23b3",
+      "contentSha256": "05f67ae6f2520f0c56282bb28503a3f9a84eecbf3c8949500c00231787a8f633",
       "ids": [
         "charges",
         "charges-fig-1",
@@ -5186,7 +5186,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "a9ada71d5f7b30c7dbccda8e5a55f1007c1768133c2d4c0efe9de8fb06fb3761",
+      "normalizedContentSha256": "47dc365609573e20d5020e4596c74e93ec9d7bcec2a58a716aa48c9bf55b5c68",
       "normalizedScriptsSha256": "4fa037146bf8ea615a35073669e66ae179df0812beb4fb6e6b29e8fc3c66541d",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -5197,7 +5197,7 @@
     },
     "book4/ch01-electrostatics/20-2.html": {
       "type": "section",
-      "contentSha256": "c43bf1f98aff185664d2512390228cbaf32dfb44fb0c6e316ad362bd25762587",
+      "contentSha256": "3333c23ea468c6956fa34f84752c4616d99d637ee6d239d8a3f5608674fb2627",
       "ids": [
         "field-def",
         "field-def-fig-1",
@@ -5238,7 +5238,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "b5d90e33f6c20558dae261b002980a88abd22cdfeab620d875dbde1416b854bc",
+      "normalizedContentSha256": "7570c55bd03ddfad6fa2352f5e8070784f32416b80df914a5f47f2be71835813",
       "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -5306,7 +5306,7 @@
     },
     "book4/ch02-circuit-fundamentals/21-1.html": {
       "type": "section",
-      "contentSha256": "fbb99338bc188e805baab95f005a4d92cfd8ff00ec4cc658f1e84aaaa633d1e5",
+      "contentSha256": "086a40356acec1489e1feedf15a7f727ff89c76d451127c85d59fd17f5fd9f58",
       "ids": [
         "current",
         "current-fig-1",
@@ -5365,7 +5365,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "2e3c7fac5c3cea4ece83db0a92596dc517f6c734e265b4570e9b95f56453ab0c",
+      "normalizedContentSha256": "210abfe12ff34ce7f6dc7056824dbb2e046960b52feaf21002b368154698a626",
       "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -5376,7 +5376,7 @@
     },
     "book4/ch02-circuit-fundamentals/21-2.html": {
       "type": "section",
-      "contentSha256": "dde431037e2fa1a5bb3f7d484a708090ca1649e00c17ffd4cccb15989a26ede7",
+      "contentSha256": "13c5d9a900f6eb6bf72982561502a7e4f7b2768f942bc49acdf38d00de031956",
       "ids": [
         "iv",
         "iv-fig-1",
@@ -5435,7 +5435,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "beda7893326c7a8d6c0666ba80119bc0fc182a4210aa61faa0e8affef0e11c72",
+      "normalizedContentSha256": "9dc8d68eab590ef3e1221bd6997c6601178daf46e7ef3f8cfca8bfa762dc4c60",
       "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -5580,7 +5580,7 @@
     },
     "book4/ch03-series-parallel-and-internal-resistance/21-4.html": {
       "type": "section",
-      "contentSha256": "50894a3146763c229f180a754e025d11b1309e063a098a1655f8a428664ab87c",
+      "contentSha256": "3aa9511bccfd16b0e8fb18266f8e52050c4d279f648cdc908f287667c5b1f236",
       "ids": [
         "internal",
         "internal-fig-1",
@@ -5639,7 +5639,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "10a47755224ac668cb8092bb1dbed08c74b4d8fad676b2e1eee4b4e402f6c96e",
+      "normalizedContentSha256": "8834c00ab713eba70a28ec14292d269610cfee8eded7c2251ebdcb716c6f9f66",
       "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -5887,7 +5887,7 @@
     },
     "book4/ch05-magnetic-fields-and-electromagnets/23-1.html": {
       "type": "section",
-      "contentSha256": "a550c2371de4f96bde5ff69efa426808f757c728731e06087365d6e29938045d",
+      "contentSha256": "f35e169886f03d7be4fc114b27d5481e807b16acfd8da1ad43e67a05c1aa3aad",
       "ids": [
         "magnet-field",
         "magnet-field-fig-1",
@@ -5942,7 +5942,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "e260a344b48e805f309da89d276d226a1ef2fa4a93387351cb0140832733e51c",
+      "normalizedContentSha256": "cc6fb3529e93e0210e1e0cd3db6a2d9aec0b5322e732310388a61ff0f33154a5",
       "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6075,7 +6075,7 @@
     },
     "book4/ch06-magnetic-force-and-dc-motor/23-3.html": {
       "type": "section",
-      "contentSha256": "7039ca793c0adfc4f18212db56b5099b6ee844f44f6085727902eb6a95c88f77",
+      "contentSha256": "63f15a6d52b682bba2a54deb7b38e9556a6e66796ea2c8d01745d1e937342cea",
       "ids": [
         "coil-couple",
         "coil-couple-fig-1",
@@ -6130,7 +6130,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "9fef89c14badd9f36af7bd23919e4d4b219c8889d58093afd20e10809282f126",
-      "normalizedContentSha256": "2f4c72d7729776f7e0a07d06b3c598009aefb95bc7983331f27c96afcf1f542f",
+      "normalizedContentSha256": "d9594cdb18409032f233c9e8b0abfa250c3bcbec5eb6a567ba1952f43b974994",
       "normalizedScriptsSha256": "a8427e637be71df2bfbfabaa9da5c8a02ee76e2b1e3f8e516fac9774ca01e836",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6202,7 +6202,7 @@
     },
     "book4/ch07-electromagnetic-induction/24-1.html": {
       "type": "section",
-      "contentSha256": "e02b32c6eaaca94867b81228343b93c87896b72a9c21f7bd952beb938a6843bc",
+      "contentSha256": "526727ee0391f20e09ae55a662c62dd2da2ab4ac95b7d78c2dc39b3a5dbc48d4",
       "ids": [
         "flux",
         "flux-fig-1",
@@ -6251,7 +6251,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "9eec7427b7d7121f76cad120a3424fd2de8ba25dbef1657dc9c6dc7515684a4c",
+      "normalizedContentSha256": "6a503cad349b3543abc63000f64db582948d759143d5109da98d5a256e7ba0ac",
       "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6262,7 +6262,7 @@
     },
     "book4/ch07-electromagnetic-induction/24-2.html": {
       "type": "section",
-      "contentSha256": "f67314285050e71d7937e9c99a2677ee56abc02afccb10c044ad2bcc739abb9b",
+      "contentSha256": "a95122008c25fb16db3636ffbe4b07c6a11494ea419e786339eb6dbecca87383",
       "ids": [
         "generators",
         "generators-fig-1",
@@ -6311,7 +6311,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "914426897deb7275710edaeda03a1f537e64ab70100a0a39dd08e288b923302a",
+      "normalizedContentSha256": "bdf04b85b56551052c7fdb679fa2554bdfb847fd80aa7fde91e90e5bf72d1d7e",
       "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6345,7 +6345,7 @@
     },
     "book4/ch07-electromagnetic-induction/summary.html": {
       "type": "summary",
-      "contentSha256": "c52d50a60d70a6d92bb3f29db5c90ccea74c7e1a4c8399ff76d500d49d3d1f4f",
+      "contentSha256": "0605d1143576fe2e3d64954297fe2c559609209d46346ee9e39850630ed54b10",
       "ids": [
         "formula-sheet",
         "flux-eq",
@@ -6368,7 +6368,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "490654c47a77cc19e29e7ce22f2f68c18ca32ebe957b590b09e64bd63391e0c2",
-      "normalizedContentSha256": "b68144f84a8552fea4c8752da4960d9bd7f3fe9c4ab66ae3c3690d955bf816d6",
+      "normalizedContentSha256": "e8577c994d23c1232224f2b92cd3df723c6307a396d6cc63de79b540fdf0f88d",
       "normalizedScriptsSha256": "d21c615617001b083edc6629bf47aad05ab90731754cddcdfd105ea10205340b",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6437,7 +6437,7 @@
     },
     "book4/ch08-ac-transformers-and-transmission/24-4.html": {
       "type": "section",
-      "contentSha256": "0547bd6e40e0f68135ea6d045087baddc3b571f882c2f1ba52143e5d7f3c55fa",
+      "contentSha256": "deb6254b7c468f497dc4cd31925f2e3614b35c7fed89db7c24c70d7c49abea2a",
       "ids": [
         "transformer",
         "transformer-fig-1",
@@ -6486,7 +6486,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "211d06fb2129fa9f850c67615a40ba8c488f05b521f32fb4c1f86f0b2bef74b5",
-      "normalizedContentSha256": "80f10517e56fd27a470df2bc2ab52f61f9bdf925ca5cc73db50ae01ec213ab23",
+      "normalizedContentSha256": "651a7a41818c33685713342c7305643bf05c4b9531e81fac75bb75d478729026",
       "normalizedScriptsSha256": "2cdf43f19e6f104655f66c781526a4c4d1a1b3535e769ad1ab0ec40c023f6804",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7027,7 +7027,7 @@
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/26-1.html": {
       "type": "section",
-      "contentSha256": "ef8d86890ebded03217e3f35f6df32152cb1130116057e9eb5f0895473a5fdc0",
+      "contentSha256": "1e44468715e226be0160e8791780cdacb23232b990ebd82849998b191615b9b3",
       "ids": [
         "random",
         "random-fig-1",
@@ -7146,7 +7146,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "ced0f61f5bb423ed6d4a26950e5e65be3bb4d31053669270f218cc6872afab21",
+      "normalizedContentSha256": "d1c2c183b7ef9d782fef70bf7a213c214e38156bde894594a0b4eededa12cc12",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7158,7 +7158,7 @@
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/26-2.html": {
       "type": "section",
-      "contentSha256": "d97f151ad60827d5c79a9e4f88adbf8e1713159e73144ff4969499cda1e520af",
+      "contentSha256": "0fa2e897e27a23b90a09036283d0148e55cd0a596aa06bb9a126d2d913e035d0",
       "ids": [
         "chooser",
         "chooser-notes-1",
@@ -7237,7 +7237,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "1f4577145efe0f5b227be14fa0b41f42af593749b1c10ae093dd10c2d84cdde1",
+      "normalizedContentSha256": "378de3b80d6f49503eb4994bade7c04131f56a9df89586bbecfdd510539c3e4d",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7382,7 +7382,7 @@
     },
     "book5/ch03-nuclear-energy/27-1.html": {
       "type": "section",
-      "contentSha256": "22d19d85843d51824ea619ee030904c253236c6cf0506940684def667a82fc29",
+      "contentSha256": "d8ace38ff2a2ca99630fa71dfaffa5d8b4a24aa83ab16857ead25d29401cb432",
       "ids": [
         "lo-heading",
         "fission",
@@ -7458,7 +7458,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "cc1ba4f6a69834cae262b3a33dedb0c6955a90db5f4990ca5a53054067e13c6b",
-      "normalizedContentSha256": "1a44fb1f3f6411dfd7b6bf5cde25854789936b86978a1c14a25b1d0c329224bc",
+      "normalizedContentSha256": "8ba18ed2daf1a8eeb9700f6c81897aad5df8d49d8cfb0276bfaf4f06d9970536",
       "normalizedScriptsSha256": "0a092b943305f9ed6e9e1daaff2c66fa56469e799b9e38798bfbf079fa7a9b19",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7470,7 +7470,7 @@
     },
     "book5/ch03-nuclear-energy/27-2.html": {
       "type": "section",
-      "contentSha256": "f8cbbae0008627d5708d7afb91b98149aca4c209d10ed1c7721a7c24e81e094e",
+      "contentSha256": "04e2133140d8a0087b03ad1fa903c9998858f6f31a1e855c0546381bc48a9717",
       "ids": [
         "lo-heading",
         "missing-mass",
@@ -7547,7 +7547,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "cc1ba4f6a69834cae262b3a33dedb0c6955a90db5f4990ca5a53054067e13c6b",
-      "normalizedContentSha256": "263340a5646042a011d6bcaef71252e2ecd2dc88472353dcb35baeb1a0259b1f",
+      "normalizedContentSha256": "a3319b896712dd1d691264f96c522b19389104ff8fecbb7cf4f576fb0472d64f",
       "normalizedScriptsSha256": "0a092b943305f9ed6e9e1daaff2c66fa56469e799b9e38798bfbf079fa7a9b19",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7582,7 +7582,7 @@
     },
     "book5/ch03-nuclear-energy/summary.html": {
       "type": "summary",
-      "contentSha256": "79e5cc3cdc774ce35ddec468eb6ae2abb3abed1e6e8dd09e236381345cf24721",
+      "contentSha256": "8ed9b17336fe5a4758883bc1d95b8fb07805b65a62b6d439fec83ed70e2ef534",
       "ids": [
         "lo-heading",
         "formulas",
@@ -7618,7 +7618,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "394fb072a7cea2dda77533e5f7c9b737898daf3e672e1adf54cf1c49c9bb2223",
-      "normalizedContentSha256": "9e7fc53b0f0aae22b9abc17e878065f804f5633f9fc0cdcbbe7cce87e59dcf1b",
+      "normalizedContentSha256": "827b45ef55058349b822b7b9e2dd7fb19cb59c58c19e7be8b2a529a5f5f0ddd7",
       "normalizedScriptsSha256": "e7820e3f19fb5c36eebaafbd9c65acfa5a7e8a337db5068de1f7f221c744f324",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7655,7 +7655,7 @@
     },
     "book6/ch01-a-cosmic-journey/1-1.html": {
       "type": "section",
-      "contentSha256": "24a822ec2812709640c04ca87aa3bfbb70ac904096d0842e042737fce2256820",
+      "contentSha256": "d5167b15c4454d7f3a0e981fa9697914c2e041fe06a85e46b098210889faf3f1",
       "ids": [
         "journey",
         "journey-fig-ladder",
@@ -7692,7 +7692,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "e64b81f8c63de1bb5503d9ca0125474213e785271047af0540398219414e3880",
-      "normalizedContentSha256": "0e973286fd39d406847f91debf4cc1fa89d518548ac2fca1dfc48b8caa510f2a",
+      "normalizedContentSha256": "f585784f709389388d15aacc8757461ccf3ed846e2a54c7a5324b58c5318c974",
       "normalizedScriptsSha256": "ef650a0c85c673c3ff18af243a17d2d4ba90393fdb403c2190ce6af59d54c2e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7868,7 +7868,7 @@
     },
     "book6/ch02-modelling-the-universe/2-3.html": {
       "type": "section",
-      "contentSha256": "97e1b6465038623345b46baee7cc4ae11575c1e06222fbf5494032d8350ad14d",
+      "contentSha256": "4b8ca292e0cdfdb5779d8138be7324b92e6422b11714f2bec0c2fdda3303b46f",
       "ids": [
         "the-heliocentric-model",
         "the-heliocentric-model-definition",
@@ -7890,7 +7890,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "45aada206ac004b1e3dfc2e4cfbabb39684d6adadd6b58514dd499bbe806c1ba",
-      "normalizedContentSha256": "cbc0ac3f4a5c11c434b0d124dddf1002cb86d304fa43aa1b1c5f6797e8e546dc",
+      "normalizedContentSha256": "fe85a477e909894a53c2d1a0a01c32066d1f515d9270d4adf2b7f5e821277328",
       "normalizedScriptsSha256": "f77ce57c3d178bc9e0b4de1c1397169fb0698dd97019b6c72656f546e97af233",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7952,7 +7952,7 @@
     },
     "book6/ch03-orbital-motions-under-gravity/3-1.html": {
       "type": "section",
-      "contentSha256": "08c3a7880930e17a598376ec826b00ac674d71e34b71129699156040c7f24812",
+      "contentSha256": "6d6e3172f97b3638c317b5e5ccb083418175057468af35f8c0840067569983bb",
       "ids": [
         "elliptical-orbits",
         "elliptical-orbits-definition",
@@ -7980,7 +7980,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "45aada206ac004b1e3dfc2e4cfbabb39684d6adadd6b58514dd499bbe806c1ba",
-      "normalizedContentSha256": "e61212840540a6508e1675dd9e70c05893715c518257baf9a15fc5dfaf44ccf8",
+      "normalizedContentSha256": "2007412ce66bc6b8659756da363f9281188ab0ab7324de2648e124a565d78753",
       "normalizedScriptsSha256": "02365f1c0abaa4e9dce0bcad700b1981dac55d4441b63cc479a708a0fcdc6349",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8322,7 +8322,7 @@
     },
     "book7/ch01-photoelectric-effect/1-1.html": {
       "type": "section",
-      "contentSha256": "cc0fd369263e6f3f61c8633eb0827a5a02fc468e1003fbd7bc9e1589364b23df",
+      "contentSha256": "60ff9c27ea8baa17c87639f5d5cbcf640ee5b7b3bf15575c4d59febe1dfe88fe",
       "ids": [
         "emission",
         "emission-fig-1",
@@ -8378,7 +8378,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "490654c47a77cc19e29e7ce22f2f68c18ca32ebe957b590b09e64bd63391e0c2",
-      "normalizedContentSha256": "056408fbc52a81b828f0cc2fe1390bcd350fb8df47488e065b0cedb63c992675",
+      "normalizedContentSha256": "3c0ac33a35db91c06fd78f2a761d4cbeba87fad9fe6183334a86ad5265723808",
       "normalizedScriptsSha256": "d21c615617001b083edc6629bf47aad05ab90731754cddcdfd105ea10205340b",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8476,7 +8476,7 @@
     },
     "book7/ch01-photoelectric-effect/summary.html": {
       "type": "summary",
-      "contentSha256": "db2f4df8550314633916d7a9f869b6259f611ee8d29d0769b36f6b5f65f9880a",
+      "contentSha256": "8490350d3bdafcc7e134fc556c2fe9145664f2b97ac062771f33335e4a2ff6bc",
       "ids": [
         "formulas",
         "formulas-eq-1",
@@ -8510,7 +8510,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "a768f2cb669023df150bc037a9bd988848c6fa76e02e53317eda7c57798c1c33",
-      "normalizedContentSha256": "d0f4256b97e7babba8f6da7c3304f34d66c7a7a2df4caf957b58243e68931d85",
+      "normalizedContentSha256": "da1d91a30f98a3a1027c0bc9d856bb5cdc25657da142deb99eb781ade1c57342",
       "normalizedScriptsSha256": "9aad3666e58ae5eb0f8d3b9461962276517b496514f6c287f4d43220853ef537",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8628,7 +8628,7 @@
     },
     "book7/ch02-atomic-models-and-spectra/2-3.html": {
       "type": "section",
-      "contentSha256": "b071ea8bcebe00dc093dacc0c28e3cb7982274f087715d161b5660e6c134b4ec",
+      "contentSha256": "a259d2afedc76a9962771d367d9320740a42db4b668021cf14b596d132c06866",
       "ids": [
         "postulates",
         "postulates-fig-1",
@@ -8684,7 +8684,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "490654c47a77cc19e29e7ce22f2f68c18ca32ebe957b590b09e64bd63391e0c2",
-      "normalizedContentSha256": "b8506b6f03e87d533e55c7b3e7c2a76aeb5732b01271b9eaf5300f7f0c6b4baf",
+      "normalizedContentSha256": "58ac345bc23521d19b6bd2c860b6c157485aa3ffe1fcee5ab8a73bf02779d1c8",
       "normalizedScriptsSha256": "d21c615617001b083edc6629bf47aad05ab90731754cddcdfd105ea10205340b",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8764,7 +8764,7 @@
     },
     "book7/ch03-nanotechnology/3-1.html": {
       "type": "section",
-      "contentSha256": "404c726210cfab675c5b2e1704467ca62509dc0cf089ecb4112ff32b3a059453",
+      "contentSha256": "03d0b4c3755ed27389ece32e689f06ebd52a16b0252cd6af003e52c9c510e470",
       "ids": [
         "wavelength",
         "wavelength-figure",
@@ -8795,7 +8795,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "3009e12760ae880c6f6fcf5122a9086718fe9fdf2f41283fd90b84b79c014a4d",
-      "normalizedContentSha256": "7800b5ae963ebf823877a276426bd07dcb4cc23cea072a2ee9b2ce4662b0bfa2",
+      "normalizedContentSha256": "f0a2fddd5b082dd88e976f2bd09d98df450021cfc251583ab0cdaf52143040b6",
       "normalizedScriptsSha256": "95ac69debe8d3fbf2c62dd45293740cfbe9180fa3539536feeab6749b7548a94",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -9069,7 +9069,7 @@
     },
     "book8/ch01-lighting/1-2.html": {
       "type": "section",
-      "contentSha256": "4a9b3e9c791a4d77226f4772931eec46bacffe2455b9797f4e08e5c7a7e95014",
+      "contentSha256": "16cefefa545797fb97372a67414db491ca035536bde26f6f6a4052d1f082c53b",
       "ids": [
         "luminous-flux",
         "luminous-flux-fig-1",
@@ -9136,7 +9136,7 @@
         "js/figures.js"
       ],
       "scriptsSha256": "49ba7fd23f6ebc7d97d9a482aaef8ef1196c7df6f0843b41c27dd0f5acbc94f9",
-      "normalizedContentSha256": "aa06c7c60bbfe33c16c08e5f6d676eda7f9659ca99373e696fb0ad981d0ac3c9",
+      "normalizedContentSha256": "edf1a5ee24e40786cfb7c574099c4162f8fb226b2bcbdecf728b2afd619d90c5",
       "normalizedScriptsSha256": "e8706559a13f1c43f00d87ec060a171155117b059f95f1e42efb5d76f9b6c291",
       "stylesheets": [
         "../../css/p2n-shell.css",

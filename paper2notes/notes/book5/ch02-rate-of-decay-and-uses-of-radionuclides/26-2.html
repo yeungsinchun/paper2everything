@@ -196,7 +196,7 @@
         <label>Sheet thickness <input id="thick-slider" type="range" min="1" max="3" step="0.1" value="1"></label>
       </div>
       <ul class="points">
-        <li><b>Feedback.</b> If the sheet comes out too thin, more β gets through and the count rate rises; the control system moves the rollers closer together. Too thick, the count falls and the rollers open. The set point is the count rate for the correct thickness.</li>
+        <li><b>Feedback.</b> If the sheet comes out too thin, more β gets through and the count rate rises; the control system moves the rollers further apart. Too thick, the count falls and the rollers move closer together. The set point is the count rate for the correct thickness.</li>
         <li><b>Which radiation.</b> The radiation must be <em>partly</em> absorbed by the sheet, so that the count is sensitive to thickness. For paper, plastic film or aluminium foil that is β (α would be stopped completely, γ would pass almost unchanged). For thick steel plate or lead slabs β is stopped completely, so γ is the right choice.</li>
         <li><b>Long half-life</b> (years) so the count rate for the correct thickness stays the same; otherwise the gauge would need frequent recalibration and the source frequent replacement.</li>
         <li>As the source ages its <em>activity</em> falls (fewer particles per second). The <em>penetrating power</em> of each β particle does not change with time.</li>
@@ -239,7 +239,7 @@
         <div class="model" hidden>
           <ol>
             <li>β from the source passes through the foil to the detector; the thicker the foil, the more β is absorbed and the lower the count rate.</li>
-            <li>If the count rate rises above the set value, the foil is too thin and the rollers are moved closer together; if it falls below, the foil is too thick and the rollers are moved apart.</li>
+            <li>If the count rate rises above the set value, the foil is too thin and the rollers are moved further apart; if it falls below, the foil is too thick and the rollers are moved closer together.</li>
             <li>A long half-life means the activity, and so the count rate for the correct thickness, stays practically constant for years.</li>
             <li>So the gauge does not need frequent recalibration or replacement of the source.</li>
           </ol>

@@ -85,13 +85,13 @@
         <p>A voltmeter of 1 kΩ across a 10 kΩ resistor in a 10 V divider (another 10 kΩ) reads</p>
         <div class="choices">
           <button type="button" data-choice="A">~5 V</button>
-          <button type="button" data-choice="B">~0.9 V</button>
+          <button type="button" data-choice="B">~0.83 V</button>
           <button type="button" data-choice="C">5 V always</button>
           <button type="button" data-choice="D">10 V</button>
         </div>
         <p class="feedback"></p>
         <div class="explain" hidden>
-          <div class="reason-steps" role="list"><span role="listitem" data-step="1">~0.91 V. Equivalent 10k//1k≈0.91k, total ~10.91k, I≈0.92 mA, drop over lower ≈0.83 V? Actually ~0.9 V demonstrates loading.</span> <span role="listitem" data-step="2">Ideal would be 5 V.</span></div>
+          <div class="reason-steps" role="list"><span role="listitem" data-step="1">1 kΩ in parallel with 10 kΩ gives 0.91 kΩ.</span> <span role="listitem" data-step="2">With the other 10 kΩ in series the total is 10.91 kΩ, so the reading is 10 × 0.91/10.91 ≈ 0.83 V.</span> <span role="listitem" data-step="3">An ideal voltmeter would read 5 V.</span></div>
         </div>
       </div>
     </section>
