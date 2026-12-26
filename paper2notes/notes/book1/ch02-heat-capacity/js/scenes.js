@@ -217,7 +217,8 @@
           line(ctx, [[ax, Y(T)], [f.wide ? 420 : 300, Y(T)]], C.ink3, 1.5, [6, 6]);
           ctx.placeV("hot", xh, Y(T1) - ctx.px(20), "hot water " + T1 + " °C");
           ctx.placeV("cold", xc, Y(T2) + ctx.px(22), MATERIALS[mat].name + " " + T2 + " °C");
-          ctx.placeV("T", f.wide ? 470 : 360, Y(T), "T = " + fmt(T, 1) + " °C");
+          // On a phone the energy readouts sit above this label, so a hot mixture's label stops below them.
+          ctx.placeV("T", f.wide ? 440 : 360, f.wide ? Y(T) : Math.max(Y(T), 46 + ctx.px(52)), "T = " + fmt(T, 1) + " °C");
           /* the two energies, always equal without loss */
           if (f.wide) {
             var bx = 500;
@@ -234,7 +235,7 @@
             ctx.placeV("in", bx + 90, 222, "absorbed " + fmt(Q, 1) + " kJ");
           } else {
             ctx.placeV("out", 340, 46, "released " + fmt(Q, 1) + " kJ");
-            ctx.placeV("in", 340, 72, "absorbed " + fmt(Q, 1) + " kJ");
+            ctx.placeV("in", 340, 46 + ctx.px(26), "absorbed " + fmt(Q, 1) + " kJ");
           }
         }
       };

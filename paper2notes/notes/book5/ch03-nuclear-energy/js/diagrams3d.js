@@ -154,7 +154,7 @@
       }
       placeHud(hudN, canvas, gfx.camera, neutron.visible
         ? neutron.position.clone()
-        : new THREE.Vector3(2.6, 1.6, 0));
+        : new THREE.Vector3(2.6, 1.6, 0), { clamp: true });
       placeHud(hudU, canvas, gfx.camera, uranium.visible
         ? uranium.position.clone().add(new THREE.Vector3(0, 1.15, 0))
         : ba.position.clone().add(new THREE.Vector3(-0.4, 0.75, 0)));

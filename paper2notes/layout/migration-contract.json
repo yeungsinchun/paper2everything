@@ -4276,7 +4276,7 @@
     },
     "book3/ch05-reflection-of-light/17-1.html": {
       "type": "section",
-      "contentSha256": "cdb275b5ccacebe2c6824b5f127035943b7dad94374aa202a22d5fd45cab084e",
+      "contentSha256": "c45c4999295f3ae48bdcc7757213c45f4e939b09399d294747eba9be09e299c3",
       "ids": [
         "model",
         "light-and-vision-diagram",
@@ -4301,7 +4301,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "25ef36fb3548e6946c76e564dcff7adde844a054155be286ba48190e7cfc1827",
-      "normalizedContentSha256": "db424901e550bd8733e3d21318ffa751124201c413fc613f8b8149253f3f0837",
+      "normalizedContentSha256": "6f0078104782f72b58b18707f46d33de89333a21fd33015f7074c4485b0a61d0",
       "normalizedScriptsSha256": "244827398f30241829b29c39764ad014c425ca16dfbb51e7316390f72a29492e",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -4311,7 +4311,7 @@
     },
     "book3/ch05-reflection-of-light/17-2.html": {
       "type": "section",
-      "contentSha256": "714b167ea6d02149d94159b1cd3c48d60abbf2ffab738b450e0e3fb6be953046",
+      "contentSha256": "492d12feab40e2aeb80ef3816f106f2a5f2516e4805f0b3e248dd6890fa1d7b8",
       "ids": [
         "model",
         "reflection-diagram",
@@ -4337,7 +4337,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "25ef36fb3548e6946c76e564dcff7adde844a054155be286ba48190e7cfc1827",
-      "normalizedContentSha256": "c9df8b15594a49c716feb5c9833b621d122318e3ef7c29d935cc95c13ac98c14",
+      "normalizedContentSha256": "cf49db9464c9c226d750ca9ed64369e51c1380194dd4805f4d89703a70df87bd",
       "normalizedScriptsSha256": "244827398f30241829b29c39764ad014c425ca16dfbb51e7316390f72a29492e",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -4394,7 +4394,7 @@
     },
     "book3/ch05-reflection-of-light/17-4.html": {
       "type": "section",
-      "contentSha256": "595ce1b77eaceaedbf088af5603affdd842fe45c730ae80ff482909c0ecab704",
+      "contentSha256": "7753f070944f978b6de3e1cc92657cde193c6c1b090c63dce35ce565a6db5966",
       "ids": [
         "model",
         "more-about-reflection-diagram",
@@ -4429,7 +4429,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "6faf315f2cb0c8f94506355d8e35de3bbe0c1280ee5158a69a56eb0bae606155",
-      "normalizedContentSha256": "cffe1b6356ddaf6d0ced4a646606d3fb467971d89c1a1e965fe3b081cd985697",
+      "normalizedContentSha256": "f8853100ebb4bfbd1869af9d0d2ff5994defdf1b21d84638f277035232cf975a",
       "normalizedScriptsSha256": "26e2441c85be122ec6d549a84f9906960b892a8d82f58b212511bc00cc19d4e7",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6685,7 +6685,7 @@
     },
     "book5/ch01-radiation-and-radioactivity/25-2.html": {
       "type": "section",
-      "contentSha256": "74d460b2fcaf078f21f8217979be2d631b23e72cb555e9741120c89d179cc9ee",
+      "contentSha256": "69f2945c2f4512a5839d0f29f2e5f983ae8ad224d16f404283dc03aa26ca08e4",
       "ids": [
         "atom",
         "atom-fig-1",
@@ -6808,7 +6808,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "3c59d5d5093b2d327d84b223a2cb7bde7605b79df5b0cdae3e39742ba849785e",
+      "normalizedContentSha256": "b8a3d0bf9befa22b8aa30b2a7b07a86afbe9ad1da5969c8fe4a13b8a7f522b4b",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",

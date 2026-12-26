@@ -316,7 +316,10 @@
           k.wave(bx - 4, mid - 8, bx - 18, 22, { color: k.rgba(C.hot, 0.7), wavelength: 20, amp: 4, phase: ph, head: true });
           k.wave(bx + 12, mid + 10, bx + 26, ground - 8, { color: C.hot, wavelength: 20, amp: 4, phase: ph, head: true });
         });
-        k.label("infrared (long λ)", w * 0.5 - 10, ground - 16, { align: "right", dot: C.hot, size: 12 });
+        /* A phone has no room between the sunlight and the first infrared wave, so there the
+           label sits on the ground that gives the infrared off. */
+        var narrow = w < 480;
+        k.label("infrared (long λ)", narrow ? w - 10 : w * 0.5 - 10, ground + (narrow ? 17 : -16), { align: "right", dot: C.hot, size: 12 });
         if (gas > 0) {
           k.label("sent back down", w * 0.5 + 30, atmBot + 22, { align: "left", size: 12 });
           /* After the waves: on a phone they reach under this label. */

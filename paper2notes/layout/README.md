@@ -27,6 +27,7 @@ The compiler inserts elective quizzes afterward, so their answers stay closed.
 Worked-example titles keep the case you write, so symbols and units stay correct.
 Box labels (`class="tag"`) appear in capitals. Wrap each physics symbol in one with `<span class="sym">` to keep its case, as in `Fission vs <span class="sym">α</span>-decay`.
 With the notes served locally and open in the browser, run `chrome-devtools-axi run < paper2notes/scripts/symbol-case.browser.mjs` to check titles and labels in every book.
+Keep every figure label clear of lines, arrows, frames and other labels. After you change a figure, run `chrome-devtools-axi run < paper2notes/scripts/figure-labels.browser.mjs` the same way. One run measures all nine books at laptop and phone width.
 
 In each Book 6–9 section, put exactly one `<!-- elective-practice -->` marker in `content`.
 The compiler replaces it with both practice quizzes and adds chapter filters to the question bank links on each elective map.

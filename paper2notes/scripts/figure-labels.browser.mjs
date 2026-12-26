@@ -1,18 +1,24 @@
 // Bug, 2026-12: in Book 8 Fig. 4.8 the field arrow ran through "n-type" and "p-type".
 // In every book, no line, arrow or other label may cross the words of a figure label, at
 // laptop or phone width. SVG figures are measured from their painted geometry; the scenes
-// whose moving labels once covered each other are sampled for longer than one run.
+// whose labels once covered each other, an equation or the frame edge are stepped through
+// more than one run in every state of their controls.
 const result = await page.eval(async () => {
   const WIDTHS = [1280, 390];
   const SCENES = {
+    '/book1/ch01-temperature-and-heat-transfer/1-1.html': ['fixed-points-fig-celsius'],
+    '/book1/ch02-heat-capacity/2-3.html': ['mixing-vis'],
     '/book2/ch01-position-and-displacement/distance-vs-displacement.html': ['distance-vs-displacement--fig-1'],
     '/book2/ch01-position-and-displacement/scalars-vectors.html': ['scalars-vectors--fig-2'],
+    '/book2/ch09-circular-motion/centripetal-force.html': ['centripetal-force--fig-1'],
+    '/book3/ch01-wave-motion/13-3.html': ['terms-vis'],
     '/book5/ch01-radiation-and-radioactivity/25-1.html': ['radiation-fig-1', 'knockout-fig-1'],
     '/book5/ch01-radiation-and-radioactivity/25-2.html': ['decay-anim-fig-1'],
-    '/book5/ch01-radiation-and-radioactivity/25-3.html': ['badge-fig-1', 'range-fig-1', 'fields-fig-1', 'fields-fig-2', 'gm-fig-1'],
-    '/book5/ch03-nuclear-energy/27-1.html': ['fusion-fig-1'],
+    '/book5/ch01-radiation-and-radioactivity/25-3.html': ['current-fig-1', 'tracks-fig-1', 'badge-fig-1', 'range-fig-1', 'fields-fig-1', 'fields-fig-2', 'gm-fig-1'],
+    '/book5/ch03-nuclear-energy/27-1.html': ['fission-fig-1', 'fusion-fig-1'],
+    '/book6/ch01-a-cosmic-journey/1-1.html': ['units-fig-light-time'],
   };
-  const CYCLE_MS = 6000;
+  const RUN_MS = 6000, STEP_MS = 150;
   // Figures whose labels were crossed only after a reader moved a slider or pressed a button.
   const CONTROLS = {
     '/book3/ch06-refraction-of-light/18-4.html': 'more-phenomena-and-applications-diagram',
@@ -30,10 +36,10 @@ const result = await page.eval(async () => {
   walk(await (await fetch('/js/path-manifest.json')).json());
   const failures = [], labels = {};
 
-  const open = async (route, width, css) => {
+  const open = async (source, width, css) => {
     const frame = document.createElement('iframe');
     frame.style.cssText = `border:0;left:0;top:0;width:${width}px;height:844px;${css}`;
-    frame.src = route;
+    Object.assign(frame, source);
     await new Promise(done => { frame.onload = done; document.body.append(frame); });
     const doc = frame.contentDocument;
     doc.querySelectorAll('details').forEach(d => { d.open = true; });
@@ -136,7 +142,7 @@ const result = await page.eval(async () => {
   };
   // One load serves both widths: loading each page twice passes the bridge's one-minute limit.
   const measurePage = async route => {
-    const { frame, doc, style } = await open(route, WIDTHS[0], 'position:absolute;left:-9999px');
+    const { frame, doc, style } = await open({ src: route }, WIDTHS[0], 'position:absolute;left:-9999px');
     for (const width of WIDTHS) {
       frame.style.width = `${width}px`;
       await pause(80);
@@ -160,34 +166,69 @@ const result = await page.eval(async () => {
     frame.remove();
   };
 
-  const sampleScenes = async (route, width) => {
-    // Kept on screen, since a browser stops drawing frames that are out of view.
-    const { frame, doc, style } = await open(route, width, 'position:fixed;transform-origin:0 0;transform:scale(.05)');
+  // Replaces the page's clock before its scripts run, so each reading falls at the same moment
+  // of the motion however busy the computer is.
+  const CLOCK = `<script>(() => {
+    let now = 0, id = 0, queue = [];
+    performance.now = () => now;
+    window.requestAnimationFrame = run => { queue.push([++id, run]); return id; };
+    window.cancelAnimationFrame = old => { queue = queue.filter(([n]) => n !== old); };
+    window.advance = ms => { for (const end = now + ms; now < end;) { now += 50; const due = queue; queue = []; due.forEach(([, run]) => run(now)); } };
+  })()<\/script>`;
+  const measureScene = async (route, id, width) => {
+    const page = new DOMParser().parseFromString(await (await fetch(route)).text(), 'text/html');
+    page.querySelectorAll('[data-scene]').forEach(scene => { if (!scene.closest(`#${id}`) && !scene.querySelector(`#${id}`)) scene.remove(); });
+    page.head.insertAdjacentHTML('afterbegin', `<base href="${route}">${CLOCK}`);
+    // Kept on screen, since a scene stops drawing when it is out of view.
+    const { frame, doc, style } = await open({ srcdoc: `<!doctype html>${page.documentElement.outerHTML}` }, width, 'position:fixed;transform-origin:0 0;transform:scale(.05)');
     frame.style.height = `${doc.documentElement.scrollHeight}px`;
-    const until = performance.now() + CYCLE_MS, seen = new Set(), most = {};
-    while (performance.now() < until) {
-      await pause(80);
-      for (const id of SCENES[route]) {
-        const row = [...doc.querySelectorAll(`#${id} .hud-label`)].filter(e => e.offsetWidth && words(e.textContent) && style(e).visibility !== 'hidden').map(e => {
-          const range = doc.createRange();
-          range.selectNodeContents(e);
-          return { name: words(e.textContent), pill: e.getBoundingClientRect(), text: range.getBoundingClientRect() };
-        });
-        most[id] = Math.max(most[id] ?? 0, row.length);
-        row.forEach((a, i) => row.slice(i + 1).forEach(b => {
-          // A pill hides what is under it, so it may reach the other's border but not its words.
-          const covers = (p, q) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 3;
-          if (covers(a.pill, b.text) || covers(b.pill, a.text)) seen.add(`${route}#${id} at ${width}: "${a.name}" covers "${b.name}"`);
-        }));
-      }
+    await pause(300);
+    const figure = doc.getElementById(id), seen = new Set();
+    let most = 0;
+    const boxOf = node => { const range = doc.createRange(); range.selectNodeContents(node); return range.getBoundingClientRect(); };
+    const covers = (p, q) => Math.min(p.right, q.right) - Math.max(p.left, q.left) > 1 && Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top) > 3;
+    const read = state => {
+      const at = `${route}#${id} at ${width}${state}`;
+      const row = [...figure.querySelectorAll('.hud-label')].filter(e => e.offsetWidth && words(e.textContent) && style(e).visibility !== 'hidden')
+        .map(e => ({ name: words(e.textContent), stage: e.offsetParent.getBoundingClientRect(), pill: e.getBoundingClientRect(), text: boxOf(e) }));
+      const maths = [...figure.querySelectorAll('.eq .katex-html .base')].filter(e => e.offsetWidth).map(e => e.getBoundingClientRect());
+      most = Math.max(most, row.length);
+      row.forEach((a, i) => {
+        // A pill hides what is under it, so it may reach the other's border but not its words.
+        for (const b of row.slice(i + 1)) if (covers(a.pill, b.text) || covers(b.pill, a.text)) seen.add(`${at}: "${a.name}" covers "${b.name}"`);
+        if (maths.some(box => covers(a.pill, box))) seen.add(`${at}: "${a.name}" covers the equation`);
+        if (a.text.left < a.stage.left - 1 || a.text.right > a.stage.right + 1) seen.add(`${at}: "${a.name}" is cut by the frame`);
+      });
+    };
+    const play = state => {
+      for (let t = 0; t < RUN_MS; t += STEP_MS) { frame.contentWindow.advance(STEP_MS); read(state); }
+    };
+    play('');
+    const group = figure.closest('section') ?? figure;
+    for (const button of group.querySelectorAll('button')) {
+      if (!button.offsetWidth || button.closest('.check')) continue;
+      button.click();
+      play(` after ${words(button.textContent)}`);
     }
-    for (const id of SCENES[route]) if (!(most[id] > 1)) seen.add(`${route}#${id} at ${width}: no labels to compare`);
+    for (const slider of group.querySelectorAll('input[type=range]')) {
+      const start = slider.value;
+      for (let step = 0; step <= 8; step++) {
+        slider.value = +slider.min + (slider.max - slider.min) * step / 8;
+        slider.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+        frame.contentWindow.advance(STEP_MS);
+        read(` with ${slider.id || slider.name || 'slider'} ${slider.value}`);
+      }
+      slider.value = start;
+      slider.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+    }
+    if (most < 1) seen.add(`${route}#${id} at ${width}: no labels to compare`);
     failures.push(...seen);
     frame.remove();
   };
 
   await Promise.all(Array.from({ length: 10 }, async () => { while (routes.length) await measurePage(routes.shift()); }));
-  await Promise.all(WIDTHS.flatMap(width => Object.keys(SCENES).map(route => sampleScenes(route, width))));
+  const scenes = Object.entries(SCENES).flatMap(([route, ids]) => ids.flatMap(id => WIDTHS.map(width => [route, id, width])));
+  await Promise.all(Array.from({ length: 8 }, async () => { while (scenes.length) await measureScene(...scenes.shift()); }));
   if (Object.keys(labels).length !== 9) failures.push(`books reached: ${Object.keys(labels)}`);
   return { labels, failures: [...new Set(failures)] };
 });

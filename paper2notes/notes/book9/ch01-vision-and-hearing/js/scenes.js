@@ -433,7 +433,7 @@
     draw: function (g, t, st) {
       var c = g.c;
       var L = 10 * (st.logI + 12);
-      var x = 170, top = 40, bot = 440;
+      var x = 170, top = 54, bot = 440;
       function Y(v) { return bot - v / 140 * (bot - top); }
       g.line(x, bot, x, top, { c: c.ink, w: 2.5 });
       for (var v = 0; v <= 140; v += 20) {
@@ -441,7 +441,7 @@
         g.text(v + " dB", x - 16, Y(v), { size: 12, mono: true, align: "right", c: c.muted, weight: 500 });
         g.text("10^" + (v / 10 - 12), x + 44, Y(v), { size: 12, mono: true, align: "left", c: c.faint, weight: 500 });
       }
-      g.text("I / W m⁻²", x + 44, top - 22, { size: 12, align: "left", c: c.faint, weight: 600 });
+      g.text("I / W m⁻²", x + 44, top - 28, { size: 12, align: "left", c: c.faint, weight: 600 });
       SOUNDS.forEach(function (s) {
         g.line(x + 136, Y(s.L), x + 146, Y(s.L), { c: c.guide, w: 1.5 });
         g.text(s.name, x + 153, Y(s.L), { size: 13, align: "left", weight: 600 });

@@ -168,8 +168,10 @@
         // visible, but its length is exactly the crest spacing.
         api.span(xc, 0, xc, A, C.dist);
         api.hud("amp", Math.min(9.6, xc + 0.35), A / 2, "A");
-        api.hud("crest", xc, A + 0.25);
-        api.hud("trough", xt, -A - 0.35);
+        // Both names stop short of the frame, which would cut them on a phone.
+        var inFrame = function (x) { return Math.max(0.6, Math.min(9.4, x)); };
+        api.hud("crest", inFrame(xc), A + 0.25);
+        api.hud("trough", inFrame(xt), -A - 0.35);
         api.hud("eq", 9.3, 0.2);
       }
     };

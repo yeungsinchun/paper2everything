@@ -223,7 +223,7 @@
       /* The body label never fights the endpoint label at the finish. It runs ahead of the
          mouse going east, then keeps left of the path going north, past "500 m north". */
       var turned = clamp(walked.north * 8, 0, 1);
-      labels.mouse = frame.anchor("mouse", move.current.distanceTo(C) < 0.4 ? null : move.current, lerp(36, -34, turned), lerp(-14, -22, turned));
+      labels.mouse = frame.anchor("mouse", move.current.distanceTo(C) < 0.4 ? null : move.current, lerp(36, -40, turned), lerp(-14, -22, turned));
     }
 
     return {

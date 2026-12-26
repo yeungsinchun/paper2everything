@@ -26,8 +26,10 @@
     var p = projectXY(camera, canvas, world);
     var x = p.x + sideX * (halfW + gap);
     var top = p.y - h / 2 + sideY * (h / 2 + gap);
-    el.style.left = Math.max(halfW + 4, Math.min(canvas.clientWidth - halfW - 4, x)) + "px";
-    el.style.top = Math.max(4, Math.min(canvas.clientHeight - h - 4, top)) + "px";
+    // The stage is taller than its canvas: stopping at the canvas edge puts the label on its particle.
+    var frame = el.offsetParent || canvas;
+    el.style.left = Math.max(halfW + 4, Math.min(frame.clientWidth - halfW - 4, x)) + "px";
+    el.style.top = Math.max(4, Math.min(frame.clientHeight - h - 4, top)) + "px";
   }
 
   function staggerRow(els) {
@@ -1056,7 +1058,7 @@
     return {
       place: function (parentWorld, ejectileWorld) {
         placeHud(parentHud, canvas, camera, parentWorld);
-        placeHud(ejectileHud, canvas, camera, ejectileWorld);
+        placeHud(ejectileHud, canvas, camera, ejectileWorld, { clamp: true });
       },
       snapshot: function (parentWorld, ejectileWorld) {
         var p = projectXY(camera, canvas, parentWorld);
@@ -1266,7 +1268,7 @@
       gas.position.lerpVectors(gasHome, ionEnd, knock);
       gas.material.color.setHex(knock > 0.04 ? 0xc0392b : 0xe0a04a);
       needlePivot.rotation.z = needleRad();
-      placeHud(sourceHud, canvas, gfx.camera, source.position.clone().add(new THREE.Vector3(0, -0.55, 0)));
+      placeHud(sourceHud, canvas, gfx.camera, source.position.clone().add(new THREE.Vector3(0, -0.55, 0)), { clamp: true });
       placeHud(minusHud, canvas, gfx.camera, minusAnchor);
       placeHud(plusHud, canvas, gfx.camera, plusAnchor);
       gfx.renderer.render(gfx.scene, gfx.camera);
@@ -1565,7 +1567,8 @@
       alpha.position.copy(aPos);
       beta.position.copy(bPos);
       gamma.position.copy(gPos);
-      placeHud(hudCol, canvas, gfx.camera, new THREE.Vector3(-4.35, -1.45, 0), { clamp: true });
+      // Above the slit: the β label, the longest here, passes under it on a phone.
+      placeBeside(hudCol, canvas, gfx.camera, new THREE.Vector3(-4.35, 1.25, 0), 0, -1);
       placeHud(hudMinus, canvas, gfx.camera, plateN.position.clone().add(new THREE.Vector3(-2, 0.28, 0)));
       placeHud(hudPlus, canvas, gfx.camera, plateP.position.clone().add(new THREE.Vector3(-2, -0.28, 0)));
       placeBeside(hudA, canvas, gfx.camera, aPos, 0, -1);
@@ -1656,7 +1659,8 @@
       placeBeside(hudA, canvas, gfx.camera, aPos, 0, -sign);
       placeBeside(hudB, canvas, gfx.camera, bPos, 0, sign);
       placeBeside(hudG, canvas, gfx.camera, gPos, 1, 0);
-      placeHud(hudMark, canvas, gfx.camera, new THREE.Vector3(-0.6, 2.4, 0));
+      // On the side α takes, since β swings further and would run into it.
+      placeHud(hudMark, canvas, gfx.camera, new THREE.Vector3(-0.6, into ? 2.4 : -2.1, 0));
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
     }
@@ -2503,7 +2507,7 @@
           m.position.x = -3.2 + ((i * 1.1 + t * 0.8) % 6.8);
         });
       }
-      placeHud(hudFor(kind), canvas, gfx.camera, kindAnchor());
+      placeHud(hudFor(kind), canvas, gfx.camera, kindAnchor(), { clamp: true });
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
     }

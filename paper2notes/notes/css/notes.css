@@ -1513,6 +1513,8 @@ figure.fig figcaption b {
   text-shadow: none;
 }
 .stage .hud-label.metric { font-family: var(--font-mono); font-weight: 700; }
+/* Scenes clear a label's words to hide it, which would leave an empty pill. */
+.stage .hud-label:empty { display: none; }
 
 /* Replay (Button secondary sm) */
 .stage .stage-replay {
