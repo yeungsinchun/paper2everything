@@ -17,19 +17,7 @@ table.uses td:first-child { white-space: nowrap; }
 
 /* --- 26.1 §B/§D reference: phone-safe maths and synchronized model readouts --- */
 
-/* A wide data table scrolls inside its own frame; its cell min-width must never
-   widen the page (26.1 measured 439 px of document width in a 390 px viewport). */
 @media (max-width: 620px) {
-  table.notes {
-    display: block;
-    overflow-x: auto;
-    max-width: 100%;
-    -webkit-overflow-scrolling: touch;
-  }
-  table.notes th,
-  table.notes td { min-width: 0; }
-  table.notes thead,
-  table.notes tbody { display: table; min-width: max-content; }
   /* A near-square box letterboxes a wide decay graph; let the graph fill it. */
   #halfn-vis canvas.scene-canvas,
   #countbg-vis canvas.scene-canvas { height: 200px; }
