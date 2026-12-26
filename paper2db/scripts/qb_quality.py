@@ -8,7 +8,8 @@ Gate (plan P1, all exact):
   - key-status table matches plan §3.2: per bank, `present` equals the withKey column (F00: all keys present)
   - converter render check: LibreOffice vs the 59 Quartz PDFs with DOCX twins
     (page count ±1), and every Symbol-font glyph of each DOCX appears in its
-    PDF text layer with no Symbol PUA code points left
+    PDF text layer with no Symbol PUA code points left; Chinese glyphs in
+    the text layer must also be visible when rasterized
 
 Outputs:
   qb-pdf/quality.json
@@ -197,18 +198,43 @@ def render_reference(docx: Path, pages: int) -> tuple[Counter[str], set[str]]:
     return expected, allowed_pua
 
 
-def pdf_text(pdf: Path) -> tuple[int, str]:
-    import pymupdf  # type: ignore
+HAN = re.compile(r"[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]")
 
-    doc = pymupdf.open(str(pdf))
-    try:
-        return len(doc), "".join(page.get_text() for page in doc)
-    finally:
-        doc.close()
+
+def blank_han(page) -> list[str]:
+    # A missing glyph may still be searchable. Test contrast, not black ink:
+    # the road sign uses white lettering on grey as well as black on white.
+    missing = []
+    for block in page.get_text("rawdict", flags=0)["blocks"]:
+        for line in block["lines"]:
+            for span in line["spans"]:
+                for char in span["chars"]:
+                    if not HAN.fullmatch(char["c"]):
+                        continue
+                    # Inset the clip so adjacent brackets cannot supply the ink.
+                    x0, y0, x1, y1 = char["bbox"]
+                    dx, dy = (x1 - x0) * 0.2, (y1 - y0) * 0.1
+                    clip = (x0 + dx, y0 + dy, x1 - dx, y1 - dy)
+                    if page.get_pixmap(clip=clip, dpi=144).is_unicolor:
+                        missing.append(char["c"])
+    return missing
+
+
+def pdf_text(pdf: Path) -> tuple[int, str, list[str]]:
+    import pymupdf
+
+    pages, blank = [], []
+    with pymupdf.open(pdf) as doc:
+        for page in doc:
+            text = page.get_text()
+            pages.append(text)
+            if HAN.search(text):
+                blank.extend(blank_han(page))
+    return len(pages), "".join(pages), blank
 
 
 def check_render(qb_root: Path | None) -> dict:
-    """LibreOffice PDFs vs Quartz twins (page count) and vs DOCX Symbol glyphs (text layer)."""
+    """Compare pagination, Symbol text and visible Chinese in converted PDFs."""
     docx = real_docx(qb_root)
     page_checks: list[dict] = []
     glyph_failures: list[dict] = []
@@ -218,14 +244,17 @@ def check_render(qb_root: Path | None) -> dict:
         if not lo.is_file():
             glyph_failures.append({"file": f"{d.parent.name}/{d.name}", "error": "pdf missing"})
             continue
-        lo_pages, text = pdf_text(lo)
+        lo_pages, text, blank = pdf_text(lo)
         checked += 1
         glyphs, allowed_pua = render_reference(d, lo_pages)
         pdf_glyphs = Counter(text)
         missing = sorted(g for g, count in glyphs.items() for _ in range(max(0, count - pdf_glyphs[g])))
         pua = sorted({c for c in text if 0xE000 <= ord(c) <= 0xF8FF} - allowed_pua)
-        if missing or pua:
-            glyph_failures.append({"file": f"{d.parent.name}/{d.name}", "missing_glyphs": missing, "pua": [f"U+{ord(c):04X}" for c in pua]})
+        if missing or pua or blank:
+            glyph_failures.append({
+                "file": f"{d.parent.name}/{d.name}", "missing_glyphs": missing,
+                "pua": [f"U+{ord(c):04X}" for c in pua], "blank_han": blank,
+            })
         quartz = d.with_suffix(".pdf")
         if quartz.is_file():
             # If quartz PDF is older than the DOCX, it is stale (DOCX was updated after quartz was generated)
@@ -233,7 +262,7 @@ def check_render(qb_root: Path | None) -> dict:
             # Skip comparison for stale quartz to avoid false positives from dropped-content misattribution
             if d.stat().st_mtime > quartz.stat().st_mtime + 60:  # 60s grace for filesystem
                 continue
-            q_pages, _ = pdf_text(quartz)
+            q_pages, _, _ = pdf_text(quartz)
             page_checks.append({"stem": f"{d.parent.name}/{d.stem}", "quartz_pages": q_pages, "lo_pages": lo_pages, "delta": abs(q_pages - lo_pages)})
 
     mismatched = [c for c in page_checks if c["delta"] > MAX_PAGE_DELTA]
@@ -246,7 +275,7 @@ def check_render(qb_root: Path | None) -> dict:
         "glyph_failure_files": glyph_failures[:10],
         "sample": random.sample(page_checks, min(5, len(page_checks))),
         "ok": bool(docx) and not glyph_failures and bool(page_checks) and not mismatched,
-        "note": f"page count ±{MAX_PAGE_DELTA} vs Quartz twins; every DOCX Symbol glyph present in the PDF text layer, no Symbol PUA",
+        "note": f"page count ±{MAX_PAGE_DELTA} vs Quartz twins; every DOCX Symbol glyph present in the PDF text layer, no Symbol PUA, no blank Chinese glyphs",
     }
 
 
