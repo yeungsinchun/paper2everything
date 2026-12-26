@@ -50,6 +50,7 @@ Source gap: this PDF starts at printed p.4 (25.1). Printed pp.1–3 (chapter ope
 ### C. Sources, lab handling, background
 
 - **Visual:** Fig. 25.19 sealed source. Warning trefoil. Fig. 25.21–25.23 as a simple pie (natural ~80%, artificial ~20%; radon largest slice). Do not copy photo collages.
+- **Doses behind the pie:** the textbook's 42/16/13/9/20% split is the UNSCEAR 2008 world average (Table 1 of [A/63/46](https://digitallibrary.un.org/record/637739/files/A_63_46-EN.pdf)): radon 1.26, rocks and soil 0.48, cosmic rays 0.39, food 0.29 and medical 0.6 mSv a year. So 2.4 mSv is the natural part only and the total is 3.0 mSv; the textbook calls 2.4 mSv the total. Food rounds to 10%, not 9%. UNSCEAR raised the natural average to about 3.0 mSv in [February 2026](https://unis.unvienna.org/unis/en/pressrels/2026/unisous453.html); the notes keep 2.4 mSv because the textbook and its questions use it.
 - **Text:** Sealed lab sources (Ra-226 αβγ, Am-241 αγ, Sr-90 β, Co-60 γ - Table 25.3). Precautions: forceps, don’t point, lead box, wash hands, warning signs. Background = environmental ionizing radiation. Corrected count rate = recorded − background (full treatment with GM in 25.3). Hong Kong ~1 count s⁻¹ (stated with the GM counter).
 - **Check:** 2021/33 (sea water / rock / human body). QB `PHY15011116`, `PHY15011117`. Textbook Checkpoint on background T/F.
 

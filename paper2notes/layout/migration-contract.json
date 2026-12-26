@@ -6685,7 +6685,7 @@
     },
     "book5/ch01-radiation-and-radioactivity/25-2.html": {
       "type": "section",
-      "contentSha256": "64b72cc80597961bc8357bcaa7b93ac2cc0a456cafdfd517d9766d4dd9cb9509",
+      "contentSha256": "fe1f9e4072c6a1841bccb6a0272d5f5209471999e6fc41f7613e7eb8d15143ee",
       "ids": [
         "atom",
         "atom-fig-1",
@@ -6808,7 +6808,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "9d2be4ba10768c66b9b1cf43ed09cff6b7c81f32c55a0f1679f9bd3b8946d2b7",
+      "normalizedContentSha256": "35b4b64768f764e451c4735a6c368f8d154b4dc8934301dc14de80182100c0ad",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7249,7 +7249,7 @@
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/26-3.html": {
       "type": "section",
-      "contentSha256": "a244938fcd554a4bc2aaf714b9a127b3cea8be042844fdd0062e8c62cc7dc4e6",
+      "contentSha256": "7caf4679de78cb570d9c4171f645dfb5220dcbf201190cb26dc642b5204a87fc",
       "ids": [
         "hazard",
         "hazard-def-1",
@@ -7302,7 +7302,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "1803acf65b4bd0e709308f7beee1a287c30e271287d8c7d432d51f45b02b941e",
+      "normalizedContentSha256": "15fb09ee1a226eb0678567d2c94ed7f673c85119fcb53425fcd83e0de03959a0",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7338,7 +7338,7 @@
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/summary.html": {
       "type": "summary",
-      "contentSha256": "e99caaad5a3123b3d322cacf3e127980a3802205b0cb218c5c87e81483fd9cac",
+      "contentSha256": "48d0ef402a655f9ea929763b99278d7b462b84407db134e9e6aae0c4027a24ac",
       "ids": [
         "formulas",
         "formulas-eq-1",
@@ -7370,7 +7370,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "ea79324cbe08ed7d3c9c9cca00be419bb5316236d7ddb222ea11ecda2c7255af",
-      "normalizedContentSha256": "07cd99bf24dcf6c57a675017b53266454e4d10d49d53c7237bdeb7f34d620e61",
+      "normalizedContentSha256": "9347514484db1e32b4ca48bb8cea9dd9ee028dbc237bfe4ac94341959bec1a59",
       "normalizedScriptsSha256": "bd5ad953bbdef0f8e2735d6c9b527b8cb3abe2415ac641445950ae8f82ec483e",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -9665,7 +9665,7 @@
     },
     "book8/ch04-different-sources-of-energy/4-2.html": {
       "type": "section",
-      "contentSha256": "561d2db099b47819b6168c940ef610755ff5b0e9a9c2c9898ce04e81c09121c1",
+      "contentSha256": "6343687840de67472059cdb1ec262ed118ce5b3607ce6aaff48adf2a873fc89e",
       "ids": [
         "fossil",
         "fossil-check-1",
@@ -9736,7 +9736,7 @@
         "js/figures.js"
       ],
       "scriptsSha256": "49ba7fd23f6ebc7d97d9a482aaef8ef1196c7df6f0843b41c27dd0f5acbc94f9",
-      "normalizedContentSha256": "83dc1d86c45149f0d991762aca471a39e9f33eefa9a7db295295b77ee5b7173a",
+      "normalizedContentSha256": "99faf92f06368552c295208ef8c3fdda97d418841f5e30acf72b76431d45315d",
       "normalizedScriptsSha256": "e8706559a13f1c43f00d87ec060a171155117b059f95f1e42efb5d76f9b6c291",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -10395,7 +10395,7 @@
     },
     "book9/ch03-ionizing-medical-imaging/3-4.html": {
       "type": "section",
-      "contentSha256": "073c83e13401050e85cdf13d45f33d8cadc0fa06059b592cfe16e79eeefc7be8",
+      "contentSha256": "f83bbe5279e50ced5ad8ca6fb735749ea05eb9e1397c89a844c434f04bc7ec8e",
       "ids": [
         "dose",
         "dose-fig",
@@ -10423,7 +10423,7 @@
         "../js/stage.js"
       ],
       "scriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
-      "normalizedContentSha256": "2fe620583d34e25df4a949464ff5944d2f81dfc3c477bf66dd00a50297089cfe",
+      "normalizedContentSha256": "8e02f09132aebb1bb56aca26815154c645a5c5b2847c92b7c9d90000a01cab7b",
       "normalizedScriptsSha256": "04e389253b2638c0b0ce384d3654ff33c33f833e7fc17e7aced4bb0839446479",
       "stylesheets": [
         "../../css/p2n-shell.css",

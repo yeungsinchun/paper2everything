@@ -88,7 +88,7 @@ Chooser, used on every application: (1) radiation type / penetrating / ionizing,
 ### A–B. Hazard and effective dose
 
 - **Visual:** Fig. 26.21 inhale/ingest (α inside). Fig. 26.22 activity = emitted, dose = absorbed. Fig. 26.23 radiation weighting (α 20, β/γ/X 1). Fig. 26.24 tissue factors. Fig. 26.25 log everyday mSv. Fig. 26.26 sickness scale.
-- **Text:** External: γ most dangerous (penetrates). Internal: α worst. Effective dose (Sv) folds in amount, type, and tissue. HK background ~2.4 mSv/year (80% natural, from Ch.25). Public limit 1 mSv; workers 20 mSv (exclude natural + medical).
+- **Text:** External: γ most dangerous (penetrates). Internal: α worst. Effective dose (Sv) folds in amount, type, and tissue. Natural background ~2.4 mSv/year, 80% of a ~3.0 mSv total. The doses in Fig. 26.25 (radon 1.5, food 0.4, cosmic 0.3) do not fit the Ch.25 shares, so the notes use the [UNSCEAR 2008 doses listed there](../book5-ch01/outline.md). Public limit 1 mSv; workers 20 mSv (exclude natural + medical).
 - **Check:** HKDSE 2026/32 (Sv, not Bq). Checkpoint 4 T/F. QB 501 `PHY15012102` if 2026/32 is not used.
 - **Sources:** textbook+exam for Sv. Tissue-weighting numbers are textbook-only; DSE 26 asks the unit and qualitative factors, not the 0.20 gonad figure.
 

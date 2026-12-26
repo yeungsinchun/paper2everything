@@ -1236,6 +1236,10 @@ button[data-reveal] { margin-top: 0.5rem; }
   table.notes th,
   table.notes td { min-width: 8.5rem; }
 
+  /* Shares and doses are short numbers. The reading-width minimum above would push the last column off a phone. */
+  .pie table.notes th,
+  .pie table.notes td { min-width: 0; }
+
   .marks { white-space: normal; }
 }
 
