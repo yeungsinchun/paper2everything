@@ -16,8 +16,8 @@
     "total_paths": 8966,
     "unique_objects": 8931,
     "deduplicated_paths": 35,
-    "total_materialized_bytes": 662000612,
-    "unique_object_bytes": 632946443,
+    "total_materialized_bytes": 661874808,
+    "unique_object_bytes": 632820639,
     "by_category": {
       "dse-compiled-pdf": {
         "paths": 46,
@@ -71,7 +71,7 @@
       "qb-publisher-crop": {
         "paths": 7690,
         "unique_objects": 7665,
-        "bytes": 266105210,
+        "bytes": 265979406,
         "formats": {
           "png": 7201,
           "webp": 489
@@ -87,12 +87,12 @@
       "png": {
         "paths": 7603,
         "unique_objects": 7570,
-        "bytes": 477082222
+        "bytes": 477026242
       },
       "webp": {
         "paths": 1317,
         "unique_objects": 1315,
-        "bytes": 132158048
+        "bytes": 132088224
       }
     }
   },
@@ -147,14 +147,14 @@
   },
   "storage_coverage": {
     "note": "Website delivery combines assets[], verified Paper 2 question and context parts and the reviewed elective publisher WebPs. Storage alone never authorizes publication.",
-    "derived_bucket_total_objects": 11269,
+    "derived_bucket_total_objects": 11310,
     "public_website_build_unique_objects": 9678,
-    "non_published_storage_only_unique_objects": 1591,
+    "non_published_storage_only_unique_objects": 1632,
     "shared_hashes_between_public_build_and_staging": 7452,
     "qb_books": {
       "total_banks_in_storage": 46,
       "total_files_in_storage": 7694,
-      "total_bytes_in_storage": 266112762,
+      "total_bytes_in_storage": 266058520,
       "published_in_website_build_banks": [
         "QB_101",
         "QB_102",
@@ -220,7 +220,7 @@
           "stored_files": 820,
           "stored_question_files": 410,
           "stored_answer_files": 410,
-          "stored_bytes": 31373233,
+          "stored_bytes": 31293204,
           "published_in_website_build": true,
           "published_banks": [
             "QB_101",
@@ -248,7 +248,7 @@
           "stored_files": 1746,
           "stored_question_files": 873,
           "stored_answer_files": 873,
-          "stored_bytes": 60060001,
+          "stored_bytes": 60069252,
           "published_in_website_build": true,
           "published_banks": [
             "QB_201",
@@ -274,7 +274,7 @@
           "stored_files": 610,
           "stored_question_files": 305,
           "stored_answer_files": 305,
-          "stored_bytes": 25074801,
+          "stored_bytes": 25075727,
           "published_in_website_build": true,
           "published_banks": [
             "QB_3A01",
@@ -294,7 +294,7 @@
           "stored_files": 800,
           "stored_question_files": 400,
           "stored_answer_files": 400,
-          "stored_bytes": 28108115,
+          "stored_bytes": 28113865,
           "published_in_website_build": true,
           "published_banks": [
             "QB_3B04",
@@ -343,7 +343,7 @@
           "stored_files": 492,
           "stored_question_files": 246,
           "stored_answer_files": 246,
-          "stored_bytes": 14124640,
+          "stored_bytes": 14126378,
           "published_in_website_build": true,
           "published_banks": [
             "QB_501",
@@ -362,7 +362,7 @@
           "stored_files": 414,
           "stored_question_files": 207,
           "stored_answer_files": 207,
-          "stored_bytes": 12283509,
+          "stored_bytes": 12286806,
           "published_in_website_build": true,
           "published_banks": [
             "QB_E101",
@@ -401,7 +401,7 @@
           "stored_files": 414,
           "stored_question_files": 207,
           "stored_answer_files": 207,
-          "stored_bytes": 13952495,
+          "stored_bytes": 13956416,
           "published_in_website_build": true,
           "published_banks": [
             "QB_E301",
@@ -421,7 +421,7 @@
           "stored_files": 376,
           "stored_question_files": 188,
           "stored_answer_files": 188,
-          "stored_bytes": 12189089,
+          "stored_bytes": 12189993,
           "published_in_website_build": true,
           "published_banks": [
             "QB_E401",
@@ -450,9 +450,9 @@
     "unpublished_qb_staging": {
       "tracked_paths": 9424,
       "gcs_bucket": "p2e-derived-152505675251",
-      "unique_hashes": 9039,
+      "unique_hashes": 9076,
       "hashes_shared_with_public_manifest": 7452,
-      "staging_only_unique_hashes": 1587,
+      "staging_only_unique_hashes": 1624,
       "status": "preserved-in-single-derived-bucket-excluded-from-public-build",
       "note": "Stored in the single private derived bucket and preserved for catalog producers and quiz-store-audit.mjs. All publisher QB banks are approved in assets[], except the two incomplete questions withheld for source repair. Remaining staging stays out of the public image. No objects are deleted."
     },
@@ -461,8 +461,8 @@
       "note": "The earlier 332-row image for 2023-B-MC-2.1 remains in private storage only."
     },
     "superseded_elective_publisher": {
-      "unique_objects": 3,
-      "note": "The earlier PHY18023106 lesson question, answer and supplement images remain in private storage only."
+      "unique_objects": 5,
+      "note": "The earlier PHY18023106 lesson question, answer and supplement and the replaced PHY18013105 and PHY19031122 lesson questions remain private."
     },
     "incomplete_qb_crops": {
       "items": [
@@ -484,6 +484,10 @@
       ],
       "gcs_bucket": "p2e-derived-152505675251",
       "note": "The original question and answer PNGs remain preserved in private storage; they are omitted from assets[] and Practice until restored source crops exist. No objects are deleted."
+    },
+    "superseded_qb_webp": {
+      "unique_objects": 2,
+      "note": "The previous Book 5 question WebPs remain private. The staging counts include the replaced PNGs."
     }
   },
   "planned_electives": {
@@ -16175,11 +16179,12 @@
     },
     {
       "notes_path": "practice/electives/crops/PHY18013105.webp",
-      "size": 23456,
-      "sha256": "46fdf0dfc4560c8ef48f7a89e3049e108de1512478d21bd1148a2110763c8f07",
-      "md5": "NzaBAdhtdaCocEAId8c5tg==",
-      "gcs_generation": "1797084764421066",
-      "gcs_key": "v1/sha256/46fdf0dfc4560c8ef48f7a89e3049e108de1512478d21bd1148a2110763c8f07"
+      "size": 24640,
+      "sha256": "8c472621f26ac98c52a8736195fd0f265ef981da895979b02770c3045b3421d6",
+      "md5": "36N1nYA0r0noYtSkQv2n1w==",
+      "gcs_generation": "1798307995939870",
+      "gcs_key": "v1/sha256/8c472621f26ac98c52a8736195fd0f265ef981da895979b02770c3045b3421d6",
+      "replaces_sha256": "46fdf0dfc4560c8ef48f7a89e3049e108de1512478d21bd1148a2110763c8f07"
     },
     {
       "notes_path": "practice/electives/crops/PHY18021101.webp",
@@ -16615,11 +16620,12 @@
     },
     {
       "notes_path": "practice/electives/crops/PHY19031122.webp",
-      "size": 45574,
-      "sha256": "6efcb3dea4e1f6c50fc827b80fa55ef5085cfd065bbffe186d32d63b47aa897a",
-      "md5": "awrQvhMfCiSY51B9Ya1Krg==",
-      "gcs_generation": "1797084777479653",
-      "gcs_key": "v1/sha256/6efcb3dea4e1f6c50fc827b80fa55ef5085cfd065bbffe186d32d63b47aa897a"
+      "size": 47838,
+      "sha256": "eba3b344e8b924b2cb88a96eef1a1fd466629fe5bec5932fe3b1df0297e3c9f5",
+      "md5": "nyTvNqstxSv9jt51HvaL/w==",
+      "gcs_generation": "1798307997952669",
+      "gcs_key": "v1/sha256/eba3b344e8b924b2cb88a96eef1a1fd466629fe5bec5932fe3b1df0297e3c9f5",
+      "replaces_sha256": "6efcb3dea4e1f6c50fc827b80fa55ef5085cfd065bbffe186d32d63b47aa897a"
     },
     {
       "notes_path": "practice/electives/crops/PHY19031135.webp",
@@ -51815,11 +51821,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 65559,
-      "sha256": "83e78ba4feb4e619bd0d55df2588cecfe1a1262e5c7b5c909fe58729b5861446",
-      "md5": "UXcqpPJ6PSdXqq4EPBvIEw==",
-      "gcs_key": "v1/sha256/83e78ba4feb4e619bd0d55df2588cecfe1a1262e5c7b5c909fe58729b5861446",
-      "gcs_generation": "1794824439615646"
+      "size": 66457,
+      "sha256": "075599018aae27b5f6b36e48cad8fd114db01ffca51f15c38423990ac6901877",
+      "md5": "L0c/eYZGSGL5Rc3lOoxN6w==",
+      "gcs_key": "v1/sha256/075599018aae27b5f6b36e48cad8fd114db01ffca51f15c38423990ac6901877",
+      "gcs_generation": "1798307981590207",
+      "replaces_sha256": "83e78ba4feb4e619bd0d55df2588cecfe1a1262e5c7b5c909fe58729b5861446"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY11021136.ans.png",
@@ -52475,11 +52482,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 81150,
-      "sha256": "b8906a3aa74ea3d8896c9cc65fdbd951bcbac3a4bc7bcaa60cf360bea9375fe1",
-      "md5": "m/8pZDl8K43ek9FfJ1OwTg==",
-      "gcs_key": "v1/sha256/b8906a3aa74ea3d8896c9cc65fdbd951bcbac3a4bc7bcaa60cf360bea9375fe1",
-      "gcs_generation": "1794824501392953"
+      "size": 81668,
+      "sha256": "79383e182e6c78b2a77004d0a897e87a560afd9ca7f0a4ecfe4a51e6985adece",
+      "md5": "C8Z9IddsHeHbJTyAvwFFuQ==",
+      "gcs_key": "v1/sha256/79383e182e6c78b2a77004d0a897e87a560afd9ca7f0a4ecfe4a51e6985adece",
+      "gcs_generation": "1798307983416785",
+      "replaces_sha256": "b8906a3aa74ea3d8896c9cc65fdbd951bcbac3a4bc7bcaa60cf360bea9375fe1"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY11022103.ans.png",
@@ -52805,11 +52813,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 62877,
-      "sha256": "f899cde2f322c7839476997c58c2253139c27fe02376f6e231b6f581938b7aed",
-      "md5": "Cnpd0E5yE1AE/LjJGd++rg==",
-      "gcs_key": "v1/sha256/f899cde2f322c7839476997c58c2253139c27fe02376f6e231b6f581938b7aed",
-      "gcs_generation": "1794824747413468"
+      "size": 63499,
+      "sha256": "1f2039e6fba9bfbc26ad4d8a76bc3546bf8852efcfa456c2b1b648ce652ee8cf",
+      "md5": "MDTuXN3aUjfWnH5BxUJT+Q==",
+      "gcs_key": "v1/sha256/1f2039e6fba9bfbc26ad4d8a76bc3546bf8852efcfa456c2b1b648ce652ee8cf",
+      "gcs_generation": "1798307983479643",
+      "replaces_sha256": "f899cde2f322c7839476997c58c2253139c27fe02376f6e231b6f581938b7aed"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY11022109.ans.png",
@@ -53630,11 +53639,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 91640,
-      "sha256": "a421fe1751ad1cc6e859db92113dff6afd547f9d2833928337a2990f781c1dc1",
-      "md5": "Aq9valvNBCYyWbShYbjciQ==",
-      "gcs_key": "v1/sha256/a421fe1751ad1cc6e859db92113dff6afd547f9d2833928337a2990f781c1dc1",
-      "gcs_generation": "1794824478368847"
+      "size": 92531,
+      "sha256": "6a99015a78db2f4581095dfde85c8087f513aaf866876fef2271dc8d8a0f0125",
+      "md5": "wUBGnlV6rf1fZzmn2fCG2w==",
+      "gcs_key": "v1/sha256/6a99015a78db2f4581095dfde85c8087f513aaf866876fef2271dc8d8a0f0125",
+      "gcs_generation": "1798307983465565",
+      "replaces_sha256": "a421fe1751ad1cc6e859db92113dff6afd547f9d2833928337a2990f781c1dc1"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY11023108.ans.png",
@@ -53687,12 +53697,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 154618,
-      "sha256": "47db7b7c1b75c30f4b9a6a89d6127284b57ed992230d24c3616ac9a98c63b5e9",
-      "md5": "o7IW/vdiTgYp0aLxMC24WQ==",
-      "gcs_key": "v1/sha256/47db7b7c1b75c30f4b9a6a89d6127284b57ed992230d24c3616ac9a98c63b5e9",
-      "gcs_generation": "1798303285953255",
-      "replaces_sha256": "f690b7338d145074ec4712e985f63b65bdd39ce4e4e324d297ebf958b6550190"
+      "size": 66821,
+      "sha256": "9740531ef20d110570d1052c6fb4133070734563088a90c920a941659053db7f",
+      "md5": "+be3IiRDbPw8qehLAb4ZRw==",
+      "gcs_key": "v1/sha256/9740531ef20d110570d1052c6fb4133070734563088a90c920a941659053db7f",
+      "gcs_generation": "1798307983482356",
+      "replaces_sha256": "47db7b7c1b75c30f4b9a6a89d6127284b57ed992230d24c3616ac9a98c63b5e9"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY11023109.ans.png",
@@ -59244,11 +59254,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 50455,
-      "sha256": "e9ed850a4ee580ca98c01828d49b8005056a1f91c8600442b4327ce872b4eaf0",
-      "md5": "W9uBIsfPCU8/QMdNu4I/9w==",
-      "gcs_key": "v1/sha256/e9ed850a4ee580ca98c01828d49b8005056a1f91c8600442b4327ce872b4eaf0",
-      "gcs_generation": "1794824610848073"
+      "size": 52036,
+      "sha256": "81f176df17ed2b4760f1c484e9b54c1a0e9d35e48cf3ae00cc66b41d77ea5e44",
+      "md5": "niIW7uvhRQ6ekN+6ckbWYg==",
+      "gcs_key": "v1/sha256/81f176df17ed2b4760f1c484e9b54c1a0e9d35e48cf3ae00cc66b41d77ea5e44",
+      "gcs_generation": "1798307984602982",
+      "replaces_sha256": "e9ed850a4ee580ca98c01828d49b8005056a1f91c8600442b4327ce872b4eaf0"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY11041101.ans.png",
@@ -62159,11 +62170,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 108716,
-      "sha256": "b970ae664c7010f3698a6df2bf0635f3d65733b460f618037a1feb937ec47b69",
-      "md5": "AfV71BDVSY8ffimFtjBDIQ==",
-      "gcs_key": "v1/sha256/b970ae664c7010f3698a6df2bf0635f3d65733b460f618037a1feb937ec47b69",
-      "gcs_generation": "1794824503910089"
+      "size": 109789,
+      "sha256": "f1d606c75237a4d00f10a92b9742ad61773717d02534f028087622754cc95568",
+      "md5": "mUVMWqAH/sjK9rqk6Cm5yw==",
+      "gcs_key": "v1/sha256/f1d606c75237a4d00f10a92b9742ad61773717d02534f028087622754cc95568",
+      "gcs_generation": "1798307985513189",
+      "replaces_sha256": "b970ae664c7010f3698a6df2bf0635f3d65733b460f618037a1feb937ec47b69"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY11042102.ans.png",
@@ -62544,11 +62556,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 129686,
-      "sha256": "bd8154676e12db15ebd26d8d0730b8df9dd025b5ddccc31db1b4891250c15166",
-      "md5": "zc+gOWRUqghh3m5IwLfNww==",
-      "gcs_key": "v1/sha256/bd8154676e12db15ebd26d8d0730b8df9dd025b5ddccc31db1b4891250c15166",
-      "gcs_generation": "1794824507298104"
+      "size": 130566,
+      "sha256": "cd17b56c6b247bb6c66a26b15a9f4bba01a8019b36d7e51af903ac60382abcb3",
+      "md5": "9DGJFWMjwrJINsM/k1/kJg==",
+      "gcs_key": "v1/sha256/cd17b56c6b247bb6c66a26b15a9f4bba01a8019b36d7e51af903ac60382abcb3",
+      "gcs_generation": "1798307985842763",
+      "replaces_sha256": "bd8154676e12db15ebd26d8d0730b8df9dd025b5ddccc31db1b4891250c15166"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY11042109.ans.png",
@@ -70354,11 +70367,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 105413,
-      "sha256": "c5fe482502e0373a556bcaadafac76ae5e18b6a408c0fc1951f44f779a305c65",
-      "md5": "8eSoX8XIVeZYPwcQVGZdgQ==",
-      "gcs_key": "v1/sha256/c5fe482502e0373a556bcaadafac76ae5e18b6a408c0fc1951f44f779a305c65",
-      "gcs_generation": "1794824514971425"
+      "size": 106718,
+      "sha256": "feb9b4e1992e92c20f629f8fecedbc3a51ef045a80d195e43dfae07a6b767b2b",
+      "md5": "/JUb2xbIyoBQbqOtLwE6mQ==",
+      "gcs_key": "v1/sha256/feb9b4e1992e92c20f629f8fecedbc3a51ef045a80d195e43dfae07a6b767b2b",
+      "gcs_generation": "1798307986244296",
+      "replaces_sha256": "c5fe482502e0373a556bcaadafac76ae5e18b6a408c0fc1951f44f779a305c65"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY12011101.ans.png",
@@ -78109,11 +78123,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 32854,
-      "sha256": "65635d1428096ac7b215c5cc37b1a5a252d7fefb67a6efbda874e25c635cfe94",
-      "md5": "N9XDwZJ6WZ7/FgSeBUW03g==",
-      "gcs_key": "v1/sha256/65635d1428096ac7b215c5cc37b1a5a252d7fefb67a6efbda874e25c635cfe94",
-      "gcs_generation": "1794824371093259"
+      "size": 33570,
+      "sha256": "9959355b3a064445b63b54490cfd3b44a081a543506729b467691b6ed6873853",
+      "md5": "muOxx+oYXStfn3J7LIB0Rw==",
+      "gcs_key": "v1/sha256/9959355b3a064445b63b54490cfd3b44a081a543506729b467691b6ed6873853",
+      "gcs_generation": "1798307986420216",
+      "replaces_sha256": "65635d1428096ac7b215c5cc37b1a5a252d7fefb67a6efbda874e25c635cfe94"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY12022119.ans.png",
@@ -82674,11 +82689,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 22655,
-      "sha256": "40455d2b96a267840f9a19128268efd5bd1922a45c3ee92743f1ee125d284fbd",
-      "md5": "44WBA7r8SfHVtecnniRP3w==",
-      "gcs_key": "v1/sha256/40455d2b96a267840f9a19128268efd5bd1922a45c3ee92743f1ee125d284fbd",
-      "gcs_generation": "1794824226214888"
+      "size": 23225,
+      "sha256": "50111bffae2660ea238b5dd4d7921e6393a1f5e7a33e97ea3b254d829125a8af",
+      "md5": "M3LctDUWIFb5+W5DHTn2tA==",
+      "gcs_key": "v1/sha256/50111bffae2660ea238b5dd4d7921e6393a1f5e7a33e97ea3b254d829125a8af",
+      "gcs_generation": "1798307987154613",
+      "replaces_sha256": "40455d2b96a267840f9a19128268efd5bd1922a45c3ee92743f1ee125d284fbd"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY12032109.ans.png",
@@ -82949,11 +82965,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 33713,
-      "sha256": "def89988c2106f9484785b0d882a90189fb093a92efa30fe0c51031e1ec85448",
-      "md5": "ZosQ7fvyY/IbIA9s8dGvEQ==",
-      "gcs_key": "v1/sha256/def89988c2106f9484785b0d882a90189fb093a92efa30fe0c51031e1ec85448",
-      "gcs_generation": "1794824579083603"
+      "size": 34419,
+      "sha256": "93ca83bc08629f3e3c227c8e8736dde6d05a4d59b3c0a9d66a64f0b1ba037708",
+      "md5": "/oQ6rgU+bblHXc3pwLzznA==",
+      "gcs_key": "v1/sha256/93ca83bc08629f3e3c227c8e8736dde6d05a4d59b3c0a9d66a64f0b1ba037708",
+      "gcs_generation": "1798307988112790",
+      "replaces_sha256": "def89988c2106f9484785b0d882a90189fb093a92efa30fe0c51031e1ec85448"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY12032114.ans.png",
@@ -98844,11 +98861,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 134976,
-      "sha256": "ebbb7d8a0778873b8bebffc87931d084269035da2ded68aa8da253c453c0c2b7",
-      "md5": "db4eQDeJnKraMd/Vn51m+g==",
-      "gcs_key": "v1/sha256/ebbb7d8a0778873b8bebffc87931d084269035da2ded68aa8da253c453c0c2b7",
-      "gcs_generation": "1794824612346044"
+      "size": 138415,
+      "sha256": "4438e04d0ca2c5fe57d630ca5163b54b4faac36239c14ac54cf4c4ccfa8fbf77",
+      "md5": "6t7nGrJ1VXsIwEP17rOeuA==",
+      "gcs_key": "v1/sha256/4438e04d0ca2c5fe57d630ca5163b54b4faac36239c14ac54cf4c4ccfa8fbf77",
+      "gcs_generation": "1798307987790768",
+      "replaces_sha256": "ebbb7d8a0778873b8bebffc87931d084269035da2ded68aa8da253c453c0c2b7"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY12071101.ans.png",
@@ -105609,11 +105627,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 64989,
-      "sha256": "afc0a33b6be195b8b9f3d7c72c5e0c4bdc16d942f515b4067a8b95eb2e20be85",
-      "md5": "L32bvhuwcPIVR6nUG1FR4w==",
-      "gcs_key": "v1/sha256/afc0a33b6be195b8b9f3d7c72c5e0c4bdc16d942f515b4067a8b95eb2e20be85",
-      "gcs_generation": "1794824486652721"
+      "size": 65596,
+      "sha256": "13ef26d89a4f518803b12567da916f1c59a67098453d47fca2c249576d18495c",
+      "md5": "TwrdsICL+fU9sGdWpC+Q5A==",
+      "gcs_key": "v1/sha256/13ef26d89a4f518803b12567da916f1c59a67098453d47fca2c249576d18495c",
+      "gcs_generation": "1798307988396402",
+      "replaces_sha256": "afc0a33b6be195b8b9f3d7c72c5e0c4bdc16d942f515b4067a8b95eb2e20be85"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY12074101.ans.png",
@@ -105664,11 +105683,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 43711,
-      "sha256": "fce7e327cde8569f86fb4265a346e27b7e9c1deb5464b6625e913778cc03916a",
-      "md5": "BYZ+sNR2P5dTVxRCSOM9Qw==",
-      "gcs_key": "v1/sha256/fce7e327cde8569f86fb4265a346e27b7e9c1deb5464b6625e913778cc03916a",
-      "gcs_generation": "1794824787812202"
+      "size": 44680,
+      "sha256": "c7974be06409ebc95b895959c95963315e0bfe70250fd23ca1e0850cb416c8c9",
+      "md5": "Vk0/wBh8UjDTCEsL6dOAqw==",
+      "gcs_key": "v1/sha256/c7974be06409ebc95b895959c95963315e0bfe70250fd23ca1e0850cb416c8c9",
+      "gcs_generation": "1798307988688475",
+      "replaces_sha256": "fce7e327cde8569f86fb4265a346e27b7e9c1deb5464b6625e913778cc03916a"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY12074102.ans.png",
@@ -107952,11 +107972,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 26766,
-      "sha256": "4e55fdd7aca4122f3df3978182c24212df68fdbdd8f117276f5109d061ee22fb",
-      "md5": "ghRUPZppaeypg4V+1hB9lQ==",
-      "gcs_key": "v1/sha256/4e55fdd7aca4122f3df3978182c24212df68fdbdd8f117276f5109d061ee22fb",
-      "gcs_generation": "1794824278606702"
+      "size": 27364,
+      "sha256": "4aef8661f9228db74bbdb80d1fcd6bb3e8ff5e2c3b1e3f7720c5107534ca5931",
+      "md5": "f4NZpq1dUjZmBJCW/afbUQ==",
+      "gcs_key": "v1/sha256/4aef8661f9228db74bbdb80d1fcd6bb3e8ff5e2c3b1e3f7720c5107534ca5931",
+      "gcs_generation": "1798307989680388",
+      "replaces_sha256": "4e55fdd7aca4122f3df3978182c24212df68fdbdd8f117276f5109d061ee22fb"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY12081041.ans.png",
@@ -117658,11 +117679,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 44177,
-      "sha256": "14d100d54b544be15dcd3e0451d66fbf2a03a125fc17792469a59dbfb4899103",
-      "md5": "pxNy/rBO6j82qA7FETVW2w==",
-      "gcs_key": "v1/sha256/14d100d54b544be15dcd3e0451d66fbf2a03a125fc17792469a59dbfb4899103",
-      "gcs_generation": "1794824166964777"
+      "size": 45823,
+      "sha256": "ed0ab3a1b4c071fa1ef668310df0d86aa8a704cca4348ea622e43d2501118da7",
+      "md5": "JvubgsLdniAmou9hwmd3oQ==",
+      "gcs_key": "v1/sha256/ed0ab3a1b4c071fa1ef668310df0d86aa8a704cca4348ea622e43d2501118da7",
+      "gcs_generation": "1798307989046580",
+      "replaces_sha256": "14d100d54b544be15dcd3e0451d66fbf2a03a125fc17792469a59dbfb4899103"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY12103105.ans.png",
@@ -121343,11 +121365,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 43605,
-      "sha256": "fbc7fd1a2eb952ff21a1165f35489a2843bf1e0f7a7c7f3e72dd026d762505e8",
-      "md5": "SFwsxCTYAq+Uwo7zN753/w==",
-      "gcs_key": "v1/sha256/fbc7fd1a2eb952ff21a1165f35489a2843bf1e0f7a7c7f3e72dd026d762505e8",
-      "gcs_generation": "1794824782082801"
+      "size": 44531,
+      "sha256": "de358a9e348b3e9814585a01c3bfe17f2dc52d12be4fdbaed1eff95b1600e809",
+      "md5": "87W746gfFpYcoY7Cd9RFZA==",
+      "gcs_key": "v1/sha256/de358a9e348b3e9814585a01c3bfe17f2dc52d12be4fdbaed1eff95b1600e809",
+      "gcs_generation": "1798307989402499",
+      "replaces_sha256": "fbc7fd1a2eb952ff21a1165f35489a2843bf1e0f7a7c7f3e72dd026d762505e8"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY13012109.ans.png",
@@ -137627,11 +137650,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 20365,
-      "sha256": "b7209c229febbe4326f3ff968078e7e4a48ae408e775fb64f616cebdbf2485e3",
-      "md5": "3fMksCACPibs9orK7sjAyg==",
-      "gcs_key": "v1/sha256/b7209c229febbe4326f3ff968078e7e4a48ae408e775fb64f616cebdbf2485e3",
-      "gcs_generation": "1794824498520444"
+      "size": 20951,
+      "sha256": "98ba6a36298d3625ce356d05daf9f2b45595d22cc1c564ebf19f87131f444500",
+      "md5": "e+rJgZJKChx2dbEXNTQLyA==",
+      "gcs_key": "v1/sha256/98ba6a36298d3625ce356d05daf9f2b45595d22cc1c564ebf19f87131f444500",
+      "gcs_generation": "1798307989824756",
+      "replaces_sha256": "b7209c229febbe4326f3ff968078e7e4a48ae408e775fb64f616cebdbf2485e3"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY13041146.ans.png",
@@ -144777,11 +144801,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 70411,
-      "sha256": "ee4e00ffb5a8e405ffc6ffbea4fbd2df400e6d29c355234198dc05a3efb76380",
-      "md5": "5RCwHZ639lxP8JsGHwq0Iw==",
-      "gcs_key": "v1/sha256/ee4e00ffb5a8e405ffc6ffbea4fbd2df400e6d29c355234198dc05a3efb76380",
-      "gcs_generation": "1794824613696340"
+      "size": 70743,
+      "sha256": "ad4a390ac57e833ccfbf0db2cf04f99a75d78586acde5bf9f81e8866a940dcfe",
+      "md5": "m2bx+dp5637Uwltgo1ngZQ==",
+      "gcs_key": "v1/sha256/ad4a390ac57e833ccfbf0db2cf04f99a75d78586acde5bf9f81e8866a940dcfe",
+      "gcs_generation": "1798307990437949",
+      "replaces_sha256": "ee4e00ffb5a8e405ffc6ffbea4fbd2df400e6d29c355234198dc05a3efb76380"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY13052128.ans.png",
@@ -147362,11 +147387,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 17414,
-      "sha256": "48374d876bfd28e4a9fd5d006fcb4759b51cd03734ae71fd0c613b6c28cd776c",
-      "md5": "jioXeq8vSOcKsd8AmM8VYA==",
-      "gcs_key": "v1/sha256/48374d876bfd28e4a9fd5d006fcb4759b51cd03734ae71fd0c613b6c28cd776c",
-      "gcs_generation": "1794824253397119"
+      "size": 18072,
+      "sha256": "abfceab2c8d6e5745a9980ffceb087dd86f10cdfbc123ac8bc2a3b8dee129b32",
+      "md5": "fXXwcgWDT33p0JU2yejvmw==",
+      "gcs_key": "v1/sha256/abfceab2c8d6e5745a9980ffceb087dd86f10cdfbc123ac8bc2a3b8dee129b32",
+      "gcs_generation": "1798307990527138",
+      "replaces_sha256": "48374d876bfd28e4a9fd5d006fcb4759b51cd03734ae71fd0c613b6c28cd776c"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY13061125.ans.png",
@@ -149397,11 +149423,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 154104,
-      "sha256": "182bb20655a280c3c17a6c9aca759a291b295a5b0e9b1b818925b67a7961d20d",
-      "md5": "vTQZ8Z+5ztYpWOTJVrm8dw==",
-      "gcs_key": "v1/sha256/182bb20655a280c3c17a6c9aca759a291b295a5b0e9b1b818925b67a7961d20d",
-      "gcs_generation": "1794824169372759"
+      "size": 155328,
+      "sha256": "a8fa106ea2b16b39864206331d7fa053433dd1ba843f74002fd6c00b71fda323",
+      "md5": "5vijjpWOcukQK9VIfR2ACg==",
+      "gcs_key": "v1/sha256/a8fa106ea2b16b39864206331d7fa053433dd1ba843f74002fd6c00b71fda323",
+      "gcs_generation": "1798307991617340",
+      "replaces_sha256": "182bb20655a280c3c17a6c9aca759a291b295a5b0e9b1b818925b67a7961d20d"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY13062115.ans.png",
@@ -149507,11 +149534,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 197771,
-      "sha256": "15425ca784514ab8e1e7e3be1a5e6ac6e5a48bfdae4703beff7fb06830b1fa04",
-      "md5": "4q31om1VKM8IVXxNzaNedQ==",
-      "gcs_key": "v1/sha256/15425ca784514ab8e1e7e3be1a5e6ac6e5a48bfdae4703beff7fb06830b1fa04",
-      "gcs_generation": "1794824167806439"
+      "size": 198746,
+      "sha256": "3a07efe4179581b46669d3898f210b9dbbd76b6d722652a3edb030ab2e762f26",
+      "md5": "uh+pf5URqaXO7/b3MU7w2w==",
+      "gcs_key": "v1/sha256/3a07efe4179581b46669d3898f210b9dbbd76b6d722652a3edb030ab2e762f26",
+      "gcs_generation": "1798307991533043",
+      "replaces_sha256": "15425ca784514ab8e1e7e3be1a5e6ac6e5a48bfdae4703beff7fb06830b1fa04"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY13062117.ans.png",
@@ -154622,11 +154650,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 137649,
-      "sha256": "ba22e6f1ce0e759bf17e19e70871669e49341e81db751b1452618ef76135b702",
-      "md5": "ndtGSRLzaEx/Dojhj36b3Q==",
-      "gcs_key": "v1/sha256/ba22e6f1ce0e759bf17e19e70871669e49341e81db751b1452618ef76135b702",
-      "gcs_generation": "1794824504084859"
+      "size": 138112,
+      "sha256": "e1f8621097b237ca1ebe83c01b9749ca2837beb99f2f2d0a01187fa8b42f6a98",
+      "md5": "5G0F9Qg0zrRwxqnEY/0grw==",
+      "gcs_key": "v1/sha256/e1f8621097b237ca1ebe83c01b9749ca2837beb99f2f2d0a01187fa8b42f6a98",
+      "gcs_generation": "1798307991707931",
+      "replaces_sha256": "ba22e6f1ce0e759bf17e19e70871669e49341e81db751b1452618ef76135b702"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY13072103.ans.png",
@@ -157152,11 +157181,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 64743,
-      "sha256": "a5f1e6da28cb390cdbe4ef8f675c0d75730c950fe9ee33332a6ea052e5e4a1f0",
-      "md5": "blu6BkZC/3P8kQ4znYdFYA==",
-      "gcs_key": "v1/sha256/a5f1e6da28cb390cdbe4ef8f675c0d75730c950fe9ee33332a6ea052e5e4a1f0",
-      "gcs_generation": "1794824479245431"
+      "size": 66255,
+      "sha256": "d0135e1e7566d9fc2fc76f1035eedc99d058392b28bc0a8102d279d0e760515c",
+      "md5": "3Gv2jshag1q0TJaDGYnByg==",
+      "gcs_key": "v1/sha256/d0135e1e7566d9fc2fc76f1035eedc99d058392b28bc0a8102d279d0e760515c",
+      "gcs_generation": "1798307991911271",
+      "replaces_sha256": "a5f1e6da28cb390cdbe4ef8f675c0d75730c950fe9ee33332a6ea052e5e4a1f0"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY14011001.ans.png",
@@ -209152,11 +209182,12 @@
         "book-practice",
         "qb-ui"
       ],
-      "size": 68740,
-      "sha256": "5ffaeb3b71b702f27344ba40b6a3b69cc50aca34c2ff8cc014728f357bb580d0",
-      "md5": "LrhXSYffZp0V0CqTAE/1Eg==",
-      "gcs_key": "v1/sha256/5ffaeb3b71b702f27344ba40b6a3b69cc50aca34c2ff8cc014728f357bb580d0",
-      "gcs_generation": "1794825161439437"
+      "size": 34006,
+      "sha256": "3f4a05e915fa854eb94d72d39478dbad36827f035c674c5aea7249b9829dd7e7",
+      "md5": "wlOzYfGlLzuwalyRLYqvoA==",
+      "gcs_key": "v1/sha256/3f4a05e915fa854eb94d72d39478dbad36827f035c674c5aea7249b9829dd7e7",
+      "gcs_generation": "1798307993578035",
+      "replaces_sha256": "5ffaeb3b71b702f27344ba40b6a3b69cc50aca34c2ff8cc014728f357bb580d0"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY15023116.ans.webp",
@@ -209437,11 +209468,12 @@
         "book-practice",
         "qb-ui"
       ],
-      "size": 64944,
-      "sha256": "2f3b9193f7b4996697d52a066cd7d54c2cf0fdf3ef1eaa686b04098be66cd048",
-      "md5": "0GSaIVIv+kMrtUW3jCIFJg==",
-      "gcs_key": "v1/sha256/2f3b9193f7b4996697d52a066cd7d54c2cf0fdf3ef1eaa686b04098be66cd048",
-      "gcs_generation": "1794825033369254"
+      "size": 29854,
+      "sha256": "4de359959d15122306ae86dcbc5b5267c6caa540f62f6b326e5e93339dca3946",
+      "md5": "clrtvRIFZMnaZLp4eH/keQ==",
+      "gcs_key": "v1/sha256/4de359959d15122306ae86dcbc5b5267c6caa540f62f6b326e5e93339dca3946",
+      "gcs_generation": "1798307992891808",
+      "replaces_sha256": "2f3b9193f7b4996697d52a066cd7d54c2cf0fdf3ef1eaa686b04098be66cd048"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY15031101.ans.webp",
@@ -216008,11 +216040,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 23450,
-      "sha256": "e4b01f69887413311de8469ae3db0573300f66a0814b49278077836b74b42013",
-      "md5": "t7n2jk4sFHyS9jPNMLWRtA==",
-      "gcs_key": "v1/sha256/e4b01f69887413311de8469ae3db0573300f66a0814b49278077836b74b42013",
-      "gcs_generation": "1794824591562955"
+      "size": 24564,
+      "sha256": "cb8cc5bacdd954753e22a2482b3332af79836c34b5cddfd3f01a2113869f6d1b",
+      "md5": "PXZnSjcYZ5XfwZS4ZflpLA==",
+      "gcs_key": "v1/sha256/cb8cc5bacdd954753e22a2482b3332af79836c34b5cddfd3f01a2113869f6d1b",
+      "gcs_generation": "1798307993405384",
+      "replaces_sha256": "e4b01f69887413311de8469ae3db0573300f66a0814b49278077836b74b42013"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY16012111.ans.png",
@@ -219143,11 +219176,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 46020,
-      "sha256": "9386fe17ca6c93ce8e6d8fae6d81d9a4198b5f7c19c953cae1c70e20a34fdc43",
-      "md5": "9IIa+aVziqXb8Awg0OOiEg==",
-      "gcs_key": "v1/sha256/9386fe17ca6c93ce8e6d8fae6d81d9a4198b5f7c19c953cae1c70e20a34fdc43",
-      "gcs_generation": "1794824459070148"
+      "size": 46912,
+      "sha256": "77fa039d985a3bac7a86f9d6da4e909913d0df4a36c2aa29bac552fc5c9fb33b",
+      "md5": "fgGSm9CbMzQi5y1WmpgmUQ==",
+      "gcs_key": "v1/sha256/77fa039d985a3bac7a86f9d6da4e909913d0df4a36c2aa29bac552fc5c9fb33b",
+      "gcs_generation": "1798307993899902",
+      "replaces_sha256": "9386fe17ca6c93ce8e6d8fae6d81d9a4198b5f7c19c953cae1c70e20a34fdc43"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY16022102.ans.png",
@@ -220408,11 +220442,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 66091,
-      "sha256": "02186d3d883eccf09b8279e50d04c913317fbf2fd33660d15dfc17be454ea83e",
-      "md5": "JLQ844q1Y2Ky+QB13my5uQ==",
-      "gcs_key": "v1/sha256/02186d3d883eccf09b8279e50d04c913317fbf2fd33660d15dfc17be454ea83e",
-      "gcs_generation": "1794824120389811"
+      "size": 66626,
+      "sha256": "faf378a7ddd45475d91197306904889ce603c58d0a0f8cee40a23a384d2e03b7",
+      "md5": "mAFGyXp/gZO/5Idnzn8ydA==",
+      "gcs_key": "v1/sha256/faf378a7ddd45475d91197306904889ce603c58d0a0f8cee40a23a384d2e03b7",
+      "gcs_generation": "1798307994442411",
+      "replaces_sha256": "02186d3d883eccf09b8279e50d04c913317fbf2fd33660d15dfc17be454ea83e"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY16023112.ans.png",
@@ -222938,11 +222973,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 35706,
-      "sha256": "57d8c7dd01ff8f26ec7a313f716fc66c196b654fc2eef31ab71b85aeb1434850",
-      "md5": "ztqYizmq2CafRirPUQeR9w==",
-      "gcs_key": "v1/sha256/57d8c7dd01ff8f26ec7a313f716fc66c196b654fc2eef31ab71b85aeb1434850",
-      "gcs_generation": "1794824339822076"
+      "size": 36462,
+      "sha256": "d3432b30ef08a24092620620ddd03776e1fb0e916d6e3a3d4f26a0aebae6fe20",
+      "md5": "5vPJCp2fRmjqVGiV6AutEA==",
+      "gcs_key": "v1/sha256/d3432b30ef08a24092620620ddd03776e1fb0e916d6e3a3d4f26a0aebae6fe20",
+      "gcs_generation": "1798307995408178",
+      "replaces_sha256": "57d8c7dd01ff8f26ec7a313f716fc66c196b654fc2eef31ab71b85aeb1434850"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY16031145.ans.png",
@@ -240428,11 +240464,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 48966,
-      "sha256": "4e1c253be47172d1167204227e446345adee835753345bf35691a83df3da0db7",
-      "md5": "aPZw6imUJbRohHItCoevEw==",
-      "gcs_key": "v1/sha256/4e1c253be47172d1167204227e446345adee835753345bf35691a83df3da0db7",
-      "gcs_generation": "1794824277773816"
+      "size": 50312,
+      "sha256": "c76b1e2ac75a38de85623e12b6196d334fce1eda37063925e683ee5375b861c2",
+      "md5": "2jADuE2QJmj3nwqwNwLQLw==",
+      "gcs_key": "v1/sha256/c76b1e2ac75a38de85623e12b6196d334fce1eda37063925e683ee5375b861c2",
+      "gcs_generation": "1798307994857877",
+      "replaces_sha256": "4e1c253be47172d1167204227e446345adee835753345bf35691a83df3da0db7"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY18013106.ans.png",
@@ -246096,11 +246133,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 181838,
-      "sha256": "14e46d92495d0e224594d027fe5e2c7ac1ece7b35d5d65e9716f7b0e452e524c",
-      "md5": "QfKYiSBKgMsHjOBNSQ3DBQ==",
-      "gcs_key": "v1/sha256/14e46d92495d0e224594d027fe5e2c7ac1ece7b35d5d65e9716f7b0e452e524c",
-      "gcs_generation": "1794824164129166"
+      "size": 183270,
+      "sha256": "fc788bb8da9d0d1fe3d05f5dc9487d3414c8d72e3bd619d23b2b586c925d3a73",
+      "md5": "VJPH1OzsO0hzHG7HecRzRQ==",
+      "gcs_key": "v1/sha256/fc788bb8da9d0d1fe3d05f5dc9487d3414c8d72e3bd619d23b2b586c925d3a73",
+      "gcs_generation": "1798307997058676",
+      "replaces_sha256": "14e46d92495d0e224594d027fe5e2c7ac1ece7b35d5d65e9716f7b0e452e524c"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY18033108.ans.png",
@@ -246151,11 +246189,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 191860,
-      "sha256": "025d0fab4acf8e68775233f8794d7050557cc17082d78ff7cbc62b83053a5278",
-      "md5": "/2grxhdKmlKLE8raQTt/9A==",
-      "gcs_key": "v1/sha256/025d0fab4acf8e68775233f8794d7050557cc17082d78ff7cbc62b83053a5278",
-      "gcs_generation": "1794824122925539"
+      "size": 192305,
+      "sha256": "f852f499f0e561608999561f03f3af9c891e4e072d49fb066b6e1f576bfb574c",
+      "md5": "VfmQdT/8OGYpsmQgGIMVUQ==",
+      "gcs_key": "v1/sha256/f852f499f0e561608999561f03f3af9c891e4e072d49fb066b6e1f576bfb574c",
+      "gcs_generation": "1798307996510453",
+      "replaces_sha256": "025d0fab4acf8e68775233f8794d7050557cc17082d78ff7cbc62b83053a5278"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY18033109.ans.png",
@@ -249066,11 +249105,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 48015,
-      "sha256": "3fba91a4cfc8c726d8d6b21ca98c38e8050d349ba0dba78059311464ced1fc5a",
-      "md5": "e/R7QUhMyJGzc7GuZa9Iig==",
-      "gcs_key": "v1/sha256/3fba91a4cfc8c726d8d6b21ca98c38e8050d349ba0dba78059311464ced1fc5a",
-      "gcs_generation": "1794824226039012"
+      "size": 48713,
+      "sha256": "22495c510f0dcebc7154542997b96b3cefd2c21296ea80fec076cecd90964e8e",
+      "md5": "ZRADCbuk/a5s4T9Ow8IapQ==",
+      "gcs_key": "v1/sha256/22495c510f0dcebc7154542997b96b3cefd2c21296ea80fec076cecd90964e8e",
+      "gcs_generation": "1798307996927367",
+      "replaces_sha256": "3fba91a4cfc8c726d8d6b21ca98c38e8050d349ba0dba78059311464ced1fc5a"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY18043107.ans.png",
@@ -257921,11 +257961,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 39205,
-      "sha256": "2d6df1f6d400e26cd6eae341ed2a13d00fd00018a568686b5221e1748e4e745b",
-      "md5": "hbPBiAJ+brOAqCYkPmAKcg==",
-      "gcs_key": "v1/sha256/2d6df1f6d400e26cd6eae341ed2a13d00fd00018a568686b5221e1748e4e745b",
-      "gcs_generation": "1794824193970991"
+      "size": 39596,
+      "sha256": "98734998e3753618e54fa8abd2d9bad8079ff192c45de25e0b1e5edd4e7a920b",
+      "md5": "//8vEnM5oLrbBGMam6LA5Q==",
+      "gcs_key": "v1/sha256/98734998e3753618e54fa8abd2d9bad8079ff192c45de25e0b1e5edd4e7a920b",
+      "gcs_generation": "1798307997083965",
+      "replaces_sha256": "2d6df1f6d400e26cd6eae341ed2a13d00fd00018a568686b5221e1748e4e745b"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY19031122.ans.png",
@@ -257976,11 +258017,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 65375,
-      "sha256": "4b777db6a3d6564aea11a9db7e958b155cb792eacd9e7411d5a446cda85e2beb",
-      "md5": "ORISF6HakVfZ9wCCraq42A==",
-      "gcs_key": "v1/sha256/4b777db6a3d6564aea11a9db7e958b155cb792eacd9e7411d5a446cda85e2beb",
-      "gcs_generation": "1794824270406187"
+      "size": 65888,
+      "sha256": "de3967d54a49ad2f929dc91bbaa23a5b13370583cba15d33c9da203d19ea2b48",
+      "md5": "HfVbOxI5vyyEYjLa4XWjMg==",
+      "gcs_key": "v1/sha256/de3967d54a49ad2f929dc91bbaa23a5b13370583cba15d33c9da203d19ea2b48",
+      "gcs_generation": "1798307998326591",
+      "replaces_sha256": "4b777db6a3d6564aea11a9db7e958b155cb792eacd9e7411d5a446cda85e2beb"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY19031123.ans.png",

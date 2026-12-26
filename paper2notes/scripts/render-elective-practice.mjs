@@ -42,7 +42,11 @@ export function loadElectivePractice(dir, navigation, metadataDir = resolvePaper
   const delivery = loadManifest(join(project, 'assets/public-crops.manifest.json')).manifest;
   const { books } = paper2Delivery(delivery, metadataDir);
   if (manifest.schema !== 'paper2notes.elective-practice.v1') throw new Error('Unknown elective practice schema');
-  verifyPublisherImages(publisherDelivery(delivery, manifest.items));
+  const publisher = publisherDelivery(delivery, manifest.items);
+  verifyPublisherImages(publisher);
+  for (const { id, role, url } of publisher) {
+    manifest.items[id].images[role].published = url;
+  }
   const years = Object.keys(schemes.E02 ?? {});
   if (Object.keys(schemes).length !== 1 || years.length !== 14 || years.some((year, i) => {
     const record = schemes.E02[year];

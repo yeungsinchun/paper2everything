@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+// A browser can keep a scan for seven days. A replacement must arrive with
+// its new crop boundaries, not the cached pixels from the previous edition.
+export function publisherImageUrl({ notes_path, replaces_sha256, sha256 }) {
+  return replaces_sha256 ? `${notes_path}?v=${sha256}` : notes_path;
+}
+
 // Only the reviewed publication paths and hashes authorize publisher images.
 // The staging PNGs and MC answers are not delivery inputs.
 export function publisherDelivery(manifest, items) {
@@ -30,7 +36,8 @@ export function publisherDelivery(manifest, items) {
       throw new Error(`${id}: expected only a publisher MC key`);
     }
   }
-  const assets = records.map(({ notes_path, sha256, size, md5, gcs_key, gcs_generation }, index) => {
+  const assets = records.map((record, index) => {
+    const { notes_path, sha256, size, md5, gcs_key, gcs_generation } = record;
     const owner = expected.get(notes_path);
     if (!owner || owner.sha256 !== sha256 || gcs_key !== `${key_prefix}${sha256}` ||
         typeof gcs_generation !== 'string' || !/^[1-9]\d*$/.test(gcs_generation) ||
@@ -39,7 +46,7 @@ export function publisherDelivery(manifest, items) {
       throw new Error(`Unverified elective publisher image: ${notes_path}`);
     }
     expected.delete(notes_path);
-    return { ...owner, notes_path, path: `paper2notes/notes/${notes_path}`, format: 'webp', size, md5, gcs_key, gcs_generation };
+    return { ...owner, notes_path, url: publisherImageUrl(record), path: `paper2notes/notes/${notes_path}`, format: 'webp', size, md5, gcs_key, gcs_generation };
   });
   if (expected.size) throw new Error(`Missing elective publisher image: ${expected.keys().next().value}`);
   return assets;

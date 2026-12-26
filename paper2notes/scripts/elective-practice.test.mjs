@@ -19,8 +19,9 @@ const layout = loadLayout();
 const { pages, navigation } = layout;
 const books = json(join(metadata, 'index.json')).electives.map(e => json(join(metadata, e.file)));
 const hash = data => createHash('sha256').update(data).digest('hex');
-const publisher = publisherDelivery(loadManifest().manifest, reviewed.items);
-const published = new Map(publisher.map(a => [a.notes_path, a.sha256]));
+const delivery = loadManifest().manifest;
+const publisher = publisherDelivery(delivery, reviewed.items);
+const published = new Map(delivery.elective_publisher.map(a => [a.notes_path, a]));
 
 test('all reviewed QB scans, keys and warnings retain their source and only their approved lessons', () => {
   const digests = json(join(db, 'qb-catalog/crop-sha256.json'));
@@ -41,10 +42,11 @@ test('all reviewed QB scans, keys and warnings retain their source and only thei
     assert.equal(q.type, source.type);
     assert.deepEqual(q.notices, row.notices);
     for (const [kind, image] of Object.entries(row.images)) {
-      assert.equal(q[kind], image.published);
+      const scan = published.get(image.published);
+      assert.equal(q[kind], scan.replaces_sha256 ? `${image.published}?v=${image.sha256}` : image.published);
       assert.equal(image.source, `paper2db/qb-web-ui-staging/qb/${source.images[kind][0]}`);
       assert.equal(digests[`qb/${source.images[kind][0]}`], image.sourceSha256);
-      assert.equal(published.get(q[kind]), image.sha256);
+      assert.equal(scan.sha256, image.sha256);
     }
   }
 });
@@ -52,7 +54,7 @@ test('all reviewed QB scans, keys and warnings retain their source and only thei
 test('publisher delivery matches the reviewed path, owner, role, size and SHA-256 inventory', () => {
   const header = 'repository_path\titem_id\trole\tbytes\tsha256\n';
   const rows = publisher.map(a => [a.path, a.id, a.role, a.size, a.sha256].join('\t') + '\n');
-  assert.equal(hash(header + rows.join('')), '46defad8ed64ecf35f4349778bcf0ef328a5b9cab198f13530504479b46efaed');
+  assert.equal(hash(header + rows.join('')), 'c2c9a21e9122c0dcf740b811c3fe55c119bcd63476b2aec48b123672288f661b');
   const { manifest: wrongBucket } = loadManifest();
   wrongBucket.gcs.bucket = 'unapproved';
   assert.throws(() => publisherDelivery(wrongBucket, reviewed.items), /storage location/);
