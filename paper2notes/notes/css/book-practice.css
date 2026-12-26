@@ -67,3 +67,5 @@
 @media(max-width:370px){
   .practice-group summary{flex-wrap:wrap}
 }
+.has-navigation + main :is(#practice-categories, #practice-toggle, #practice-images),
+.has-navigation + main #practice-tools:has(+ #practice-filters + #practice-active:empty) { display: none; }

@@ -104,3 +104,10 @@
   .qb-book-menu[open] summary { background: var(--teal-50); border-color: var(--teal-300); }
   .qb-book-menu .p2n-nav-popup a[aria-current="page"] { font-weight: 700; color: var(--ink); }
 }
+.has-navigation + main :is(.qb-tabs, .qb-filters) { display: none; }
+.has-navigation + main .qb-store { scroll-margin-top: 76px; }
+.has-navigation + main .qb-sel { top: 60px; }
+@media(max-width:760px){
+  .has-navigation + main .qb-sel { top: 0; }
+  .has-navigation + main .qb-store { scroll-margin-top: 12px; }
+}

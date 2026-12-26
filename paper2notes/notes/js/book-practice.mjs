@@ -1,11 +1,11 @@
 import { BOOK_PRACTICE, CATEGORIES, SOURCE_NAMES, levelName, paperName, practiceRecords, recordsForBook, filterRecords, interleaveSources } from './book-practice-data.mjs';
-import { element, button, filterChips, pager, publisherScan } from './book-practice-controls.mjs';
+import { element, button, filterChips, pager, publisherScan, restorePosition } from './book-practice-controls.mjs';
 
 const root = document.querySelector('[data-practice-book]');
 const notesURL = new URL('../', import.meta.url);
 const byId = id => root.querySelector(`#practice-${id}`);
 const pageSize = 20;
-let records = [], type = '', imagesOnly = false, publisherImages = false;
+let records = [], type = '', imagesOnly = false, publisherImages = false, currentPage = 0;
 
 async function load(path) {
   const response = await fetch(new URL(path, notesURL));
@@ -109,7 +109,7 @@ function group(entries) {
   return article;
 }
 
-function render(matches) {
+function render(matches, firstPage) {
   const list = byId('results');
   const count = byId('count');
   const pages = byId('pages');
@@ -134,6 +134,7 @@ function render(matches) {
     return;
   }
   function show(page) {
+    currentPage = page;
     const start = page * pageSize;
     const cards = matches.slice(start, start + pageSize).map(card);
     list.replaceChildren(...cards);
@@ -145,7 +146,7 @@ function render(matches) {
       list.scrollIntoView({ block: 'start' });
     });
   }
-  show(0);
+  show(firstPage);
 }
 
 function clear(key) {
@@ -155,10 +156,10 @@ function clear(key) {
     if (!key || key === field || (key === 'source' && field !== 'search')) byId(field).value = '';
   }
   update();
-  byId('toggle').focus();
+  (document.querySelector('[data-nav=filters]') || byId('toggle')).focus();
 }
 
-function update() {
+function update(event) {
   const source = byId('source').value, year = byId('year').value, topic = byId('topic').value;
   const query = byId('search').value;
   byId('topic').disabled = byId('year').disabled = source === 'qb';
@@ -177,7 +178,7 @@ function update() {
     type: CATEGORIES[type], source: SOURCE_NAMES[source], topic: topic && byId('topic').selectedOptions[0].textContent,
     year: paperName(year), search: query.trim(), images: imagesOnly && 'With images',
   }, clear);
-  render(interleaveSources(type ? available.filter(record => record.item.type === type) : available));
+  render(interleaveSources(type ? available.filter(record => record.item.type === type) : available), event?.page || 0);
 }
 function options(select, items) {
   for (const [value, label] of items) {
@@ -206,6 +207,10 @@ function setupFilters(sections) {
   }
   toggle.addEventListener('click', () => reveal(filters.hidden));
   filters.addEventListener('submit', event => event.preventDefault());
+  filters.addEventListener('apply', event => {
+    ({ type, imagesOnly } = event.detail);
+    update();
+  });
   filters.addEventListener('keydown', event => {
     if (event.key === 'Escape') { reveal(false); toggle.focus(); }
   });
@@ -238,12 +243,27 @@ async function init() {
     ]);
     records = recordsForBook(practiceRecords({ index, images, mc, lq }), book);
     setupFilters(sections);
-    const dseCount = records.filter(record => record.source === 'dse').length;
     publisherImages = records.some(record => record.source === 'qb' && record.image);
-    const publisher = `${records.length - dseCount} publisher questions${publisherImages ? '' : ' (index only)'}`;
-    byId('status').textContent = dseCount ? `${dseCount} DSE questions · ${publisher}` : publisher;
+    byId('status').textContent = hasTopics ? 'DSE questions and publisher questions' : 'Practice with publisher questions';
+    byId('status').hidden = true;
     byId('tools').hidden = false;
-    update();
+    const prior = globalThis.history?.state?.practice;
+    if (prior) {
+      ({ type, imagesOnly } = prior);
+      for (const [name, value] of Object.entries(prior.fields)) byId(name).value = value;
+    }
+    update(prior);
+    if (prior) {
+      const list = byId('results');
+      for (const index of prior.answers) list.children[index]?.querySelector('details')?.setAttribute('open', '');
+      restorePosition(list, prior.scroll);
+    }
+    globalThis.addEventListener?.('pagehide', () => {
+      const fields = Object.fromEntries(['source', 'topic', 'year', 'search'].map(name => [name, byId(name).value]));
+      const answers = [...byId('results').children].flatMap((card, i) => card.querySelector('details[open]') ? [i] : []);
+      const practice = { fields, type, imagesOnly, page: currentPage, answers, scroll: scrollY };
+      history.replaceState({ ...history.state, practice }, '');
+    });
   } catch (error) {
     byId('status').textContent = 'Questions could not load. Reload this page to try again. Use the contents link to return to the notes.';
     console.error('Book practice:', error);

@@ -111,24 +111,13 @@ The compiler maps page types to the existing classes for overviews, complete cha
 A page cannot supply its own header or secondary chapter row.
 No book has a switch for secondary navigation.
 
-The top bar shows an inline chevron trail in place of the flat book links.
-The current page is bold text, not a link.
-The trail is path-only: it has no separate Books control and no Question bank control.
-The landing page opens the multi-book question bank. Each book’s **Practice** tile opens that book’s categories.
-All books links to the landing page, and chapter ancestors link to their chapter index.
-On wide screens the Book segment is the menu trigger on each book page, including when it is the current page.
-Its label is Book N, with no extra word and no down arrow.
-The menu lists every real book index route from `books.json`, including the current book.
-A chapter index is a contents page. Its cards open that chapter’s section pages, and the trail and path picker continue to those pages.
-Sections and summaries are leaves, and no chapter or section sibling menu exists.
-At 560px and below, the middle of the trail shows the book and, for lessons, its chapter in one disclosure.
-This control keeps every ancestor route and book index reachable without JavaScript.
-The path nav keeps overflow visible, so the Book 6 mobile head slot cannot clip the menus.
+The [shared navigation](../../README.md#finding-a-destination) runs on the landing page, book pages, practice and the question bank.
+`js/path-picker.js` reads `notes/js/path-manifest.json` and mounts `js/navigation.mjs` in the header. At widths through 760px the 60px bar sits at the bottom with 12px above the first result. On larger screens it sits at the top with 16px below it. The book and destination buttons use spacing, without a path separator.
+`css/navigation.css` is imported by the shared shell. The native book, chapter and section links in the HTML remain usable without JavaScript or if the inventory fails to load.
 
-A fzf-like path picker opens from the mobile book and chapter path or with Cmd+/ on macOS and Ctrl+/ on Windows.
-It starts inside the current chapter, lets a reader choose an ancestor to widen the scope or a child to narrow it, and searches within the chosen scope.
-The picker reads the generated `notes/js/path-manifest.json` inventory, so it can only offer routes the compiler derived from real published pages.
-It never renumbers sections or adds a page level; the existing path-only trail remains the no-JavaScript fallback.
+`js/navigation-search.mjs` offers the inventory and each book’s Practice destination. Opening search loads the question indexes. `bankScope` and `chapterTitles` supply the source-specific mappings; publisher numbers are not lesson numbers.
+`js/navigation-filters.mjs` edits a draft of the active browser’s controls. Only **Show results** changes the active filters. The question browsers keep their own matching, paging, selection and answer logic.
+To check the two layouts, serve `notes/` on port 8000 (or set `NOTES_URL` to its local URL) and run `python3 paper2notes/scripts/navigation.browser.py` with Playwright and Chromium from the repository root.
 
 Book 5 Chapter 1 keeps its book-local section numbers, 1.1–1.3, in kickers, map cards, and chain links.
 The trail leaf repeats the section number each page's kicker displays, so it matches the section card a reader clicked.
@@ -233,11 +222,11 @@ The route-level tests cover all 247 published book routes.
 Edit `practice.html` for the shared [Practice by category](../../README.md#practice-by-category) view at `notes/qb/book1.html` through `notes/qb/book9.html`.
 The compiler resolves `{{book}}`, `{{label}}`, `{{icon}}`, `{{practiceBooks}}` and `{{bankLinks}}` in this file.
 `{{practiceBooks}}` groups the numbered book destinations into Core and Electives and marks the current book.
-`{{bankLinks}}` scopes the bank to the book, with separate past-paper and publisher counts for electives.
+`{{bankLinks}}` scopes the fallback links to the book, with separate Paper 2 and publisher destinations for electives.
 Existing overview bookmarks ending in `#practice` redirect to the matching page and retain `?source=qb`.
 Only the nine Question Bank category pages load `css/book-practice.css` and `js/book-practice.mjs`.
 The bank and practice share `css/question-browser.css` and `js/book-practice-controls.mjs` for filters, paging and trimming publisher scans to their `practice_rows`.
-The path navigation, lesson decks and `/qb/` selection controls stay independent.
+The shared navigation leaves the lesson decks and `/qb/` selection controls independent.
 
 [`book-practice-data.mjs`](../notes/js/book-practice-data.mjs) defines the category and source labels and the `BOOK_PRACTICE` mapping.
 It maps publisher labels and DSE sections independently. Publisher labels E1–E4 do not identify DSE sections.

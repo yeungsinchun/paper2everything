@@ -6,18 +6,24 @@ HKDSE Physics study material from past papers: visual notes and classified quest
 
 The [vision](VISION.md) defines product policy, including what students need to learn. The [design system](paper2notes/design-system/readme.md) governs how shared layouts, components, and motion present it.
 
+## Finding a destination
+
+On phones, tap or pull up the book name at the bottom of the screen. Swipe across a book or chapter name, or use its arrow buttons. Tap the chapter name for its map, or choose a section or summary.
+On wider screens, choose the book and page menus in the top bar. **Notes**, **Practice**, **Past papers** and **Publisher sets** switch views.
+Use the search icon on phones or the search field on desktop. **Cmd+/** or **Ctrl+/** opens the same search. Type a title or question ID, optionally choose a book, and use the arrow keys to highlight a destination. **Tab** completes a suggestion, **Enter** opens it and **Escape** dismisses the search.
+
 ## Practice by category
 
 On any book’s contents page, choose **Practice** after the last chapter. This opens the book’s Question Bank by category.
-Choose **Books** to switch between core books and electives. Use the contents link to return to the chapters.
+Choose the book name to switch between core books and electives. Choose **Notes** to return to the chapters.
 Enable JavaScript to browse questions.
-Each category shows its total and image coverage. Choose a type, then use **Filters** to narrow the results or search.
+Use **Filters** to choose a question type, narrow the results or search. **Show results** applies the filters.
 Books 1–5 mix publisher and DSE questions. Choose a DSE topic or paper to see only DSE questions.
 Every book shows approved publisher question scans for the publisher banks in the public manifest. Each publisher card with an available answer scan has **Check answer**.
 Two Book 2 publisher questions, `PHY12031101` and `PHY12103109`, stay unavailable because their source diagrams lack labels. The public manifest records them under `excluded_inventory.incomplete_qb_crops`.
-In Books 6–9, **Paper 2** and **Publisher sets** open the question bank for that book. Lessons also have [elective lesson quizzes](docs/elective-exam-practice.md).
+In Books 6–9, **Past papers** opens Paper 2 and **Publisher sets** opens that book’s publisher questions. Lessons also have [elective lesson quizzes](docs/elective-exam-practice.md).
 
-Search matches every whole word you enter across category, source, chapter, paper, question number and topic labels.
+**Search labels** in the practice filters matches every whole word you enter across category, source, chapter, paper, question number and topic labels.
 It ignores case and treats punctuation as word breaks. It does not guess spellings or match partial words.
 For example, `chapter 1` excludes chapter 10, and `Q1` excludes Q10.
 

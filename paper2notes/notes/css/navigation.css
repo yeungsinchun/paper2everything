@@ -1,0 +1,168 @@
+/* Shared by the library, lessons and both question browsers. The native header
+   remains available when the inventory cannot load. */
+@media screen {
+  header.p2n-top.has-navigation {
+    height: 60px; min-height: 0; padding: 0; border: 0;
+    box-shadow: inset 0 -1px var(--line); z-index: 30;
+  }
+  header.has-navigation + main:is(.p2n-page, .p2n-page-frame) { padding-top: 16px; }
+  header.has-navigation:not(:has(.nav-bar)) { visibility: hidden; }
+}
+.nav-bar, dialog.nav-sheet {
+  color: var(--ink); font: 600 16px/1.4 var(--font-body); letter-spacing: 0;
+  --nav-inset: env(safe-area-inset-bottom, 0px);
+}
+.nav-bar {
+  display: flex; align-items: center; gap: 8px; width: 100%; height: 100%; padding-inline: 16px;
+}
+:is(.nav-bar, .nav-sheet) [hidden] { display: none; }
+:is(.nav-bar, .nav-sheet) :is(button, a, select, input) {
+  margin: 0; padding: 6px 10px; border: 0; border-radius: 12px;
+  background: transparent; box-shadow: none; text-decoration: none; color: var(--brand-strong);
+  cursor: pointer; min-width: 44px; min-height: 44px; font: 600 15px/1.25 var(--font-display);
+}
+:is(.nav-bar, .nav-sheet) :is(button, a) { display: flex; justify-content: center; align-items: center; gap: 7px; }
+:is(.nav-bar, .nav-sheet) :is(button, a):hover,
+:is(.nav-bar, .nav-sheet) :is(.active, [aria-selected=true], [aria-current=page]) {
+  color: var(--brand-strong); background: var(--brand-soft);
+}
+:is(.nav-bar, .nav-sheet) :is(button, a, select, input):focus-visible {
+  outline: 3px solid var(--teal-300); outline-offset: -2px;
+}
+:is(.nav-bar, .nav-sheet) :disabled { cursor: default; opacity: .45; }
+:is(.nav-bar, .nav-sheet) svg {
+  width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+:is(.nav-bar, .nav-sheet) :is(.nav-up, .nav-down, .nav-row svg) { width: 16px; height: 16px; }
+:is(.nav-bar, .nav-sheet) b { display: block; font-weight: 600; }
+:is(.nav-bar, .nav-sheet) small { display: block; margin-top: 2px; color: var(--ink-2); font: 700 13px/1.25 var(--font-body); }
+.nav-bar .nav-brand { color: var(--ink); font-size: 20px; letter-spacing: -.35px; gap: 0; padding-inline: 6px; margin-right: 10px; }
+.nav-bar .nav-brand i { color: var(--brand); font-style: normal; }
+.nav-bar > button { flex: none; white-space: nowrap; padding-inline: 7px; }
+.nav-bar :is([data-nav=books], [data-nav=browse]) { color: var(--ink); }
+.nav-bar [data-nav=browse] :is(.nav-symbol, small, .nav-up), .nav-bar [data-nav=search] { display: none; }
+.nav-symbol {
+  flex: none; display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 12px; background: var(--brand-soft); color: var(--brand-strong);
+}
+.nav-symbol[data-book=book1] { background: var(--sun-100); color: var(--sun-700); }
+.nav-symbol[data-book=book2] { background: var(--book2-soft); color: var(--book2); }
+.nav-symbol[data-book=book3] { background: var(--book3-soft); color: var(--book3); }
+.nav-symbol[data-book=book4] { background: var(--book4-soft); color: var(--book4); }
+.nav-symbol[data-book=book5] { background: var(--book5-soft); color: var(--book5); }
+.nav-symbol .p2n-icon { --s: 20px; }
+.nav-slot { margin-left: auto; position: relative; flex: 0 1 360px; min-width: 180px; }
+.nav-field {
+  display: flex; align-items: center; gap: 8px; min-width: 0; padding: 0 12px;
+  border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--brand-strong);
+}
+.nav-field:focus-within { border-color: var(--brand); }
+.nav-field > span { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+:is(.nav-bar, .nav-sheet) .nav-field input, .nav-field .nav-hint {
+  position: relative; display: block; min-height: 0; height: 40px; padding: 0; width: 100%;
+  font: 600 16px/40px var(--font-body); color: var(--ink); cursor: text;
+}
+:is(.nav-bar, .nav-sheet) .nav-field input:focus-visible { outline: 0; }
+.nav-field input::placeholder { color: var(--ink-2); opacity: 1; }
+.nav-field .nav-hint { position: absolute; inset: 0; color: var(--ink-3); white-space: pre; pointer-events: none; }
+.nav-field kbd { white-space: nowrap; color: var(--ink-2); font: 700 12px var(--font-mono); }
+.nav-popup, dialog.nav-sheet[open] {
+  display: flex; flex-direction: column; min-height: 0; padding: 12px 14px 16px;
+  background: var(--card); border-radius: var(--radius-lg); border: 1px solid var(--line); box-shadow: var(--shadow-pop);
+  overflow: hidden; overflow-wrap: anywhere;
+}
+.nav-popup { position: absolute; right: 0; top: 56px; width: min(490px, 100vw - 32px); max-height: calc(100dvh - 80px); }
+.nav-popup [role=status]:not(:empty) { padding: 14px; color: var(--ink-2); }
+html:has(.nav-sheet[open]) { overflow: hidden; }
+dialog.nav-sheet[open] {
+  position: fixed; margin: 0; inset: 64px auto auto clamp(12px, 13vw, 190px);
+  width: 374px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 76px);
+}
+dialog.nav-sheet[data-panel=filters] { left: auto; right: 12px; width: 430px; }
+dialog.nav-sheet::backdrop { background: rgb(23 33 43 / 20%); }
+.nav-heading { display: flex; align-items: center; gap: 6px; flex: none; }
+.nav-heading strong { font: 600 19px/1.2 var(--font-display); padding-left: 8px; }
+.nav-heading :is([data-nav=close], [data-close]) { margin-left: auto; }
+.nav-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; margin-top: 6px; }
+:is(.nav-bar, .nav-sheet) .nav-row {
+  width: 100%; padding: 8px 10px; gap: 10px; text-align: left; justify-content: flex-start;
+  color: var(--ink); min-height: 48px; overflow-wrap: anywhere;
+}
+.nav-row > svg { margin-left: auto; color: var(--brand-strong); }
+.nav-heading select, .nav-sheet :is(input[type=search], select) {
+  color: var(--ink); background: white; border: 2px solid var(--line); font: 600 16px/1.25 var(--font-body);
+}
+.nav-modes { display: flex; flex: none; gap: 4px; }
+.nav-sheet .nav-modes :is(a,button) {
+  flex: 1; font-size: 14px; background: #f7f5f0; padding: 5px 6px; text-align: center;
+}
+.nav-sheet .nav-modes .active { background: var(--brand-soft); box-shadow: inset 0 0 0 2px var(--brand); }
+.nav-label, .nav-sheet label { display: block; font: 800 14px/1.4 var(--font-body); margin: 12px 6px 4px; }
+.nav-sheet label :is(input[type=search],select) { display: block; width: 100%; min-width: 0; margin-top: 4px; cursor: auto; }
+.nav-sheet form { display: flex; flex-direction: column; min-height: 0; }
+.nav-sheet .nav-actions { display: flex; gap: 12px; padding-top: 12px; }
+.nav-sheet .nav-actions button[type=submit] { flex: 1; background: var(--brand); color: white; box-shadow: var(--edge-brand); }
+.nav-sheet button[aria-pressed=true] { background: var(--brand-soft); color: var(--brand-strong); }
+.nav-outline { display: flex; flex-flow: column; min-height: 0; margin-bottom: 10px; }
+.nav-spinner { display: flex; align-items: center; padding: 2px; border-radius: 14px; background: var(--paper); margin: 4px 0; }
+.nav-spinner [data-drag] { flex: 1; padding: 5px 2px; min-height: 52px; text-align: center; color: var(--ink); font-size: 16px; }
+:is(.nav-bar, .nav-sheet) [data-drag] { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+@media (max-width: 900px) {
+  .nav-bar { gap: 4px; padding-inline: 8px; }
+  .nav-bar .nav-symbol { display: none; }
+  .nav-bar .nav-brand { margin-right: 0; }
+  .nav-bar kbd { display: none; }
+}
+@media screen and (max-width: 760px) {
+  header.p2n-top.has-navigation {
+    height: 0; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  header.has-navigation + main:is(.p2n-page, .p2n-page-frame) { padding-top: 12px; }
+  body:has(.nav-bar) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  html:has(.nav-bar) { scroll-padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .nav-bar {
+    position: fixed; bottom: 0; left: 0; height: calc(60px + var(--nav-inset));
+    padding: 6px max(5px, env(safe-area-inset-right)) var(--nav-inset) max(5px, env(safe-area-inset-left)); gap: 3px;
+    box-shadow: 0 -3px 18px rgb(23 33 43 / 5%), inset 0 1px var(--line); background: white;
+  }
+  .nav-bar .nav-brand, .nav-bar [data-nav=books], .nav-bar .nav-down, .nav-slot { display: none; }
+  .nav-bar [data-nav=search], .nav-bar [data-nav=browse] :is(small,.nav-up) { display: flex; }
+  .nav-bar [data-nav=browse] .nav-symbol { display: grid; width: 30px; height: 30px; border-radius: 10px; }
+  /* Include the visible grips in the pull targets, not just the labels below them. */
+  .nav-bar [data-nav=browse] { flex: 1; align-self: stretch; gap: 6px; text-align: left; margin-top: -6px; padding: 8px 2px 2px; }
+  .nav-sheet > .nav-heading[data-drag] { margin-top: -14px; padding-top: 14px; }
+  .nav-bar::before, .nav-sheet:not([data-panel=search])::before {
+    content: ''; position: absolute; top: 5px; left: calc(50% - 20px); width: 40px; height: 4px;
+    background: #d2cec4; border-radius: 8px; pointer-events: none;
+  }
+  dialog.nav-sheet[open] {
+    inset: auto 0 0; width: 100%; max-width: none; max-height: min(94dvh, 580px);
+    border: 0; border-radius: 24px 24px 0 0; padding: 14px 14px calc(16px + var(--nav-inset));
+  }
+  dialog.nav-sheet:is([data-panel=books], [data-panel=filters]) { max-height: min(94dvh, 660px); }
+  dialog.nav-sheet[data-panel=search] { inset: 0; border-radius: 0; height: 100dvh; max-height: 100dvh; padding-top: max(12px, env(safe-area-inset-top)); }
+  .nav-finder { display: flex; flex-direction: column; min-height: 0; }
+  .nav-popup { position: static; padding: 8px 0 0; box-shadow: none; border: 0; width: auto; border-radius: 0; }
+  .nav-field kbd { display: none; }
+  .nav-sheet[data-panel=browse] .nav-scroll { min-height: 54px; }
+  .nav-outline { overflow: auto; overscroll-behavior: contain; }
+  .nav-spinner { flex: none; }
+}
+@media screen and (max-width: 620px) {
+  /* Put the existing topic fan in the dock's last slot, not on top of Search. */
+  body:has(.topic-wheel) .nav-bar { padding-right: calc(52px + env(safe-area-inset-right)); }
+  body:has(.nav-bar) .p2n-page-frame .topic-wheel { z-index: 31; bottom: calc(6px + env(safe-area-inset-bottom)); right: env(safe-area-inset-right); }
+}
+@media (max-width: 360px) {
+  .nav-sheet .nav-modes :is(a,button) { padding-inline: 3px; font-size: 13px; }
+  .nav-heading { gap: 2px; }
+  .nav-finder .nav-heading :is(button,select) { padding-inline: 6px; }
+  .nav-bar [data-nav=browse] .nav-symbol { display: none; }
+}
+.nav-sheet fieldset { min-width: 0; margin: 0; border: 0; padding: 0; }
+.nav-sheet legend { padding-top: 12px; }
+.nav-sheet label.nav-row { display: flex; align-items: center; margin: 0; cursor: pointer; font: 600 15px/1.3 var(--font-display); }
+.nav-sheet label.nav-row:has(:checked), .nav-sheet label.nav-row:hover { color: var(--brand-strong); background: var(--brand-soft); }
+.nav-sheet input[type=radio] { flex: none; min-width: 0; min-height: 0; width: 18px; height: 18px; padding: 0; accent-color: var(--brand); }
+.nav-finder .nav-heading :is([aria-pressed=true], .active) { color: var(--brand-strong); background: var(--brand-soft); }

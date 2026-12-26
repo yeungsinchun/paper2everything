@@ -58,14 +58,17 @@ for (const page of ['qb/', 'book5/ch03-nuclear-energy/27-1.html']) {
     const toggle = host.querySelector('.question-notes-toggle');
     toggle.focus();
     toggle.scrollIntoView({ block: 'end', behavior: 'instant' });
-    if (Math.abs(toggle.getBoundingClientRect().bottom - innerHeight) > 1) {
-      throw new Error('Explain is not at the bottom of the mobile viewport');
+    // The phone dock reserves the last strip of the viewport for navigation.
+    const dock = document.querySelector('.nav-bar')?.getBoundingClientRect();
+    const edge = innerHeight - parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom);
+    if (!dock || edge > dock.top || Math.abs(toggle.getBoundingClientRect().bottom - edge) > 1) {
+      throw new Error('Explain must reach the bottom of the reading area without hiding behind the dock');
     }
     toggle.click();
     const dismiss = host.querySelector('.question-notes-close');
     function checkVisibleFocus() {
       const rect = dismiss.getBoundingClientRect();
-      if (document.activeElement !== dismiss || rect.top < 0 || rect.bottom > innerHeight ||
+      if (document.activeElement !== dismiss || rect.top < 0 || rect.bottom > dock.top ||
           rect.left < 0 || rect.right > innerWidth ||
           document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2) !== dismiss) {
         throw new Error('Opening notes did not visibly focus Close notes');
