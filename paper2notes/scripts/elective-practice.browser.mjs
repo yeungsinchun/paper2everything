@@ -166,7 +166,7 @@ try {
   await page.open(base + 'qb/index.html?dse-topic=E02#dse');
   await page.wait('#dse-grid .qb-card');
   assert(await page.eval(() => document.getElementById('dse-topic').value) === 'E02', 'Paper 2 URL filter');
-  const bank = await page.eval(async () => {
+  const bank = JSON.parse(await page.eval(async () => {
     const select = (id, value) => {
       const field = document.getElementById(id);
       field.value = value;
@@ -240,8 +240,10 @@ try {
     const counts = document.querySelector('#sel-split').textContent;
     const overflow = document.documentElement.scrollWidth > innerWidth + 1;
     document.getElementById('clear-selection').click();
-    return { dseAll, dseMC, dseLQ, fullSize, schemeWorks, dseNotes, counts, overflow };
-  });
+    // The AXI bridge can split a multi-byte character across chunks of a large result, so send ASCII.
+    return JSON.stringify({ dseAll, dseMC, dseLQ, fullSize, schemeWorks, dseNotes, counts, overflow })
+      .replace(/[^\x00-\x7f]/g, char => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`);
+  }));
   assert(bank.dseAll === 576 && bank.dseMC === 512 && bank.dseLQ === 64, 'Paper 2 filter counts');
   for (const item of catalog.dse) {
     const card = bank.dseNotes.find(n => n.id === item.id);
