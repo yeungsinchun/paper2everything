@@ -224,15 +224,15 @@ The route-level tests cover all 247 published book routes.
 Edit `practice.html` for the shared [Practice by category](../../README.md#practice-by-category) view at `notes/qb/book1.html` through `notes/qb/book9.html`.
 The compiler resolves `{{book}}`, `{{label}}`, `{{icon}}`, `{{practiceBooks}}` and `{{bankLinks}}` in this file.
 `{{practiceBooks}}` groups the numbered book destinations into Core and Electives and marks the current book.
-`{{bankLinks}}` scopes the bank to the book, with separate past-paper and reviewed publisher counts for electives.
+`{{bankLinks}}` scopes the bank to the book, with separate past-paper and publisher counts for electives.
 Existing overview bookmarks ending in `#practice` redirect to the matching page and retain `?source=qb`.
 Only the nine Question Bank category pages load `css/book-practice.css` and `js/book-practice.mjs`.
-The bank and practice share `css/question-browser.css` and `js/book-practice-controls.mjs` for filters and paging.
+The bank and practice share `css/question-browser.css` and `js/book-practice-controls.mjs` for filters, paging and trimming publisher scans to their `practice_rows`.
 The path navigation, lesson decks and `/qb/` selection controls stay independent.
 
 [`book-practice-data.mjs`](../notes/js/book-practice-data.mjs) defines the category and source labels and the `BOOK_PRACTICE` mapping.
 It maps publisher labels and DSE sections independently. Publisher labels E1–E4 do not identify DSE sections.
-Use the publisher bank key for each short chapter title. A publisher chapter can cover several lessons or use a different chapter number.
+Its `chapterTitles` names each publisher chapter in the bank’s chapter list and on practice cards, without a book number. A publisher chapter can cover several lessons or use a different chapter number.
 DSE questions appear once per relevant book, including books matching a secondary topic.
 Books 6–9 retain their Paper 2 links and separate [elective lesson quizzes](../../docs/elective-exam-practice.md).
 The category browser does not import those quizzes or their publisher images.
@@ -253,6 +253,8 @@ The nginx configuration serves `.mjs` files as JavaScript.
 Run `node --test paper2notes/scripts/book-practice.test.mjs paper2notes/scripts/build-books.test.mjs paper2notes/scripts/chapter-presentation.test.mjs`.
 Run `node --test --test-name-pattern='nginx serves both practice modules' paper2notes/scripts/public-crops.test.mjs` for module delivery.
 The tests check source identity, book mappings, published paths, filters and lesson preservation.
+
+Run `chrome-devtools-axi run < paper2notes/scripts/question-bank.browser.mjs` at both viewport sizes, as below, to check the question bank’s totals, chapter list, paging and publisher scans for all nine books.
 
 For answer labels, [serve the notes locally with the approved images](../../docs/public-crops-gcs.md#local-developer-preview).
 Run these commands from the repository root to check the question bank and Book 1:

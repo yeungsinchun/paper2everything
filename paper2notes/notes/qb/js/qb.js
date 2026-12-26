@@ -1,5 +1,5 @@
-import { BOOK_PRACTICE, CATEGORIES, bankScope, levelName, paperName } from '../../js/book-practice-data.mjs';
-import { element, button, filterChips, pager } from '../../js/book-practice-controls.mjs';
+import { BOOK_PRACTICE, CATEGORIES, bankScope, chapterTitles, levelName, paperName, publisherCatalog } from '../../js/book-practice-data.mjs';
+import { element, button, filterChips, pager, publisherScan } from '../../js/book-practice-controls.mjs';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -12,12 +12,12 @@ const selectionKey = 'paper2notes:bank-selection';
 let questionNotes;
 
 async function fetchJSON(file) {
-  const response = await fetch(`data/${file}.json`);
+  const response = await fetch(`${file}.json`);
   if (!response.ok) throw new Error(`${file}: ${response.status}`);
   return response.json();
 }
 
-function setupScope(hasPublisher) {
+function setupScope() {
   const scope = $('qb-book');
   for (const id of Object.keys(BOOK_PRACTICE)) scope.add(new Option(`Book ${id.slice(4)}`, id));
   scope.value = book;
@@ -38,18 +38,14 @@ function setupScope(hasPublisher) {
     const target = new URL(location.pathname, location.origin);
     if (scope.value) target.searchParams.set('book', scope.value);
     else if (book) target.searchParams.set('from', book);
-    target.hash = location.hash === '#qb' && (!scope.value || Number(scope.value.slice(4)) >= 5) ? 'qb' : 'dse';
+    target.hash = $('qb').hidden ? 'dse' : 'qb';
     location.assign(target);
   });
   const tabs = document.querySelectorAll('.qb-tabs a');
-  if (!hasPublisher) {
-    tabs[1].href = `${book}.html?source=qb`;
-    tabs[1].textContent = 'Publisher index →';
-  }
   function showSource() {
     const target = $(location.hash.slice(1));
-    const publisher = hasPublisher && ($('qb').contains(target) ||
-      (!location.hash && query.has('qb-topic') && !query.has('dse-topic')));
+    const publisher = $('qb').contains(target) ||
+      (!location.hash && query.has('qb-topic') && !query.has('dse-topic'));
     $('dse').hidden = publisher;
     $('qb').hidden = !publisher;
     for (const tab of tabs) {
@@ -118,7 +114,7 @@ function scanLink(path, text) {
 }
 function details(it, source, lessons) {
   if (!it.routes) {
-    const image = source === 'qb' ? it.images?.stem?.[0] : it.hasCrop && it.image;
+    const image = source === 'qb' ? it.image && `../${it.image}` : it.hasCrop && it.image;
     return figure(image, `${it.id} question`);
   }
   const links = it.routes.map(route => `<a href="../${esc(route)}">${esc(lessons[route])}</a>`);
@@ -177,6 +173,21 @@ function row({ it, title, topic }, source, lessons) {
     expand(false);
     open.focus();
   });
+  // Reviewed elective scans are already cropped; every other publisher scan needs its tag lines cut.
+  if (source === 'qb' && !it.routes && it.image) {
+    const link = card.querySelector('.qb-fig a'), img = link.firstChild;
+    link.removeAttribute('href');
+    img.style.visibility = 'hidden';
+    img.addEventListener('load', () => {
+      const scan = publisherScan(img, it.rows);
+      if (!scan) {
+        link.parentElement.replaceWith(element('div', 'qb-fig-miss', 'Question image unavailable.'));
+        return;
+      }
+      img.replaceWith(scan);
+      scan.toBlob(blob => { link.href = URL.createObjectURL(blob); });
+    });
+  }
   card.addEventListener('error', event => {
     if (event.target.matches('.qb-fig img')) {
       event.target.closest('.qb-fig').replaceWith(element('div', 'qb-fig-miss', `Image unavailable: ${event.target.alt}.`));
@@ -196,10 +207,10 @@ function setupStore(source, items, topics, lessons) {
   const chapter = route => route.slice(0, route.lastIndexOf('/'));
   const rows = items.map(it => {
     const chapters = [...new Set(it.routes?.map(chapter))];
-    const keys = source === 'qb' ? (it.routes ? chapters : [it.bank]) :
+    const keys = source === 'qb' ? [it.bank, ...chapters] :
       it.elective ? [it.elective, it.topic, ...chapters] : it.sections.map(String);
     const title = source === 'qb' ? it.id : it.elective ? `${it.year} · ${it.label}` : `${it.year.toUpperCase()} Q${it.question}`;
-    const label = it.elective ? topics[it.topic] : keys.map(key => topics[key]).join(' + ') || 'Unsorted';
+    const label = source === 'qb' ? topics[it.bank] : it.elective ? topics[it.topic] : keys.map(key => topics[key]).join(' + ') || 'Unsorted';
     const text = [`${source}:${it.id}`, `${source}-${it.type}-${it.id}`, it.canonical_id, it.elective, it.placement,
       title, it.question ?? it.number, it.type, CATEGORIES[it.type],
       label, ...keys, ...keys.map(key => topics[key]), it.reason, it.note, it.statementPreview, it.performance,
@@ -255,19 +266,25 @@ function setupStore(source, items, topics, lessons) {
 }
 
 async function init() {
-  const [mc, lq, sections, publisher, banks, elective] = await Promise.all(
-    ['dse_mc', 'dse_lq', 'dse_sections', 'qb_book5', 'qb_banks', 'electives'].map(fetchJSON));
-  const catalog = { dse: [...mc.items, ...lq.items, ...elective.dse], qb: [...publisher.items, ...elective.qb] };
+  const [mc, lq, sections, book5, index, elective, images] = await Promise.all(
+    ['data/dse_mc', 'data/dse_lq', 'data/dse_sections', 'data/qb_book5', 'data/qb_full_index', 'data/electives', '../js/practice-images'].map(fetchJSON));
+  const catalog = {
+    dse: [...mc.items, ...lq.items, ...elective.dse],
+    qb: publisherCatalog({ index, images, book5, reviewed: elective.qb }),
+  };
   const scoped = book ? bankScope(catalog, book) : catalog;
   const year = value => ({ pp: 9997, sap: 9998, Sample: 9999 })[value] ?? Number(value);
   scoped.dse.sort((a, b) => year(a.year) - year(b.year) || (a.question ?? a.number) - (b.question ?? b.number));
   scoped.qb.sort((a, b) => a.id.localeCompare(b.id));
   const dseTopics = Object.fromEntries(sections.sections.map(s => [s.number, s.name]));
-  const bankNames = Object.fromEntries(banks.banks.map(b => [b.bank, b.sectionName]));
+  // Lesson chapters split differently from publisher chapters, so a lesson's reviewed set is
+  // offered only when a chapter page links to it.
+  const lesson = query.get('qb-topic');
+  const lessonSet = Object.hasOwn(elective.qbTopics, lesson) ? { [lesson]: `${elective.qbTopics[lesson]} · lesson set` } : {};
   setupSelection(catalog);
   setupStore('dse', scoped.dse, { ...dseTopics, ...elective.filters, ...elective.qbTopics }, elective.lessonLabels);
-  if (scoped.qb.length) setupStore('qb', scoped.qb, { ...bankNames, ...elective.qbTopics }, elective.lessonLabels);
-  setupScope(scoped.qb.length > 0);
+  setupStore('qb', scoped.qb, { ...chapterTitles, ...lessonSet }, elective.lessonLabels);
+  setupScope();
   $('qb-status').hidden = true;
 }
 

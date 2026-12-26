@@ -13,7 +13,7 @@ export const BOOK_PRACTICE = Object.freeze({
 
 // Publisher chapters do not follow the lesson numbers: e.g. optics comes first
 // in 3A, and E101 spans both the scale and the models of the universe.
-const chapterTitles = {
+export const chapterTitles = {
   QB_101: 'Temperature and thermometers', QB_102: 'Heat transfer and internal energy',
   QB_103: 'Heat capacity', QB_104: 'Changes of state', QB_105: 'Gases and kinetic theory',
   QB_201: 'Distance and displacement', QB_202: 'Velocity and acceleration',
@@ -36,11 +36,19 @@ const chapterTitles = {
 };
 export const levelName = level => ({ easy: 'Easy', avg: 'Average', dif: 'Hard' })[level];
 
+// The full index owns publisher identity. Book 5 text and reviewed elective scans only add detail.
+export function publisherCatalog({ index, images, book5, reviewed }) {
+  const extra = new Map([...book5.items, ...reviewed].map(item => [item.id, item]));
+  return index.items.map(item => ({
+    ...extra.get(item.id), ...item, image: images.qb[item.id], rows: images.qbRows[item.id],
+  }));
+}
+
 export function bankScope(catalog, book) {
   const { sections, elective, labels } = BOOK_PRACTICE[book];
   return {
     dse: catalog.dse.filter(item => elective ? item.elective === elective : item.sections?.some(s => sections.includes(s))),
-    qb: catalog.qb.filter(item => item.routes ? item.routes.some(route => route.startsWith(`${book}/`)) : labels.includes(item.book)),
+    qb: catalog.qb.filter(item => labels.includes(item.book)),
   };
 }
 

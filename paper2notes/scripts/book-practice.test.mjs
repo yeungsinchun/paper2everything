@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { loadManifest } from './build/fetch-public-crops.mjs';
 import { loadStore, loadedKeyStores } from './checks/quiz-store-audit.mjs';
-import { BOOK_PRACTICE, CATEGORIES, SOURCE_NAMES, practiceRecords, recordsForBook, bankScope, filterRecords, interleaveSources } from '../notes/js/book-practice-data.mjs';
+import { BOOK_PRACTICE, CATEGORIES, SOURCE_NAMES, practiceRecords, recordsForBook, bankScope, publisherCatalog, chapterTitles, filterRecords, interleaveSources } from '../notes/js/book-practice-data.mjs';
 import { loadPages, loadLayout, renderPage, notesDir, practiceImages } from './build-books.mjs';
 
 const data = name => JSON.parse(readFileSync(new URL(`../notes/qb/data/${name}.json`, import.meta.url), 'utf8'));
@@ -44,10 +44,21 @@ test('every bank maps once, including split waves/optics and all four electives'
   assert.throws(() => recordsForBook(records, 'book10'), /Unknown/);
 });
 
-test('the scoped bank includes every relevant paper and only publisher sets published for the chosen book', () => {
+// Captain's ask, 2026-12: the bank's Publisher sets tab must not leave out any book's questions.
+test('the bank lists every publisher question once, in its own book, with reviewed detail and withheld scans kept', () => {
   const electives = data('electives');
-  const published = data('qb_book5').items;
-  const catalog = { dse: [...corpus.mc.items, ...corpus.lq.items, ...electives.dse], qb: [...published, ...electives.qb] };
+  const qb = publisherCatalog({ index: corpus.index, images, book5: data('qb_book5'), reviewed: electives.qb });
+  const catalog = { dse: [...corpus.mc.items, ...corpus.lq.items, ...electives.dse], qb };
+  assert.equal(new Set(qb.map(q => q.id)).size, 3847);
+  assert.equal(catalog.dse.length, 1319);
+  assert.deepEqual(qb.filter(q => !q.image).map(q => q.id).sort(), ['PHY11023109', 'PHY12031101', 'PHY12103109', 'PHY15013104']);
+  assert.ok(qb.every(q => !q.image || q.rows.length), 'unmasked scan');
+  for (const q of electives.qb) {
+    const { routes, stem, answer, notices, supplement } = qb.find(row => row.id === q.id);
+    assert.deepEqual({ routes, stem, answer, notices, supplement },
+      { routes: q.routes, stem: q.stem, answer: q.answer, notices: q.notices, supplement: q.supplement }, q.id);
+  }
+  const totals = { book1: 410, book2: 873, book3: 705, book4: 762, book5: 246, book6: 207, book7: 249, book8: 207, book9: 188 };
   const { navigation, books } = loadLayout();
   for (const [book, mapping] of Object.entries(BOOK_PRACTICE)) {
     assert.equal(mapping.title, navigation.find(node => node.id === book).title);
@@ -56,8 +67,19 @@ test('the scoped bank includes every relevant paper and only publisher sets publ
     const expected = mapping.sections.length ? ids(recordsForBook(records, book), 'dse') :
       electives.dse.filter(q => q.section === { book6: 'A', book7: 'B', book8: 'C', book9: 'D' }[book]).map(q => q.id);
     assert.deepEqual(scoped.dse.map(q => q.id), expected, book);
-    const reviewed = electives.qb.filter(q => q.id.startsWith(`PHY1${book.slice(4)}`));
-    assert.deepEqual(scoped.qb, book === 'book5' ? published : reviewed, book);
+    assert.equal(scoped.qb.length, totals[book], book);
+    assert.ok(scoped.qb.every(q => q.id.startsWith(`PHY1${book.slice(4)}`)), book);
+  }
+});
+
+// Captain's ask, 2026-12: dropdown entries must not carry a book number in some books and not others.
+test('chapter dropdown labels carry no book number and stay distinct', () => {
+  const { qbTopics, filters } = data('electives');
+  assert.deepEqual(Object.keys(chapterTitles).sort(), data('qb_banks').banks.map(b => b.bank).sort());
+  const past = [...data('dse_sections').sections.map(s => s.name), ...Object.values(filters), ...Object.values(qbTopics)];
+  for (const labels of [Object.values(chapterTitles), past]) {
+    assert.equal(new Set(labels).size, labels.length);
+    for (const label of labels) assert.doesNotMatch(label, /book\s*\d|\bch\.|QB_/i);
   }
 });
 

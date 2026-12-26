@@ -50,8 +50,7 @@ export function loadElectivePractice(dir, navigation, metadataDir = resolvePaper
       typeof record.mcKeys !== 'string' || !/^[A-D]{8}$/.test(record.mcKeys);
   })) throw new Error('Only reviewed Section B MC keys for 2012–2025 may be published');
   const chapters = navigation.filter(node => node.kind === 'chapter' && /^book[6-9]$/.test(node.parent));
-  const qbTopics = Object.fromEntries(chapters.map(({ id, parent, label, title }) =>
-    [id, `Book ${parent.slice(4)} · ${label} ${title}`]));
+  const qbTopics = Object.fromEntries(chapters.map(({ id, title }) => [id, title]));
   const lessonLabels = {};
   const byRoute = new Map();
   const routesById = new Map(Object.keys(manifest.items).map(id => [id, []]));

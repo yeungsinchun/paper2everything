@@ -187,11 +187,11 @@ test('bank filters follow all 14 elective chapters and navigation title edits', 
   const chapters = navigation.filter(n => n.kind === 'chapter' && /^book[6-9]$/.test(n.parent));
   assert.equal(chapters.length, 14);
   assert.deepEqual(Object.keys(catalog.qbTopics), chapters.map(n => n.id));
-  for (const chapter of chapters) assert.ok(catalog.qbTopics[chapter.id].endsWith(`${chapter.label} ${chapter.title}`));
+  for (const chapter of chapters) assert.equal(catalog.qbTopics[chapter.id], chapter.title);
   const first = chapters[0];
   const renamed = navigation.map(n => n === first ? { ...n, title: 'Changed chapter' } : n);
   const changed = loadElectivePractice(practice, renamed);
-  assert.equal(changed.catalog.qbTopics[first.id], 'Book 6 · Ch.1 Changed chapter');
+  assert.equal(changed.catalog.qbTopics[first.id], 'Changed chapter');
 });
 
 test('navigation controls bank link labels and both practice titles without changing lesson routes', () => {

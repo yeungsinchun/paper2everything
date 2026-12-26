@@ -15,7 +15,7 @@ Each category shows its total and image coverage. Choose a type, then use **Filt
 Books 1–5 mix publisher and DSE questions. Choose a DSE topic or paper to see only DSE questions.
 Every book shows approved publisher question scans for the publisher banks in the public manifest. Each publisher card with an available answer scan has **Check answer**.
 Four publisher questions stay unavailable: Book 5 `PHY15013104` has no catalog crop, Book 1 `PHY11023109` has an unreadable overlapping scan, and Book 2 `PHY12031101` and `PHY12103109` have source diagrams missing labels. The public manifest records the latter three under `excluded_inventory.incomplete_qb_crops`.
-Books 6–9 show publisher practice separately from **Paper 2**, **Reviewed sets** and the [elective lesson quizzes](docs/elective-exam-practice.md).
+In Books 6–9, **Paper 2** and **Publisher sets** open the question bank for that book. Lessons also have [elective lesson quizzes](docs/elective-exam-practice.md).
 
 Search matches every whole word you enter across category, source, chapter, paper, question number and topic labels.
 It ignores case and treats punctuation as word breaks. It does not guess spellings or match partial words.
@@ -91,12 +91,13 @@ python3 -m http.server --directory paper2notes/notes 8000
 # http://localhost:8000/book5/ch01-radiation-and-radioactivity/
 ```
 
+The question bank lists every past-paper and publisher question. Choose a book to narrow both tabs.
 Open [the question bank](http://localhost:8000/qb/#qb) and search **Publisher sets** for `PHY15033101`.
 Choose **Open**, then **Explain with notes** to read the linked definition without leaving the question.
 Use **Select** across sources or books in the same tab. **Copy IDs** copies one prefixed ID per line; **Clear** removes the selection.
 
 **Practice an elective (Books 6–9).** Open a chapter and choose **Paper 2 questions** or **Question-bank sets**.
-Both links filter the question bank to that chapter.
+The first filters past papers to that chapter. The second opens the chapter’s reviewed publisher questions; choose **All chapters** for every publisher question.
 In a lesson, use **Prev** and **Next** under **Multiple Choice** or **Long questions**.
 Choose an option to check your answer. Without a verified key, the quiz keeps your choice without grading it.
 Use **Show answer** for publisher long questions.
