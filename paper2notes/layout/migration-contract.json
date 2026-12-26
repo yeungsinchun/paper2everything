@@ -1502,7 +1502,7 @@
     },
     "book2/ch02-velocity-and-acceleration/summary.html": {
       "type": "summary",
-      "contentSha256": "36229535f617dd22e92d9baa7335074801c75f46394e4dcd9feedc2b28f3d2e8",
+      "contentSha256": "f03368318d1cf508078bad117089eaa8ffd60d5de5d96ea39a1b07e93c108415",
       "ids": [
         "ch2-summary-goals",
         "ch2-formulas",
@@ -1525,7 +1525,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "dcdd00df5cef2a87e6e475b16fbb4929f220ae86d8eeae51e5cc009081978487",
+      "normalizedContentSha256": "77c09de863ac5af1168a13fac632e346e858b8ee1fcb7ab6e05ab43f5e8163c1",
       "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -2669,7 +2669,7 @@
     },
     "book2/ch08-projectile-motion/summary.html": {
       "type": "summary",
-      "contentSha256": "2a934232048724d88efaf939c4f0948cd3c33ce6d7682daa0836dad14c5244df",
+      "contentSha256": "50ac563854dc40fb5860133fa6b75ac4bffc01d6edf556c9c4d64c192d639de5",
       "ids": [
         "ch8-summary-goals",
         "ch8-formulas",
@@ -2693,7 +2693,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "41ecde9f7c087a6fce178895c3e99907ce2ed629e8e427cc1a2721acd4e831c9",
+      "normalizedContentSha256": "503aa330b5a9f8819c80ca85cf09ac1e8963d934c9e0545e38fca85b895d8f20",
       "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -3040,7 +3040,7 @@
     },
     "book2/ch10-gravitation/summary.html": {
       "type": "summary",
-      "contentSha256": "2c511e4b03efe2ff418affbb918ab4c782a1ee30dda3b7efd1cfc1aa1e5d0ecc",
+      "contentSha256": "928a33442e3232fd810986c0d103516b4a8943734f589f0d91facf07b44cdd86",
       "ids": [
         "ch10-summary-goals",
         "ch10-formulas",
@@ -3063,7 +3063,7 @@
         "../../js/checks.js"
       ],
       "scriptsSha256": "c42ee060b0e194465dcee0b42a88fa9c75e2f1a33f6f984938e829bedb939c1b",
-      "normalizedContentSha256": "cb1f54880059a34d89feba091244fe96705e3d4e6e8b60e040f4f2927f220eb7",
+      "normalizedContentSha256": "148022a1c1cc2ff4e7b3c6c89b242f623938a06b7b0aa6dd05bc620cb9334728",
       "normalizedScriptsSha256": "584db2a49c500f60cbb4db43b75c8e63ebded5c92ec1ceb10664b0ce5743338e",
       "stylesheets": [
         "../../css/p2n-shell.css",
