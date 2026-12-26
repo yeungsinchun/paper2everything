@@ -1,6 +1,6 @@
 {
   "bank": "QB_E302",
-  "generated_at": "2026-09-29T19:13:00Z",
+  "generated_at": "2026-12-26T13:06:01Z",
   "tool_versions": {
     "pymupdf": "1.28.2",
     "tesseract": "tesseract 5.5.3",
@@ -673,7 +673,7 @@
       "warnings": []
     },
     {
-      "schema": "paper2db.qb-item.v1",
+      "schema": "paper2db.qb-item.v2",
       "id": "PHY18023106",
       "bank": "QB_E302",
       "book": "E3",
@@ -683,6 +683,13 @@
       "level": "dif",
       "part": "core",
       "marks": 10,
+      "scope": "out-of-scope",
+      "source_manifest": {
+        "file": "QB_E302/E3_ch02_LQ_e.docx",
+        "sha256": "9037304c9a881a6896c3ceded0c91d63ff8af4a8fdc4596c1bc4e3c3de3a22cf",
+        "manifest": "metadata/qb/source-manifest.json",
+        "manifest_sha256": "9a828158682e614feff9c45ce4bf46577788dadd6dc71be6ba823a05e1741efa"
+      },
       "stem": {
         "text": "→→\tA student does an experiment to study the relationship between the illuminance on a surface due to a point source of light and the orientation of the surface. She uses a light meter with a flat receptor to measure illuminance. The receptor is fixed at a position 1.2 m vertically below a light bulb. The light bulb is the only light source in the room.\n[fig:15]light bulb\nreceptor\nθ\n1.2 m\n[fig:16]light bulb\nreceptor\nθ\n1.2 m\n\n\tShe varies the angle θ between the receptor and the horizontal. The corresponding illuminance E is measured. The table below shows the results.\nθ\n0°\n15°\n30°\n45°\n60°\n75°\nE / lx\n95\n89\n82\n66\n53\n32\n\tAssume that the receptor is very small and the bulb can be regarded as a point source.\n\t(a)\tWhat is the physical meaning of the illuminance on a surface?\t(1 mark)\n\t(b)\tPlot a straight-line graph relating E and θ.\t(3 marks)\n\t(c)\tEstimate the luminous flux of the light bulb from the graph in (b).\t(3 marks)\n\t(d)\tDoes the straight line in (b) passes through the origin? Explain briefly.\t(2 marks)\n\t(e)\tSuggest one way to improve the accuracy of this experiment.\t(1 mark)",
         "ocr": "",
@@ -790,21 +797,18 @@
           "sha256": "9037304c9a881a6896c3ceded0c91d63ff8af4a8fdc4596c1bc4e3c3de3a22cf",
           "pdf": "qb-pdf/QB_E302/E3_ch02_LQ_e.pdf",
           "pages": [
-            6,
             7
           ],
           "bbox_pt": [
             51.150001525878906,
-            497.3497619628906,
+            71.9997787475586,
             156.4929962158203,
-            509.5267639160156
+            84.1767807006836
           ],
           "origin": "libreoffice"
         }
       ],
-      "warnings": [
-        "crop_multi_page"
-      ]
+      "warnings": []
     },
     {
       "schema": "paper2db.qb-item.v1",

@@ -385,7 +385,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
         const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
         const publisherPaths = new Map(publisherAssets.map(a => [`${a.id}:${a.role}`, a.notes_path]));
         for (const q of catalog.qb) {
-          for (const [role, path] of [['stem', q.stem], ['answer', q.answer], ['supplement', q.supplement?.path]]) {
+          for (const [role, path] of [['stem', q.stem], ['answer', q.answer]]) {
             if (path === undefined && role !== 'stem') continue;
             const key = `${q.id}:${role}`;
             if (!publisherPaths.has(key) || publisherPaths.get(key) !== path) errors.push(`Unexpected publisher image for ${key}`);
@@ -502,7 +502,8 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
   const coverage = manifest.storage_coverage;
   if (coverage) {
     const publicUnique = new Set([...objects.keys(), ...electiveAssets.map(a => a.sha256), ...publisherAssets.map(a => a.sha256)]).size;
-    const superseded = manifest.excluded_inventory?.superseded_paper2?.unique_objects ?? 0;
+    const superseded = ['superseded_paper2', 'superseded_elective_publisher']
+      .reduce((sum, key) => sum + (manifest.excluded_inventory?.[key]?.unique_objects ?? 0), 0);
     const storageOnly = plannedStoredObjects - electiveAssets.length + superseded;
     const stagingOnly = manifest.excluded_inventory?.unpublished_qb_staging?.staging_only_unique_hashes;
     if (coverage.public_website_build_unique_objects !== publicUnique) {

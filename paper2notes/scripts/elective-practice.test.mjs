@@ -46,7 +46,6 @@ test('all reviewed QB scans, keys and warnings retain their source and only thei
       assert.equal(digests[`qb/${source.images[kind][0]}`], image.sourceSha256);
       assert.equal(published.get(q[kind]), image.sha256);
     }
-    if (row.supplement) assert.equal(published.get(q.supplement.path), row.supplement.sha256);
   }
 });
 

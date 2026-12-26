@@ -82,7 +82,6 @@ export function loadElectivePractice(dir, navigation, metadataDir = resolvePaper
     return { id, type: item.type, marks: item.marks, routes, stem: item.images.stem.published,
       ...(item.images.answer && { answer: item.images.answer.published }),
       ...(item.notices && { notices: item.notices }),
-      ...(item.supplement && { supplement: { path: item.supplement.path } }),
     };
   });
   const dse = [], filters = {};
@@ -142,7 +141,7 @@ function qbScan(path, caption, root, openLabel, lazy) {
 }
 
 function qbSlide(item, root, index, guidance) {
-  const { id, type, marks, key, images, notices, incomplete, supplement } = item;
+  const { id, type, marks, key, images, notices, incomplete } = item;
   const number = index + 1, slideId = `qb-${type}-${id}`;
   const caption = `Question bank · ${type.toUpperCase()} ${number} · ${marks} marks`;
   const hint = guidance ? `\n        <p data-practice-guidance>${escape(guidance)}</p>` : '';
@@ -150,7 +149,7 @@ function qbSlide(item, root, index, guidance) {
   const answer = type === 'lq' ? `
         <details class="worked" id="${escape(slideId)}-answer">
           <summary>Show answer</summary>
-          <div class="worked-body">${qbScan(images.answer.published, `Marking scheme for long question ${number}`, root, 'Open marking scheme at full size', true)}</div>${notices?.answer ? `\n          <p data-practice-answer-notice>${escape(notices.answer)}</p>` : ''}${supplement ? `\n          ${qbScan(supplement.path, supplement.caption, root, '', true)}` : ''}
+          <div class="worked-body">${qbScan(images.answer.published, `Marking scheme for long question ${number}`, root, 'Open marking scheme at full size', true)}</div>${notices?.answer ? `\n          <p data-practice-answer-notice>${escape(notices.answer)}</p>` : ''}
         </details>` : '';
   return `      <article ${slideState(index === 0)} id="${escape(slideId)}"${incomplete ? ' data-practice-incomplete' : ''}${type === 'mc' ? ` data-quiz-answer="${escape(key)}"` : ''}>${hint}${notice}
         ${qbScan(images.stem.published, caption, root, `Open question ${number} at full size`, false)}${answer}

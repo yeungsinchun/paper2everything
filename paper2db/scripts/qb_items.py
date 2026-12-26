@@ -616,11 +616,22 @@ def find_code_anchor(doc, code: str, start_page: int = 0, after: tuple[int, floa
     return None
 
 
+def find_marker(doc, needles: tuple[str, ...], start: tuple[int, float], stop: tuple[int, float] | None):
+    """First (page, rect) of any needle at or after start and before stop."""
+    last_page = len(doc) - 1 if stop is None else stop[0]
+    for pno in range(start[0], last_page + 1):
+        for rect in sorted((r for needle in needles for r in doc[pno].search_for(needle)), key=lambda r: r.y0):
+            if (pno, rect.y0) >= start and (stop is None or (pno, rect.y0) < stop):
+                return pno, rect
+    return None
+
+
 def build_crop(pdf_path: Path, code: str, crop_dir: Path, next_code: str | None = None) -> tuple[Path | None, Path | None, dict]:
     """Crop a PDF to the item's stem and answer regions using text search.
 
-    Uses PyMuPDF to find <code=...> anchors.  Crops from this code's y to
-    next code's y (or page end).  Stem crop stops at -- ans marker.
+    Uses PyMuPDF to find <code=...> anchors.  The stem crop runs from below the
+    item's tag lines to its -- ans marker, the answer crop from below that marker
+    to -- ans end.  A missing marker falls back to the next code or the page end.
     Returns (stem_png, ans_png, info).
     """
     info: dict = {"pages": [], "bbox_pt": None, "warnings": []}
@@ -657,19 +668,13 @@ def build_crop(pdf_path: Path, code: str, crop_dir: Path, next_code: str | None 
             next_rect_page, next_rect = next_anchor
     next_pos = (next_rect_page, next_rect[1]) if next_rect is not None else None
 
-    # Find this item's ans marker: after the anchor and before the next item
-    for pno in range(anchor_page, len(doc) if next_pos is None else next_pos[0] + 1):
-        hits = [r for needle in ("-- ans", "\u2013 ans") for r in doc[pno].search_for(needle)]
-        for r in sorted(hits, key=lambda r: r.y0):
-            if pno == anchor_page and r.y0 < anchor_rect[1]:
-                continue
-            if next_pos is not None and (pno, r.y0) >= next_pos:
-                break
-            ans_rect = (r.x0, r.y0, r.x1, r.y1)
-            ans_page = pno
-            break
-        if ans_rect:
-            break
+    ans = find_marker(doc, ("-- ans", "\u2013 ans"), (anchor_page, anchor_rect[1]), next_pos)
+    if ans is not None:
+        ans_page, ans_rect = ans
+    tags_end = find_marker(doc, ("<content>",), (anchor_page, anchor_rect[1]), (ans_page, ans_rect.y0) if ans else next_pos)
+    # Descenders of the tag line bleed one pixel past its box.
+    stem_page, stem_y = (tags_end[0], tags_end[1].y1 + 1) if tags_end else (anchor_page, anchor_rect[1] - 4)
+    ans_end = find_marker(doc, ("-- ans end", "\u2013 ans end", "<end>"), (ans_page, ans_rect.y1), next_pos) if ans else None
 
     # Determine crop rectangles
     # We crop at 2x scale for readability (144 dpi equivalent)
@@ -685,7 +690,7 @@ def build_crop(pdf_path: Path, code: str, crop_dir: Path, next_code: str | None 
         stem_end_y: float
         if ans_rect is not None:
             stem_end_page = ans_page  # type: ignore
-            stem_end_y = ans_rect[1] - 2  # just above ans marker
+            stem_end_y = ans_rect.y0 - 2  # just above ans marker
         elif next_rect is not None:
             stem_end_page = next_rect_page  # type: ignore
             stem_end_y = next_rect[1] - 2
@@ -694,14 +699,13 @@ def build_crop(pdf_path: Path, code: str, crop_dir: Path, next_code: str | None 
             # Use page height
             stem_end_y = float(doc[stem_end_page].rect.height)
 
-        # Render stem pages: anchor_page .. stem_end_page
-        # For each page, clip to [anchor_y, end_y] and stack vertically
+        # For each page, clip to [stem_y, end_y] and stack vertically
         stem_pixmaps = []
-        for pno in range(anchor_page, stem_end_page + 1):
+        for pno in range(stem_page, stem_end_page + 1):
             page = doc[pno]
             rect = page.rect
-            if pno == anchor_page:
-                clip_y0 = anchor_rect[1] - 4  # slightly above anchor
+            if pno == stem_page:
+                clip_y0 = stem_y
             else:
                 clip_y0 = 0
             if pno == stem_end_page:
@@ -731,9 +735,9 @@ def build_crop(pdf_path: Path, code: str, crop_dir: Path, next_code: str | None 
             stem_png.parent.mkdir(parents=True, exist_ok=True)
             combined.save(stem_png, "PNG")
             stem_result: Path | None = stem_png
-            info["pages"] = list(range(anchor_page + 1, stem_end_page + 2))
+            info["pages"] = list(range(stem_page + 1, stem_end_page + 2))
             info["bbox_pt"] = [anchor_rect[0], anchor_rect[1], anchor_rect[2], anchor_rect[3]]
-            if stem_end_page != anchor_page:
+            if stem_end_page != stem_page:
                 info["warnings"].append("crop_multi_page")
         else:
             stem_result = None
@@ -741,17 +745,22 @@ def build_crop(pdf_path: Path, code: str, crop_dir: Path, next_code: str | None 
         # Answer crop: ans_rect to next_rect or end
         ans_result: Path | None = None
         if ans_rect is not None:
-            ans_end_page = next_rect_page if next_rect is not None else len(doc) - 1
-            ans_end_y = next_rect[1] - 2 if next_rect is not None else float(doc[ans_end_page].rect.height) if ans_end_page is not None else 0
+            if ans_end is not None:
+                ans_end_page, ans_end_y = ans_end[0], ans_end[1].y0 - 4
+            elif next_rect is not None:
+                ans_end_page, ans_end_y = next_rect_page, next_rect[1] - 2
+            else:
+                ans_end_page = len(doc) - 1
+                ans_end_y = float(doc[ans_end_page].rect.height)
             ans_pixmaps = []
-            for pno in range(ans_page, (ans_end_page + 1) if ans_end_page is not None else ans_page + 1):  # type: ignore
+            for pno in range(ans_page, ans_end_page + 1):  # type: ignore
                 page = doc[pno]
                 rect = page.rect
                 if pno == ans_page:
-                    clip_y0 = ans_rect[1] - 2  # type: ignore
+                    clip_y0 = ans_rect.y1
                 else:
                     clip_y0 = 0
-                if ans_end_page is not None and pno == ans_end_page:
+                if pno == ans_end_page:
                     clip_y1 = min(ans_end_y + 4, rect.height)  # type: ignore
                 else:
                     clip_y1 = rect.height
@@ -897,10 +906,10 @@ def publish_catalog(
                         if warning not in item["warnings"]:
                             item["warnings"].append(warning)
                     restored_answers.add(item["id"])
-            regenerated_ids = {item["id"] for item in payload["items"]}
-            payload["items"].extend(
-                item for item_id, item in previous.items() if item_id not in regenerated_ids
-            )
+            regenerated = {item["id"]: item for item in payload["items"]}
+            payload["items"] = [
+                regenerated.pop(item_id, item) for item_id, item in previous.items()
+            ] + list(regenerated.values())
         payload["count"] = len(payload["items"])
         catalog_path.write_text(
             json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -950,6 +959,7 @@ def main() -> None:
     parser.add_argument("--out", default=str(DEFAULT_PDF / "items"))
     parser.add_argument("--crop-dir", default=str(DEFAULT_PDF / "crops"))
     parser.add_argument("--only-bank", default=None)
+    parser.add_argument("--only-item", action="append", default=[], metavar="ID", help="Rebuild just this item; repeat for more")
     args = parser.parse_args()
 
     out_dir = (ROOT / args.out).resolve()
@@ -1017,8 +1027,14 @@ def main() -> None:
             "_answer": answer,
         }
 
+    unknown = [code for code in args.only_item if code not in merged]
+    if unknown:
+        raise SystemExit(f"--only-item not in the source tree: {', '.join(unknown)}")
+
     by_bank: dict[str, list[str]] = defaultdict(list)
     for code, data in merged.items():
+        if args.only_item and code not in args.only_item:
+            continue
         by_bank[data["_best"]["_docx"].parent.name].append(code)
 
     versions = tool_versions()

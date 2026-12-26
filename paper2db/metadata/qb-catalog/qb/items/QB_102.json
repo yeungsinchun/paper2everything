@@ -1,6 +1,6 @@
 {
   "bank": "QB_102",
-  "generated_at": "2026-09-29T18:57:35Z",
+  "generated_at": "2026-12-26T13:06:00Z",
   "tool_versions": {
     "pymupdf": "1.28.2",
     "tesseract": "tesseract 5.5.3",
@@ -741,7 +741,7 @@
       "warnings": []
     },
     {
-      "schema": "paper2db.qb-item.v1",
+      "schema": "paper2db.qb-item.v2",
       "id": "PHY11023108",
       "bank": "QB_102",
       "book": "1",
@@ -751,6 +751,13 @@
       "level": "avg",
       "part": "core",
       "marks": 10,
+      "scope": "out-of-scope",
+      "source_manifest": {
+        "file": "QB_102/1_ch02_LQ_e.docx",
+        "sha256": "e44d0dfef087b16b24bf865ac9676d9bd288b77e71b3deeb8486ff424abdf1cb",
+        "manifest": "metadata/qb/source-manifest.json",
+        "manifest_sha256": "9a828158682e614feff9c45ce4bf46577788dadd6dc71be6ba823a05e1741efa"
+      },
       "stem": {
         "text": "→\tWinnie constructs a 'revolving lamp' (走馬燈). It mainly consists of a metal stand and a paper cylinder that can rotate about the central vertical axis of the metal stand. There is a fan-shaped design on the top of the lamp.\n[fig:17]\n[fig:18]paper cylinder\nmetal stand\n[fig:19]paper cylinder\nmetal stand\n\n\t(a)\tAt room temperature, the metal stand feels colder than the paper cylinder. Explain the phenomenon briefly.\t(2 marks)\n\t(b)\tA lit candle is placed on the base of the stand under the paper cylinder.\n\t\t(i)\tAfter a few minutes, the metal stand below the candle, which is a poor conductor of heat, becomes hot. Name the heat transfer process involved.\t(1 mark)\n\t\t(ii)\tThe paper cylinder rotates automatically. Explain the reason.\t(3 marks)\n\t\t(iii)\tWhat will happen if the paper cylinder is replaced with a light plastic bag?\t(1 mark)\n\t(c)\tExplain whether the cylinder will rotate automatically if some dry ice (frozen carbon dioxide) is placed above the lamp. \t(3 marks)",
         "ocr": "PHY11023108>\n\n<lvl=avg><part=core><type=lq><mark=10><bk=1><ch=02><content>\n\n* Winnie constructs a 'revolving lamp'( __). It mainly consists of a metal stand and a paper\ncylinder that can rotate about the central vertical axis of the metal stand. There is a fan-shaped\ndesign on the top of the lamp.\n\nai\n\npaper cylinder\n\nmetal stand\n\n(a) Atroom temperature, the metal stand feels colder than the paper cylinder. Explain the\nphenomenon briefly. (2 marks)\n(b) A lit candle is placed on the base of the stand under the paper cylinder.\n(i) After a few minutes, the metal stand below the candle, which is a poor conductor of\nheat, becomes hot. Name the heat transfer process involved. (1 mark)\n(ii) The paper cylinder rotates automatically. Explain the reason. (3 marks)\n(iii) What will happen if the paper cylinder is replaced with a light plastic bag? (1 mark)\n(c) Explain whether the cylinder will rotate automatically if some dry ice (frozen carbon\ndioxide) is placed above the lamp. (3 marks)",
@@ -872,7 +879,7 @@
       "warnings": []
     },
     {
-      "schema": "paper2db.qb-item.v1",
+      "schema": "paper2db.qb-item.v2",
       "id": "PHY11023109",
       "bank": "QB_102",
       "book": "1",
@@ -882,9 +889,16 @@
       "level": "dif",
       "part": "core",
       "marks": 10,
+      "scope": "out-of-scope",
+      "source_manifest": {
+        "file": "QB_102/1_ch02_LQ_e.docx",
+        "sha256": "e44d0dfef087b16b24bf865ac9676d9bd288b77e71b3deeb8486ff424abdf1cb",
+        "manifest": "metadata/qb/source-manifest.json",
+        "manifest_sha256": "9a828158682e614feff9c45ce4bf46577788dadd6dc71be6ba823a05e1741efa"
+      },
       "stem": {
         "text": "→→\tAn architect plans to build a glass house immediately next to his home to make good use of solar energy in the winter (Fig a and b). There are 2 openings at the top and at the bottom of the wall common to his home and the glass house. They allow air to freely flow between the glass house and his home.\n[fig:20]wall common to his home and glass house\nopening on the wall\nopening on the wall\narchitect's home\nglass house\n[fig:21]wall common to his home and glass house\nopening on the wall\nopening on the wall\narchitect's home\nglass house\n\n[fig:22]opening on the wall\nopening on the wall\n[fig:23]opening on the wall\nopening on the wall\n\nFigure a\nFigure b\n\tOn a sunny day in the winter, the temperature inside the glass house can be much higher than that outside.\n\t(a)\tExplain briefly how this happens.\t(6 marks)\n\t(b)\t(i)\tOn Figure b, use arrows to indicate the movement of air between the glass house and the architect’s home.\t(1 mark)\n\t\t(ii)\tName this type of energy transfer.\t(1 mark)\n\t(c)\tWhich colour is the most suitable for the wall common to the glass house and his home? Explain briefly.\t(2 marks)",
-        "ocr": "",
+        "ocr": "PHY11023109>\n\n<lvl=dif><part=core><type=lq><mark=10><bk=1><ch=02><content>\n\n* * An architect plans to build a glass house immediately next to his home to make good use of\nsolar energy in the winter (Fig a and b). There are 2 openings at the top and at the bottom of the\nwall common to his home and the glass house. They allow air to freely flow between the glass\nhouse and his home.\n\nopening on the wall\n\nglass\n\nopening on the wall\nhouse P g\n\narchitect's home\n\nwall common to\n\nOpening on the wall his home and opening on the wall\nglass house\n\nFigure a Figure b\n\nOn a sunny day in the winter, the temperature inside the glass house can be much higher than\nthat outside.\n\n(a) Explain briefly how this happens. (6 marks)\n(b) (i) On Figure b, use arrows to indicate the movement of air between the glass house and\nthe architect’s home. (1 mark)\n(ii) Name this type of energy transfer. (1 mark)\n(c) Which colour is the most suitable for the wall common to the glass house and his home?\nExplain briefly. (2 marks)",
         "equations": 0,
         "has_figure": true,
         "equation_only": false
@@ -984,13 +998,13 @@
           "sha256": "e44d0dfef087b16b24bf865ac9676d9bd288b77e71b3deeb8486ff424abdf1cb",
           "pdf": "qb-pdf/QB_102/1_ch02_LQ_e.pdf",
           "pages": [
-            8
+            9
           ],
           "bbox_pt": [
             51.150001525878906,
-            288.2497863769531,
+            71.9997787475586,
             156.04299926757812,
-            300.4267883300781
+            84.1767807006836
           ],
           "origin": "libreoffice"
         }

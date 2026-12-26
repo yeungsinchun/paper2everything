@@ -27,7 +27,7 @@ test('every bank maps once, including split waves/optics and all four electives'
   assert.deepEqual(BOOK_PRACTICE.book3.labels, ['3A', '3B']);
   assert.deepEqual(Object.values(BOOK_PRACTICE).flatMap(book => book.sections).sort((a, b) => a - b), data('dse_sections').sections.map(section => section.number));
   assert.equal(ids(recordsForBook(records, 'book3'), 'qb').length, 705);
-  const withheld = new Set(['PHY15013104', 'PHY11023109', 'PHY12031101', 'PHY12103109']);
+  const withheld = new Set(['PHY12031101', 'PHY12103109']);
   for (const [book, count] of Object.entries({ book6: 207, book7: 249, book8: 207, book9: 188 })) {
     const elective = recordsForBook(records, book);
     assert.equal(elective.length, count);
@@ -40,7 +40,7 @@ test('every bank maps once, including split waves/optics and all four electives'
     }
     assert.ok(images.qb[item.id] && images.qbRows[item.id]?.length && images.qbAnswers[item.id], item.id);
   }
-  assert.equal(Object.keys(images.qb).length, 3843);
+  assert.equal(Object.keys(images.qb).length, 3845);
   assert.throws(() => recordsForBook(records, 'book10'), /Unknown/);
 });
 
@@ -187,9 +187,10 @@ test('Practice uses approved question and answer paths with matching source iden
   const banks = data('qb_deployed').deployed.banks;
   assert.deepEqual(banks, data('qb_banks').banks.map(bank => bank.bank));
   const published = new Map(assets.map(asset => [asset.notes_path, asset]));
+  const scan = url => published.get(url.split('?')[0]);
   assert.deepEqual(images, practiceImages(assets, banks));
-  const withheld = new Set([...excludedInventory.incomplete_qb_crops.items, 'PHY15013104']);
-  assert.deepEqual(excludedInventory.incomplete_qb_crops.items, ['PHY11023109', 'PHY12031101', 'PHY12103109']);
+  const withheld = new Set(excludedInventory.incomplete_qb_crops.items);
+  assert.deepEqual([...withheld], ['PHY12031101', 'PHY12103109']);
   for (const { item, source, image, rows, answerScan } of records) {
     if (source === 'qb' && withheld.has(item.id)) {
       assert.equal(image, undefined, item.id);
@@ -199,7 +200,7 @@ test('Practice uses approved question and answer paths with matching source iden
     }
     if (source === 'qb') {
       assert.ok(image && rows?.length && answerScan, item.id);
-      const answer = published.get(answerScan.path);
+      const answer = scan(answerScan.path);
       assert.ok(answer, answerScan.path);
       assert.deepEqual(answer.source_identity, { bank: 'qb', qb_bank: item.bank, book: item.book, item_id: item.id, role: 'answer' });
       for (const bounds of [rows, answerScan.rows]) {
@@ -212,8 +213,8 @@ test('Practice uses approved question and answer paths with matching source iden
     if (source === 'qb' && !banks.includes(item.bank)) assert.equal(image, undefined);
     if (source === 'dse' && item.hasCrop) assert.equal(image, `qb/${item.image}`);
     if (!image) continue;
-    const asset = published.get(image);
-    assert.equal(asset.path, `paper2notes/notes/${image}`);
+    const asset = scan(image);
+    assert.equal(asset.path, `paper2notes/notes/${image.split('?')[0]}`);
     assert.ok(['png', 'webp'].includes(asset.format));
     const identity = asset.source_identity;
     assert.equal(identity.role, 'question');
@@ -228,7 +229,6 @@ test('Practice uses approved question and answer paths with matching source iden
       assert.equal(identity.question, item.question);
     }
   }
-  assert.equal(images.qb.PHY15013104, undefined);
   for (const id of withheld) assert.equal(images.qb[id], undefined);
   assert.equal(images.dse['sap-1'], undefined);
   const sample = published.get(images.dse['sap-34']);
@@ -439,6 +439,19 @@ test('Book 2 publisher practice shows approved question and answer scans', async
   assert.doesNotMatch(withheld.text, /Check answer|PHY\d|QB_/);
 });
 
+// Browsers keep a scan for seven days, and its rows arrive separately. Source: the repaired split-table scans
+// would otherwise cut up the damaged copy a returning reader still holds.
+test('a replaced publisher scan has a new address and every other scan keeps its own', () => {
+  const addresses = [...Object.values(images.qb), ...Object.values(images.qbAnswers).map(answer => answer.path)];
+  assert.deepEqual(addresses.filter(address => address.includes('?')).sort(), [
+    'qb/crops/qb/PHY11023108.ans.png?v=6ccd632a4589a206105db40a2aecb21b651a678ae9813a98950f7732caba65ac',
+    'qb/crops/qb/PHY11023108.png?v=47db7b7c1b75c30f4b9a6a89d6127284b57ed992230d24c3616ac9a98c63b5e9',
+    'qb/crops/qb/PHY15013103.ans.png?v=9d909981631f715c5fcf763d30ecaf8090a018bad0be6462b41682c618c8132a',
+    'qb/crops/qb/PHY18023106.ans.png?v=a6745d9ac2abbfed6ee455687e9440a42378ce9117eb8bb94c7d2c6fe7e42c39',
+    'qb/crops/qb/PHY18023106.png?v=5b07db6b34f79c71869fc68a90cab5441fb61815f913a099d26798436147bddb',
+  ]);
+});
+
 test('Book 2 shows the corrected DSE option and percentage', async t => {
   const motion = await openBook(t, 'book2');
   motion.category('mc');
@@ -522,6 +535,7 @@ test('Book 5 opens matching question images, preserves order on pagination and o
   category('lq');
   const publisher = recordsForBook(records, 'book5').filter(r => r.source === 'qb' && r.item.type === 'lq');
   const missing = cards.children[ids(publisher, 'qb').indexOf('PHY15013104')];
+  image(missing).dispatchEvent(new Event('error'));
   assert.match(missing.text, /Question image unavailable/);
   const original = data('qb_book5').items.find(item => item.id === 'PHY15013104');
   for (const protectedText of [original.id, original.stem.text, original.answer.worked]) {
