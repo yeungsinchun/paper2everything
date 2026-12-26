@@ -107,8 +107,7 @@ h3 { font-size: var(--text-lg); }
 
 .kicker,
 .tag,
-.check h3,
-.worked h3 {
+.check h3 {
   font: 700 var(--text-xs)/1 var(--font-body);
   letter-spacing: 0.1em;
   text-transform: uppercase;

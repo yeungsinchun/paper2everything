@@ -24,6 +24,7 @@ In `content`, the compiler adds `open` to `<details>` elements with the `worked`
 Worked examples start expanded. Students can use the summary to collapse and reopen each example without JavaScript.
 Other `<details>` elements, including nested figure notes and marking schemes, keep their own initial state.
 The compiler inserts elective quizzes afterward, so their answers stay closed.
+Worked-example titles keep the case you write, so symbols and units stay correct. With the notes served locally and open in the browser, run `chrome-devtools-axi run < paper2notes/scripts/worked-heading-case.browser.mjs` to check every book.
 
 In each Book 6–9 section, put exactly one `<!-- elective-practice -->` marker in `content`.
 The compiler replaces it with both practice quizzes and adds chapter filters to the question bank links on each elective map.
