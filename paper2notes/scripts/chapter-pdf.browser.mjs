@@ -12,9 +12,8 @@ const result = await page.eval(async () => {
     if (!head || !head.querySelector('h1') || !grid.querySelector('.p2n-cc')) fail('different contents layout');
     if (grid.id === 'chapter-sections') {
       const summary = grid.querySelector('a[href="summary.html"]');
-      const requiresSummary = document.querySelector('.p2n-top')?.dataset.book !== 'book2';
       if (!head.querySelector('.chapter-downloads') || grid.querySelector('a[download]') ||
-          (requiresSummary && !summary) || (summary && !grid.lastElementChild.contains(summary))) fail('chapter contents actions');
+          !summary || !grid.lastElementChild.contains(summary)) fail('chapter contents actions');
       if (matchMedia('(max-width: 719px)').matches) {
         const header = head.getBoundingClientRect();
         const title = head.querySelector('h1').getBoundingClientRect();

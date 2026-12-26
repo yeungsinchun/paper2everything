@@ -52,11 +52,6 @@ def chapters(notes):
             raise ValueError(f'Invalid chapter ID: {chapter["id"]}')
         book = by_id[chapter['parent']]
         pages = [node for node in nodes if node['parent'] == chapter['id']]
-        if book['id'] == 'book2' and pages:
-            # Standalone quiz pages contain the same deck that print omitted in the complete lessons.
-            pages = [page for page in pages if page['route'].rsplit('/', 1)[-1] != 'quiz.html']
-            if not pages:
-                raise ValueError(f'No printable sections: {chapter["id"]}')
         yield book, chapter, pages or [chapter]
 
 

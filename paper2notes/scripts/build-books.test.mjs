@@ -87,7 +87,9 @@ test('Book 2 chapter indexes open real section pages from the shared contents te
     const html = renderPage(page, layout);
     const cards = [...html.matchAll(/<a class="p2n-cc" href="([^"]+)"/g)].map(m => m[1]);
     const children = layout.navigation.filter(n => n.parent === chapter.id && n.kind === 'section');
-    assert.deepEqual(cards, children.map(n => n.route.split('/').pop()), chapter.route);
+    assert.deepEqual(cards, [...children.map(n => n.route.split('/').pop()), 'summary.html'], chapter.route);
+    // Bookmarks to the practice ending from when the chapter was one page.
+    assert.match(html, /"quiz":"summary\.html"/, chapter.route);
     assert.equal(cards.some(href => href.startsWith('#')), false, chapter.route);
     assert.match(pages.find(p => p.route === children[0].route).content, /class="lo-block"/, children[0].route);
     for (const child of children) {
@@ -154,7 +156,8 @@ test('migration preserves notes, local idea links, questions, interactions, anch
   const book2 = pages.filter(p => p.route.startsWith('book2/'));
   assert.equal(book2.length, 63);
   assert.equal(book2.filter(p => p.type === 'map').length, 10);
-  assert.equal(book2.filter(p => p.type === 'section').length, 52);
+  assert.equal(book2.filter(p => p.type === 'section').length, 42);
+  assert.equal(book2.filter(p => p.type === 'summary').length, 10);
   assert.equal(book2.filter(p => p.type === 'chapter').length, 0);
 });
 

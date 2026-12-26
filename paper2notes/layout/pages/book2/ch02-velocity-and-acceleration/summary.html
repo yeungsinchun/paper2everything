@@ -1,0 +1,123 @@
+<!-- page
+{
+  "type": "summary",
+  "title": "Book 2 Ch.2 summary: Velocity and Acceleration"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Chapter 2</p>
+    <h1>Summary: Velocity and Acceleration</h1>
+    <p class="lede">Formulae, definitions, the three motion graphs side by side, and the usual traps.</p>
+
+    <section class="lo-block" id="ch2-summary-goals">
+      <h2>Goals</h2>
+      <p class="lo-stem">Students should be able to:</p>
+      <ul class="lo-list">
+        <li><p>define average speed as distance travelled in a given period of time and average velocity as displacement changed in a period of time</p></li>
+        <li><p>distinguish between instantaneous and average speed/velocity</p></li>
+        <li><p>present information on velocity-time graphs and acceleration-time graphs</p></li>
+        <li><p>derive equations of uniformly accelerated motion \( v = u + at \), \( s = \tfrac12(u+v)t \), \( s = ut + \tfrac12 at^2 \), \( v^2 = u^2 + 2as \) and solve problems</p></li>
+        <li><p>examine free-fall and estimate \( g \), describe effect of air resistance</p></li>
+      </ul>
+    </section>
+
+    <section class="idea" id="ch2-formulas">
+      <header>
+        <h2><span class="sec-num">1</span>Formula sheet</h2>
+      </header>
+      <div class="formula-sheet">
+        <div class="eq" id="ch2-formulas-eq-averages">\[ \begin{aligned} & \text{average speed} = \frac{\text{distance}}{\text{time}} \\[10pt] & \text{average velocity} = \frac{\Delta\vec s}{\Delta t} \end{aligned} \]</div>
+        <div class="eq" id="ch2-formulas-eq-acceleration">\[ a = \frac{v - u}{t} \]</div>
+        <div class="eq" id="ch2-formulas-eq-uniform-acceleration">\[ \begin{aligned} & v = u + at \\ & s = \tfrac12(u+v)t \\ & (\text{constant } a) \end{aligned} \]</div>
+        <div class="eq" id="ch2-formulas-eq-uniform-displacement">\[ \begin{aligned} & s = ut + \tfrac12 at^2 \\ & v^2 = u^2 + 2as \\ & (\text{constant } a) \end{aligned} \]</div>
+        <div class="eq" id="ch2-formulas-eq-free-fall">\[ \begin{aligned} & a = g = 9.81\ \text{m s}^{-2} \text{ downwards} \\ & (\text{air resistance negligible}) \end{aligned} \]</div>
+      </div>
+    </section>
+
+    <section class="idea" id="ch2-definitions">
+      <header>
+        <h2><span class="sec-num">2</span>Definitions</h2>
+      </header>
+      <table class="notes" id="ch2-definitions-notes">
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th>Average speed</th><td>distance travelled divided by the time taken</td></tr>
+          <tr><th>Average velocity</th><td>displacement divided by the time taken</td></tr>
+          <tr><th>Instantaneous velocity</th><td>velocity at one moment; the slope of the tangent to the \(s\text{-}t\) graph</td></tr>
+          <tr><th>Acceleration</th><td>rate of change of velocity, in m s⁻²</td></tr>
+          <tr><th>Uniform acceleration</th><td>velocity changes by equal amounts in equal times</td></tr>
+          <tr><th>Free fall</th><td>motion under gravity alone</td></tr>
+          <tr><th>Air resistance</th><td>drag that opposes motion through air and grows with speed</td></tr>
+          <tr><th>Terminal velocity</th><td>the steady velocity reached when air resistance balances the weight</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="idea" id="ch2-compare">
+      <header>
+        <h2><span class="sec-num">3</span>Three motion graphs compared</h2>
+      </header>
+      <table class="notes" id="ch2-compare-notes">
+        <thead><tr><th></th><th>s-t graph</th><th>v-t graph</th><th>a-t graph</th></tr></thead>
+        <tbody>
+          <tr><th>Slope gives</th><td>velocity</td><td>acceleration</td><td>not needed here</td></tr>
+          <tr><th>Area gives</th><td>not used</td><td>displacement</td><td>change in velocity</td></tr>
+          <tr><th>At rest</th><td>horizontal line</td><td>line along the time axis</td><td>zero</td></tr>
+          <tr><th>Uniform velocity</th><td>straight sloping line</td><td>horizontal line</td><td>zero</td></tr>
+          <tr><th>Uniform acceleration</th><td>parabola</td><td>straight sloping line</td><td>horizontal line</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="idea" id="ch2-traps">
+      <header>
+        <h2><span class="sec-num">4</span>Traps that cost marks</h2>
+      </header>
+      <div class="trap-grid">
+        <div class="trap">
+          <h3>Constant a only</h3>
+          <p>The four equations of motion need constant acceleration in a straight line. Split the motion if the acceleration changes.</p>
+        </div>
+        <div class="trap">
+          <h3>Choose a sign first</h3>
+          <p>Pick one direction as positive and keep it. With upwards positive, free fall has \(a = -g\), going up and coming down.</p>
+        </div>
+        <div class="trap">
+          <h3>A bounce reverses velocity</h3>
+          <p>From 3 m s⁻¹ down to 2 m s⁻¹ up, the change is 5 m s⁻¹, not 1 m s⁻¹.</p>
+        </div>
+        <div class="trap">
+          <h3>Zero velocity at the top</h3>
+          <p>A ball thrown up has \(v = 0\) at its highest point, but its acceleration is still \(g\) downwards.</p>
+        </div>
+        <div class="trap">
+          <h3>Constant speed on a bend</h3>
+          <p>Velocity changes when direction changes, so an object can accelerate at constant speed.</p>
+        </div>
+        <div class="trap">
+          <h3>Area below the axis</h3>
+          <p>On a \(v\text{-}t\) graph, area below the time axis is negative displacement. Add the sizes of the areas for distance.</p>
+        </div>
+        <div class="trap">
+          <h3>Heavier is not faster</h3>
+          <p>Without air resistance, all masses fall with the same acceleration.</p>
+        </div>
+        <div class="trap">
+          <h3>Read the axes</h3>
+          <p>The same line means different motion on an \(s\text{-}t\) and a \(v\text{-}t\) graph.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="next"><a href="../ch03-forces-and-newton-i/index.html">Next: Chapter 3 Forces and Newton I →</a></p>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+<!-- slot:trailing -->

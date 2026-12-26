@@ -1,0 +1,123 @@
+<!-- page
+{
+  "type": "summary",
+  "title": "Book 2 Ch.6 summary: Work, Energy and Power"
+}
+-->
+<!-- slot:head -->
+<link rel="stylesheet" href="../../css/p2n-shell.css"><link rel="stylesheet" href="../../css/notes.css">
+  <link rel="stylesheet" href="../css/book.css">
+  <link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<!-- slot:content -->
+<p class="page-tools"><button type="button" class="quiz-export" data-notes-export>Export notes as PDF</button></p>
+    <p class="kicker">Chapter 6</p>
+    <h1>Summary: Work, Energy and Power</h1>
+    <p class="lede">Formulae, definitions, three energy situations side by side, and the usual traps.</p>
+
+    <section class="lo-block" id="ch6-summary-goals">
+      <h2>Goals</h2>
+      <p class="lo-stem">Students should be able to:</p>
+      <ul class="lo-list">
+        <li><p>interpret mechanical work as energy transfer, define \( W = Fs\cos\theta \) and solve</p></li>
+        <li><p>state PE as energy due to position, derive \( \text{PE}=mgh \)</p></li>
+        <li><p>state KE as energy due to motion, derive \( \text{KE}=\tfrac12 mv^2 \)</p></li>
+        <li><p>state conservation of energy in a closed system, discuss PE–KE inter-conversion with loss</p></li>
+        <li><p>define power as rate of energy transfer \( P = W/t \) and apply</p></li>
+      </ul>
+    </section>
+
+    <section class="idea" id="ch6-formulas">
+      <header>
+        <h2><span class="sec-num">1</span>Formula sheet</h2>
+      </header>
+      <div class="formula-sheet">
+        <div class="eq" id="ch6-formulas-eq-work">\[ W = Fs\cos\theta \]</div>
+        <div class="eq" id="ch6-formulas-eq-energies">\[ \text{KE} = \tfrac12 mv^2 \qquad \text{PE} = mgh \]</div>
+        <div class="eq" id="ch6-formulas-eq-work-energy">\[ W_{\text{net}} = \Delta\text{KE} \]</div>
+        <div class="eq" id="ch6-formulas-eq-conservation">\[ \begin{aligned} & \text{KE}_1 + \text{PE}_1 = \text{KE}_2 + \text{PE}_2 \\ & \qquad + \text{ energy to heat and sound} \end{aligned} \]</div>
+        <div class="eq" id="ch6-formulas-eq-power">\[ P = \frac{W}{t} \qquad P = Fv \quad (F \text{ along } v) \]</div>
+      </div>
+    </section>
+
+    <section class="idea" id="ch6-definitions">
+      <header>
+        <h2><span class="sec-num">2</span>Definitions</h2>
+      </header>
+      <table class="notes" id="ch6-definitions-notes">
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><th>Work done</th><td>energy transferred when a force acts through a displacement along its direction</td></tr>
+          <tr><th>One joule</th><td>work done when a force of 1 N moves an object 1 m along the force</td></tr>
+          <tr><th>Kinetic energy (KE)</th><td>energy of an object due to its motion</td></tr>
+          <tr><th>Potential energy (PE)</th><td>here, gravitational: energy of an object due to its height above a chosen level</td></tr>
+          <tr><th>Mechanical energy</th><td>sum of KE and PE</td></tr>
+          <tr><th>Conservation of energy</th><td>energy is never created or destroyed; the total in a closed system is constant</td></tr>
+          <tr><th>Power</th><td>rate of energy transfer; 1 W = 1 J s⁻¹</td></tr>
+          <tr><th>Pumped storage</th><td>using spare electricity to pump water uphill, then letting it fall through a turbine when demand is high</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="idea" id="ch6-compare">
+      <header>
+        <h2><span class="sec-num">3</span>Three energy situations compared</h2>
+      </header>
+      <table class="notes" id="ch6-compare-notes">
+        <thead><tr><th></th><th>No friction or drag</th><th>With friction or drag</th><th>Lifted at constant speed</th></tr></thead>
+        <tbody>
+          <tr><th>KE</th><td>changes as PE changes</td><td>ends lower than without friction</td><td>constant</td></tr>
+          <tr><th>Mechanical energy</th><td>constant</td><td>decreases</td><td>increases</td></tr>
+          <tr><th>Total energy</th><td>conserved</td><td>conserved</td><td>conserved</td></tr>
+          <tr><th>Where the energy goes</th><td>between KE and PE</td><td>some to heat and sound</td><td>from the motor to PE</td></tr>
+          <tr><th>Start with</th><td>\(mgh = \tfrac12 mv^2\) from rest</td><td>PE lost = KE gained + heat</td><td>\(P = Fv\), with \(F = mg\) if drag is negligible</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="idea" id="ch6-traps">
+      <header>
+        <h2><span class="sec-num">4</span>Traps that cost marks</h2>
+      </header>
+      <div class="trap-grid">
+        <div class="trap">
+          <h3>No work at right angles</h3>
+          <p>A normal force does no work on an object sliding along the surface, because \(\cos 90^\circ = 0\).</p>
+        </div>
+        <div class="trap">
+          <h3>Holding is not work</h3>
+          <p>A stationary load has no displacement, so the force holding it does no work on it.</p>
+        </div>
+        <div class="trap">
+          <h3>Work can be negative</h3>
+          <p>Friction on a sliding block acts against its displacement, so it takes mechanical energy away.</p>
+        </div>
+        <div class="trap">
+          <h3>Height is vertical</h3>
+          <p>Use the vertical height in \(mgh\), not the length of the slope.</p>
+        </div>
+        <div class="trap">
+          <h3>Speed is squared</h3>
+          <p>Doubling the speed gives four times the KE. With the same braking force, it also gives four times the braking distance.</p>
+        </div>
+        <div class="trap">
+          <h3>Energy is not used up</h3>
+          <p>"Lost" energy becomes heat and sound. Only the useful mechanical energy falls.</p>
+        </div>
+        <div class="trap">
+          <h3>Include the whole fall</h3>
+          <p>When an object sinks a depth \(d\) while stopping, it loses PE through \(d\) as well as through the drop.</p>
+        </div>
+        <div class="trap">
+          <h3>Power is a rate</h3>
+          <p>A more powerful motor does the same work in less time. It does not have to do more work.</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="next"><a href="../ch07-momentum/index.html">Next: Chapter 7 Momentum and Collisions →</a></p>
+<!-- slot:scripts -->
+<script src="../../vendor/katex/katex.min.js"></script>
+  <script src="../../vendor/katex/auto-render.min.js"></script>
+  <script src="../../js/math.js"></script>
+  <script src="../../js/checks.js"></script>
+<!-- slot:trailing -->

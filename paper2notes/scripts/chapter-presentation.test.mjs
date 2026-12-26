@@ -63,14 +63,33 @@ test('book overview data rejects a chapter introduction', () => {
   assert.throws(() => validateChapterPresentation({ ...overview, content }), /invalid contents parameters/);
 });
 
-test('a map without Summary is accepted only for Book 2', () => {
-  const book2 = pages.find(p => p.route === 'book2/ch02-velocity-and-acceleration/index.html');
-  assert.doesNotThrow(() => validateChapterPresentation(book2));
-  const book4 = pages.find(p => p.route === 'book4/ch01-electrostatics/index.html');
-  const { 'summary.html': summary, ...entries } = book4.contents.entries;
-  assert.equal(summary.title, 'Summary');
-  const content = JSON.stringify({ ...book4.contents, entries });
-  assert.throws(() => validateChapterPresentation({ ...book4, content }), /requires a Summary/);
+// Intent: every chapter in all nine books ends in Summary, never in a DSE practice page.
+test('every chapter map ends in Summary and is rejected without it', () => {
+  const chapters = pages.filter(p => p.type === 'map');
+  assert.equal(chapters.length, 46);
+  for (const p of chapters) {
+    const html = renderPage(p, layout);
+    const cards = [...html.matchAll(/<a class="p2n-cc" href="([^"]+)">[\s\S]*?<b>([^<]+)<\/b>/g)];
+    assert.deepEqual(cards.at(-1).slice(1), ['summary.html', 'Summary'], p.route);
+    assert.doesNotMatch(html, /<b>DSE practice<\/b>/i, p.route);
+    const { 'summary.html': _, ...entries } = p.contents.entries;
+    const content = JSON.stringify({ ...p.contents, entries });
+    assert.throws(() => validateChapterPresentation({ ...p, content }), /requires a Summary/, p.route);
+  }
+});
+
+// Intent: the summaries that replaced Book 2's practice endings follow Book 1 Chapter 1's structure.
+test('Book 2 summaries have the five parts of the Book 1 Chapter 1 summary', () => {
+  const summaries = pages.filter(p => p.type === 'summary' && p.route.startsWith('book2/'));
+  assert.equal(summaries.length, 10);
+  for (const p of summaries) {
+    const headings = [...p.content.matchAll(/<h2>(?:<span class="sec-num">\d<\/span>)?([^<]+)<\/h2>/g)].map(m => m[1]);
+    assert.equal(headings.length, 5, p.route);
+    assert.deepEqual([...headings.slice(0, 3), headings[4]], ['Goals', 'Formula sheet', 'Definitions', 'Traps that cost marks'], p.route);
+    const parts = p.content.split('<h2>').slice(1);
+    const rows = [/<li>/, /class="eq"/, /<tr><th>[^<]+<\/th><td>/, /<tr><th>.+?<\/th><td>/, /class="trap"/];
+    parts.forEach((part, i) => assert.match(part, rows[i], `${p.route}: ${headings[i]} is empty`));
+  }
 });
 
 test('the same source validation accepts every core chapter map', () => {
