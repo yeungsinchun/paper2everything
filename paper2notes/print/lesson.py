@@ -149,6 +149,11 @@ class Chapter:
         for el in main.select('sup, sub'):
             op = '^' if el.name == 'sup' else '_'
             el.replace_with(r'\({}' + op + '{' + text(el) + r'}\)')
+        for symbol in main.select('.tag .sym'):
+            # text() puts a space between inline elements, which would print "α -decay".
+            label = symbol.parent
+            symbol.unwrap()
+            label.smooth()
         art = []
         for i, el in enumerate(main.select('figure canvas, figure svg')):
             name = f'{len(self.source)}-{i}.' + ('png' if el.name == 'canvas' else 'svg')

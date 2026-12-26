@@ -1468,7 +1468,7 @@
     },
     "book2/ch02-velocity-and-acceleration/uam.html": {
       "type": "section",
-      "contentSha256": "04d97d2de79ccd2a3be36d042845da80c161399f5bbdef9241bf17c9f428280c",
+      "contentSha256": "acbcb06622376f5ca0c3fc4f70301a6309e985edf941657631161acdb62c4980",
       "ids": [
         "uam",
         "uam--fig-1",
@@ -1489,7 +1489,7 @@
         "../js/figure-motion.js"
       ],
       "scriptsSha256": "8862d24d6041da552ef3454b560af7dbecb10fee33e75600ee93a95d81f95011",
-      "normalizedContentSha256": "1dfdb5346debab48523438d7b3164c628ea34a29e0a6eda5a462b468afc05e18",
+      "normalizedContentSha256": "cb246f74c6bc15839ea6d2896c9c351e8cef03bc55c3898c278708ec071a5391",
       "normalizedScriptsSha256": "b84019c9050c1b0856665c6e3339e7fd7886f655401f69d9d34ce73acaa3d5e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7158,7 +7158,7 @@
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/26-2.html": {
       "type": "section",
-      "contentSha256": "91af2dc9cbc4ba3c3a655d57e08ec73a96c05297939e024b64bfffba78b8cf6c",
+      "contentSha256": "b6dcdc9212ad349ae4e566500fb3536c1aa7ed5126f4c5f453c8fcf385174d57",
       "ids": [
         "chooser",
         "chooser-notes-1",
@@ -7237,7 +7237,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "b0ce67312939dc111dc596b3ac5317522ebdfabf04794e13dbbe6a47d7acccb4",
+      "normalizedContentSha256": "cc4b06d1e54658359c4b2ec91d562e49f7ba369e90589bf8b42f8efacdbfc92d",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7382,7 +7382,7 @@
     },
     "book5/ch03-nuclear-energy/27-1.html": {
       "type": "section",
-      "contentSha256": "0ce9ef4c8479ecf7df059b257d8dc6d6a3337487ff046cca0e97ee2cca9d1632",
+      "contentSha256": "22d19d85843d51824ea619ee030904c253236c6cf0506940684def667a82fc29",
       "ids": [
         "lo-heading",
         "fission",
@@ -7458,7 +7458,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "cc1ba4f6a69834cae262b3a33dedb0c6955a90db5f4990ca5a53054067e13c6b",
-      "normalizedContentSha256": "f96e3af318ebed734783db9e1737abe7729daddae76a164e70d81dcf02e9b2e6",
+      "normalizedContentSha256": "1a44fb1f3f6411dfd7b6bf5cde25854789936b86978a1c14a25b1d0c329224bc",
       "normalizedScriptsSha256": "0a092b943305f9ed6e9e1daaff2c66fa56469e799b9e38798bfbf079fa7a9b19",
       "stylesheets": [
         "../../css/p2n-shell.css",

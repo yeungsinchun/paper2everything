@@ -20,7 +20,7 @@ The [vision](../../VISION.md#teach-what-the-question-tests) defines what student
 - **Never on student pages:** hours, topic run-on lists, "Welcome to…", instructions on how to use the site. See the [vision](../../VISION.md#build-the-workflow-not-a-catalogue-of-subjects) for source details and item IDs.
 - **Voice:** second person, present tense, calm coach. Short fragments are fine: "Start → end, straight line."
 - **Wrong-answer interface feedback is a nudge:** "Not quite. Try another." Never "Wrong!", never red.
-- **Casing:** Sentence case for titles and buttons. UPPERCASE only for tiny `.p2n-label` kickers ("QUICK CHECK", "EXAM TRAP").
+- **Casing:** Sentence case for titles and buttons. UPPERCASE only for tiny `.p2n-label` kickers ("QUICK CHECK", "EXAM TRAP"). Physics symbols inside a capitalised label keep their own case with `.sym` ("FISSION VS α-DECAY").
 - **Symbols over words:** `→`, `×`, `≥`, units in mono. Physics symbols italic serif (KaTeX) and colour-keyed to the figure.
 - **No emoji.** Icons come from Lucide.
 - Examples — ✗ "Book 2 · 10 chapters · 50 h · Ch.1 Position & displacement → Ch.10 Gravitation · Syllabus II (ch2.pdf)" → ✓ "Force & Motion". Example result message: "Correct. +10 XP".
