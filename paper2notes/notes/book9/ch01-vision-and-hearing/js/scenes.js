@@ -439,16 +439,16 @@
       for (var v = 0; v <= 140; v += 20) {
         g.line(x - 8, Y(v), x, Y(v), { c: c.ink, w: 2 });
         g.text(v + " dB", x - 16, Y(v), { size: 12, mono: true, align: "right", c: c.muted, weight: 500 });
-        g.text("10^" + (v / 10 - 12), x + 24 + 0, Y(v), { size: 12, mono: true, align: "left", c: c.faint, weight: 500 });
+        g.text("10^" + (v / 10 - 12), x + 44, Y(v), { size: 12, mono: true, align: "left", c: c.faint, weight: 500 });
       }
-      g.text("I / W m⁻²", x + 24, top - 22, { size: 12, align: "left", c: c.faint, weight: 600 });
+      g.text("I / W m⁻²", x + 44, top - 22, { size: 12, align: "left", c: c.faint, weight: 600 });
       SOUNDS.forEach(function (s) {
-        g.line(x + 90, Y(s.L), x + 110, Y(s.L), { c: c.guide, w: 1.5 });
-        g.text(s.name, x + 118, Y(s.L), { size: 13, align: "left", weight: 600 });
+        g.line(x + 136, Y(s.L), x + 146, Y(s.L), { c: c.guide, w: 1.5 });
+        g.text(s.name, x + 153, Y(s.L), { size: 13, align: "left", weight: 600 });
       });
       var y = Y(clamp(L, 0, 140));
       g.rect(x - 6, y, 12, bot - y, { fill: c.teal300, alpha: 0.9 });
-      g.arrow(x + 80, y, x + 10, y, { c: c.teal700, w: 2.5 });
+      g.arrow(x + 36, y, x + 10, y, { c: c.teal700, w: 2.5 });
     },
     outputs: function (st) {
       var L = 10 * (st.logI + 12);

@@ -15,6 +15,34 @@
     return Kit.stage(canvas, fit, ORBIT_SCENES);
   }
 
+  /* Labels keep their pixel size while the drawing shrinks on a phone, so an offset in
+     world units that clears them on a laptop stacks them there. These two place by pixels.
+     A .hud-label is centred on its left and hangs from its top. */
+  function placeBeside(el, canvas, camera, world, sideX, sideY) {
+    if (!el) return;
+    var gap = 12;
+    var halfW = el.offsetWidth / 2;
+    var h = el.offsetHeight;
+    var p = projectXY(camera, canvas, world);
+    var x = p.x + sideX * (halfW + gap);
+    var top = p.y - h / 2 + sideY * (h / 2 + gap);
+    el.style.left = Math.max(halfW + 4, Math.min(canvas.clientWidth - halfW - 4, x)) + "px";
+    el.style.top = Math.max(4, Math.min(canvas.clientHeight - h - 4, top)) + "px";
+  }
+
+  function staggerRow(els) {
+    var row = els.filter(Boolean);
+    var tight = row.some(function (el, i) {
+      var next = row[i + 1];
+      return next && parseFloat(next.style.left) - parseFloat(el.style.left) <
+        (el.offsetWidth + next.offsetWidth) / 2 + 4;
+    });
+    if (!tight) return;
+    row.forEach(function (el, i) {
+      if (i % 2) el.style.top = parseFloat(el.style.top) + el.offsetHeight + 4 + "px";
+    });
+  }
+
   /* Ch.1 gamma and EM arrows use a finer wave than the kit default. */
   function wavyArrow(scene, opts) {
     return Kit.wavyArrow(scene, Object.assign({}, opts, { n: opts.n || 36 }));
@@ -445,7 +473,8 @@
       ray.position.set(-4.9 + rayLen / 2, aPos.y, 0);
       if (hudAtom) hudAtom.textContent = state.label;
       if (hudElectron) hudElectron.textContent = "electron";
-      placeHud(hudAtom, canvas, gfx.camera, aPos.clone().add(new THREE.Vector3(0, -1.05, 0)));
+      /* Above the shell: the knocked-out electron carries its label away below it. */
+      placeBeside(hudAtom, canvas, gfx.camera, aPos.clone().add(new THREE.Vector3(0, SHELL_R, 0)), 0, -1);
       placeHud(hudElectron, canvas, gfx.camera, electron.position.clone().add(new THREE.Vector3(0.15, -0.35, 0)));
       placeHud(hudRay, canvas, gfx.camera, new THREE.Vector3(-2.55, aPos.y + 0.55, 0));
     }
@@ -611,31 +640,33 @@
       k: 2.55,
       omega: 3.1
     });
-    var waveAnchor = new THREE.Vector3(0, 1.55, 0);
+    var waveAnchor = new THREE.Vector3(0, 2.1, 0);
     var eFieldAnchor = new THREE.Vector3(-0.4, 1.35, 0);
     var bFieldAnchor = new THREE.Vector3(-0.4, 0.12, 1.05);
     var t0 = performance.now();
     var lastT = 0;
     function restart() { t0 = performance.now(); }
+    /* E and B pass through zero together, so their labels stand on opposite sides of the tips. */
+    function placeLabels() {
+      placeHud(hudWave, canvas, gfx.camera, waveAnchor);
+      placeBeside(hudE, canvas, gfx.camera, eFieldAnchor, -1, 0);
+      placeBeside(hudB, canvas, gfx.camera, bFieldAnchor, 1, 0);
+    }
     function frame(now) {
       var t = (now - t0) / 1000;
       lastT = t;
       train.update(t);
       var mid = train.sample(length * 0.42, t);
-      eFieldAnchor.copy(mid.p).add(mid.eVec).add(new THREE.Vector3(0.12, 0.18, 0));
-      bFieldAnchor.copy(mid.p).add(mid.bVec).add(new THREE.Vector3(0.12, 0.08, 0.12));
-      waveAnchor.copy(origin).addScaledVector(dir, length * 0.5).add(new THREE.Vector3(0, 1.55, 0));
-      placeHud(hudWave, canvas, gfx.camera, waveAnchor);
-      placeHud(hudE, canvas, gfx.camera, eFieldAnchor);
-      placeHud(hudB, canvas, gfx.camera, bFieldAnchor);
+      eFieldAnchor.copy(mid.p).add(mid.eVec);
+      bFieldAnchor.copy(mid.p).add(mid.bVec);
+      waveAnchor.copy(origin).addScaledVector(dir, length * 0.5).add(new THREE.Vector3(0, 2.1, 0));
+      placeLabels();
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
     }
     function snapshot() {
       gfx.camera.updateMatrixWorld();
-      placeHud(hudWave, canvas, gfx.camera, waveAnchor);
-      placeHud(hudE, canvas, gfx.camera, eFieldAnchor);
-      placeHud(hudB, canvas, gfx.camera, bFieldAnchor);
+      placeLabels();
       var probeS = length * 0.4;
       var sm = train.sample(probeS, lastT);
       var eVec = sm.eVec;
@@ -1059,7 +1090,7 @@
     var parentAnchor = parent.position.clone().add(new THREE.Vector3(0, 0.9, 0));
     var t0 = performance.now();
     function ejectileAnchor() {
-      return alpha.position.clone().add(new THREE.Vector3(0.45, 0.45, 0));
+      return alpha.position.clone().add(new THREE.Vector3(0.45, -0.55, 0));
     }
     function restart() {
       t0 = performance.now();
@@ -1411,7 +1442,7 @@
       placeHud(hudWire, canvas, gfx.camera, hudOffset(wireAnchor, 0, -14));
       placeHud(hudCase, canvas, gfx.camera, caseAnchor);
       placeHud(hudRadiation, canvas, gfx.camera, hudOffset(alpha.position, 0, 14));
-      if (hudRadiation) hudRadiation.style.visibility = alpha.visible && alpha.position.x > -3.4 ? "visible" : "hidden";
+      if (hudRadiation) hudRadiation.style.visibility = !hit && alpha.position.x > -3.4 ? "visible" : "hidden";
       placeHud(hudArgon, canvas, gfx.camera, hudOffset(argon.position, 30, -40));
       if (hudArgon) hudArgon.textContent = hit ? "argon ion +" : "argon atom";
       placeHud(hudElectron, canvas, gfx.camera, hudOffset(electron.position, 0, 16));
@@ -1534,12 +1565,12 @@
       alpha.position.copy(aPos);
       beta.position.copy(bPos);
       gamma.position.copy(gPos);
-      placeHud(hudCol, canvas, gfx.camera, new THREE.Vector3(-4.35, -1.45, 0));
-      placeHud(hudMinus, canvas, gfx.camera, plateN.position.clone().add(new THREE.Vector3(2.4, 0.28, 0)));
-      placeHud(hudPlus, canvas, gfx.camera, plateP.position.clone().add(new THREE.Vector3(2.4, -0.28, 0)));
-      placeHud(hudA, canvas, gfx.camera, aPos.clone().add(new THREE.Vector3(0.2, 0.45, 0)));
-      placeHud(hudG, canvas, gfx.camera, gPos.clone().add(new THREE.Vector3(0.2, 0.35, 0)));
-      placeHud(hudB, canvas, gfx.camera, bPos.clone().add(new THREE.Vector3(0.2, -0.4, 0)));
+      placeHud(hudCol, canvas, gfx.camera, new THREE.Vector3(-4.35, -1.45, 0), { clamp: true });
+      placeHud(hudMinus, canvas, gfx.camera, plateN.position.clone().add(new THREE.Vector3(-2, 0.28, 0)));
+      placeHud(hudPlus, canvas, gfx.camera, plateP.position.clone().add(new THREE.Vector3(-2, -0.28, 0)));
+      placeBeside(hudA, canvas, gfx.camera, aPos, 0, -1);
+      placeBeside(hudG, canvas, gfx.camera, gPos, 1, 0);
+      placeBeside(hudB, canvas, gfx.camera, bPos, 0, 1);
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
     }
@@ -1622,10 +1653,10 @@
       beta.position.copy(bPos);
       gamma.position.copy(gPos);
       placeHud(hudSrc, canvas, gfx.camera, src.position.clone().add(new THREE.Vector3(0, -0.7, 0)));
-      placeHud(hudA, canvas, gfx.camera, aPos.clone().add(new THREE.Vector3(0.15, 0.4 * sign, 0)));
-      placeHud(hudB, canvas, gfx.camera, bPos.clone().add(new THREE.Vector3(0.15, -0.4 * sign, 0)));
-      placeHud(hudG, canvas, gfx.camera, gPos.clone().add(new THREE.Vector3(0.2, 0.32, 0)));
-      placeHud(hudMark, canvas, gfx.camera, new THREE.Vector3(2.4, 1.7, 0));
+      placeBeside(hudA, canvas, gfx.camera, aPos, 0, -sign);
+      placeBeside(hudB, canvas, gfx.camera, bPos, 0, sign);
+      placeBeside(hudG, canvas, gfx.camera, gPos, 1, 0);
+      placeHud(hudMark, canvas, gfx.camera, new THREE.Vector3(-0.6, 2.4, 0));
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
     }
@@ -1728,6 +1759,7 @@
       placeHud(hudAl, canvas, gfx.camera, al.position.clone().add(new THREE.Vector3(0, -1.35, 0)));
       placeHud(hudPb, canvas, gfx.camera, pb.position.clone().add(new THREE.Vector3(0, -1.35, 0)));
       placeHud(hudGm, canvas, gfx.camera, gmTube.position.clone().add(new THREE.Vector3(0, -1.15, 0)));
+      staggerRow([hudPaper, hudAl, hudPb]);
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
     }
@@ -1847,9 +1879,10 @@
       }
     }
     function frame() {
-      placeHud(hudOpen, canvas, gfx.camera, openW.film.position.clone().add(new THREE.Vector3(0, -0.85, 0)));
+      placeHud(hudOpen, canvas, gfx.camera, openW.film.position.clone().add(new THREE.Vector3(0, -0.85, 0)), { clamp: true });
       placeHud(hudAl, canvas, gfx.camera, alW.film.position.clone().add(new THREE.Vector3(0, -0.85, 0)));
       placeHud(hudPb, canvas, gfx.camera, pbW.film.position.clone().add(new THREE.Vector3(0, -0.85, 0)));
+      staggerRow([hudOpen, hudAl, hudPb]);
       gfx.renderer.render(gfx.scene, gfx.camera);
       requestAnimationFrame(frame);
     }

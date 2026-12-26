@@ -541,16 +541,17 @@
       var tx = round(cx + nLen * nx), ty = round(cy + nLen * ny);
       normal.setAttribute("x2", tx); normal.setAttribute("y2", ty);
       if (normalLbl) {
-        normalLbl.setAttribute("x", round(cx + (nLen + 14) * nx + 6));
-        normalLbl.setAttribute("y", round(cy + (nLen + 14) * ny - 6));
+        normalLbl.setAttribute("x", round(cx + (nLen + 20) * nx));
+        normalLbl.setAttribute("y", round(cy + (nLen + 20) * ny + 5));
       }
 
       arc.setAttribute("d", "M " + (cx + 34) + " " + cy +
         " A 34 34 0 0 1 " + round(cx + 34 * nx) + " " + round(cy + 34 * ny));
-      var ax = round(cx + 30 * Math.cos(rad / 2));
-      var ay = round(cy + 30 * Math.sin(rad / 2) - (phi < 15 ? 14 : 0));
-      angleText.setAttribute("x", ax);
-      angleText.setAttribute("y", ay);
+      /* φ sits outside its arc. Below 40° the wedge is narrower than the letter, so it
+         moves above the 0° line, clear of n and of the arrow along it. */
+      var wide = phi >= 40;
+      angleText.setAttribute("x", round(cx + 48 * (wide ? Math.cos(rad / 2) : 1)));
+      angleText.setAttribute("y", round(cy + (wide ? 48 * Math.sin(rad / 2) + 5 : -14)));
       angleText.textContent = "φ";
       if (coilLbl) {
         coilLbl.setAttribute("x", round(cx - 16 * nx));
