@@ -86,7 +86,7 @@ main {
 .lede { font-size: var(--text-md); color: var(--ink-2); max-width: none; margin: 0 0 var(--space-5); }
 
 /* uppercase kickers: tiny labels only */
-.tag, .lo-block h2, .lo-block summary, .check h3, .worked h3, .quick-digest h2, .kicker {
+.tag, .lo-block h2, .lo-block summary, .check h3, .quick-digest h2, .kicker {
   font: 700 var(--text-xs)/1 var(--font-body);
   letter-spacing: .1em;
   text-transform: uppercase;
