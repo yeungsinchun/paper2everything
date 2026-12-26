@@ -66,7 +66,6 @@ def _expected_real_docx() -> int:
 
 EXPECTED_REAL_DOCX = _expected_real_docx()
 
-
 def docx_symbol_glyphs(docx: Path) -> list[str]:
     with zipfile.ZipFile(str(docx)) as z:
         return [glyph for name in z.namelist() if name.startswith("word/") and name.endswith(".xml")
