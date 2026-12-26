@@ -691,6 +691,8 @@ button[data-reveal] { margin-top: var(--space-2); }
 
 /* Not a flex row: flex sets each <sub> or formula apart from the words beside it. */
 .trap h3 { position: relative; margin: 0 0 var(--space-2); padding-left: calc(20px + var(--space-2)); min-height: 20px; align-content: center; font-size: var(--text-md); }
+/* Zero keeps a subscript from making the title taller than the ones beside it. */
+.trap h3 :is(sub, sup) { line-height: 0; }
 
 .trap h3::before {
   content: "";
