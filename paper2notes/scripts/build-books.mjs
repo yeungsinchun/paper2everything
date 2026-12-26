@@ -257,7 +257,8 @@ export function loadLayout(root = layoutDir) {
   const pages = loadPages(root);
   const navigation = buildNavigationManifest(pages, books);
   const electivePractice = loadElectivePractice(join(project, 'practice'), navigation);
-  return { template, books, components, arrangement, pages, navigation, contents, practice, electivePractice };
+  const publisher = JSON.parse(readFileSync(join(notesDir, 'qb/data/qb_full_index.json'), 'utf8')).items;
+  return { template, books, components, arrangement, pages, navigation, contents, practice, electivePractice, publisher };
 }
 export const defaultFooter = Object.freeze({ commit: 'local', subject: '' });
 const editions = [
@@ -408,13 +409,13 @@ function fillTemplate(template, values) {
     return values[key];
   }).trimEnd() + '\n';
 }
-function renderBank(book, { template, books, practice, electivePractice }, footer) {
+function renderBank(book, { template, books, practice, electivePractice, publisher }, footer) {
   const { label, icon } = books[book];
   const { title, elective } = BOOK_PRACTICE[book];
-  const sets = elective && bankScope(electivePractice.catalog, book);
+  const sets = elective && bankScope({ dse: electivePractice.catalog.dse, qb: publisher }, book);
   const scans = `index.html?book=${book}`;
   const bankLinks = sets
-    ? `<a href="${scans}#dse">Paper 2 <span class="p2n-num">${sets.dse.length}</span> →</a><a href="${scans}#qb">Reviewed sets <span class="p2n-num">${sets.qb.length}</span> →</a>`
+    ? `<a href="${scans}#dse">Paper 2 <span class="p2n-num">${sets.dse.length}</span> →</a><a href="${scans}#qb">Publisher sets <span class="p2n-num">${sets.qb.length}</span> →</a>`
     : `<a href="${scans}#dse">Browse scans →</a>`;
   const row = (name, isElective) => {
     const links = Object.keys(books).filter(id => Boolean(BOOK_PRACTICE[id].elective) === isElective).map(id => {

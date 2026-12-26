@@ -1,5 +1,5 @@
 import { BOOK_PRACTICE, CATEGORIES, SOURCE_NAMES, levelName, paperName, practiceRecords, recordsForBook, filterRecords, interleaveSources } from './book-practice-data.mjs';
-import { element, button, filterChips, pager } from './book-practice-controls.mjs';
+import { element, button, filterChips, pager, publisherScan } from './book-practice-controls.mjs';
 
 const root = document.querySelector('[data-practice-book]');
 const notesURL = new URL('../', import.meta.url);
@@ -21,26 +21,6 @@ function marking(answer) {
   box.append(element('summary', '', 'Check option'), element('p', '', `${label}: ${option}`));
   if (Number.isFinite(answer.percentage)) box.append(element('p', '', `Correct responses: ${answer.percentage}%`));
   return box;
-}
-function publisherScan(img, rows) {
-  const { naturalWidth: width, naturalHeight: height } = img;
-  if (!Array.isArray(rows) || !rows.length || rows.some((row, i) =>
-    !Number.isInteger(row) || row <= (rows[i - 1] ?? 0) || row > height || (i % 2 === 0 && row === height))) return null;
-  const strips = [];
-  for (let i = 0; i < rows.length; i += 2) strips.push([rows[i], (rows[i + 1] ?? height) - rows[i]]);
-  const canvas = element('canvas');
-  canvas.width = width;
-  canvas.height = strips.reduce((sum, [, size]) => sum + size, 0);
-  canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', img.alt);
-  const context = canvas.getContext('2d');
-  if (!context) return null;
-  let y = 0;
-  for (const [top, size] of strips) {
-    context.drawImage(img, 0, top, width, size, 0, y, width, size);
-    y += size;
-  }
-  return canvas;
 }
 function marks(item) {
   return item.marks ? `${item.marks} ${item.marks === 1 ? 'mark' : 'marks'}` : '';

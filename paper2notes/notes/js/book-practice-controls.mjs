@@ -32,3 +32,25 @@ export function pager(container, page, total, change) {
   next.disabled = page === total - 1;
   container.append(prev, element('span', 'p2n-num', `${page + 1} / ${total}`), next);
 }
+
+// Publisher crops carry internal tag lines; the manifest rows mark the strips to show.
+export function publisherScan(img, rows) {
+  const { naturalWidth: width, naturalHeight: height } = img;
+  if (!Array.isArray(rows) || !rows.length || rows.some((row, i) =>
+    !Number.isInteger(row) || row <= (rows[i - 1] ?? 0) || row > height || (i % 2 === 0 && row === height))) return null;
+  const strips = [];
+  for (let i = 0; i < rows.length; i += 2) strips.push([rows[i], (rows[i + 1] ?? height) - rows[i]]);
+  const canvas = element('canvas');
+  canvas.width = width;
+  canvas.height = strips.reduce((sum, [, size]) => sum + size, 0);
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', img.alt);
+  const context = canvas.getContext('2d');
+  if (!context) return null;
+  let y = 0;
+  for (const [top, size] of strips) {
+    context.drawImage(img, 0, top, width, size, 0, y, width, size);
+    y += size;
+  }
+  return canvas;
+}

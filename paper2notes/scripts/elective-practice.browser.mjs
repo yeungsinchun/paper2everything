@@ -18,6 +18,10 @@ const catalog = await page.eval(async () => {
 });
 const chapters = [...new Set(manifest.pages.map(p => p.route.slice(0, p.route.lastIndexOf('/'))))].sort();
 const results = [], failures = [];
+const checkLessons = (card, item) => {
+  const expected = item.routes.map(route => [route, catalog.lessonLabels[route]]);
+  assert(card && JSON.stringify(card.lessons) === JSON.stringify(expected), `QB lesson links differ for ${item.id}`);
+};
 for (const selection of manifest.pages) {
   const dse = catalog.dse.filter(it => it.routes.includes(selection.route));
   const mcCount = selection.mc.length + dse.filter(it => it.type === 'mc').length;
@@ -232,37 +236,13 @@ try {
       window.addEventListener('hashchange', resolve, { once: true });
       document.querySelector('.qb-tabs a[href="#qb"]').click();
     });
-    const qbTopics = [], lessonLinks = new Set();
-    let qbSelected = false;
-    for (const option of document.querySelectorAll('#qb-topic option')) {
-      if (!/^book[6-9]\//.test(option.value)) continue;
-      select('qb-topic', option.value);
-      const filters = {};
-      for (const kind of ['', 'mc', 'lq']) {
-        select('qb-type', kind);
-        filters[kind || 'all'] = [...document.querySelectorAll('#qb-grid .qb-card')].map(card => {
-          openRow(card);
-          const note = card.querySelector('.qb-card-note');
-          const pick = card.querySelector('input[data-id]');
-          const links = [...card.querySelectorAll('.qb-card-note a[href^="../book"]')];
-          for (const link of links) lessonLinks.add(link.href);
-          if (!qbSelected) { pick.click(); qbSelected = true; }
-          return { id: pick.dataset.id.slice(3), lessons: links.map(lessonLink), text: note?.textContent || '', visible: visible(note) };
-        });
-      }
-      qbTopics.push({ topic: option.value, filters });
-    }
-    const lessonWorks = (await Promise.all([...lessonLinks].map(async href => (await fetch(href)).ok))).every(Boolean);
+    document.querySelector('#qb-grid input[data-id]').click();
     const counts = document.querySelector('#sel-split').textContent;
     const overflow = document.documentElement.scrollWidth > innerWidth + 1;
     document.getElementById('clear-selection').click();
-    return { dseAll, dseMC, dseLQ, fullSize, schemeWorks, lessonWorks, dseNotes, qbTopics, counts, overflow };
+    return { dseAll, dseMC, dseLQ, fullSize, schemeWorks, dseNotes, counts, overflow };
   });
   assert(bank.dseAll === 576 && bank.dseMC === 512 && bank.dseLQ === 64, 'Paper 2 filter counts');
-  const checkLessons = (card, item) => {
-    const expected = item.routes.map(route => [route, catalog.lessonLabels[route]]);
-    assert(card && JSON.stringify(card.lessons) === JSON.stringify(expected), `QB lesson links differ for ${item.id}`);
-  };
   for (const item of catalog.dse) {
     const card = bank.dseNotes.find(n => n.id === item.id);
     checkLessons(card, item);
@@ -270,26 +250,10 @@ try {
     assert(card.answer === item.key && card.answerVisible === Boolean(item.key), `Unexpected or hidden bank key for ${item.id}`);
     if (!item.key) assert(card.visible && card.text.includes('No marking scheme available here.'), `QB card missing visible scheme gap for ${item.id}`);
   }
-  const reviewedQb = Object.entries(manifest.items).map(([id, item]) => ({ id, ...item,
-    routes: manifest.pages.filter(p => p[item.type].includes(id)).map(p => p.route) }));
-  assert(JSON.stringify(bank.qbTopics.map(t => t.topic).sort()) === JSON.stringify(chapters), 'elective question-bank topics');
-  for (const { topic, filters } of bank.qbTopics) {
-    const reviewed = reviewedQb.filter(it => it.routes.some(route => route.startsWith(`${topic}/`)));
-    for (const kind of ['all', 'mc', 'lq']) {
-      const expected = reviewed.filter(it => kind === 'all' || it.type === kind);
-      const cards = filters[kind];
-      assert(JSON.stringify(cards.map(c => c.id).sort()) === JSON.stringify(expected.map(it => it.id).sort()), `${topic}: ${kind} question-bank filter`);
-      for (const item of expected) {
-        const card = cards.find(c => c.id === item.id);
-        checkLessons(card, item);
-        if (item.notices) assert(card.visible && Object.values(item.notices).every(note => card.text.includes(note)), `QB card missing visible notice for ${item.id}`);
-      }
-    }
-  }
-  assert(bank.fullSize && bank.schemeWorks && bank.lessonWorks, 'question bank links');
+  assert(bank.fullSize && bank.schemeWorks, 'question bank links');
   assert(!bank.overflow && bank.counts === 'DSE 1 · QB 1', 'question bank layout or source selection');
   console.log('BANK', JSON.stringify({ dseAll: bank.dseAll, dseMC: bank.dseMC, dseLQ: bank.dseLQ,
-    qbTopics: bank.qbTopics.length, qbItems: reviewedQb.length, counts: bank.counts }));
+    counts: bank.counts }));
 } catch (error) { failures.push({ route: 'Question bank', error: String(error) }); }
 for (const chapter of chapters) {
   try {
@@ -316,6 +280,35 @@ for (const chapter of chapters) {
         const ids = catalog[store].filter(q => q.routes.some(route => route.startsWith(chapter + '/')))
           .map(q => `${store}:${q.id}`).sort();
         assert(actual[i].topic === chapter && JSON.stringify(actual[i].ids) === JSON.stringify(ids), `${store} chapter filter`);
+      }
+    }
+    const sets = await page.eval(async () => {
+      const type = document.getElementById('qb-type'), filters = {}, hrefs = new Set();
+      for (const kind of ['', 'mc', 'lq']) {
+        type.value = kind;
+        type.dispatchEvent(new Event('change'));
+        filters[kind || 'all'] = [...document.querySelectorAll('#qb-grid .qb-card')].map(card => {
+          card.querySelector('.qb-open').click();
+          const note = card.querySelector('.qb-card-note');
+          const links = [...card.querySelectorAll('.qb-card-note a[href^="../book"]')];
+          for (const link of links) hrefs.add(link.href);
+          return { id: card.dataset.itemId, text: note.textContent, visible: note.checkVisibility(),
+            lessons: links.map(link => [link.getAttribute('href').slice(3), link.textContent]) };
+        });
+      }
+      const lessonsLoad = (await Promise.all([...hrefs].map(async href => (await fetch(href)).ok))).every(Boolean);
+      return { filters, lessonsLoad };
+    });
+    assert(sets.lessonsLoad, 'question bank lesson links');
+    const reviewed = catalog.qb.filter(q => q.routes.some(route => route.startsWith(chapter + '/')));
+    for (const [kind, cards] of Object.entries(sets.filters)) {
+      const expected = reviewed.filter(q => kind === 'all' || q.type === kind);
+      assert(JSON.stringify(cards.map(c => c.id).sort()) === JSON.stringify(expected.map(q => q.id).sort()), `${kind} question-bank filter`);
+      for (const item of expected) {
+        const card = cards.find(c => c.id === item.id);
+        checkLessons(card, item);
+        const { notices } = manifest.items[item.id];
+        if (notices) assert(card.visible && Object.values(notices).every(note => card.text.includes(note)), `QB card missing visible notice for ${item.id}`);
       }
     }
     console.log('CHAPTER', chapter);

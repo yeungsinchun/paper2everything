@@ -33,7 +33,7 @@
 .qb-scans{padding:0 14px 12px}
 .qb-fig{border:2px solid var(--line-soft);border-radius:var(--radius-md);background:var(--fig-bg);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 .qb-fig a{display:grid;place-items:center;max-width:100%;min-height:var(--hit)}
-.qb-fig img{display:block;max-width:100%;height:auto;border-radius:12px}
+.qb-fig :is(img,canvas){display:block;max-width:100%;height:auto;border-radius:12px}
 .qb-fig-miss{padding:12px;border-radius:12px;font-weight:700}
 .qb-card-note{color:var(--ink-2);font:600 var(--text-sm)/1.4 var(--font-body)}
 .qb-card-note a{display:inline-flex;align-items:center;min-height:var(--hit);font-weight:800;text-decoration:underline;text-underline-offset:3px}
