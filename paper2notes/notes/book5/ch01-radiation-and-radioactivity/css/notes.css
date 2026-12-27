@@ -18,11 +18,6 @@
 
 #track-vis canvas.scene-canvas { background: #11150f; }
 
-#track-vis .hud-label {
-  color: #f4f0e4;
-  text-shadow: 0 0 6px #11150f;
-}
-
 #imaging-vis canvas.scene-canvas { height: 440px; }
 
 
