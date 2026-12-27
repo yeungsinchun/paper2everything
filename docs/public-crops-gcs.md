@@ -42,6 +42,8 @@ The verifier matches each elective publisher path to its question and role.
 [In-book practice](../paper2notes/layout/README.md#in-book-practice) shows approved publisher question and answer scans across all 46 banks in `assets[]`, with Book 5 retaining its existing WebP/PNG selection. The question bank’s **Publisher sets** tab lists the same questions and shows the same trimmed question scans. For the reviewed elective questions it shows the cropped `elective_publisher[]` images.
 The manifest's `practice_rows` records each scan's visible row ranges as inclusive starts and exclusive ends. A final unpaired start continues to the bottom of the scan. Several scans have more than one range to omit publisher tags repeated at page breaks. The asset URLs serve the original approved crops.
 `replaces_sha256` marks a scan that took the place of a published one. Practice, Publisher sets and lesson quizzes then load it as `?v=<sha256>`, because browsers keep the old file for seven days and the new rows would cut it in the wrong places.
+Before it writes pages, the book builder checks every publisher question in the full index against the Practice images. A missing image or missing crop rows stop the build and identify the question. Only entries listed in `excluded_inventory.incomplete_qb_crops` may lack scans.
+
 Book 2 `PHY12031101` and `PHY12103109` have no approved Practice scan because their source diagrams omit labels required to answer the questions. The withheld files remain in private storage and are recorded under `excluded_inventory.incomplete_qb_crops`. A publisher entry in the public index does not by itself authorize publication of its images.
 
 ### Private Additions After the Migration Snapshot (2026-12-11 UTC)

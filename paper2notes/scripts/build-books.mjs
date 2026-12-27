@@ -445,7 +445,7 @@ export function footerFrom(html) {
   if (!footer) return defaultFooter;
   return { commit: footer.match(/data-commit="([^"]*)"/)?.[1] ?? 'local', subject: footer.match(/<span class="deploy-commit-subject">([^<]*)<\/span>/)?.[1] ?? '' };
 }
-export function practiceImages(assets, banks) {
+export function practiceImages(assets, banks, { publisher = [], withheld = [] } = {}) {
   const images = { qb: {}, qbRows: {}, qbAnswers: {}, dse: {} };
   for (const asset of assets) {
     const { notes_path: path, source_identity: item, practice_rows: rows } = asset;
@@ -464,11 +464,20 @@ export function practiceImages(assets, banks) {
       if (path.startsWith('qb/') || !images.dse[id]) images.dse[id] = path;
     }
   }
+  // A missing asset cannot report itself. Check the independent index before writing any pages.
+  for (const { id } of publisher) {
+    if (!withheld.includes(id) && (!images.qb[id] || !images.qbRows[id]?.length)) {
+      throw new Error(`${id}: missing publisher question image or crop rows`);
+    }
+  }
   return images;
 }
 export function checkBooks({ output = notesDir, source = layoutDir, write = false } = {}) {
   const layout = loadLayout(source), errors = [];
-  const { pages, navigation } = layout;
+  const { pages, navigation, publisher } = layout;
+  const { assets, excluded_inventory } = JSON.parse(readFileSync(join(project, 'assets/public-crops.manifest.json'), 'utf8'));
+  const { deployed } = JSON.parse(readFileSync(join(notesDir, 'qb/data/qb_deployed.json'), 'utf8'));
+  const images = practiceImages(assets, deployed.banks, { publisher, withheld: excluded_inventory.incomplete_qb_crops?.items });
   const expected = new Set(pages.map(p => p.route));
   for (const route of publishedRoutes(output)) if (!expected.has(route)) errors.push(`${route}: published route has no layout source`);
   const banks = Object.keys(layout.books).map(book => ({ book, route: `qb/${book}.html` }));
@@ -482,11 +491,9 @@ export function checkBooks({ output = notesDir, source = layoutDir, write = fals
       else errors.push(`${page.route}: stale generated page; run node paper2notes/scripts/build-books.mjs`);
     }
   }
-  const { assets } = JSON.parse(readFileSync(join(project, 'assets/public-crops.manifest.json'), 'utf8'));
-  const { deployed } = JSON.parse(readFileSync(join(notesDir, 'qb/data/qb_deployed.json'), 'utf8'));
   for (const [name, data] of [
     ['path-manifest.json', navigation],
-    ['practice-images.json', practiceImages(assets, deployed.banks)],
+    ['practice-images.json', images],
   ]) {
     const dest = join(output, 'js', name);
     const json = `${JSON.stringify(data)}\n`;

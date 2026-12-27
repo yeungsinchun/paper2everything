@@ -182,6 +182,17 @@ test('reviewed long questions appear in their correct books and topics, not Book
   }
 });
 
+// The glass-house question after the revolving lamp showed “Question image unavailable” in Practice.
+test('the book build rejects a missing approved publisher question or its crop rows', () => {
+  const { assets, excluded_inventory } = loadManifest().manifest;
+  const banks = data('qb_deployed').deployed.banks;
+  const catalog = { publisher: corpus.index.items, withheld: excluded_inventory.incomplete_qb_crops.items };
+  const glassHouse = assets.find(a => a.source_identity.item_id === 'PHY11023109' && a.source_identity.role === 'question');
+  assert.throws(() => practiceImages(assets.filter(a => a !== glassHouse), banks, catalog), /PHY11023109/);
+  delete glassHouse.practice_rows;
+  assert.throws(() => practiceImages(assets, banks, catalog), /PHY11023109/);
+});
+
 test('Practice uses approved question and answer paths with matching source identities', () => {
   const { assets, excluded_inventory: excludedInventory } = loadManifest().manifest;
   const banks = data('qb_deployed').deployed.banks;
