@@ -930,7 +930,6 @@ button[data-reveal] { margin-top: var(--space-2); }
   .quiz-paper-id { margin-left: auto; }
   .quiz-choices { max-width: none; }
   table.notes { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
-  table.notes th, table.notes td { min-width: 8.5rem; }
   .marks { white-space: normal; }
 }
 

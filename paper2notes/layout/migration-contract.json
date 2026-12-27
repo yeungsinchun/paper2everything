@@ -724,7 +724,7 @@
     },
     "book1/ch03-change-of-state/3-3.html": {
       "type": "section",
-      "contentSha256": "3f4e1f9682a85fdd979c02f09674a746039e5e59c6e4ec814460acef2290828d",
+      "contentSha256": "5927c0232f8e49a5e5ac88557cb854da995a4e1f129e3da5a6198aeb79eac928",
       "ids": [
         "definition",
         "specific-latent-def",
@@ -781,7 +781,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "c363a7448b88a477e211c6d99a23b0ce0f507b5d066f6c760961c44ea3c98576",
-      "normalizedContentSha256": "b903137739243628edfa734d8527904f1aa93f204bead4f0d7dc5d01b9264414",
+      "normalizedContentSha256": "5572a79799ca7b6e710dcfc5f04e17a3d74ccff49d01b09acf8670f9f5a9d7e5",
       "normalizedScriptsSha256": "e1863d2030bc5a4d04ff8fb39dceeb174eed3599a03ea9ddca6f194ef5ae521a",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -6820,7 +6820,7 @@
     },
     "book5/ch01-radiation-and-radioactivity/25-3.html": {
       "type": "section",
-      "contentSha256": "00be40d75b62c992782248f734723e6e834f8e0ae00e1621fdab31851421725f",
+      "contentSha256": "b9a955bd66b4914815983647b3d13ab889d1efc2e913b48becf558fcf7da88ad",
       "ids": [
         "ion-pair",
         "ion-pair-fig-1",
@@ -6941,7 +6941,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "0c692537f65cf9e8ff74fbb6992f762316d3753b14bd59800932b45adb15f7b2",
+      "normalizedContentSha256": "888b88f447d3b08bd82789ba66dfe5223a720f6d4c15d851bd82f9a60a1039cb",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7027,7 +7027,7 @@
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/26-1.html": {
       "type": "section",
-      "contentSha256": "b256aa81d46447ca79a8327be91d0d06784624f5ced1328dd2de87646e9c37b1",
+      "contentSha256": "ef8d86890ebded03217e3f35f6df32152cb1130116057e9eb5f0895473a5fdc0",
       "ids": [
         "random",
         "random-fig-1",
@@ -7146,7 +7146,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "c246d19d39ff76ae66fa466125048f42286d318ee9883314e9dd3cf019bb3074",
+      "normalizedContentSha256": "ced0f61f5bb423ed6d4a26950e5e65be3bb4d31053669270f218cc6872afab21",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7158,7 +7158,7 @@
     },
     "book5/ch02-rate-of-decay-and-uses-of-radionuclides/26-2.html": {
       "type": "section",
-      "contentSha256": "b6dcdc9212ad349ae4e566500fb3536c1aa7ed5126f4c5f453c8fcf385174d57",
+      "contentSha256": "d97f151ad60827d5c79a9e4f88adbf8e1713159e73144ff4969499cda1e520af",
       "ids": [
         "chooser",
         "chooser-notes-1",
@@ -7237,7 +7237,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "2db068fec0f6ea3d9d8bbac1b73a2ab400930e92aadd8a1bad58e44b4bfd47d2",
-      "normalizedContentSha256": "cc4b06d1e54658359c4b2ec91d562e49f7ba369e90589bf8b42f8efacdbfc92d",
+      "normalizedContentSha256": "1f4577145efe0f5b227be14fa0b41f42af593749b1c10ae093dd10c2d84cdde1",
       "normalizedScriptsSha256": "429558db67a3fc9db53ef5c7f2b5fcad3995a724de0c3324ec1d0d7c0dfe7b16",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7582,7 +7582,7 @@
     },
     "book5/ch03-nuclear-energy/summary.html": {
       "type": "summary",
-      "contentSha256": "3c5092a4d82700163c2203ef7af1598cb4e76946decaa54f6fec204431badbf8",
+      "contentSha256": "79e5cc3cdc774ce35ddec468eb6ae2abb3abed1e6e8dd09e236381345cf24721",
       "ids": [
         "lo-heading",
         "formulas",
@@ -7618,7 +7618,7 @@
         "js/notes.js"
       ],
       "scriptsSha256": "394fb072a7cea2dda77533e5f7c9b737898daf3e672e1adf54cf1c49c9bb2223",
-      "normalizedContentSha256": "b6f5e200cea3a460b64aaf9798aee4729de38950252f22ba8acc07d21d48dd54",
+      "normalizedContentSha256": "9e7fc53b0f0aae22b9abc17e878065f804f5633f9fc0cdcbbe7cce87e59dcf1b",
       "normalizedScriptsSha256": "e7820e3f19fb5c36eebaafbd9c65acfa5a7e8a337db5068de1f7f221c744f324",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -7655,7 +7655,7 @@
     },
     "book6/ch01-a-cosmic-journey/1-1.html": {
       "type": "section",
-      "contentSha256": "61809798fc86c579bd5344bae8cd587bc9d595ac010cbfe87e640a0cbeb3d47d",
+      "contentSha256": "24a822ec2812709640c04ca87aa3bfbb70ac904096d0842e042737fce2256820",
       "ids": [
         "journey",
         "journey-fig-ladder",
@@ -7692,7 +7692,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "e64b81f8c63de1bb5503d9ca0125474213e785271047af0540398219414e3880",
-      "normalizedContentSha256": "04b6a5fa2181c5f00a086b811801472e7704b892c7807acdbee1ae906343e17e",
+      "normalizedContentSha256": "0e973286fd39d406847f91debf4cc1fa89d518548ac2fca1dfc48b8caa510f2a",
       "normalizedScriptsSha256": "ef650a0c85c673c3ff18af243a17d2d4ba90393fdb403c2190ce6af59d54c2e5",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -8389,7 +8389,7 @@
     },
     "book7/ch01-photoelectric-effect/1-2.html": {
       "type": "section",
-      "contentSha256": "fe50f79a1bb4ea22c4ab64ce9a36b2b528bfed30c2b7baeda9d049275ca1a6a5",
+      "contentSha256": "b60fe7ce07da2e03a6e74c18330e716cd90f32c6bf8c399ff467d58c2943803e",
       "ids": [
         "photons",
         "photons-fig-1",
@@ -8440,7 +8440,7 @@
         "../js/notes.js"
       ],
       "scriptsSha256": "a768f2cb669023df150bc037a9bd988848c6fa76e02e53317eda7c57798c1c33",
-      "normalizedContentSha256": "7de52ea4e0d2b954aa4f10c6cce40b8418f08b698660d574742ad1934570d8a1",
+      "normalizedContentSha256": "731645bb7f1cace9b1bb1126e00adfc1e6ace276a100b00fbd20359495154f28",
       "normalizedScriptsSha256": "9aad3666e58ae5eb0f8d3b9461962276517b496514f6c287f4d43220853ef537",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -9069,7 +9069,7 @@
     },
     "book8/ch01-lighting/1-2.html": {
       "type": "section",
-      "contentSha256": "9927144b84a1aada813754741d3b8c60c98683b92c14acf843d9f4a034d5c561",
+      "contentSha256": "4a9b3e9c791a4d77226f4772931eec46bacffe2455b9797f4e08e5c7a7e95014",
       "ids": [
         "luminous-flux",
         "luminous-flux-fig-1",
@@ -9136,7 +9136,7 @@
         "js/figures.js"
       ],
       "scriptsSha256": "49ba7fd23f6ebc7d97d9a482aaef8ef1196c7df6f0843b41c27dd0f5acbc94f9",
-      "normalizedContentSha256": "41eab45e499fa7002892ceea8f26e92103a73fca0478ed847dcf421567d4ebe9",
+      "normalizedContentSha256": "aa06c7c60bbfe33c16c08e5f6d676eda7f9659ca99373e696fb0ad981d0ac3c9",
       "normalizedScriptsSha256": "e8706559a13f1c43f00d87ec060a171155117b059f95f1e42efb5d76f9b6c291",
       "stylesheets": [
         "../../css/p2n-shell.css",
@@ -9234,7 +9234,7 @@
     },
     "book8/ch01-lighting/summary.html": {
       "type": "summary",
-      "contentSha256": "68e70dc324dffd13b26a3a95a3d356cf935ce707f790cdcfdff27c10cc40ebe9",
+      "contentSha256": "4545d867bc2ce118cdabc25f62ffafdd273023f263343aa44a046f78d8489dd2",
       "ids": [
         "lo-heading",
         "ch1-formulas",
@@ -9262,7 +9262,7 @@
         "js/figures.js"
       ],
       "scriptsSha256": "49ba7fd23f6ebc7d97d9a482aaef8ef1196c7df6f0843b41c27dd0f5acbc94f9",
-      "normalizedContentSha256": "413ccf042f8df5dbe81a1f48553067bb6b73b6f095ba3a85f56eb105d61885b7",
+      "normalizedContentSha256": "43b675b48d9a22a54510aca7a3da3f702ee8a3db6b4f2f6d18620b278a0f1df9",
       "normalizedScriptsSha256": "e8706559a13f1c43f00d87ec060a171155117b059f95f1e42efb5d76f9b6c291",
       "stylesheets": [
         "../../css/p2n-shell.css",

@@ -1155,9 +1155,6 @@ button[data-reveal] { margin-top: 0.5rem; }
     -webkit-overflow-scrolling: touch;
   }
 
-  table.notes th,
-  table.notes td { min-width: 8.5rem; }
-
   .marks { white-space: normal; }
 }
 
