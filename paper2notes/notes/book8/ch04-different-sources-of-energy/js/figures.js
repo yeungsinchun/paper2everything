@@ -261,7 +261,7 @@
         k.line(x1, y1, x2, y2, { color: C.ink, width: 7 });
         var nx = Math.sin(th), ny = -Math.cos(th);
         k.line(cx, cy, cx + nx * 70, cy + ny * 70, { color: C.ink2, width: 1.5, dash: [5, 4] });
-        k.text("normal", cx + nx * 82, cy + ny * 82, { size: 12, color: C.ink2 });
+        k.label("normal", cx + nx * 82, cy + ny * 82, { size: 12, color: C.ink2 });
         if (S.p.th > 0) {
           var ctx = S.ctx;
           ctx.save();
@@ -271,7 +271,7 @@
           ctx.arc(cx, cy, 40, -Math.PI / 2, -Math.PI / 2 + th, false);
           ctx.stroke();
           ctx.restore();
-          k.text("θ", cx + Math.sin(th / 2) * 54, cy - Math.cos(th / 2) * 54, { size: 15 });
+          k.label("θ", cx + Math.sin(th / 2) * 56, cy - Math.cos(th / 2) * 56, { size: 14 });
         }
         k.label(hit + " rays hit the panel", 16, h - 18, { align: "left", dot: C.light });
       }
@@ -296,7 +296,6 @@
         var mid = (atmTop + atmBot) / 2;
         if (gas > 0) {
           k.rect(0, atmTop, w, atmBot - atmTop, { fill: k.rgba(C.cold, gas === 2 ? 0.22 : 0.11) });
-          k.label(gas === 2 ? "more greenhouse gas" : "atmosphere", w - 10, atmTop + 14, { align: "right", size: 12 });
         }
         k.rect(0, ground, w, h - ground, { fill: k.rgba(C.heat, [0.25, 0.55, 0.85][gas]) });
         k.label("ground", 10, ground + 17, { align: "left" });
@@ -317,8 +316,15 @@
           k.wave(bx - 4, mid - 8, bx - 18, 22, { color: k.rgba(C.hot, 0.7), wavelength: 20, amp: 4, phase: ph, head: true });
           k.wave(bx + 12, mid + 10, bx + 26, ground - 8, { color: C.hot, wavelength: 20, amp: 4, phase: ph, head: true });
         });
-        k.label("infrared (long λ)", w * 0.5 - 10, ground - 16, { align: "right", dot: C.hot, size: 12 });
-        if (gas > 0) k.label("sent back down", w * 0.5 + 30, atmBot + 22, { align: "left", size: 12 });
+        /* A phone has no room between the sunlight and the first infrared wave, so there the
+           label sits on the ground that gives the infrared off. */
+        var narrow = w < 480;
+        k.label("infrared (long λ)", narrow ? w - 10 : w * 0.5 - 10, ground + (narrow ? 17 : -16), { align: "right", dot: C.hot, size: 12 });
+        if (gas > 0) {
+          k.label("sent back down", w * 0.5 + 30, atmBot + 22, { align: "left", size: 12 });
+          /* After the waves: on a phone they reach under this label. */
+          k.label(gas === 2 ? "more greenhouse gas" : "atmosphere", w - 10, atmTop + 14, { align: "right", size: 12 });
+        }
       }
     };
   });

@@ -190,7 +190,10 @@
           };
           var ticks = ctx.clamp((t - 7.7) / 1.8, 0, 1);
           thermometer(x, dy, level, marks, ticks);
-          ctx.placeV("ice", x - 78, Y0 + dy, marks.ice > 0 ? "ice point · 0 °C" : "");
+          /* On a phone the ice beaker is too near the edge for this label: it waits for the
+             thermometer to move across. */
+          var iceFits = x - 78 > ctx.px(58);
+          ctx.placeV("ice", x - 78, Y0 + dy, marks.ice > 0 && iceFits ? "ice point · 0 °C" : "");
           ctx.placeV("steam", x - 86, Y100 + dy, marks.steam > 0 ? "steam point · 100 °C" : "");
           ctx.placeV("div", f.wide ? x + 96 : x - 82, (Y0 + Y100) / 2 + dy, ticks > 0 ? "100 equal steps" : "");
           ctx.placeV("melt", xIce, 286, "pure melting ice");

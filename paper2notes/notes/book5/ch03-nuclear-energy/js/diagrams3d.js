@@ -154,7 +154,7 @@
       }
       placeHud(hudN, canvas, gfx.camera, neutron.visible
         ? neutron.position.clone()
-        : new THREE.Vector3(2.6, 1.6, 0));
+        : new THREE.Vector3(2.6, 1.6, 0), { clamp: true });
       placeHud(hudU, canvas, gfx.camera, uranium.visible
         ? uranium.position.clone().add(new THREE.Vector3(0, 1.15, 0))
         : ba.position.clone().add(new THREE.Vector3(-0.4, 0.75, 0)));
@@ -445,8 +445,9 @@
         : he4.position.clone().add(new THREE.Vector3(-0.3, 0.7, 0)));
       placeHud(hudR, canvas, gfx.camera, h3.visible
         ? h3.position.clone().add(new THREE.Vector3(0, 0.85, 0))
-        : neutron.position.clone().add(new THREE.Vector3(0.3, 0.7, 0)));
-      placeHud(hudE, canvas, gfx.camera, new THREE.Vector3(2.9, 1.15, 0));
+        : neutron.position.clone().add(new THREE.Vector3(0.3, -0.45, 0)));
+      /* Before fusing, the nuclei carry their own labels through this height. */
+      placeHud(hudE, canvas, gfx.camera, fused ? new THREE.Vector3(2.9, 1.15, 0) : new THREE.Vector3(0, 2.05, 0));
       if (hudL) hudL.textContent = fused ? "He-4" : "H-2";
       if (hudR) hudR.textContent = fused ? "neutron" : "H-3";
       if (hudE) hudE.textContent = fused ? "energy out" : "repulsion pushes apart";

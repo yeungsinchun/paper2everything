@@ -206,6 +206,7 @@
 
     function render(progress) {
       var move = travelledPath(progress);
+      var walked = legs(progress);
       var values = metres(progress);
       setLine(travelled, move.path);
       mouse.position.copy(move.current);
@@ -218,9 +219,11 @@
       labels.C = frame.anchor("C", C, 16, -16);
       labels["leg-east"] = frame.anchor("leg-east", midpoint(A, B), 0, 18);
       labels["leg-north"] = frame.anchor("leg-north", midpoint(B, C), 54, 0);
-      labels.diag = frame.anchor("diag", midpoint(A, move.current), -16, -14);
-      /* The body label never fights the endpoint label at the finish. */
-      labels.mouse = frame.anchor("mouse", move.current.distanceTo(C) < 0.4 ? null : move.current, 20, -12);
+      labels.diag = frame.anchor("diag", values.displacement > 150 ? midpoint(A, move.current) : null, -16, -14);
+      /* The body label never fights the endpoint label at the finish. It runs ahead of the
+         mouse going east, then keeps left of the path going north, past "500 m north". */
+      var turned = clamp(walked.north * 8, 0, 1);
+      labels.mouse = frame.anchor("mouse", move.current.distanceTo(C) < 0.4 ? null : move.current, lerp(36, -40, turned), lerp(-14, -22, turned));
     }
 
     return {
@@ -345,13 +348,16 @@
       setText(host, "distance", Math.round(values.travelled) + " m");
       setText(host, "displacement", Math.round(values.displacement) + " m");
 
-      labels.origin = frame.anchor("origin", origin, -18, 10);
+      labels.origin = frame.anchor("origin", origin, -22, -18);
       labels.far = frame.anchor("far", far, 18, 10);
-      labels.out = frame.anchor("out", point(0, radius + 0.18), 0, -14);
+      /* A phone has no room above the circle for both, so "out" steps aside as Peter passes. */
+      labels.out = frame.anchor("out", Math.abs(values.amount - 0.46) < 0.12 ? null : point(0, radius + 0.18), 0, -14);
       labels.back = frame.anchor("back", point(0, -radius - 0.18), 0, 14);
       labels["displacement-label"] = frame.anchor("displacement-label",
-        values.displacement > 15 ? origin.clone().lerp(values.current, 0.66) : null, 0, -20);
-      labels.walker = frame.anchor("walker", values.current, 16, -14);
+        values.displacement > 15 ? origin.clone().lerp(values.current, 0.42) : null, 0, -20);
+      /* Peter's label crosses to the inside of the circle while he passes P, then back. */
+      var inside = clamp((values.amount - 0.93) / 0.07, 0, 1) - clamp((values.amount - 1.17) / 0.07, 0, 1);
+      labels.walker = frame.anchor("walker", values.current, lerp(16, -30, inside), -16);
     }
 
     return {

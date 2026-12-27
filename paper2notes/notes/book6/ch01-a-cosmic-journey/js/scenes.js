@@ -55,7 +55,8 @@
         state.minutes = minutes;
         state.reached = reached ? reached.name : null;
         S.text("clock", "t = " + minutes.toFixed(1) + " min");
-        S.place("clock", x, 1.25);
+        // Pills keep their size as the scene shrinks, so on a phone the clock needs a taller step.
+        S.place("clock", x, Math.max(1.25, 0.62 + S.px(28)));
         S.place("sun", x0, -0.85);
         S.place("earth", planets[2].x, -0.62);
         S.place("jupiter", planets[4].x, -0.75);

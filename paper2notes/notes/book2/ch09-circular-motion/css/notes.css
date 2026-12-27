@@ -53,7 +53,11 @@ figure.fig > .pane-pair {
 
 /* Fig 2.20 bung-vis: T near circular path top, clip near hanging weight bottom-right */
 #bung-vis [data-hud="T"] { left: 44%; top: 18%; font-size: 11px; color: var(--fig-force); font-weight: 600; }
-#bung-vis [data-hud="clip"] { left: 86%; top: 78%; font-size: 11px; color: var(--ink-2); }
+#bung-vis [data-hud="clip"] { left: min(86%, calc(100% - 92px)); top: 78%; font-size: 11px; color: var(--ink-2); }
+@media (max-width: 520px) {
+  /* Below the weight arrow, which the label would hide on a phone. */
+  #bung-vis [data-hud="clip"] { top: 86%; }
+}
 
 /* Fig 2.21 gvalue-vis: G on the parabola left, 137g on the drum right */
 #gvalue-vis [data-hud="G"] { left: 24%; top: 26%; font-size: 11px; color: var(--ink); font-weight: 600; }

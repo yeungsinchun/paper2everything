@@ -104,9 +104,13 @@
     el("text", { x: ivX(0) + 8, y: IV.y1 - 2, "class": "small" }, g, "current / μA");
     [0.5, 1.0].forEach(function (i) {
       el("line", { x1: ivX(0) - 5, y1: ivY(i), x2: ivX(0), y2: ivY(i), "class": "axis" }, g);
-      el("text", { x: ivX(0) - 9, y: ivY(i) + 4, "text-anchor": "end", "class": "small" }, g, fmt(i, 1));
     });
-    return el("g", {}, svg);
+    var curve = el("g", {}, svg);
+    /* Over the curve: at some settings it runs through these, and their halo breaks the line. */
+    [0.5, 1.0].forEach(function (i) {
+      el("text", { x: ivX(0) - 9, y: ivY(i) + 4, "text-anchor": "end", "class": "small halo" }, svg, fmt(i, 1));
+    });
+    return curve;
   }
 
   function initPhotocell() {
@@ -150,10 +154,13 @@
           el("polyline", { points: pts.join(" "), "class": "curve" }, layer);
           if (st.emits && st.Vs <= 4) {
             el("line", { x1: ivX(-st.Vs), y1: IV.y0, x2: ivX(-st.Vs), y2: IV.y0 - 34, "class": "guide" }, layer);
-            el("text", { x: ivX(-st.Vs), y: IV.y0 - 40, "text-anchor": "middle", "class": "small" }, layer, "−Vₛ");
+            /* Left of the guide, where the current is zero and no curve can reach it. */
+            el("text", { x: ivX(-st.Vs) - 7, y: IV.y0 - 22, "text-anchor": "end", "class": "small" }, layer, "−Vₛ");
           }
           if (st.emits) {
-            el("text", { x: IV.x1, y: ivY(st.Isat) - 8, "text-anchor": "end", "class": "small" }, layer, "saturation current");
+            /* Below the line once it nears the "current / μA" title. */
+            var ySat = ivY(st.Isat);
+            el("text", { x: IV.x1, y: ySat < 56 ? ySat + 20 : ySat - 8, "text-anchor": "end", "class": "small" }, layer, "saturation current");
           }
           el("circle", { cx: ivX(params.V), cy: ivY(st.I), r: 6, "class": "electron" }, layer);
         }
