@@ -14,6 +14,30 @@ chapter_size = sum(item['bank'] == 'QB_201' for item in json.loads(catalog.read_
 
 
 class Navigation(unittest.TestCase):
+    def test_choose_practice_without_a_book(self):
+        """From the mixed bank, the library is one destination, not the current practice page."""
+        with sync_playwright() as driver:
+            browser = driver.chromium.launch(args=['--use-mock-keychain'])
+            page = browser.new_page(viewport={'width': 390, 'height': 844}, has_touch=True, is_mobile=True)
+            page.route('https://**', lambda route: route.abort())
+            page.goto(f'{NOTES}/qb/index.html#qb')
+            filters = page.get_by_role('navigation', name='Site navigation').get_by_role('button', name='Filters')
+            filters.tap()
+            sheet = page.get_by_role('dialog')
+            sheet.get_by_role('button', name='Practice').tap()
+            links = sheet.get_by_role('link').evaluate_all('links => links.map(link => link.href)')
+            self.assertEqual(links.count(f'{NOTES}/index.html'), 1)
+            expect(sheet.locator('[aria-current=page]')).to_have_count(0)
+            sheet.get_by_role('link', name='Force and Motion').tap()
+            page.wait_for_url(f'{NOTES}/qb/book2.html')
+            filters.tap()
+            images = sheet.get_by_role('checkbox', name='With images')
+            expect(images).not_to_be_checked()
+            images.check()
+            sheet.get_by_role('button', name='Show results').tap()
+            expect(page.get_by_role('button', name='Remove With images')).to_be_visible()
+            browser.close()
+
     def test_bank_to_lesson_and_back(self):
         with sync_playwright() as driver:
             browser = driver.chromium.launch(args=['--use-mock-keychain'])

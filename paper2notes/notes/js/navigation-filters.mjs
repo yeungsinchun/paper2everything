@@ -1,4 +1,4 @@
-import { element, button } from './book-practice-controls.mjs';
+import { element } from './book-practice-controls.mjs';
 
 // Work on a draft. Cancelling must not redraw questions, lose a selection or
 // move the reader away from an open answer.
@@ -50,11 +50,6 @@ export function filterPanel(dialog, sources, mode, close) {
     if (!field('source').parentElement.hidden) {
       source = control(field('source'), 'Source');
       year = control(field('year'), 'DSE paper');
-    }
-    images = button('With images', () => images.setAttribute('aria-pressed', String(images.getAttribute('aria-pressed') !== 'true')));
-    images.setAttribute('aria-pressed', field('images').getAttribute('aria-pressed'));
-    body.append(images);
-    if (source) {
       topic = control(field('topic'), 'DSE topic');
       const sync = () => {
         topic.disabled = year.disabled = source.value === 'qb';
@@ -64,6 +59,12 @@ export function filterPanel(dialog, sources, mode, close) {
       topic.onchange = year.onchange = event => { if (event.target.value) source.value = 'dse'; };
       sync();
     }
+    const label = element('label', 'nav-row');
+    images = element('input');
+    images.type = 'checkbox';
+    images.checked = field('images').getAttribute('aria-pressed') === 'true';
+    label.append(images, field('images').textContent);
+    body.append(label);
   } else topics(field('topic'), mode === 'qb' ? 'Publisher chapter' : 'Paper topic');
 
   form.onreset = event => {
@@ -72,7 +73,7 @@ export function filterPanel(dialog, sources, mode, close) {
       input.value = '';
       input.disabled = false;
     }
-    if (practice) images.setAttribute('aria-pressed', 'false');
+    if (practice) images.checked = false;
     else form.elements.topic.value = '';
     body.scrollTop = 0;
   };
@@ -85,7 +86,7 @@ export function filterPanel(dialog, sources, mode, close) {
         field('year').value = year.value;
         field('topic').value = topic.value;
       }
-      field('filters').dispatchEvent(new CustomEvent('apply', { detail: { type: kind.value, imagesOnly: images.getAttribute('aria-pressed') === 'true' } }));
+      field('filters').dispatchEvent(new CustomEvent('apply', { detail: { type: kind.value, imagesOnly: images.checked } }));
     } else {
       field('topic').value = form.elements.topic.value;
       field('type').value = kind.value;

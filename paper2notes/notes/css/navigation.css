@@ -22,6 +22,9 @@
   cursor: pointer; min-width: 44px; min-height: 44px; font: 600 15px/1.25 var(--font-display);
 }
 :is(.nav-bar, .nav-sheet) :is(button, a) { display: flex; justify-content: center; align-items: center; gap: 7px; }
+/* Lesson sheets load later. Their raised buttons must not move the drawer's drag targets. */
+:is(.nav-bar, .nav-sheet) button:active:not(:disabled) { transform: none; }
+:is(.nav-bar, .nav-sheet) button[aria-pressed=true] { box-shadow: none; }
 :is(.nav-bar, .nav-sheet) :is(button, a):hover,
 :is(.nav-bar, .nav-sheet) :is(.active, [aria-selected=true], [aria-current=page]) {
   color: var(--brand-strong); background: var(--brand-soft);
@@ -103,7 +106,6 @@ dialog.nav-sheet::backdrop { background: rgb(23 33 43 / 20%); }
 .nav-sheet form { display: flex; flex-direction: column; min-height: 0; }
 .nav-sheet .nav-actions { display: flex; gap: 12px; padding-top: 12px; }
 .nav-sheet .nav-actions button[type=submit] { flex: 1; background: var(--brand); color: white; box-shadow: var(--edge-brand); }
-.nav-sheet button[aria-pressed=true] { background: var(--brand-soft); color: var(--brand-strong); }
 .nav-outline { display: flex; flex-flow: column; min-height: 0; margin-bottom: 10px; }
 .nav-spinner { display: flex; align-items: center; padding: 2px; border-radius: 14px; background: var(--paper); margin: 4px 0; }
 .nav-spinner [data-drag] { flex: 1; padding: 5px 2px; min-height: 52px; text-align: center; color: var(--ink); font-size: 16px; }
@@ -164,5 +166,5 @@ dialog.nav-sheet::backdrop { background: rgb(23 33 43 / 20%); }
 .nav-sheet legend { padding-top: 12px; }
 .nav-sheet label.nav-row { display: flex; align-items: center; margin: 0; cursor: pointer; font: 600 15px/1.3 var(--font-display); }
 .nav-sheet label.nav-row:has(:checked), .nav-sheet label.nav-row:hover { color: var(--brand-strong); background: var(--brand-soft); }
-.nav-sheet input[type=radio] { flex: none; min-width: 0; min-height: 0; width: 18px; height: 18px; padding: 0; accent-color: var(--brand); }
+.nav-sheet input:is([type=radio], [type=checkbox]) { flex: none; min-width: 0; min-height: 0; width: 18px; height: 18px; padding: 0; accent-color: var(--brand); }
 .nav-finder .nav-heading :is([aria-pressed=true], .active) { color: var(--brand-strong); background: var(--brand-soft); }

@@ -166,9 +166,9 @@ export function mountNavigation(picker, index, route) {
     const all = source === 'practice' ? library : destination('', source);
     dialog.innerHTML = heading(source === 'practice' ? 'Practice by book' : 'Switch book') + `<div class="nav-scroll">
       ${showModes ? sources('') : ''}
-      ${row(all, 'All books', '', !book, symbol(''))}
+      ${row(all, 'All books', '', !book && source === mode(), symbol(''))}
       ${books.map(b => row(destination(b.id, source), b.title, b.label, book === b, symbol(b.id))).join('')}
-      ${bank ? row(library, 'Book library') : ''}</div>`;
+      ${bank && all !== library ? row(library, 'Book library') : ''}</div>`;
     show('books');
   }
   function sections() {
