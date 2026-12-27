@@ -143,10 +143,10 @@ function row({ it, title, topic }, source, lessons) {
   }
   if (it.marks) chips.push(tag(`${it.marks} m`, 'sun'));
   card.innerHTML = `<div class="qb-card-head">
-    <div class="qb-caption"><h3 class="qb-card-id">${esc(title)}</h3><span class="qb-topic">${esc(topic)}</span></div>
+    <div class="qb-caption"><h3 class="qb-card-id"><button type="button" class="qb-open" aria-expanded="false" aria-controls="scan-${esc(id)}" aria-label="${esc([title, CATEGORIES[it.type], topic].join(', '))}">${esc(title)}</button></h3><span class="qb-topic">${esc(topic)}</span></div>
     <div class="qb-card-chips">${chips.join('')}</div>
     <label class="qb-pick"><input type="checkbox" data-id="${esc(id)}" aria-label="Select ${esc(it.id)}">Select</label>
-    <button type="button" class="qb-open browse-flat" aria-expanded="false" aria-controls="scan-${esc(id)}">Open</button>
+    <span class="p2n-icon qb-chevron" data-ic="chevron-right" aria-hidden="true"></span>
   </div><div class="qb-scans" id="scan-${esc(id)}">${details(it, source, lessons)}</div>`;
   const input = card.querySelector('input');
   input.checked = selected.has(id);
@@ -161,12 +161,8 @@ function row({ it, title, topic }, source, lessons) {
       dismiss.click();
       open.focus();
     }
-    const action = value ? 'Close' : 'Open';
     open.setAttribute('aria-expanded', String(value));
-    open.setAttribute('aria-label', `${action} ${it.id}`);
-    open.textContent = action;
   }
-  expand(false);
   open.addEventListener('click', () => expand(open.getAttribute('aria-expanded') !== 'true'));
   card.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented || !card.contains(event.target) || open.getAttribute('aria-expanded') !== 'true') return;
@@ -253,7 +249,7 @@ function setupStore(source, items, topics, lessons) {
       attachNotes(grid);
       pager(store.querySelector('.browse-pager'), page, Math.ceil(matches.length / pageSize), next => {
         render(next);
-        grid.querySelector('input').focus();
+        grid.querySelector('.qb-open').focus();
         grid.scrollIntoView({ block: 'start' });
       });
     }

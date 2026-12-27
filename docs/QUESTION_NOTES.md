@@ -4,7 +4,7 @@
 
 Readers open corresponding notes without leaving the question screen.
 Both question grids support filtering and selection even if the explanation module or math files load late or fail.
-Choose **Open** on a question row to see the scan and the notes control.
+Tap or click a question row’s header to see the scan and the notes control.
 When the module loads, it adds one control to each current row and each row that later filters or pages display.
 Chapter slides for past papers and publisher questions use the same optional module.
 A mapped card's closed control reads **Explain with notes ▾**. Its open control reads **Hide notes ▴**.
