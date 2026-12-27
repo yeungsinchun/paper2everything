@@ -2668,17 +2668,19 @@
       persp: { fov: 28, x: 0.2, y: 4.6, z: 6.4, lookX: 0, lookY: 0.05, lookZ: 0 }
     });
     var hud20 = host.querySelector('[data-hud="art"]');
+    // mSv per year: the UNSCEAR 2008 world averages in the table beside the pie.
     var slices = [
-      { frac: 0.42, hex: 0xc47a12, label: "42%" },
-      { frac: 0.16, hex: 0x8d6e3f, label: "16%" },
-      { frac: 0.13, hex: 0x5c7a6a, label: "13%" },
-      { frac: 0.09, hex: 0x7aa39a, label: "9%" },
-      { frac: 0.20, hex: 0x0e5f56, label: "20%" }
+      { dose: 1.26, hex: 0xc47a12 },
+      { dose: 0.48, hex: 0x8d6e3f },
+      { dose: 0.39, hex: 0x5c7a6a },
+      { dose: 0.29, hex: 0x7aa39a },
+      { dose: 0.60, hex: 0x0e5f56, art: true }
     ];
+    var total = slices.reduce(function (sum, s) { return sum + s.dose; }, 0);
     var start = -Math.PI / 2;
     var art = null;
     slices.forEach(function (s) {
-      var sweep = s.frac * Math.PI * 2;
+      var sweep = s.dose / total * Math.PI * 2;
       var mesh = new THREE.Mesh(
         new THREE.CylinderGeometry(1.55, 1.55, 0.42, 48, 1, false, start, sweep),
         new THREE.MeshStandardMaterial({ color: s.hex, roughness: 0.45 })
@@ -2689,7 +2691,7 @@
       s.mid = mid;
       s.sweepDeg = sweep * 180 / Math.PI;
       s.anchor = new THREE.Vector3(Math.sin(mid) * 0.85, 0.28, Math.cos(mid) * 0.85);
-      if (s.frac === 0.2) art = s;
+      if (s.art) art = s;
       start += sweep;
     });
     function sliceScreenPoly(slice) {
