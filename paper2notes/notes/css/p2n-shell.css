@@ -67,6 +67,8 @@ h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:var(--lh-ti
 h1{font-size:var(--text-2xl)}h2{font-size:var(--text-xl)}h3{font-size:var(--text-lg)}
 a{color:var(--brand)}a:hover{color:var(--brand-strong)}
 .p2n-label{font:700 var(--text-xs)/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint)}
+/* A symbol inside a capitalised label keeps its case: capital α looks like the letter A. */
+.sym{text-transform:none}
 .p2n-num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 *,*::before,*::after{box-sizing:border-box}
 a{text-decoration:none}
