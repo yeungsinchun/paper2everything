@@ -13,11 +13,11 @@
     "iam_policy_note": "Single private derived collection under existing IAM (paper2notes-deployer already holds roles/storage.objectViewer; paper2notes-runtime holds zero IAM roles). No separate staging/published buckets, no managed folders, and no live IAM changes."
   },
   "summary": {
-    "total_paths": 8962,
-    "unique_objects": 8927,
+    "total_paths": 8966,
+    "unique_objects": 8931,
     "deduplicated_paths": 35,
-    "total_materialized_bytes": 662090487,
-    "unique_object_bytes": 633036318,
+    "total_materialized_bytes": 662000612,
+    "unique_object_bytes": 632946443,
     "by_category": {
       "dse-compiled-pdf": {
         "paths": 46,
@@ -69,11 +69,11 @@
         }
       },
       "qb-publisher-crop": {
-        "paths": 7686,
-        "unique_objects": 7661,
-        "bytes": 266195085,
+        "paths": 7690,
+        "unique_objects": 7665,
+        "bytes": 266105210,
         "formats": {
-          "png": 7197,
+          "png": 7201,
           "webp": 489
         }
       }
@@ -85,9 +85,9 @@
         "bytes": 52760342
       },
       "png": {
-        "paths": 7599,
-        "unique_objects": 7566,
-        "bytes": 477172097
+        "paths": 7603,
+        "unique_objects": 7570,
+        "bytes": 477082222
       },
       "webp": {
         "paths": 1317,
@@ -147,14 +147,14 @@
   },
   "storage_coverage": {
     "note": "Website delivery combines assets[], verified Paper 2 question and context parts and the reviewed elective publisher WebPs. Storage alone never authorizes publication.",
-    "derived_bucket_total_objects": 11257,
-    "public_website_build_unique_objects": 9675,
-    "non_published_storage_only_unique_objects": 1582,
-    "shared_hashes_between_public_build_and_staging": 7448,
+    "derived_bucket_total_objects": 11269,
+    "public_website_build_unique_objects": 9678,
+    "non_published_storage_only_unique_objects": 1591,
+    "shared_hashes_between_public_build_and_staging": 7452,
     "qb_books": {
       "total_banks_in_storage": 46,
-      "total_files_in_storage": 7692,
-      "total_bytes_in_storage": 266276134,
+      "total_files_in_storage": 7694,
+      "total_bytes_in_storage": 266112762,
       "published_in_website_build_banks": [
         "QB_101",
         "QB_102",
@@ -203,9 +203,9 @@
         "QB_E402",
         "QB_E403"
       ],
-      "published_in_website_build_files": 7686,
+      "published_in_website_build_files": 7690,
       "unpublished_in_website_build_banks": 0,
-      "unpublished_in_website_build_files": 6,
+      "unpublished_in_website_build_files": 4,
       "by_book": [
         {
           "book": "1",
@@ -220,7 +220,7 @@
           "stored_files": 820,
           "stored_question_files": 410,
           "stored_answer_files": 410,
-          "stored_bytes": 31138925,
+          "stored_bytes": 31373233,
           "published_in_website_build": true,
           "published_banks": [
             "QB_101",
@@ -340,10 +340,10 @@
             "QB_502",
             "QB_503"
           ],
-          "stored_files": 490,
-          "stored_question_files": 245,
-          "stored_answer_files": 245,
-          "stored_bytes": 14704260,
+          "stored_files": 492,
+          "stored_question_files": 246,
+          "stored_answer_files": 246,
+          "stored_bytes": 14124640,
           "published_in_website_build": true,
           "published_banks": [
             "QB_501",
@@ -401,7 +401,7 @@
           "stored_files": 414,
           "stored_question_files": 207,
           "stored_answer_files": 207,
-          "stored_bytes": 13770555,
+          "stored_bytes": 13952495,
           "published_in_website_build": true,
           "published_banks": [
             "QB_E301",
@@ -450,33 +450,33 @@
     "unpublished_qb_staging": {
       "tracked_paths": 9424,
       "gcs_bucket": "p2e-derived-152505675251",
-      "unique_hashes": 9029,
-      "hashes_shared_with_public_manifest": 7448,
-      "staging_only_unique_hashes": 1581,
+      "unique_hashes": 9039,
+      "hashes_shared_with_public_manifest": 7452,
+      "staging_only_unique_hashes": 1587,
       "status": "preserved-in-single-derived-bucket-excluded-from-public-build",
-      "note": "Stored in the single private derived bucket and preserved for catalog producers and quiz-store-audit.mjs. All publisher QB banks are approved in assets[], except the three incomplete or corrupt questions withheld for source repair. Remaining staging stays out of the public image. No objects are deleted."
+      "note": "Stored in the single private derived bucket and preserved for catalog producers and quiz-store-audit.mjs. All publisher QB banks are approved in assets[], except the two incomplete questions withheld for source repair. Remaining staging stays out of the public image. No objects are deleted."
     },
     "superseded_paper2": {
       "unique_objects": 1,
       "note": "The earlier 332-row image for 2023-B-MC-2.1 remains in private storage only."
     },
+    "superseded_elective_publisher": {
+      "unique_objects": 3,
+      "note": "The earlier PHY18023106 lesson question, answer and supplement images remain in private storage only."
+    },
     "incomplete_qb_crops": {
       "items": [
-        "PHY11023109",
         "PHY12031101",
         "PHY12103109"
       ],
-      "files": 6,
-      "unique_hashes": 6,
+      "files": 4,
+      "unique_hashes": 4,
       "status": "withheld-from-public-build-pending-source-restoration",
       "notes": [
-        "PHY11023109 has overlapping printed lines and internal tags across its question scan and the top of its answer scan.",
         "PHY12031101 omits the four force-magnitude labels in its question diagram.",
         "PHY12103109 omits the position labels in its question diagram."
       ],
       "paths": [
-        "paper2notes/notes/qb/crops/qb/PHY11023109.ans.png",
-        "paper2notes/notes/qb/crops/qb/PHY11023109.png",
         "paper2notes/notes/qb/crops/qb/PHY12031101.ans.png",
         "paper2notes/notes/qb/crops/qb/PHY12031101.png",
         "paper2notes/notes/qb/crops/qb/PHY12103109.ans.png",
@@ -16230,28 +16230,20 @@
       "gcs_key": "v1/sha256/29b814ed85719ec633e9fd8f7439665ce0bec6188fc476548ff208fa83c3f82f"
     },
     {
-      "notes_path": "practice/electives/crops/PHY18023106-supplement.webp",
-      "size": 17580,
-      "sha256": "10c302ffdf2b0cc172f16049f6884cb18d208d189a9afb3fe4decdba144c6f3b",
-      "md5": "WXXnjMgaoK/EW8O4MvYGPg==",
-      "gcs_generation": "1797084765558590",
-      "gcs_key": "v1/sha256/10c302ffdf2b0cc172f16049f6884cb18d208d189a9afb3fe4decdba144c6f3b"
-    },
-    {
       "notes_path": "practice/electives/crops/PHY18023106.ans.webp",
-      "size": 38150,
-      "sha256": "e8200a437768a7b248bea70fe6c1642b284b5ad1be9de82240e1e9e554b915bf",
-      "md5": "KV1pZo6aqhl5Io4jj8e2gA==",
-      "gcs_generation": "1797084768137285",
-      "gcs_key": "v1/sha256/e8200a437768a7b248bea70fe6c1642b284b5ad1be9de82240e1e9e554b915bf"
+      "size": 54336,
+      "sha256": "ad23ef94ed3800af5fe5ab70509ee72bfdcae98678452b8ef72a5eea8080de24",
+      "md5": "QYzZf9nF2BeJLRdeIGAzmQ==",
+      "gcs_generation": "1798303322597427",
+      "gcs_key": "v1/sha256/ad23ef94ed3800af5fe5ab70509ee72bfdcae98678452b8ef72a5eea8080de24"
     },
     {
       "notes_path": "practice/electives/crops/PHY18023106.webp",
-      "size": 29128,
-      "sha256": "d5203d2ddf89aa7cfdaf63c2b3c69b11dd9f630041adb1911624f6d8d5fbc309",
-      "md5": "Vvr3BBLlAl35l+SKk1EwIA==",
-      "gcs_generation": "1797084766894791",
-      "gcs_key": "v1/sha256/d5203d2ddf89aa7cfdaf63c2b3c69b11dd9f630041adb1911624f6d8d5fbc309"
+      "size": 28646,
+      "sha256": "f6b60732015728e4671849992f9b9edc25744056b88d246227ac0884f593248e",
+      "md5": "YiWXOPzT6lfn0q5ACP5PNg==",
+      "gcs_generation": "1798303313255194",
+      "gcs_key": "v1/sha256/f6b60732015728e4671849992f9b9edc25744056b88d246227ac0884f593248e"
     },
     {
       "notes_path": "practice/electives/crops/PHY18031106.webp",
@@ -53650,7 +53642,9 @@
       "category": "qb-publisher-crop",
       "format": "png",
       "practice_rows": [
-        23
+        1,
+        212,
+        550
       ],
       "source_identity": {
         "bank": "qb",
@@ -53665,11 +53659,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 41819,
-      "sha256": "3b012ac56efcfb7fdd1ef594703363c4177be5cad0e19924fd7600f5d56df84e",
-      "md5": "Yn2qWrAzSvQdk/iVCACwhg==",
-      "gcs_key": "v1/sha256/3b012ac56efcfb7fdd1ef594703363c4177be5cad0e19924fd7600f5d56df84e",
-      "gcs_generation": "1794824205180838"
+      "size": 70212,
+      "sha256": "6ccd632a4589a206105db40a2aecb21b651a678ae9813a98950f7732caba65ac",
+      "md5": "gTCuyO58ZzYK0ueYYgSTyQ==",
+      "gcs_key": "v1/sha256/6ccd632a4589a206105db40a2aecb21b651a678ae9813a98950f7732caba65ac",
+      "gcs_generation": "1798303285662740",
+      "replaces_sha256": "3b012ac56efcfb7fdd1ef594703363c4177be5cad0e19924fd7600f5d56df84e"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY11023108.png",
@@ -53677,7 +53672,7 @@
       "category": "qb-publisher-crop",
       "format": "png",
       "practice_rows": [
-        59
+        1
       ],
       "source_identity": {
         "bank": "qb",
@@ -53692,11 +53687,68 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 70651,
-      "sha256": "f690b7338d145074ec4712e985f63b65bdd39ce4e4e324d297ebf958b6550190",
-      "md5": "vfdAwNTjZXrnYolfN37BAg==",
-      "gcs_key": "v1/sha256/f690b7338d145074ec4712e985f63b65bdd39ce4e4e324d297ebf958b6550190",
-      "gcs_generation": "1794824701211828"
+      "size": 154618,
+      "sha256": "47db7b7c1b75c30f4b9a6a89d6127284b57ed992230d24c3616ac9a98c63b5e9",
+      "md5": "o7IW/vdiTgYp0aLxMC24WQ==",
+      "gcs_key": "v1/sha256/47db7b7c1b75c30f4b9a6a89d6127284b57ed992230d24c3616ac9a98c63b5e9",
+      "gcs_generation": "1798303285953255",
+      "replaces_sha256": "f690b7338d145074ec4712e985f63b65bdd39ce4e4e324d297ebf958b6550190"
+    },
+    {
+      "path": "paper2notes/notes/qb/crops/qb/PHY11023109.ans.png",
+      "notes_path": "qb/crops/qb/PHY11023109.ans.png",
+      "category": "qb-publisher-crop",
+      "format": "png",
+      "practice_rows": [
+        1,
+        245,
+        769
+      ],
+      "source_identity": {
+        "bank": "qb",
+        "qb_bank": "QB_102",
+        "book": "1",
+        "item_id": "PHY11023109",
+        "role": "answer"
+      },
+      "topics": [
+        "QB_102 Heat transfer and internal energy"
+      ],
+      "consumers": [
+        "book-practice"
+      ],
+      "size": 84192,
+      "sha256": "b00bf26ec3f54123c7790208356dae1952f94457f2b972baa8b038507462a333",
+      "md5": "PkHTX37QkV3TSlbxzcmNfA==",
+      "gcs_key": "v1/sha256/b00bf26ec3f54123c7790208356dae1952f94457f2b972baa8b038507462a333",
+      "gcs_generation": "1798303286174602"
+    },
+    {
+      "path": "paper2notes/notes/qb/crops/qb/PHY11023109.png",
+      "notes_path": "qb/crops/qb/PHY11023109.png",
+      "category": "qb-publisher-crop",
+      "format": "png",
+      "practice_rows": [
+        1
+      ],
+      "source_identity": {
+        "bank": "qb",
+        "qb_bank": "QB_102",
+        "book": "1",
+        "item_id": "PHY11023109",
+        "role": "question"
+      },
+      "topics": [
+        "QB_102 Heat transfer and internal energy"
+      ],
+      "consumers": [
+        "book-practice"
+      ],
+      "size": 126993,
+      "sha256": "1cc4727764151f8ba80e9556da571c7f1a1153370b618e0a2f5e24362a0ef402",
+      "md5": "WQA6teR8NmBWkM3dibaCkQ==",
+      "gcs_key": "v1/sha256/1cc4727764151f8ba80e9556da571c7f1a1153370b618e0a2f5e24362a0ef402",
+      "gcs_generation": "1798303286133231"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY11023110.ans.png",
@@ -202554,8 +202606,9 @@
       "category": "qb-publisher-crop",
       "format": "png",
       "practice_rows": [
-        24,
-        1329
+        1,
+        270,
+        614
       ],
       "source_identity": {
         "bank": "qb",
@@ -202571,11 +202624,12 @@
         "book-practice",
         "qb-ui"
       ],
-      "size": 912050,
-      "sha256": "9d992fe7dab4ea83eca7f5eab27ef593dfa5078f8d4ab6f85d0469465765963c",
-      "md5": "u+7Tvr/DhgMw13PcpSA21Q==",
-      "gcs_key": "v1/sha256/9d992fe7dab4ea83eca7f5eab27ef593dfa5078f8d4ab6f85d0469465765963c",
-      "gcs_generation": "1794824473532482"
+      "size": 92681,
+      "sha256": "9d909981631f715c5fcf763d30ecaf8090a018bad0be6462b41682c618c8132a",
+      "md5": "FHBWOXm8CSMZRFbGuOfj7w==",
+      "gcs_key": "v1/sha256/9d909981631f715c5fcf763d30ecaf8090a018bad0be6462b41682c618c8132a",
+      "gcs_generation": "1798303300364709",
+      "replaces_sha256": "9d992fe7dab4ea83eca7f5eab27ef593dfa5078f8d4ab6f85d0469465765963c"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY15013103.webp",
@@ -202604,6 +202658,64 @@
       "md5": "p499+GuukeGpYi78AP7l3g==",
       "gcs_key": "v1/sha256/7105442597de4805eaed4db2b230d6211f3b3f375bdcbd90ae12eb6cf57137ae",
       "gcs_generation": "1794825229853937"
+    },
+    {
+      "path": "paper2notes/notes/qb/crops/qb/PHY15013104.ans.png",
+      "notes_path": "qb/crops/qb/PHY15013104.ans.png",
+      "category": "qb-publisher-crop",
+      "format": "png",
+      "practice_rows": [
+        1,
+        463,
+        814
+      ],
+      "source_identity": {
+        "bank": "qb",
+        "qb_bank": "QB_501",
+        "book": "5",
+        "item_id": "PHY15013104",
+        "role": "answer"
+      },
+      "topics": [
+        "QB_501 Radiation and radioactivity"
+      ],
+      "consumers": [
+        "book-practice",
+        "qb-ui"
+      ],
+      "size": 112572,
+      "sha256": "0e3950c9e2ce5c8d20c03e957012d6439005aee444048d00fc5c4695daae285b",
+      "md5": "4yWIoCbYlfMFYk+DoGcLeA==",
+      "gcs_key": "v1/sha256/0e3950c9e2ce5c8d20c03e957012d6439005aee444048d00fc5c4695daae285b",
+      "gcs_generation": "1798303301319473"
+    },
+    {
+      "path": "paper2notes/notes/qb/crops/qb/PHY15013104.png",
+      "notes_path": "qb/crops/qb/PHY15013104.png",
+      "category": "qb-publisher-crop",
+      "format": "png",
+      "practice_rows": [
+        1
+      ],
+      "source_identity": {
+        "bank": "qb",
+        "qb_bank": "QB_501",
+        "book": "5",
+        "item_id": "PHY15013104",
+        "role": "question"
+      },
+      "topics": [
+        "QB_501 Radiation and radioactivity"
+      ],
+      "consumers": [
+        "book-practice",
+        "qb-ui"
+      ],
+      "size": 111437,
+      "sha256": "87b57c38ea52822d7acd23230396d17b4f4a082d64eadab501c0173145dff1f5",
+      "md5": "fmlVH4NtK+/KTQGu+VCRdg==",
+      "gcs_key": "v1/sha256/87b57c38ea52822d7acd23230396d17b4f4a082d64eadab501c0173145dff1f5",
+      "gcs_generation": "1798303301885004"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY15013105.ans.webp",
@@ -242418,8 +242530,9 @@
       "category": "qb-publisher-crop",
       "format": "png",
       "practice_rows": [
-        23,
-        1522
+        1,
+        191,
+        904
       ],
       "source_identity": {
         "bank": "qb",
@@ -242434,11 +242547,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 54585,
-      "sha256": "22d1858b99a405fad4802adc494eb4b39e6e96a9898a28378b9e13d6c990c8cc",
-      "md5": "GhKFho3k8oz0sSSVYy8s9A==",
-      "gcs_key": "v1/sha256/22d1858b99a405fad4802adc494eb4b39e6e96a9898a28378b9e13d6c990c8cc",
-      "gcs_generation": "1794824186305453"
+      "size": 186816,
+      "sha256": "a6745d9ac2abbfed6ee455687e9440a42378ce9117eb8bb94c7d2c6fe7e42c39",
+      "md5": "cG0T+MwanDqjAzposkgVIg==",
+      "gcs_key": "v1/sha256/a6745d9ac2abbfed6ee455687e9440a42378ce9117eb8bb94c7d2c6fe7e42c39",
+      "gcs_generation": "1798303315007107",
+      "replaces_sha256": "22d1858b99a405fad4802adc494eb4b39e6e96a9898a28378b9e13d6c990c8cc"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY18023106.png",
@@ -242446,7 +242560,7 @@
       "category": "qb-publisher-crop",
       "format": "png",
       "practice_rows": [
-        64
+        1
       ],
       "source_identity": {
         "bank": "qb",
@@ -242461,11 +242575,12 @@
       "consumers": [
         "book-practice"
       ],
-      "size": 58689,
-      "sha256": "17b54e24559c33e96e961d0414ffa503eddac7ede928f7a1c9077ae56cb7a20e",
-      "md5": "HVjsPlIb0UKwRzVmzV3QRw==",
-      "gcs_key": "v1/sha256/17b54e24559c33e96e961d0414ffa503eddac7ede928f7a1c9077ae56cb7a20e",
-      "gcs_generation": "1794824167894537"
+      "size": 108398,
+      "sha256": "5b07db6b34f79c71869fc68a90cab5441fb61815f913a099d26798436147bddb",
+      "md5": "jV2p8ZUw9aVSRpjuMqNj0Q==",
+      "gcs_key": "v1/sha256/5b07db6b34f79c71869fc68a90cab5441fb61815f913a099d26798436147bddb",
+      "gcs_generation": "1798303321433140",
+      "replaces_sha256": "17b54e24559c33e96e961d0414ffa503eddac7ede928f7a1c9077ae56cb7a20e"
     },
     {
       "path": "paper2notes/notes/qb/crops/qb/PHY18023107.ans.png",

@@ -59,15 +59,15 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   assert.equal(manifest.summary.by_category["qb-dse-mc-crop"].paths, 537);
   assert.equal(manifest.summary.by_category["qb-dse-lq-crop"].paths, 170);
   assert.equal(manifest.summary.by_category["qb-dse-lq-ans-crop"].paths, 122);
-  // Public scan approval covers every publisher bank, with three items withheld.
+  // Public scan approval covers every publisher bank, with two items withheld.
   const publisherCrops = manifest.assets.filter(a => a.category === 'qb-publisher-crop');
   const motionCrops = publisherCrops.filter(a => a.source_identity.book === '2');
   assert.equal(motionCrops.length, 1742);
-  assert.equal(publisherCrops.length - motionCrops.length, 5944);
-  assert.equal(publisherCrops.length, 7686);
-  const withheld = new Set(['PHY11023109', 'PHY12031101', 'PHY12103109', 'PHY15013104']);
+  assert.equal(publisherCrops.length - motionCrops.length, 5948);
+  assert.equal(publisherCrops.length, 7690);
+  const withheld = new Set(['PHY12031101', 'PHY12103109']);
   assert.ok(!publisherCrops.some(a => withheld.has(a.source_identity.item_id)));
-  assert.deepEqual(manifest.excluded_inventory.incomplete_qb_crops.items, ['PHY11023109', 'PHY12031101', 'PHY12103109']);
+  assert.deepEqual(manifest.excluded_inventory.incomplete_qb_crops.items, [...withheld]);
   for (const a of publisherCrops) {
     assert.ok(Array.isArray(a.practice_rows) && a.practice_rows.length > 0, a.path);
     assert.ok(a.practice_rows.every((row, i) => Number.isInteger(row) && row > 0 && row > (a.practice_rows[i - 1] ?? 0)), a.path);
@@ -93,15 +93,15 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   const banks = JSON.parse(readFileSync(join(PAPER2NOTES_ROOT, 'notes/qb/data/qb_banks.json'), 'utf8')).banks.map(bank => bank.bank).sort();
   assert.deepEqual(approvedBanks, banks);
   assert.equal(coverage.total_banks_in_storage, 46);
-  assert.equal(coverage.total_files_in_storage, 7692);
+  assert.equal(coverage.total_files_in_storage, 7694);
   assert.deepEqual(coverage.published_in_website_build_banks, approvedBanks);
-  assert.equal(coverage.published_in_website_build_files, 7686);
+  assert.equal(coverage.published_in_website_build_files, 7690);
   assert.equal(coverage.unpublished_in_website_build_banks, coverage.total_banks_in_storage - approvedBanks.length);
   assert.equal(coverage.unpublished_in_website_build_files, coverage.total_files_in_storage - publisherCrops.length);
-  assert.equal(coverage.unpublished_in_website_build_files, 6);
-  assert.equal(manifest.excluded_inventory.incomplete_qb_crops.files, 6);
-  assert.equal(manifest.excluded_inventory.unpublished_qb_staging.staging_only_unique_hashes, 1581);
-  assert.equal(manifest.excluded_inventory.unpublished_qb_staging.hashes_shared_with_public_manifest, 7448);
+  assert.equal(coverage.unpublished_in_website_build_files, 4);
+  assert.equal(manifest.excluded_inventory.incomplete_qb_crops.files, 4);
+  assert.equal(manifest.excluded_inventory.unpublished_qb_staging.staging_only_unique_hashes, 1587);
+  assert.equal(manifest.excluded_inventory.unpublished_qb_staging.hashes_shared_with_public_manifest, 7452);
 
   // Excluded inventory records zero QB originals and preserves private PDFs / staging
   assert.equal(manifest.excluded_inventory.qb_originals.tracked_paths, 0);
@@ -151,14 +151,14 @@ test("tracked manifest validates cleanly, separates categories, excludes private
     plannedKeys.add(it.encoded_sha256);
   }
   assert.equal(plannedKeys.size, 589);
-  assert.equal(manifest.storage_coverage.derived_bucket_total_objects, 11257);
+  assert.equal(manifest.storage_coverage.derived_bucket_total_objects, 11269);
   const hashes = new Set(res.delivery.map(a => a.sha256));
   assert.equal(manifest.storage_coverage.non_published_storage_only_unique_objects,
     manifest.storage_coverage.derived_bucket_total_objects - hashes.size);
   assert.ok(!hashes.has('f4353a49f6145120c2172fee8ef8336f883bbccf9319a026b946d8e779879aad'));
   const publisher = res.delivery.filter(a => a.notes_path.startsWith('practice/electives/crops/'));
-  assert.equal(publisher.length, 159);
-  assert.equal(publisher.reduce((sum, a) => sum + a.size, 0), 3456634);
+  assert.equal(publisher.length, 158);
+  assert.equal(publisher.reduce((sum, a) => sum + a.size, 0), 3454758);
   const p2 = res.delivery.filter(a => a.notes_path.startsWith('dse/p2/'));
   assert.equal(p2.length, 589);
   assert.equal(p2.filter(a => a.role === 'question').length, 584);
@@ -205,7 +205,7 @@ test("paper2notes and Docker roots validate the same approved crops as the repos
       const result = verifyMaterialized({ repoRoot, notesDir });
       assert.equal(result.total, expected.size);
       assert.equal(result.errors.filter(error => error.startsWith("dse/p2/")).length, 589);
-      assert.equal(result.errors.filter(error => error.startsWith('practice/electives/crops/')).length, 159);
+      assert.equal(result.errors.filter(error => error.startsWith('practice/electives/crops/')).length, 158);
       await assert.rejects(fetchPublicCrops({ repoRoot, notesDir, sourceDir: join(tmp, "empty-source"), cacheDir: null, quiet: true }),
         /Source object missing/);
     }
@@ -252,14 +252,14 @@ test('elective catalog rejects the cached, unversioned Atomic World scan', () =>
   } finally { rmSync(notesDir, { recursive: true, force: true }); }
 });
 
-test('elective catalog cannot swap publisher owners or omit a reviewed supplement', () => {
+test('elective catalog cannot swap publisher owners or omit a reviewed answer', () => {
   const notesDir = mkdtempSync(join(tmpdir(), 'publisher-catalog-'));
   try {
     const file = 'qb/data/electives.json';
     const catalog = JSON.parse(readFileSync(join(PAPER2NOTES_ROOT, 'notes', file)));
     const [first, second] = catalog.qb;
     [first.stem, second.stem] = [second.stem, first.stem];
-    delete catalog.qb.find(q => q.supplement).supplement;
+    delete catalog.qb.find(q => q.answer).answer;
     mkdirSync(join(notesDir, 'qb/data'), { recursive: true });
     writeFileSync(join(notesDir, file), JSON.stringify(catalog));
     const { errors } = validateManifest({ notesDir });

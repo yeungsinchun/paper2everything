@@ -446,15 +446,17 @@ export function footerFrom(html) {
 }
 export function practiceImages(assets, banks) {
   const images = { qb: {}, qbRows: {}, qbAnswers: {}, dse: {} };
-  for (const { notes_path: path, source_identity: item, practice_rows: rows } of assets) {
+  for (const { notes_path: path, source_identity: item, practice_rows: rows, replaces_sha256: replaced, sha256 } of assets) {
+    // Browsers keep a scan for seven days. A new address stops the new rows from cutting up a cached old scan.
+    const image = replaced ? `${path}?v=${sha256}` : path;
     if (item.bank === 'qb' && banks.includes(item.qb_bank)) {
       const match = /^qb\/crops\/qb\/(PHY\d+)(\.ans)?\.(?:png|webp)$/.exec(path);
       if (!match || match[1] !== item.item_id) continue;
       if (item.role === 'question' && !match[2]) {
-        images.qb[item.item_id] = path;
+        images.qb[item.item_id] = image;
         if (rows) images.qbRows[item.item_id] = rows;
       } else if (item.role === 'answer' && match[2] && rows) {
-        images.qbAnswers[item.item_id] = { path, rows };
+        images.qbAnswers[item.item_id] = { path: image, rows };
       }
     } else if ((item.bank === 'dse-mc' || item.bank === 'dse-lq') && item.role === 'question' &&
         /^(?:qb\/crops\/dse-(?:mc|lq)|dse\/(?:mc|lq)\/\d+)\/[\w-]+\.(?:png|webp)$/.test(path)) {

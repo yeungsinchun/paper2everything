@@ -3634,14 +3634,13 @@
           "sha256": "9037304c9a881a6896c3ceded0c91d63ff8af4a8fdc4596c1bc4e3c3de3a22cf",
           "pdf": "qb-pdf/QB_E302/E3_ch02_LQ_e.pdf",
           "pages": [
-            6,
             7
           ],
           "bbox_pt": [
             51.150001525878906,
-            497.3497619628906,
+            71.9997787475586,
             156.4929962158203,
-            509.5267639160156
+            84.1767807006836
           ],
           "origin": "libreoffice"
         }
@@ -3651,39 +3650,32 @@
       "images": {
         "stem": {
           "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18023106.png",
-          "sourceSha256": "17b54e24559c33e96e961d0414ffa503eddac7ede928f7a1c9077ae56cb7a20e",
+          "sourceSha256": "5b07db6b34f79c71869fc68a90cab5441fb61815f913a099d26798436147bddb",
           "cropBox": [
             142,
-            61,
+            1,
             1088,
-            1103
+            673
           ],
           "published": "practice/electives/crops/PHY18023106.webp",
-          "sha256": "d5203d2ddf89aa7cfdaf63c2b3c69b11dd9f630041adb1911624f6d8d5fbc309"
+          "sha256": "f6b60732015728e4671849992f9b9edc25744056b88d246227ac0884f593248e"
         },
         "answer": {
           "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18023106.ans.png",
-          "sourceSha256": "22d1858b99a405fad4802adc494eb4b39e6e96a9898a28378b9e13d6c990c8cc",
+          "sourceSha256": "a6745d9ac2abbfed6ee455687e9440a42378ce9117eb8bb94c7d2c6fe7e42c39",
           "cropBox": [
             102,
-            24,
+            0,
             1074,
-            1519
+            1878
           ],
           "published": "practice/electives/crops/PHY18023106.ans.webp",
-          "sha256": "e8200a437768a7b248bea70fe6c1642b284b5ad1be9de82240e1e9e554b915bf"
+          "sha256": "ad23ef94ed3800af5fe5ab70509ee72bfdcae98678452b8ef72a5eea8080de24",
+          "omittedBlankRows": [
+            191,
+            904
+          ]
         }
-      },
-      "notices": {
-        "answer": "This scan omits the table values in part (b) and the answer to part (c). The source supplement restores available text and data. Three missing equations appear as […]."
-      },
-      "supplement": {
-        "path": "practice/electives/crops/PHY18023106-supplement.webp",
-        "caption": "Source supplement: part (c) and table values for part (b)",
-        "source": "QB_E302/E3_ch02_LQ_e.docx",
-        "reviewedImageSha256": "6d1cca535018ebfecba0a21716f82fa50ac867802ab2822ba84da749ffc3b67e",
-        "sha256": "10c302ffdf2b0cc172f16049f6884cb18d208d189a9afb3fe4decdba144c6f3b",
-        "publicationNote": "Remove the internal source footer and intake explanation from the reviewed supplement. Replace three equation-object identifiers with missing-content markers; preserve the remaining source text and table values."
       }
     },
     "PHY18031106": {

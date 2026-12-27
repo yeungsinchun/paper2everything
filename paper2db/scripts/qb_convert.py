@@ -12,6 +12,11 @@ PUA U+F0xx characters in runs whose Latin font is Symbol) are rewritten to their
 Unicode equivalents in a temporary copy of the DOCX, because LibreOffice
 otherwise renders them as PUA bullets instead of alpha/beta/gamma.
 
+LibreOffice can also misprint an answer table that splits across pages: the next
+item lands on top of it, or loses its tag, or rows of the answer disappear.  Such
+an item is converted again with a page break before its <code=...> paragraph, in
+the temporary copy only.
+
 The --qb-root flag or $P2DB_QB_ROOT env var lets the caller point at the canonical QB tree outside the worktree.
 By default it probes $P2DB_QB_ROOT, then qb/ in-tree.
 """
@@ -19,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import re
 import shutil
@@ -34,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from qb_banks import load_banks  # noqa: E402
-from qb_items import CANDIDATE_QB_ROOTS, find_qb_root, normalize_symbol_xml  # noqa: E402
+from qb_items import CANDIDATE_QB_ROOTS, MARK_CODE_RE, find_qb_root, normalize_symbol_xml, parse_docx  # noqa: E402
 
 DEFAULT_OUT = ROOT / "qb-pdf"
 
@@ -86,6 +92,35 @@ def write_normalized_docx(src: Path, dest: Path) -> int:
     return count
 
 
+def start_items_on_new_page(docx: Path, codes: list[str]) -> None:
+    """Rewrite docx in place with a page break before each item's code paragraph."""
+    with zipfile.ZipFile(docx) as source:
+        parts = [(info, source.read(info.filename)) for info in source.infolist()]
+    xml = next(data for info, data in parts if info.filename == "word/document.xml").decode()
+    waiting = set(codes)
+
+    def add_break(match: re.Match) -> str:
+        # Word splits a tag across runs, so no single w:t holds the whole code.
+        text = html.unescape("".join(re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>", match[0])))
+        code = next((code for code in waiting if f"<code={code}>" in text), None)
+        if code is None:
+            return match[0]
+        waiting.remove(code)
+        start, body = match[1], match[2]
+        if not body.startswith("<w:pPr>"):
+            return f"{start}<w:pPr><w:pageBreakBefore/></w:pPr>{body}"
+        # The schema orders pageBreakBefore after these three properties.
+        lead = re.match(r"<w:pPr>(?:<w:(?:pStyle|keepNext|keepLines)\b[^>]*/>)*", body)[0]
+        return f"{start}{lead}<w:pageBreakBefore/>{body[len(lead):]}"
+
+    xml = re.sub(r"(<w:p(?: [^>]*)?>)((?:(?!<w:p[ >]).)*?</w:p>)", add_break, xml, flags=re.S)
+    if waiting:
+        raise ValueError(f"no code paragraph for {', '.join(sorted(waiting))} in {docx.name}")
+    with zipfile.ZipFile(docx, "w", zipfile.ZIP_DEFLATED) as target:
+        for info, data in parts:
+            target.writestr(info, xml.encode() if info.filename == "word/document.xml" else data)
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -104,6 +139,47 @@ def pdf_page_count(pdf: Path) -> int:
         return n
     except Exception:
         return -1
+
+
+def overprinted_items(pdf: Path) -> list[str]:
+    """Codes whose <code=...> line shares its row with other text."""
+    import pymupdf  # type: ignore
+
+    codes: list[str] = []
+    with pymupdf.open(str(pdf)) as doc:
+        for page in doc:
+            lines = [
+                (pymupdf.Rect(line["bbox"]), "".join(span["text"] for span in line["spans"]))
+                for block in page.get_text("dict")["blocks"]
+                for line in block.get("lines", [])
+            ]
+            for tag, text in lines:
+                found = re.search(r"<code=(\w+)>", text)
+                if found and any(
+                    other.strip() and rect != tag
+                    and min(tag.x1, rect.x1) > max(tag.x0, rect.x0)
+                    # Neighbouring lines touch by a point or two in a clean layout.
+                    and min(tag.y1, rect.y1) - max(tag.y0, rect.y0) > tag.height / 3
+                    for rect, other in lines
+                ):
+                    codes.append(found[1])
+    return codes
+
+
+def misprinted_items(pdf: Path, docx: Path) -> list[str]:
+    """Codes printed over other text, printed without their tag, or short of answer marks."""
+    import pymupdf  # type: ignore
+
+    with pymupdf.open(str(pdf)) as doc:
+        parts = re.split(r"<code=(\w+)>", "\n".join(page.get_text() for page in doc))
+    printed = dict(zip(parts[1::2], parts[2::2]))
+    # Only the marks column is counted: a word can be split by its layout, a mark cannot.
+    lost = [
+        item["_code"] for item in parse_docx(docx, docx.parent)
+        if item["_code"] not in printed
+        or len(MARK_CODE_RE.findall(printed[item["_code"]])) < sum(len(row["code"].split()) for row in item["_marking"])
+    ]
+    return list(dict.fromkeys(overprinted_items(pdf) + lost))
 
 
 def soffice_version() -> str:
@@ -160,6 +236,17 @@ def convert_one(docx: Path, out_pdf: Path, qb_root: Path, tmp_base: Path) -> dic
     src = work / docx.name
     glyphs = write_normalized_docx(docx, src)
     ok, log_msg = convert_with_libreoffice(src, out_pdf, work / "profile")
+    moved: list[str] = []
+    while ok and (misprinted := misprinted_items(out_pdf, src)):
+        still = [code for code in misprinted if code in moved]
+        if still:
+            # An unreadable PDF must not reach the crop stage.
+            out_pdf.unlink()
+            ok, log_msg = False, f"items still misprinted on their own page: {', '.join(still)}"
+            break
+        start_items_on_new_page(src, misprinted)
+        moved += misprinted
+        ok, log_msg = convert_with_libreoffice(src, out_pdf, work / "profile")
     shutil.rmtree(work, ignore_errors=True)
 
     return {
@@ -168,6 +255,7 @@ def convert_one(docx: Path, out_pdf: Path, qb_root: Path, tmp_base: Path) -> dic
         "pdf": str(out_pdf.relative_to(ROOT)) if out_pdf.is_relative_to(ROOT) else str(out_pdf),
         "pages": pdf_page_count(out_pdf) if ok else -1,
         "symbol_glyphs_mapped": glyphs,
+        "items_moved_to_new_page": moved,
         "elapsed_s": round(time.time() - start, 2),
         "converter": "libreoffice",
         "ok": ok,

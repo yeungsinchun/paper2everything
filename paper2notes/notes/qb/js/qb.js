@@ -122,7 +122,7 @@ function details(it, source, lessons) {
     figure(`../${crop.path}`, `${crop.sourceId} ${crop.role} part ${crop.part}`, crop)).join('') : figure(`../${it.stem}`, `${it.id} question`);
   const notices = it.elective ? [esc(it.note), ...links, !it.key && 'No marking scheme available here.'] : [
     esc(it.notices?.stem), ...links, it.answer && scanLink(it.answer, 'Open marking scheme'),
-    esc(it.notices?.answer), it.supplement && scanLink(it.supplement.path, 'Open source supplement'),
+    esc(it.notices?.answer),
   ];
   return `${scans}<div class="qb-card-note">${notices.filter(Boolean).join(' · ')}</div>`;
 }

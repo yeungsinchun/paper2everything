@@ -5,7 +5,7 @@ const books = {
   '': [1319, 3847, 46], book1: [89, 410, 5], book2: [205, 873, 10], book3: [187, 705, 7], book4: [200, 762, 8], book5: [64, 246, 3],
   book6: [144, 207, 3], book7: [144, 249, 3], book8: [144, 207, 4], book9: [144, 188, 3],
 };
-const withheld = ['PHY11023109', 'PHY12031101', 'PHY12103109', 'PHY15013104'];
+const withheld = ['PHY12031101', 'PHY12103109'];
 const failures = [];
 for (const [book, [dse, qb, chapters]] of Object.entries(books)) {
   await page.open(`${origin}/qb/index.html${book && `?book=${book}`}#qb`);

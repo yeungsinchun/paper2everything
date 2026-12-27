@@ -14,7 +14,7 @@ Enable JavaScript to browse questions.
 Each category shows its total and image coverage. Choose a type, then use **Filters** to narrow the results or search.
 Books 1–5 mix publisher and DSE questions. Choose a DSE topic or paper to see only DSE questions.
 Every book shows approved publisher question scans for the publisher banks in the public manifest. Each publisher card with an available answer scan has **Check answer**.
-Four publisher questions stay unavailable: Book 5 `PHY15013104` has no catalog crop, Book 1 `PHY11023109` has an unreadable overlapping scan, and Book 2 `PHY12031101` and `PHY12103109` have source diagrams missing labels. The public manifest records the latter three under `excluded_inventory.incomplete_qb_crops`.
+Two Book 2 publisher questions, `PHY12031101` and `PHY12103109`, stay unavailable because their source diagrams lack labels. The public manifest records them under `excluded_inventory.incomplete_qb_crops`.
 In Books 6–9, **Paper 2** and **Publisher sets** open the question bank for that book. Lessons also have [elective lesson quizzes](docs/elective-exam-practice.md).
 
 Search matches every whole word you enter across category, source, chapter, paper, question number and topic labels.

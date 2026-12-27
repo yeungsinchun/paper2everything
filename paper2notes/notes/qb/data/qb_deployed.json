@@ -52,7 +52,7 @@
       "QB_E403"
     ],
     "items": 3847,
-    "note": "The public crop manifest approves publisher scans for every QB bank. PHY15013104 has no catalog scan; PHY11023109 has a corrupt overlapping scan; Book 2 items PHY12031101 and PHY12103109 are withheld from Practice until their incomplete source diagrams are restored. Staging is not a publication list."
+    "note": "The public crop manifest approves publisher scans for every QB bank. Book 2 items PHY12031101 and PHY12103109 are withheld from Practice until their incomplete source diagrams are restored. Staging is not a publication list."
   },
   "staging": {
     "total_files": 7692,

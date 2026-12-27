@@ -2,19 +2,19 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Only the reviewed publication paths and hashes authorize publisher images.
-// The staging PNGs, original supplement and MC answers are not delivery inputs.
+// The staging PNGs and MC answers are not delivery inputs.
 export function publisherDelivery(manifest, items) {
   const { project_id, bucket, key_prefix } = manifest.gcs ?? {};
   if (project_id !== 'paper2notes-site' || bucket !== 'p2e-derived-152505675251' || key_prefix !== 'v1/sha256/') {
     throw new Error('Unexpected elective publisher storage location');
   }
   const records = manifest.elective_publisher;
-  if (!Array.isArray(records) || records.length !== 159 || Object.keys(items).length !== 120) {
+  if (!Array.isArray(records) || records.length !== 158 || Object.keys(items).length !== 120) {
     throw new Error('Unexpected elective publisher inventory');
   }
   const expected = new Map();
   function include(id, role, path, sha256) {
-    const suffix = { stem: '', answer: '.ans', supplement: '-supplement' }[role];
+    const suffix = { stem: '', answer: '.ans' }[role];
     if (path !== `practice/electives/crops/${id}${suffix}.webp` || !/^[a-f0-9]{64}$/.test(sha256)) {
       throw new Error(`Invalid publisher ${role}: ${id}`);
     }
@@ -26,8 +26,7 @@ export function publisherDelivery(manifest, items) {
     include(id, 'stem', stem.published, stem.sha256);
     if (item.type === 'lq') {
       include(id, 'answer', answer?.published, answer?.sha256);
-      if (item.supplement) include(id, 'supplement', item.supplement.path, item.supplement.sha256);
-    } else if (answer || item.supplement || !/^[A-D]$/.test(item.key)) {
+    } else if (answer || !/^[A-D]$/.test(item.key)) {
       throw new Error(`${id}: expected only a publisher MC key`);
     }
   }

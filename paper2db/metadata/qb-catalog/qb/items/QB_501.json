@@ -1,6 +1,6 @@
 {
   "bank": "QB_501",
-  "generated_at": "2026-09-29T19:10:15Z",
+  "generated_at": "2026-12-26T13:06:01Z",
   "tool_versions": {
     "pymupdf": "1.28.2",
     "tesseract": "tesseract 5.5.3",
@@ -241,7 +241,7 @@
       "warnings": []
     },
     {
-      "schema": "paper2db.qb-item.v1",
+      "schema": "paper2db.qb-item.v2",
       "id": "PHY15013103",
       "bank": "QB_501",
       "book": "5",
@@ -251,6 +251,13 @@
       "level": "avg",
       "part": "core",
       "marks": 9,
+      "scope": "in-scope",
+      "source_manifest": {
+        "file": "QB_501/5_ch01_LQ_e.docx",
+        "sha256": "032e6f64dbb7211179e01f5c9e53357edcb34b5c8c680daea5daa4fac1162c2c",
+        "manifest": "metadata/qb/source-manifest.json",
+        "manifest_sha256": "9a828158682e614feff9c45ce4bf46577788dadd6dc71be6ba823a05e1741efa"
+      },
       "stem": {
         "text": "→\tA GM counter consists of a GM tube and a counter. It is usually used to measure the count rate of a radioactive source.\n\t(a)\tTo find out the count rate due to a radioactive source, we should also measure the count rate without the source. What is the purpose of doing this?\t(2 marks)\n\t(b)\tSuggest a method to show that a radioactive source emits both β and γ radiation. Explain how the method works.\t(7 marks)",
         "ocr": "PHY15013103>\n\n<lvl=avg><part=core><type=lq><mark=9><bk=5><ch=01><content>\nA GM counter consists of a GM tube and a counter. It is usually used to measure the count rate\nof a radioactive source.\n\n(a) To find out the count rate due to a radioactive source, we should also measure the count\n\nrate without the source. What is the purpose of doing this? (2 marks)\n(b) Suggest a method to show that a radioactive source emits both B and y radiation. Explain\nhow the method works. (7 marks)",
@@ -327,7 +334,7 @@
       "warnings": []
     },
     {
-      "schema": "paper2db.qb-item.v1",
+      "schema": "paper2db.qb-item.v2",
       "id": "PHY15013104",
       "bank": "QB_501",
       "book": "5",
@@ -337,6 +344,13 @@
       "level": "avg",
       "part": "core",
       "marks": 11,
+      "scope": "in-scope",
+      "source_manifest": {
+        "file": "QB_501/5_ch01_LQ_e.docx",
+        "sha256": "032e6f64dbb7211179e01f5c9e53357edcb34b5c8c680daea5daa4fac1162c2c",
+        "manifest": "metadata/qb/source-manifest.json",
+        "manifest_sha256": "9a828158682e614feff9c45ce4bf46577788dadd6dc71be6ba823a05e1741efa"
+      },
       "stem": {
         "text": "→\tThe following experimental set-up is used to investigate the effect of a magnetic field on α, β and γ radiation emitted by a radioactive source. A uniform magnetic field pointing into the page is applied in front of the source. On the photographic film, only P and Q are exposed to radiation.\n[fig:9]×\n×\n×\n×\n×\n×\n×\n×\n×\n×\n×\n×\n×\n×\n×\nQ\nP\n•\n•\nphotographic film\nradioactive source\nlead box with a narrow slit\nmagnetic field\n×\n×\n×\n×\n×\n[fig:10]×\n×\n×\n×\n×\n×\n×\n×\n×\n×\n×\n×\n×\n×\n×\nQ\nP\n•\n•\nphotographic film\nradioactive source\nlead box with a narrow slit\nmagnetic field\n×\n×\n×\n×\n×\n\n\t(a)\tSketch and label the paths of the α, β and γ radiation emitted from the source.\t(3 marks)\n\t(b)\tWhat is the function of the lead box with a narrow slit?\t(1 mark)\n\t(c)\tA piece of paper is placed in front of the slit of the lead box. Which type(s) of radiation would be detected by the film? Explain briefly. \t(2 marks)\n\t(d)\tOther than the photographic film, suggest one radiation detector which can be used in this experiment.\t(1 mark)\n\t(e)\tIf the experiment is repeated by using a stronger magnetic field, which parts on the photographic film would be darkened after it is developed? Explain briefly.\t(4 marks)",
         "ocr": "",
@@ -419,13 +433,13 @@
           "sha256": "032e6f64dbb7211179e01f5c9e53357edcb34b5c8c680daea5daa4fac1162c2c",
           "pdf": "qb-pdf/QB_501/5_ch01_LQ_e.pdf",
           "pages": [
-            4
+            5
           ],
           "bbox_pt": [
             51.150001525878906,
-            186.64974975585938,
+            71.9997787475586,
             156.4929962158203,
-            198.82675170898438
+            84.1767807006836
           ],
           "origin": "libreoffice"
         }
