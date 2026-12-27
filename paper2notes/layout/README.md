@@ -257,6 +257,7 @@ Run `node --test --test-name-pattern='nginx serves both practice modules' paper2
 The tests check source identity, book mappings, published paths, filters and lesson preservation.
 
 Run `chrome-devtools-axi run < paper2notes/scripts/question-bank.browser.mjs` at both viewport sizes, as below, to check the question bank’s totals, chapter list, paging and publisher scans for all nine books.
+Run `NOTES_URL=http://127.0.0.1:8000 python3 paper2notes/scripts/question-bank-toggle.browser.py` with Playwright and Chromium to check that each row’s header opens and closes it by mouse, touch and keyboard, in both sources of all nine books. It needs no images.
 
 For answer labels, [serve the notes locally with the approved images](../../docs/public-crops-gcs.md#local-developer-preview).
 Run these commands from the repository root to check the question bank and Book 1:

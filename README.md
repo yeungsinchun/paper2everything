@@ -93,7 +93,7 @@ python3 -m http.server --directory paper2notes/notes 8000
 
 The question bank lists every past-paper and publisher question. Choose a book to narrow both tabs.
 Open [the question bank](http://localhost:8000/qb/#qb) and search **Publisher sets** for `PHY15033101`.
-Choose **Open**, then **Explain with notes** to read the linked definition without leaving the question.
+Tap or click the row’s header to see the question, then choose **Explain with notes** to read the linked definition without leaving the question.
 Use **Select** across sources or books in the same tab. **Copy IDs** copies one prefixed ID per line; **Clear** removes the selection.
 
 **Practice an elective (Books 6–9).** Open a chapter and choose **Paper 2 questions** or **Question-bank sets**.
