@@ -186,11 +186,22 @@ test('reviewed long questions appear in their correct books and topics, not Book
 test('the book build rejects a missing approved publisher question or its crop rows', () => {
   const { assets, excluded_inventory } = loadManifest().manifest;
   const banks = data('qb_deployed').deployed.banks;
-  const catalog = { publisher: corpus.index.items, withheld: excluded_inventory.incomplete_qb_crops.items };
-  const glassHouse = assets.find(a => a.source_identity.item_id === 'PHY11023109' && a.source_identity.role === 'question');
-  assert.throws(() => practiceImages(assets.filter(a => a !== glassHouse), banks, catalog), /PHY11023109/);
-  delete glassHouse.practice_rows;
-  assert.throws(() => practiceImages(assets, banks, catalog), /PHY11023109/);
+  const withheld = excluded_inventory.incomplete_qb_crops.items;
+  for (const bank of banks) {
+    const publisher = corpus.index.items.filter(item => item.bank === bank);
+    const catalog = { publisher, withheld };
+    const questions = assets.filter(({ source_identity: item }) => item.qb_bank === bank && item.role === 'question');
+    assert.doesNotThrow(() => practiceImages(questions, banks, catalog), bank);
+    for (const question of questions) {
+      const id = new RegExp(question.source_identity.item_id);
+      const others = questions.filter(asset => asset !== question);
+      assert.throws(() => practiceImages(others, banks, catalog), id);
+      for (const practice_rows of [undefined, []]) {
+        const incomplete = [...others, { ...question, practice_rows }];
+        assert.throws(() => practiceImages(incomplete, banks, catalog), id);
+      }
+    }
+  }
 });
 
 test('Practice uses approved question and answer paths with matching source identities', () => {
