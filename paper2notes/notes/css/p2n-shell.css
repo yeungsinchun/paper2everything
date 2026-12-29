@@ -217,8 +217,8 @@ a{text-decoration:none}
 /* The scroll container must also contain KaTeX’s absolutely positioned hidden MathML. */
 @media(max-width:560px){
   .p2n-page-frame table.notes{position:relative;display:block;width:max-content;max-width:100%;overflow-x:auto;overflow-y:hidden}
-  /* Set no column minimum: 8.5rem a column pushed every third column past a 390px screen. */
-  .p2n-page-frame table.notes :is(th,td){padding:var(--space-2) 6px}
+  /* Leave room for wider fallback glyphs without shrinking the type or the row spacing. */
+  .p2n-page-frame table.notes :is(th,td){padding:var(--space-2) var(--space-1)}
 }
 @media print{
   .p2n-top,.p2n-foot,.page-tools,.p2n-page-tools,.section-dse,.quiz-slides,.quiz-nav,.stage-replay,.deploy-commit-footer{display:none}

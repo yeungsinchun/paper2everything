@@ -28,7 +28,7 @@ Worked-example titles keep the case you write, so symbols and units stay correct
 Box labels (`class="tag"`) appear in capitals. Wrap each physics symbol in one with `<span class="sym">` to keep its case, as in `Fission vs <span class="sym">α</span>-decay`.
 With the notes served locally and open in the browser, run `chrome-devtools-axi run < paper2notes/scripts/symbol-case.browser.mjs` to check titles and labels in every book.
 Keep every figure label clear of lines, arrows, frames and other labels. After you change a figure, run `chrome-devtools-axi run < paper2notes/scripts/figure-labels.browser.mjs` the same way. One run measures all nine books at laptop and phone width.
-Lesson tables (`table.notes`) share one phone rule in `notes/css/p2n-shell.css`: columns narrow to their longest word, and a table that still does not fit scrolls inside its own frame. Do not set column widths or change the `display` of table rows in a chapter sheet. To check every book at 390px, run `chrome-devtools-axi run < paper2notes/scripts/phone-tables.browser.mjs` the same way.
+Lesson tables (`table.notes`) share one phone rule in `notes/css/p2n-shell.css`: columns narrow to their content, compact horizontal cell padding leaves room for fallback fonts, and a table that still does not fit scrolls inside its own frame. Do not set column widths or change the `display` of table rows in a chapter sheet. To check every book at 390px, run `chrome-devtools-axi run < paper2notes/scripts/phone-tables.browser.mjs` the same way.
 
 In each Book 6–9 section, put exactly one `<!-- elective-practice -->` marker in `content`.
 The compiler replaces it with both practice quizzes and adds chapter filters to the question bank links on each elective map.
