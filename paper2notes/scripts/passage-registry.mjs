@@ -88,6 +88,11 @@ function verifiedByRoute(pointerStore) {
   return found;
 }
 
+function lockedStructure(field) {
+  const parts = field.parts.map(part => part.public.kind === 'text' ? ['text'] : [part.public.kind, part.raw]);
+  return digest(JSON.stringify(['paper2notes.locked-structure.v1', field.opening, parts, field.closing]));
+}
+
 function previousLocations(revisions) {
   const current = revisions.at(-1);
   const seen = new Set([`${current.route}#${current.anchor}`]);
@@ -141,6 +146,7 @@ export function compilePassages(pages, registry, pointerStore, { previous } = {}
       const reason = matching.length ? 'ambiguous target' : candidates.length ? 'stale target' : 'missing or protected target';
       throw new Error(`${passage.id}: ${reason} at ${binding.route}#${binding.anchor}`);
     }
+    if (!matching[0].exactMore) throw new Error(`${passage.id}: ambiguous More disclosure or paragraph`);
     let field;
     try { field = limitField(matching[0], binding.only); }
     catch (error) { throw new Error(`${passage.id}: ${error.message}`); }
@@ -149,7 +155,8 @@ export function compilePassages(pages, registry, pointerStore, { previous } = {}
     owners.add(key);
     const entry = { id: passage.id, anchor: binding.anchor, kind: binding.kind, version: passage.revisions.length,
       baseHash: binding.baseHash, parts: field.parts.map(part => ({ ...part.public })), previousLocations: previousLocations(passage.revisions) };
-    registeredFields.set(passage.id, { route: page.route, content: page.content, field, version: entry.version, pageId: binding.pageId });
+    registeredFields.set(passage.id, { route: page.route, content: page.content, field, version: entry.version,
+      pageId: binding.pageId, lockedStructure: lockedStructure(field) });
     publicPages.get(binding.pageId).passages.push(entry);
   }
   const projection = [...publicPages.values()];
@@ -158,14 +165,34 @@ export function compilePassages(pages, registry, pointerStore, { previous } = {}
   }
   const body = { schema: editionSchema, pages: projection };
   const edition = { schema: editionSchema, editionId: digest(JSON.stringify(body)), pages: projection };
+  function resolve(base) {
+    const target = registeredFields.get(base.passageId);
+    if (!target || base.pageId !== target.pageId) throw new Error('target_not_found');
+    if (base.baseVersion !== target.version || base.baseHash !== target.field.baseHash) throw new Error('stale_base');
+    return target;
+  }
+  const baseKeys = ['pageId', 'passageId', 'baseVersion', 'baseHash'];
   return {
     edition,
     preview(edit) {
-      if (!ownKeys(edit, ['pageId', 'passageId', 'baseVersion', 'baseHash', 'words'])) throw new Error('invalid_edit');
-      const target = registeredFields.get(edit.passageId);
-      if (!target || edit.pageId !== target.pageId) throw new Error('target_not_found');
-      if (edit.baseVersion !== target.version || edit.baseHash !== target.field.baseHash) throw new Error('stale_base');
+      if (!ownKeys(edit, [...baseKeys, 'words'])) throw new Error('invalid_edit');
+      const target = resolve(edit);
       return { route: target.route, content: replaceWords(target.content, target.field, edit.words) };
+    },
+    privateSnapshot(base) {
+      if (!ownKeys(base, baseKeys)) throw new Error('invalid_edit');
+      const target = resolve(base);
+      return { passageId: base.passageId, lockedStructure: target.lockedStructure,
+        words: target.field.parts.filter(part => part.public.kind === 'text').map(part => part.public.text) };
+    },
+    restoreWords(base, historical) {
+      if (!ownKeys(base, baseKeys)) throw new Error('invalid_edit');
+      const target = resolve(base);
+      if (historical?.passageId !== base.passageId || historical.lockedStructure !== target.lockedStructure) {
+        throw new Error('locked_structure_changed');
+      }
+      replaceWords(target.content, target.field, historical.words);
+      return [...historical.words];
     },
   };
 }
@@ -178,7 +205,9 @@ export function checkPublishedEdition(edition, readPage) {
     const fields = sourceFields(main[1], []);
     for (const passage of page.passages) {
       const matches = fields.filter(field => field.anchor === passage.anchor && field.kind === passage.kind && field.baseHash === passage.baseHash);
-      if (matches.length !== 1) throw new Error(`${passage.id}: registered field not unique and current in generated ${page.route}`);
+      if (matches.length !== 1 || !matches[0].exactMore) {
+        throw new Error(`${passage.id}: registered field not unique and current in generated ${page.route}`);
+      }
     }
   }
 }

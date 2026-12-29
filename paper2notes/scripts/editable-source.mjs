@@ -47,7 +47,8 @@ function elements(html) {
     const selfClose = /\/\s*$/.test(tail) && (tag === 'svg' || parent?.foreign);
     const attrs = attributesOf(selfClose ? tail.replace(/\/\s*$/, '') : tail);
     const node = { tag, attrs: attrs ?? new Map(), validAttrs: attrs !== null, start: token.index,
-      begin: tokens.lastIndex, parent, foreign: tag === 'svg' || tag === 'math' || parent?.foreign };
+      begin: tokens.lastIndex, parent, children: [], foreign: tag === 'svg' || tag === 'math' || parent?.foreign };
+    parent?.children.push(node);
     nodes.push(node);
     if (rawElements.has(tag)) {
       const end = new RegExp(`</${tag}\\s*>`, 'gi');
@@ -161,11 +162,16 @@ export function sourceFields(html, verifiedAnchors) {
     if (idea <= 0 || chain.some(hidden) || chain.slice(idea + 1).some(node => !['article', 'section', 'div'].includes(node.tag))) continue;
     const kind = fieldKind(field, chain.slice(0, idea), chain[idea]);
     if (!kind || verified.some(node => node.start < field.after && field.start < node.after)) continue;
-    const anchor = chain.slice(0, idea + 1).find(node => node.attrs.has('id'))?.attrs.get('id');
+    const anchorNode = chain.slice(0, idea + 1).find(node => node.attrs.has('id'));
+    const anchor = anchorNode?.attrs.get('id');
     if (!anchor || !/^[a-zA-Z][\w.:-]*$/.test(anchor) || byId.get(anchor).length !== 1) continue;
     const raw = html.slice(field.begin, field.end);
     const parts = splitField(raw);
-    if (parts) fields.push({ anchor, kind, baseHash: digest(html.slice(field.start, field.after)),
+    const exactMore = kind !== 'more' || (anchorNode === field.parent.parent &&
+      anchorNode.children.filter(node => is(node, 'details', 'fig-more')).length === 1 &&
+      field.parent.children.filter(node => is(node, 'p')).length === 1);
+    if (parts) fields.push({ anchor, kind, exactMore, baseHash: digest(html.slice(field.start, field.after)),
+      opening: html.slice(field.start, field.begin), closing: html.slice(field.end, field.after),
       start: field.begin, end: field.end, parts });
   }
   return fields;
