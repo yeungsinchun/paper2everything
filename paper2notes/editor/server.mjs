@@ -1,9 +1,9 @@
 import { createServer } from 'node:http';
 import { isIP } from 'node:net';
 import { pathToFileURL } from 'node:url';
-import { api, bad, database, equal, forbidden, keyed, limited, missing, rate, schema, sha, store, unauthorized, unavailable } from './core.mjs';
+import { api, bad, database, equal, forbidden, keyed, keyedQueue, limited, missing, rate, schema, sha, store, unauthorized, unavailable } from './core.mjs';
 import { challenge, checkLogin, claims, currentAccount, deleteAccount, eligible, getSession, googleVerifier,
-  login, logout, writeCsrf } from './accounts.mjs';
+  login, logout, writeCsrf, writeScope } from './accounts.mjs';
 import { comparePage, comparePassage, edition, pageHistory, pageVersion, restorePreview, revision } from './history.mjs';
 import { createProposal, decide, getProposal, listProposals, restore } from './proposals.mjs';
 import { decideReport, listReports, report } from './moderation.mjs';
@@ -86,6 +86,9 @@ export function service({ config, db, now = Date.now, verifyGoogle, fetchManifes
   const transact = config && store(db);
   const verify = config && (verifyGoogle ?? googleVerifier(config.clientId));
   let inFlight = 0;
+  // Avoid local read-to-write lock upgrades racing on the same counter or browser session.
+  // Firestore still enforces correctness across service instances and operator jobs.
+  const charge = keyedQueue(), write = keyedQueue();
   const server = createServer({ maxHeaderSize: 16384, requestTimeout: 10_000, headersTimeout: 5000 }, async (req, res) => {
     if (!config || inFlight >= 48) { req.resume(); send(res, unavailable()); return; }
     inFlight++;
@@ -126,32 +129,37 @@ export function service({ config, db, now = Date.now, verifyGoogle, fetchManifes
       const time = now();
       const c = { req, params, query, now: time, network: keyed(config.key, `${Math.floor(time / 86400000)}\0${network ?? 'release'}`),
         config, key: config.key };
-      const budget = await transact(tx => rate(tx, route.release ? 'release-http' : 'browser-http', c.network, time, 240));
+      const rateScope = route.release ? 'release-http' : 'browser-http';
+      const budget = await charge(`${rateScope}:${c.network}`, () => transact(tx => rate(tx, rateScope, c.network, time, 240)));
       if (!budget) throw limited();
       c.body = await bodyOf(req, route.body);
       if (route.body && !route.body(c.body)) throw bad();
-      let verified;
-      if (route.handler === login) {
-        const reject = await transact(tx => checkLogin(tx, c));
-        if (reject) throw reject;
-        try { verified = claims(await verify(c.body.credential), config.clientId, time); }
-        catch (e) {
-          if (e.code || e.response) throw unavailable();
+      const run = async () => {
+        if (res.headersSent) return unavailable();
+        let verified;
+        if (route.handler === login) {
+          const reject = await charge(`google:${c.network}`, () => transact(tx => checkLogin(tx, { ...c, now: now() })));
+          if (reject) return reject;
+          try { verified = claims(await verify(c.body.credential), config.clientId, now()); }
+          catch (e) { if (e.code || e.response) return unavailable(); }
         }
-      }
-      if (route.handler === receive) {
-        try { c.checkedManifest = await fetchManifest(config.manifest); }
-        catch { c.checkedManifest = null; }
-      }
-      const result = await transact(async tx => {
-        if (route.handler === login) return login(tx, c, verified);
-        if (!route.session) return route.handler(tx, c);
-        const auth = await currentAccount(tx, c);
-        if (!auth) return unauthorized();
-        if (writes && !writeCsrf(c, auth)) return forbidden();
-        if (route.handler === restorePreview && !eligible(auth.a, c)) return forbidden();
-        return route.handler(tx, c, auth);
-      }, !writes);
+        if (route.handler === receive) {
+          try { c.checkedManifest = await fetchManifest(config.manifest); }
+          catch { c.checkedManifest = null; }
+        }
+        if (res.headersSent) return unavailable();
+        return transact(async tx => {
+          const call = { ...c, now: now() };
+          if (route.handler === login) return login(tx, call, verified);
+          if (!route.session) return route.handler(tx, call);
+          const auth = await currentAccount(tx, call);
+          if (!auth) return unauthorized();
+          if (writes && !writeCsrf(call, auth)) return forbidden();
+          if (route.handler === restorePreview && !eligible(auth.a, call)) return forbidden();
+          return route.handler(tx, call, auth);
+        }, !writes);
+      };
+      const result = writes ? await write(route.release ? 'release' : writeScope(req, c.network), run) : await run();
       if (!res.headersSent) send(res, result);
     } catch (e) {
       if (!req.complete) { res.shouldKeepAlive = false; req.resume(); }

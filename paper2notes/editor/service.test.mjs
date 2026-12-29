@@ -256,7 +256,7 @@ test('approved service scenarios: real Book 2 review, verified release, history,
     const own = await create(teacher, input, 'own-teacher');
     assert.equal((await decision(teacher, own.data)).status, 403);
     const results = await Promise.all([decision(teacher, accepted), decision(teacher, accepted)]);
-    assert.deepEqual(results.map(r => r.data.status), ['approved', 'approved']);
+    assert.deepEqual(results.map(r => [r.status, r.data.status ?? r.data.code]), [[200, 'approved'], [200, 'approved']]);
     const decisions = await txn(tx => tx.list('decisions', { where: [['proposalId', '==', accepted.id]] }), true);
     assert.equal(decisions.length, 1);
     assert.equal(decisions[0].reason, 'approved_exact_text');

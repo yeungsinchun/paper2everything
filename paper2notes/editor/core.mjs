@@ -69,6 +69,18 @@ export function store(db) {
   }, readOnly ? { readOnly: true } : { maxAttempts: 5 });
 }
 
+export function keyedQueue() {
+  const tails = new Map();
+  return async (key, run) => {
+    const earlier = tails.get(key);
+    const work = (earlier ?? Promise.resolve()).then(run);
+    const tail = work.then(() => {}, () => {});
+    tails.set(key, tail);
+    try { return await work; }
+    finally { if (tails.get(key) === tail) tails.delete(key); }
+  };
+}
+
 export async function retry(tx, context, operation, principal, payload, run, replay) {
   const key = context.req.headers['idempotency-key'];
   if (!valid('Id')(key)) return bad();

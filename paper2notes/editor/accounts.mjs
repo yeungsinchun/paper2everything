@@ -11,6 +11,10 @@ const readCookie = (req, name) => {
   const value = found.length === 1 ? found[0].slice(name.length + 1) : '';
   return /^[\w-]{32}$/.test(value) ? value : '';
 };
+export function writeScope(req, network) {
+  const token = readCookie(req, sessionCookie) || readCookie(req, challengeCookie);
+  return token ? sha(token) : network;
+}
 const cookie = (name, value, max) => `${name}=${value}; Max-Age=${max}; Path=/; Secure; HttpOnly; SameSite=Lax`;
 export function sameOrigin(c) {
   return c.req.headers.origin === c.config.origin && !['cross-site', 'same-site'].includes(c.req.headers['sec-fetch-site']);
