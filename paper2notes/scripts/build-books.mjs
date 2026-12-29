@@ -505,8 +505,21 @@ export function checkBooks({ output = notesDir, source = layoutDir, write = fals
   return { count: pages.length + banks.length, errors };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  if (process.argv.slice(2).some(a => a !== '--check')) throw new Error('Usage: build-books.mjs [--check]');
-  const result = checkBooks({ write: !process.argv.includes('--check') });
-  if (result.errors.length) { console.error(result.errors.join('\n')); process.exitCode = 1; }
-  else console.log(`Shared book layout: ${result.count} routes ${process.argv.includes('--check') ? 'checked' : 'built'}.`);
+  const args = process.argv.slice(2);
+  if (args[0] === '--edition-manifest' && (args.length === 1 || (args.length === 3 && args[1] === '--previous-registry'))) {
+    const { checkPublishedEdition, loadPassageEdition } = await import('./passage-registry.mjs');
+    const layout = loadLayout();
+    const { edition } = loadPassageEdition({ pages: layout.pages, layout: layoutDir,
+      pointerStore: join(project, '../paper2db/metadata/pointers/notes.json'), previous: args[2] });
+    const byRoute = new Map(layout.pages.map(page => [page.route, page]));
+    checkPublishedEdition(edition, route => renderPage(byRoute.get(route), layout));
+    console.log(JSON.stringify(edition));
+  } else {
+    if (args.length > 1 || (args.length && args[0] !== '--check')) {
+      throw new Error('Usage: build-books.mjs [--check | --edition-manifest [--previous-registry <file>]]');
+    }
+    const result = checkBooks({ write: !args.length });
+    if (result.errors.length) { console.error(result.errors.join('\n')); process.exitCode = 1; }
+    else console.log(`Shared book layout: ${result.count} routes ${args.length ? 'checked' : 'built'}.`);
+  }
 }

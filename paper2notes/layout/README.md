@@ -34,6 +34,10 @@ In each Book 6–9 section, put exactly one `<!-- elective-practice -->` marker 
 The compiler replaces it with both practice quizzes and adds chapter filters to the question bank links on each elective map.
 Keep the marker out of all other pages. See [elective practice](../../docs/elective-exam-practice.md) for the reviewed inputs and checks.
 
+## Editable passage catalog
+
+`editable-passages.json` binds stable IDs to reviewed text fields in `pages/`. When changing registered wording, append the new binding; when moving a page or anchor, preserve its ID and append the new location. The [v1 passage contract](../../docs/notes-editing.md#maintainer-workflow) explains the binding hash, fixed content, and previous-registry check. `build-books.mjs --edition-manifest` exports the public projection to stdout only. It does not publish the registry or enable editing.
+
 ## Book and chapter contents
 
 Edit `contents.html` once to change the nine book overviews and 46 chapter maps. Those pages use `notes/css/book-layout.css`.

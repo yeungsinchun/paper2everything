@@ -26,6 +26,8 @@ import { runLeakCheck } from "./leak-check.mjs";
 import { lintAnchors } from "./anchor-lint.mjs";
 import { checkAbsencePanels, checkPage, checkSnapshot, loadAvailability, loadSource, referenceCounts, checkDocumentedReferenceCounts } from "./dse-availability.mjs";
 import { manifestPathSet, validateManifest } from "../build/fetch-public-crops.mjs";
+import { layoutDir, loadPages } from "../build-books.mjs";
+import { checkPublishedEdition, loadPassageEdition } from "../passage-registry.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, "../..");
@@ -621,6 +623,13 @@ function main() {
   checkPublicCropsManifest();
   checkDseAvailability();
   errors.push(...lintAnchors({ repoRoot }).errors);
+  try {
+    const { edition } = loadPassageEdition({ pages: loadPages(), layout: layoutDir,
+      pointerStore: join(repoRoot, '../paper2db/metadata/pointers/notes.json') });
+    checkPublishedEdition(edition, route => readFileSync(join(notesDir, route), 'utf8'));
+  } catch (error) {
+    fail(`editable passages: ${error.message}`);
+  }
 
   if (errors.length > 0) {
     console.error(`ci-check: ${errors.length} problem(s) found:\n`);
