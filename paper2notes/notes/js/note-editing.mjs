@@ -1,6 +1,7 @@
 import {
   account, passageIndex, snapshot, checkDraft, proposal, compatibleFields, privateRecord,
-  reviewDecision, publicHistory, publicComparison, sameVersionScope, diffWords, SUMMARY_LIMIT, FEEDBACK_LIMIT,
+  reviewDecision, confirmsSubmission, confirmsDecision, publicHistory, publicComparison, versionKey, versionTarget,
+  sameVersionScope, diffWords, SUMMARY_LIMIT, FEEDBACK_LIMIT,
 } from './note-editing-state.mjs';
 
 const buttons = {
@@ -12,7 +13,7 @@ const buttons = {
 const required = ['mountGoogle', 'signOut', 'passage', 'submit', 'privateStatus', 'decide', 'history', 'compare', 'restorePreview'];
 const statusLabel = {
   waiting: 'Waiting for a teacher', returned: 'Changes requested', approved: 'Awaiting publication',
-  'publication-failed': 'Publication delayed', published: 'Edit published',
+  stale: 'Based on an older version', 'publication-failed': 'Publication delayed', published: 'Edit published',
 };
 const sameFields = (old, latest) => compatibleFields(old, latest) && old.parts.every((part, i) =>
   part.kind === 'prose' || part.text === latest.parts[i].text);
@@ -311,7 +312,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
       privateRow.append(group('ne-status-row', group('ne-status-copy', node('strong', label),
         para(item.summary), para(statusLabel[item.status], 'ne-muted')),
       button(action, control => {
-        if (item.released) openHistory(control, item.released);
+        if (item.released) openHistory(control, versionTarget(item.released));
         else { remember(control); showProposal(item, false); }
       }, { name: `${action}: ${label}` })));
     }
@@ -328,6 +329,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
       refreshAfterWrite = true;
     }
     for (const control of host.querySelectorAll('button')) control.disabled = true;
+    for (const field of inline.querySelectorAll('input,textarea')) field.readOnly = true;
     guardTab();
     return true;
   }
@@ -336,6 +338,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     if (!writing) return;
     writing = false;
     for (const control of host.querySelectorAll('button')) control.disabled = false;
+    for (const field of inline.querySelectorAll('input,textarea')) field.readOnly = false;
     guardTab();
     if (refreshAfterWrite) {
       refreshAfterWrite = false;
@@ -574,6 +577,8 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   async function sendDraft(d, box, control) {
     const input = proposal(session, d);
     if (!input || !box.active() || !beginWrite()) return;
+    const before = d.base;
+    const after = draftText(d, true);
     box.message.textContent = 'Sending edit…';
     try {
       const result = await service.submit(input, { signal: box.abort.signal });
@@ -586,7 +591,9 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
         showConflict(d);
       } else {
         const item = privateRecord(result?.proposal);
-        if (result?.kind !== 'submitted' || !item?.isOwn || item.passageId !== d.base.passageId || item.status !== 'waiting') throw new Error('Unconfirmed submission');
+        if (result?.kind !== 'submitted' || !confirmsSubmission(item, page.id, input, before, after)) {
+          throw new Error('Unconfirmed submission');
+        }
         drafts.delete(d.owner);
         guardTab();
         own = [item, ...own.filter(entry => entry.id !== item.id && entry.id !== d.revises)];
@@ -644,12 +651,14 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     if (!session || (reviewing ? !session.canReview || !item.independent : !item.isOwn)) return;
     const box = panel(reviewing && item.status === 'waiting' ? 'Review an edit' : statusLabel[item.status],
       reviewing ? showQueue : () => closePanel(item.passageId), reviewing ? 'Review queue' : 'Lesson');
-    box.body.append(node('h3', passageName(item.passageId, item.passageLabel)), para(item.summary), para(item.alias, 'ne-muted'));
+    box.body.append(node('h3', passageName(item.passageId, item.passageLabel)), para(item.summary));
+    if (item.alias) box.body.append(para(item.alias, 'ne-muted'));
     if (item.feedback) prepend(box.body, `Teacher feedback: ${item.feedback}`);
     if (item.before && item.after) box.body.append(comparison(item.before, item.after, 'Published', 'Proposed'));
     const state = {
       waiting: reviewing ? 'Approval sends the edit for publication. Feedback goes only to the author.' : 'Only you and the reviewing teacher can see this edit.',
       returned: 'The lesson has not changed.', approved: 'The lesson stays unchanged until publication.',
+      stale: 'The published passage changed. This edit cannot be approved against the older wording.',
       'publication-failed': 'The edit has not appeared in the public lesson.', published: 'Publication is confirmed.',
     };
     box.body.append(para(state[item.status], 'ne-muted'));
@@ -687,7 +696,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
       const result = await service.decide(input, { signal: box.abort.signal });
       if (!box.active()) return;
       const decided = privateRecord(result);
-      if (decided?.id !== item.id || !decided.independent || decided.status !== (action === 'approve' ? 'approved' : 'returned')) throw new Error('Unconfirmed review');
+      if (!confirmsDecision(decided, item, input)) throw new Error('Unconfirmed review');
       reviews = reviews.filter(p => p.id !== item.id);
       drawPrivate();
       showProposal(decided, true);
@@ -703,6 +712,8 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   function versionURL(version) {
     const link = new URL(win.location.href);
     link.searchParams.set('note-version', version.id);
+    if (version.passageId) link.searchParams.set('note-passage', version.passageId);
+    else link.searchParams.delete('note-passage');
     return link.href;
   }
 
@@ -713,11 +724,11 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     box.public = true;
     box.message.textContent = 'Loading history…';
     try {
-      const versions = publicHistory(await service.history(page.id, { signal: box.abort.signal, requestedVersion: requested }));
+      const versions = publicHistory(await service.history(page.id, { signal: box.abort.signal, requestedTarget: requested }));
       if (!box.active()) return;
       if (!versions) throw new Error('Invalid history');
       box.message.textContent = '';
-      if (!versions.length) {
+      if (!versions.entries.length && !versions.nextCursor && !requested) {
         box.body.append(para('There are no published versions yet.'));
         return;
       }
@@ -730,64 +741,110 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   }
 
   function showHistory(box, versions, requested, trigger) {
-    const visible = versions.filter(v => !v.withheld);
-    let first = requested ? visible.find(v => v.id === requested) : visible[0];
+    const rows = new Map(versions.entries.map(v => [versionKey(v), v]));
+    let selectedKey = requested && versionKey(requested);
+    let cursor = versions.nextCursor;
+    const readCursors = new Set();
+    let loading = false;
+    let visible;
+    let first;
+    let second;
     const comparableWith = version => version ? visible.filter(v => v !== version && sameVersionScope(v, version)) : [];
-    let second = comparableWith(first)[0];
-    if (requested && !versions.some(v => v.id === requested)) box.message.textContent = 'This version is unavailable.';
-    if (versions.find(v => v.id === requested)?.withheld) box.message.textContent = 'This version was withheld.';
     const list = node('ol', null, { class: 'ne-versions' });
     const pickButtons = new Map();
-    for (const v of versions) {
-      const date = node('time', new Date(v.when).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }), { datetime: v.when });
-      const name = v.withheld ? 'Version withheld' : v.label;
-      const link = node('a', null, { href: versionURL(v), class: 'ne-permalink', 'aria-label': `${name}, ${date.textContent}` });
-      link.append(date);
-      link.addEventListener('click', event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        win.history.replaceState(win.history.state, '', link.href);
-        if (!v.withheld && first !== v) selectFirst(v);
-        if (v.withheld) selectFirst();
-      });
-      const item = node('li');
-      if (v.withheld) {
-        item.className = 'ne-withheld';
-        item.append(para('Version withheld'), link);
-      } else {
-        const pick = button(v.label, () => selectFirst(v), { name: `${comparableWith(v).length ? 'Compare' : 'View'} ${v.label}` });
-        pickButtons.set(v.id, pick);
-        item.append(pick, group('ne-version-info', para(v.summary), group('ne-version-meta',
-          ...(v.alias ? [node('span', v.alias)] : []), link, ...(v.current ? [node('strong', 'Current', { class: 'ne-badge' })] : []))));
-      }
-      list.append(item);
-    }
-    box.body.append(list);
+    const pagingStatus = node('p', null, { role: 'status', class: 'ne-message' });
+    const older = button('Load older versions', loadOlder);
     const select = node('select', null, { id: 'ne-compare-version' });
     const compareLabel = node('label', null, { for: select.id });
     const compareMessage = node('p', null, { role: 'status', class: 'ne-message' });
     const compareBody = group('ne-comparisons');
     const picker = group('ne-history-controls', compareLabel, select);
-    box.body.append(picker, compareMessage, compareBody);
+    box.body.append(list, group('ne-version-meta', older, pagingStatus), picker, compareMessage, compareBody);
+
+    function renderRows(secondKey) {
+      const versions = [...rows.values()].sort((a, b) => Date.parse(b.when) - Date.parse(a.when) ||
+        (versionKey(a) < versionKey(b) ? -1 : 1));
+      visible = versions.filter(v => !v.withheld);
+      first = selectedKey ? visible.find(v => versionKey(v) === selectedKey) : visible[0];
+      if (first) selectedKey = versionKey(first);
+      const candidates = comparableWith(first);
+      second = candidates.find(v => versionKey(v) === secondKey) ?? candidates[0];
+      if (selectedKey && !first) box.message.textContent = rows.get(selectedKey)?.withheld ? 'This version was withheld.' : 'This version is unavailable.';
+      else if (first) box.message.textContent = '';
+      list.replaceChildren();
+      pickButtons.clear();
+      for (const v of versions) {
+        const date = node('time', new Date(v.when).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }), { datetime: v.when });
+        const name = v.withheld ? 'Version withheld' : v.label;
+        const link = node('a', null, { href: versionURL(v), class: 'ne-permalink', 'aria-label': `${name}, ${date.textContent}` });
+        link.append(date);
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          win.history.replaceState(win.history.state, '', link.href);
+          selectFirst(v);
+        });
+        const item = node('li');
+        if (v.withheld) {
+          item.className = 'ne-withheld';
+          item.append(para('Version withheld'), link);
+        } else {
+          const pick = button(v.label, () => selectFirst(v), { name: `${comparableWith(v).length ? 'Compare' : 'View'} ${v.label}` });
+          pickButtons.set(versionKey(v), pick);
+          item.append(pick, group('ne-version-info', para(v.summary), group('ne-version-meta',
+            ...(v.alias ? [node('span', v.alias)] : []), link, ...(v.current ? [node('strong', 'Current', { class: 'ne-badge' })] : []))));
+        }
+        list.append(item);
+      }
+      older.hidden = !cursor;
+      updatePicker();
+    }
+
+    async function loadOlder() {
+      if (!cursor || loading || !box.active()) return;
+      loading = true;
+      older.disabled = true;
+      pagingStatus.textContent = 'Loading older versions…';
+      try {
+        const result = publicHistory(await service.history(page.id, { cursor, signal: box.abort.signal }));
+        if (!box.active()) return;
+        if (!result || result.nextCursor === cursor || readCursors.has(result.nextCursor)) throw new Error('Invalid history cursor');
+        readCursors.add(cursor);
+        cursor = result.nextCursor;
+        for (const entry of result.entries) {
+          const key = versionKey(entry);
+          if (!rows.has(key) || entry.withheld) rows.set(key, entry);
+        }
+        renderRows(second && versionKey(second));
+        pagingStatus.textContent = result.entries.length ? 'Older versions loaded.' : 'No older versions were returned.';
+        if (older.hidden) focus(pagingStatus, false);
+      } catch {
+        if (box.active()) pagingStatus.textContent = 'Could not load older versions. Try again.';
+      } finally {
+        loading = false;
+        older.disabled = false;
+      }
+    }
     function selectFirst(version) {
-      if (version && version === first) return;
-      first = version;
+      if (version === first) return;
+      selectedKey = versionKey(version);
+      first = version.withheld ? undefined : version;
       const candidates = comparableWith(first);
       if (!candidates.includes(second)) second = candidates[0];
-      box.message.textContent = version ? '' : 'This version was withheld.';
+      box.message.textContent = first ? '' : 'This version was withheld.';
       updatePicker();
     }
     function updatePicker() {
-      for (const [id, control] of pickButtons) control.setAttribute('aria-pressed', String(id === first?.id));
+      for (const [id, control] of pickButtons) control.setAttribute('aria-pressed', String(!!first && id === versionKey(first)));
       const candidates = comparableWith(first);
       picker.hidden = candidates.length === 0;
       compareLabel.textContent = first ? `Compare ${first.label} with` : '';
-      select.replaceChildren(...candidates.map(v => node('option', v.label, { value: v.id })));
-      if (second) select.value = second.id;
+      select.replaceChildren(...candidates.map(v => node('option', v.label, { value: versionKey(v) })));
+      if (second) select.value = versionKey(second);
       void showComparison();
     }
     select.addEventListener('change', () => {
-      const version = comparableWith(first).find(v => v.id === select.value);
+      const version = comparableWith(first).find(v => versionKey(v) === select.value);
       if (!version) return;
       second = version;
       void showComparison();
@@ -823,7 +880,8 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
             }), node('span', 'Starts a new reviewed edit.')));
           }
           if (typeof service.report === 'function') part.append(button('Report version', control => {
-            const open = () => reportVersion(later, change.passageId, () => void openHistory(trigger, later.id));
+            const open = () => reportVersion(later, change.passageId,
+              () => void openHistory(trigger, versionTarget(later.id, later.passageId)));
             if (session) open();
             else signIn(control, { passageId: change.passageId }, open);
           }));
@@ -835,12 +893,12 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
         compareBody.append(button('Retry comparison', () => void showComparison()));
       }
     }
-    updatePicker();
+    renderRows();
   }
 
   async function restoreVersion(version, passage, trigger) {
     if (!session?.canEdit || version.withheld || version.current) return;
-    const box = panel('Opening restored draft', () => void openHistory(trigger, version.id), 'History');
+    const box = panel('Opening restored draft', () => void openHistory(trigger, versionTarget(version.id)), 'History');
     box.message.textContent = 'Loading passage…';
     try {
       const restored = await service.restorePreview(page.id, passage, version.id, { signal: box.abort.signal });
@@ -868,7 +926,8 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     if (!session || version.withheld) return;
     const box = panel('Report a version', back, 'History');
     const reason = inputField('Private reason', 'ne-report', '', FEEDBACK_LIMIT, () => {}, true);
-    box.body.append(para('This report goes to moderators, not public history.'), reason.element);
+    const target = versionTarget(version.id, version.passageId);
+    box.body.append(node('h3', version.label), para('This report goes to moderators, not public history.'), reason.element);
     box.foot.append(button('Send report', async control => {
       const description = reason.input.value.trim();
       if (!description || description.length > FEEDBACK_LIMIT) {
@@ -878,7 +937,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
       if (!beginWrite()) return;
       box.message.textContent = 'Sending report…';
       try {
-        const outcome = await service.report({ passageId, version: version.id, reason: description }, { signal: box.abort.signal });
+        const outcome = await service.report({ pageId: page.id, passageId, target, reason: description }, { signal: box.abort.signal });
         if (!box.active()) return;
         if (outcome?.kind !== 'received') throw new Error('Unconfirmed report');
         endWrite();
@@ -913,8 +972,9 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   host.addEventListener('keydown', escapeWorkspace);
   drawToolbar();
   void updatePrivate();
-  const version = new URL(win.location.href).searchParams.get('note-version');
-  if (version) void openHistory(toolbar.querySelector('.ne-edit')?.nextElementSibling ?? toolbar.firstElementChild, version);
+  const params = new URL(win.location.href).searchParams;
+  const requested = versionTarget(params.get('note-version'), params.get('note-passage'));
+  if (requested) void openHistory(toolbar.querySelector('.ne-edit')?.nextElementSibling ?? toolbar.firstElementChild, requested);
 
   return Object.freeze({ editPassage, refreshPrivate: updatePrivate, destroy() {
     if (writing) return false;

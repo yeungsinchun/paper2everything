@@ -36,7 +36,7 @@ async ({ role, more, eligible, exact }) => {
   const versions = [revision('tracked', 'Version 2', '2026-12-20T06:00:00Z', 'Give both path lengths.', true),
     revision('first', 'Version 1', '2026-12-15T01:00:00Z', 'First tracked edition.')];
   const candidate = {
-    id: 'proposed-clarification', revision: 'proposal-revision', passageId: distance.id, status: 'waiting', isOwn: false,
+    id: 'proposed-clarification', revision: 'proposal-revision', pageId: page.id, passageId: distance.id, status: 'waiting', isOwn: false,
     summary: 'Explain how the two legs add up.', alias: person.alias, canDecide: true,
     before: original, after: { ...original, parts: [{ ...fields[0], text: 'Distance includes both parts of the path, including each turn.' }] },
   };
@@ -47,7 +47,8 @@ async ({ role, more, eligible, exact }) => {
   let receipt;
   let read;
   const current = { actor: role === 'teacher' ? teacher : null, signInAs: role === 'teacher' ? teacher : person,
-    anchor: null, submitted: [], restored: [], compared: [], decisions: [], events: [], next: '', published: original, provider: null };
+    anchor: null, submitted: [], restored: [], compared: [], lookups: [], reports: [], decisions: [], events: [],
+    next: '', published: original, provider: null };
   const waitForReceipt = async (operation, signal) => {
     current.events.push(`${operation}:started`);
     if (current.hold === operation) await new Promise(resolve => { receipt = resolve; });
@@ -81,13 +82,18 @@ async ({ role, more, eligible, exact }) => {
           { id: 'locked-label', kind: 'locked', text: 'Fig 1.1' }] };
         return { kind: 'conflict', latest: pathBase };
       }
-      if (next) throw Object.assign(new Error('Private error details'), { code: next });
+      if (next && next !== 'wrong-submit-receipt') throw Object.assign(new Error('Private error details'), { code: next });
       const base = await service.passage(input.passageId);
       const replacements = new Map(input.changes.map(part => [part.id, part.text]));
       const n = proposals.size + 1;
       const proposal = { ...candidate, id: `proposal-${n}`, revision: `proposal-revision-${n}`, summary: input.summary,
         passageId: input.passageId, owner: current.actor.actorKey, revises: input.revises, before: base,
         after: { ...base, parts: base.parts.map(p => replacements.has(p.id) ? { ...p, text: replacements.get(p.id) } : p) } };
+      if (next === 'wrong-submit-receipt') {
+        const different = { ...proposal, after: { ...base, parts: base.parts.map(part =>
+          part.kind === 'prose' ? { ...part, text: 'A vector points north.' } : part) } };
+        return { kind: 'submitted', proposal: forCaller(different, current.actor) };
+      }
       proposals.set(proposal.id, proposal);
       if (input.revises) saved.add(input.revises);
       return { kind: 'submitted', proposal: forCaller(proposal, current.actor) };
@@ -98,6 +104,10 @@ async ({ role, more, eligible, exact }) => {
       if (current.hold === 'private') await new Promise(resolve => { read = resolve; });
       current.events.push(`private:${signal.aborted ? 'aborted' : 'received'}`);
       const items = [...proposals.values()].filter(item => !saved.has(item.id)).map(item => forCaller(item, who));
+      if (exact && who.actorKey === person.actorKey) items.push({ ...candidate, id: 'earlier-explanation-edit', isOwn: true,
+        status: 'stale', alias: null, passageId: 'retired-explanation', passageLabel: 'Earlier explanation',
+        summary: 'Clarify the starting point.', before: { ...pathBase, passageId: 'retired-explanation' },
+        after: { ...pathBase, passageId: 'retired-explanation' } });
       return { mine: items.filter(item => item.isOwn), reviews: [...items.filter(item => !item.isOwn), ownTeacher, deniedTeacher] };
     },
     async decide(input, { signal }) {
@@ -105,40 +115,57 @@ async ({ role, more, eligible, exact }) => {
       await waitForReceipt('decision', signal);
       const item = proposals.get(input.id);
       const decided = { ...item, status: input.action === 'approve' ? 'approved' : 'returned', feedback: input.feedback };
+      if (current.next === 'wrong-decision-receipt') {
+        current.next = '';
+        return forCaller({ ...decided, revision: 'different-proposal-digest' }, current.actor);
+      }
       proposals.set(item.id, decided);
       return forCaller(decided, current.actor);
     },
-    async history(pageId, { requestedVersion }) {
+    async history(pageId, { requestedTarget, cursor }) {
+      current.lookups.push({ requestedTarget, cursor });
       if (current.next === 'history-offline') throw new Error('Unavailable');
-      if (current.next === 'empty-history') return [];
+      if (current.next === 'empty-history') return { entries: [], nextCursor: null };
       const list = [...versions, { ...versions[0], id: 'unreleased', state: 'approved', summary: 'Private draft should not appear' }];
-      if (!exact) return list;
+      if (!exact) return { entries: list, nextCursor: null };
+      if (cursor === 'before-launch') {
+        return { entries: [{ ...revision('older', 'Earlier edition', '2026-12-05T06:00:00Z', 'Clarify <vector> terminology.'),
+          alias: null }, versions[1]], nextCursor: null };
+      }
       const row = (id, label, passageId, when) => ({ ...revision(id, label, when, 'Clarify the passage.'), passageId });
       list.push(row('definition-1', 'Definition 1', distance.id, '2026-12-10T06:00:00Z'),
         row('definition-2', 'Definition 2', distance.id, '2026-12-11T06:00:00Z'),
         row('path-1', 'Explanation 1', path.id, '2026-12-09T06:00:00Z'),
         { ...revision('withheld', 'Restricted version label', '2026-12-22T06:00:00Z', 'Restricted summary', true),
           alias: 'Restricted alias', withheld: true });
-      if (requestedVersion === 'archived') list.push(revision('archived', 'Archived edition', '2026-12-08T06:00:00Z', 'Available by its direct link.'));
-      return list;
+      if (requestedTarget?.kind === 'page-version' && requestedTarget.id === 'archived') list.push(revision('archived', 'Archived edition', '2026-12-08T06:00:00Z', 'Available by its direct link.'));
+      if (requestedTarget?.kind === 'passage-revision' && requestedTarget.passageId !== distance.id && requestedTarget.id === 'definition-2') {
+        return { entries: [], nextCursor: null };
+      }
+      return { entries: list, nextCursor: 'before-launch' };
     },
     async compare(id, first, second, { passageId }) {
       current.compared.push({ first, second, passageId });
-      const edition = { first: earlier, tracked: original, recent, archived: earlier, 'definition-1': earlier, 'definition-2': original };
+      const edition = { first: earlier, tracked: original, recent, archived: earlier, older: earlier, 'definition-1': earlier, 'definition-2': original };
       const changes = [{ state: 'released', passageId: distance.id, before: edition[first], after: edition[second], canRestore: true }];
       if (exact && !passageId) {
         const retired = { ...pathBase, passageId: 'retired-explanation' };
         changes.push({ state: 'released', passageId: retired.passageId, passageLabel: 'Earlier explanation',
           before: { ...retired, parts: [{ text: 'The mouse starts at A.' }] }, after: retired, canRestore: true });
       }
-      return { state: 'released', first, second, changes, omitted: exact && !passageId, email: 'private@example.test' };
+      return { state: 'released', first, second, passageId, changes, omitted: exact && !passageId, email: 'private@example.test' };
     },
     async restorePreview(id, passage, version) {
       current.restored.push({ id, passage, version });
       return { version, state: 'released', current: current.published, original: earlier };
     },
     async report(input, { signal }) {
+      current.reports.push(input);
       await waitForReceipt('report', signal);
+      if (current.next === 'report-unavailable') {
+        current.next = '';
+        throw new Error('Report unavailable');
+      }
       return { kind: 'received' };
     },
   };

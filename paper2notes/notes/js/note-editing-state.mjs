@@ -3,6 +3,7 @@ const text = (v, max) => typeof v === 'string' && v.length <= max;
 export const SUMMARY_LIMIT = 120;
 export const FEEDBACK_LIMIT = 240;
 const FIELD_LIMIT = 4000;
+const WORD_LIMIT = 2000;
 
 export function account(value) {
   if (!token(value?.actorKey) || !text(value.alias, 100) || !value.alias.trim()) return null;
@@ -41,8 +42,16 @@ export function checkDraft(base, values, summary) {
     const value = values.get(part.id);
     if (typeof value !== 'string' || !value.trim()) {
       problems.set(part.id, 'Enter some text.');
-    } else if (value.length > part.limit) {
-      problems.set(part.id, `Use ${part.limit} characters or fewer.`);
+    } else if ([...value].length > Math.min(part.limit, WORD_LIMIT)) {
+      problems.set(part.id, `Use ${Math.min(part.limit, WORD_LIMIT)} characters or fewer.`);
+    } else if (/[\r\n\u2028\u2029]/u.test(value)) {
+      problems.set(part.id, 'Keep this text on one line.');
+    } else if (/ {2}/u.test(value)) {
+      problems.set(part.id, 'Use one space at a time.');
+    } else if (/[<>\\$]/u.test(value)) {
+      problems.set(part.id, 'Remove angle brackets, backslashes and dollar signs.');
+    } else if (/[\p{Cc}\p{Cf}\p{Cs}]/u.test(value)) {
+      problems.set(part.id, 'Remove hidden control characters.');
     } else if (value !== part.text) changes.push({ id: part.id, text: value });
   }
   const reason = typeof summary === 'string' ? summary.trim() : '';
@@ -71,12 +80,14 @@ export function compatibleFields(before, latest) {
   return before.parts.every((p, i) => p.id === latest.parts[i].id && p.kind === latest.parts[i].kind);
 }
 
-const states = new Set(['waiting', 'returned', 'approved', 'publication-failed', 'published']);
+const states = new Set(['waiting', 'returned', 'stale', 'approved', 'publication-failed', 'published']);
 export function privateRecord(value) {
-  if (!token(value?.id) || !token(value.revision) || !states.has(value.status) || !token(value.passageId) ||
-      !text(value.summary, SUMMARY_LIMIT) || !text(value.alias, 100) || (value.status === 'published' && !token(value.released))) return null;
+  if (!token(value?.id) || !token(value.revision) || !states.has(value.status) || !token(value.pageId) || !token(value.passageId) ||
+      !text(value.summary, SUMMARY_LIMIT) || (value.alias !== null && !text(value.alias, 100)) ||
+      (value.revises != null && !token(value.revises)) || (value.status === 'published' && !token(value.released))) return null;
   return {
-    id: value.id, revision: value.revision, passageId: value.passageId, status: value.status,
+    id: value.id, revision: value.revision, pageId: value.pageId, passageId: value.passageId, status: value.status,
+    revises: value.revises ?? null,
     passageLabel: text(value.passageLabel, 200) ? value.passageLabel : '',
     isOwn: value.isOwn === true, independent: value.isOwn === false,
     canDecide: value.isOwn === false && value.canDecide === true,
@@ -92,25 +103,58 @@ export function reviewDecision(session, item, action, feedback = '') {
   if (!['approve', 'return'].includes(action)) return null;
   const reason = typeof feedback === 'string' ? feedback.trim() : '';
   if (action === 'return' && (!reason || reason.length > FEEDBACK_LIMIT)) return null;
-  return { id: item.id, revision: item.revision, action, ...(action === 'return' ? { feedback: reason } : {}) };
+  return { id: item.id, revision: item.revision, baseVersion: item.before.version, base: item.before.base, action,
+    ...(action === 'return' ? { feedback: reason } : {}) };
+}
+
+function sameSnapshot(expected, result) {
+  return !!expected && !!result && expected.version === result.version && expected.base === result.base &&
+    compatibleFields(expected, result) && expected.parts.every((part, i) => part.text === result.parts[i].text);
+}
+
+export function confirmsSubmission(item, pageId, input, before, after) {
+  return item?.isOwn === true && item.status === 'waiting' && item.pageId === pageId && item.passageId === input.passageId &&
+    item.summary === input.summary && item.revises === (input.revises ?? null) &&
+    sameSnapshot(before, item.before) && sameSnapshot(after, item.after);
+}
+
+export function confirmsDecision(result, item, input) {
+  return result?.independent === true && result.id === input.id && result.revision === input.revision &&
+    result.pageId === item.pageId && result.passageId === item.passageId && result.summary === item.summary &&
+    result.status === (input.action === 'approve' ? 'approved' : 'returned') &&
+    (input.action !== 'return' || result.feedback === input.feedback) && result.revises === item.revises &&
+    sameSnapshot(item.before, result.before) && sameSnapshot(item.after, result.after);
+}
+
+export function versionKey(version) {
+  return version.passageId ? `${version.passageId}/${version.id}` : version.id;
+}
+
+export function versionTarget(id, passageId = null) {
+  if (!token(id) || (passageId !== null && !token(passageId))) return null;
+  return passageId ? { kind: 'passage-revision', id, passageId } : { kind: 'page-version', id };
 }
 
 export function publicHistory(value) {
-  if (!Array.isArray(value)) return null;
+  if (!Array.isArray(value?.entries) || (value.nextCursor !== null && (!text(value.nextCursor, 512) || !value.nextCursor))) return null;
   const ids = new Set();
   const versions = [];
-  for (const row of value) {
-    if (row?.state !== 'released' || !token(row.id) || ids.has(row.id) ||
+  for (const row of value.entries) {
+    if (row?.state !== 'released' || !token(row.id) ||
         !text(row.when, 35) || !Number.isFinite(Date.parse(row.when)) || typeof row.withheld !== 'boolean' ||
         (row.passageId != null && !token(row.passageId))) continue;
     const omitted = row.withheld === true;
-    if (!omitted && (!text(row.label, 80) || !row.label.trim() || !text(row.summary, 500) || !text(row.alias, 100))) continue;
-    ids.add(row.id);
+    if (!omitted && (!text(row.label, 80) || !row.label.trim() || !text(row.summary, 500) ||
+        (row.alias !== null && !text(row.alias, 100)))) continue;
+    const key = versionKey(row);
+    if (ids.has(key)) continue;
+    ids.add(key);
     versions.push({ id: row.id, label: omitted ? '' : row.label, when: row.when, withheld: omitted,
       current: !omitted && row.current === true, summary: omitted ? 'Version withheld' : row.summary, alias: omitted ? '' : row.alias,
       ...(row.passageId ? { passageId: row.passageId } : {}) });
   }
-  return versions.sort((a, b) => Date.parse(b.when) - Date.parse(a.when) || (a.id < b.id ? -1 : 1));
+  return { entries: versions.sort((a, b) => Date.parse(b.when) - Date.parse(a.when) || (versionKey(a) < versionKey(b) ? -1 : 1)),
+    nextCursor: value.nextCursor };
 }
 
 function releasedText(value, id) {
@@ -125,7 +169,7 @@ export function sameVersionScope(first, second) {
 
 export function publicComparison(value, first, second) {
   if (first.id === second.id || first.withheld || second.withheld || !sameVersionScope(first, second) || value?.state !== 'released' ||
-      value.first !== first.id || value.second !== second.id || !Array.isArray(value.changes)) return null;
+      value.first !== first.id || value.second !== second.id || !sameVersionScope(value, first) || !Array.isArray(value.changes)) return null;
   const changes = [];
   const seen = new Set();
   for (const row of value.changes) {
