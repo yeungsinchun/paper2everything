@@ -1,6 +1,6 @@
 import {
   account, passageIndex, snapshot, checkDraft, proposal, compatibleFields, privateRecord,
-  reviewDecision, confirmsSubmission, confirmsDecision, publicHistory, publicComparison, versionKey, versionTarget,
+  reviewDecision, confirmsSubmission, confirmsDecision, publicHistory, retainHistoryEntry, publicComparison, versionKey, versionTarget,
   sameVersionScope, diffWords, SUMMARY_LIMIT, FEEDBACK_LIMIT,
 } from './note-editing-state.mjs';
 
@@ -416,7 +416,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
         button('Start new', () => { box.finish(); destination(); }))));
   }
 
-  async function loadDraft(id, back = choose) {
+  async function loadDraft(id, back = choose, superseded) {
     if (!session?.canEdit || !page.passages.has(id)) return;
     const box = panel('Opening passage', back, 'Back');
     const who = session;
@@ -425,12 +425,13 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
       const base = snapshot(await service.passage(id, { signal: box.abort.signal }), id);
       if (!box.active() || session !== who) return;
       if (!base) throw new Error('Unavailable passage');
-      putDraft(newDraft(base));
+      if (superseded) superseded.conflict = base;
+      putDraft(superseded ?? newDraft(base));
     } catch (error) {
       if (!box.active()) return;
       if (expire(error)) return;
       box.message.textContent = 'This passage cannot be edited right now.';
-      box.foot.append(button('Retry', () => void loadDraft(id, back), { tone: 'ne-primary' }));
+      box.foot.append(button('Retry', () => void loadDraft(id, back, superseded), { tone: 'ne-primary' }));
     }
   }
 
@@ -664,13 +665,15 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     box.body.append(para(state[item.status], 'ne-muted'));
     if (reviewing && reviewDecision(session, item, 'approve')) {
       box.foot.append(button('Request changes', () => feedbackForm(item)), button('Approve', control => void decide(item, 'approve', '', box, control), { tone: 'ne-primary' }));
-    } else if (item.isOwn && item.status === 'returned' && page.passages.has(item.passageId) && item.before && item.after && session.canEdit && sameFields(item.before, item.after)) {
+    } else if (item.isOwn && (item.status === 'returned' || item.status === 'stale') && page.passages.has(item.passageId) &&
+        item.before && item.after && session.canEdit && sameFields(item.before, item.after)) {
       box.foot.append(button('Revise edit', trigger => protectDraft(trigger, () => {
         const values = new Map(item.after.parts.filter(p => p.kind === 'prose').map(p => [p.id, p.text]));
         const d = newDraft(item.before, values, item.summary);
         d.revises = item.id;
         d.feedback = item.feedback;
-        putDraft(d);
+        if (item.status === 'stale') void loadDraft(item.passageId, () => showProposal(item, false), d);
+        else putDraft(d);
       }), { tone: 'ne-primary' }));
     }
   }
@@ -811,10 +814,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
         if (!result || result.nextCursor === cursor || readCursors.has(result.nextCursor)) throw new Error('Invalid history cursor');
         readCursors.add(cursor);
         cursor = result.nextCursor;
-        for (const entry of result.entries) {
-          const key = versionKey(entry);
-          if (!rows.has(key) || entry.withheld) rows.set(key, entry);
-        }
+        for (const entry of result.entries) retainHistoryEntry(rows, entry);
         renderRows(second && versionKey(second));
         pagingStatus.textContent = result.entries.length ? 'Older versions loaded.' : 'No older versions were returned.';
         if (older.hidden) focus(pagingStatus, false);

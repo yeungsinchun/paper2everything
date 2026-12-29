@@ -84,10 +84,11 @@ const states = new Set(['waiting', 'returned', 'stale', 'approved', 'publication
 export function privateRecord(value) {
   if (!token(value?.id) || !token(value.revision) || !states.has(value.status) || !token(value.pageId) || !token(value.passageId) ||
       !text(value.summary, SUMMARY_LIMIT) || (value.alias !== null && !text(value.alias, 100)) ||
-      (value.revises != null && !token(value.revises)) || (value.status === 'published' && !token(value.released))) return null;
+      (value.revises != null && !token(value.revises)) || (value.restores != null && !token(value.restores)) ||
+      (value.status === 'published' && !token(value.released))) return null;
   return {
     id: value.id, revision: value.revision, pageId: value.pageId, passageId: value.passageId, status: value.status,
-    revises: value.revises ?? null,
+    revises: value.revises ?? null, restores: value.restores ?? null,
     passageLabel: text(value.passageLabel, 200) ? value.passageLabel : '',
     isOwn: value.isOwn === true, independent: value.isOwn === false,
     canDecide: value.isOwn === false && value.canDecide === true,
@@ -114,7 +115,7 @@ function sameSnapshot(expected, result) {
 
 export function confirmsSubmission(item, pageId, input, before, after) {
   return item?.isOwn === true && item.status === 'waiting' && item.pageId === pageId && item.passageId === input.passageId &&
-    item.summary === input.summary && item.revises === (input.revises ?? null) &&
+    item.summary === input.summary && item.revises === (input.revises ?? null) && item.restores === (input.restores ?? null) &&
     sameSnapshot(before, item.before) && sameSnapshot(after, item.after);
 }
 
@@ -122,7 +123,7 @@ export function confirmsDecision(result, item, input) {
   return result?.independent === true && result.id === input.id && result.revision === input.revision &&
     result.pageId === item.pageId && result.passageId === item.passageId && result.summary === item.summary &&
     result.status === (input.action === 'approve' ? 'approved' : 'returned') &&
-    (input.action !== 'return' || result.feedback === input.feedback) && result.revises === item.revises &&
+    (input.action !== 'return' || result.feedback === input.feedback) && result.revises === item.revises && result.restores === item.restores &&
     sameSnapshot(item.before, result.before) && sameSnapshot(item.after, result.after);
 }
 
@@ -135,25 +136,31 @@ export function versionTarget(id, passageId = null) {
   return passageId ? { kind: 'passage-revision', id, passageId } : { kind: 'page-version', id };
 }
 
+export function retainHistoryEntry(rows, entry) {
+  const key = versionKey(entry);
+  const previous = rows.get(key);
+  const disclosure = row => row.withheld ? 3 : row.containsWithheldChanges ? 2 : row.alias === null ? 1 : 0;
+  // A later pagination result can be older than a moderation decision we have already seen.
+  if (!previous || disclosure(entry) >= disclosure(previous)) rows.set(key, entry);
+}
+
 export function publicHistory(value) {
   if (!Array.isArray(value?.entries) || (value.nextCursor !== null && (!text(value.nextCursor, 512) || !value.nextCursor))) return null;
-  const ids = new Set();
-  const versions = [];
+  const versions = new Map();
   for (const row of value.entries) {
     if (row?.state !== 'released' || !token(row.id) ||
         !text(row.when, 35) || !Number.isFinite(Date.parse(row.when)) || typeof row.withheld !== 'boolean' ||
         (row.passageId != null && !token(row.passageId))) continue;
     const omitted = row.withheld === true;
-    if (!omitted && (!text(row.label, 80) || !row.label.trim() || !text(row.summary, 500) ||
-        (row.alias !== null && !text(row.alias, 100)))) continue;
-    const key = versionKey(row);
-    if (ids.has(key)) continue;
-    ids.add(key);
-    versions.push({ id: row.id, label: omitted ? '' : row.label, when: row.when, withheld: omitted,
-      current: !omitted && row.current === true, summary: omitted ? 'Version withheld' : row.summary, alias: omitted ? '' : row.alias,
+    const partial = !omitted && !row.passageId && row.containsWithheldChanges === true;
+    if (!omitted && (!text(row.label, 80) || !row.label.trim() || (!partial &&
+        (!text(row.summary, 500) || (row.alias !== null && !text(row.alias, 100)))))) continue;
+    retainHistoryEntry(versions, { id: row.id, label: omitted ? '' : row.label, when: row.when, withheld: omitted,
+      current: !omitted && row.current === true, summary: omitted ? 'Version withheld' : partial ? 'Some changes withheld.' : row.summary,
+      alias: omitted ? '' : partial ? null : row.alias, ...(partial ? { containsWithheldChanges: true } : {}),
       ...(row.passageId ? { passageId: row.passageId } : {}) });
   }
-  return { entries: versions.sort((a, b) => Date.parse(b.when) - Date.parse(a.when) || (versionKey(a) < versionKey(b) ? -1 : 1)),
+  return { entries: [...versions.values()].sort((a, b) => Date.parse(b.when) - Date.parse(a.when) || (versionKey(a) < versionKey(b) ? -1 : 1)),
     nextCursor: value.nextCursor };
 }
 

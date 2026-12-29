@@ -82,18 +82,21 @@ async ({ role, more, eligible, exact }) => {
           { id: 'locked-label', kind: 'locked', text: 'Fig 1.1' }] };
         return { kind: 'conflict', latest: pathBase };
       }
-      if (next && next !== 'wrong-submit-receipt') throw Object.assign(new Error('Private error details'), { code: next });
+      if (next && !['wrong-submit-receipt', 'wrong-restore-source'].includes(next)) {
+        throw Object.assign(new Error('Private error details'), { code: next });
+      }
       const base = await service.passage(input.passageId);
       const replacements = new Map(input.changes.map(part => [part.id, part.text]));
       const n = proposals.size + 1;
       const proposal = { ...candidate, id: `proposal-${n}`, revision: `proposal-revision-${n}`, summary: input.summary,
-        passageId: input.passageId, owner: current.actor.actorKey, revises: input.revises, before: base,
+        passageId: input.passageId, owner: current.actor.actorKey, revises: input.revises, restores: input.restores, before: base,
         after: { ...base, parts: base.parts.map(p => replacements.has(p.id) ? { ...p, text: replacements.get(p.id) } : p) } };
       if (next === 'wrong-submit-receipt') {
         const different = { ...proposal, after: { ...base, parts: base.parts.map(part =>
           part.kind === 'prose' ? { ...part, text: 'A vector points north.' } : part) } };
         return { kind: 'submitted', proposal: forCaller(different, current.actor) };
       }
+      if (next === 'wrong-restore-source') return { kind: 'submitted', proposal: forCaller({ ...proposal, restores: 'another-edition' }, current.actor) };
       proposals.set(proposal.id, proposal);
       if (input.revises) saved.add(input.revises);
       return { kind: 'submitted', proposal: forCaller(proposal, current.actor) };
@@ -130,7 +133,7 @@ async ({ role, more, eligible, exact }) => {
       if (!exact) return { entries: list, nextCursor: null };
       if (cursor === 'before-launch') {
         return { entries: [{ ...revision('older', 'Earlier edition', '2026-12-05T06:00:00Z', 'Clarify <vector> terminology.'),
-          alias: null }, versions[1]], nextCursor: null };
+          alias: null }, { ...versions[0], containsWithheldChanges: true, alias: null, summary: 'Some changes withheld.' }, versions[1]], nextCursor: null };
       }
       const row = (id, label, passageId, when) => ({ ...revision(id, label, when, 'Clarify the passage.'), passageId });
       list.push(row('definition-1', 'Definition 1', distance.id, '2026-12-10T06:00:00Z'),
@@ -176,6 +179,13 @@ async ({ role, more, eligible, exact }) => {
     refresh: () => ui.refreshPrivate(), destroy: () => ui.destroy(),
     releaseRead() { read(); },
     releaseWrite() { current.hold = ''; receipt(); },
+    staleEdit() {
+      proposals.set('stale-definition-edit', { ...candidate, id: 'stale-definition-edit', owner: person.actorKey, status: 'stale',
+        summary: 'Explain vector direction.', before: earlier, after: { ...earlier, parts: [{ ...earlier.parts[0],
+          text: 'A vector has a size and points in a direction.' }] } });
+      current.published = recent;
+      return ui.refreshPrivate();
+    },
     releasedEdit() {
       const item = [...proposals.values()].find(item => item.status === 'approved');
       if (!item) throw new Error('No approved edit to release');

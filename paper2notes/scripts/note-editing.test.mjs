@@ -94,7 +94,7 @@ test('write receipts acknowledge only matching proposals and decisions', () => {
   const wrongWording = { ...clarified, parts: [part, ...clarified.parts.slice(1)] };
   const altered = {
     pageId: 'page-0020', passageId: 'book2:displacement', before: { ...published, base: 'different-base' },
-    after: wrongWording, summary: 'Different summary.', revises: 'another-proposal',
+    after: wrongWording, summary: 'Different summary.', revises: 'another-proposal', restores: 'unrequested-edition',
   };
   const fields = Object.entries(altered);
   const input = { passageId: id, summary };
@@ -109,6 +109,11 @@ test('write receipts acknowledge only matching proposals and decisions', () => {
   assert.equal(confirmsSubmission(privateRecord({ ...base, isOwn: true, before: { ...published, version: 'later' } }),
     submitted.pageId, input, published, clarified), false);
   assert.equal(confirmsSubmission(privateRecord(base), submitted.pageId, input, published, clarified), false);
+  for (const restores of [null, 'previous-release', 'different-release']) {
+    const receipt = privateRecord({ ...base, restores, isOwn: true });
+    assert.equal(confirmsSubmission(receipt, submitted.pageId, { ...input, restores: 'previous-release' }, published, clarified),
+      restores === 'previous-release');
+  }
   assert.equal(confirmsDecision(privateRecord({ ...base, id: 'another-proposal', status: 'approved' }), pending, approved), false);
   for (const revision of ['proposal-v1', 'another-digest']) {
     for (const feedback of ['Clarify the two legs.', 'Clarify the diagram.']) {
@@ -173,6 +178,21 @@ test('public rows and comparisons contain only released, unwithheld reading text
   }
   assert.equal(publicComparison({ state: 'released', first: newest.id, second: old.id, changes: [] }, old, newest), null);
 });
+// The v1 privacy rule uses the strongest redaction even when history repeats a version in different order.
+test('overlapping releases never revive redacted public history metadata', () => {
+  const row = { id: 'edition-2', state: 'released', label: 'Second edition', when: '2026-12-20T06:00:00Z',
+    alias, current: true, withheld: false, summary };
+  const variants = [row, { ...row, alias: null }, { ...row, containsWithheldChanges: true }, { ...row, withheld: true }];
+  const aliases = [alias, null, null, ''];
+  const summaries = [summary, summary, 'Some changes withheld.', 'Version withheld'];
+  for (let first = 0; first < variants.length; first++) for (let second = 0; second < variants.length; second++) {
+    const { entries } = publicHistory({ entries: [variants[first], variants[second]], nextCursor: null });
+    const strongest = Math.max(first, second);
+    assert.equal(entries.length, 1);
+    assert.equal(entries[0].alias, aliases[strongest]);
+    assert.equal(entries[0].summary, summaries[strongest]);
+  }
+});
 function withoutState({ state, ...rest }) { return rest; }
 
 // The accepted screen and v1 allow page versions, but only a passage's own revisions may be compared directly.
@@ -181,9 +201,12 @@ test('version pairs and both change snapshots stay in one passage scope', () => 
   const scopes = [undefined, id, retired];
   const result = (scope, passageId, afterId) => ({ state: 'released', first: 'launch', second: 'clarified', passageId: scope,
     changes: [{ state: 'released', passageId, before: { ...published, passageId }, after: { ...clarified, passageId: afterId } }] });
-  for (const first of scopes) for (const second of scopes) for (const field of [id, retired]) for (const after of [id, retired]) {
-    const changes = publicComparison(result(first, field, after), { id: 'launch', passageId: first }, { id: 'clarified', passageId: second });
-    assert.equal(changes?.changes[0]?.passageId ?? null, first === second && (first === undefined || first === field) && field === after ? field : null);
+  for (const first of scopes) for (const second of scopes) for (const echo of scopes) {
+    for (const field of [id, retired]) for (const after of [id, retired]) {
+      const changes = publicComparison(result(echo, field, after), { id: 'launch', passageId: first }, { id: 'clarified', passageId: second });
+      const expected = first === second && first === echo && (first === undefined || first === field) && field === after;
+      assert.equal(changes?.changes[0]?.passageId ?? null, expected ? field : null);
+    }
   }
 });
 
