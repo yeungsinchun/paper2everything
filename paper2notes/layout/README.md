@@ -205,6 +205,10 @@ Run `chrome-devtools-axi run < paper2notes/scripts/chapter-pdf.browser.mjs` at 1
 The overview check measures icon placement and checks the Question Bank destination. On phones, the map check keeps the icons beside the title, and the lesson check opens and closes the topic fan and verifies its links.
 At 620px or below, tap the bottom-right list button, hover or use Enter. Choose a labelled topic to move to its section. Escape closes the fan.
 
+### Powers in lessons
+
+Set powers with KaTeX in formulas, or use raised characters or `<sup>` in short inline notation. For plain-text labels and canvas readouts, use superscript characters such as `10⁻⁶` rather than a caret. With the local notes site open, run `chrome-devtools-axi run < paper2notes/scripts/lesson-powers.browser.mjs` to audit lesson and summary text and exercise the sound-intensity ladder and orbital-period answer.
+
 ### Quick-check explanations
 
 Use ordinary paragraphs for short answers, an ordered list for a sequence or a `table.reason-table` with column headers and row headings to compare cases.

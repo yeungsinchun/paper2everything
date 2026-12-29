@@ -428,6 +428,12 @@
     { L: 140, name: "threshold of pain" }
   ];
 
+  function powerOfTen(exponent) {
+    return "10" + String(exponent).replace(/[-0-9]/g, function (digit) {
+      return digit === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[digit];
+    });
+  }
+
   S.scene("db-ladder", {
     state: { logI: -6 },
     draw: function (g, t, st) {
@@ -439,7 +445,7 @@
       for (var v = 0; v <= 140; v += 20) {
         g.line(x - 8, Y(v), x, Y(v), { c: c.ink, w: 2 });
         g.text(v + " dB", x - 16, Y(v), { size: 12, mono: true, align: "right", c: c.muted, weight: 500 });
-        g.text("10^" + (v / 10 - 12), x + 44, Y(v), { size: 12, mono: true, align: "left", c: c.faint, weight: 500 });
+        g.text(powerOfTen(v / 10 - 12), x + 44, Y(v), { size: 12, mono: true, align: "left", c: c.faint, weight: 500 });
       }
       g.text("I / W m⁻²", x + 44, top - 28, { size: 12, align: "left", c: c.faint, weight: 600 });
       SOUNDS.forEach(function (s) {
@@ -455,7 +461,7 @@
       var exp = st.logI;
       var mant = Math.pow(10, exp - Math.floor(exp));
       return {
-        I: "I = " + fmt(mant, 1) + " × 10^" + Math.floor(exp) + " W m⁻²",
+        I: "I = " + fmt(mant, 1) + " × " + powerOfTen(Math.floor(exp)) + " W m⁻²",
         L: "L = " + fmt(L, 0) + " dB"
       };
     }
