@@ -35,7 +35,10 @@
 }
 .p2n-note-editing .ne-button svg { flex: none; }
 .p2n-note-editing :is(.ne-edit,.ne-button:hover,.ne-button[aria-pressed="true"]) { background: var(--brand-soft); }
-.p2n-note-editing .ne-button[aria-pressed="true"] { border-color: var(--teal-600); }
+.p2n-note-editing .ne-button[aria-pressed="true"] {
+  border-color: var(--teal-600);
+  color: var(--teal-900);
+}
 .p2n-note-editing .ne-primary {
   background: var(--brand);
   color: white;

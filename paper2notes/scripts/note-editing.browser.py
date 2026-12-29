@@ -68,6 +68,20 @@ class EditingScreens(unittest.TestCase):
     def workspace(self, p):
         return p.get_by_role('region', name='Note editing workspace')
 
+    def pressed_history_contrast(self, control):
+        def luminance(rgb):
+            channels = [int(channel) / 255 for channel in re.findall(r'\d+', rgb)]
+            linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+            return sum(c * weight for c, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+        expect(control).to_have_attribute('aria-pressed', 'true')
+        reading = control.evaluate('''control => {
+            const { color, backgroundColor } = getComputedStyle(control);
+            return { color, backgroundColor, hovered: control.matches(':hover') };
+        }''')
+        low, high = sorted(map(luminance, (reading['color'], reading['backgroundColor'])))
+        return (high + 0.05) / (low + 0.05), reading
+
     def sign_in(self, p, alias='Teal Finch'):
         p.get_by_role('button', name='Test sign-in', exact=True).click()
         expect(p.get_by_role('button', name=f'{alias} account', exact=True)).to_be_visible()
@@ -400,6 +414,19 @@ class EditingScreens(unittest.TestCase):
                 expect(work.get_by_text('Some passages are not available in both versions.')).to_be_visible()
                 expect(work.get_by_role('heading', name='Displacement', exact=True)).to_be_visible()
                 expect(work.get_by_role('button', name='Restore Version 1')).to_have_count(1)
+                inline = work.locator('.ne-history-part').filter(has=p.get_by_role('heading', name='Displacement', exact=True)).get_by_role('button', name='Inline changes')
+                inline.press('Enter')
+                for label, control in [('Version 2', work.get_by_role('button', name='Compare Version 2')), ('Inline changes', inline)]:
+                    for hovered in (False, True):
+                        if hovered:
+                            control.hover()
+                        else:
+                            p.mouse.move(0, 0)
+                        contrast, reading = self.pressed_history_contrast(control)
+                        print(f'{width}×{height} {label}: {reading}, {contrast:.2f}:1 contrast', flush=True)
+                        self.assertEqual(reading['hovered'], hovered)
+                        self.assertGreaterEqual(contrast, 4.5, 'Pressed history labels must remain readable')
+                inline.press('Enter')
                 withheld = work.locator('.ne-withheld')
                 expect(withheld).to_have_text(re.compile('^Version withheld'))
                 self.assertNotIn('Restricted', withheld.inner_html())
