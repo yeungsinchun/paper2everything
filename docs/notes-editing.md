@@ -1,6 +1,6 @@
 # Notes editing: passage and API contract v1
 
-This contract does not enable editing. The books still serve static HTML and both chapter PDF editions without an account or JavaScript. A separate service will own sign-in, proposals, review and public history. The importer and release verification are also separate from the book compiler.
+This contract does not enable editing. The books still serve static HTML and both chapter PDF editions without an account or JavaScript. The [separate editor service](../paper2notes/editor/README.md) implements sign-in, proposals, review and public history, disabled by default. The importer and release verification are also separate from the book compiler.
 
 ## Passage edition
 
@@ -36,11 +36,11 @@ Routes and bindings are ordered journals. On a route move append a route to the 
 | Edition and page history | `GET /edition`, `GET /pages/{pageId}/history` | Anyone, on demand |
 | Page version and comparison | `GET /pages/{pageId}/versions/{pageVersionId}`, `GET /pages/{pageId}/comparison?from=…&to=…` | Anyone, released page versions only |
 | Passage revision and comparison | `GET /passages/{passageId}/revisions/{revisionId}`, `GET /passages/{passageId}/comparison?from=…&to=…` | Anyone, released snapshots of that passage only |
-| Session | `GET /session`, `POST /session/challenge`, `POST /session/google`, `DELETE /session` | The caller; request Google only when signing in |
+| Session | `GET /session`, `POST /session/challenge`, `POST /session/google`, `DELETE /session`, `DELETE /account` | The caller; request Google only when signing in |
 | Proposals and status | `POST /proposals`, `GET /proposals?scope=mine`, `GET /proposals/{proposalId}` | A signed-in Google contributor; private to the author and authorized reviewers |
 | Restore preview and submission | `GET /passages/{passageId}/restore-preview`, `POST /passages/{passageId}/restore` | An eligible signed-in contributor; only the POST writes a proposal |
 | Review | `GET /proposals?scope=review`, `POST /proposals/{proposalId}/decisions` | Assigned teachers; never the author for a decision |
-| Reports | `POST /reports`, `POST /reports/{reportId}/decisions` | Signed-in reporters; only moderators decide |
+| Reports | `POST /reports`, `GET /reports`, `POST /reports/{reportId}/decisions` | Signed-in reporters; only moderators list and decide |
 | Release | `GET /release/approved-edits`, `POST /release/receipts`, `POST /release/{releaseId}/failure` | Trusted release identities, never browser sessions |
 
 ### Account and review behavior
@@ -63,7 +63,7 @@ The checked publisher produces a `LiveReleaseManifest` with `schema: paper2notes
 
 For each artifact set, hash the raw final served bytes of each file (after footer injection for HTML) with SHA-256; use lowercase hex. Record each entry as `[path,sha256]` with a unique root-relative URL path. Join nonempty path segments with `/` and prefix `/`. Retain ASCII letters, digits and `-._~` in each segment and percent-encode the other UTF-8 bytes with uppercase hex. Reject dot segments and omit the query and fragment. Sort by path in ASCII byte order. Hash the UTF-8 compact JSON array of those entries with no BOM or trailing newline; use lowercase hex again. Use separate sets for generated site files (exclude the manifest itself, API output and both PDF sets), all notes-only chapter PDFs, and all keyed chapter PDFs. Reject missing or duplicate paths and require the two PDF sets for every chapter before issuing a receipt. Keep the sorted per-file inventories with the audit so the verifier can reproduce the aggregates rather than trusting a digest in a request.
 
-Only after matching the live manifest, current approval records and audited artifacts may the service append public history and set `publishedPageVersionId` on an author's status. Before that, even an approved edit or failed rollout has no public link. Require unique release IDs and retry keys. Rollback or withdrawal records a new event, never deletes prior history. An unverified rollout holds conflicting edits and history reads until reconciliation; a failed pre-rollout build keeps the previous edition live. Keep seven daily backups and rehearse recovery privately with redactions reapplied.
+Only after matching the live manifest, current approval records and audited artifacts may the service append public history and set `publishedPageVersionId` on an author's status. Before that, even an approved edit or failed rollout has no public link. Require unique release IDs and retry keys. The trusted operator stages the checked release and exact edit IDs before setting a rollout hold. The service compares both the live and staged manifests with the receipt. Rollback or withdrawal records a new event, never deletes prior history. An unverified rollout holds conflicting edits and history reads until reconciliation; a failed pre-rollout build keeps the previous edition live. Keep seven daily backups and rehearse recovery privately with redactions reapplied.
 
 Use `503 temporarily_unavailable` for missing release verification or service outages, not an empty history. Keep static reading available, retain unsent drafts without silently retrying with a new base, and tell the reader that editing or history is unavailable. Keep editing disabled until the account origin, terms, staffing, privacy, recovery, deploy and PDF checks are ready.
 

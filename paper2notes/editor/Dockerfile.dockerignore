@@ -1,0 +1,7 @@
+*
+!docs/notes-editing-v1.openapi.json
+!paper2notes/editor/*.mjs
+!paper2notes/editor/package*.json
+!paper2notes/scripts/editable-source.mjs
+!paper2notes/scripts/checks/leak-check.mjs
+!paper2notes/scripts/checks/leak/fingerprints.v1.json.gz
