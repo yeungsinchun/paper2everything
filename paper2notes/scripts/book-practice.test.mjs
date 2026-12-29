@@ -182,6 +182,28 @@ test('reviewed long questions appear in their correct books and topics, not Book
   }
 });
 
+// The glass-house question after the revolving lamp showed “Question image unavailable” in Practice.
+test('the book build rejects a missing approved publisher question or its crop rows', () => {
+  const { assets, excluded_inventory } = loadManifest().manifest;
+  const banks = data('qb_deployed').deployed.banks;
+  const withheld = excluded_inventory.incomplete_qb_crops.items;
+  for (const bank of banks) {
+    const publisher = corpus.index.items.filter(item => item.bank === bank);
+    const catalog = { publisher, withheld };
+    const questions = assets.filter(({ source_identity: item }) => item.qb_bank === bank && item.role === 'question');
+    assert.doesNotThrow(() => practiceImages(questions, banks, catalog), bank);
+    for (const question of questions) {
+      const id = new RegExp(question.source_identity.item_id);
+      const others = questions.filter(asset => asset !== question);
+      assert.throws(() => practiceImages(others, banks, catalog), id);
+      for (const practice_rows of [undefined, []]) {
+        const incomplete = [...others, { ...question, practice_rows }];
+        assert.throws(() => practiceImages(incomplete, banks, catalog), id);
+      }
+    }
+  }
+});
+
 test('Practice uses approved question and answer paths with matching source identities', () => {
   const { assets, excluded_inventory: excludedInventory } = loadManifest().manifest;
   const banks = data('qb_deployed').deployed.banks;
@@ -443,13 +465,10 @@ test('Book 2 publisher practice shows approved question and answer scans', async
 // would otherwise cut up the damaged copy a returning reader still holds.
 test('a replaced publisher scan has a new address and every other scan keeps its own', () => {
   const addresses = [...Object.values(images.qb), ...Object.values(images.qbAnswers).map(answer => answer.path)];
-  assert.deepEqual(addresses.filter(address => address.includes('?')).sort(), [
-    'qb/crops/qb/PHY11023108.ans.png?v=6ccd632a4589a206105db40a2aecb21b651a678ae9813a98950f7732caba65ac',
-    'qb/crops/qb/PHY11023108.png?v=47db7b7c1b75c30f4b9a6a89d6127284b57ed992230d24c3616ac9a98c63b5e9',
-    'qb/crops/qb/PHY15013103.ans.png?v=9d909981631f715c5fcf763d30ecaf8090a018bad0be6462b41682c618c8132a',
-    'qb/crops/qb/PHY18023106.ans.png?v=a6745d9ac2abbfed6ee455687e9440a42378ce9117eb8bb94c7d2c6fe7e42c39',
-    'qb/crops/qb/PHY18023106.png?v=5b07db6b34f79c71869fc68a90cab5441fb61815f913a099d26798436147bddb',
-  ]);
+  const replaced = loadManifest().manifest.assets
+    .filter(asset => asset.category === 'qb-publisher-crop' && asset.replaces_sha256)
+    .map(asset => `${asset.notes_path}?v=${asset.sha256}`);
+  assert.deepEqual(addresses.filter(address => address.includes('?')).sort(), replaced.sort());
 });
 
 test('Book 2 shows the corrected DSE option and percentage', async t => {

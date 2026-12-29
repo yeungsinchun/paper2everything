@@ -196,7 +196,7 @@ def convert_with_libreoffice(docx: Path, pdf: Path, tmp_profile: Path) -> tuple[
         "--headless",
         "--nologo",
         "--nolockcheck",
-        f"-env:UserInstallation=file://{tmp_profile}",
+        f"-env:UserInstallation={tmp_profile.resolve().as_uri()}",
         "--convert-to",
         "pdf",
         "--outdir",
@@ -204,6 +204,13 @@ def convert_with_libreoffice(docx: Path, pdf: Path, tmp_profile: Path) -> tuple[
         str(docx),
     ]
     try:
+        import pymupdf
+
+        # Without a CJK fallback LibreOffice can put Chinese in the PDF text
+        # layer but draw spaces. Keep the font local to this worker's profile.
+        fonts = tmp_profile / "user" / "fonts"
+        fonts.mkdir(parents=True, exist_ok=True)
+        (fonts / "DroidSansFallback.ttf").write_bytes(pymupdf.Font("china-t").buffer)
         pdf.unlink(missing_ok=True)
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
         # soffice names output <stem>.pdf in outdir

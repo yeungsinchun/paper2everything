@@ -383,7 +383,7 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
       if (assets.some(a => a.notes_path?.startsWith('dse/p2/'))) errors.push('Paper 2 paths must come only from verified parts');
       if (existsSync(catalogPath)) {
         const catalog = JSON.parse(readFileSync(catalogPath, 'utf8'));
-        const publisherPaths = new Map(publisherAssets.map(a => [`${a.id}:${a.role}`, a.notes_path]));
+        const publisherPaths = new Map(publisherAssets.map(a => [`${a.id}:${a.role}`, a.url]));
         for (const q of catalog.qb) {
           for (const [role, path] of [['stem', q.stem], ['answer', q.answer]]) {
             if (path === undefined && role !== 'stem') continue;
@@ -497,30 +497,23 @@ export function validateManifest({ repoRoot = DEFAULT_REPO_ROOT, manifestPath = 
     }
   }
 
-  // Storage coverage must account for every derived-bucket object exactly once:
-  // published objects (including approved Paper 2 parts), private staging and unpublished parts.
-  const coverage = manifest.storage_coverage;
+  // Replaced publisher PNGs already count in staging. Only add older images held outside staging.
+  const { storage_coverage: coverage, excluded_inventory: excluded } = manifest;
   if (coverage) {
     const publicUnique = new Set([...objects.keys(), ...electiveAssets.map(a => a.sha256), ...publisherAssets.map(a => a.sha256)]).size;
-    const superseded = ['superseded_paper2', 'superseded_elective_publisher']
-      .reduce((sum, key) => sum + (manifest.excluded_inventory?.[key]?.unique_objects ?? 0), 0);
-    const storageOnly = plannedStoredObjects - electiveAssets.length + superseded;
-    const stagingOnly = manifest.excluded_inventory?.unpublished_qb_staging?.staging_only_unique_hashes;
+    const superseded = ['superseded_paper2', 'superseded_elective_publisher', 'superseded_qb_webp']
+      .reduce((sum, key) => sum + (excluded?.[key]?.unique_objects ?? 0), 0);
+    const stagingOnly = excluded?.unpublished_qb_staging?.staging_only_unique_hashes;
     if (coverage.public_website_build_unique_objects !== publicUnique) {
       errors.push(`storage_coverage.public_website_build_unique_objects (${coverage.public_website_build_unique_objects}) !== ${publicUnique}`);
     }
     if (Number.isInteger(stagingOnly)) {
-      const accounted =
-        (coverage.public_website_build_unique_objects || 0) + stagingOnly + storageOnly;
-      if (coverage.derived_bucket_total_objects !== accounted) {
-        errors.push(
-          `storage_coverage.derived_bucket_total_objects (${coverage.derived_bucket_total_objects}) !== public (${coverage.public_website_build_unique_objects}) + staging-only (${stagingOnly}) + unpublished or superseded electives (${storageOnly}) = ${accounted}`,
-        );
+      const privateUnique = stagingOnly + plannedStoredObjects - electiveAssets.length + superseded;
+      if (coverage.derived_bucket_total_objects !== publicUnique + privateUnique) {
+        errors.push(`storage_coverage.derived_bucket_total_objects (${coverage.derived_bucket_total_objects}) !== public (${publicUnique}) + private (${privateUnique})`);
       }
-      if (coverage.non_published_storage_only_unique_objects !== stagingOnly + storageOnly) {
-        errors.push(
-          `storage_coverage.non_published_storage_only_unique_objects (${coverage.non_published_storage_only_unique_objects}) !== staging-only (${stagingOnly}) + unpublished electives (${storageOnly})`,
-        );
+      if (coverage.non_published_storage_only_unique_objects !== privateUnique) {
+        errors.push(`storage_coverage.non_published_storage_only_unique_objects (${coverage.non_published_storage_only_unique_objects}) !== ${privateUnique}`);
       }
     }
   }

@@ -3394,7 +3394,7 @@
       "images": {
         "stem": {
           "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18013105.png",
-          "sourceSha256": "4e1c253be47172d1167204227e446345adee835753345bf35691a83df3da0db7",
+          "sourceSha256": "c76b1e2ac75a38de85623e12b6196d334fce1eda37063925e683ee5375b861c2",
           "cropBox": [
             142,
             60,
@@ -3402,7 +3402,7 @@
             805
           ],
           "published": "practice/electives/crops/PHY18013105.webp",
-          "sha256": "46fdf0dfc4560c8ef48f7a89e3049e108de1512478d21bd1148a2110763c8f07"
+          "sha256": "8c472621f26ac98c52a8736195fd0f265ef981da895979b02770c3045b3421d6"
         },
         "answer": {
           "source": "paper2db/qb-web-ui-staging/qb/crops/PHY18013105.ans.png",
@@ -3416,9 +3416,6 @@
           "published": "practice/electives/crops/PHY18013105.ans.webp",
           "sha256": "bdd34f8b5798183c773b9b20dd49d663ffe552152d24949575f6824223e2e5f2"
         }
-      },
-      "notices": {
-        "stem": "SOURCE RENDER LIMIT: The parenthetical Chinese term after \"Halogen ovens\" is blank in the scan. The English question remains visible."
       }
     },
     "PHY18021101": {
@@ -5228,7 +5225,7 @@
       "images": {
         "stem": {
           "source": "paper2db/qb-web-ui-staging/qb/crops/PHY19031122.png",
-          "sourceSha256": "4b777db6a3d6564aea11a9db7e958b155cb792eacd9e7411d5a446cda85e2beb",
+          "sourceSha256": "de3967d54a49ad2f929dc91bbaa23a5b13370583cba15d33c9da203d19ea2b48",
           "cropBox": [
             142,
             60,
@@ -5236,11 +5233,8 @@
             1447
           ],
           "published": "practice/electives/crops/PHY19031122.webp",
-          "sha256": "6efcb3dea4e1f6c50fc827b80fa55ef5085cfd065bbffe186d32d63b47aa897a"
+          "sha256": "eba3b344e8b924b2cb88a96eef1a1fd466629fe5bec5932fe3b1df0297e3c9f5"
         }
-      },
-      "notices": {
-        "stem": "SOURCE RENDER LIMIT: The parenthetical Chinese term after \"oesophagus\" is blank in the scan. The English question remains visible."
       }
     },
     "PHY19031135": {

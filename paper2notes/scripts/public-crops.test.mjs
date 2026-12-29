@@ -100,7 +100,7 @@ test("tracked manifest validates cleanly, separates categories, excludes private
   assert.equal(coverage.unpublished_in_website_build_files, coverage.total_files_in_storage - publisherCrops.length);
   assert.equal(coverage.unpublished_in_website_build_files, 4);
   assert.equal(manifest.excluded_inventory.incomplete_qb_crops.files, 4);
-  assert.equal(manifest.excluded_inventory.unpublished_qb_staging.staging_only_unique_hashes, 1587);
+  assert.equal(manifest.excluded_inventory.unpublished_qb_staging.staging_only_unique_hashes, 1624);
   assert.equal(manifest.excluded_inventory.unpublished_qb_staging.hashes_shared_with_public_manifest, 7452);
 
   // Excluded inventory records zero QB originals and preserves private PDFs / staging
@@ -151,14 +151,14 @@ test("tracked manifest validates cleanly, separates categories, excludes private
     plannedKeys.add(it.encoded_sha256);
   }
   assert.equal(plannedKeys.size, 589);
-  assert.equal(manifest.storage_coverage.derived_bucket_total_objects, 11269);
+  assert.equal(manifest.storage_coverage.derived_bucket_total_objects, 11310);
   const hashes = new Set(res.delivery.map(a => a.sha256));
   assert.equal(manifest.storage_coverage.non_published_storage_only_unique_objects,
     manifest.storage_coverage.derived_bucket_total_objects - hashes.size);
   assert.ok(!hashes.has('f4353a49f6145120c2172fee8ef8336f883bbccf9319a026b946d8e779879aad'));
   const publisher = res.delivery.filter(a => a.notes_path.startsWith('practice/electives/crops/'));
   assert.equal(publisher.length, 158);
-  assert.equal(publisher.reduce((sum, a) => sum + a.size, 0), 3454758);
+  assert.equal(publisher.reduce((sum, a) => sum + a.size, 0), 3458206);
   const p2 = res.delivery.filter(a => a.notes_path.startsWith('dse/p2/'));
   assert.equal(p2.length, 589);
   assert.equal(p2.filter(a => a.role === 'question').length, 584);

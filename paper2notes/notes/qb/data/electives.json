@@ -725,11 +725,8 @@
       "routes": [
         "book8/ch01-lighting/1-1.html"
       ],
-      "stem": "practice/electives/crops/PHY18013105.webp",
-      "answer": "practice/electives/crops/PHY18013105.ans.webp",
-      "notices": {
-        "stem": "SOURCE RENDER LIMIT: The parenthetical Chinese term after \"Halogen ovens\" is blank in the scan. The English question remains visible."
-      }
+      "stem": "practice/electives/crops/PHY18013105.webp?v=8c472621f26ac98c52a8736195fd0f265ef981da895979b02770c3045b3421d6",
+      "answer": "practice/electives/crops/PHY18013105.ans.webp"
     },
     {
       "id": "PHY18021101",
@@ -1136,10 +1133,7 @@
       "routes": [
         "book9/ch03-ionizing-medical-imaging/3-5.html"
       ],
-      "stem": "practice/electives/crops/PHY19031122.webp",
-      "notices": {
-        "stem": "SOURCE RENDER LIMIT: The parenthetical Chinese term after \"oesophagus\" is blank in the scan. The English question remains visible."
-      }
+      "stem": "practice/electives/crops/PHY19031122.webp?v=eba3b344e8b924b2cb88a96eef1a1fd466629fe5bec5932fe3b1df0297e3c9f5"
     },
     {
       "id": "PHY19031135",
