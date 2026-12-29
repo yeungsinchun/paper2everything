@@ -16,11 +16,22 @@ HERE = Path(__file__).resolve().parent
 ORIGIN = 'https://notes.invalid/'
 
 
+def canvas_on_paper(data):
+    if 'rgba' in data:
+        size = (data['width'], data['height'])
+        mode = 'RGBa' if data['premultiplied'] else 'RGBA'
+        # WebGL's first pixel row is the bottom of the image.
+        rgba = Image.frombytes(mode, size, b64decode(data['rgba']), 'raw', mode, 0, -1).convert('RGBA')
+    else:
+        with Image.open(BytesIO(b64decode(data['png']))) as original:
+            rgba = original.convert('RGBA')
+    canvas = Image.new('RGB', rgba.size, 'white')
+    canvas.paste(rgba, mask=rgba.getchannel('A'))
+    return canvas
+
+
 def label_canvas(data, target):
-    with Image.open(BytesIO(b64decode(data['pixels']))) as original:
-        rgba = original.convert('RGBA')
-        canvas = Image.new('RGB', rgba.size, 'white')
-        canvas.paste(rgba, mask=rgba.getchannel('A'))
+    canvas = canvas_on_paper(data)
     if max(high - low for low, high in canvas.getextrema()) < 16:
         raise ValueError(f'Blank canvas: {target.name}')
     # Single-pixel WebGL paths disappear when reduced to a third of an A4 page.
@@ -106,7 +117,10 @@ def capture(instance, notes, route, images, directory):
         for record, picture in zip(images, data, strict=True):
             target = directory / record['src']
             if target.suffix == '.png':
-                label_canvas(picture, target)
+                try:
+                    label_canvas(picture, target)
+                except ValueError as error:
+                    raise ValueError(f'{route}#{record["figure"]}: {error}') from error
             else:
                 target.write_text(picture, encoding='utf-8')
     finally:
