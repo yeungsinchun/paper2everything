@@ -2,9 +2,11 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
+import re
 from pathlib import Path
 from threading import Thread
 import unittest
+from urllib.parse import urljoin, urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -12,9 +14,16 @@ NOTES = Path(__file__).resolve().parents[1] / 'notes'
 FIXTURE = Path(__file__).with_name('note-editing.fixture.js').read_text()
 SIZES = [(1280, 800), (390, 844)]
 BOOK2 = '/book2/ch01-position-and-displacement/distance-vs-displacement.html'
+PDFS = Path(os.environ.get('NOTES_TEST_PDFS', NOTES / 'chapters'))
 
 
 class QuietNotes(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        route = urlsplit(path).path
+        if route.startswith('/chapters/'):
+            return str(PDFS / Path(route).name)
+        return super().translate_path(path)
+
     def log_message(self, *_):
         pass
 
@@ -53,15 +62,15 @@ class EditingScreens(unittest.TestCase):
         self.addCleanup(p.close)
         return p
 
-    def mount(self, p, role='author', more=False, eligible=True):
-        return p.evaluate(FIXTURE, {'role': role, 'more': more, 'eligible': eligible})
+    def mount(self, p, more=False, eligible=True, exact=False):
+        return p.evaluate(FIXTURE, {'more': more, 'eligible': eligible, 'exact': exact})
 
     def workspace(self, p):
         return p.get_by_role('region', name='Note editing workspace')
 
-    def sign_in(self, p):
+    def sign_in(self, p, alias='Teal Finch'):
         p.get_by_role('button', name='Test sign-in', exact=True).click()
-        expect(p.get_by_role('button', name='Teal Finch account', exact=True)).to_be_visible()
+        expect(p.get_by_role('button', name=f'{alias} account', exact=True)).to_be_visible()
 
     def test_every_book_preserves_static_reading_and_uses_the_same_tools(self):
         for width, height in SIZES:
@@ -98,9 +107,54 @@ class EditingScreens(unittest.TestCase):
                     self.assertEqual(main.locator('[id]').evaluate_all('(nodes) => nodes.map(n => n.id)'), original_ids)
                     print(f'{width}×{height} {route}: keyboard sign-in cancels to trigger; touch history returns; two PDFs and anchors unchanged', flush=True)
                     p.close()
-            static = self.open(width, height, BOOK2 + '#distance-vs-displacement--def-1', script=False)
-            expect(static.locator('#distance-vs-displacement--def-1')).to_contain_text('Whole path length')
-            expect(static.get_by_role('group', name='Note tools')).to_have_count(0)
+    def test_no_script_reading_navigation_and_pdf_links(self):
+        for width, height in SIZES:
+            for index, route in enumerate(book_examples()):
+                with self.subTest(width=width, route=route):
+                    p = self.open(width, height, route, script=False)
+                    anchor = p.locator('main [id]').first.get_attribute('id')
+                    p.goto(p.url + '#' + anchor)
+                    expect(p.locator(':target')).to_have_attribute('id', anchor)
+                    expect(p.get_by_role('group', name='Note tools')).to_have_count(0)
+                    downloads = p.locator('.chapter-downloads a')
+                    self.assertEqual(downloads.count(), 2)
+                    names = []
+                    for link in downloads.all() if index % 2 == 0 else []:
+                        filename = link.get_attribute('download')
+                        target = urljoin(p.url, link.get_attribute('href'))
+                        self.assertEqual(urlsplit(target).path, '/chapters/' + filename)
+                        if PDFS.is_dir():
+                            with p.expect_download() as response:
+                                link.click()
+                            download = response.value
+                            self.assertEqual(download.url, target)
+                            self.assertEqual(download.suggested_filename, filename)
+                            with download.path().open('rb') as stream:
+                                self.assertEqual(stream.read(5), b'%PDF-')
+                        else:
+                            with p.expect_response(target) as response:
+                                link.click()
+                            self.assertEqual(response.value.status, 404)
+                        names.append(filename)
+                    if names:
+                        self.assertEqual(names[1], names[0].removesuffix('.pdf') + '-with-key.pdf')
+                    home = p.get_by_role('link', name='All books', exact=True)
+                    with p.expect_navigation(wait_until='domcontentloaded') as arrival:
+                        home.click()
+                    self.assertEqual(arrival.value.status, 200)
+                    self.assertEqual(urlsplit(p.url).path, '/index.html')
+                    pdf_check = 'both PDF controls are present'
+                    if names:
+                        pdf_check = 'downloaded both real PDFs' if PDFS.is_dir() else 'followed both PDF links (not built locally)'
+                    print(f'{width}×{height} {route}: native #{anchor} and book navigation; {pdf_check}', flush=True)
+                    p.close()
+
+    def switch_actor(self, p, fixture_actor, alias):
+        p.locator('.ne-account').click()
+        p.get_by_role('button', name='Sign out', exact=True).click()
+        p.evaluate(f'noteFixture.current.signInAs = noteFixture.{fixture_actor}')
+        p.get_by_role('button', name='Sign in', exact=True).click()
+        self.sign_in(p, alias)
 
     def test_author_conflict_release_and_public_restore(self):
         for width, height in SIZES:
@@ -109,17 +163,21 @@ class EditingScreens(unittest.TestCase):
                 data = self.mount(p, more=True)
                 toolbar = p.get_by_role('group', name='Note tools')
                 work = self.workspace(p)
-                p.evaluate('noteFixture.target("path")')
+                p.evaluate('noteFixture.target("passage-0019")')
                 self.sign_in(p)
                 expect(work.get_by_role('heading', name='Edit Path explanation')).to_be_visible()
                 self.assertEqual(p.evaluate('noteFixture.current.anchor'), {
-                    'pageId': 'book2', 'passageId': 'path', 'anchor': 'distance-path-explanation',
+                    'pageId': 'page-0019', 'passageId': 'passage-0019', 'anchor': 'distance-vs-displacement--fig-1',
                 })
-                expect(work.get_by_text('500 m', exact=True)).to_be_visible()
-                expect(work.get_by_role('textbox')).to_have_count(3)
+                expect(work.get_by_role('textbox', name='Passage', exact=True)).to_have_value('Givens: the mouse starts at A')
+                expect(work.get_by_text('Fixed surrounding content', exact=True)).to_be_visible()
+                expect(work.get_by_text('500 m', exact=False)).to_have_count(0)
+                expect(work.get_by_role('textbox')).to_have_count(2)
                 work.get_by_role('button', name='Cancel', exact=True).click()
-                expect(p.locator('#distance-path-explanation')).to_be_visible()
-                expect(p.locator('#distance-path-explanation')).to_be_focused()
+                explanation = p.locator('#distance-vs-displacement--fig-1 > details.fig-more > p')
+                expect(explanation).to_be_visible()
+                expect(explanation).to_be_focused()
+                expect(explanation).to_contain_text('walks 500 m due east to B')
 
                 exercise = p.locator('#distance-vs-displacement--check-1')
                 exercise.get_by_role('button').first.click()
@@ -165,14 +223,41 @@ class EditingScreens(unittest.TestCase):
                 self.assertEqual(exercise.inner_html(), unchanged_quiz)
                 expect(p.locator('#' + data['anchor'])).to_contain_text(data['publishedText'])
 
-                p.evaluate('noteFixture.returnEdit()')
+                first = p.evaluate('noteFixture.current.submitted.at(-1)')
+                self.assertNotIn('revises', first)
+                self.switch_actor(p, 'teacher', 'Willow Kite')
+                p.get_by_role('button', name='Review edits', exact=True).click()
+                expect(work.get_by_text('Do not review your own proposal.')).to_have_count(0)
+                expect(work.get_by_text('An unassigned proposal.')).to_have_count(0)
+                work.get_by_role('button', name='Review edit: Distance').click()
+                work.get_by_role('button', name='Request changes', exact=True).click()
+                work.get_by_role('button', name='Send feedback', exact=True).click()
+                expect(work.get_by_text('Tell the author what to change.')).to_be_visible()
+                work.get_by_role('textbox', name='Private feedback for the author').fill('Name the two legs separately.')
+                work.get_by_role('button', name='Send feedback', exact=True).click()
+                expect(work.get_by_role('heading', name='Changes requested')).to_be_visible()
+                decision = p.evaluate('noteFixture.current.decisions[0]')
+                self.assertEqual(decision['feedback'], 'Name the two legs separately.')
+                self.switch_actor(p, 'person', 'Teal Finch')
                 p.get_by_role('button', name='View edit: Distance').click()
                 expect(work.get_by_text('Teacher feedback: Name the two legs separately.')).to_be_visible()
                 work.get_by_role('button', name='Revise edit', exact=True).click()
                 expect(work.get_by_role('textbox', name='Passage', exact=True)).to_have_value('Distance counts the entire path, including both legs.')
-                work.get_by_role('button', name='Cancel', exact=True).click()
-                p.get_by_role('button', name='Discard', exact=True).click()
-                p.evaluate('noteFixture.approveEdit()')
+                work.get_by_role('textbox', name='Passage', exact=True).fill('Distance includes the east leg and the north leg.')
+                work.get_by_role('textbox', name='Edit summary', exact=True).fill('Name both legs in the distance definition.')
+                work.get_by_role('button', name='Preview', exact=True).click()
+                expect(work.get_by_text('Abandoned or rejected text expires after 30 days.')).to_be_visible()
+                work.get_by_role('button', name='Send edit', exact=True).click()
+                expect(work.get_by_role('heading', name='Waiting for a teacher')).to_be_visible()
+                self.assertEqual(p.evaluate('noteFixture.current.submitted.at(-1).revises'), decision['id'])
+                self.switch_actor(p, 'teacher', 'Willow Kite')
+                p.get_by_role('button', name='Review edits', exact=True).click()
+                work.get_by_role('button', name='Review edit: Distance').click()
+                expect(work.get_by_text('Distance includes the east leg and the north leg.')).to_be_visible()
+                work.get_by_role('button', name='Approve', exact=True).click()
+                expect(work.get_by_role('heading', name='Awaiting publication')).to_be_visible()
+                self.assertNotEqual(p.evaluate('noteFixture.current.decisions.at(-1).id'), decision['id'])
+                self.switch_actor(p, 'person', 'Teal Finch')
                 expect(p.get_by_text('Awaiting publication', exact=True)).to_be_visible()
                 toolbar.get_by_role('button', name='History', exact=True).tap()
                 expect(work.get_by_role('button', name='Compare Version 3')).to_have_count(0)
@@ -201,40 +286,20 @@ class EditingScreens(unittest.TestCase):
                 restore.click()
                 self.sign_in(p)
                 expect(work.get_by_role('textbox', name='Passage', exact=True)).to_have_value('Distance is the length of the path travelled.')
-                self.assertEqual(p.evaluate('noteFixture.current.submitted.length'), 4)
+                self.assertEqual(p.evaluate('noteFixture.current.submitted.length'), 5)
+                self.assertEqual(p.evaluate('noteFixture.current.restored.at(-1).version'), 'first')
+                work.get_by_role('button', name='Cancel', exact=True).click()
+                p.get_by_role('button', name='Discard', exact=True).click()
+                self.assertEqual(p.evaluate('noteFixture.current.submitted.length'), 5)
                 expect(p.locator('#' + data['anchor'])).to_contain_text(data['publishedText'])
                 print(f'{width}×{height} Book 2: exact More return, protected formula, unchanged quiz, escaped preview, retry and reconciliation, released-only history and reviewed restore', flush=True)
                 p.close()
 
-    def test_independent_teacher_and_blocked_account(self):
+    def test_blocked_account_and_unavailable_history(self):
         for width, height in SIZES:
             with self.subTest(width=width):
                 p = self.open(width, height, BOOK2)
-                self.mount(p, role='teacher')
                 work = self.workspace(p)
-                teacher_alert = p.get_by_role('button', name='Review edits', exact=True)
-                teacher_alert.press('Enter')
-                expect(work.get_by_text('Do not review your own proposal.')).to_have_count(0)
-                work.get_by_role('button', name='Review edit: Distance').click()
-                work.get_by_role('button', name='Request changes', exact=True).click()
-                work.get_by_role('button', name='Send feedback', exact=True).click()
-                expect(work.get_by_text('Tell the author what to change.')).to_be_visible()
-                work.get_by_role('textbox', name='Private feedback for the author').fill('Name the two legs separately.')
-                work.get_by_role('button', name='Send feedback', exact=True).click()
-                expect(work.get_by_role('heading', name='Changes requested')).to_be_visible()
-                decision = p.evaluate('noteFixture.current.decisions[0]')
-                self.assertEqual(decision, {'id': 'proposed-clarification', 'revision': 'proposal-revision',
-                                            'action': 'return', 'feedback': 'Name the two legs separately.'})
-                p.reload(wait_until='domcontentloaded')
-                self.mount(p, role='teacher')
-                teacher_alert.tap()
-                work.get_by_role('button', name='Review edit: Distance').click()
-                work.get_by_role('button', name='Approve', exact=True).click()
-                expect(work.get_by_role('heading', name='Awaiting publication')).to_be_visible()
-                p.get_by_role('group', name='Note tools').get_by_role('button', name='History', exact=True).tap()
-                expect(work.get_by_role('button', name='Compare Version 2')).to_be_visible()
-                expect(work.get_by_role('button', name='Compare Version 3')).to_have_count(0)
-                p.reload(wait_until='domcontentloaded')
                 self.mount(p, eligible=False)
                 p.get_by_role('button', name='Edit', exact=True).click()
                 p.keyboard.press('Escape')
@@ -243,14 +308,174 @@ class EditingScreens(unittest.TestCase):
                 p.get_by_role('button', name='Edit', exact=True).click()
                 self.sign_in(p)
                 expect(p.get_by_role('button', name='Edit', exact=True)).to_have_count(0)
+                expect(p.get_by_text('This account can read history but cannot send edits.')).to_be_visible()
                 p.evaluate('noteFixture.current.next = "history-offline"')
                 p.get_by_role('button', name='History', exact=True).tap()
                 expect(work.get_by_text('History is temporarily unavailable.')).to_be_visible()
                 p.evaluate('noteFixture.current.next = "empty-history"')
                 work.get_by_role('button', name='Retry', exact=True).click()
                 expect(work.get_by_text('There are no published versions yet.')).to_be_visible()
-                print(f'{width}×{height} Book 2: own proposal hidden from review, private feedback, approval not public, late sign-in ignored, blocked account can read history', flush=True)
+                print(f'{width}×{height} Book 2: late sign-in ignored; visible eligibility notice; unavailable and empty history are distinct', flush=True)
                 p.close()
+
+    def test_expired_account_draft_and_unresolvable_conflict(self):
+        for width, height in SIZES:
+            with self.subTest(width=width):
+                p = self.open(width, height, BOOK2)
+                self.mount(p, exact=True)
+                work = self.workspace(p)
+                p.evaluate('noteFixture.target("passage-0019")')
+                self.sign_in(p)
+                text = 'Givens: the mouse begins at A'
+                work.get_by_role('textbox', name='Passage', exact=True).fill(text)
+                work.get_by_role('textbox', name='Edit summary').fill('Clarify the starting position.')
+                work.get_by_role('button', name='Preview', exact=True).click()
+                p.evaluate('noteFixture.current.next = "session-expired"')
+                work.get_by_role('button', name='Send edit', exact=True).click()
+                expect(p.get_by_role('button', name='Sign in', exact=True)).to_be_focused()
+                p.evaluate('noteFixture.current.signInAs = noteFixture.alternate')
+                p.get_by_role('button', name='Sign in', exact=True).click()
+                self.sign_in(p, 'Auburn Lark')
+                expect(p.get_by_role('button', name='Resume', exact=True)).to_have_count(0)
+                self.switch_actor(p, 'person', 'Teal Finch')
+                p.get_by_role('button', name='Resume', exact=True).click()
+                expect(work.get_by_role('textbox', name='Passage', exact=True)).to_have_value(text)
+                work.get_by_role('button', name='Preview', exact=True).click()
+                p.evaluate('noteFixture.current.next = "locked-conflict"')
+                work.get_by_role('button', name='Send edit', exact=True).click()
+                expect(work.get_by_text('This passage’s locked content changed.', exact=False)).to_be_visible()
+                expect(work.get_by_role('button', name='Resolve edit')).to_have_count(0)
+                work.get_by_role('button', name='Cancel', exact=True).click()
+                p.get_by_role('button', name='Keep draft', exact=True).click()
+                expect(work.get_by_role('heading', name='A newer edit appeared')).to_be_visible()
+                work.get_by_role('button', name='Cancel', exact=True).click()
+                p.get_by_role('button', name='Discard', exact=True).click()
+                expect(p.get_by_role('button', name='Resume', exact=True)).to_have_count(0)
+                expect(p.locator('#distance-vs-displacement--fig-1 > details.fig-more > p')).to_be_focused()
+                print(f'{width}×{height} Book 2: alternate sign-out preserves the expired author’s draft; a locked conflict can keep or discard it', flush=True)
+                p.close()
+
+    def test_page_and_passage_scopes_and_fresh_version_link(self):
+        for width, height in SIZES:
+            with self.subTest(width=width):
+                p = self.open(width, height, BOOK2)
+                self.mount(p, exact=True)
+                work = self.workspace(p)
+                p.get_by_role('button', name='History', exact=True).click()
+                expect(work.get_by_role('heading', name='Earlier explanation')).to_be_visible()
+                expect(work.get_by_text('Some passages are not available in both versions.')).to_be_visible()
+                expect(work.get_by_role('heading', name='Displacement', exact=True)).to_be_visible()
+                expect(work.get_by_role('button', name='Restore Version 1')).to_have_count(1)
+                withheld = work.locator('.ne-withheld')
+                expect(withheld).to_have_text(re.compile('^Version withheld'))
+                self.assertNotIn('Restricted', withheld.inner_html())
+                expect(withheld.get_by_text('Current', exact=True)).to_have_count(0)
+                work.get_by_role('button', name='Compare Definition 2').click()
+                expect(work.get_by_label('Compare Definition 2 with').locator('option')).to_have_count(1)
+                expect(work.get_by_label('Compare Definition 2 with')).to_have_value('definition-1')
+                expect(work.get_by_role('heading', name='Displacement', exact=True)).to_be_visible()
+                expect(work.get_by_role('button', name='Restore Definition 1')).to_have_count(0)
+                self.assertEqual(p.evaluate('noteFixture.current.compared.at(-1)'), {
+                    'first': 'definition-1', 'second': 'definition-2', 'passageId': 'passage-0020',
+                })
+                work.get_by_role('button', name='View Explanation 1').click()
+                expect(work.get_by_text('No other released version of this passage is listed.')).to_be_visible()
+                self.assertEqual(p.evaluate('noteFixture.current.compared.at(-1).first'), 'definition-1')
+                withheld.get_by_role('link', name='Version withheld,', exact=False).click()
+                expect(work.get_by_text('This version was withheld.')).to_be_visible()
+                expect(work.get_by_role('combobox')).to_have_count(0)
+                copied = work.get_by_role('link', name='Version 1,', exact=False).get_attribute('href')
+                parsed = urlsplit(copied)
+                fresh = self.open(width, height, parsed.path + '?' + parsed.query)
+                self.mount(fresh, exact=True)
+                expect(fresh.get_by_role('button', name='Sign in', exact=True)).to_be_visible()
+                expect(self.workspace(fresh).get_by_role('button', name='Compare Version 1')).to_have_attribute('aria-pressed', 'true')
+                fresh.goto(self.origin + BOOK2 + '?note-version=archived', wait_until='domcontentloaded')
+                self.mount(fresh, exact=True)
+                expect(self.workspace(fresh).get_by_role('button', name='Compare Archived edition')).to_have_attribute('aria-pressed', 'true')
+                print(f'{width}×{height} Book 2: like-for-like page and passage comparisons; retired and withheld history; fresh signed-out version URLs', flush=True)
+                fresh.close()
+                p.close()
+
+    def test_pending_receipt_keeps_workspace_and_defers_private_refresh(self):
+        for width, height in SIZES:
+            with self.subTest(width=width):
+                p = self.open(width, height, BOOK2)
+                self.mount(p, exact=True)
+                work = self.workspace(p)
+                p.evaluate('noteFixture.target("passage-0020")')
+                self.sign_in(p)
+                work.get_by_role('textbox', name='Passage', exact=True).fill('A vector has magnitude and direction.')
+                work.get_by_role('textbox', name='Edit summary').fill('Clarify the vector definition.')
+                work.get_by_role('button', name='Preview', exact=True).click()
+                p.evaluate("""() => {
+                  noteFixture.current.events.length = 0;
+                  noteFixture.current.hold = 'private';
+                  void noteFixture.refresh();
+                  noteFixture.current.hold = 'submit';
+                }""")
+                work.get_by_role('button', name='Send edit').click()
+                expect(work.get_by_text('Sending edit…')).to_be_visible()
+                expect(p.get_by_role('button', name='Resume', exact=True)).to_be_disabled()
+                expect(p.get_by_role('button', name='History', exact=True)).to_be_disabled()
+                p.evaluate("""() => {
+                  document.querySelector('.ne-private button').dispatchEvent(new MouseEvent('click'));
+                  noteFixture.target('passage-0019');
+                  void noteFixture.refresh();
+                  noteFixture.releaseRead();
+                }""")
+                expect(work.get_by_role('heading', name='Preview edit')).to_be_visible()
+                self.assertEqual(p.evaluate('noteFixture.current.events'), ['private:started', 'submit:started', 'private:aborted'])
+                p.evaluate('noteFixture.releaseWrite()')
+                expect(work.get_by_role('heading', name='Waiting for a teacher')).to_be_visible()
+                self.assertEqual(p.evaluate('noteFixture.current.events'), [
+                    'private:started', 'submit:started', 'private:aborted', 'submit:received', 'private:started', 'private:received',
+                ])
+                expect(p.locator('.ne-status-row').get_by_text('Clarify the vector definition.')).to_be_visible()
+                p.get_by_role('button', name='History', exact=True).click()
+                work.get_by_role('button', name='Report version', exact=True).first.click()
+                work.get_by_role('textbox', name='Private reason').fill('The diagram label may be ambiguous.')
+                p.evaluate('noteFixture.current.hold = "report"')
+                work.get_by_role('button', name='Send report', exact=True).click()
+                expect(work.get_by_text('Sending report…')).to_be_visible()
+                expect(work.get_by_role('button', name='History', exact=True)).to_be_disabled()
+                p.keyboard.press('Escape')
+                expect(work.get_by_role('heading', name='Report a version')).to_be_visible()
+                p.evaluate('noteFixture.releaseWrite()')
+                expect(work.get_by_role('heading', name='Edit history')).to_be_visible()
+                self.assertEqual(p.evaluate('noteFixture.current.events.at(-1)'), 'report:received')
+                print(f'{width}×{height} Book 2: outstanding submission and report keep their observer; private refresh resumes after the receipt', flush=True)
+                p.close()
+
+    def test_phone_keyboard_inset_keeps_inputs_and_actions_reachable(self):
+        p = self.open(390, 844, BOOK2)
+        self.mount(p, exact=True)
+        work = self.workspace(p)
+        p.evaluate('noteFixture.target("passage-0019")')
+        self.sign_in(p)
+        passage = work.get_by_role('textbox', name='Passage', exact=True)
+        passage.focus()
+        p.set_viewport_size({'width': 390, 'height': 510})
+        passage.fill('Givens: the mouse begins its trip at A.')
+        expect(passage).to_be_in_viewport()
+        p.keyboard.press('Tab')
+        summary = work.get_by_role('textbox', name='Edit summary')
+        expect(summary).to_be_focused()
+        expect(summary).to_be_in_viewport()
+        summary.fill('Identify point A as the starting point.')
+        p.keyboard.press('Tab')
+        cancel = work.get_by_role('button', name='Cancel', exact=True)
+        expect(cancel).to_be_focused()
+        expect(cancel).to_be_in_viewport()
+        p.keyboard.press('Tab')
+        preview = work.get_by_role('button', name='Preview', exact=True)
+        expect(preview).to_be_focused()
+        expect(preview).to_be_in_viewport()
+        p.keyboard.press('Enter')
+        expect(work.get_by_role('heading', name='Preview edit')).to_be_visible()
+        expect(work.get_by_text('Givens: the mouse begins its trip at A.', exact=False)).to_be_visible()
+        self.assertEqual(p.evaluate('document.documentElement.scrollWidth'), 390)
+        print('390×510 Book 2: controlled keyboard inset; passage, summary, cancel and preview reachable by tab', flush=True)
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 import {
   account, passageIndex, snapshot, checkDraft, proposal, compatibleFields, privateRecord,
-  reviewDecision, publicHistory, publicComparison, diffWords, SUMMARY_LIMIT, FEEDBACK_LIMIT,
+  reviewDecision, publicHistory, publicComparison, sameVersionScope, diffWords, SUMMARY_LIMIT, FEEDBACK_LIMIT,
 } from './note-editing-state.mjs';
 
 const buttons = {
@@ -9,7 +9,7 @@ const buttons = {
   person: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
   bell: 'M6 8a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9M10 21h4',
 };
-const required = ['mountGoogle', 'signOut', 'passage', 'submit', 'privateStatus', 'decide', 'history', 'compare', 'restore'];
+const required = ['mountGoogle', 'signOut', 'passage', 'submit', 'privateStatus', 'decide', 'history', 'compare', 'restorePreview'];
 const statusLabel = {
   waiting: 'Waiting for a teacher', returned: 'Changes requested', approved: 'Awaiting publication',
   'publication-failed': 'Publication delayed', published: 'Edit published',
@@ -28,7 +28,15 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   const win = doc.defaultView;
   const ids = new Map();
   for (const node of main.querySelectorAll('[id]')) ids.set(node.id, ids.has(node.id) ? null : node);
-  for (const [id, p] of page.passages) if (!ids.get(p.anchor)) page.passages.delete(id);
+  const targets = new Map();
+  for (const [id, p] of page.passages) {
+    const anchor = ids.get(p.anchor);
+    const more = p.kind === 'more' && anchor?.matches('figure.fig') &&
+      anchor.querySelectorAll(':scope > details.fig-more > p');
+    const target = p.kind === 'more' ? (more?.length === 1 ? more[0] : null) : anchor;
+    if (target) targets.set(id, target);
+    else page.passages.delete(id);
+  }
 
   const node = (tag, value, attrs = {}) => {
     const element = doc.createElement(tag);
@@ -48,7 +56,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     const control = node('button', label, { type: 'button', class: `ne-button ${tone}` });
     if (glyph) control.prepend(icon(glyph));
     if (name) control.setAttribute('aria-label', name);
-    control.addEventListener('click', () => run(control));
+    control.addEventListener('click', () => { if (!writing) run(control); });
     return control;
   };
   const para = (text, className = '') => node('p', text, { class: className });
@@ -66,10 +74,11 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   toolbar.setAttribute('role', 'group');
   toolbar.setAttribute('aria-label', 'Note tools');
   const privateRow = group('ne-private');
+  const eligibility = node('p', null, { class: 'ne-message', role: 'status' });
   const announcement = node('p', null, { class: 'ne-announcement', role: 'status' });
   const inline = node('section', null, { class: 'ne-workspace', hidden: '' });
   inline.setAttribute('aria-label', 'Note editing workspace');
-  host.append(toolbar, privateRow, announcement, inline);
+  host.append(toolbar, eligibility, privateRow, announcement, inline);
   title.after(host);
 
   let session = account(initialSession);
@@ -77,6 +86,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   let reviews = [];
   let privateUnavailable = false;
   let privateLoad;
+  let refreshAfterWrite = false;
   let view;
   let modal;
   let origin;
@@ -88,6 +98,9 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   const currentDraft = () => session && drafts.get(session.actorKey);
   const dirty = d => !!d && (!!d.summary.trim() || d.base.parts.some(p => p.kind === 'prose' && d.values.get(p.id) !== p.text));
   const tell = message => { announcement.textContent = message; };
+  const denied = () => { eligibility.textContent = 'This account can read history but cannot send edits.'; };
+  const passageName = (id, previousLabel) => page.passages.get(id)?.label || previousLabel || 'Passage no longer editable';
+  const retention = 'Abandoned or rejected text expires after 30 days.';
   const prepend = (target, details) => target.prepend(para(details, 'ne-note'));
   const isExpiry = error => error?.code === 'session-expired';
 
@@ -101,7 +114,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   }
 
   function reveal(id) {
-    const target = ids.get(page.passages.get(id)?.anchor);
+    const target = targets.get(id);
     if (!target?.isConnected) return false;
     for (let parent = target; parent && parent !== main; parent = parent.parentElement) {
       if (parent.localName === 'details') parent.open = true;
@@ -177,6 +190,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     own = [];
     reviews = [];
     privateUnavailable = false;
+    eligibility.textContent = '';
     drawToolbar();
     void updatePrivate();
   }
@@ -217,7 +231,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
         setSession(raw);
         tell('');
         if (intent?.needsEdit && !session.canEdit) {
-          tell('This account can read history but cannot send edits.');
+          denied();
           focus(accountButton);
         } else if (after) after(accountButton);
         else if (!pass || !reveal(pass.id)) focus(accountButton);
@@ -231,7 +245,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   function requireEditor(trigger, passageId, after) {
     if (!session) { signIn(trigger, { needsEdit: true, passageId }, after); return; }
     if (session.canEdit) after(trigger);
-    else tell('This account cannot send edits.');
+    else denied();
   }
 
   function expire(error, message = 'Sign in again to continue. Your unsent draft stays in this tab.') {
@@ -247,34 +261,30 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     if (writing) return;
     if (!session) return signIn(trigger);
     const stand = session;
-    let message, signout, close;
     showDialog(stand.alias, trigger, box => {
       const d = currentDraft();
-      message = node('p', null, { role: 'status', class: 'ne-message' });
-      signout = button('Sign out', async () => {
-        writing = true;
-        signout.disabled = close.disabled = true;
+      const message = node('p', null, { role: 'status', class: 'ne-message' });
+      const signout = button('Sign out', async () => {
+        if (!beginWrite()) return;
         message.textContent = 'Signing out…';
         try {
           await service.signOut({ signal: box.abort.signal });
         } catch (error) {
           if (!isExpiry(error)) {
             message.textContent = 'Could not sign out. Try again.';
-            writing = false;
-            signout.disabled = close.disabled = false;
+            endWrite();
             return;
           }
         }
-        writing = false;
-        drafts.clear();
-        guardTab();
+        drafts.delete(stand.actorKey);
         box.finish(false);
-        closePanel();
         setSession(null);
+        endWrite();
+        closePanel();
         focus(accountButton);
         tell('Signed out.');
       }, { tone: dirty(d) ? '' : 'ne-primary' });
-      close = button('Close', () => box.finish());
+      const close = button('Close', () => box.finish());
       return group('ne-panel-body', para('This is your public name in History.'),
         ...(dirty(d) ? [para('Signing out discards unsent text from this tab.', 'ne-note')] : []),
         message, group('ne-actions', close, signout));
@@ -295,18 +305,47 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     if (!session) return;
     const d = currentDraft();
     if (dirty(d) && session.canEdit) privateRow.append(group('ne-status-row', para('Unsent edit'), button('Resume', control => { remember(control); resume(d); })));
-    for (const item of own) privateRow.append(group('ne-status-row', para(statusLabel[item.status]),
-      button(item.released ? 'View history' : 'View edit', control => {
+    for (const item of own) {
+      const label = passageName(item.passageId, item.passageLabel);
+      const action = item.released ? 'View history' : 'View edit';
+      privateRow.append(group('ne-status-row', group('ne-status-copy', node('strong', label),
+        para(item.summary), para(statusLabel[item.status], 'ne-muted')),
+      button(action, control => {
         if (item.released) openHistory(control, item.released);
         else { remember(control); showProposal(item, false); }
-      }, { name: `${item.released ? 'View history' : 'View edit'}: ${page.passages.get(item.passageId).label}` })));
+      }, { name: `${action}: ${label}` })));
+    }
     if (reviews.length) privateRow.append(group('ne-status-row', para(`${reviews.length} ${reviews.length === 1 ? 'edit' : 'edits'} to review`),
       button('Review edits', control => { remember(control); showQueue(); }, { glyph: 'bell' })));
     if (privateUnavailable) privateRow.append(group('ne-status-row', para('Private edits are unavailable.'), button('Retry', () => void updatePrivate())));
   }
 
+  function beginWrite() {
+    if (writing || closed) return false;
+    writing = true;
+    if (privateLoad) {
+      privateLoad.abort();
+      refreshAfterWrite = true;
+    }
+    for (const control of host.querySelectorAll('button')) control.disabled = true;
+    guardTab();
+    return true;
+  }
+
+  function endWrite() {
+    if (!writing) return;
+    writing = false;
+    for (const control of host.querySelectorAll('button')) control.disabled = false;
+    guardTab();
+    if (refreshAfterWrite) {
+      refreshAfterWrite = false;
+      void updatePrivate();
+    }
+  }
+
   async function updatePrivate() {
     if (!session || closed) return;
+    if (writing) { refreshAfterWrite = true; return; }
     const who = session;
     privateLoad?.abort();
     const request = new AbortController();
@@ -315,17 +354,18 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
       const result = await service.privateStatus(page.id, { signal: request.signal });
       if (request.signal.aborted || session !== who) return;
       if (!Array.isArray(result?.mine) || !Array.isArray(result?.reviews)) throw new Error('Unexpected status');
-      own = result.mine.map(entry => privateRecord(entry, page)).filter(item => item?.isOwn);
-      reviews = who.canReview ? result.reviews.map(entry => privateRecord(entry, page))
-        .filter(item => item?.independent && item.status === 'waiting') : [];
+      own = result.mine.map(privateRecord).filter(item => item?.isOwn);
+      reviews = who.canReview ? result.reviews.map(privateRecord)
+        .filter(item => item?.canDecide && item.status === 'waiting') : [];
       privateUnavailable = false;
     } catch (error) {
       if (request.signal.aborted || session !== who) return;
-      // A background refresh cannot close a write that still has its own result pending.
-      if (!writing && expire(error)) return;
+      if (expire(error)) return;
       own = [];
       reviews = [];
       privateUnavailable = true;
+    } finally {
+      if (privateLoad === request) privateLoad = null;
     }
     drawPrivate();
   }
@@ -354,7 +394,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   }
 
   function newDraft(base, values = new Map(base.parts.filter(p => p.kind === 'prose').map(p => [p.id, p.text])), summary = '') {
-    return { owner: session.actorKey, base, values, summary, previewed: false, retryKey: win.crypto.randomUUID(), conflict: null, revises: null, restores: null };
+    return { owner: session.actorKey, base, values, summary, previewed: false, retryKey: win.crypto.randomUUID(), conflict: null, revises: null, restore: null };
   }
 
   function putDraft(value) {
@@ -474,7 +514,8 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     }
     const summary = inputField('Edit summary', 'ne-summary', d.summary, SUMMARY_LIMIT, value => { d.summary = value; changeDraft(d); });
     fields.set(null, summary);
-    box.body.append(summary.element, para(`After publication, anyone can see this edit, its summary and your public alias, ${session.alias}.`, 'ne-muted'));
+    box.body.append(summary.element, para(`After publication, anyone can see this edit, its summary and your public alias, ${session.alias}.`, 'ne-muted'),
+      para(retention, 'ne-muted'));
     box.foot.append(button('Cancel', trigger => cancelDraft(d, trigger)), button('Preview', () => {
       const result = checkDraft(d.base, d.values, d.summary);
       if (result.problems.size) { validate(fields, result.problems); return; }
@@ -525,17 +566,14 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     const box = panel('Preview edit', () => resume(d), 'Draft');
     box.body.append(node('h3', page.passages.get(d.base.passageId).label), para(d.summary),
       comparison(d.base, draftText(d), 'Published', 'Proposed'),
-      para('Only you and the reviewing teacher can see this until publication.', 'ne-muted'));
+      para('Only you and the reviewing teacher can see this until publication.', 'ne-muted'), para(retention, 'ne-muted'));
     box.foot.append(button('Keep editing', () => resume(d)));
     box.foot.append(button('Send edit', control => void sendDraft(d, box, control), { tone: 'ne-primary' }));
   }
 
   async function sendDraft(d, box, control) {
     const input = proposal(session, d);
-    if (writing || !input || !box.active()) return;
-    writing = true;
-    privateLoad?.abort();
-    for (const c of inline.querySelectorAll('button')) c.disabled = true;
+    if (!input || !box.active() || !beginWrite()) return;
     box.message.textContent = 'Sending edit…';
     try {
       const result = await service.submit(input, { signal: box.abort.signal });
@@ -547,7 +585,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
         d.previewed = false;
         showConflict(d);
       } else {
-        const item = privateRecord(result?.proposal, page);
+        const item = privateRecord(result?.proposal);
         if (result?.kind !== 'submitted' || !item?.isOwn || item.passageId !== d.base.passageId || item.status !== 'waiting') throw new Error('Unconfirmed submission');
         drafts.delete(d.owner);
         guardTab();
@@ -558,21 +596,19 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
       }
     } catch (error) {
       if (!box.active()) return;
-      writing = false;
+      endWrite();
       if (expire(error)) return;
       box.message.textContent = error?.code === 'not-eligible'
         ? 'You cannot send edits with this account. Your draft is still here.'
         : 'Could not confirm submission. Your draft is still here.';
       queueMicrotask(() => focus(control));
-    } finally {
-      writing = false;
-      if (box.active()) for (const c of inline.querySelectorAll('button')) c.disabled = false;
-    }
+    } finally { endWrite(); }
   }
 
   function showConflict(d) {
     const latest = d.conflict;
     const box = panel('A newer edit appeared', () => closePanel(d.base.passageId));
+    box.foot.append(button('Cancel', trigger => cancelDraft(d, trigger)));
     box.body.append(para('Your draft is intact. Compare it with the latest published text before sending.', 'ne-note'),
       comparison(latest, draftText(d, true), 'Latest version', 'Your draft'));
     if (!sameFields(d.base, latest)) {
@@ -583,7 +619,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
       for (const part of latest.parts) {
         if (part.kind !== 'prose') continue;
         const previous = d.base.parts.find(old => old.id === part.id);
-        if (d.values.get(part.id).trim() === previous.text.trim()) d.values.set(part.id, part.text);
+        if (d.values.get(part.id) === previous.text) d.values.set(part.id, part.text);
       }
       d.base = latest;
       d.conflict = null;
@@ -601,14 +637,14 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
       if (box.active() && session?.canReview) showQueue();
     }));
     for (const item of reviews) box.body.append(group('ne-queue-entry', para(item.summary),
-      button('Review edit', () => showProposal(item, true), { name: `Review edit: ${page.passages.get(item.passageId).label}` })));
+      button('Review edit', () => showProposal(item, true), { name: `Review edit: ${passageName(item.passageId, item.passageLabel)}` })));
   }
 
   function showProposal(item, reviewing) {
     if (!session || (reviewing ? !session.canReview || !item.independent : !item.isOwn)) return;
     const box = panel(reviewing && item.status === 'waiting' ? 'Review an edit' : statusLabel[item.status],
       reviewing ? showQueue : () => closePanel(item.passageId), reviewing ? 'Review queue' : 'Lesson');
-    box.body.append(node('h3', page.passages.get(item.passageId).label), para(item.summary), para(item.alias, 'ne-muted'));
+    box.body.append(node('h3', passageName(item.passageId, item.passageLabel)), para(item.summary), para(item.alias, 'ne-muted'));
     if (item.feedback) prepend(box.body, `Teacher feedback: ${item.feedback}`);
     if (item.before && item.after) box.body.append(comparison(item.before, item.after, 'Published', 'Proposed'));
     const state = {
@@ -619,7 +655,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     box.body.append(para(state[item.status], 'ne-muted'));
     if (reviewing && reviewDecision(session, item, 'approve')) {
       box.foot.append(button('Request changes', () => feedbackForm(item)), button('Approve', control => void decide(item, 'approve', '', box, control), { tone: 'ne-primary' }));
-    } else if (item.isOwn && item.status === 'returned' && item.before && item.after && session.canEdit && sameFields(item.before, item.after)) {
+    } else if (item.isOwn && item.status === 'returned' && page.passages.has(item.passageId) && item.before && item.after && session.canEdit && sameFields(item.before, item.after)) {
       box.foot.append(button('Revise edit', trigger => protectDraft(trigger, () => {
         const values = new Map(item.after.parts.filter(p => p.kind === 'prose').map(p => [p.id, p.text]));
         const d = newDraft(item.before, values, item.summary);
@@ -645,29 +681,23 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
 
   async function decide(item, action, feedback, box, control) {
     const input = reviewDecision(session, item, action, feedback);
-    if (writing || !input) return;
-    writing = true;
-    privateLoad?.abort();
-    for (const c of inline.querySelectorAll('button')) c.disabled = true;
+    if (!input || !box.active() || !beginWrite()) return;
     box.message.textContent = 'Sending decision…';
     try {
       const result = await service.decide(input, { signal: box.abort.signal });
       if (!box.active()) return;
-      const decided = privateRecord(result, page);
+      const decided = privateRecord(result);
       if (decided?.id !== item.id || !decided.independent || decided.status !== (action === 'approve' ? 'approved' : 'returned')) throw new Error('Unconfirmed review');
       reviews = reviews.filter(p => p.id !== item.id);
       drawPrivate();
       showProposal(decided, true);
     } catch (error) {
       if (!box.active()) return;
-      writing = false;
+      endWrite();
       if (expire(error, 'Your session expired. Sign in again to review edits.')) return;
       box.message.textContent = 'Could not confirm this decision. Refresh the review queue before trying again.';
       queueMicrotask(() => focus(control));
-    } finally {
-      writing = false;
-      if (box.active()) for (const c of inline.querySelectorAll('button')) c.disabled = false;
-    }
+    } finally { endWrite(); }
   }
 
   function versionURL(version) {
@@ -683,7 +713,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     box.public = true;
     box.message.textContent = 'Loading history…';
     try {
-      const versions = publicHistory(await service.history(page.id, { signal: box.abort.signal }));
+      const versions = publicHistory(await service.history(page.id, { signal: box.abort.signal, requestedVersion: requested }));
       if (!box.active()) return;
       if (!versions) throw new Error('Invalid history');
       box.message.textContent = '';
@@ -701,54 +731,64 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
 
   function showHistory(box, versions, requested, trigger) {
     const visible = versions.filter(v => !v.withheld);
-    let first = visible.find(v => v.id === requested) ?? visible[0];
-    let second = visible.find(v => v !== first);
+    let first = requested ? visible.find(v => v.id === requested) : visible[0];
+    const comparableWith = version => version ? visible.filter(v => v !== version && sameVersionScope(v, version)) : [];
+    let second = comparableWith(first)[0];
     if (requested && !versions.some(v => v.id === requested)) box.message.textContent = 'This version is unavailable.';
     if (versions.find(v => v.id === requested)?.withheld) box.message.textContent = 'This version was withheld.';
     const list = node('ol', null, { class: 'ne-versions' });
     const pickButtons = new Map();
     for (const v of versions) {
       const date = node('time', new Date(v.when).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }), { datetime: v.when });
-      const link = node('a', null, { href: versionURL(v), class: 'ne-permalink', 'aria-label': `${v.label}, ${date.textContent}` });
+      const name = v.withheld ? 'Version withheld' : v.label;
+      const link = node('a', null, { href: versionURL(v), class: 'ne-permalink', 'aria-label': `${name}, ${date.textContent}` });
       link.append(date);
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         win.history.replaceState(win.history.state, '', link.href);
         if (!v.withheld && first !== v) selectFirst(v);
-        if (v.withheld) box.message.textContent = 'This version was withheld.';
+        if (v.withheld) selectFirst();
       });
-      const comparable = !v.withheld && visible.length > 1;
-      const pick = comparable ? button(v.label, () => selectFirst(v), { name: `Compare ${v.label}` }) : node('strong', v.label);
-      if (comparable) pickButtons.set(v.id, pick);
       const item = node('li');
-      item.append(pick, group('ne-version-info', para(v.summary), group('ne-version-meta',
-        ...(v.alias ? [node('span', v.alias)] : []), link, ...(v.current ? [node('strong', 'Current', { class: 'ne-badge' })] : []))));
+      if (v.withheld) {
+        item.className = 'ne-withheld';
+        item.append(para('Version withheld'), link);
+      } else {
+        const pick = button(v.label, () => selectFirst(v), { name: `${comparableWith(v).length ? 'Compare' : 'View'} ${v.label}` });
+        pickButtons.set(v.id, pick);
+        item.append(pick, group('ne-version-info', para(v.summary), group('ne-version-meta',
+          ...(v.alias ? [node('span', v.alias)] : []), link, ...(v.current ? [node('strong', 'Current', { class: 'ne-badge' })] : []))));
+      }
       list.append(item);
     }
     box.body.append(list);
-    if (!second) return;
     const select = node('select', null, { id: 'ne-compare-version' });
     const compareLabel = node('label', null, { for: select.id });
     const compareMessage = node('p', null, { role: 'status', class: 'ne-message' });
     const compareBody = group('ne-comparisons');
-    box.body.append(group('ne-history-controls', compareLabel, select), compareMessage, compareBody);
+    const picker = group('ne-history-controls', compareLabel, select);
+    box.body.append(picker, compareMessage, compareBody);
     function selectFirst(version) {
-      if (version === first) return;
+      if (version && version === first) return;
       first = version;
-      if (first === second) second = visible.find(v => v !== first);
+      const candidates = comparableWith(first);
+      if (!candidates.includes(second)) second = candidates[0];
+      box.message.textContent = version ? '' : 'This version was withheld.';
       updatePicker();
     }
     function updatePicker() {
-      for (const [id, control] of pickButtons) control.setAttribute('aria-pressed', String(id === first.id));
-      compareLabel.textContent = `Compare ${first.label} with`;
-      select.replaceChildren(...visible.filter(v => v !== first).map(v => node('option', v.label, { value: v.id })));
-      select.value = second.id;
+      for (const [id, control] of pickButtons) control.setAttribute('aria-pressed', String(id === first?.id));
+      const candidates = comparableWith(first);
+      picker.hidden = candidates.length === 0;
+      compareLabel.textContent = first ? `Compare ${first.label} with` : '';
+      select.replaceChildren(...candidates.map(v => node('option', v.label, { value: v.id })));
+      if (second) select.value = second.id;
       void showComparison();
     }
     select.addEventListener('change', () => {
-      const version = visible.find(v => v.id === select.value);
-      if (!version || version === first) return;
+      const version = comparableWith(first).find(v => v.id === select.value);
+      if (!version) return;
       second = version;
       void showComparison();
     });
@@ -756,21 +796,27 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     box.abort.signal.addEventListener('abort', () => request?.abort(), { once: true });
     async function showComparison() {
       request?.abort();
+      compareBody.replaceChildren();
+      if (!first) { compareMessage.textContent = ''; return; }
+      if (!second) {
+        compareMessage.textContent = first.passageId ? 'No other released version of this passage is listed.' : 'No other released page version is listed.';
+        return;
+      }
       const running = new AbortController();
       request = running;
       const [earlier, later] = [first, second].sort((a, b) => Date.parse(a.when) - Date.parse(b.when));
-      compareBody.replaceChildren();
       compareMessage.textContent = 'Loading comparison…';
       try {
-        const result = await service.compare(page.id, earlier.id, later.id, { signal: running.signal });
+        const result = await service.compare(page.id, earlier.id, later.id, { signal: running.signal, passageId: earlier.passageId });
         if (!box.active() || running.signal.aborted) return;
-        const changes = publicComparison(result, earlier, later, page);
-        if (!changes) throw new Error('Unavailable versions');
-        compareMessage.textContent = changes.length ? '' : 'These versions have no passage differences.';
-        for (const change of changes) {
-          const part = group('ne-history-part', node('h3', page.passages.get(change.passageId).label),
+        const pair = publicComparison(result, earlier, later);
+        if (!pair) throw new Error('Unavailable versions');
+        compareMessage.textContent = pair.omitted ? 'Some passages are not available in both versions.'
+          : pair.changes.length ? '' : 'These versions have no passage differences.';
+        for (const change of pair.changes) {
+          const part = group('ne-history-part', node('h3', passageName(change.passageId, change.passageLabel)),
             comparison(change.before, change.after, earlier.label, later.label, true));
-          if (change.canRestore && !earlier.current && (!session || session.canEdit)) {
+          if (change.canRestore && !earlier.passageId && page.passages.has(change.passageId) && !earlier.current && (!session || session.canEdit)) {
             part.append(group('ne-version-meta', button(`Restore ${earlier.label}`, control => {
               requireEditor(control, change.passageId, accountControl => protectDraft(accountControl,
                 () => void restoreVersion(earlier, change.passageId, trigger)));
@@ -797,18 +843,18 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     const box = panel('Opening restored draft', () => void openHistory(trigger, version.id), 'History');
     box.message.textContent = 'Loading passage…';
     try {
-      const restored = await service.restore(page.id, passage, version.id, { signal: box.abort.signal });
+      const restored = await service.restorePreview(page.id, passage, version.id, { signal: box.abort.signal });
       if (!box.active()) return;
       const latest = snapshot(restored?.current, passage);
       const original = snapshot(restored?.original, passage);
       if (restored?.version !== version.id || restored?.state !== 'released' || !latest || !original || !sameFields(latest, original)) throw new Error('Unavailable restore');
       const values = new Map(original.parts.filter(p => p.kind === 'prose').map(p => [p.id, p.text]));
-      if (!latest.parts.some(p => p.kind === 'prose' && p.text.trim() !== values.get(p.id).trim())) {
+      if (!latest.parts.some(p => p.kind === 'prose' && p.text !== values.get(p.id))) {
         box.message.textContent = 'This version has the same wording as the current passage.';
         return;
       }
       const d = newDraft(latest, values, `Restore ${version.label}`);
-      d.restores = version.id;
+      d.restore = { version: version.id, values: new Map(values) };
       putDraft(d);
     } catch (error) {
       if (!box.active()) return;
@@ -829,20 +875,21 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
         validate(new Map([[null, reason]]), new Map([[null, 'Explain what needs checking.']]));
         return;
       }
-      if (control.disabled) return;
-      control.disabled = true;
+      if (!beginWrite()) return;
       box.message.textContent = 'Sending report…';
       try {
         const outcome = await service.report({ passageId, version: version.id, reason: description }, { signal: box.abort.signal });
         if (!box.active()) return;
         if (outcome?.kind !== 'received') throw new Error('Unconfirmed report');
+        endWrite();
         back();
         tell('Report received.');
       } catch (error) {
+        endWrite();
         if (!box.active() || expire(error)) return;
         box.message.textContent = 'Could not confirm this report. Try again.';
-        control.disabled = false;
-      }
+        focus(control);
+      } finally { endWrite(); }
     }, { tone: 'ne-primary' }));
   }
 
@@ -852,12 +899,12 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
     event.preventDefault();
   };
   const beforeUnload = event => {
-    if (![...drafts.values()].some(dirty)) return;
+    if (!writing && ![...drafts.values()].some(dirty)) return;
     event.preventDefault();
     event.returnValue = '';
   };
   function guardTab() {
-    const needed = [...drafts.values()].some(dirty);
+    const needed = writing || [...drafts.values()].some(dirty);
     if (needed === guardingTab) return;
     if (needed) win.addEventListener('beforeunload', beforeUnload);
     else win.removeEventListener('beforeunload', beforeUnload);
@@ -870,6 +917,7 @@ export function mountNoteEditing({ enabled = false, page: source, service, initi
   if (version) void openHistory(toolbar.querySelector('.ne-edit')?.nextElementSibling ?? toolbar.firstElementChild, version);
 
   return Object.freeze({ editPassage, refreshPrivate: updatePrivate, destroy() {
+    if (writing) return false;
     closed = true;
     privateLoad?.abort();
     view?.abort.abort();

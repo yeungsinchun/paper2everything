@@ -66,6 +66,7 @@
 }
 .p2n-note-editing .ne-private:empty { display: none; }
 .p2n-note-editing :is(.ne-queue-entry,.ne-status-row) { justify-content: space-between; }
+.p2n-note-editing .ne-status-copy { min-inline-size: 0; overflow-wrap: anywhere; }
 .p2n-note-editing :is(.ne-status-row,.ne-note,.ne-locked) {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-md);
@@ -131,6 +132,11 @@
   align-items: center;
   gap: var(--space-3);
   padding-block: var(--space-2);
+}
+.p2n-note-editing .ne-versions .ne-withheld {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
 }
 .p2n-note-editing .ne-version-info { min-inline-size: 0; }
 .p2n-note-editing .ne-permalink { display: inline-flex; align-items: center; min-block-size: var(--hit); }
