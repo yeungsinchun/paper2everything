@@ -186,6 +186,7 @@ The notes and audit scripts check the leak edge and published DSE availability; 
 | `paper2db/qb/`, `paper2db/qb-pdf/` | gitignored | The documented "canonical" QB DOCX source is not in git. |
 | `paper2db/metadata/qb-catalog/`, `paper2db/qb-web-ui-staging/` | catalog tracked; local staging gitignored | See the [catalog and local crop staging contract](../paper2db/README.md#local-crop-staging). |
 | `paper2notes/layout/**` | tracked | Editable book arrangement, shared components, identities, and page slots. The compiler does not generate these files. |
+| `paper2notes/layout/editable-passages.json` | tracked; compiler only | [Reviewed passage bindings](notes-editing.md) and move history. The v1 exporter projects public tokens and anchors without private selectors. Editing and public history are not enabled by the compiler. |
 | `paper2notes/notes/**` (HTML, CSS, JS, vendored libs) | tracked | The site. Book HTML is generated from `layout/`; other pages remain directly authored. |
 | `paper2notes/assets/public-crops.manifest.json` | tracked | [Approved website images and PDFs](public-crops-gcs.md). |
 | `paper2notes/notes/practice/electives/crops/` | manifest-backed (gitignored) | See [delivery of reviewed publisher WebPs](public-crops-gcs.md#storage-coverage-vs-approved-public-website-build). |

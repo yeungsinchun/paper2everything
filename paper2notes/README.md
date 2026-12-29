@@ -35,13 +35,13 @@ After editing a source, run:
 
 ```sh
 node paper2notes/scripts/build-books.mjs
-node --test paper2notes/scripts/build-books.test.mjs paper2notes/scripts/elective-practice.test.mjs
+node --test paper2notes/scripts/build-books.test.mjs paper2notes/scripts/elective-practice.test.mjs paper2notes/scripts/passage-registry.test.mjs
 node paper2notes/scripts/checks/ci-check.mjs
 ```
 
 Run these commands from the repository root.
 Commit the source, generated HTML and any updated JSON outputs together.
-`build-books.mjs --check` rejects stale outputs and published book routes without sources.
+`build-books.mjs --check` rejects stale outputs and published book routes without sources. If a source change touches a registered passage, follow the [passage maintainer workflow](../docs/notes-editing.md#maintainer-workflow) before running the checks.
 For the **Notes only** and **With answer key** downloads, [run the print build](print/README.md) after generating HTML. The Node compiler alone does not generate the files.
 Serve `notes/` over HTTP for [practice and its question images](../docs/public-crops-gcs.md#local-developer-preview).
 Both `deploy.sh` and the Docker build compile the layout before deployment.

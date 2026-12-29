@@ -1,0 +1,268 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Paper2Notes passage editing contract", "version": "1.0.0", "description": "Contract only. It registers no live operations. Public snapshots and browser requests never carry private source locators."},
+  "servers": [{"url": "/api/v1"}],
+  "paths": {
+    "/edition": {
+      "get": {
+        "operationId": "getEdition",
+        "summary": "Read the live passage edition",
+        "description": "Serve the safe projection of the verified live edition. A pending or mismatched live receipt is unavailable, never a new empty edition.",
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Edition"}}}}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/session": {
+      "get": {
+        "operationId": "getSession",
+        "summary": "Read only the caller’s session",
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Session"}}}}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      },
+      "delete": {
+        "operationId": "endSession",
+        "summary": "Revoke the caller’s session",
+        "security": [{"session": []}],
+        "parameters": [{"name": "X-CSRF-Token", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "responses": {"204": {"description": "No content"}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/session/challenge": {
+      "post": {
+        "operationId": "getGoogleChallenge",
+        "summary": "Start one requested Google sign-in",
+        "description": "Require same-origin initiation. Bind a short-lived one-use nonce and anti-forgery value to a pending browser session. Do not create an account yet.",
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Challenge"}}}}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/session/google": {
+      "post": {
+        "operationId": "startGoogleSession",
+        "summary": "Exchange a Google ID token",
+        "description": "Verify the credential and consume its nonce before rotating the opaque session. Return no Google profile or token.",
+        "parameters": [{"name": "X-CSRF-Token", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "requestBody": {"required": true, "description": "GoogleCredential", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/GoogleCredential"}}}},
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Session"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/pages/{pageId}/history": {
+      "get": {
+        "operationId": "listPageHistory",
+        "summary": "List released page versions, with suppression markers",
+        "parameters": [{"name": "pageId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/PageId"}}, {"name": "cursor", "in": "query", "required": false, "schema": {"$ref": "#/components/schemas/Cursor"}}],
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/History"}}}}, "404": {"$ref": "#/components/responses/NotFound"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/passages/{passageId}/revisions/{revisionId}": {
+      "get": {
+        "operationId": "getPublicRevision",
+        "summary": "Read one permanent published revision",
+        "parameters": [{"name": "passageId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/PassageId"}}, {"name": "revisionId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/PublicRevision"}}}}, "404": {"$ref": "#/components/responses/NotFound"}, "410": {"$ref": "#/components/responses/Suppressed"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/passages/{passageId}/comparison": {
+      "get": {
+        "operationId": "comparePublicRevisions",
+        "summary": "Read two published snapshots in comparison order",
+        "description": "Both revisions must belong to this passage. Render snapshots as safe text and locked parts; never return server-generated HTML diffs.",
+        "parameters": [{"name": "passageId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/PassageId"}}, {"name": "from", "in": "query", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}, {"name": "to", "in": "query", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Comparison"}}}}, "404": {"$ref": "#/components/responses/NotFound"}, "410": {"$ref": "#/components/responses/Suppressed"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/proposals": {
+      "post": {
+        "operationId": "createProposal",
+        "summary": "Submit words for independent teacher review",
+        "description": "Validate and retain a legitimate stale draft; do not submit it for review or change any lesson. A retry key cannot create another proposal.",
+        "security": [{"session": []}],
+        "parameters": [{"name": "X-CSRF-Token", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}, {"name": "Idempotency-Key", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "requestBody": {"required": true, "description": "CreateProposal", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/CreateProposal"}}}},
+        "responses": {"201": {"description": "Created", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Proposal"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "404": {"$ref": "#/components/responses/NotFound"}, "409": {"$ref": "#/components/responses/Conflict"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      },
+      "get": {
+        "operationId": "listProposals",
+        "summary": "List the caller’s submissions or the assigned teacher queue",
+        "security": [{"session": []}],
+        "parameters": [{"name": "scope", "in": "query", "required": true, "schema": {"type": "string", "enum": ["mine", "review"]}}, {"name": "cursor", "in": "query", "required": false, "schema": {"$ref": "#/components/schemas/Cursor"}}, {"name": "pageId", "in": "query", "required": false, "schema": {"$ref": "#/components/schemas/PageId"}}],
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Proposals"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/proposals/{proposalId}": {
+      "get": {
+        "operationId": "getProposal",
+        "summary": "Read a proposal as its author or authorized reviewer",
+        "security": [{"session": []}],
+        "parameters": [{"name": "proposalId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Proposal"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "404": {"$ref": "#/components/responses/NotFound"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/proposals/{proposalId}/decisions": {
+      "post": {
+        "operationId": "decideProposal",
+        "summary": "Record an independent teacher’s decision",
+        "description": "Require an eligible independent reviewer and the exact proposal digest and base. Approval may omit a reason; the service records its fixed private approval reason. A return requires private feedback. Neither publishes.",
+        "security": [{"session": []}],
+        "parameters": [{"name": "proposalId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}, {"name": "X-CSRF-Token", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}, {"name": "Idempotency-Key", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "requestBody": {"required": true, "description": "Decision", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Decision"}}}},
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Proposal"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "404": {"$ref": "#/components/responses/NotFound"}, "409": {"$ref": "#/components/responses/Conflict"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/passages/{passageId}/restore": {
+      "post": {
+        "operationId": "proposeRestore",
+        "summary": "Copy a past published version into a new review proposal",
+        "description": "Resolve the historical page version using pageId and fromPageVersionId. Resolve the current target by passageId, then check its base and private locked structure before copying words. This write creates a proposal, never a release.",
+        "security": [{"session": []}],
+        "parameters": [{"name": "passageId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/PassageId"}}, {"name": "X-CSRF-Token", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}, {"name": "Idempotency-Key", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "requestBody": {"required": true, "description": "Restore", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Restore"}}}},
+        "responses": {"201": {"description": "Created", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Proposal"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "404": {"$ref": "#/components/responses/NotFound"}, "410": {"$ref": "#/components/responses/Suppressed"}, "409": {"$ref": "#/components/responses/Conflict"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/reports": {
+      "post": {
+        "operationId": "reportHistory",
+        "summary": "Privately report a published revision",
+        "security": [{"session": []}],
+        "parameters": [{"name": "X-CSRF-Token", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}, {"name": "Idempotency-Key", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "requestBody": {"required": true, "description": "Report", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Report"}}}},
+        "responses": {"201": {"description": "Created", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReportReceipt"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "404": {"$ref": "#/components/responses/NotFound"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}, "409": {"$ref": "#/components/responses/Conflict"}}
+      }
+    },
+    "/reports/{reportId}/decisions": {
+      "post": {
+        "operationId": "moderateReport",
+        "summary": "Resolve a report or suppress unsafe history",
+        "description": "Moderator only. Suppression hides old content and leaves a safe dated marker; withdrawing live text requires the reviewed release workflow.",
+        "security": [{"session": []}],
+        "parameters": [{"name": "reportId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}, {"name": "X-CSRF-Token", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}, {"name": "Idempotency-Key", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "requestBody": {"required": true, "description": "ModerationDecision", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ModerationDecision"}}}},
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReportReceipt"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "404": {"$ref": "#/components/responses/NotFound"}, "409": {"$ref": "#/components/responses/Conflict"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/release/approved-edits": {
+      "get": {
+        "operationId": "listApprovedEdits",
+        "summary": "Read current, exact approvals for the trusted importer",
+        "description": "Not a browser route. The importer resolves private source mappings from Git, not this response.",
+        "security": [{"releaseIdentity": []}],
+        "parameters": [{"name": "editionId", "in": "query", "required": true, "schema": {"$ref": "#/components/schemas/Hash"}}, {"name": "cursor", "in": "query", "required": false, "schema": {"$ref": "#/components/schemas/Cursor"}}],
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ApprovedEdits"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "409": {"$ref": "#/components/responses/Conflict"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/release/receipts": {
+      "post": {
+        "operationId": "verifyReleaseReceipt",
+        "summary": "Record a verified publication, rollback, or withdrawal",
+        "description": "Compare the receipt with the actual live manifest and verified build artifacts before appending history; the receipt alone never proves publication.",
+        "security": [{"releaseIdentity": []}],
+        "parameters": [{"name": "Idempotency-Key", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "requestBody": {"required": true, "description": "ReleaseReceipt", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReleaseReceipt"}}}},
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReleaseStatus"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "409": {"$ref": "#/components/responses/Conflict"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/release/{releaseId}/failure": {
+      "post": {
+        "operationId": "recordReleaseFailure",
+        "summary": "Record an interrupted or failed release attempt",
+        "description": "Do not append history. Keep the previous verified edition, or hold conflicting edits if a live rollout cannot be reconciled.",
+        "security": [{"releaseIdentity": []}],
+        "parameters": [{"name": "releaseId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}, {"name": "Idempotency-Key", "in": "header", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "requestBody": {"required": true, "description": "ReleaseFailure", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReleaseFailure"}}}},
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ReleaseStatus"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "404": {"$ref": "#/components/responses/NotFound"}, "409": {"$ref": "#/components/responses/Conflict"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/pages/{pageId}/versions/{pageVersionId}": {
+      "get": {
+        "operationId": "getPageVersion",
+        "summary": "Look up a page permalink without walking history pages",
+        "parameters": [{"name": "pageId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/PageId"}}, {"name": "pageVersionId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/PageVersion"}}}}, "404": {"$ref": "#/components/responses/NotFound"}, "410": {"$ref": "#/components/responses/PageSuppressed"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/pages/{pageId}/comparison": {
+      "get": {
+        "operationId": "comparePageVersions",
+        "summary": "Compare any two visible released versions of the same page",
+        "description": "Both version IDs are page history selections. Pair snapshots by the same passage ID only. Never substitute a snapshot from another passage or a suppressed version.",
+        "parameters": [{"name": "pageId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/PageId"}}, {"name": "from", "in": "query", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}, {"name": "to", "in": "query", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/PageComparison"}}}}, "404": {"$ref": "#/components/responses/NotFound"}, "410": {"$ref": "#/components/responses/PageSuppressed"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    },
+    "/passages/{passageId}/restore-preview": {
+      "get": {
+        "operationId": "previewRestore",
+        "summary": "Read current and selected released wording without submitting",
+        "description": "Read the selected historical page version and resolve the live page by passageId. Require contributor eligibility and compatible private locked structure. Do not create drafts, proposals, review events or releases.",
+        "security": [{"session": []}],
+        "parameters": [{"name": "passageId", "in": "path", "required": true, "schema": {"$ref": "#/components/schemas/PassageId"}}, {"name": "pageId", "in": "query", "required": true, "schema": {"$ref": "#/components/schemas/PageId"}, "description": "Page of the selected historical version."}, {"name": "pageVersionId", "in": "query", "required": true, "schema": {"$ref": "#/components/schemas/Id"}}],
+        "responses": {"200": {"description": "Success", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/RestorePreview"}}}}, "401": {"$ref": "#/components/responses/Unauthenticated"}, "403": {"$ref": "#/components/responses/Forbidden"}, "404": {"$ref": "#/components/responses/NotFound"}, "410": {"$ref": "#/components/responses/Suppressed"}, "409": {"$ref": "#/components/responses/Conflict"}, "400": {"$ref": "#/components/responses/Invalid"}, "429": {"$ref": "#/components/responses/RateLimited"}, "503": {"$ref": "#/components/responses/Unavailable"}}
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {"session": {"type": "apiKey", "in": "cookie", "name": "__Host-p2n-session"}, "releaseIdentity": {"type": "http", "scheme": "bearer", "description": "Dedicated release identity; unavailable to browser clients."}},
+    "responses": {
+      "Invalid": {"description": "Invalid input; reject unknown or protected fields.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "Unauthenticated": {"description": "A current session or trusted service identity is required.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "Forbidden": {"description": "Caller or origin is not permitted.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "NotFound": {"description": "No such resource is visible to the caller.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}},
+      "PageSuppressed": {"description": "This page version is withheld; only its dated marker is available.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SuppressedPageVersion"}}}},
+      "Suppressed": {"description": "Text is suppressed; only a safe dated marker is available.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/SuppressedSummary"}}}},
+      "Conflict": {"description": "The proposal or edition has moved, or the retry key is bound to a different operation.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Conflict"}}}},
+      "RateLimited": {"description": "Request limit reached; retry only after the indicated delay.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}, "headers": {"Retry-After": {"schema": {"type": "integer", "minimum": 1}, "description": "Seconds before retrying."}}},
+      "Unavailable": {"description": "Editing or history is temporarily unavailable; the previous static notes remain readable.", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Error"}}}}
+    },
+    "schemas": {
+      "Id": {"type": "string", "pattern": "^[A-Za-z0-9_-]{1,160}$"},
+      "Hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+      "Version": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+      "PageId": {"type": "string", "pattern": "^page-[0-9]{4,}$"},
+      "PassageId": {"type": "string", "pattern": "^passage-[0-9]{4,}$"},
+      "Cursor": {"type": "string", "minLength": 1, "maxLength": 512},
+      "Timestamp": {"type": "string", "format": "date-time"},
+      "Reason": {"type": "string", "minLength": 1, "maxLength": 500},
+      "Route": {"type": "string", "pattern": "^/book[1-9][0-9]*/ch[\\w-]+/[\\w-]+\\.html$"},
+      "Anchor": {"type": "string", "pattern": "^[A-Za-z][\\w.:-]*$"},
+      "Location": {"type": "object", "additionalProperties": false, "required": ["route", "anchor"], "properties": {"route": {"$ref": "#/components/schemas/Route"}, "anchor": {"$ref": "#/components/schemas/Anchor"}}},
+      "Words": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 2000, "pattern": "^(?!.* {2})[^<>\\\\$\\u0000-\\u001F\\u007F-\\u009F]+$"}, "minItems": 1},
+      "Part": {"oneOf": [{"type": "object", "additionalProperties": false, "required": ["kind", "text"], "properties": {"kind": {"type": "string", "const": "text"}, "text": {"type": "string", "minLength": 1, "maxLength": 2000}}}, {"type": "object", "additionalProperties": false, "required": ["kind", "text"], "properties": {"kind": {"type": "string", "const": "literal"}, "text": {"type": "string"}, "style": {"type": "string", "enum": ["b", "strong", "i", "em", "sub", "sup", "code", "sym"]}}}, {"type": "object", "additionalProperties": false, "required": ["kind", "tex"], "properties": {"kind": {"type": "string", "const": "math"}, "tex": {"type": "string", "minLength": 1}}}, {"type": "object", "additionalProperties": false, "required": ["kind"], "properties": {"kind": {"type": "string", "const": "omitted"}}}]},
+      "Passage": {"type": "object", "additionalProperties": false, "required": ["id", "anchor", "kind", "version", "baseHash", "parts", "previousLocations"], "properties": {"id": {"$ref": "#/components/schemas/PassageId"}, "anchor": {"$ref": "#/components/schemas/Anchor"}, "kind": {"type": "string", "enum": ["prose", "more", "definition"]}, "version": {"$ref": "#/components/schemas/Version"}, "baseHash": {"$ref": "#/components/schemas/Hash"}, "parts": {"type": "array", "items": {"$ref": "#/components/schemas/Part"}, "minItems": 1}, "previousLocations": {"type": "array", "items": {"$ref": "#/components/schemas/Location"}}}},
+      "Page": {"type": "object", "additionalProperties": false, "required": ["id", "route", "kind", "title", "previousRoutes", "passages"], "properties": {"id": {"$ref": "#/components/schemas/PageId"}, "route": {"$ref": "#/components/schemas/Route"}, "kind": {"type": "string", "enum": ["section", "summary"]}, "title": {"type": "string", "minLength": 1}, "previousRoutes": {"type": "array", "items": {"$ref": "#/components/schemas/Route"}, "uniqueItems": true}, "passages": {"type": "array", "items": {"$ref": "#/components/schemas/Passage"}, "minItems": 1}}},
+      "Edition": {"type": "object", "additionalProperties": false, "required": ["schema", "editionId", "pages"], "properties": {"schema": {"type": "string", "const": "paper2notes.passage-edition.v1"}, "editionId": {"$ref": "#/components/schemas/Hash"}, "pages": {"type": "array", "items": {"$ref": "#/components/schemas/Page"}, "minItems": 1}}},
+      "Session": {"oneOf": [{"type": "object", "additionalProperties": false, "required": ["status"], "properties": {"status": {"type": "string", "const": "anonymous"}}}, {"type": "object", "additionalProperties": false, "required": ["status", "actorKey", "publicAlias", "roles", "contributorEligible", "csrfToken", "expiresAt"], "properties": {"status": {"type": "string", "const": "authenticated"}, "actorKey": {"$ref": "#/components/schemas/Id"}, "publicAlias": {"type": "string", "minLength": 1, "maxLength": 60}, "roles": {"type": "array", "items": {"type": "string", "enum": ["contributor", "teacher", "moderator", "admin"]}, "uniqueItems": true}, "contributorEligible": {"type": "boolean"}, "csrfToken": {"$ref": "#/components/schemas/Id"}, "expiresAt": {"$ref": "#/components/schemas/Timestamp"}}}]},
+      "Challenge": {"type": "object", "additionalProperties": false, "required": ["clientId", "nonce", "csrfToken", "expiresAt"], "properties": {"clientId": {"type": "string", "minLength": 1, "maxLength": 255}, "nonce": {"$ref": "#/components/schemas/Id"}, "csrfToken": {"$ref": "#/components/schemas/Id"}, "expiresAt": {"$ref": "#/components/schemas/Timestamp"}}},
+      "GoogleCredential": {"type": "object", "additionalProperties": false, "required": ["credential"], "properties": {"credential": {"type": "string", "minLength": 1, "maxLength": 8192}}},
+      "PublicSummary": {"type": "object", "additionalProperties": false, "required": ["id", "pageId", "passageId", "parentId", "releaseId", "publishedAt", "authorAlias", "reason", "restoredFrom", "state"], "properties": {"id": {"$ref": "#/components/schemas/Id"}, "pageId": {"$ref": "#/components/schemas/PageId"}, "passageId": {"$ref": "#/components/schemas/PassageId"}, "parentId": {"anyOf": [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]}, "releaseId": {"$ref": "#/components/schemas/Id"}, "publishedAt": {"$ref": "#/components/schemas/Timestamp"}, "authorAlias": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 60}, {"type": "null"}]}, "reason": {"$ref": "#/components/schemas/Reason"}, "restoredFrom": {"anyOf": [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]}, "state": {"type": "string", "const": "published"}}},
+      "SuppressedSummary": {"type": "object", "additionalProperties": false, "required": ["id", "passageId", "state", "suppressedAt", "reason"], "properties": {"id": {"$ref": "#/components/schemas/Id"}, "passageId": {"$ref": "#/components/schemas/PassageId"}, "state": {"type": "string", "const": "suppressed"}, "suppressedAt": {"$ref": "#/components/schemas/Timestamp"}, "reason": {"$ref": "#/components/schemas/Reason"}}},
+      "PublicRevision": {"type": "object", "additionalProperties": false, "required": ["id", "pageId", "passageId", "parentId", "releaseId", "publishedAt", "authorAlias", "reason", "restoredFrom", "state", "snapshot"], "properties": {"id": {"$ref": "#/components/schemas/Id"}, "pageId": {"$ref": "#/components/schemas/PageId"}, "passageId": {"$ref": "#/components/schemas/PassageId"}, "parentId": {"anyOf": [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]}, "releaseId": {"$ref": "#/components/schemas/Id"}, "publishedAt": {"$ref": "#/components/schemas/Timestamp"}, "authorAlias": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 60}, {"type": "null"}]}, "reason": {"$ref": "#/components/schemas/Reason"}, "restoredFrom": {"anyOf": [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]}, "state": {"type": "string", "const": "published"}, "snapshot": {"$ref": "#/components/schemas/Passage"}}},
+      "History": {"type": "object", "additionalProperties": false, "required": ["items", "nextCursor"], "properties": {"items": {"type": "array", "items": {"oneOf": [{"$ref": "#/components/schemas/PageVersion"}, {"$ref": "#/components/schemas/SuppressedPageVersion"}]}}, "nextCursor": {"anyOf": [{"$ref": "#/components/schemas/Cursor"}, {"type": "null"}]}}},
+      "Comparison": {"type": "object", "additionalProperties": false, "required": ["from", "to"], "properties": {"from": {"$ref": "#/components/schemas/PublicRevision"}, "to": {"$ref": "#/components/schemas/PublicRevision"}}},
+      "CreateProposal": {"type": "object", "additionalProperties": false, "required": ["pageId", "passageId", "baseVersion", "baseHash", "words", "reason"], "properties": {"pageId": {"$ref": "#/components/schemas/PageId"}, "passageId": {"$ref": "#/components/schemas/PassageId"}, "baseVersion": {"$ref": "#/components/schemas/Version"}, "baseHash": {"$ref": "#/components/schemas/Hash"}, "words": {"$ref": "#/components/schemas/Words"}, "reason": {"$ref": "#/components/schemas/EditSummary"}, "supersedes": {"$ref": "#/components/schemas/Id"}}},
+      "Proposal": {"oneOf": [{"$ref": "#/components/schemas/RetainedProposal"}, {"$ref": "#/components/schemas/ExpiredProposal"}]},
+      "RetainedProposal": {"type": "object", "additionalProperties": false, "required": ["id", "pageId", "passageId", "baseVersion", "baseHash", "words", "reason", "digest", "status", "createdAt", "feedback", "restoredFrom", "supersedes", "authorAlias", "isOwn", "canDecide", "before", "after", "publishedPageVersionId"], "properties": {"id": {"$ref": "#/components/schemas/Id"}, "pageId": {"$ref": "#/components/schemas/PageId"}, "passageId": {"$ref": "#/components/schemas/PassageId"}, "baseVersion": {"$ref": "#/components/schemas/Version"}, "baseHash": {"$ref": "#/components/schemas/Hash"}, "words": {"$ref": "#/components/schemas/Words"}, "reason": {"$ref": "#/components/schemas/EditSummary"}, "digest": {"$ref": "#/components/schemas/Hash"}, "status": {"type": "string", "enum": ["submitted", "needs_changes", "stale", "approved", "publication_failed", "published", "withdrawn"]}, "createdAt": {"$ref": "#/components/schemas/Timestamp"}, "feedback": {"anyOf": [{"$ref": "#/components/schemas/Feedback"}, {"type": "null"}]}, "restoredFrom": {"anyOf": [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]}, "supersedes": {"anyOf": [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]}, "authorAlias": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 60}, {"type": "null"}]}, "isOwn": {"type": "boolean"}, "canDecide": {"type": "boolean"}, "before": {"$ref": "#/components/schemas/Passage"}, "after": {"$ref": "#/components/schemas/Passage"}, "publishedPageVersionId": {"anyOf": [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]}}, "allOf": [{"if": {"properties": {"status": {"const": "published"}}}, "then": {"properties": {"publishedPageVersionId": {"$ref": "#/components/schemas/Id"}}}, "else": {"properties": {"publishedPageVersionId": {"type": "null"}}}}, {"if": {"properties": {"canDecide": {"const": true}}}, "then": {"properties": {"status": {"const": "submitted"}, "isOwn": {"const": false}}}}]},
+      "ExpiredProposal": {"type": "object", "additionalProperties": false, "required": ["id", "pageId", "passageId", "status", "expiredAt", "isOwn"], "properties": {"id": {"$ref": "#/components/schemas/Id"}, "pageId": {"$ref": "#/components/schemas/PageId"}, "passageId": {"$ref": "#/components/schemas/PassageId"}, "status": {"type": "string", "const": "expired"}, "expiredAt": {"$ref": "#/components/schemas/Timestamp"}, "isOwn": {"const": true}}},
+      "Proposals": {"type": "object", "additionalProperties": false, "required": ["items", "nextCursor"], "properties": {"items": {"type": "array", "items": {"$ref": "#/components/schemas/Proposal"}}, "nextCursor": {"anyOf": [{"$ref": "#/components/schemas/Cursor"}, {"type": "null"}]}}},
+      "Decision": {"oneOf": [{"type": "object", "additionalProperties": false, "required": ["proposalDigest", "baseVersion", "baseHash", "decision"], "properties": {"proposalDigest": {"$ref": "#/components/schemas/Hash"}, "baseVersion": {"$ref": "#/components/schemas/Version"}, "baseHash": {"$ref": "#/components/schemas/Hash"}, "decision": {"type": "string", "const": "approve"}, "reason": {"$ref": "#/components/schemas/Feedback"}}}, {"type": "object", "additionalProperties": false, "required": ["proposalDigest", "baseVersion", "baseHash", "decision", "reason"], "properties": {"proposalDigest": {"$ref": "#/components/schemas/Hash"}, "baseVersion": {"$ref": "#/components/schemas/Version"}, "baseHash": {"$ref": "#/components/schemas/Hash"}, "decision": {"type": "string", "const": "return"}, "reason": {"$ref": "#/components/schemas/Feedback"}}}]},
+      "Restore": {"type": "object", "additionalProperties": false, "required": ["pageId", "baseVersion", "baseHash", "fromPageVersionId", "reason"], "properties": {"pageId": {"$ref": "#/components/schemas/PageId", "description": "Page of fromPageVersionId, not a caller-chosen current page. Resolve the live target by passageId."}, "baseVersion": {"$ref": "#/components/schemas/Version"}, "baseHash": {"$ref": "#/components/schemas/Hash"}, "fromPageVersionId": {"$ref": "#/components/schemas/Id"}, "reason": {"$ref": "#/components/schemas/EditSummary"}}},
+      "Report": {"oneOf": [{"type": "object", "additionalProperties": false, "required": ["passageId", "revisionId", "category", "reason"], "properties": {"passageId": {"$ref": "#/components/schemas/PassageId"}, "revisionId": {"$ref": "#/components/schemas/Id"}, "category": {"type": "string", "enum": ["privacy", "copyright", "abuse", "incorrect_content", "other"]}, "reason": {"$ref": "#/components/schemas/Feedback"}}}, {"type": "object", "additionalProperties": false, "required": ["pageId", "pageVersionId", "passageId", "category", "reason"], "properties": {"pageId": {"$ref": "#/components/schemas/PageId"}, "pageVersionId": {"$ref": "#/components/schemas/Id"}, "passageId": {"$ref": "#/components/schemas/PassageId"}, "category": {"type": "string", "enum": ["privacy", "copyright", "abuse", "incorrect_content", "other"]}, "reason": {"$ref": "#/components/schemas/Feedback"}}}]},
+      "ReportReceipt": {"type": "object", "additionalProperties": false, "required": ["id", "status"], "properties": {"id": {"$ref": "#/components/schemas/Id"}, "status": {"type": "string", "enum": ["received", "dismissed", "suppressed"]}}},
+      "ModerationDecision": {"type": "object", "additionalProperties": false, "required": ["decision", "privateReason"], "properties": {"decision": {"type": "string", "enum": ["dismiss", "suppress"]}, "privateReason": {"$ref": "#/components/schemas/Reason"}, "publicReason": {"$ref": "#/components/schemas/Reason"}}},
+      "DraftConflict": {"type": "object", "additionalProperties": false, "required": ["proposalId", "base", "current", "words", "reason"], "properties": {"proposalId": {"anyOf": [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]}, "base": {"$ref": "#/components/schemas/Passage"}, "current": {"$ref": "#/components/schemas/Passage"}, "words": {"$ref": "#/components/schemas/Words"}, "reason": {"$ref": "#/components/schemas/Reason"}}},
+      "ApprovedEdit": {"type": "object", "additionalProperties": false, "required": ["id", "proposalDigest", "words", "reason", "pageId", "passageId", "baseVersion", "baseHash"], "properties": {"id": {"$ref": "#/components/schemas/Id"}, "proposalDigest": {"$ref": "#/components/schemas/Hash"}, "words": {"$ref": "#/components/schemas/Words"}, "reason": {"$ref": "#/components/schemas/Reason"}, "pageId": {"$ref": "#/components/schemas/PageId"}, "passageId": {"$ref": "#/components/schemas/PassageId"}, "baseVersion": {"$ref": "#/components/schemas/Version"}, "baseHash": {"$ref": "#/components/schemas/Hash"}}},
+      "ApprovedEdits": {"type": "object", "additionalProperties": false, "required": ["items", "nextCursor"], "properties": {"items": {"type": "array", "items": {"$ref": "#/components/schemas/ApprovedEdit"}}, "nextCursor": {"anyOf": [{"$ref": "#/components/schemas/Cursor"}, {"type": "null"}]}}},
+      "ReleaseReceipt": {"type": "object", "additionalProperties": false, "required": ["releaseId", "operation", "sourceCommit", "previousReleaseId", "editionId", "artifactDigests", "editIds"], "properties": {"releaseId": {"$ref": "#/components/schemas/Id"}, "operation": {"type": "string", "enum": ["publish", "rollback", "withdraw"]}, "sourceCommit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"}, "previousReleaseId": {"anyOf": [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]}, "editionId": {"$ref": "#/components/schemas/Hash"}, "artifactDigests": {"$ref": "#/components/schemas/ArtifactDigests"}, "editIds": {"type": "array", "items": {"$ref": "#/components/schemas/Id"}, "uniqueItems": true}}},
+      "ArtifactDigests": {"type": "object", "additionalProperties": false, "required": ["notes", "notesOnlyPdfs", "withKeyPdfs"], "properties": {"notes": {"$ref": "#/components/schemas/Hash"}, "notesOnlyPdfs": {"$ref": "#/components/schemas/Hash"}, "withKeyPdfs": {"$ref": "#/components/schemas/Hash"}}},
+      "ReleaseFailure": {"type": "object", "additionalProperties": false, "required": ["reason", "liveState"], "properties": {"reason": {"type": "string", "enum": ["build_failed", "deployed_mismatch", "receipt_missing"]}, "liveState": {"type": "string", "enum": ["previous_verified", "needs_reconciliation"]}}},
+      "ReleaseStatus": {"type": "object", "additionalProperties": false, "required": ["releaseId", "state", "liveEditionId"], "properties": {"releaseId": {"$ref": "#/components/schemas/Id"}, "state": {"type": "string", "enum": ["published", "rolled_back", "withdrawn", "failed", "reconciliation_required"]}, "liveEditionId": {"anyOf": [{"$ref": "#/components/schemas/Hash"}, {"type": "null"}]}}},
+      "Error": {"type": "object", "additionalProperties": false, "required": ["code", "message"], "properties": {"code": {"type": "string", "enum": ["invalid_request", "invalid_words", "invalid_credential", "unauthenticated", "forbidden", "not_found", "stale_base", "approval_changed", "locked_structure_changed", "retry_key_reused", "passage_locked", "edition_mismatch", "release_unverified", "suppressed", "rate_limited", "temporarily_unavailable"]}, "message": {"type": "string", "minLength": 1, "maxLength": 500}}},
+      "Conflict": {"oneOf": [{"type": "object", "additionalProperties": false, "required": ["code", "message", "conflict"], "properties": {"code": {"type": "string", "enum": ["stale_base", "approval_changed", "locked_structure_changed"]}, "message": {"type": "string", "minLength": 1, "maxLength": 500}, "conflict": {"$ref": "#/components/schemas/DraftConflict"}}}, {"type": "object", "additionalProperties": false, "required": ["code", "message"], "properties": {"code": {"type": "string", "enum": ["stale_base", "approval_changed", "locked_structure_changed", "retry_key_reused", "passage_locked", "edition_mismatch", "release_unverified"]}, "message": {"type": "string", "minLength": 1, "maxLength": 500}}}]},
+      "PageVersion": {"type": "object", "additionalProperties": false, "required": ["id", "pageId", "releaseId", "publishedAt", "authorAlias", "reason", "current", "state", "containsWithheldChanges"], "properties": {"id": {"$ref": "#/components/schemas/Id"}, "pageId": {"$ref": "#/components/schemas/PageId"}, "releaseId": {"$ref": "#/components/schemas/Id"}, "publishedAt": {"$ref": "#/components/schemas/Timestamp"}, "authorAlias": {"anyOf": [{"type": "string", "minLength": 1, "maxLength": 60}, {"type": "null"}]}, "reason": {"$ref": "#/components/schemas/Reason"}, "current": {"type": "boolean"}, "state": {"type": "string", "const": "published"}, "containsWithheldChanges": {"type": "boolean"}}, "allOf": [{"if": {"properties": {"containsWithheldChanges": {"const": true}}}, "then": {"properties": {"reason": {"type": "string", "const": "Some changes withheld."}, "authorAlias": {"type": "null"}}}}]},
+      "SuppressedPageVersion": {"type": "object", "additionalProperties": false, "required": ["id", "pageId", "state", "suppressedAt", "reason"], "properties": {"id": {"$ref": "#/components/schemas/Id"}, "pageId": {"$ref": "#/components/schemas/PageId"}, "state": {"type": "string", "const": "suppressed"}, "suppressedAt": {"$ref": "#/components/schemas/Timestamp"}, "reason": {"$ref": "#/components/schemas/Reason"}}},
+      "PageChange": {"type": "object", "additionalProperties": false, "required": ["passageId", "before", "after", "canRestore"], "properties": {"passageId": {"$ref": "#/components/schemas/PassageId"}, "before": {"$ref": "#/components/schemas/PublicRevision"}, "after": {"$ref": "#/components/schemas/PublicRevision"}, "canRestore": {"type": "boolean"}}},
+      "PageComparison": {"type": "object", "additionalProperties": false, "required": ["pageId", "first", "second", "changes", "omittedPassageIds"], "properties": {"pageId": {"$ref": "#/components/schemas/PageId"}, "first": {"$ref": "#/components/schemas/PageVersion"}, "second": {"$ref": "#/components/schemas/PageVersion"}, "changes": {"type": "array", "items": {"$ref": "#/components/schemas/PageChange"}}, "omittedPassageIds": {"type": "array", "items": {"$ref": "#/components/schemas/PassageId"}, "uniqueItems": true}}},
+      "RestorePreview": {"type": "object", "additionalProperties": false, "required": ["pageId", "currentPageId", "pageVersionId", "passageId", "current", "original"], "properties": {"pageId": {"$ref": "#/components/schemas/PageId", "description": "Page of the selected historical version."}, "currentPageId": {"$ref": "#/components/schemas/PageId", "description": "Current page resolved by the service for passageId."}, "pageVersionId": {"$ref": "#/components/schemas/Id"}, "passageId": {"$ref": "#/components/schemas/PassageId"}, "current": {"$ref": "#/components/schemas/Passage"}, "original": {"$ref": "#/components/schemas/Passage"}}},
+      "EditSummary": {"type": "string", "minLength": 1, "maxLength": 120},
+      "Feedback": {"type": "string", "minLength": 1, "maxLength": 240},
+      "LiveReleaseManifest": {"type": "object", "additionalProperties": false, "required": ["schema", "releaseId", "operation", "sourceCommit", "previousReleaseId", "editionId", "artifactDigests"], "properties": {"schema": {"type": "string", "const": "paper2notes.live-release.v1"}, "releaseId": {"$ref": "#/components/schemas/Id"}, "operation": {"type": "string", "enum": ["publish", "rollback", "withdraw"]}, "sourceCommit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"}, "previousReleaseId": {"anyOf": [{"$ref": "#/components/schemas/Id"}, {"type": "null"}]}, "editionId": {"$ref": "#/components/schemas/Hash"}, "artifactDigests": {"$ref": "#/components/schemas/ArtifactDigests"}}}
+    }
+  }
+}
