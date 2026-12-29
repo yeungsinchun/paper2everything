@@ -101,7 +101,7 @@
 .p2n-top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;background:rgba(250,247,240,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:var(--border-w) solid var(--line-soft);box-sizing:border-box}
 .p2n-top-brand{display:flex;align-items:center;gap:8px;font:700 19px/1 var(--font-display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 .p2n-top-brand i{font-style:normal;color:var(--teal-600)}
-.p2n-top-crumb{display:flex;align-items:center;gap:6px;min-width:0;font:600 var(--text-sm)/1.2 var(--font-body);color:var(--ink-2)}
+.p2n-top-crumb{display:flex;align-items:center;gap:16px;min-width:0;font:600 var(--text-sm)/1.2 var(--font-body);color:var(--ink-2)}
 .p2n-top-crumb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .p2n-top-stats{margin-left:auto;display:flex;gap:6px}
 @media (max-width:560px){.p2n-top-crumb{display:none}.p2n-top .p2n-pill--level{display:none}}

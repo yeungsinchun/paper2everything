@@ -615,15 +615,9 @@ function TopBar({
     }
   }, "paper", /*#__PURE__*/React.createElement("i", null, "2"), "notes"), crumbs.length > 0 && /*#__PURE__*/React.createElement("nav", {
     className: "p2n-top-crumb"
-  }, crumbs.map((c, i) => /*#__PURE__*/React.createElement(React.Fragment, {
+  }, crumbs.map((c, i) => /*#__PURE__*/React.createElement("span", {
     key: i
-  }, /*#__PURE__*/React.createElement(__ds_scope.Icon, {
-    name: "chevron-right",
-    size: 16,
-    style: {
-      color: "var(--ink-3)"
-    }
-  }), /*#__PURE__*/React.createElement("span", null, c)))), /*#__PURE__*/React.createElement("span", {
+  }, c))), /*#__PURE__*/React.createElement("span", {
     className: "p2n-top-stats"
   }, streak != null && /*#__PURE__*/React.createElement(__ds_scope.StatPill, {
     kind: "streak",

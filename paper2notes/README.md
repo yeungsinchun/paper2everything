@@ -75,7 +75,7 @@ Link shared styles, scripts, and vendored libraries unless the [layout guide](la
 | `js/math.js` | KaTeX auto-render with `\(...\)`, `\[...\]` and `$$...$$` (a single `$` is not maths) |
 | `js/scene-kit.js` | `window.P2NScene` three.js helpers: `stage`, `placeHud`, `projectXY`, `wavyArrow`, `ball`, `box`, `axes`, `curveLine` |
 | `js/topic-wheel.js` | Mobile topic menu that keeps the original lesson links available without scripts |
-| `js/path-picker.js` | fzf-like path picker (scope chooser) opened from the mobile book and chapter path or with Cmd+/ on macOS and Ctrl+/ on Windows; reads the generated `js/path-manifest.json` inventory |
+| `js/path-picker.js`, `js/navigation*.mjs`, `css/navigation.css` | Shared [phone drawer and desktop navigation](../README.md#finding-a-destination), search and question filters. The picker loads `js/path-manifest.json` for all nine books. |
 | `vendor/katex/`, `vendor/three/three.min.js` | Vendored KaTeX and three.js |
 
 A book `book<N>/` adds only:

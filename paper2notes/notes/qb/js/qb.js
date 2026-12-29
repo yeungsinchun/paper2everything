@@ -1,5 +1,5 @@
 import { BOOK_PRACTICE, CATEGORIES, bankScope, chapterTitles, levelName, paperName, publisherCatalog } from '../../js/book-practice-data.mjs';
-import { element, button, filterChips, pager, publisherScan } from '../../js/book-practice-controls.mjs';
+import { element, button, filterChips, pager, publisherScan, restorePosition } from '../../js/book-practice-controls.mjs';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -54,7 +54,21 @@ function setupScope() {
     }
     $(publisher ? 'qb' : 'dse').querySelector('.qb-store-head').before($('selection-summary'));
   }
-  window.addEventListener('hashchange', showSource);
+  // Source links target a hidden grid. The browser cannot restore that
+  // fragment's reading position until showSource makes its rows visible.
+  if (!history.state) history.replaceState({ bankBack: false }, '');
+  document.addEventListener('click', event => {
+    if (event.target.closest('a[href="#qb"], a[href="#dse"]')) {
+      history.replaceState({ ...history.state, scroll: scrollY }, '');
+    }
+  }, true);
+  window.addEventListener('hashchange', () => {
+    showSource();
+    if (!history.state) history.replaceState({ bankBack: true }, '');
+    if (location.hash === '#qb' || location.hash === '#dse' || !location.hash) {
+      window.scrollTo({ top: history.state.scroll || 0, behavior: 'instant' });
+    }
+  });
   showSource();
 }
 
@@ -88,7 +102,7 @@ function setupSelection(catalog) {
     selected.clear();
     document.querySelectorAll('.qb-pick input').forEach(input => { input.checked = false; });
     updateSelection();
-    document.querySelector('.qb-store:not([hidden]) input[type="search"]').focus();
+    document.querySelector('[data-nav=filters], .qb-store:not([hidden]) input[type="search"]').focus();
   });
   $('export-selection').addEventListener('click', async () => {
     const text = [...selected].join('\n');
@@ -222,21 +236,37 @@ function setupStore(source, items, topics, lessons) {
   for (const [value, name] of Object.entries(CATEGORIES)) if (kinds.has(value)) type.add(new Option(name, value));
   const requested = query.get(topic.id);
   if (totals.has(requested)) topic.value = requested;
-  document.querySelector(`.qb-tabs a[href="#${source}"] span`).textContent = rows.length.toLocaleString('en-US');
+  const requestedItem = items.find(item => item.id === query.get('item'));
+  if (requestedItem) search.value = requestedItem.id;
+  const prior = history.state?.[source];
+  if (prior) {
+    search.value = prior.search;
+    topic.value = prior.topic;
+    type.value = prior.type;
+  }
+  let currentPage = 0;
+  window.addEventListener('pagehide', () => {
+    const open = [...grid.querySelectorAll('.qb-card:has(.qb-open[aria-expanded=true])')].map(card => card.dataset.itemId);
+    const state = { search: search.value, topic: topic.value, type: type.value, page: currentPage, open };
+    history.replaceState({ ...history.state, [source]: state, scroll: scrollY }, '');
+  });
 
   function clear(field) {
     for (const control of [search, topic, type]) if (!field || control.id === field) control.value = '';
     apply();
-    (field ? $(field) : search).focus();
+    (document.querySelector('[data-nav=filters]') || (field ? $(field) : search)).focus();
   }
   function apply() {
     const terms = search.value.trim().toLowerCase().split(/\s+/);
+    const exact = search.value === requestedItem?.id;
     const matches = rows.filter(r => (!topic.value || r.keys.includes(topic.value)) &&
-      (!type.value || r.it.type === type.value) && terms.every(term => r.text.includes(term)));
+      (!type.value || r.it.type === type.value) && (exact ? r.it === requestedItem : terms.every(term => r.text.includes(term))));
     filterChips(store.querySelector('.browse-chips'), {
       [search.id]: search.value.trim(), [topic.id]: topics[topic.value], [type.id]: CATEGORIES[type.value],
     }, clear);
+    store.querySelector('.qb-store-head').hidden = !search.value.trim() && !topic.value && !type.value;
     function render(page) {
+      currentPage = page;
       const start = page * pageSize;
       const results = matches.slice(start, start + pageSize);
       $(`${source}-count`).textContent = `${matches.length.toLocaleString('en-US')} ${matches.length === 1 ? 'match' : 'matches'}`;
@@ -253,8 +283,14 @@ function setupStore(source, items, topics, lessons) {
         grid.scrollIntoView({ block: 'start' });
       });
     }
-    render(0);
+    render(initial ? prior?.page || 0 : 0);
+    if (initial) {
+      const open = prior?.open || (exact ? [requestedItem.id] : []);
+      for (const card of grid.children) if (open.includes(card.dataset.itemId)) card.querySelector('.qb-open').click();
+    }
+    initial = false;
   }
+  let initial = true;
   search.addEventListener('input', apply);
   type.addEventListener('change', apply);
   topic.addEventListener('change', apply);
@@ -282,6 +318,7 @@ async function init() {
   setupStore('qb', scoped.qb, { ...chapterTitles, ...lessonSet }, elective.lessonLabels);
   setupScope();
   $('qb-status').hidden = true;
+  restorePosition(document.querySelector('.qb-store:not([hidden])'), history.state?.scroll);
 }
 
 init().catch(error => {

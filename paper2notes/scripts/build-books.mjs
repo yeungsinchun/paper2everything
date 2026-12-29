@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, mkdirSync, writeFileSync, existsSync } from 
 import { dirname, join, relative, resolve, posix } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadElectivePractice, renderElectivePractice } from './render-elective-practice.mjs';
-import { BOOK_PRACTICE, bankScope } from '../notes/js/book-practice-data.mjs';
+import { BOOK_PRACTICE } from '../notes/js/book-practice-data.mjs';
 
 export const project = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const layoutDir = join(project, 'layout');
@@ -257,8 +257,7 @@ export function loadLayout(root = layoutDir) {
   const pages = loadPages(root);
   const navigation = buildNavigationManifest(pages, books);
   const electivePractice = loadElectivePractice(join(project, 'practice'), navigation);
-  const publisher = JSON.parse(readFileSync(join(notesDir, 'qb/data/qb_full_index.json'), 'utf8')).items;
-  return { template, books, components, arrangement, pages, navigation, contents, practice, electivePractice, publisher };
+  return { template, books, components, arrangement, pages, navigation, contents, practice, electivePractice };
 }
 export const defaultFooter = Object.freeze({ commit: 'local', subject: '' });
 const editions = [
@@ -354,6 +353,9 @@ ${fonts}
   }
   return { head, content, scripts };
 }
+function pickerScript(root, route) {
+  return `<script src="${root}js/path-picker.js" data-manifest="${root}js/path-manifest.json" data-current="${escape(route)}" defer></script>`;
+}
 export function renderPage(page, layout, footer = defaultFooter) {
   const { template, books, electivePractice, navigation: navNodes } = layout;
   const book = page.route.split('/')[0];
@@ -399,7 +401,7 @@ export function renderPage(page, layout, footer = defaultFooter) {
   }
   slots.content = renderElectivePractice(slots.content, page, root, electivePractice.byRoute);
   slots.head += `\n<link rel="stylesheet" href="${root}css/chapter-pdf.css">`;
-  const pathPicker = `<script src="${escape(root)}js/path-picker.js" data-manifest="${escape(root)}js/path-manifest.json" data-current="${escape(page.route)}" defer></script>`;
+  const pathPicker = pickerScript(root, page.route);
   const values = { ...slots, title: escape(page.title), root, home, book, label: escape(config.label), icon: escape(config.icon), navigation, mainClass: mainClasses[page.type], deployCommit: escape(footer.commit), deploySubject: footer.subject ? ` <span class="deploy-commit-subject">${footer.subject}</span>` : '', pathPicker };
   return fillTemplate(template, values);
 }
@@ -409,13 +411,12 @@ function fillTemplate(template, values) {
     return values[key];
   }).trimEnd() + '\n';
 }
-function renderBank(book, { template, books, practice, electivePractice, publisher }, footer) {
+function renderBank(book, { template, books, practice }, footer) {
   const { label, icon } = books[book];
   const { title, elective } = BOOK_PRACTICE[book];
-  const sets = elective && bankScope({ dse: electivePractice.catalog.dse, qb: publisher }, book);
   const scans = `index.html?book=${book}`;
-  const bankLinks = sets
-    ? `<a href="${scans}#dse">Paper 2 <span class="p2n-num">${sets.dse.length}</span> →</a><a href="${scans}#qb">Publisher sets <span class="p2n-num">${sets.qb.length}</span> →</a>`
+  const bankLinks = elective
+    ? `<a href="${scans}#dse">Paper 2 →</a><a href="${scans}#qb">Publisher sets →</a>`
     : `<a href="${scans}#dse">Browse scans →</a>`;
   const row = (name, isElective) => {
     const links = Object.keys(books).filter(id => Boolean(BOOK_PRACTICE[id].elective) === isElective).map(id => {
@@ -434,7 +435,7 @@ function renderBank(book, { template, books, practice, electivePractice, publish
   return fillTemplate(template, {
     title: `Question Bank · ${escape(title)}`, head, home, root: '../', book, label: escape(label), icon: escape(icon),
     navigation: `<a href="${home}">← Book ${book.slice(4)} contents</a>`, mainClass: mainClasses.overview, content,
-    scripts: '<script type="module" src="../js/book-practice.mjs"></script>', trailing: '', pathPicker: '',
+    scripts: '<script type="module" src="../js/book-practice.mjs"></script>', trailing: '', pathPicker: pickerScript('../', `qb/${book}.html`),
     deployCommit: escape(footer.commit), deploySubject: footer.subject ? ` <span class="deploy-commit-subject">${footer.subject}</span>` : '',
   });
 }

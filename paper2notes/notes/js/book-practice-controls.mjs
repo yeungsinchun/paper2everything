@@ -23,6 +23,27 @@ export function filterChips(container, filters, clear) {
   if (container.children.length) container.append(button('Reset', () => clear(), 'browse-flat'));
 }
 
+// Scans load lazily. Immediately after Back a short list may not yet be tall
+// enough to reach the saved position. Never fight a new reading gesture.
+export function restorePosition(container, top) {
+  if (!top) return;
+  const events = new AbortController();
+  const observer = new ResizeObserver(restore);
+  function stop() {
+    observer.disconnect();
+    events.abort();
+  }
+  function restore() {
+    window.scrollTo({ top, behavior: 'instant' });
+    if (Math.abs(scrollY - top) < 1) stop();
+  }
+  for (const name of ['pointerdown', 'wheel', 'keydown', 'pagehide']) {
+    window.addEventListener(name, stop, { signal: events.signal, passive: true });
+  }
+  observer.observe(container);
+  restore();
+}
+
 export function pager(container, page, total, change) {
   container.replaceChildren();
   if (total <= 1) return;
