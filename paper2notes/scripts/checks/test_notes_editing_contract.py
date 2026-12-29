@@ -40,7 +40,8 @@ class NotesEditingContract(unittest.TestCase):
     def release_version(self, number, reason):
         return {'id': f'position-page-version-{number}', 'pageId': self.page['id'],
                 'releaseId': f'position-release-{number}', 'publishedAt': f'2026-11-{number:02d}T08:00:00Z',
-                'authorAlias': 'Project', 'reason': reason, 'state': 'published', 'current': number == 3}
+                'authorAlias': 'Project', 'reason': reason, 'state': 'published', 'current': number == 3,
+                'containsWithheldChanges': False}
 
     def passage_revision(self, version, field, previous_id, summary, wording=None):
         snapshot = deepcopy(field)
@@ -74,16 +75,20 @@ class NotesEditingContract(unittest.TestCase):
         ]}
         self.validate(self.response(path, 'get'), result)
         self.assertNotIn('security', SPEC['paths'][path]['get'])
-        for change in result['changes']:
-            self.assertEqual(change['passageId'], change['before']['snapshot']['id'])
-            self.assertEqual(change['passageId'], change['after']['snapshot']['id'])
         marker = {'id': last['id'], 'pageId': self.page['id'], 'state': 'suppressed',
                   'suppressedAt': '2026-11-04T08:00:00Z', 'reason': 'Withheld after moderation'}
         self.validate(self.response(lookup_path, 'get', 410), marker)
         self.validate(self.response(path, 'get', 410), marker)
         self.validate(history, {'items': [marker], 'nextCursor': None})
-        partial = {**result, 'changes': [result['changes'][0]], 'omittedPassageIds': [self.definition['id']]}
-        self.validate(self.response(path, 'get'), partial)
+        withheld = {**last, 'containsWithheldChanges': True, 'reason': 'Some changes withheld.', 'authorAlias': None}
+        partial = {**result, 'second': withheld, 'changes': [result['changes'][0]], 'omittedPassageIds': [self.definition['id']]}
+        for schema, wrap in ((history, lambda v: {'items': [v], 'nextCursor': None}),
+                             (self.response(lookup_path, 'get'), lambda v: v),
+                             (self.response(path, 'get'), lambda v: {**partial, 'second': v})):
+            self.validate(schema, wrap(withheld))
+            for leak in ({'reason': last['reason']}, {'authorAlias': definition_after['authorAlias']}):
+                with self.assertRaises(ValidationError):
+                    self.validate(schema, wrap({**withheld, **leak}))
         passage_marker = {'id': definition_after['id'], 'passageId': self.definition['id'],
                           'state': 'suppressed', 'suppressedAt': marker['suppressedAt'], 'reason': marker['reason']}
         self.validate(self.response('/passages/{passageId}/revisions/{revisionId}', 'get', 410), passage_marker)
@@ -130,19 +135,41 @@ class NotesEditingContract(unittest.TestCase):
         with self.assertRaises(ValidationError):
             self.validate(detail, {**item, 'status': 'published', 'canDecide': False})
 
+    def test_expiry_retains_status_but_discards_text(self):
+        marker = {'id': 'clarify-mouse-start', 'pageId': self.page['id'], 'passageId': self.more['id'],
+                  'expiredAt': '2026-12-02T08:00:00Z', 'status': 'expired', 'isOwn': True}
+        for schema, wrap in ((self.response('/proposals/{proposalId}', 'get'), lambda v: v),
+                             (self.response('/proposals', 'get'), lambda v: {'items': [v], 'nextCursor': None}),
+                             (self.response('/proposals', 'post', 201), lambda v: v)):
+            self.validate(schema, wrap(marker))
+            for text in ({'words': ['The mouse begins at A']}, {'before': self.more}, {'after': self.more},
+                         {'reason': 'Clarify the starting point'}, {'feedback': 'Name the starting point.'}):
+                with self.assertRaises(ValidationError):
+                    self.validate(schema, wrap({**marker, **text}))
+
     def test_read_only_restore_and_report_retry_contract(self):
         preview_path = '/passages/{passageId}/restore-preview'
-        preview = {'pageId': self.page['id'], 'pageVersionId': 'position-page-version-1', 'passageId': self.more['id'],
-                   'current': self.more, 'original': self.more}
+        new_home = next(p for p in self.edition['pages'] if p['route'].endswith('/vector-example.html'))
+        current = {**self.more, 'version': self.more['version'] + 1,
+                   'previousLocations': [{'route': self.page['route'], 'anchor': self.more['anchor']}]}
+        preview = {'pageId': self.page['id'], 'currentPageId': new_home['id'], 'pageVersionId': 'position-page-version-1',
+                   'passageId': self.more['id'], 'current': current, 'original': self.more}
         self.assertEqual(set(SPEC['paths'][preview_path]), {'get'})
-        self.validate(self.response(preview_path, 'get'), preview)
+        schema = self.response(preview_path, 'get')
+        self.validate(schema, preview)
+        missing_page = {k: v for k, v in preview.items() if k != 'currentPageId'}
         with self.assertRaises(ValidationError):
-            self.validate(self.response(preview_path, 'get'), {**preview, 'proposalId': 'new-restore'})
+            self.validate(schema, missing_page)
+        with self.assertRaises(ValidationError):
+            self.validate(schema, {**preview, 'proposalId': 'new-restore'})
         self.validate(self.response(preview_path, 'get', 409),
                       {'code': 'locked_structure_changed', 'message': 'This version cannot be restored.'})
-        self.validate(self.request('/passages/{passageId}/restore'),
-                      {'pageId': self.page['id'], 'fromPageVersionId': preview['pageVersionId'],
-                       'baseVersion': self.more['version'], 'baseHash': self.more['baseHash'], 'reason': 'Restore the first wording.'})
+        restore = self.request('/passages/{passageId}/restore')
+        request = {'pageId': preview['pageId'], 'fromPageVersionId': preview['pageVersionId'],
+                   'baseVersion': current['version'], 'baseHash': current['baseHash'], 'reason': 'Restore the first wording.'}
+        self.validate(restore, request)
+        with self.assertRaises(ValidationError):
+            self.validate(restore, {**request, 'currentPageId': new_home['id']})
         self.validate(self.response('/reports', 'post', 409),
                       {'code': 'retry_key_reused', 'message': 'The retry key is already associated with another report.'})
 

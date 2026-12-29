@@ -128,6 +128,24 @@ test('PAPE-74: excerpt restore compares private fixed bytes, not public omitted 
   assert.throws(() => oldEdition.restoreWords(otherBase, historical), /locked_structure_changed/);
 });
 
+test('PAPE-74: a cross-page restore reads the historical snapshot but targets the current compiler page', () => {
+  const { words, ...historicalBase } = editOf(distance, more);
+  const historical = compiled.privateSnapshot(historicalBase);
+  const oldRoute = distance.route.slice(1), newRoute = vector.route.slice(1);
+  const figure = /<figure class="fig" id="distance-vs-displacement--fig-1">[\s\S]*?<\/figure>/.exec(source(distance))[0];
+  const moved = pages.map(p => {
+    if (p.route === oldRoute) return { ...p, content: p.content.replace(figure, '') };
+    if (p.route === newRoute) return { ...p, content: p.content.replace('<section class="idea" id="vector-example">', `$&\n${figure}`) };
+    return p;
+  });
+  const index = changeRegistry(more.id, p => withRevision(p, { pageId: vector.id, route: newRoute }));
+  const next = compilePassages(moved, index, references, { previous: registry });
+  const currentBase = { ...historicalBase, pageId: vector.id, baseVersion: historicalBase.baseVersion + 1 };
+  assert.throws(() => next.restoreWords(historicalBase, historical), /target_not_found/);
+  assert.deepEqual(next.restoreWords(currentBase, historical), words);
+  assert.equal(next.preview({ ...currentBase, words }).route, newRoute);
+});
+
 test('PAPE-74: unregistered, ambiguous, stale and verified targets never resolve as current', () => {
   const route = distance.route.slice(1);
   const paragraph = /<p>Givens: the mouse starts at A[\s\S]*?<\/p>/.exec(source(distance))[0];
