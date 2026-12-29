@@ -51,6 +51,12 @@ export function store(db) {
     const doc = (name, key) => col(name).doc(key);
     const tx = {
       async get(name, key) { return (await transaction.get(doc(name, key))).data() ?? null; },
+      async getMany(name, keys) {
+        const refs = [...new Set(keys)].map(key => doc(name, key));
+        if (!refs.length) return new Map();
+        const result = await transaction.getAll(...refs);
+        return new Map(result.filter(row => row.exists).map(row => [row.id, row.data()]));
+      },
       async list(name, { where = [], sort = [], start, limit = PAGE + 1 } = {}) {
         let query = col(name);
         for (const args of where) query = query.where(...args);

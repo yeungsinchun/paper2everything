@@ -8,12 +8,22 @@ export const currentRevision = (tx, live, passage) => live?.passages?.[passage] 
 export async function lock(tx, passage, now = Date.now()) {
   return (await tx.get('passageLocks', passage))?.until > now;
 }
+export const withheldKey = (passageId, words) => fingerprint([passageId,
+  words.map(word => word.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase())]);
+export const withheldWords = (tx, passageId, words) => tx.get('suppressedWords', withheldKey(passageId, words));
 export async function suppressed(tx, revision) {
   const direct = await tx.get('suppressedRevisions', revision.id);
   if (direct) return direct;
-  const byText = await tx.get('suppressedWords', fingerprint([revision.passageId, revision.private.words]));
+  const byText = await withheldWords(tx, revision.passageId, revision.private.words);
   return byText ? { id: revision.id, passageId: revision.passageId, state: 'suppressed',
     suppressedAt: byText.suppressedAt, reason: WITHHELD_REASON } : null;
+}
+export async function proposalWithheld(tx, proposal) {
+  const keys = [proposal.baseRevisionId, proposal.restoredFrom].filter(Boolean);
+  const before = proposal.before.parts.filter(part => part.kind === 'text').map(part => part.text);
+  const wordKeys = [before, proposal.words].map(words => withheldKey(proposal.passageId, words));
+  const [revisions, wording] = await Promise.all([tx.getMany('suppressedRevisions', keys), tx.getMany('suppressedWords', wordKeys)]);
+  return [...revisions.values(), ...wording.values()].map(row => row.suppressedAt).sort()[0] ?? null;
 }
 export const forgotten = async (tx, account) => account && (await tx.get('accounts', account))?.deleted !== false;
 export const pageSuppression = (tx, page) => tx.get('suppressedPages', page.id);

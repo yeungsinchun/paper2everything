@@ -2,7 +2,7 @@ import { eligible } from './accounts.mjs';
 import { PAGE, bad, canonical, conflict, fingerprint, missing, ok, order, pageResult, readCursor, retry,
   unavailable, valid } from './core.mjs';
 import { safePublic } from './content.mjs';
-import { currentRevision, isLive, lock, state, suppressed } from './history.mjs';
+import { currentRevision, isLive, lock, proposalWithheld, state, suppressed, withheldKey } from './history.mjs';
 import { matchesSavedBase, proposalDigest } from './proposals.mjs';
 
 export const maxEdits = 50;
@@ -30,7 +30,7 @@ async function approved(tx, live, p, c) {
     decision.baseVersion !== p.baseVersion || decision.baseRevisionId !== p.baseRevisionId) return false;
   const a = await tx.get('accounts', p.owner);
   const current = await currentRevision(tx, live, p.passageId);
-  return a && eligible(a, c) && matchesSavedBase(current, p) && !await lock(tx, p.passageId) && !await suppressed(tx, current);
+  return a && eligible(a, c) && matchesSavedBase(current, p) && !await lock(tx, p.passageId, c.now) && !await suppressed(tx, current) && !await proposalWithheld(tx, p);
 }
 export async function exportApproved(tx, c) {
   const live = await state(tx);
@@ -60,32 +60,41 @@ async function recordRelease(tx, c, receipt, checked) {
   if ((live?.releaseId ?? null) !== previousReleaseId || live?.hold !== releaseId ||
     editIds.length > maxEdits || operation !== 'publish' && (!previousReleaseId || editIds.length) ||
     operation === 'withdraw' && live.editionId !== editionId) return unverified();
-  const proposals = new Map();
-  for (const key of editIds) {
-    const p = await tx.get('proposals', key);
-    if (!await approved(tx, live, p, c) || proposals.has(p.passageId)) return conflict('approval_changed');
-    proposals.set(p.passageId, p);
-  }
-  const candidates = await Promise.all(stage.pageIds.map(p => tx.get('candidatePages', fingerprint([releaseId, p]))));
-  if (candidates.some(p => !p) || live?.pages && Object.keys(live.pages).some(p => !stage.pageIds.includes(p))) return unverified();
+  const candidateIds = stage.pageIds.map(p => fingerprint([releaseId, p]));
+  const pageRefs = Object.values(live?.pages ?? {}), revisionRefs = Object.values(live?.passages ?? {});
+  const [byEdit, staged, previousPages, parents, hiddenRevisions] = await Promise.all([
+    tx.getMany('proposals', editIds), tx.getMany('candidatePages', candidateIds),
+    tx.getMany('pageVersions', pageRefs), tx.getMany('revisions', revisionRefs),
+    tx.getMany('suppressedRevisions', revisionRefs),
+  ]);
+  if (staged.size !== candidateIds.length || previousPages.size !== pageRefs.length || parents.size !== revisionRefs.length ||
+    Object.keys(live?.pages ?? {}).some(p => !stage.pageIds.includes(p))) return unverified();
+  const decisions = await Promise.all(editIds.map(id => approved(tx, live, byEdit.get(id), c)));
+  if (decisions.some(allowed => !allowed)) return conflict('approval_changed');
+  const proposals = new Map([...byEdit.values()].map(p => [p.passageId, p]));
+  if (proposals.size !== editIds.length) return conflict('approval_changed');
+  const candidates = candidateIds.map(id => staged.get(id));
+  const wordKeys = candidates.flatMap(p => p.passages.map(f => withheldKey(f.snapshot.id, f.private.words)));
+  const hiddenWords = await tx.getMany('suppressedWords', wordKeys);
+  // Withdrawal adds text-free page markers; it never makes the staged wording readable.
+  if (operation !== 'withdraw' && hiddenWords.size) return unverified();
   const passages = {}, pages = {}, used = new Set(), pending = [];
-  let editionBlocked = false;
   const createdAt = Math.max(c.now, (live?.createdAt ?? 0) + 1);
   const publishedAt = new Date(createdAt).toISOString();
   for (const candidate of candidates) {
     const { passages: fields, ...metadata } = candidate;
     const pageId = metadata.id;
-    const previousPage = live?.pages?.[pageId] ? await tx.get('pageVersions', live.pages[pageId]) : null;
+    const previousPage = previousPages.get(live?.pages?.[pageId]);
     const refs = {}, changed = [];
     for (const field of fields) {
       const { snapshot } = field, passageId = snapshot.id;
       if (passages[passageId]) return unverified();
-      const parent = await currentRevision(tx, live, passageId), parentId = parent?.id ?? null;
+      const parent = parents.get(live?.passages?.[passageId]), parentId = parent?.id ?? null;
       const p = proposals.get(passageId);
       if (parent && parent.pageId === pageId && canonical(parent.snapshot) === canonical(snapshot) &&
         parent.private.lockedStructure === field.private.lockedStructure) {
         if (p) return conflict('approval_changed');
-        if (!editionBlocked && await suppressed(tx, parent)) editionBlocked = true;
+        if (operation !== 'withdraw' && hiddenRevisions.has(parentId)) return unverified();
         passages[passageId] = refs[passageId] = parentId;
         continue;
       }
@@ -99,7 +108,6 @@ async function recordRelease(tx, c, receipt, checked) {
         account: p?.owner ?? null, authorAlias: p?.authorAlias ?? null, restoredFrom: p?.restoredFrom ?? null,
         reason: p?.reason ?? (operation === 'rollback' ? 'Release rollback.' : operation === 'withdraw' ? 'Edition withdrawn.' : 'Published lesson wording.'),
         baseKey: fingerprint([pageId, passageId, snapshot.version, snapshot.baseHash]) };
-      if (!editionBlocked && await suppressed(tx, row)) editionBlocked = true;
       pending.push(['revisions', id, row]);
       changed.push(p ?? null);
     }
@@ -122,7 +130,7 @@ async function recordRelease(tx, c, receipt, checked) {
   }
   const result = statusFor(releaseId, { publish: 'published', rollback: 'rolled_back', withdraw: 'withdrawn' }[operation], editionId);
   tx.create('releases', releaseId, { id: releaseId, signature: fingerprint(receipt), receipt, result, editionJson: stage.editionJson });
-  tx.set('editorState', 'live', { releaseId, editionId, createdAt, pages, passages, operation, hold: null, editionBlocked });
+  tx.set('editorState', 'live', { releaseId, editionId, createdAt, pages, passages, operation, hold: null, editionBlocked: false });
   return ok(result);
 }
 export async function receive(tx, c) {

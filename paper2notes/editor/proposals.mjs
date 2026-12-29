@@ -2,7 +2,7 @@ import { assigned, eligible } from './accounts.mjs';
 import { DAY, KEEP, PAGE, bad, conflict, fingerprint, forbidden, id, iso, limited, missing, ok, order,
   pageResult, rate, readCursor, retry, unavailable } from './core.mjs';
 import { invalidWords, matches, safePublic, validWords, withWords } from './content.mjs';
-import { currentRevision, forgotten, isLive, lock, restoreTarget, state, suppressed } from './history.mjs';
+import { currentRevision, forgotten, isLive, lock, proposalWithheld, restoreTarget, state, suppressed, withheldWords } from './history.mjs';
 
 const unfinished = ['submitted', 'needs_changes', 'stale', 'approved', 'publication_failed'];
 export const proposalDigest = p => fingerprint([p.pageId, p.passageId, p.baseVersion, p.baseHash, p.before, p.after,
@@ -22,6 +22,8 @@ async function proposalView(tx, c, a, p) {
   const author = isOwn ? a : await tx.get('accounts', p.owner);
   if (!author || author.deleted) return null;
   if (expired(p, c.now)) return { id, pageId, passageId, status: 'expired', expiredAt: iso(p.expiredAt ?? p.purgeAt), isOwn: true };
+  const withheldAt = await proposalWithheld(tx, p);
+  if (withheldAt) return { id, pageId, passageId, status: 'withheld', withheldAt, isOwn };
   const live = unfinished.includes(p.status) ? await state(tx) : null;
   const current = isLive(live) ? await currentRevision(tx, live, passageId) : null;
   const { baseVersion, baseHash, words, reason, digest, feedback, restoredFrom, supersedes, before, after,
@@ -76,9 +78,10 @@ async function submit(tx, c, a, base, restoredFrom) {
   const old = await earlierBase(tx, current, base);
   if (!old) return { response: conflict('stale_base') };
   if (!validWords(old, base.words) || fingerprint(old.private.words) === fingerprint(base.words)) return { response: invalidWords() };
+  if (await withheldWords(tx, base.passageId, base.words)) return { response: conflict('passage_locked') };
   const superseded = base.supersedes ? await tx.get('proposals', base.supersedes) : null;
   if (base.supersedes && (!superseded || superseded.owner !== a.id || superseded.passageId !== base.passageId ||
-    !(['stale', 'needs_changes', 'publication_failed'].includes(superseded.status) ||
+    !(['stale', 'needs_changes', 'publication_failed'].includes(superseded.status) || await proposalWithheld(tx, superseded) ||
       unfinished.includes(superseded.status) && !matchesSavedBase(current, superseded)) || expired(superseded, c.now))) return { response: missing() };
   const open = await tx.list('proposals', { where: [['owner', '==', a.id], ['status', 'in', unfinished]], limit: 100 });
   if (open.filter(p => !expired(p, c.now) && p.id !== superseded?.id).length >= 10 || open.length >= 100) return { response: limited() };
@@ -91,17 +94,20 @@ async function submit(tx, c, a, base, restoredFrom) {
   p.digest = proposalDigest(p);
   tx.create('proposals', p.id, p);
   if (superseded && !stale) tx.set('proposals', superseded.id, { ...superseded, status: 'withdrawn' });
-  return { ref: p.id, meta: { status: p.status, revisionId: current.id }, response: stale ? conflict('stale_base', details(p, current)) : [201, await proposalView(tx, c, a, p)] };
+  return { ref: p.id, meta: { status: p.status, revisionId: current.id, ...(stale ? { code: 'stale_base' } : {}) }, response: stale ? conflict('stale_base', details(p, current)) : [201, await proposalView(tx, c, a, p)] };
 }
 async function replayProposal(tx, c, a, ref, status, saved) {
   const p = await tx.get('proposals', ref);
   const view = await proposalView(tx, c, a, p);
   if (!view) return missing();
-  if (view.status === 'expired') return status === 409 ? conflict('stale_base') : [status, view];
-  if (status !== 409) return [status, { ...view, status: saved?.status ?? view.status, canDecide: false,
-    publishedPageVersionId: null, feedback: status === 201 ? null : view.feedback }];
-  const current = saved?.revisionId && await tx.get('revisions', saved.revisionId);
-  return conflict('stale_base', current && !expired(p, c.now) && !await suppressed(tx, current) ? details(p, current) : undefined);
+  if (status !== 409) {
+    if (['expired', 'withheld'].includes(view.status)) return [status, view];
+    return [status, { ...view, status: saved.status, canDecide: false, publishedPageVersionId: null,
+      feedback: status === 201 ? null : view.feedback }];
+  }
+  const current = saved.revisionId && await tx.get('revisions', saved.revisionId);
+  const mayShow = !['expired', 'withheld'].includes(view.status) && current && !await suppressed(tx, current);
+  return conflict(saved.code, mayShow ? details(p, current) : undefined);
 }
 export async function createProposal(tx, c, { a }) {
   if (!eligible(a, c)) return forbidden();
@@ -129,14 +135,16 @@ export async function decide(tx, c, { a }) {
     const live = await state(tx), current = await currentRevision(tx, live, p.passageId);
     if (!isLive(live) || live.operation === 'withdraw') return { response: unavailable() };
     if (await lock(tx, p.passageId, c.now) || current && await suppressed(tx, current)) return { response: conflict('passage_locked') };
-    if (!matchesSavedBase(current, p)) {
-      tx.set('proposals', p.id, { ...p, status: 'stale' });
-      return { response: conflict('approval_changed', current ? details(p, current) : undefined) };
-    }
+    if (await proposalWithheld(tx, p)) return { response: conflict('passage_locked') };
     const { proposalDigest: digest, baseVersion, baseHash, decision, reason } = c.body;
     if (reason && (!reason.trim() || /[\p{Cc}\p{Cs}\u202A-\u202E\u2066-\u2069]/u.test(reason))) return { response: bad() };
     if (p.digest !== digest || p.digest !== proposalDigest(p) || p.baseHash !== baseHash || p.baseVersion !== baseVersion) {
       return { response: conflict('approval_changed') };
+    }
+    if (!matchesSavedBase(current, p)) {
+      tx.set('proposals', p.id, { ...p, status: 'stale' });
+      const code = 'approval_changed';
+      return { ref: p.id, meta: { revisionId: current?.id ?? null, code }, response: conflict(code, current ? details(p, current) : undefined) };
     }
     const author = await tx.get('accounts', p.owner);
     if (!author || !eligible(author, c)) return { response: conflict('approval_changed') };

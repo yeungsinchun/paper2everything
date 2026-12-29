@@ -1,5 +1,5 @@
-import { DAY, KEEP, PAGE, bad, conflict, fingerprint, forbidden, id, iso, limited, missing, ok, order, pageResult, rate, readCursor, retry } from './core.mjs';
-import { WITHHELD_REASON, currentRevision, state } from './history.mjs';
+import { DAY, KEEP, PAGE, bad, conflict, forbidden, id, iso, limited, missing, ok, order, pageResult, rate, readCursor, retry } from './core.mjs';
+import { WITHHELD_REASON, currentRevision, state, withheldKey } from './history.mjs';
 
 const feedbackSafe = text => text.trim() && !/[\p{Cc}\p{Cs}\u202A-\u202E\u2066-\u2069]/u.test(text);
 export async function report(tx, c, { a }) {
@@ -34,10 +34,10 @@ export async function listReports(tx, c, { a }) {
 }
 export async function suppressRevision(tx, revision, now) {
   const marker = { id: revision.id, passageId: revision.passageId, state: 'suppressed', suppressedAt: iso(now), reason: WITHHELD_REASON };
-  const contentKey = fingerprint([revision.passageId, revision.private.words]);
+  const contentKey = withheldKey(revision.passageId, revision.private.words);
   const live = await state(tx);
   const active = await currentRevision(tx, live, revision.passageId);
-  if (active && contentKey === fingerprint([active.passageId, active.private.words])) {
+  if (active && contentKey === withheldKey(active.passageId, active.private.words)) {
     tx.set('editorState', 'live', { ...live, editionBlocked: true });
   }
   if (!await tx.get('suppressedRevisions', revision.id)) tx.create('suppressedRevisions', revision.id, marker);
