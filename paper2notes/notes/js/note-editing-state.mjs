@@ -140,8 +140,11 @@ export function retainHistoryEntry(rows, entry) {
   const key = versionKey(entry);
   const previous = rows.get(key);
   const disclosure = row => row.withheld ? 3 : row.containsWithheldChanges ? 2 : row.alias === null ? 1 : 0;
-  // A later pagination result can be older than a moderation decision we have already seen.
-  if (!previous || disclosure(entry) >= disclosure(previous)) rows.set(key, entry);
+  // Older pages can tighten moderation, but the first listing owns the current marker.
+  if (!previous) rows.set(key, entry);
+  else if (disclosure(entry) >= disclosure(previous)) {
+    rows.set(key, { ...entry, current: !entry.withheld && previous.current });
+  }
 }
 
 export function publicHistory(value) {

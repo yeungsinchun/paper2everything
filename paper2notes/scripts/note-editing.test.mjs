@@ -186,11 +186,16 @@ test('overlapping releases never revive redacted public history metadata', () =>
   const aliases = [alias, null, null, ''];
   const summaries = [summary, summary, 'Some changes withheld.', 'Version withheld'];
   for (let first = 0; first < variants.length; first++) for (let second = 0; second < variants.length; second++) {
-    const { entries } = publicHistory({ entries: [variants[first], variants[second]], nextCursor: null });
-    const strongest = Math.max(first, second);
-    assert.equal(entries.length, 1);
-    assert.equal(entries[0].alias, aliases[strongest]);
-    assert.equal(entries[0].summary, summaries[strongest]);
+    for (const current of [false, true]) for (const duplicateCurrent of [false, true]) {
+      const { entries } = publicHistory({
+        entries: [{ ...variants[first], current }, { ...variants[second], current: duplicateCurrent }], nextCursor: null,
+      });
+      const strongest = Math.max(first, second);
+      assert.equal(entries.length, 1);
+      assert.equal(entries[0].alias, aliases[strongest]);
+      assert.equal(entries[0].summary, summaries[strongest]);
+      assert.equal(entries[0].current, strongest !== 3 && current);
+    }
   }
 });
 function withoutState({ state, ...rest }) { return rest; }

@@ -133,7 +133,8 @@ async ({ role, more, eligible, exact }) => {
       if (!exact) return { entries: list, nextCursor: null };
       if (cursor === 'before-launch') {
         return { entries: [{ ...revision('older', 'Earlier edition', '2026-12-05T06:00:00Z', 'Clarify <vector> terminology.'),
-          alias: null }, { ...versions[0], containsWithheldChanges: true, alias: null, summary: 'Some changes withheld.' }, versions[1]], nextCursor: null };
+          alias: null }, { ...versions[0], current: false, containsWithheldChanges: true, alias: null, summary: 'Some changes withheld.' },
+          { ...versions[1], current: true }], nextCursor: null };
       }
       const row = (id, label, passageId, when) => ({ ...revision(id, label, when, 'Clarify the passage.'), passageId });
       list.push(row('definition-1', 'Definition 1', distance.id, '2026-12-10T06:00:00Z'),
