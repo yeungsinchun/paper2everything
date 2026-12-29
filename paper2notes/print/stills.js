@@ -1,10 +1,12 @@
 // Drive the same short frame sequence even when a CI machine has no display clock.
 (() => {
-  // Read pixels after the stage renders without retaining buffers in student browsers.
   const getContext = HTMLCanvasElement.prototype.getContext;
+  const webgl = new WeakMap();
   HTMLCanvasElement.prototype.getContext = function (type, options) {
-    if (type.includes('webgl')) options = { ...options, preserveDrawingBuffer: true };
-    return getContext.call(this, type, options);
+    if (!['webgl', 'webgl2', 'experimental-webgl'].includes(type)) return getContext.call(this, type, options);
+    const context = getContext.call(this, type, { ...options, preserveDrawingBuffer: true });
+    if (context) webgl.set(this, context);
+    return context;
   };
   let tick = 0, frame = 0, seed = 1;
   const queued = new Map();
@@ -44,6 +46,22 @@
     return new XMLSerializer().serializeToString(copy);
   }
 
+  function readWebGL(gl, id) {
+    const { drawingBufferWidth: width, drawingBufferHeight: height } = gl;
+    const attrs = gl.getContextAttributes();
+    if (!attrs || !width || !height) throw Error(`No WebGL drawing buffer: ${id}`);
+    const pixels = new Uint8Array(width * height * 4);
+    const target = gl.READ_FRAMEBUFFER ?? gl.FRAMEBUFFER;
+    const binding = gl.getParameter(gl.READ_FRAMEBUFFER_BINDING ?? gl.FRAMEBUFFER_BINDING);
+    gl.bindFramebuffer(target, null);
+    // Chromium's canvas snapshot can return transparent pixels when its image copy fails.
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+    gl.bindFramebuffer(target, binding);
+    const error = gl.getError();
+    if (error !== gl.NO_ERROR) throw Error(`WebGL readback error ${error}: ${id}`);
+    return { rgba: pixels.toBase64(), width, height, premultiplied: attrs.premultipliedAlpha };
+  }
+
   function raster(canvas) {
     const stage = canvas.closest('.visual');
     const rect = canvas.getBoundingClientRect();
@@ -56,7 +74,9 @@
       labels.push([el.textContent.trim(), (box.x + box.width / 2 - rect.x) / rect.width,
         (box.y + box.height / 2 - rect.y) / rect.height]);
     }
-    return { pixels: canvas.toDataURL('image/png').split(',')[1], labels };
+    const context = webgl.get(canvas);
+    if (context) return { ...readWebGL(context, stage.id), labels };
+    return { png: canvas.toDataURL('image/png').split(',')[1], labels };
   }
 
   window.printStills = async () => {
