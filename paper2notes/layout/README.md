@@ -111,6 +111,7 @@ The compiler calculates relative links from the output route.
 The compiler maps page types to the existing classes for overviews, complete chapters, maps, sections, and summaries.
 A page cannot supply its own header or secondary chapter row.
 No book has a switch for secondary navigation.
+The dormant [note editing frontend](../../docs/NOTE_EDITING_FRONTEND.md) uses the shared section and summary landmarks and their lesson heading. The compiler does not activate or load it.
 
 The top bar shows an inline chevron trail in place of the flat book links.
 The current page is bold text, not a link.
