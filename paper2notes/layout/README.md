@@ -111,6 +111,7 @@ The compiler calculates relative links from the output route.
 The compiler maps page types to the existing classes for overviews, complete chapters, maps, sections, and summaries.
 A page cannot supply its own header or secondary chapter row.
 No book has a switch for secondary navigation.
+The dormant [note editing frontend](../../docs/NOTE_EDITING_FRONTEND.md) uses the shared section and summary landmarks and their lesson heading. The compiler does not activate or load it.
 
 The [shared navigation](../../README.md#finding-a-destination) runs on the landing page, book pages, practice and the question bank.
 `js/path-picker.js` reads `notes/js/path-manifest.json` and mounts `js/navigation.mjs` in the header. At widths through 760px the 60px bar sits at the bottom with 12px above the first result. On larger screens it sits at the top with 16px below it. The book and destination buttons use spacing, without a path separator.
