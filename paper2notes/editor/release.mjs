@@ -48,6 +48,8 @@ export async function exportApproved(tx, c) {
   return ok(pageResult(c, scope, rows, items));
 }
 const unverified = () => conflict('release_unverified');
+export const knownRollback = async (tx, manifest) => manifest.operation !== 'rollback' ||
+  Boolean(await tx.get('verifiedEditions', manifest.editionId));
 async function recordRelease(tx, c, receipt, checked) {
   if (!checked || !manifestSchema(checked) || canonical(checked) !== canonical(manifestFor(receipt))) return unverified();
   const { releaseId, previousReleaseId, editionId, operation, editIds } = receipt;
@@ -59,7 +61,7 @@ async function recordRelease(tx, c, receipt, checked) {
   const live = await state(tx);
   if ((live?.releaseId ?? null) !== previousReleaseId || live?.hold !== releaseId ||
     editIds.length > maxEdits || operation !== 'publish' && (!previousReleaseId || editIds.length) ||
-    operation === 'withdraw' && live.editionId !== editionId) return unverified();
+    operation === 'withdraw' && live.editionId !== editionId || !await knownRollback(tx, checked)) return unverified();
   const candidateIds = stage.pageIds.map(p => fingerprint([releaseId, p]));
   const pageRefs = Object.values(live?.pages ?? {}), revisionRefs = Object.values(live?.passages ?? {});
   const [byEdit, staged, previousPages, parents, hiddenRevisions] = await Promise.all([
@@ -129,6 +131,7 @@ async function recordRelease(tx, c, receipt, checked) {
     tx.set('proposals', p.id, { ...p, status: 'published', purgeAt: null, publishedPageVersionId: pages[p.pageId] });
   }
   const result = statusFor(releaseId, { publish: 'published', rollback: 'rolled_back', withdraw: 'withdrawn' }[operation], editionId);
+  if (operation === 'publish') tx.set('verifiedEditions', editionId, { releaseId });
   tx.create('releases', releaseId, { id: releaseId, signature: fingerprint(receipt), receipt, result, editionJson: stage.editionJson });
   tx.set('editorState', 'live', { releaseId, editionId, createdAt, pages, passages, operation, hold: null, editionBlocked: false });
   return ok(result);

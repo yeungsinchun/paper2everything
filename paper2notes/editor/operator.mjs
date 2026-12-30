@@ -4,6 +4,7 @@ import { roles } from './accounts.mjs';
 import { DAY, KEEP, database, fingerprint, id, store, valid } from './core.mjs';
 import { state } from './history.mjs';
 import { lockPassage, scrubReports } from './moderation.mjs';
+import { knownRollback } from './release.mjs';
 import { scrubProposals } from './proposals.mjs';
 import { checkedCandidate, readStageManifest, stageCandidate } from './candidate.mjs';
 
@@ -48,7 +49,7 @@ export async function beginRollout(tx, releaseId, operator, now) {
   if (!valid('Id')(releaseId)) throw known();
   const stage = await tx.get('releaseCandidates', releaseId), live = await state(tx);
   if (!stage || (live?.releaseId ?? null) !== stage.manifest.previousReleaseId || await tx.get('releases', releaseId) ||
-    live?.hold && live.hold !== releaseId && stage.manifest.operation === 'publish') throw known();
+    live?.hold && live.hold !== releaseId && stage.manifest.operation === 'publish' || !await knownRollback(tx, stage.manifest)) throw known();
   tx.set('editorState', 'live', { ...live, hold: releaseId });
   audit(tx, operator, 'begin_rollout', releaseId, now);
 }

@@ -18,13 +18,21 @@ export async function suppressed(tx, revision) {
   return byText ? { id: revision.id, passageId: revision.passageId, state: 'suppressed',
     suppressedAt: byText.suppressedAt, reason: WITHHELD_REASON } : null;
 }
-export async function proposalWithheld(tx, proposal) {
-  const keys = [proposal.baseRevisionId, proposal.restoredFrom].filter(Boolean);
-  const before = proposal.before.parts.filter(part => part.kind === 'text').map(part => part.text);
-  const wordKeys = [before, proposal.words].map(words => withheldKey(proposal.passageId, words));
-  const [revisions, wording] = await Promise.all([tx.getMany('suppressedRevisions', keys), tx.getMany('suppressedWords', wordKeys)]);
-  return [...revisions.values(), ...wording.values()].map(row => row.suppressedAt).sort()[0] ?? null;
+export async function proposalWithholdings(tx, proposals) {
+  const checks = proposals.map(proposal => ({ id: proposal.id,
+    revisions: [proposal.baseRevisionId, proposal.restoredFrom].filter(Boolean),
+    page: proposal.restoredFromPageVersionId,
+    words: [proposal.before.parts.filter(part => part.kind === 'text').map(part => part.text), proposal.words]
+      .map(words => withheldKey(proposal.passageId, words)) }));
+  const [revisions, pages, wording] = await Promise.all([
+    tx.getMany('suppressedRevisions', checks.flatMap(row => row.revisions)),
+    tx.getMany('suppressedPages', checks.map(row => row.page).filter(Boolean)),
+    tx.getMany('suppressedWords', checks.flatMap(row => row.words)),
+  ]);
+  return new Map(checks.map(row => [row.id, [pages.get(row.page), ...row.revisions.map(id => revisions.get(id)),
+    ...row.words.map(id => wording.get(id))].filter(Boolean).map(marker => marker.suppressedAt).sort()[0] ?? null]));
 }
+export const proposalWithheld = async (tx, proposal) => (await proposalWithholdings(tx, [proposal])).get(proposal.id);
 export const forgotten = async (tx, account) => account && (await tx.get('accounts', account))?.deleted !== false;
 export const pageSuppression = (tx, page) => tx.get('suppressedPages', page.id);
 const gone = marker => [410, marker];
@@ -127,7 +135,7 @@ export async function restoreTarget(tx, c, pageId, versionId) {
   if (hidden) throw gone(hidden);
   if (await lock(tx, passageId, c.now)) throw conflict('passage_locked');
   if (!compatible(current, from) || !validWords(current, from.private.words)) throw conflict('locked_structure_changed');
-  return { from, current };
+  return { from, current, pageVersionId: page.id };
 }
 export async function restorePreview(tx, c) {
   const { pageId, pageVersionId } = c.query;

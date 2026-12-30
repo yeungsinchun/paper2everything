@@ -2,11 +2,11 @@ import { assigned, eligible } from './accounts.mjs';
 import { DAY, KEEP, PAGE, bad, conflict, fingerprint, forbidden, id, iso, limited, missing, ok, order,
   pageResult, rate, readCursor, retry, unavailable } from './core.mjs';
 import { invalidWords, matches, safePublic, validWords, withWords } from './content.mjs';
-import { currentRevision, forgotten, isLive, lock, proposalWithheld, restoreTarget, state, suppressed, withheldWords } from './history.mjs';
+import { currentRevision, forgotten, isLive, lock, proposalWithheld, proposalWithholdings, restoreTarget, state, suppressed, withheldWords } from './history.mjs';
 
 const unfinished = ['submitted', 'needs_changes', 'stale', 'approved', 'publication_failed'];
 export const proposalDigest = p => fingerprint([p.pageId, p.passageId, p.baseVersion, p.baseHash, p.before, p.after,
-  p.words, p.reason, p.restoredFrom, p.supersedes, p.baseRevisionId]);
+  p.words, p.reason, p.restoredFrom, p.restoredFromPageVersionId, p.supersedes, p.baseRevisionId]);
 export const matchesSavedBase = (current, p) => matches(current, p) && current.id === p.baseRevisionId;
 const expired = (p, now) => p.status === 'expired' || p.purgeAt !== null && p.purgeAt <= now;
 const expiry = (p, now) => ({ id: p.id, pageId: p.pageId, passageId: p.passageId, owner: p.owner,
@@ -26,12 +26,12 @@ async function proposalView(tx, c, a, p) {
   if (withheldAt) return { id, pageId, passageId, status: 'withheld', withheldAt, isOwn };
   const live = unfinished.includes(p.status) ? await state(tx) : null;
   const current = isLive(live) ? await currentRevision(tx, live, passageId) : null;
-  const { baseVersion, baseHash, words, reason, digest, feedback, restoredFrom, supersedes, before, after,
+  const { baseVersion, baseHash, words, reason, digest, feedback, restoredFrom, restoredFromPageVersionId, supersedes, before, after,
     publishedPageVersionId } = p;
   const status = current && !matchesSavedBase(current, p) ? 'stale' : p.status;
   const canReview = eligible(author, c) && status === 'submitted' && isLive(live) && live.operation !== 'withdraw' && canDecide(a, p, current, c.now) &&
     !await lock(tx, passageId, c.now) && !await suppressed(tx, current);
-  return { id, pageId, passageId, baseVersion, baseHash, words, reason, digest, status, feedback, restoredFrom, supersedes,
+  return { id, pageId, passageId, baseVersion, baseHash, words, reason, digest, status, feedback, restoredFrom, restoredFromPageVersionId, supersedes,
     before, after, publishedPageVersionId, createdAt: iso(p.createdAt), isOwn, canDecide: Boolean(canReview),
     authorAlias: p.authorAlias };
 }
@@ -68,7 +68,7 @@ async function earlierBase(tx, current, base) {
   return old && !await suppressed(tx, old) ? old : null;
 }
 
-async function submit(tx, c, a, base, restoredFrom) {
+async function submit(tx, c, a, base, restoredFrom = null, restoredFromPageVersionId = null) {
   if (!safePublic(base.reason)) return { response: invalidWords() };
   const live = await state(tx);
   if (!isLive(live) || live.operation === 'withdraw') return { response: unavailable() };
@@ -84,11 +84,16 @@ async function submit(tx, c, a, base, restoredFrom) {
     !(['stale', 'needs_changes', 'publication_failed'].includes(superseded.status) || await proposalWithheld(tx, superseded) ||
       unfinished.includes(superseded.status) && !matchesSavedBase(current, superseded)) || expired(superseded, c.now))) return { response: missing() };
   const open = await tx.list('proposals', { where: [['owner', '==', a.id], ['status', 'in', unfinished]], limit: 100 });
-  if (open.filter(p => !expired(p, c.now) && p.id !== superseded?.id).length >= 10 || open.length >= 100) return { response: limited() };
+  if (open.length >= 100) return { response: limited() };
+  const active = open.filter(p => !expired(p, c.now) && p.id !== superseded?.id);
+  if (active.length >= 10) {
+    const withheld = await proposalWithholdings(tx, active);
+    if (active.filter(p => !withheld.get(p.id)).length >= 10) return { response: limited() };
+  }
   if (!await rate(tx, 'submit', a.id, c.now, 12, DAY)) return { response: limited() };
   const stale = !matches(current, base);
   const p = { id: id(), owner: a.id, authorAlias: a.alias, pageId: base.pageId, passageId: base.passageId,
-    baseVersion: base.baseVersion, baseHash: base.baseHash, baseRevisionId: old.id, words: base.words, reason: base.reason, restoredFrom,
+    baseVersion: base.baseVersion, baseHash: base.baseHash, baseRevisionId: old.id, words: base.words, reason: base.reason, restoredFrom, restoredFromPageVersionId,
     supersedes: base.supersedes ?? null, status: stale ? 'stale' : 'submitted', createdAt: c.now, purgeAt: c.now + KEEP,
     feedback: null, before: old.snapshot, after: withWords(old.snapshot, base.words), publishedPageVersionId: null };
   p.digest = proposalDigest(p);
@@ -111,7 +116,7 @@ async function replayProposal(tx, c, a, ref, status, saved) {
 }
 export async function createProposal(tx, c, { a }) {
   if (!eligible(a, c)) return forbidden();
-  return retry(tx, c, 'proposal', a.id, c.body, () => submit(tx, c, a, c.body, null),
+  return retry(tx, c, 'proposal', a.id, c.body, () => submit(tx, c, a, c.body),
     (ref, status, saved) => replayProposal(tx, c, a, ref, status, saved));
 }
 export async function restore(tx, c, { a }) {
@@ -119,10 +124,10 @@ export async function restore(tx, c, { a }) {
   const b = c.body;
   const { passageId } = c.params;
   return retry(tx, c, `restore:${passageId}`, a.id, b, async () => {
-    const { from, current } = await restoreTarget(tx, c, b.pageId, b.fromPageVersionId);
+    const { from, current, pageVersionId } = await restoreTarget(tx, c, b.pageId, b.fromPageVersionId);
     const base = { pageId: current.pageId, passageId, baseVersion: b.baseVersion, baseHash: b.baseHash,
       words: from.private.words, reason: b.reason };
-    return submit(tx, c, a, base, from.id);
+    return submit(tx, c, a, base, from.id, pageVersionId);
   }, (ref, status, saved) => replayProposal(tx, c, a, ref, status, saved));
 }
 export async function decide(tx, c, { a }) {

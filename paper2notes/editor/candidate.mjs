@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { loadLayout, renderPage } from '../scripts/build-books.mjs';
 import { checkPublishedEdition, loadPassageEdition } from '../scripts/passage-registry.mjs';
 import { bad, conflict, fingerprint, sha, valid } from './core.mjs';
-import { maxEdits } from './release.mjs';
+import { knownRollback, maxEdits } from './release.mjs';
 
 const layoutDir = new URL('../layout/', import.meta.url);
 const pointerStore = new URL('../../paper2db/metadata/pointers/notes.json', import.meta.url);
@@ -29,6 +29,7 @@ export function packCandidate(compiler) {
 export async function stageCandidate(tx, manifest, candidate, now, editIds = []) {
   if (!manifestSchema(manifest) || !receiptSchema({ ...manifestForStage(manifest), editIds }) ||
     editIds.length > maxEdits || manifest.editionId !== candidate.editionId) throw bad();
+  if (!await knownRollback(tx, manifest)) throw conflict('release_unverified');
   const pageIds = candidate.pages.map(p => p.id);
   const projected = candidate.pages.map(({ passages, ...p }) => ({ ...p, passages: passages.map(r => r.snapshot) }));
   const edition = { schema: candidate.schema, editionId: candidate.editionId, pages: projected };

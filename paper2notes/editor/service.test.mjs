@@ -338,6 +338,19 @@ test('approved service scenarios: real Book 2 review, verified release, history,
     assert.equal(restore.data.status, 'submitted');
     assert.equal(restore.data.restoredFrom, paired.data.changes[0].before.id);
     assert.equal(restore.data.publishedPageVersionId, null);
+    const shared = await author.call(`/passages/${definition}/restore-preview?pageId=${pageId}&pageVersionId=${releaseBVersion}`);
+    const selected = { pageId, fromPageVersionId: releaseBVersion, baseVersion: shared.data.current.version,
+      baseHash: shared.data.current.baseHash, reason: 'Restore the definition from the selected page version.' };
+    const send = () => author.call(`/passages/${definition}/restore`, { method: 'POST', key: 'restore-definition', body: selected });
+    const fromB = await send();
+    assert.equal(fromB.status, 201);
+    const persisted = (await author.call(`/proposals/${fromB.data.id}`)).data;
+    for (const restored of [fromB.data, persisted, (await send()).data]) {
+      wire('RetainedProposal', restored);
+      assert.equal(restored.restoredFrom, paired.data.changes[1].before.id);
+      assert.equal(restored.restoredFromPageVersionId, releaseBVersion);
+    }
+    console.log('Restore: submission, stored detail and retry each identify the exact selected page version even when another page version shares its passage revision.');
     assert.equal((await history()).data.items.length, 3);
     console.log('Release: a receipt hold blocked edits and history; published snapshots and reviewed-restore draft stayed separate.');
   });
@@ -350,6 +363,11 @@ test('approved service scenarios: real Book 2 review, verified release, history,
     const selectedWords = [lookup(original, figure).parts[0].text];
     const ordinary = spec(currentEdition, figure, selectedWords);
     const awaiting = (await create(author, ordinary, 'awaiting-original')).data;
+    const quota = client(url);
+    await contributor(quota, 'quota-google');
+    const unrelated = spec(currentEdition, definition, ['Vector — magnitude and direction describe it.']);
+    for (let i = 0; i < 10; i++) assert.equal((await create(quota, ordinary, `active_${i}`)).status, 201);
+    assert.equal((await create(quota, unrelated, 'unrelated-before')).status, 429);
     const approvedOriginal = (await create(author, ordinary, 'approved-original')).data;
     assert.equal((await decision(teacher, approvedOriginal)).data.status, 'approved');
     assert.ok((await releaseGet(currentEdition.editionId)).data.items.some(p => p.id === approvedOriginal.id));
@@ -360,6 +378,9 @@ test('approved service scenarios: real Book 2 review, verified release, history,
     assert.equal(priorReport.status, 201);
     const safeReport = { decision: 'suppress', privateReason: 'Withhold the earlier passage wording.' };
     assert.equal((await teacher.call(`/reports/${priorReport.data.id}/decisions`, { method: 'POST', key: 'prior-suppression', body: safeReport })).status, 200);
+    for (let i = 0; i < 2; i++) assert.equal((await create(quota, unrelated, `unrelated_${i}`)).status, 201);
+    assert.equal((await create(quota, unrelated, 'unrelated-daily-limit')).status, 429);
+    console.log('Quota: withholding freed ten outstanding slots; two unrelated edits succeeded and the daily cap refused a thirteenth.');
     const approvalBlocked = await decision(teacher, awaiting);
     assert.deepEqual([approvalBlocked.status, approvalBlocked.data.code], [409, 'passage_locked']);
     const editBlocked = await create(author, { ...ordinary, words: selectedWords.map(word => word.toLowerCase()) }, 'withheld');
@@ -383,6 +404,25 @@ test('approved service scenarios: real Book 2 review, verified release, history,
     assert.equal((await receive(stagedOriginal.receipt, 'held')).data.code, 'approval_changed');
     assert.equal((await history()).status, 503);
     console.log('Moderation: withholding non-current wording hid saved drafts and retries, blocked approval and export, and refused the already staged receipt.');
+    const unseen = revisedCandidate([[figure, ['Givens: the mouse is initially positioned at A']]]);
+    await assert.rejects(handoff('unreleased-rollback', unseen, 'third', [], 'rollback'),
+      error => error[0] === 409 && error[1].code === 'release_unverified');
+    assert.equal((await history()).status, 503);
+    const rejectedRollback = await handoff('unsafe-rollback', checkedCandidate(), 'third', [], 'rollback');
+    await txn(tx => beginRollout(tx, 'unsafe-rollback', 'isolated-operator', time));
+    manifest = rejectedRollback.checked;
+    assert.equal((await receive(rejectedRollback.receipt, 'unsafe-rollback')).data.code, 'release_unverified');
+    assert.equal((await history()).status, 503);
+    const safeCandidate = revisedCandidate([[figure, figureWords]]);
+    const rollback = await handoff('rollback', safeCandidate, 'third', [], 'rollback');
+    await txn(tx => beginRollout(tx, 'rollback', 'isolated-operator', time));
+    manifest = rollback.checked;
+    assert.equal((await receive(rollback.receipt, 'rollback')).data.state, 'rolled_back');
+    assert.equal((await history()).data.items.length, 4);
+    assert.equal((await reader.call('/edition')).data.editionId, safeCandidate.editionId);
+    assert.equal((await author.call(`/passages/${figure}/restore-preview?pageId=${pageId}&pageVersionId=${originalVersion}`)).status, 410);
+    await handoff('interrupted', safeCandidate, 'rollback');
+    await txn(tx => beginRollout(tx, 'interrupted', 'isolated-operator', time));
     const problem = await peer.call('/reports', { method: 'POST', key: 'privacy-report', body: {
       pageId, pageVersionId: releaseBVersion, passageId: figure, category: 'privacy', reason: 'Please review potential private wording.' } });
     assert.equal(problem.status, 201);
@@ -394,18 +434,20 @@ test('approved service scenarios: real Book 2 review, verified release, history,
     const moderate = await teacher.call(`/reports/${problem.data.id}/decisions`, { method: 'POST', key: 'suppress',
       body: { decision: 'suppress', privateReason: 'Remove the reported contribution from history.' } });
     assert.equal(moderate.data.status, 'suppressed');
-    const rejectedRollback = await handoff('unsafe-rollback', checkedCandidate(), 'third', [], 'rollback');
-    await txn(tx => beginRollout(tx, 'unsafe-rollback', 'isolated-operator', time));
-    manifest = rejectedRollback.checked;
-    assert.equal((await receive(rejectedRollback.receipt, 'unsafe-rollback')).data.code, 'release_unverified');
     assert.equal((await history()).status, 503);
-    const safeCandidate = revisedCandidate([[figure, ['Givens: the mouse is initially positioned at A']]]);
-    const rollback = await handoff('rollback', safeCandidate, 'third', [], 'rollback');
-    await txn(tx => beginRollout(tx, 'rollback', 'isolated-operator', time));
-    manifest = rollback.checked;
-    assert.equal((await receive(rollback.receipt, 'rollback')).data.state, 'rolled_back');
-    assert.equal((await history()).data.items.length, 4);
-    assert.equal((await reader.call('/edition')).data.editionId, safeCandidate.editionId);
+    const withdrawal = await handoff('withdrawn', safeCandidate, 'rollback', [], 'withdraw');
+    await txn(tx => beginRollout(tx, 'withdrawn', 'isolated-operator', time));
+    manifest = withdrawal.checked;
+    assert.equal((await receive(withdrawal.receipt, 'withdrawn')).data.state, 'withdrawn');
+    const afterWithdraw = (await history()).data.items;
+    assert.equal(afterWithdraw.length, 5);
+    wire('SuppressedPageVersion', afterWithdraw[0]);
+    assert.equal((await reader.call(`/pages/${pageId}/versions/${afterWithdraw[0].id}`)).status, 410);
+    const earlier = await reader.call(`/pages/${pageId}/versions/${originalVersion}`);
+    wire('PageVersion', earlier.data);
+    assert.equal(earlier.data.releaseId, 'launch');
+    assert.equal((await reader.call('/edition')).status, 503);
+    console.log('Recovery: unreleased and suppressed rollbacks were refused; a verified rollback succeeded; withdrawal replaced another hold over suppressed wording and preserved the earlier link.');
     const hidden = await reader.call(`/passages/${figure}/revisions/${releasedFigureId}`);
     assert.equal(hidden.status, 410);
     wire('SuppressedSummary', hidden.data);
@@ -415,7 +457,7 @@ test('approved service scenarios: real Book 2 review, verified release, history,
     assert.deepEqual(pair.data.changes.map(p => p.passageId), [definition]);
     assert.equal(pair.data.second.authorAlias, null);
     assert.equal(pair.data.second.reason, 'Some changes withheld.');
-    assert.equal((await author.call(`/passages/${figure}/restore-preview?pageId=${pageId}&pageVersionId=${releaseBVersion}`)).status, 410);
+    assert.equal((await author.call(`/passages/${figure}/restore-preview?pageId=${pageId}&pageVersionId=${releaseBVersion}`)).status, 503);
     time += KEEP + DAY;
     assert.equal((await author.call('/session')).data.status, 'anonymous');
     const swept = await txn(tx => sweep(tx, time));
@@ -435,27 +477,12 @@ test('approved service scenarios: real Book 2 review, verified release, history,
     const unlinked = await reader.call(`/pages/${pageId}/comparison?from=${originalVersion}&to=${releaseCVersion}`);
     assert.equal(unlinked.data.changes[0].after.authorAlias, null);
     assert.notEqual((await contributor(author, 'author-google')).actorKey, resumed.actorKey);
-    const abuse = spec(original, definition, ['Vector — direction matters as well as magnitude.']);
-    for (let i = 0; i < 10; i++) assert.equal((await create(peer, abuse, `outstanding_${i}`)).status, 201);
-    assert.equal((await create(peer, abuse, 'outstanding_extra')).status, 429);
     const peerSession = (await peer.call('/session')).data;
     await txn(tx => changeAccount(tx, { adminKey: adminSession.actorKey, targetKey: peerSession.actorKey,
       action: 'suspend', operator: 'isolated-operator', now: time }));
     assert.equal((await peer.call('/session')).data.status, 'anonymous');
     const suspendedLogin = await peer.call('/session/challenge', { method: 'POST' });
     assert.equal((await peer.call('/session/google', { method: 'POST', body: { credential: jwt(suspendedLogin.data.nonce, 'peer-google') } })).status, 403);
-    const withdrawal = await handoff('withdrawn', safeCandidate, 'rollback', [], 'withdraw');
-    await txn(tx => beginRollout(tx, 'withdrawn', 'isolated-operator', time));
-    assert.equal((await history()).status, 503);
-    manifest = withdrawal.checked;
-    assert.equal((await receive(withdrawal.receipt, 'withdrawn')).data.state, 'withdrawn');
-    const afterWithdraw = (await history()).data.items;
-    assert.equal(afterWithdraw.length, 5);
-    wire('SuppressedPageVersion', afterWithdraw[0]);
-    assert.equal((await reader.call(`/pages/${pageId}/versions/${afterWithdraw[0].id}`)).status, 410);
-    assert.equal((await reader.call(`/pages/${pageId}/versions/${originalVersion}`)).status, 200);
-    assert.equal((await reader.call(`/passages/${figure}/revisions/${releasedFigureId}`)).status, 410);
-    console.log('Recovery: a held rollout refused a suppressed rollback, accepted a safe rollback, then recorded withdrawal without breaking earlier safe links.');
     const denied = grpcServer();
     const connections = new Set();
     denied.on('session', conn => { connections.add(conn); conn.once('close', () => connections.delete(conn)); });
