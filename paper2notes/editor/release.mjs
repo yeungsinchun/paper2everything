@@ -48,8 +48,9 @@ export async function exportApproved(tx, c) {
   return ok(pageResult(c, scope, rows, items));
 }
 const unverified = () => conflict('release_unverified');
+const checkoutKey = ({ sourceCommit, editionId }) => fingerprint([sourceCommit, editionId]);
 export const knownRollback = async (tx, manifest) => manifest.operation !== 'rollback' ||
-  Boolean(await tx.get('verifiedEditions', manifest.editionId));
+  Boolean(await tx.get('verifiedEditions', checkoutKey(manifest)));
 async function recordRelease(tx, c, receipt, checked) {
   if (!checked || !manifestSchema(checked) || canonical(checked) !== canonical(manifestFor(receipt))) return unverified();
   const { releaseId, previousReleaseId, editionId, operation, editIds } = receipt;
@@ -131,7 +132,7 @@ async function recordRelease(tx, c, receipt, checked) {
     tx.set('proposals', p.id, { ...p, status: 'published', purgeAt: null, publishedPageVersionId: pages[p.pageId] });
   }
   const result = statusFor(releaseId, { publish: 'published', rollback: 'rolled_back', withdraw: 'withdrawn' }[operation], editionId);
-  if (operation === 'publish') tx.set('verifiedEditions', editionId, { releaseId });
+  if (operation === 'publish') tx.set('verifiedEditions', checkoutKey(receipt), { releaseId });
   tx.create('releases', releaseId, { id: releaseId, signature: fingerprint(receipt), receipt, result, editionJson: stage.editionJson });
   tx.set('editorState', 'live', { releaseId, editionId, createdAt, pages, passages, operation, hold: null, editionBlocked: false });
   return ok(result);

@@ -139,10 +139,11 @@ test('approved service scenarios: real Book 2 review, verified release, history,
   const releaseGet = id => reader.call(`/release/approved-edits?editionId=${id}`, { headers: { authorization: `Bearer ${exportKey}` } });
   const receive = (body, key, access = receiptKey) => reader.call('/release/receipts', { method: 'POST', body, key,
     headers: { origin: undefined, authorization: `Bearer ${access}` } });
-  const handoff = async (releaseId, candidate, previousReleaseId, editIds = [], operation = 'publish') => {
+  const checkoutOf = releaseId => sha(`checkout ${releaseId}`).slice(0, 40);
+  const handoff = async (releaseId, candidate, previousReleaseId, editIds = [], operation = 'publish', sourceCommit = checkoutOf(releaseId)) => {
     const artifactDigests = { notes: sha('isolated HTML inventory'), notesOnlyPdfs: sha('isolated notes-only inventory'),
       withKeyPdfs: sha('isolated keyed inventory') };
-    const receipt = { releaseId, operation, sourceCommit: sha(`checkout ${releaseId}`).slice(0, 40), previousReleaseId,
+    const receipt = { releaseId, operation, sourceCommit, previousReleaseId,
       editionId: candidate.editionId, artifactDigests, editIds };
     const { editIds: _, ...binding } = receipt;
     const checked = { schema: 'paper2notes.live-release.v1', ...binding };
@@ -405,16 +406,19 @@ test('approved service scenarios: real Book 2 review, verified release, history,
     assert.equal((await history()).status, 503);
     console.log('Moderation: withholding non-current wording hid saved drafts and retries, blocked approval and export, and refused the already staged receipt.');
     const unseen = revisedCandidate([[figure, ['Givens: the mouse is initially positioned at A']]]);
-    await assert.rejects(handoff('unreleased-rollback', unseen, 'third', [], 'rollback'),
+    await assert.rejects(handoff('unreleased-rollback', unseen, 'third', [], 'rollback', checkoutOf('second')),
       error => error[0] === 409 && error[1].code === 'release_unverified');
     assert.equal((await history()).status, 503);
-    const rejectedRollback = await handoff('unsafe-rollback', checkedCandidate(), 'third', [], 'rollback');
+    const rejectedRollback = await handoff('unsafe-rollback', checkedCandidate(), 'third', [], 'rollback', checkoutOf('launch'));
     await txn(tx => beginRollout(tx, 'unsafe-rollback', 'isolated-operator', time));
     manifest = rejectedRollback.checked;
     assert.equal((await receive(rejectedRollback.receipt, 'unsafe-rollback')).data.code, 'release_unverified');
     assert.equal((await history()).status, 503);
     const safeCandidate = revisedCandidate([[figure, figureWords]]);
-    const rollback = await handoff('rollback', safeCandidate, 'third', [], 'rollback');
+    await assert.rejects(handoff('unverified-checkout', safeCandidate, 'third', [], 'rollback'),
+      error => error[0] === 409 && error[1].code === 'release_unverified',
+      'a new checkout cannot roll back to a passage edition verified from another checkout');
+    const rollback = await handoff('rollback', safeCandidate, 'third', [], 'rollback', checkoutOf('second'));
     await txn(tx => beginRollout(tx, 'rollback', 'isolated-operator', time));
     manifest = rollback.checked;
     assert.equal((await receive(rollback.receipt, 'rollback')).data.state, 'rolled_back');
@@ -447,7 +451,7 @@ test('approved service scenarios: real Book 2 review, verified release, history,
     wire('PageVersion', earlier.data);
     assert.equal(earlier.data.releaseId, 'launch');
     assert.equal((await reader.call('/edition')).status, 503);
-    console.log('Recovery: unreleased and suppressed rollbacks were refused; a verified rollback succeeded; withdrawal replaced another hold over suppressed wording and preserved the earlier link.');
+    console.log('Recovery: unreleased passage editions, unverified checkouts and suppressed rollbacks were refused; a verified rollback succeeded; withdrawal replaced another hold over suppressed wording and preserved the earlier link.');
     const hidden = await reader.call(`/passages/${figure}/revisions/${releasedFigureId}`);
     assert.equal(hidden.status, 410);
     wire('SuppressedSummary', hidden.data);
