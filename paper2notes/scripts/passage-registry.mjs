@@ -185,6 +185,13 @@ export function compilePassages(pages, registry, pointerStore, { previous } = {}
       return { passageId: base.passageId, lockedStructure: target.lockedStructure,
         words: target.field.parts.filter(part => part.public.kind === 'text').map(part => part.public.text) };
     },
+    privateValidator(base) {
+      if (!ownKeys(base, baseKeys)) throw new Error('invalid_edit');
+      const { field } = resolve(base);
+      // Offsets stay relative to the field so the review service does not need the surrounding lesson source.
+      return { start: 0, end: field.end - field.start, excerpt: field.excerpt === true,
+        parts: field.parts.map(part => ({ raw: part.raw, public: { ...part.public } })) };
+    },
     restoreWords(base, historical) {
       if (!ownKeys(base, baseKeys)) throw new Error('invalid_edit');
       const target = resolve(base);

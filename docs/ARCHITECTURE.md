@@ -32,6 +32,7 @@ The publication guard checks crop classifications and availability as described 
 | `paper2db/scripts/convert-qb-to-pdf.sh` | Bash + LibreOffice | run by hand | `paper2db/qb-pdf/` PDFs from `paper2db/qb/` DOCX |
 | `paper2notes/layout/` | Editable book arrangement, shared components, book identities, and page slots | `node paper2notes/scripts/build-books.mjs` | [Book pages and generated JSON files](../paper2notes/layout/README.md#inventory-of-generation-and-publication-paths) |
 | `paper2notes/notes/` | Static HTML/CSS/JS (vendored three.js, KaTeX) | [Serve the notes over HTTP](../README.md#quick-start) | the student site (landing `/`, Books 1–9, `/qb/`) |
+| `paper2notes/editor/` | Node, Google Identity Services, private Firestore | [Separate editor service](../paper2notes/editor/README.md), disabled by default | private proposals and review, released-only history and the checked-release interface |
 | `paper2notes/notes/dse/` | Static file tree (PNG + PDF) + tracked `availability.json` | GCS-backed via `paper2notes/assets/public-crops.manifest.json` (`fetch-public-crops.mjs`) | Single physical `notes/dse/` tree fetched at build time; `nginx.conf` rewrites `/_local/dse/*` and `/book<N>/_local/dse/*` to `/dse/*` |
 | `paper2notes/scripts/checks/quiz-audit.mjs` | Node | run by hand | pass/fail for quiz keys, DSE availability and crop paths, plus answer-store agreement |
 | `paper2notes/scripts/checks/quiz-store-audit.mjs` | Node | imported by `quiz-audit.mjs`; runnable on its own | pass/fail for published DSE crops and MC keys backed by `paper2db/metadata/qb-catalog/dse-mc/index.json` |
@@ -311,6 +312,10 @@ It checks `/`, `/book2/`, `/book4/`, `/book5/`, `/qb/`, both editions of Book 2 
 nginx serves static files on port 8080 with `absolute_redirect off`.
 `provision.sh` still owns the cloud resources and authentication setup.
 `paper2notes/deploy/cloudrun/README.md` and `paper2notes/scripts/build/inject-commit-footer.mjs` own deployment-footer details.
+
+### 7. Disabled notes editor
+
+The separate editor service has no route in the static nginx deployment. Git remains authoritative for lesson wording and the build still produces static pages and both PDF editions. The service owns private session, proposal, review and moderation records in Firestore. A fixed live manifest and a separate trusted release identity are required before its public API exposes history. See the [passage contract](notes-editing.md) and [operator guide](../paper2notes/editor/README.md). Production activation is separate.
 
 ## Design findings
 

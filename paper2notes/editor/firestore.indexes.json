@@ -1,0 +1,16 @@
+{
+  "indexes": [
+    { "collectionGroup": "reports", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }, { "fieldPath": "id", "order": "DESCENDING" }] },
+    { "collectionGroup": "pageVersions", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "pageId", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }, { "fieldPath": "id", "order": "DESCENDING" }] },
+    { "collectionGroup": "revisions", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "baseKey", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }, { "fieldPath": "id", "order": "DESCENDING" }] },
+    { "collectionGroup": "proposals", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "owner", "order": "ASCENDING" }, { "fieldPath": "status", "order": "ASCENDING" }] },
+    { "collectionGroup": "proposals", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "owner", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }, { "fieldPath": "id", "order": "DESCENDING" }] },
+    { "collectionGroup": "proposals", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "owner", "order": "ASCENDING" }, { "fieldPath": "pageId", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }, { "fieldPath": "id", "order": "DESCENDING" }] },
+    { "collectionGroup": "proposals", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }, { "fieldPath": "id", "order": "DESCENDING" }] },
+    { "collectionGroup": "proposals", "queryScope": "COLLECTION", "fields": [{ "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "pageId", "order": "ASCENDING" }, { "fieldPath": "createdAt", "order": "DESCENDING" }, { "fieldPath": "id", "order": "DESCENDING" }] }
+  ],
+  "fieldOverrides": [
+    { "collectionGroup": "releases", "fieldPath": "editionJson", "indexes": [] },
+    { "collectionGroup": "releaseCandidates", "fieldPath": "editionJson", "indexes": [] }
+  ]
+}

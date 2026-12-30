@@ -113,13 +113,17 @@ class NotesEditingContract(unittest.TestCase):
         next(part for part in after['parts'] if part['kind'] == 'text')['text'] = words[0]
         proposal_digest = sha256(json.dumps(edit, sort_keys=True).encode()).hexdigest()
         item = {**edit, 'id': 'clarify-mouse-start', 'digest': proposal_digest, 'status': 'submitted',
-                'createdAt': '2026-11-02T08:00:00Z', 'feedback': None, 'restoredFrom': None, 'supersedes': None,
+                'createdAt': '2026-11-02T08:00:00Z', 'feedback': None, 'restoredFrom': None,
+                'restoredFromPageVersionId': None, 'supersedes': None,
                 'authorAlias': 'Teal Finch', 'isOwn': False, 'canDecide': True, 'before': self.more, 'after': after,
                 'publishedPageVersionId': None}
         detail = self.response('/proposals/{proposalId}', 'get')
         self.validate(detail, item)
         self.validate(self.response('/proposals', 'get'), {'items': [item], 'nextCursor': None})
-        for bad in ({**item, 'isOwn': True}, {**item, 'before': None}, {**item, 'status': 'approved'},
+        self.validate(detail, {**item, 'restoredFrom': 'position-passage-revision-1',
+                               'restoredFromPageVersionId': 'position-page-version-2'})
+        for bad in ({**item, 'restoredFrom': 'position-passage-revision-1'},
+                    {**item, 'restoredFromPageVersionId': 'position-page-version-2'}, {**item, 'isOwn': True}, {**item, 'before': None}, {**item, 'status': 'approved'},
                     {**item, 'publishedPageVersionId': 'position-page-version-3'}):
             with self.assertRaises(ValidationError):
                 self.validate(detail, bad)
